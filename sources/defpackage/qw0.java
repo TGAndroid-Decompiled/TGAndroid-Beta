@@ -18,7 +18,7 @@ public final class qw0 extends WebViewClient {
 
     @Override
     public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        ewb ewbVar;
+        rxb rxbVar;
         Integer valueOf;
         Boolean valueOf2;
         int i = Build.VERSION.SDK_INT;
@@ -43,26 +43,26 @@ public final class qw0 extends WebViewClient {
             uw0Var.b("newWebView.onRenderProcessGone");
         }
         try {
-            if (!am.N1(uw0Var.getContext())) {
+            if (!bm.N1(uw0Var.getContext())) {
                 return true;
             }
             Context context = uw0Var.getContext();
             zw0 zw0Var = uw0Var.R;
             if (zw0Var == null) {
-                ewbVar = null;
+                rxbVar = null;
             } else {
-                ewbVar = zw0Var.e;
+                rxbVar = zw0Var.e;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ewbVar, context);
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.S = jh6.M0(2131752063, null);
-            ceVar.U = am.Q2(jh6.M0(2131752064, null), -1, 0, new ct0(this, (byte) 4), null);
-            alertDialog$Builder.j(jh6.M0(2131747489, null), null);
-            ceVar.setOnDismissListener(new o1(this, (byte) 8));
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = fi6.M0(2131752063, null);
+            deVar.U = bm.Q2(fi6.M0(2131752064, null), -1, 0, new ct0(this, (byte) 4), null);
+            alertDialog$Builder.j(fi6.M0(2131747473, null), null);
+            deVar.setOnDismissListener(new o1(this, (byte) 8));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return false;
         }
     }

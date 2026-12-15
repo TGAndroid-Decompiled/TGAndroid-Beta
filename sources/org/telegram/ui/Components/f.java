@@ -13,18 +13,18 @@ public final class f extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        sd9 sd9Var = chatActivityEnterView.i1;
-        if (sd9Var != null && sd9Var.S0 != null) {
-            chatActivityEnterView.A5 = new gz1(this, animator, (byte) 3);
+        ue9 ue9Var = chatActivityEnterView.i1;
+        if (ue9Var != null && ue9Var.S0 != null) {
+            chatActivityEnterView.A5 = new kz1(this, animator, (byte) 1);
             return;
         }
-        zoc zocVar = chatActivityEnterView.g1;
-        if (zocVar != null) {
-            zocVar.setVisibility(8);
+        sqc sqcVar = chatActivityEnterView.g1;
+        if (sqcVar != null) {
+            sqcVar.setVisibility(8);
         }
-        sd9 sd9Var2 = chatActivityEnterView.i1;
-        if (sd9Var2 != null) {
-            sd9Var2.setVisibility(8);
+        ue9 ue9Var2 = chatActivityEnterView.i1;
+        if (ue9Var2 != null) {
+            ue9Var2.setVisibility(8);
         }
         chatActivityEnterView.d5 = 0.0f;
         chatActivityEnterView.X0();

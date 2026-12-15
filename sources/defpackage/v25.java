@@ -1,75 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class v25 extends View {
-    public final x25 a;
-    public String b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class v25 implements qmc {
+    public final byte a;
+    public final e b;
 
-    public v25(Context context) {
-        super(context);
-        x25 x25Var = new x25(this, 1.0f);
-        this.a = x25Var;
-        x25Var.setCallback(this);
+    public v25(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public final void a(int i, int i2) {
-        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, am.M(48.0f), am.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(String str, boolean z) {
-        int i;
-        this.b = str;
-        if (z) {
-            i = 10;
-        } else {
-            i = 11;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
+                        return;
+                    } else {
+                        bm.f3(new in6((byte) 17));
+                        return;
+                    }
+                }
+                return;
         }
-        this.a.h(i, str, z);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        x25 x25Var = this.a;
-        x25Var.setBounds(0, 0, width, height);
-        x25Var.draw(canvas);
-    }
-
-    public CharSequence getText() {
-        return this.b;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(am.M(50.0f), am.M(50.0f));
-    }
-
-    public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a.e(stargiftattributebackdrop, false, false);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.a.f(i);
-    }
-
-    public void setStrokeColor(int i) {
-        this.a.r.setColor(i);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.a != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

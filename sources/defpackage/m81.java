@@ -1,215 +1,51 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class m81 {
-    public final boolean a;
-    public long k;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public long r;
-    public long s;
-    public long t;
-    public long u;
-    public long v;
-    public ArrayList b = new ArrayList();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final HashSet i = new HashSet();
-    public final HashSet j = new HashSet();
-    public final HashSet l = new HashSet();
+import android.util.Pair;
+import java.util.HashMap;
+public final class m81 implements nmc {
+    public final n81 a;
+    public final Pair b;
+    public final Object c;
+    public final int d;
+    public final Object e;
 
-    public m81(boolean z) {
-        this.a = z;
+    public m81(n81 n81Var, Pair pair, Object obj, int i, Object obj2) {
+        this.a = n81Var;
+        this.b = pair;
+        this.c = obj;
+        this.d = i;
+        this.e = obj2;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.a) {
-            if (!z) {
-                if (i == 0) {
-                    this.m = false;
-                    return;
-                } else if (i == 1) {
-                    this.n = false;
-                    return;
-                } else if (i == 2) {
-                    this.o = false;
-                    return;
-                } else if (i == 3) {
-                    this.p = false;
-                    return;
-                } else if (i == 4) {
-                    this.q = false;
-                    return;
-                } else {
-                    return;
-                }
+    @Override
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        Boolean bool = (Boolean) obj;
+        Long l = (Long) obj3;
+        n81 n81Var = this.a;
+        n81Var.getClass();
+        boolean booleanValue = ((Boolean) obj4).booleanValue();
+        Pair pair = this.b;
+        if (booleanValue) {
+            if (n81Var.d == null) {
+                n81Var.d = new HashMap();
             }
-            ArrayList arrayList = this.d;
-            if (i == 0) {
-                this.m = b(i, arrayList);
-            } else if (i == 1) {
-                this.n = b(i, arrayList);
-            } else if (i == 2) {
-                this.o = b(i, this.e);
-            } else if (i == 3) {
-                this.p = b(i, this.f);
-            } else if (i == 4) {
-                this.q = b(i, this.g);
-            } else if (i == 7) {
-                b(i, this.h);
+            long currentTimeMillis = System.currentTimeMillis();
+            n81Var.d.put(pair, Long.valueOf(currentTimeMillis));
+            if (n81Var instanceof fi7) {
+                n81Var.h(pair.hashCode(), currentTimeMillis);
             }
         }
-    }
-
-    public final boolean b(int i, ArrayList arrayList) {
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (((l81) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
-                return false;
-            }
+        if (bool.booleanValue()) {
+            Object obj5 = this.c;
+            n81Var.a(pair, obj5);
+            bm.f3(new fh((Object) n81Var, (Object) pair, obj5, true, (byte) 2));
+            return;
         }
-        return true;
-    }
-
-    public final void c() {
-        if (!this.a) {
-            HashSet hashSet = this.i;
-            hashSet.clear();
-            HashSet hashSet2 = this.j;
-            Iterator it = hashSet2.iterator();
-            while (it.hasNext()) {
-                long j = ((l81) it.next()).b;
-                if (j != 0) {
-                    hashSet.add(Long.valueOf(j));
-                }
-            }
-            HashSet hashSet3 = this.l;
-            hashSet3.clear();
-            Iterator it2 = hashSet.iterator();
-            while (it2.hasNext()) {
-                c81 c81Var = (c81) this.c.get(((Long) it2.next()).longValue());
-                if (c81Var != null) {
-                    SparseArray sparseArray = c81Var.d;
-                    int i = 0;
-                    while (true) {
-                        if (i < sparseArray.size()) {
-                            ArrayList arrayList = ((d81) sparseArray.valueAt(i)).b;
-                            int size = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size) {
-                                Object obj = arrayList.get(i2);
-                                i2++;
-                                if (!hashSet2.contains((l81) obj)) {
-                                    break;
-                                }
-                            }
-                            i++;
-                        } else {
-                            hashSet3.add(Long.valueOf(c81Var.a));
-                            break;
-                        }
-                    }
-                }
-            }
+        if (obj2 != null) {
+            l.getClass();
+            n81Var.g(this.d, this.e, obj2);
+            n81Var.a(pair, obj2);
         }
-    }
-
-    public final void d() {
-        this.k = 0L;
-        this.j.clear();
-        this.l.clear();
-    }
-
-    public final ArrayList e(int i) {
-        if (i == 0 || i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.e;
-        }
-        if (i == 3) {
-            return this.f;
-        }
-        if (i == 4) {
-            return this.g;
-        }
-        if (i == 7) {
-            return this.h;
-        }
-        return null;
-    }
-
-    public final long f(int i) {
-        if (i == 0) {
-            return this.r;
-        }
-        if (i == 1) {
-            return this.s;
-        }
-        if (i == 2) {
-            return this.t;
-        }
-        if (i == 3) {
-            return this.u;
-        }
-        if (i == 4) {
-            return this.v;
-        }
-        return -1L;
-    }
-
-    public final void g(l81 l81Var, boolean z) {
-        long j = l81Var.c;
-        if (!z) {
-            j = -j;
-        }
-        byte b = l81Var.d;
-        if (b == 0) {
-            this.r += j;
-        } else if (b == 1) {
-            this.s += j;
-        } else if (b == 2) {
-            this.t += j;
-        } else if (b == 3) {
-            this.u += j;
-        } else if (b == 4) {
-            this.v += j;
-        }
-    }
-
-    public final boolean h() {
-        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
-            if (this.a || this.b.isEmpty()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void i(l81 l81Var) {
-        HashSet hashSet = this.j;
-        if (hashSet.contains(l81Var)) {
-            hashSet.remove(l81Var);
-            g(l81Var, false);
-            this.k -= l81Var.c;
-            a(l81Var.d, false);
-        } else {
-            hashSet.add(l81Var);
-            g(l81Var, true);
-            this.k += l81Var.c;
-            a(l81Var.d, true);
-        }
-        c();
+        bm.f3(new fh((Object) n81Var, (Object) pair, obj2, true, (byte) 2));
     }
 }

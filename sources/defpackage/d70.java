@@ -1,14 +1,14 @@
 package defpackage;
-public final class d70 implements fy7 {
+public final class d70 implements cz7 {
     public static final d70 a = new Object();
-    public static final be4 b = be4.c("filename");
-    public static final be4 c = be4.c("contents");
+    public static final pe4 b = pe4.c("files");
+    public static final pe4 c = pe4.c("orgId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        i13 i13Var = (i13) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((r90) i13Var).a);
-        gy7Var.a(c, ((r90) i13Var).b);
+        v13 v13Var = (v13) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((r90) v13Var).a);
+        dz7Var.a(c, ((r90) v13Var).b);
     }
 }

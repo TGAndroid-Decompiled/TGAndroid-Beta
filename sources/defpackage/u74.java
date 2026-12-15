@@ -1,35 +1,13 @@
 package defpackage;
+public final class u74 {
+    public final x59 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class u74 extends c4 {
-    public static final Parcelable.Creator<u74> CREATOR = new bnd((byte) 12);
-    public String a;
-    public String b;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof u74) {
-            u74 u74Var = (u74) obj;
-            if (d4f.a(this.a, u74Var.a) && d4f.a(this.b, u74Var.b)) {
-                return true;
-            }
-        }
-        return false;
+    public u74(x59 x59Var) {
+        x59Var.getClass();
+        this.a = x59Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.l(parcel, 2, this.b);
-        i7f.s(parcel, r);
+    public final void a(wia wiaVar) {
+        ((ffc) ((efc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new l64("json"), new tu3(this, (byte) 11)).a(ya0.a(wiaVar), new gfc((byte) 0));
     }
 }

@@ -1,12 +1,26 @@
 package defpackage;
+
+import java.io.UnsupportedEncodingException;
 public abstract class jdf {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    public static byte[] a(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        return null;
+    }
+
+    public static int b(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8").length;
+            } catch (UnsupportedEncodingException unused) {
+                throw new RuntimeException();
+            }
+        }
+        return 0;
     }
 }

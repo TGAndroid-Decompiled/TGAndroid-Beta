@@ -1,33 +1,22 @@
 package defpackage;
-public final class z8c implements Runnable {
-    public final byte a;
-    public final r9c b;
 
-    public z8c(r9c r9cVar, byte b) {
-        this.a = b;
-        this.b = r9cVar;
+import android.view.View;
+public final class z8c implements View.OnClickListener {
+    public final s9c a;
+
+    public z8c(s9c s9cVar) {
+        this.a = s9cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        r9c r9cVar = this.b;
-        switch (b) {
-            case 0:
-                if (r9cVar.i()) {
-                    r9cVar.j();
-                    return;
-                }
-                return;
-            default:
-                h9c h9cVar = r9cVar.K;
-                h9cVar.G1(true);
-                f9c f9cVar = r9cVar.y;
-                f9cVar.G1(true);
-                r9cVar.N.a(true, true);
-                am.Y3(f9cVar);
-                am.Y3(h9cVar);
-                return;
+    public final void onClick(View view) {
+        s9c s9cVar = this.a;
+        if (s9cVar.N) {
+            dk.g0(s9cVar, -s9cVar.a, null, s9cVar.f(), null, false, s9cVar.K, new mg1(this, (byte) 7), s9cVar.getResourceProvider());
+            return;
         }
+        s9cVar.getMessagesController().k(s9cVar.a, s9cVar.getUserConfig().f(), null, s9cVar, false, new ks4(s9cVar, (byte) 3), new u8c(s9cVar));
+        ov7.e().k(ov7.N4, new Object[0]);
+        s9cVar.T0(false);
     }
 }

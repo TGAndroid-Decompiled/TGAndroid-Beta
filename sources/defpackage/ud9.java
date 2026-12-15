@@ -1,108 +1,147 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-public final class ud9 implements w86 {
-    public final byte a;
-    public final Object b;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class ud9 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public ud9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static ud9 b(String str) {
+        if (str == null) {
+            str = "";
+        }
+        ?? obj = new Object();
+        if (str.startsWith("animated_")) {
+            try {
+                long parseLong = Long.parseLong(str.substring(9));
+                obj.g = parseLong;
+                obj.h = parseLong;
+                return obj;
+            } catch (Exception unused) {
+                obj.f = str;
+                obj.h = str.hashCode();
+                return obj;
+            }
+        }
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
     }
 
-    @Override
-    public final void b(z86 z86Var, p86 p86Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                j1a j1aVar = (j1a) obj;
-                if (p86Var == p86.ON_CREATE) {
-                    z86Var.m().b(this);
-                    Bundle c = j1aVar.g().c("androidx.savedstate.Restarter");
-                    if (c != null) {
-                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
-                        if (stringArrayList != null) {
-                            int size = stringArrayList.size();
-                            int i = 0;
-                            while (i < size) {
-                                String str = stringArrayList.get(i);
-                                i++;
-                                String str2 = str;
-                                try {
-                                    Class<? extends U> asSubclass = Class.forName(str2, false, ud9.class.getClassLoader()).asSubclass(h1a.class);
-                                    asSubclass.getClass();
-                                    try {
-                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
-                                        declaredConstructor.setAccessible(true);
-                                        try {
-                                            Object newInstance = declaredConstructor.newInstance(null);
-                                            newInstance.getClass();
-                                            h1a h1aVar = (h1a) newInstance;
-                                            if (j1aVar instanceof aqc) {
-                                                zpc f = ((aqc) j1aVar).f();
-                                                np g = j1aVar.g();
-                                                f.getClass();
-                                                LinkedHashMap linkedHashMap = f.a;
-                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
-                                                while (it.hasNext()) {
-                                                    String str3 = (String) it.next();
-                                                    str3.getClass();
-                                                    vpc vpcVar = (vpc) linkedHashMap.get(str3);
-                                                    vpcVar.getClass();
-                                                    g1f.a(vpcVar, g, j1aVar.m());
-                                                }
-                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
-                                                    g.g();
-                                                }
-                                            } else {
-                                                xpb.d("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
-                                                return;
-                                            }
-                                        } catch (Exception e) {
-                                            odc.g(j10.i("Failed to instantiate ", str2), e);
-                                            return;
-                                        }
-                                    } catch (NoSuchMethodException e2) {
-                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
-                                    }
-                                } catch (ClassNotFoundException e3) {
-                                    odc.g(ah4.y("Class ", str2, " wasn't found"), e3);
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        xpb.d("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
-                        return;
-                    }
-                    return;
-                }
-                k47.b("Next event must be ON_CREATE");
-                return;
-            case 1:
-                fy4[] fy4VarArr = (fy4[]) obj;
-                if (fy4VarArr.length <= 0) {
-                    if (fy4VarArr.length <= 0) {
-                        return;
-                    }
-                    fy4 fy4Var = fy4VarArr[0];
-                    throw null;
-                }
-                fy4 fy4Var2 = fy4VarArr[0];
-                throw null;
-            default:
-                if (p86Var == p86.ON_CREATE) {
-                    z86Var.m().b(this);
-                    ((e1a) obj).a();
-                    return;
-                }
-                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + p86Var).toString());
+    public static ud9 c(TLRPC.TL_availableReaction tL_availableReaction) {
+        ?? obj = new Object();
+        String str = tL_availableReaction.reaction;
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
+    }
+
+    public static ud9 d(TLRPC.Reaction reaction) {
+        ?? obj = new Object();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            obj.a = true;
+            return obj;
+        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            obj.f = str;
+            obj.h = str.hashCode();
+            return obj;
+        } else {
+            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+                obj.g = j;
+                obj.h = j;
+            }
+            return obj;
         }
+    }
+
+    public static ud9 e(TLRPC.TL_availableEffect tL_availableEffect) {
+        ?? obj = new Object();
+        boolean z = true;
+        obj.b = true;
+        long j = tL_availableEffect.id;
+        obj.c = j;
+        if (tL_availableEffect.effect_animation_id != 0) {
+            z = false;
+        }
+        obj.e = z;
+        obj.g = tL_availableEffect.effect_sticker_id;
+        obj.h = j;
+        obj.d = tL_availableEffect.premium_required;
+        obj.f = tL_availableEffect.emoticon;
+        return obj;
+    }
+
+    public final ud9 a() {
+        String V;
+        long j = this.g;
+        if (j != 0 && (V = xa7.V(qm.e(wkc.t0, j), null, null)) != null) {
+            return b(V);
+        }
+        return this;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ud9.class == obj.getClass()) {
+            ud9 ud9Var = (ud9) obj;
+            if (this.g == ud9Var.g && Objects.equals(this.f, ud9Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f(TLRPC.Reaction reaction) {
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
+        }
+        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
+            return false;
+        }
+        return true;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
+        }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
+        }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
+    }
+
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
+        }
+        long j = this.g;
+        if (j != 0 && (e = qm.e(wkc.t0, j)) != null) {
+            return xa7.V(e, null, null);
+        }
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return o40.l(sb, this.f, "}");
     }
 }

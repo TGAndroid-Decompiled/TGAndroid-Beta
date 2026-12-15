@@ -1,38 +1,10 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
-public final class ac1 implements SurfaceTexture.OnFrameAvailableListener {
-    public final byte a;
-    public final Object b;
-
-    public ac1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
+import android.hardware.Camera;
+import org.telegram.messenger.camera.CameraSession;
+public final class ac1 implements Camera.AutoFocusCallback {
     @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                CameraView.CameraGLThread.c((CameraView.CameraGLThread) obj, surfaceTexture);
-                return;
-            case 1:
-                ((cj4) obj).b(false, true, true);
-                return;
-            case 2:
-                cx9 cx9Var = (cx9) obj;
-                synchronized (cx9Var.b) {
-                    cx9Var.m = true;
-                    cx9Var.b.notifyAll();
-                }
-                return;
-            default:
-                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
-                return;
-        }
+    public final void onAutoFocus(boolean z, Camera camera) {
+        CameraSession.lambda$new$0(z, camera);
     }
 }

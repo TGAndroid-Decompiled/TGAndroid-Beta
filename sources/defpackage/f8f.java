@@ -1,15 +1,17 @@
 package defpackage;
+public final class f8f implements cz7 {
+    public static final f8f a = new Object();
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-public abstract class f8f {
-    public static ArrayList a(ixb ixbVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new jxb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, ixbVar, i));
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return arrayList;
+        throw new ClassCastException();
     }
 }

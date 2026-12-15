@@ -1,10 +1,36 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class s73 extends GestureDetector.SimpleOnGestureListener {
-    @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        return true;
+import android.os.Bundle;
+import org.json.JSONObject;
+public class s73 extends x43 {
+    public s73(String str, Bundle bundle, byte b) {
+        super(str, bundle);
+        switch (b) {
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                ei6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                ei6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                ei6.j("type should not be empty");
+                throw null;
+        }
     }
 }

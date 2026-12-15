@@ -1,8 +1,36 @@
 package defpackage;
-public final class zfd {
-    public final w27 a;
 
-    public zfd(w27 w27Var) {
-        this.a = w27Var;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class zfd implements Runnable {
+    private final TaskCompletionSource a;
+
+    public zfd() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public zfd(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

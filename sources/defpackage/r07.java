@@ -1,76 +1,76 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class r07 extends df9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
-    public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public final s07 r;
+import android.content.res.Configuration;
+import android.os.Bundle;
+public class r07 extends oi3 {
+    public boolean B0 = false;
+    public dq C0;
+    public d27 D0;
 
-    public r07(s07 s07Var) {
-        this.r = s07Var;
-        Context context = s07Var.n;
-        this.d = LayoutInflater.from(context);
-        this.e = p2f.d(context, 2130968868);
-        this.f = p2f.d(context, 2130968877);
-        this.h = p2f.d(context, 2130968874);
-        this.n = p2f.d(context, 2130968873);
-        D();
-    }
-
-    public final void D() {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        s07 s07Var = this.r;
-        arrayList.add(new p07(s07Var.n.getString(2131689641)));
-        ArrayList arrayList2 = s07Var.s;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            arrayList.add(new p07((p17) obj));
+    public r07() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        f();
     }
 
     @Override
-    public final int b() {
-        return this.c.size();
+    public final Dialog P() {
+        if (this.B0) {
+            m17 m17Var = new m17(n());
+            this.C0 = m17Var;
+            Q();
+            m17Var.f(this.D0);
+        } else {
+            q07 q07Var = new q07(n());
+            this.C0 = q07Var;
+            Q();
+            q07Var.h(this.D0);
+        }
+        return this.C0;
     }
 
-    @Override
-    public final int d(int i) {
-        return ((p07) this.c.get(i)).b;
-    }
-
-    @Override
-    public final void t(defpackage.zf9 r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r07.t(zf9, int):void");
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i != 1) {
-            if (i == 2) {
-                return new q07(this, layoutInflater.inflate(2131492934, viewGroup, false));
+    public final void Q() {
+        d27 d27Var = this.D0;
+        if (d27Var == null) {
+            Bundle bundle = this.f;
+            if (bundle != null) {
+                d27Var = d27.b(bundle.getBundle("selector"));
+                this.D0 = d27Var;
             }
-            xpb.b();
-            return null;
+            if (d27Var == null) {
+                this.D0 = d27.c;
+            }
         }
-        View inflate = layoutInflater.inflate(2131492933, viewGroup, false);
-        ?? zf9Var = new zf9(inflate);
-        zf9Var.v = (TextView) inflate.findViewById(2131296568);
-        return zf9Var;
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        int a;
+        this.V = true;
+        dq dqVar = this.C0;
+        if (dqVar == null) {
+            return;
+        }
+        int i = -2;
+        if (this.B0) {
+            m17 m17Var = (m17) dqVar;
+            Context context = m17Var.n;
+            if (!context.getResources().getBoolean(2131034115)) {
+                a = -1;
+            } else {
+                a = i4f.a(context);
+            }
+            if (!context.getResources().getBoolean(2131034115)) {
+                i = -1;
+            }
+            m17Var.getWindow().setLayout(a, i);
+            return;
+        }
+        q07 q07Var = (q07) dqVar;
+        q07Var.getWindow().setLayout(i4f.a(q07Var.getContext()), -2);
     }
 }

@@ -1,47 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class qs9 {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+import org.telegram.tgnet.tl.TL_iv;
+public final class qs9 extends yhc {
+    public static final int b = 0;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    static {
+        yhc.h(new yhc());
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        rs9 rs9Var = (rs9) view;
+        rs9Var.set((TL_iv.RichMessage) zhcVar.H);
+        rs9Var.setTranslationLoading(zhcVar.e);
+    }
+
+    @Override
+    public final boolean c(zhc zhcVar, zhc zhcVar2) {
+        if (zhcVar.d == zhcVar2.d && zhcVar.H == zhcVar2.H && zhcVar.e == zhcVar2.e) {
             return true;
         }
         return false;
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(r63.j);
-            this.f.addUpdateListener(new el(this, view, (byte) 29));
-            this.f.addListener(new hj8((Object) this, (Object) view, (byte) 11));
-            this.f.start();
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        rs9 rs9Var = new rs9(i, rxbVar, context);
+        rs9Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(16.0f));
+        return rs9Var;
+    }
+
+    @Override
+    public final boolean e(zhc zhcVar, zhc zhcVar2) {
+        if (zhcVar.d == zhcVar2.d) {
+            return true;
         }
+        return false;
     }
 }

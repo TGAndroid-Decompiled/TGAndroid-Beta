@@ -1,15 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public abstract class k6f {
-    public abstract void a();
+import java.util.List;
+public interface k6f extends List {
+    Object d(int i);
 
-    public void b() {
-    }
+    void e(yxe yxeVar);
 
-    public void c() {
-    }
+    List zzd();
 
-    public void d(View view) {
-    }
+    k6f zze();
 }

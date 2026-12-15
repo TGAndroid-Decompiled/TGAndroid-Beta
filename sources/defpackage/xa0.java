@@ -1,78 +1,62 @@
 package defpackage;
-public final class xa0 {
-    public final Integer a;
-    public final Object b;
-    public final ju8 c;
-    public final rb0 d;
 
-    public xa0(Integer num, Object obj, ju8 ju8Var, rb0 rb0Var) {
-        this.a = num;
-        if (obj != null) {
-            this.b = obj;
-            this.c = ju8Var;
-            this.d = rb0Var;
-            return;
+import android.content.Context;
+public final class xa0 extends t43 {
+    public final Context a;
+    public final zl2 b;
+    public final zl2 c;
+    public final String d;
+
+    public xa0(Context context, zl2 zl2Var, zl2 zl2Var2, String str) {
+        if (context != null) {
+            this.a = context;
+            if (zl2Var != null) {
+                this.b = zl2Var;
+                if (zl2Var2 != null) {
+                    this.c = zl2Var2;
+                    if (str != null) {
+                        this.d = str;
+                        return;
+                    } else {
+                        oad.f("Null backendName");
+                        throw null;
+                    }
+                }
+                oad.f("Null monotonicClock");
+                throw null;
+            }
+            oad.f("Null wallClock");
+            throw null;
         }
-        t8d.i("Null payload");
+        oad.f("Null applicationContext");
         throw null;
     }
 
-    public static xa0 a(Object obj) {
-        return new xa0(null, obj, ju8.a, null);
-    }
-
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof xa0) {
-                xa0 xa0Var = (xa0) obj;
-                Integer num = xa0Var.a;
-                Integer num2 = this.a;
-                if (num2 == null) {
-                    if (num != null) {
-                        return false;
-                    }
-                } else if (!num2.equals(num)) {
-                    return false;
-                }
-                if (this.b.equals(xa0Var.b) && this.c.equals(xa0Var.c)) {
-                    rb0 rb0Var = xa0Var.d;
-                    rb0 rb0Var2 = this.d;
-                    if (rb0Var2 == null) {
-                        if (rb0Var == null) {
-                            return true;
-                        }
-                        return false;
-                    } else if (rb0Var2.equals(rb0Var)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof t43) {
+            xa0 xa0Var = (xa0) ((t43) obj);
+            if (this.a.equals(xa0Var.a) && this.b.equals(xa0Var.b) && this.c.equals(xa0Var.c) && this.d.equals(xa0Var.d)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        int hashCode2 = (((((hashCode ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        rb0 rb0Var = this.d;
-        if (rb0Var != null) {
-            i = rb0Var.hashCode();
-        }
-        return (hashCode2 ^ i) * 1000003;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        sb.append(this.a);
+        sb.append(", wallClock=");
+        sb.append(this.b);
+        sb.append(", monotonicClock=");
+        sb.append(this.c);
+        sb.append(", backendName=");
+        return o40.l(sb, this.d, "}");
     }
 }

@@ -1,46 +1,17 @@
 package defpackage;
-public final class gvd extends nvd {
-    public final transient int r;
-    public final transient int s;
-    public final nvd w;
+public final class gvd implements cz7 {
+    public static final gvd a = new Object();
 
-    public gvd(nvd nvdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = nvdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        hef.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final nvd subList(int i, int i2) {
-        hef.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

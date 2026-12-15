@@ -14,20 +14,20 @@ public final class rq0 extends Drawable {
     private final Path d;
     public boolean e;
     public int f;
-    public final fn g;
-    public final fn h;
+    public final gn g;
+    public final gn h;
 
     public rq0(int i) {
         Path path = new Path();
         this.d = path;
-        tz tzVar = new tz(this, (byte) 21);
-        r63 r63Var = r63.h;
-        this.g = new fn(tzVar, 320L, r63Var, 0);
-        this.h = new fn(new tz(this, (byte) 21), 320L, r63Var, 0);
+        uz uzVar = new uz(this, (byte) 21);
+        f73 f73Var = f73.h;
+        this.g = new gn(uzVar, 320L, f73Var, 0);
+        this.h = new gn(new uz(this, (byte) 21), 320L, f73Var, 0);
         this.c = i;
-        path.moveTo(-am.M(6.5f), 0.0f);
-        path.lineTo(am.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -am.M(6.16f));
+        path.moveTo(-bm.M(6.5f), 0.0f);
+        path.lineTo(bm.M(6.5f), 0.0f);
+        path.lineTo(0.0f, -bm.M(6.16f));
         path.close();
     }
 
@@ -36,15 +36,15 @@ public final class rq0 extends Drawable {
         Rect bounds = getBounds();
         RectF rectF = this.b;
         rectF.set(bounds);
-        rectF.inset(am.M(8.0f), am.M(8.0f));
+        rectF.inset(bm.M(8.0f), bm.M(8.0f));
         float f = this.c;
         Paint paint = this.a;
         canvas.drawRoundRect(rectF, f, f, paint);
         float d = this.g.d(this.e);
-        float M = (rectF.right + am.M(8.0f)) - this.h.e(false, this.f);
+        float M = (rectF.right + bm.M(8.0f)) - this.h.e(false, this.f);
         if (d > 0.0f) {
             canvas.save();
-            canvas.translate(M, ah4.A(1.0f, d, am.M(6.16f), am.M(8.0f)));
+            canvas.translate(M, go4.z(1.0f, d, bm.M(6.16f), bm.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

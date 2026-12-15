@@ -1,23 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-public final class ni4 extends yk5 {
-    public final lj r;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ni4 implements RequestDelegate {
+    public final byte a;
+    public final kj4 b;
 
-    public ni4(Context context, ewb ewbVar) {
-        super(context);
-        int i;
-        lj ljVar = new lj(context, true, true, true, (byte) 1);
-        this.r = ljVar;
-        if (jh6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    public ni4(kj4 kj4Var, byte b) {
+        this.a = b;
+        this.b = kj4Var;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        kj4 kj4Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new x24(kj4Var, tLObject, (byte) 28));
+                return;
+            default:
+                kj4Var.getClass();
+                bm.f3(new g33(kj4Var, tL_error, tLObject, (byte) 27));
+                return;
         }
-        ljVar.setGravity(i);
-        hxb.U(ljVar, jwb.L6, ewbVar);
-        ljVar.setTextSize(am.O(15.0f));
-        addView(ljVar, b1f.d(-1, 18.0f, (jh6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        n7f.b(ljVar, 0.04f, 1.2f);
     }
 }

@@ -1,26 +1,48 @@
 package defpackage;
+public final class zj9 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final qmc c;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class zj9 implements o1b, vkc {
-    public final bl9 a;
-
-    public zj9(bl9 bl9Var) {
-        this.a = bl9Var;
+    public zj9(a7b a7bVar, boolean[] zArr, qmc qmcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = qmcVar;
     }
 
     @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.l0(tL_starGiftUnique, j, z);
+    public final void run() {
+        byte b = this.a;
+        qmc qmcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && qmcVar != null) {
+                    zArr[0] = true;
+                    qmcVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0] && qmcVar != null) {
+                    zArr[0] = true;
+                    qmcVar.a(Boolean.TRUE);
+                }
+                bm.g3(new in6((byte) 19), 220L);
+                return;
+            default:
+                if (!zArr[0] && qmcVar != null) {
+                    qmcVar.a("cancelled");
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.p0((ggc) obj);
+    public zj9(byte b, qmc qmcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = qmcVar;
     }
 }

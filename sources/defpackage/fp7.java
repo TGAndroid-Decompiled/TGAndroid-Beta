@@ -1,36 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-public final class fp7 implements ValueAnimator.AnimatorUpdateListener {
+import androidx.datastore.core.NativeSharedCounter;
+public final class fp7 extends spb implements ew4 {
     public final byte a;
-    public final gp7 b;
+    public final jp7 b;
 
-    public fp7(gp7 gp7Var, byte b) {
+    public fp7(jp7 jp7Var, qz2 qz2Var, byte b) {
+        super(2, qz2Var);
         this.a = b;
-        this.b = gp7Var;
+        this.b = jp7Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final qz2 create(Object obj, qz2 qz2Var) {
         byte b = this.a;
-        gp7 gp7Var = this.b;
+        jp7 jp7Var = this.b;
         switch (b) {
             case 0:
-                gp7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+                return new fp7(jp7Var, qz2Var, (byte) 0);
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gp7Var.n = floatValue;
-                View view = gp7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - gp7Var.n);
-                view.setScaleY(1.0f - gp7Var.n);
-                gp7Var.c.setColorFilter(new PorterDuffColorFilter(vo2.f(gp7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                gp7Var.a.invalidate();
-                return;
+                return new fp7(jp7Var, qz2Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fjc fjcVar = fjc.a;
+        l03 l03Var = (l03) obj;
+        qz2 qz2Var = (qz2) obj2;
+        switch (b) {
+            case 0:
+                return ((fp7) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
+            default:
+                return ((fp7) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = eoa.b;
+        jp7 jp7Var = this.b;
+        q8f.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((eoa) jp7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((eoa) jp7Var.i.getValue()).a));
         }
     }
 }

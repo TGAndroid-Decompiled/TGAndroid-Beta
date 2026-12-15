@@ -1,28 +1,17 @@
 package defpackage;
-public enum eqe implements o1f {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
+public final class eqe implements cz7 {
+    public static final eqe a = new Object();
 
-    eqe(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + eqe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

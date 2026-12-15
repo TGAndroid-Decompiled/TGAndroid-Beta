@@ -1,34 +1,324 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class n3d extends fgc {
-    public static final int b = 0;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
+public final class n3d extends mjc implements kv7 {
+    public final ArrayList e = new ArrayList();
+    public boolean f;
 
-    static {
-        fgc.h(new fgc());
+    public static LinearLayout j0(Activity activity, rxb rxbVar, int i, String str) {
+        LinearLayout k = zu2.k(activity, 0);
+        k.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int i2 = vxb.A6;
+        xyb.s(imageView, i2, rxbVar, PorterDuff.Mode.SRC_IN);
+        imageView.setImageResource(i);
+        k.addView(imageView, x2f.t(28, 28, 16, 0, 0, 14, 0));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 14.0f);
+        xyb.X(textView, i2, rxbVar);
+        textView.setText(bm.V2(str));
+        k.addView(textView, x2f.p(-1, -2, 1.0f, 16));
+        return k;
+    }
+
+    public static LinearLayout k0(int i, int i2, rxb rxbVar, Context context, ArrayList arrayList) {
+        LinearLayout i3 = ms9.i(context, 1);
+        int i4 = i;
+        while (i4 < i2) {
+            LinearLayout linearLayout = new LinearLayout(context);
+            int i5 = 0;
+            linearLayout.setOrientation(0);
+            linearLayout.setGravity(16);
+            TextView textView = new TextView(context);
+            textView.setTextSize(1, 15.0f);
+            textView.setGravity(8388613);
+            textView.setIncludeFontPadding(false);
+            textView.setLineSpacing(0.0f, 1.0f);
+            xyb.X(textView, vxb.t6, rxbVar);
+            StringBuilder sb = new StringBuilder();
+            int i6 = i4 + 1;
+            sb.append(i6);
+            sb.append(".");
+            textView.setText(sb.toString());
+            TextView m = zs8.m(linearLayout, textView, x2f.t(26, -2, 8388613, 0, 0, 6, 0), context);
+            m.setTextSize(1, 15.0f);
+            m.setTypeface(bm.o());
+            m.setIncludeFontPadding(false);
+            m.setLineSpacing(0.0f, 1.0f);
+            xyb.X(m, vxb.A6, rxbVar);
+            m.setText((CharSequence) arrayList.get(i4));
+            linearLayout.addView(m, x2f.o(-2, -2));
+            if (i4 != i) {
+                i5 = 10;
+            }
+            i3.addView(linearLayout, x2f.t(-2, -2, 8388611, 0, i5, 0, 0));
+            i4 = i6;
+        }
+        return i3;
+    }
+
+    public static void l0(Activity activity, ArrayList arrayList, rxb rxbVar, qxc qxcVar) {
+        vy0 vy0Var;
+        vy0 i = zs8.i(activity, false, 1, rxbVar);
+        LinearLayout k = zu2.k(activity, 1);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(1);
+        linearLayout.setPadding(0, bm.M(24.0f), 0, 0);
+        mf0 mf0Var = new mf0(activity);
+        mf0Var.setAspectFit(true);
+        mf0Var.getImageReceiver().d = bm.u0();
+        my6.d0(bm.u0()).f2(mf0Var, "RestrictedEmoji", "📝", "100_100");
+        linearLayout.addView(mf0Var, x2f.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 17.0f);
+        textView.setTypeface(bm.o());
+        textView.setGravity(1);
+        zs8.y(textView, vxb.A6, rxbVar, null, 2131742412);
+        linearLayout.addView(textView, x2f.t(-2, -2, 1, 0, 0, 0, 0));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        zs8.y(textView2, vxb.t6, rxbVar, null, 2131742570);
+        textView2.setMaxWidth(bm.M(330.0f));
+        textView2.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), 0);
+        textView2.setGravity(1);
+        linearLayout.addView(textView2, x2f.r(-2, -2, 1));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(1);
+        linearLayout2.setGravity(1);
+        LinearLayout linearLayout3 = new LinearLayout(activity);
+        linearLayout3.setOrientation(0);
+        linearLayout3.setGravity(1);
+        int size = (arrayList.size() + 1) / 2;
+        LinearLayout k0 = k0(0, size, rxbVar, activity, arrayList);
+        LinearLayout k02 = k0(size, arrayList.size(), rxbVar, activity, arrayList);
+        linearLayout3.addView(k0, x2f.p(0, -2, 1.0f, 48));
+        linearLayout3.addView(new View(activity), x2f.o(10, 0));
+        linearLayout3.addView(k02, x2f.p(0, -2, 1.0f, 48));
+        linearLayout2.addView(linearLayout3, x2f.r(-1, -2, 1));
+        linearLayout.addView(linearLayout2, x2f.k(40.0f, 32.0f, 40.0f, 28.0f, -1, -2));
+        k.addView(linearLayout, x2f.o(-1, -2));
+        o61 o61Var = new o61(rxbVar, activity, true);
+        o61Var.setRoundRadius(24);
+        k.addView(o61Var, x2f.d(-1, 48.0f, 1, 14.0f, 14.0f, 14.0f, 14.0f));
+        i.N = k;
+        i.G();
+        if (qxcVar != null) {
+            int i2 = vxb.k7;
+            o61Var.setColor(vxb.u0(i2, rxbVar));
+            if (o61Var.getBackground() != null) {
+                Drawable background = o61Var.getBackground();
+                tyb M = xyb.M(i2);
+                o61Var.setBackground(background);
+                xyb.j(o61Var, background, M, null, rxbVar);
+            }
+            o61Var.setText(fi6.M0(2131742695, null));
+            vy0Var = i;
+            o61Var.setOnClickListener(new wg(activity, rxbVar, qxcVar, vy0Var, (byte) 19));
+        } else {
+            vy0Var = i;
+            o61Var.setText(fi6.M0(2131742681, null));
+            o61Var.setOnClickListener(new lh(vy0Var, (byte) 8));
+        }
+        vy0Var.show();
+    }
+
+    public static void m0(Activity activity, rxb rxbVar, qmc qmcVar) {
+        vy0 i = zs8.i(activity, false, 1, rxbVar);
+        LinearLayout k = zu2.k(activity, 1);
+        k.setPadding(0, 0, 0, bm.M(8.0f));
+        LinearLayout k2 = zu2.k(activity, 1);
+        k2.setPadding(bm.M(36.0f), 0, bm.M(36.0f), 0);
+        r7c r7cVar = new r7c(activity, rxbVar);
+        r7cVar.setPadding(bm.M(0.0f), bm.M(24.0f), bm.M(0.0f), bm.M(4.0f));
+        r7cVar.setEmojiSize(100);
+        mf0 mf0Var = r7cVar.b;
+        mf0Var.getImageReceiver().d = bm.u0();
+        my6.d0(bm.u0()).f2(mf0Var, "RestrictedEmoji", "📝", "100_100");
+        k2.addView(r7cVar, x2f.r(-1, -2, 7));
+        String M0 = fi6.M0(2131742567, null);
+        dd6 dd6Var = r7cVar.c;
+        CharSequence m = oy3.m(M0, dd6Var.getPaint().getFontMetricsInt(), false, null, 0);
+        String M02 = fi6.M0(2131742568, null);
+        dd6 dd6Var2 = r7cVar.d;
+        r7cVar.a(m, oy3.m(M02, dd6Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        xyb.X(dd6Var, vxb.A6, rxbVar);
+        xyb.X(dd6Var2, vxb.t6, rxbVar);
+        ov7.i(dd6Var);
+        ov7.i(dd6Var2);
+        k2.addView(j0(activity, rxbVar, 2131232864, fi6.M0(2131742566, null)));
+        k2.addView(j0(activity, rxbVar, 2131232868, fi6.M0(2131742571, null)));
+        k2.addView(j0(activity, rxbVar, 2131232866, fi6.M0(2131742565, null)));
+        k.addView(k2, x2f.o(-1, -2));
+        o61 o61Var = new o61(rxbVar, activity, true);
+        o61Var.setRoundRadius(24);
+        o61Var.i(fi6.M0(2131742569, null), false, true);
+        k.addView(o61Var, x2f.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
+        i.N = k;
+        i.G();
+        o61Var.setOnClickListener(new wg(o61Var, qmcVar, i, rxbVar, (byte) 20));
+        i.show();
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        o3d o3dVar = (o3d) view;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) ggcVar.H;
-        o3dVar.getClass();
-        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-        if (tonconnectmanifest != null) {
-            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
-            if (webDocument != null) {
-                o3dVar.b.q(vs5.p(g6d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
+    public final CharSequence b0() {
+        return fi6.M0(2131742632, null);
+    }
+
+    @Override
+    public final void c0(zhc zhcVar, View view) {
+        int i = zhcVar.d;
+        if (i == 1) {
+            c D = c.D(this.currentAccount);
+            if (D.f()) {
+                h3d h3dVar = new h3d();
+                h3dVar.s = D.E();
+                presentFragment(h3dVar);
+                return;
             }
-            o3dVar.c.setText(tonconnectsession.manifest.name);
-            o3dVar.d.setText(am.K0(tonconnectsession.manifest.url, false));
+            m0(getParentActivity(), getResourceProvider(), new i3d(this, (byte) 0));
+        } else if (i == 3) {
+            c D2 = c.D(this.currentAccount);
+            de deVar = new de(3, null, getParentActivity());
+            deVar.r(500L);
+            p pVar = new p(this, deVar, D2, (byte) 29);
+            c.S("emulate disable backup: when ready");
+            pi4 pi4Var = new pi4(D2, pVar, (byte) 19);
+            if (D2.P() && D2.f != null) {
+                pi4Var.run();
+            } else {
+                D2.y.add(new WeakReference(pi4Var));
+            }
+        } else if (i == 2) {
+            c D3 = c.D(this.currentAccount);
+            i3d i3dVar = new i3d(this, (byte) 1);
+            c.S("enable backup: when ready...");
+            D3.E0(new pi4(D3, i3dVar, (byte) 17));
+        } else if (i == 4) {
+            Activity parentActivity = getParentActivity();
+            String M0 = fi6.M0(2131742691, null);
+            String M02 = fi6.M0(2131742692, null);
+            boolean z = o21.a;
+            de f0 = dk.f0(parentActivity, M0, M02, null, fi6.M0(2131742694, null), new i3d(this, (byte) 2), getResourceProvider(), false);
+            TextView textView = (TextView) f0.d(-1);
+            if (textView != null) {
+                xyb.X(textView, vxb.k7, f0.j1);
+            }
+        } else if (zhcVar.J(l3d.class)) {
+            String charSequence = zhcVar.m.toString();
+            m0(getParentActivity(), getResourceProvider(), new tv0(this, c.D(this.currentAccount), charSequence, new n95(this.currentAccount, getParentActivity(), charSequence), (byte) 24));
         }
     }
 
     @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new o3d(context, ewbVar);
+    public final View createView(Context context) {
+        this.fragmentView = super.createView(context);
+        this.actionBar.setAdaptiveBackground(this.a);
+        this.a.y1();
+        this.a.setClipToPadding(false);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean d0(zhc zhcVar, View view) {
+        return false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        za zaVar;
+        if (i == ov7.e4 && (zaVar = this.a) != null) {
+            zaVar.h3.O(true);
+        }
+    }
+
+    public final void e0() {
+        z0d.P0(this.currentAccount, getResourceProvider(), getParentActivity());
+    }
+
+    public final void f0(Boolean bool) {
+        c D = c.D(this.currentAccount);
+        if (bool.booleanValue()) {
+            boolean z = o21.a;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
+        alertDialog$Builder.a.S = fi6.M0(2131742563, null);
+        alertDialog$Builder.j(fi6.M0(2131742704, null), new bd8(this, bool, D, (byte) 22));
+        alertDialog$Builder.g(fi6.M0(2131742644, null), new u0a(this, bool, (byte) 27));
+        alertDialog$Builder.o();
+    }
+
+    public final void g0(qmc qmcVar, n95 n95Var, w85 w85Var) {
+        if (w85Var == null) {
+            qmcVar.a("STORAGE_FAILED");
+            return;
+        }
+        qmcVar.a(null);
+        ArrayList f = w85Var.f();
+        Activity parentActivity = getParentActivity();
+        rxb rxbVar = this.resourceProvider;
+        boolean z = o21.a;
+        l0(parentActivity, f, rxbVar, new qxc(this, n95Var, (byte) 19));
+    }
+
+    public final void h0(qmc qmcVar, w85 w85Var, String str) {
+        if (str != null) {
+            qmcVar.a(str);
+        } else if (w85Var == null) {
+            qmcVar.a("WORDS_NULL");
+        } else {
+            qmcVar.a(null);
+            l0(getParentActivity(), w85Var.f(), this.resourceProvider, null);
+        }
+    }
+
+    public final void i0(qmc qmcVar) {
+        c.D(this.currentAccount).F(true, false, false, new yg7(this, qmcVar, (byte) 19));
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, ov7.e4);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, ov7.e4);
+        this.f = true;
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((t85) obj).close();
+        }
+        arrayList.clear();
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.a.setPadding(0, 0, 0, i4);
+        this.a.setClipToPadding(false);
     }
 }

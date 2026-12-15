@@ -1,94 +1,49 @@
 package defpackage;
-
-import java.io.IOException;
-public final class toe extends lwd {
-    private static volatile p6e zzbg;
-    private static final toe zzbir;
-    private cyd zzbiq = o7e.c;
-
-    static {
-        toe toeVar = new toe();
-        zzbir = toeVar;
-        lwd.c(toe.class, toeVar);
-    }
-
-    public static toe f() {
-        return zzbir;
-    }
-
-    public static toe g(byte[] bArr) {
-        lwd lwdVar = (lwd) zzbir.a(4);
-        try {
-            i7e i7eVar = i7e.c;
-            i7eVar.getClass();
-            i7eVar.a(lwdVar.getClass()).c(lwdVar, bArr, 0, bArr.length, new Object());
-            i7eVar.a(lwdVar.getClass()).b(lwdVar);
-            if (lwdVar.zzex == 0) {
-                boolean z = true;
-                byte byteValue = ((Byte) lwdVar.a(1)).byteValue();
-                if (byteValue != 1) {
-                    if (byteValue == 0) {
-                        z = false;
-                    } else {
-                        z = i7eVar.a(lwdVar.getClass()).g(lwdVar);
-                        lwdVar.a(2);
-                    }
-                }
-                if (z) {
-                    return (toe) lwdVar;
-                }
-                throw new IOException(new yr2().getMessage());
-            }
-            throw new RuntimeException();
-        } catch (IOException e) {
-            if (e.getCause() instanceof lyd) {
-                throw ((lyd) e.getCause());
-            }
-            throw new IOException(e.getMessage());
-        } catch (IndexOutOfBoundsException unused) {
-            throw lyd.a();
+public abstract class toe {
+    public static final d03 a(d03 d03Var, d03 d03Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) d03Var.fold(bool, new jp2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) d03Var2.fold(bool, new jp2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return d03Var.plus(d03Var2);
         }
-    }
-
-    @Override
-    public final Object a(int i) {
-        p6e p6eVar;
-        switch (dpe.a[i - 1]) {
-            case 1:
-                return new toe();
-            case 2:
-                return new jwd(zzbir);
-            case 3:
-                return new u7e(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", soe.class});
-            case 4:
-                return zzbir;
-            case 5:
-                p6e p6eVar2 = zzbg;
-                if (p6eVar2 == null) {
-                    synchronized (toe.class) {
-                        p6e p6eVar3 = zzbg;
-                        p6eVar = p6eVar3;
-                        if (p6eVar3 == null) {
-                            ?? obj = new Object();
-                            zzbg = obj;
-                            p6eVar = obj;
-                        }
-                    }
-                    return p6eVar;
-                }
-                return p6eVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                t8d.b();
-                break;
+        jp2 jp2Var = new jp2((byte) 3);
+        s54 s54Var = s54.a;
+        d03 d03Var3 = (d03) d03Var.fold(s54Var, jp2Var);
+        d03 d03Var4 = d03Var2;
+        if (booleanValue2) {
+            d03Var4 = d03Var2.fold(s54Var, new jp2((byte) 4));
         }
-        return null;
+        return d03Var3.plus(d03Var4);
     }
 
-    public final cyd e() {
-        return this.zzbiq;
+    public static final d03 b(l03 l03Var, d03 d03Var) {
+        d03 a = a(l03Var.c(), d03Var, true);
+        mf3 mf3Var = yr3.a;
+        if (a != mf3Var && a.get(bm2.b) == null) {
+            return a.plus(mf3Var);
+        }
+        return a;
+    }
+
+    public static final wic c(qz2 qz2Var, d03 d03Var, Object obj) {
+        wic wicVar = null;
+        if ((qz2Var instanceof n03) && d03Var.get(xic.a) != null) {
+            n03 n03Var = (n03) qz2Var;
+            while (true) {
+                if (!(n03Var instanceof wr3) && (n03Var = n03Var.getCallerFrame()) != null) {
+                    if (n03Var instanceof wic) {
+                        wicVar = (wic) n03Var;
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            if (wicVar != null) {
+                wicVar.T(d03Var, obj);
+            }
+        }
+        return wicVar;
     }
 }

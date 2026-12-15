@@ -4,37 +4,37 @@ import android.animation.ObjectAnimator;
 public final class e31 implements h31 {
     public long a;
 
-    public e31(ca7 ca7Var) {
-        this.a = ca7.B0(ca7Var.k);
-        ca7Var.f1();
+    public e31(xa7 xa7Var) {
+        this.a = xa7.B0(xa7Var.k);
+        xa7Var.f1();
     }
 
-    @Override
-    public final void H(i31 i31Var, s21 s21Var, t21 t21Var, cx cxVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(i31Var, i31.IN_OUT_OFFSET_Y2, i31Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(nv3.c);
-        ofFloat.addListener(new v5(s21Var, t21Var, false, (byte) 7));
-        ofFloat.addUpdateListener(new el(cxVar, i31Var, (byte) 4));
-        ofFloat.start();
-    }
-
-    public final boolean a(so6 so6Var) {
-        if (so6Var.b == this.a && oo5.c(so6Var)) {
+    public final boolean a(np6 np6Var) {
+        if (np6Var.b == this.a && jp5.c(np6Var)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void i(i31 i31Var, s21 s21Var, ct0 ct0Var, p62 p62Var) {
+    public final void j(i31 i31Var, s21 s21Var, ct0 ct0Var, p62 p62Var) {
         i31Var.setInOutOffset(i31Var.getMeasuredHeight());
         p62Var.accept(Float.valueOf(i31Var.getTranslationY()));
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(i31Var, i31.IN_OUT_OFFSET_Y2, 0.0f);
         ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(nv3.d);
-        ofFloat.addListener(new v5(s21Var, ct0Var, false, (byte) 6));
-        ofFloat.addUpdateListener(new el(p62Var, i31Var, (byte) 5));
+        ofFloat.setInterpolator(bw3.d);
+        ofFloat.addListener(new v5((Runnable) s21Var, (Runnable) ct0Var, (byte) 6));
+        ofFloat.addUpdateListener(new fl(p62Var, i31Var, (byte) 5));
+        ofFloat.start();
+    }
+
+    @Override
+    public final void o(i31 i31Var, s21 s21Var, t21 t21Var, dx dxVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(i31Var, i31.IN_OUT_OFFSET_Y2, i31Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(bw3.c);
+        ofFloat.addListener(new v5((Runnable) s21Var, (Runnable) t21Var, (byte) 7));
+        ofFloat.addUpdateListener(new fl(dxVar, i31Var, (byte) 4));
         ofFloat.start();
     }
 }

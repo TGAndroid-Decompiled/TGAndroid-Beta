@@ -1,42 +1,127 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class jbb implements Runnable {
-    public final byte a;
-    public final sbb b;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class jbb extends LinearLayout implements oxb {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public jbb(sbb sbbVar, byte b) {
-        this.a = b;
-        this.b = sbbVar;
+    public jbb(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout i4 = ms9.i(context, 0);
+            for (int i5 = 0; i5 < 2; i5++) {
+                LinearLayout i6 = ms9.i(context, 1);
+                LinearLayout i7 = ms9.i(context, 0);
+                int i8 = (i3 << 1) + i5;
+                this.a[i8] = new TextView(context);
+                this.b[i8] = new TextView(context);
+                this.c[i8] = new TextView(context);
+                this.a[i8].setTypeface(bm.o());
+                this.a[i8].setTextSize(1, 17.0f);
+                this.c[i8].setTextSize(1, 13.0f);
+                this.c[i8].setGravity(3);
+                this.b[i8].setTextSize(1, 13.0f);
+                this.b[i8].setPadding(bm.M(4.0f), 0, 0, 0);
+                i7.addView(this.a[i8]);
+                i7.addView(this.b[i8]);
+                i6.addView(i7);
+                i6.addView(this.c[i8]);
+                i4.addView(i6, x2f.l(1.0f, -1, -2));
+            }
+            addView(i4, x2f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+        }
+    }
+
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
+    }
+
+    public void setData(lbb lbbVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(lbbVar.b);
+        textViewArr[1].setText(lbbVar.f);
+        textViewArr[2].setText(lbbVar.j);
+        textViewArr[3].setText(lbbVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(lbbVar.c);
+        TextView textView = textViewArr2[0];
+        if (lbbVar.d) {
+            i = vxb.r6;
+        } else {
+            i = vxb.j7;
+        }
+        textView.setTag(Integer.valueOf(i));
+        textViewArr2[1].setText(lbbVar.g);
+        TextView textView2 = textViewArr2[1];
+        if (lbbVar.h) {
+            i2 = vxb.r6;
+        } else {
+            i2 = vxb.j7;
+        }
+        textView2.setTag(Integer.valueOf(i2));
+        textViewArr2[2].setText(lbbVar.k);
+        TextView textView3 = textViewArr2[2];
+        if (lbbVar.l) {
+            i3 = vxb.r6;
+        } else {
+            i3 = vxb.j7;
+        }
+        textView3.setTag(Integer.valueOf(i3));
+        textViewArr2[3].setText(lbbVar.o);
+        TextView textView4 = textViewArr2[3];
+        if (lbbVar.p) {
+            i4 = vxb.r6;
+        } else {
+            i4 = vxb.j7;
+        }
+        textView4.setTag(Integer.valueOf(i4));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(lbbVar.a);
+        textViewArr3[1].setText(lbbVar.e);
+        textViewArr3[2].setText(lbbVar.i);
+        textViewArr3[3].setText(lbbVar.m);
+        updateColors();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sbb sbbVar = this.b;
-        switch (b) {
-            case 0:
-                rvb rvbVar = sbbVar.T;
-                if (rvbVar != null) {
-                    sbbVar.T = null;
-                    sbbVar.removeView(rvbVar);
-                    return;
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 != null && (textViewArr = this.b) != null && (textViewArr2 = this.c) != null) {
+            for (int i = 0; i < textViewArr3.length; i++) {
+                TextView textView = textViewArr3[i];
+                int i2 = vxb.A6;
+                textView.setTextColor(vxb.v0(null, i2, false));
+                textViewArr2[i].setTextColor(vxb.v0(null, vxb.t6, false));
+                Integer num = (Integer) textViewArr[i].getTag();
+                if (num != null) {
+                    textViewArr[i].setTextColor(vxb.v0(null, num.intValue(), false));
+                } else {
+                    textViewArr[i].setTextColor(vxb.v0(null, i2, false));
                 }
-                return;
-            default:
-                qbb qbbVar = sbbVar.a0;
-                if (qbbVar != null) {
-                    if (qbbVar.r != null) {
-                        MediaController.y().c(sbbVar.a0.r);
-                        gf4.H(sbbVar.a).b(sbbVar.a0.b, false);
-                        sbbVar.a0.getClass();
-                    }
-                    sbbVar.a0.a();
-                    sbbVar.a0 = null;
-                }
-                sbbVar.e0.a();
-                sbbVar.e0 = null;
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

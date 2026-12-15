@@ -1,240 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import java.lang.reflect.InvocationTargetException;
-public class eu3 extends ListView {
-    public final Rect a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.UUID;
+public final class eu3 implements Comparator, Parcelable {
+    public static final Parcelable.Creator<eu3> CREATOR = new p41((byte) 15);
+    public final du3[] a;
     public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public cu3 h;
-    public boolean n;
-    public final boolean r;
-    public boolean s;
-    public od6 w;
-    public p1 x;
+    public final String c;
+    public final int d;
 
-    public eu3(Context context, boolean z) {
-        super(context, null, 2130968772);
-        this.a = new Rect();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = 0;
-        this.r = z;
-        setCacheColorHint(0);
+    public eu3(Parcel parcel) {
+        this.c = parcel.readString();
+        du3[] du3VarArr = (du3[]) parcel.createTypedArray(du3.CREATOR);
+        String str = gmc.a;
+        this.a = du3VarArr;
+        this.d = du3VarArr.length;
     }
 
-    public final int a(int i, int i2) {
-        int i3;
-        int listPaddingTop = getListPaddingTop();
-        int listPaddingBottom = getListPaddingBottom();
-        int dividerHeight = getDividerHeight();
-        Drawable divider = getDivider();
-        ListAdapter adapter = getAdapter();
-        int i4 = listPaddingTop + listPaddingBottom;
-        if (adapter == null) {
-            return i4;
+    public final eu3 a(String str) {
+        if (Objects.equals(this.c, str)) {
+            return this;
         }
-        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
-        int count = adapter.getCount();
-        int i5 = 0;
-        View view = null;
-        for (int i6 = 0; i6 < count; i6++) {
-            int itemViewType = adapter.getItemViewType(i6);
-            if (itemViewType != i5) {
-                view = null;
-                i5 = itemViewType;
-            }
-            view = adapter.getView(i6, view, this);
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (layoutParams == null) {
-                layoutParams = generateDefaultLayoutParams();
-                view.setLayoutParams(layoutParams);
-            }
-            int i7 = layoutParams.height;
-            if (i7 > 0) {
-                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
-            } else {
-                i3 = 0;
-            }
-            view.measure(i, i3);
-            view.forceLayout();
-            if (i6 > 0) {
-                i4 += dividerHeight;
-            }
-            i4 += view.getMeasuredHeight();
-            if (i4 >= i2) {
-                return i2;
-            }
-        }
-        return i4;
-    }
-
-    public final boolean b(int r18, android.view.MotionEvent r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu3.b(int, android.view.MotionEvent):boolean");
+        return new eu3(str, false, this.a);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable selector;
-        Rect rect = this.a;
-        if (!rect.isEmpty() && (selector = getSelector()) != null) {
-            selector.setBounds(rect);
-            selector.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        if (this.x == null) {
-            super.drawableStateChanged();
-            cu3 cu3Var = this.h;
-            if (cu3Var != null) {
-                cu3Var.b = true;
+    public final int compare(Object obj, Object obj2) {
+        du3 du3Var = (du3) obj;
+        du3 du3Var2 = (du3) obj2;
+        UUID uuid = a71.b;
+        if (uuid.equals(du3Var.b)) {
+            if (uuid.equals(du3Var2.b)) {
+                return 0;
             }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
+            return 1;
         }
+        return du3Var.b.compareTo(du3Var2.b);
     }
 
     @Override
-    public final boolean hasFocus() {
-        if (!this.r && !super.hasFocus()) {
-            return false;
-        }
-        return true;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final boolean hasWindowFocus() {
-        if (!this.r && !super.hasWindowFocus()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isFocused() {
-        if (!this.r && !super.isFocused()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isInTouchMode() {
-        if ((this.r && this.n) || super.isInTouchMode()) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
+        }
+        if (obj != null && eu3.class == obj.getClass()) {
+            eu3 eu3Var = (eu3) obj;
+            if (Objects.equals(this.c, eu3Var.c) && Arrays.equals(this.a, eu3Var.a)) {
+                return true;
+            }
         }
         return false;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        this.x = null;
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 26) {
-            return super.onHoverEvent(motionEvent);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 10 && this.x == null) {
-            p1 p1Var = new p1(this, (byte) 29);
-            this.x = p1Var;
-            post(p1Var);
-        }
-        boolean onHoverEvent = super.onHoverEvent(motionEvent);
-        if (actionMasked != 9 && actionMasked != 7) {
-            setSelection(-1);
-            return onHoverEvent;
-        }
-        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
-            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-            if (childAt.isEnabled()) {
-                requestFocus();
-                if (i >= 30 && au3.d) {
-                    try {
-                        au3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
-                        au3.b.invoke(this, Integer.valueOf(pointToPosition));
-                        au3.c.invoke(this, Integer.valueOf(pointToPosition));
-                    } catch (IllegalAccessException e) {
-                        e.printStackTrace();
-                    } catch (InvocationTargetException e2) {
-                        e2.printStackTrace();
-                    }
-                } else {
-                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
-                }
+    public final int hashCode() {
+        int hashCode;
+        int i = this.b;
+        if (i == 0) {
+            String str = this.c;
+            if (str == null) {
+                hashCode = 0;
+            } else {
+                hashCode = str.hashCode();
             }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
+            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
+            this.b = hashCode2;
+            return hashCode2;
         }
-        return onHoverEvent;
+        return i;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        p1 p1Var = this.x;
-        if (p1Var != null) {
-            eu3 eu3Var = (eu3) p1Var.b;
-            eu3Var.x = null;
-            eu3Var.removeCallbacks(p1Var);
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.c);
+        parcel.writeTypedArray(this.a, 0);
     }
 
-    public void setListSelectionHidden(boolean z) {
-        this.n = z;
+    public eu3(String str, boolean z, du3... du3VarArr) {
+        this.c = str;
+        du3VarArr = z ? (du3[]) du3VarArr.clone() : du3VarArr;
+        this.a = du3VarArr;
+        this.d = du3VarArr.length;
+        Arrays.sort(du3VarArr, this);
     }
 
-    @Override
-    public void setSelector(Drawable drawable) {
-        cu3 cu3Var = null;
-        if (drawable != 0) {
-            ?? drawable2 = new Drawable();
-            Drawable drawable3 = drawable2.a;
-            if (drawable3 != null) {
-                drawable3.setCallback(null);
-            }
-            drawable2.a = drawable;
-            drawable.setCallback(drawable2);
-            drawable2.b = true;
-            cu3Var = drawable2;
-        }
-        this.h = cu3Var;
-        super.setSelector(cu3Var);
-        Rect rect = new Rect();
-        if (drawable != 0) {
-            drawable.getPadding(rect);
-        }
-        this.b = rect.left;
-        this.c = rect.top;
-        this.d = rect.right;
-        this.e = rect.bottom;
+    public eu3(String str, ArrayList arrayList) {
+        this(str, false, (du3[]) arrayList.toArray(new du3[0]));
     }
 }

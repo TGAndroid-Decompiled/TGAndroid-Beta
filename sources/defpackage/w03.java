@@ -1,11 +1,9 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class w03 implements FilenameFilter {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class w03 extends ReplacementSpan {
     public final byte a;
 
     public w03(byte b) {
@@ -13,28 +11,38 @@ public final class w03 implements FilenameFilter {
     }
 
     @Override
-    public final boolean accept(File file, String str) {
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         switch (this.a) {
             case 0:
-                return str.startsWith("aqs.");
+                return bm.M(16.0f);
             case 1:
-                return str.startsWith(".ae");
+                return (int) paint.measureText(charSequence, i, i2);
             case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+                return bm.M(12.0f);
             case 3:
-                return str.startsWith("event");
+                return bm.M(12.0f);
             default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
+                return bm.M(16.0f);
         }
+    }
+
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

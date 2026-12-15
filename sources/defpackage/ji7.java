@@ -1,5 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ji7 extends TLRPC.Updates {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class ji7 {
+    public boolean a;
+    public long b;
+    public TL_chatlists.TL_chatlists_chatlistUpdates c;
 }

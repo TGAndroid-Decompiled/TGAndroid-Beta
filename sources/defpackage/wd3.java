@@ -1,116 +1,178 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class wd3 extends cwe implements Map {
-    public final Map b;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
+public final class wd3 extends a84 implements Runnable {
+    private static volatile Thread _thread;
+    private static volatile int debugStatus;
+    public static final wd3 w;
+    public static final long x;
 
-    public wd3(Map map) {
-        this.b = map;
-    }
-
-    @Override
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        if (obj != null && this.b.containsKey(obj)) {
-            return true;
+    static {
+        Long l;
+        ?? a84Var = new a84();
+        w = a84Var;
+        a84Var.g(false);
+        try {
+            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
+        } catch (SecurityException unused) {
+            l = 1000L;
         }
-        return false;
+        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
     }
 
     @Override
-    public final boolean containsValue(Object obj) {
-        dbc dbcVar = new dbc(entrySet().iterator());
-        if (obj == null) {
-            while (dbcVar.hasNext()) {
-                if (dbcVar.next() == null) {
-                    return true;
+    public final bs3 a(long j, n2c n2cVar, d03 d03Var) {
+        long j2 = 0;
+        if (j > 0) {
+            if (j >= 9223372036854L) {
+                j2 = Long.MAX_VALUE;
+            } else {
+                j2 = 1000000 * j;
+            }
+        }
+        if (j2 < 4611686018427387903L) {
+            long nanoTime = System.nanoTime();
+            x74 x74Var = new x74(j2 + nanoTime, n2cVar);
+            p(nanoTime, x74Var);
+            return x74Var;
+        }
+        return vu7.a;
+    }
+
+    @Override
+    public final void j(Runnable runnable) {
+        if (debugStatus != 4) {
+            super.j(runnable);
+            return;
+        }
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override
+    public final Thread m() {
+        Thread thread;
+        Thread thread2 = _thread;
+        if (thread2 == null) {
+            synchronized (this) {
+                thread = _thread;
+                if (thread == null) {
+                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
+                    _thread = thread;
+                    thread.setContextClassLoader(w.getClass().getClassLoader());
+                    thread.setDaemon(true);
+                    thread.start();
                 }
             }
-            return false;
+            return thread;
         }
-        while (dbcVar.hasNext()) {
-            if (obj.equals(dbcVar.next())) {
-                return true;
+        return thread2;
+    }
+
+    @Override
+    public final void o(long j, y74 y74Var) {
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    public final synchronized void q() {
+        boolean z;
+        int i = debugStatus;
+        if (i != 2 && i != 3) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            return;
+        }
+        debugStatus = 3;
+        Unsafe unsafe = cy.a;
+        unsafe.putObjectVolatile(this, a84.r, (Object) null);
+        unsafe.putObjectVolatile(this, a84.h, (Object) null);
+        notifyAll();
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        boolean z2;
+        boolean n;
+        d1c.a.set(this);
+        try {
+            synchronized (this) {
+                int i = debugStatus;
+                if (i != 2 && i != 3) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (z) {
+                    _thread = null;
+                    q();
+                    if (n()) {
+                    }
+                } else {
+                    debugStatus = 1;
+                    notifyAll();
+                    long j = Long.MAX_VALUE;
+                    while (true) {
+                        Thread.interrupted();
+                        long h = h();
+                        if (h == Long.MAX_VALUE) {
+                            long nanoTime = System.nanoTime();
+                            if (j == Long.MAX_VALUE) {
+                                j = x + nanoTime;
+                            }
+                            long j2 = j - nanoTime;
+                            if (j2 <= 0) {
+                                _thread = null;
+                                q();
+                                if (n()) {
+                                    return;
+                                }
+                            } else if (h > j2) {
+                                h = j2;
+                            }
+                        } else {
+                            j = Long.MAX_VALUE;
+                        }
+                        if (h > 0) {
+                            int i2 = debugStatus;
+                            if (i2 != 2 && i2 != 3) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            if (z2) {
+                                if (n) {
+                                    return;
+                                }
+                            } else {
+                                LockSupport.parkNanos(this, h);
+                            }
+                        }
+                    }
+                }
+            }
+        } finally {
+            _thread = null;
+            q();
+            if (!n()) {
+                m();
             }
         }
-        return false;
     }
 
     @Override
-    public final Object d() {
-        return this.b;
+    public final void shutdown() {
+        debugStatus = 4;
+        super.shutdown();
     }
 
     @Override
-    public final Set entrySet() {
-        return v7f.b(this.b.entrySet(), new vd3((byte) 0));
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != null && a2f.b(this, obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        if (obj == null) {
-            return null;
-        }
-        return (List) this.b.get(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return v7f.c(entrySet());
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        Map map = this.b;
-        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Set keySet() {
-        return v7f.b(this.b.keySet(), new vd3((byte) 1));
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        return this.b.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        this.b.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        return this.b.remove(obj);
-    }
-
-    @Override
-    public final int size() {
-        Map map = this.b;
-        return map.size() - (map.containsKey(null) ? 1 : 0);
-    }
-
-    @Override
-    public final Collection values() {
-        return this.b.values();
+    public final String toString() {
+        return "DefaultExecutor";
     }
 }

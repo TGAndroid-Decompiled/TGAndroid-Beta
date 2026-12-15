@@ -1,49 +1,27 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class g8c implements ValueAnimator.AnimatorUpdateListener {
+public final class g8c implements Runnable {
     public final byte a;
     public final s8c b;
+    public final long c;
 
-    public g8c(s8c s8cVar, byte b) {
+    public g8c(s8c s8cVar, long j, byte b) {
         this.a = b;
         this.b = s8cVar;
+        this.c = j;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
+    public final void run() {
         byte b = this.a;
+        long j = this.c;
         s8c s8cVar = this.b;
         switch (b) {
             case 0:
-                s8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s8cVar.a0 = floatValue;
-                zwb zwbVar = s8cVar.S;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                zwbVar.setVisibility(i);
-                zwbVar.setAlpha(floatValue);
-                zwbVar.setTranslationY((1.0f - floatValue) * (-am.M(8.0f)));
-                s8cVar.b(floatValue);
-                int M = am.M(100.0f) + am.m + ((int) (am.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) s8cVar.r.getLayoutParams()).topMargin = M;
-                View view = s8cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                s8cVar.h.requestLayout();
+                s8cVar.c.put(j, 0);
+                s8cVar.getNotificationCenter().k(325, Long.valueOf(j), Boolean.FALSE);
                 return;
             default:
-                s8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                s8cVar.n(0, j, false);
                 return;
         }
     }

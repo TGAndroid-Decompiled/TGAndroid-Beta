@@ -1,26 +1,26 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class cu1 extends nk8 {
+public final class cu1 extends ol8 {
     public final ArrayList a;
     public final boolean[] b;
-    public final hw1 c;
+    public final gw1 c;
 
-    public cu1(hw1 hw1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = hw1Var;
+    public cu1(gw1 gw1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = gw1Var;
         this.a = arrayList;
         this.b = zArr;
     }
 
     @Override
-    public final void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
         ArrayList arrayList = this.a;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             if (!this.b[size]) {
                 arrayList.remove(size);
             }
         }
-        this.c.Db(i2, arrayList, z, z2);
+        this.c.zb(i2, arrayList, z, z2);
     }
 
     @Override
@@ -29,7 +29,7 @@ public final class cu1 extends nk8 {
     }
 
     @Override
-    public final ys5 k(int i) {
+    public final tt5 k(int i) {
         return null;
     }
 
@@ -39,7 +39,7 @@ public final class cu1 extends nk8 {
     }
 
     @Override
-    public final int D(int i, wmc wmcVar) {
+    public final int D(int i, qoc qocVar) {
         return i;
     }
 }

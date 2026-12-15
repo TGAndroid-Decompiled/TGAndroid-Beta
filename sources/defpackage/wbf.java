@@ -1,17 +1,12 @@
 package defpackage;
-public final class wbf implements fy7 {
-    public static final wbf a = new Object();
+public final class wbf {
+    public final r6f a;
+    public final qcf b;
+    public final z5f c;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public wbf(pxd pxdVar) {
+        this.a = (r6f) pxdVar.b;
+        this.b = (qcf) pxdVar.c;
+        this.c = (z5f) pxdVar.d;
     }
 }

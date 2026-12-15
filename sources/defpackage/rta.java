@@ -1,22 +1,22 @@
 package defpackage;
-public final class rta {
-    public static final rta a;
-    public static final rta b;
-    public static final rta[] c;
 
-    static {
-        ?? r0 = new Enum("ICON", 0);
-        a = r0;
-        ?? r1 = new Enum("TEXT", 1);
-        b = r1;
-        c = new rta[]{r0, r1};
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.ArrayList;
+public final class rta implements Runnable {
+    public final byte a;
+    public final ArrayList b;
+    public final jm9 c;
+    public final ShortcutInfoCompatSaverImpl d;
+
+    public rta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, jm9 jm9Var, byte b) {
+        this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = jm9Var;
     }
 
-    public static rta valueOf(String str) {
-        return (rta) Enum.valueOf(rta.class, str);
-    }
-
-    public static rta[] values() {
-        return (rta[]) c.clone();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rta.run():void");
     }
 }

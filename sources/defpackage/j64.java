@@ -1,20 +1,4 @@
 package defpackage;
-
-import java.util.regex.Pattern;
-public final class j64 extends iv5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-
-    @Override
-    public final uo6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(pn5.a(a));
-        }
-        return null;
-    }
-
-    @Override
-    public final char c() {
-        return '&';
-    }
+public interface j64 {
+    void a(Object obj, Object obj2);
 }

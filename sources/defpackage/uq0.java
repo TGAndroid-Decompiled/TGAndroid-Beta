@@ -21,23 +21,23 @@ public final class uq0 {
     public long j;
     public boolean k;
     public boolean l;
-    public final Runnable m = new tz(this, (byte) 23);
+    public final Runnable m = new uz(this, (byte) 23);
     public final vq0 n;
 
     public uq0(vq0 vq0Var, String str, String str2) {
-        String y;
+        String x;
         this.n = vq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = li7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
+        TLRPC.User X1 = ij7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(rjc.r(X1));
+        request.setTitle(klc.r(X1));
         if (TextUtils.isEmpty(str2)) {
-            y = "Downloading file...";
+            x = "Downloading file...";
         } else {
-            y = ah4.y("Downloading ", str2, "...");
+            x = go4.x("Downloading ", str2, "...");
         }
-        request.setDescription(y);
+        request.setDescription(x);
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(vq0Var.d.enqueue(request));

@@ -1,77 +1,83 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
-public final class zf5 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+public abstract class zf5 extends FrameLayout {
+    public int a;
+    public ai5 b;
+    public tg5 c;
+    public af2 d;
+    public boolean e;
+    public final boolean f;
 
-    public zf5(ttb ttbVar, d97 d97Var, td2 td2Var, ws1 ws1Var, hw1 hw1Var) {
-        this.f = ttbVar;
-        this.b = d97Var;
-        this.c = td2Var;
-        this.d = ws1Var;
-        this.e = hw1Var;
+    public zf5(Context context, boolean z) {
+        super(context);
+        this.f = z;
+    }
+
+    public float getItemHeight() {
+        int measuredHeight;
+        ai5 ai5Var = this.b;
+        if (ai5Var != null) {
+            measuredHeight = ai5Var.F();
+        } else {
+            measuredHeight = getMeasuredHeight();
+        }
+        return measuredHeight;
+    }
+
+    public af2 getParticipant() {
+        return this.d;
+    }
+
+    public tg5 getRenderer() {
+        return this.c;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                jd jdVar = (jd) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                dg5 dg5Var = (dg5) view;
-                if (dg5Var.getParent() != null) {
-                    dg5Var.setVisibility(8);
-                    jdVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(dg5Var);
-                    windowManager.removeView(jdVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((j91) obj2);
-                    return;
-                }
-                return;
-            default:
-                ttb ttbVar = (ttb) obj2;
-                ttbVar.E.e();
-                d97 d97Var = (d97) view;
-                d97Var.a.remove(ttbVar);
-                d97Var.a();
-                d97Var.c.invalidate();
-                td2 td2Var = (td2) viewGroup;
-                td2Var.setEnterTransitionInProgress(false);
-                td2Var.getTransitionParams().E0.set(td2Var.getBackgroundDrawableLeft(), td2Var.getBackgroundDrawableTop(), td2Var.getBackgroundDrawableRight(), td2Var.getBackgroundDrawableBottom());
-                ws1 ws1Var = (ws1) frameLayout;
-                ws1Var.setTextTransitionIsRunning(false);
-                ws1Var.getEditField().setAlpha(1.0f);
-                hw1 hw1Var = (hw1) obj;
-                ((ef2[]) hw1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((ef2[]) hw1Var.c0.b)[0].d.setAlpha(1.0f);
-                an.release((View) null, ttbVar.I);
-                return;
-        }
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
     }
 
-    public zf5(dg5 dg5Var, jd jdVar, FrameLayout frameLayout, WindowManager windowManager, j91 j91Var) {
-        this.b = dg5Var;
-        this.c = jdVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = j91Var;
+    @Override
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int i3;
+        float f2;
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
+            return;
+        }
+        if (sf5.q5) {
+            f = 3.0f;
+        } else {
+            f = 2.0f;
+        }
+        int M = bm.q.x - (bm.M(14.0f) << 1);
+        if (sf5.q5) {
+            i3 = -bm.M(90.0f);
+        } else {
+            i3 = 0;
+        }
+        float f3 = M + i3;
+        if (sf5.r5) {
+            f2 = f3 / 2.0f;
+        } else {
+            f2 = f3 / f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + bm.M(4.0f)), 1073741824));
+    }
+
+    public void setRenderer(tg5 tg5Var) {
+        this.c = tg5Var;
     }
 }

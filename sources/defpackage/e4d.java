@@ -1,43 +1,69 @@
 package defpackage;
-public final class e4d implements Runnable {
-    public final byte a = 1;
-    public final g4d b;
-    public final f4d c;
-    public final u3d d;
 
-    public e4d(g4d g4dVar, u3d u3dVar, f4d f4dVar) {
-        this.b = g4dVar;
-        this.d = u3dVar;
-        this.c = f4dVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class e4d extends EditTextBoldCursor {
+    public final gn N1;
+    public final gn O1;
+    public float P1;
+    public float Q1;
+    public final i4d R1;
+
+    public e4d(i4d i4dVar, Context context) {
+        super(context);
+        this.R1 = i4dVar;
+        this.N1 = new gn(180L, this, f73.h);
+        this.O1 = new gn(320L, this, i4d.T);
+        this.P1 = 1.0f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u3d u3dVar = this.d;
-        f4d f4dVar = this.c;
-        g4d g4dVar = this.b;
-        switch (b) {
-            case 0:
-                if (u3dVar != null) {
-                    g4dVar.a(f4dVar, u3dVar);
-                    return;
-                } else if (f4dVar.e != null) {
-                    g4dVar.c(f4dVar);
-                    return;
-                } else {
-                    g4dVar.e(f4dVar);
-                    return;
-                }
-            default:
-                g4dVar.a(f4dVar, u3dVar);
-                return;
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(bm.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+        }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4d.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
         }
     }
 
-    public e4d(g4d g4dVar, f4d f4dVar, u3d u3dVar) {
-        this.b = g4dVar;
-        this.c = f4dVar;
-        this.d = u3dVar;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            if (length() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O1.a(z);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

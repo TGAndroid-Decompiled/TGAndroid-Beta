@@ -22,11 +22,11 @@ public final class sy1 implements ViewTreeObserver.OnPreDrawListener {
         switch (b) {
             case 0:
                 chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new jp1(dialog, (byte) 14), 100L);
+                chatActivityEnterView.q0.postDelayed(new hp1(dialog, (byte) 14), 100L);
                 return true;
             default:
                 chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new jp1(dialog, (byte) 14), 100L);
+                chatActivityEnterView.q0.postDelayed(new hp1(dialog, (byte) 14), 100L);
                 return true;
         }
     }

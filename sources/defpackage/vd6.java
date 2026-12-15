@@ -1,25 +1,19 @@
 package defpackage;
 public final class vd6 {
-    public final Object a;
-    public w41 b = new w41();
-    public boolean c;
-    public boolean d;
-
-    public vd6(Object obj) {
-        this.a = obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static vx5 a(long j, Object obj) {
+        int i;
+        vx5 vx5Var = (vx5) ckc.h(j, obj);
+        if (!((t3) vx5Var).a) {
+            int size = vx5Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            r59 j2 = ((r59) vx5Var).j(i);
+            ckc.o(j, obj, j2);
+            return j2;
         }
-        if (obj != null && vd6.class == obj.getClass()) {
-            return this.a.equals(((vd6) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        return vx5Var;
     }
 }

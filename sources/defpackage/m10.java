@@ -10,12 +10,12 @@ public final class m10 implements AudioManager.OnAudioFocusChangeListener {
     public m10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
         this.b = onAudioFocusChangeListener;
         Looper looper = handler.getLooper();
-        String str = nkc.a;
+        String str = gmc.a;
         this.a = new Handler(looper, null);
     }
 
     @Override
     public final void onAudioFocusChange(int i) {
-        nkc.X(this.a, new ae(this, i, (byte) 4));
+        gmc.X(this.a, new be(this, i, (byte) 4));
     }
 }

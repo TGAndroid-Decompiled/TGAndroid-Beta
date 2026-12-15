@@ -1,20 +1,20 @@
 package defpackage;
 public interface jm0 {
-    int F0();
-
-    int F1();
-
-    float H0();
+    int A0();
 
     float J0();
 
-    int U();
+    float K0();
 
-    int b2();
+    int K1();
 
-    float r1();
+    int M();
 
-    int s1();
+    float c1();
 
-    int t0();
+    int g1();
+
+    int h1();
+
+    int j0();
 }

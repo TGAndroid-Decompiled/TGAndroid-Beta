@@ -1,86 +1,50 @@
 package defpackage;
 
-import java.util.List;
-public final class iu8 implements gga {
-    public final String a;
-    public final hu8 b;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class iu8 extends zf9 {
+    public final Context c;
+    public final ju8 d;
 
-    public iu8(String str, hu8 hu8Var) {
-        hu8Var.getClass();
-        this.a = str;
-        this.b = hu8Var;
+    public iu8(ju8 ju8Var, Context context) {
+        this.d = ju8Var;
+        this.c = context;
     }
 
     @Override
-    public final String a() {
-        return this.a;
+    public final boolean D(bh9 bh9Var) {
+        return !((lu8) this.d.n.d.get(bh9Var.b())).a.current;
     }
 
     @Override
-    public final boolean c() {
-        return false;
+    public final int b() {
+        return this.d.n.d.size();
     }
 
     @Override
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override
-    public final s7f e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof iu8) {
-                iu8 iu8Var = (iu8) obj;
-                if (this.a.equals(iu8Var.a) && fx5.a(this.b, iu8Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void t(bh9 bh9Var, int i) {
+        boolean z;
+        xu8 xu8Var = (xu8) bh9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        lu8 lu8Var = (lu8) premiumPreviewFragment.d.get(i);
+        boolean z2 = true;
+        if (i != b() - 1) {
+            z = true;
+        } else {
+            z = false;
         }
-        return true;
+        xu8Var.a(lu8Var, z);
+        if (premiumPreviewFragment.e != i) {
+            z2 = false;
+        }
+        xu8Var.c(z2, false);
     }
 
     @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return h54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override
-    public final gga i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        hu8 hu8Var = new hu8(this, this.c);
+        hu8Var.setCirclePaintProvider(new me8(this, hu8Var, (byte) 10));
+        return new bh9(hu8Var);
     }
 }

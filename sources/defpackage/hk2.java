@@ -1,22 +1,50 @@
 package defpackage;
+
+import android.os.Parcel;
+import android.os.RemoteException;
 public final class hk2 {
-    public static final hk2 a;
-    public static final hk2[] b;
-    hk2 EF0;
+    public final obf a;
 
-    static {
-        Enum r0 = new Enum("NONE", 0);
-        Enum r1 = new Enum("ALL_JSON_OBJECTS", 1);
-        ?? r3 = new Enum("POLYMORPHIC", 2);
-        a = r3;
-        b = new hk2[]{r0, r1, r3};
+    public hk2(obf obfVar) {
+        z6f.h(obfVar);
+        this.a = obfVar;
     }
 
-    public static hk2 valueOf(String str) {
-        return (hk2) Enum.valueOf(hk2.class, str);
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof hk2)) {
+            return false;
+        }
+        try {
+            obf obfVar = this.a;
+            obf obfVar2 = ((hk2) obj).a;
+            u1f u1fVar = (u1f) obfVar;
+            Parcel R = u1fVar.R();
+            zvd.c(R, obfVar2);
+            Parcel Q = u1fVar.Q(R, 17);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return false;
+        }
     }
 
-    public static hk2[] values() {
-        return (hk2[]) b.clone();
+    public final int hashCode() {
+        try {
+            u1f u1fVar = (u1f) this.a;
+            Parcel Q = u1fVar.Q(u1fVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return 0;
+        }
     }
 }

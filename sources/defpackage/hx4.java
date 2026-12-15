@@ -1,47 +1,111 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.List;
-public final class hx4 extends View {
-    public int a;
-    public final kx4 b;
+import org.telegram.tgnet.TLRPC;
+public final class hx4 extends LinearLayout {
+    public final o61 a;
+    public final o61 b;
+    public final o61 c;
+    public final long d;
 
-    public hx4(kx4 kx4Var, Context context) {
+    public hx4(Context context, int i) {
         super(context);
-        this.b = kx4Var;
+        int i2;
+        TLRPC.TL_emojiList a = zc0.a(i);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new ab9(2131624320, bm.M(110.0f), bm.M(110.0f)));
+        if (!bm.R1()) {
+            addView(mf0Var, x2f.r(110, 110, 49));
+        }
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        xyb.X(textView, vxb.A6, null);
+        textView.setGravity(1);
+        textView.setText(fi6.M0(2131750434, null));
+        textView.setTypeface(bm.o());
+        addView(textView, x2f.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        xyb.X(textView2, vxb.W6, null);
+        textView2.setGravity(1);
+        if (wkc.h(i).p()) {
+            i2 = 2131750429;
+        } else {
+            i2 = 2131750430;
+        }
+        textView2.setText(fi6.M0(i2, null));
+        textView2.setMaxWidth(bm.M(260.0f));
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, x2f.t(-2, -2, 49, 0, 0, 0, 14));
+        o61 o61Var = new o61(null, context, true);
+        this.a = o61Var;
+        o61Var.f();
+        o61Var.i(fi6.M0(2131750433, null), false, true);
+        addView(o61Var, x2f.r(-2, 44, 49));
+        o61 o61Var2 = new o61(null, context, false);
+        this.b = o61Var2;
+        o61Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new ip2(2131232503, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) fi6.M0(2131750431, null));
+        o61Var2.i(spannableStringBuilder, false, true);
+        addView(o61Var2, x2f.t(-2, 44, 49, 0, 8, 0, 0));
+        o61 o61Var3 = new o61(null, context, false);
+        this.c = o61Var3;
+        o61Var3.f();
+        o61Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new bn(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
+        } else {
+            this.d = 0L;
+        }
+        spannableStringBuilder2.append((CharSequence) fi6.M0(2131743355, null));
+        o61Var3.i(spannableStringBuilder2, false, true);
+        addView(o61Var3, x2f.t(-2, 44, 49, 0, 1, 0, 0));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        kx4 kx4Var = this.b;
-        js0 js0Var = kx4Var.e;
-        ArrayList arrayList = kx4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i5 = this.a;
-        if (i5 == -1) {
-            if (kx4Var.f0 == kx4.m0) {
-                i3 = arrayList.size();
-            } else {
-                List list = kx4Var.g0;
-                if (list != null) {
-                    int size2 = list.size() + (kx4Var.d0 ? 1 : 0);
-                    if (kx4Var.e0) {
-                        i4 = arrayList.size();
-                    } else {
-                        i4 = 0;
-                    }
-                    i3 = i4 + size2;
-                } else {
-                    i3 = 0;
-                }
-            }
-            setMeasuredDimension(size, Math.max(0, (am.q.y - am.M(62.0f)) - (((int) (((int) (size / js0Var.J)) * kx4Var.P)) * ((int) Math.ceil(i3 / js0Var.J)))));
-            return;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), 1073741824);
+        o61 o61Var = this.a;
+        o61Var.setUseWrapContent(true);
+        o61 o61Var2 = this.b;
+        o61Var2.setUseWrapContent(true);
+        o61 o61Var3 = this.c;
+        o61Var3.setUseWrapContent(true);
+        o61Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var.setUseWrapContent(false);
+        o61Var2.setUseWrapContent(false);
+        o61Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(o61Var.getMeasuredWidth(), o61Var2.getMeasuredWidth()), o61Var3.getMeasuredWidth());
+        o61Var.getLayoutParams().width = bm.M(80.0f) + max;
+        o61Var2.getLayoutParams().width = bm.M(80.0f) + max;
+        o61Var3.getLayoutParams().width = bm.M(80.0f) + max;
+        super.onMeasure(i, i2);
+    }
+
+    public void setUseAnEmojiVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
         }
-        setMeasuredDimension(size, i5);
+        this.c.setVisibility(i);
     }
 }

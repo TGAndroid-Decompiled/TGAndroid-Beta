@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class u0e {
-    public static final int a;
+public final class u0e implements cz7 {
+    public static final u0e a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

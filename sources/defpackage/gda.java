@@ -1,35 +1,9 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class gda implements Runnable {
-    public final byte a;
-    public final ifa b;
-    public final long c;
-    public final ArrayList d;
-
-    public gda(ifa ifaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ifaVar;
-        this.c = j;
-        this.d = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        ifa ifaVar = this.b;
-        switch (b) {
-            case 0:
-                ifaVar.getMessagesController().t3(arrayList, j);
-                return;
-            case 1:
-                ifaVar.getMessagesController().t3(arrayList, j);
-                return;
-            default:
-                ifaVar.getMessagesController().t3(arrayList, j);
-                return;
-        }
-    }
+public abstract class gda {
+    public static final int a = paf.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
+    public static final vk9 b = new vk9("PERMIT", (byte) 1);
+    public static final vk9 c = new vk9("TAKEN", (byte) 1);
+    public static final vk9 d = new vk9("BROKEN", (byte) 1);
+    public static final vk9 e = new vk9("CANCELLED", (byte) 1);
+    public static final int f = paf.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
 }

@@ -1,41 +1,55 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
-public final class hd7 implements Runnable {
-    public final byte a;
-    public final li7 b;
-    public final TL_update.TL_updatePeerBlocked c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class hd7 extends LinearLayout {
+    public static final int d = 0;
+    public final TextView[] a;
+    public final TextView[] b;
+    public final id7 c;
 
-    public hd7(li7 li7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
-        this.a = b;
-        this.b = li7Var;
-        this.c = tL_updatePeerBlocked;
+    public hd7(id7 id7Var, Context context) {
+        super(context);
+        float f;
+        this.c = id7Var;
+        this.a = new TextView[4];
+        this.b = new TextView[4];
+        setOrientation(1);
+        setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(16.0f));
+        for (int i = 0; i < 2; i++) {
+            LinearLayout i2 = ms9.i(context, 0);
+            for (int i3 = 0; i3 < 2; i3++) {
+                LinearLayout i4 = ms9.i(context, 1);
+                LinearLayout i5 = ms9.i(context, 0);
+                int i6 = (i << 1) + i3;
+                this.a[i6] = new TextView(context);
+                this.b[i6] = new TextView(context);
+                this.a[i6].setTypeface(bm.o());
+                this.a[i6].setTextSize(1, 17.0f);
+                this.b[i6].setTextSize(1, 13.0f);
+                this.b[i6].setGravity(3);
+                i5.addView(this.a[i6]);
+                i4.addView(i5);
+                i4.addView(this.b[i6]);
+                i2.addView(i4, x2f.l(1.0f, -1, -2));
+            }
+            if (i == 0) {
+                f = 16.0f;
+            } else {
+                f = 0.0f;
+            }
+            addView(i2, x2f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        li7 li7Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new hd7(li7Var, tL_updatePeerBlocked, (byte) 1));
-                return;
-            default:
-                long C1 = ca7.C1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = li7Var.z0;
-                if (z) {
-                    if (longSparseIntArray.indexOfKey(C1) < 0) {
-                        longSparseIntArray.put(C1, 1);
-                    }
-                } else {
-                    longSparseIntArray.delete(C1);
-                }
-                li7Var.getNotificationCenter().k(46, new Object[0]);
-                li7Var.O1().m0(C1, tL_updatePeerBlocked.blocked_my_stories_from, false);
-                return;
+    public final void a() {
+        for (int i = 0; i < 4; i++) {
+            TextView textView = this.a[i];
+            int i2 = vxb.A6;
+            id7 id7Var = this.c;
+            textView.setTextColor(vxb.u0(i2, id7Var.getResourceProvider()));
+            this.b[i].setTextColor(vxb.u0(vxb.t6, id7Var.getResourceProvider()));
         }
     }
 }

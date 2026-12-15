@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class vyc extends tzc {
-    public final hzc m0;
+import java.util.Arrays;
+public final class vyc implements xo {
+    public final byte a;
 
-    public vyc(hzc hzcVar, Context context) {
-        super(context);
-        this.m0 = hzcVar;
+    public vyc(l10 l10Var) {
+        this.a = l10Var.a;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        hzc hzcVar = this.m0;
-        if (hzcVar.r > 0 && getMeasuredHeight() > hzcVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, hzcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public final boolean equals(Object obj) {
+        if ((obj instanceof vyc) && x5f.a(Integer.valueOf(this.a), Integer.valueOf(((vyc) obj).a)) && x5f.a(1, 1) && x5f.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (x5f.a(bool, bool)) {
+                return true;
+            }
+            return false;
         }
+        return false;
     }
 
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        hzc hzcVar = this.m0;
-        hzcVar.d1(hzcVar.F0);
-        hzcVar.e1(fArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

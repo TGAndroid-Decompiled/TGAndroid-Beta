@@ -1,24 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class j7c extends yy5 {
-    public final long q2;
-    public final l7c r2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class j7c extends x1 {
+    public static final Parcelable.Creator<j7c> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
 
-    public j7c(l7c l7cVar, Context context, int i, vn6 vn6Var, long j, e eVar, long j2) {
-        super(context, i, vn6Var, j, eVar, null);
-        this.r2 = l7cVar;
-        this.q2 = j2;
+    public j7c(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        boolean z;
+        this.c = parcel.readInt();
+        if (parcel.readInt() != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
     }
 
     @Override
-    public final boolean H0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        if (M0 != null && ve2.y(3, M0)) {
-            return true;
-        }
-        return false;
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

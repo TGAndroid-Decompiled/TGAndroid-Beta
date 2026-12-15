@@ -1,230 +1,318 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.io.IOException;
+import android.media.ResourceBusyException;
+import android.media.UnsupportedSchemeException;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class sd3 implements fg6 {
-    public final Uri a;
-    public final HashSet b;
-    public final x27 c;
-    public final o93 d;
-    public rm5 e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public IOException w;
-    public boolean x;
-    public final ud3 y;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+public final class sd3 implements mu3 {
+    public final Set E;
+    public int F;
+    public z84 G;
+    public od3 H;
+    public od3 I;
+    public Looper J;
+    public Handler K;
+    public byte[] L;
+    public zo8 M;
+    public volatile d1 N;
+    public final UUID a;
+    public final im4 b;
+    public final tl4 c;
+    public final HashMap d;
+    public final boolean e;
+    public final int[] f;
+    public final boolean h;
+    public final vj2 n;
+    public final ohf r;
+    public final pv2 s;
+    public final int w;
+    public final ArrayList x;
+    public final Set y;
 
-    public sd3(ud3 ud3Var, Uri uri, String str) {
-        this.y = ud3Var;
-        this.a = uri;
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        hashSet.add(str);
-        this.c = new x27("DefaultHlsPlaylistTracker:MediaPlaylist");
-        this.d = ((m93) ud3Var.a.a).createDataSource();
+    public sd3(UUID uuid, tl4 tl4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, ohf ohfVar) {
+        uuid.getClass();
+        a7f.e("Use C.CLEARKEY_UUID instead", !a71.c.equals(uuid));
+        this.a = uuid;
+        this.b = mv4.d;
+        this.c = tl4Var;
+        this.d = hashMap;
+        this.e = z;
+        this.f = iArr;
+        this.h = z2;
+        this.r = ohfVar;
+        this.n = new vj2((byte) 20);
+        this.s = new pv2(this);
+        this.x = new ArrayList();
+        this.y = Collections.newSetFromMap(new IdentityHashMap());
+        this.E = Collections.newSetFromMap(new IdentityHashMap());
+        this.w = 300000;
+    }
+
+    public static boolean d(od3 od3Var) {
+        od3Var.p();
+        if (od3Var.p == 1) {
+            fu3 g = od3Var.g();
+            g.getClass();
+            Throwable cause = g.getCause();
+            if ((cause instanceof ResourceBusyException) || kue.c(cause)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static ArrayList h(eu3 eu3Var, UUID uuid, boolean z) {
+        ArrayList arrayList = new ArrayList(eu3Var.d);
+        for (int i = 0; i < eu3Var.d; i++) {
+            du3 du3Var = eu3Var.a[i];
+            if ((du3Var.a(uuid) || (a71.d.equals(uuid) && du3Var.a(a71.c))) && (du3Var.e != null || z)) {
+                arrayList.add(du3Var);
+            }
+        }
+        return arrayList;
     }
 
     @Override
-    public final void J0(ig6 ig6Var, long j, long j2, int i) {
-        t58 t58Var = (t58) ig6Var;
-        cg6 cg6Var = new cg6(t58Var.a, t58Var.b, j);
-        if (i != 0) {
-            hab habVar = t58Var.d;
-            cg6Var.d = habVar.c;
-            cg6Var.e = habVar.d;
-            cg6Var.f = j2;
-            cg6Var.g = habVar.b;
-        }
-        this.y.f.u(new dg6(cg6Var), t58Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
-    }
-
-    public final Uri a() {
-        String str;
-        rm5 rm5Var = this.e;
-        Uri uri = this.a;
-        if (rm5Var != null) {
-            qm5 qm5Var = rm5Var.v;
-            if (qm5Var.a != -9223372036854775807L || qm5Var.e) {
-                Uri.Builder buildUpon = uri.buildUpon();
-                rm5 rm5Var2 = this.e;
-                if (rm5Var2.v.e) {
-                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(rm5Var2.k + rm5Var2.r.size()));
-                    rm5 rm5Var3 = this.e;
-                    if (rm5Var3.n != -9223372036854775807L) {
-                        bu5 bu5Var = rm5Var3.s;
-                        int size = bu5Var.size();
-                        if (!bu5Var.isEmpty() && ((mm5) eze.b(bu5Var)).y) {
-                            size--;
+    public final void a() {
+        z84 iufVar;
+        j(true);
+        int i = this.F;
+        this.F = i + 1;
+        if (i == 0) {
+            int i2 = 0;
+            if (this.G == null) {
+                UUID uuid = this.a;
+                this.b.getClass();
+                try {
+                    try {
+                        try {
+                            iufVar = new mv4(uuid);
+                        } catch (Exception e) {
+                            throw new Exception(e);
                         }
-                        buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
+                    } catch (UnsupportedSchemeException e2) {
+                        throw new Exception(e2);
                     }
+                } catch (fkc unused) {
+                    zpd.c("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
+                    iufVar = new iuf((byte) 18);
                 }
-                qm5 qm5Var2 = this.e.v;
-                if (qm5Var2.a != -9223372036854775807L) {
-                    if (qm5Var2.b) {
-                        str = "v2";
+                this.G = iufVar;
+                iufVar.k(new pd3(this, (byte) 0));
+            } else if (this.w == -9223372036854775807L) {
+            } else {
+                while (true) {
+                    ArrayList arrayList = this.x;
+                    if (i2 < arrayList.size()) {
+                        ((od3) arrayList.get(i2)).d(null);
+                        i2++;
                     } else {
-                        str = "YES";
+                        return;
                     }
-                    buildUpon.appendQueryParameter("_HLS_skip", str);
                 }
-                return buildUpon.build();
             }
         }
-        return uri;
     }
 
-    public final void b(Uri uri) {
-        ud3 ud3Var = this.y;
-        s58 h = ud3Var.b.h(ud3Var.w, this.e);
-        Map map = Collections.EMPTY_MAP;
-        g5f.l(uri, "The uri must be set.");
-        mga mgaVar = new mga(this.d, new u93(uri, 1, null, map, 0L, -1L, null, 1), h);
-        gm5 gm5Var = ud3Var.y;
-        String str = null;
-        if (gm5Var != null && gm5Var.k) {
-            td3 td3Var = (td3) ud3Var.d.get(this.a);
-            HashSet hashSet = this.b;
-            if (td3Var != null) {
-                String str2 = td3Var.a.d;
-                if (hashSet.contains(str2)) {
-                    str = str2;
-                }
-            }
-            str = (String) eze.a(hashSet, null);
-        }
-        mgaVar.b = str;
-        t58 t58Var = new t58(mgaVar);
-        this.c.v0(t58Var, this, ud3Var.c.v3(t58Var.c));
-    }
-
-    public final void c(Uri uri) {
-        this.r = 0L;
-        if (!this.s) {
-            x27 x27Var = this.c;
-            if (!x27Var.Y() && !x27Var.U()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                long j = this.n;
-                if (elapsedRealtime < j) {
-                    this.s = true;
-                    this.y.n.postDelayed(new gx2(this, uri, (byte) 27), j - elapsedRealtime);
-                    return;
-                }
-                b(uri);
-            }
-        }
+    public final defpackage.gu3 b(android.os.Looper r7, defpackage.ju3 r8, defpackage.fs4 r9, boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sd3.b(android.os.Looper, ju3, fs4, boolean):gu3");
     }
 
     @Override
-    public final gg6 c2(ig6 ig6Var, long j, long j2, IOException iOException, int i) {
+    public final gu3 c(ju3 ju3Var, fs4 fs4Var) {
+        boolean z = false;
+        j(false);
+        if (this.F > 0) {
+            z = true;
+        }
+        a7f.p(z);
+        this.J.getClass();
+        return b(this.J, ju3Var, fs4Var, true);
+    }
+
+    @Override
+    public final lu3 e(ju3 ju3Var, fs4 fs4Var) {
         boolean z;
-        int i2;
-        gg6 gg6Var;
-        t58 t58Var = (t58) ig6Var;
-        gg6 gg6Var2 = x27.y;
-        long j3 = t58Var.a;
-        byte b = t58Var.c;
-        cg6 cg6Var = new cg6(j3, t58Var.b, j);
-        hab habVar = t58Var.d;
-        cg6Var.d = habVar.c;
-        cg6Var.e = habVar.d;
-        cg6Var.f = j2;
-        cg6Var.g = habVar.b;
-        dg6 dg6Var = new dg6(cg6Var);
-        if (habVar.c.getQueryParameter("_HLS_msn") != null) {
+        if (this.F > 0) {
             z = true;
         } else {
             z = false;
         }
-        boolean z2 = iOException instanceof xm5;
-        Uri uri = this.a;
-        ud3 ud3Var = this.y;
-        if (z || z2) {
-            if (iOException instanceof zn5) {
-                i2 = ((zn5) iOException).c;
-            } else {
-                i2 = Integer.MAX_VALUE;
-            }
-            if (z2 || i2 == 400 || i2 == 503) {
-                this.n = SystemClock.elapsedRealtime();
-                c(uri);
-                jq jqVar = ud3Var.f;
-                String str = nkc.a;
-                jqVar.s(dg6Var, b, iOException, true);
-                return gg6Var2;
-            }
-        }
-        pd pdVar = new pd(iOException, i, (byte) 8);
-        Iterator it = ud3Var.e.iterator();
-        boolean z3 = false;
-        while (it.hasNext()) {
-            z3 |= !((an5) it.next()).b(uri, pdVar, false);
-        }
-        wff wffVar = ud3Var.c;
-        if (z3) {
-            wffVar.getClass();
-            long w3 = wff.w3(pdVar);
-            if (w3 != -9223372036854775807L) {
-                gg6Var = new gg6(0, w3);
-            } else {
-                gg6Var = x27.E;
-            }
-            gg6Var2 = gg6Var;
-        }
-        boolean a = gg6Var2.a();
-        ud3Var.f.s(dg6Var, b, iOException, !a);
-        if (!a) {
-            wffVar.getClass();
-        }
-        return gg6Var2;
+        a7f.p(z);
+        this.J.getClass();
+        rd3 rd3Var = new rd3(this, ju3Var);
+        Handler handler = this.K;
+        handler.getClass();
+        handler.post(new ty2(rd3Var, fs4Var, (byte) 24));
+        return rd3Var;
     }
 
-    public final void d(defpackage.rm5 r74, defpackage.dg6 r75) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sd3.d(rm5, dg6):void");
+    public final od3 f(List list, boolean z, ju3 ju3Var) {
+        this.G.getClass();
+        z84 z84Var = this.G;
+        byte[] bArr = this.L;
+        Looper looper = this.J;
+        looper.getClass();
+        zo8 zo8Var = this.M;
+        zo8Var.getClass();
+        od3 od3Var = new od3(this.a, z84Var, this.n, this.s, list, this.h | z, z, bArr, this.d, this.c, looper, this.r, zo8Var);
+        od3Var.d(ju3Var);
+        if (this.w != -9223372036854775807L) {
+            od3Var.d(null);
+        }
+        return od3Var;
+    }
+
+    public final od3 g(List list, boolean z, ju3 ju3Var, boolean z2) {
+        od3 f = f(list, z, ju3Var);
+        boolean d = d(f);
+        int i = this.w;
+        Set set = this.E;
+        if (d && !set.isEmpty()) {
+            ujc n = iv5.q(set).n();
+            while (n.hasNext()) {
+                ((gu3) n.next()).c(null);
+            }
+            f.c(ju3Var);
+            if (i != -9223372036854775807L) {
+                f.c(null);
+            }
+            f = f(list, z, ju3Var);
+        }
+        if (d(f) && z2) {
+            Set set2 = this.y;
+            if (!set2.isEmpty()) {
+                ujc n2 = iv5.q(set2).n();
+                while (n2.hasNext()) {
+                    ((rd3) n2.next()).release();
+                }
+                if (!set.isEmpty()) {
+                    ujc n3 = iv5.q(set).n();
+                    while (n3.hasNext()) {
+                        ((gu3) n3.next()).c(null);
+                    }
+                }
+                f.c(ju3Var);
+                if (i != -9223372036854775807L) {
+                    f.c(null);
+                }
+                return f(list, z, ju3Var);
+            }
+        }
+        return f;
+    }
+
+    public final void i() {
+        if (this.G != null && this.F == 0 && this.x.isEmpty() && this.y.isEmpty()) {
+            z84 z84Var = this.G;
+            z84Var.getClass();
+            z84Var.release();
+            this.G = null;
+        }
+    }
+
+    public final void j(boolean z) {
+        if (z && this.J == null) {
+            zpd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
+            return;
+        }
+        Thread currentThread = Thread.currentThread();
+        Looper looper = this.J;
+        looper.getClass();
+        if (currentThread != looper.getThread()) {
+            zpd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.J.getThread().getName(), new IllegalStateException());
+        }
     }
 
     @Override
-    public final void e0(ig6 ig6Var, long j, long j2) {
-        t58 t58Var = (t58) ig6Var;
-        wm5 wm5Var = (wm5) t58Var.f;
-        cg6 cg6Var = new cg6(t58Var.a, t58Var.b, j);
-        hab habVar = t58Var.d;
-        cg6Var.d = habVar.c;
-        cg6Var.e = habVar.d;
-        cg6Var.f = j2;
-        cg6Var.g = habVar.b;
-        dg6 dg6Var = new dg6(cg6Var);
-        if (wm5Var instanceof rm5) {
-            d((rm5) wm5Var, dg6Var);
-            this.y.f.p(dg6Var, 4);
-        } else {
-            r58 b = r58.b("Loaded playlist has unexpected type.", null);
-            this.w = b;
-            this.y.f.s(dg6Var, 4, b, true);
+    public final void n(Looper looper, zo8 zo8Var) {
+        boolean z;
+        synchronized (this) {
+            Looper looper2 = this.J;
+            if (looper2 == null) {
+                this.J = looper;
+                this.K = new Handler(looper);
+            } else {
+                if (looper2 == looper) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                a7f.p(z);
+                this.K.getClass();
+            }
         }
-        this.y.c.getClass();
+        this.M = zo8Var;
     }
 
     @Override
-    public final void h(ig6 ig6Var, long j, long j2, boolean z) {
-        t58 t58Var = (t58) ig6Var;
-        cg6 cg6Var = new cg6(t58Var.a, t58Var.b, j);
-        hab habVar = t58Var.d;
-        cg6Var.d = habVar.c;
-        cg6Var.e = habVar.d;
-        cg6Var.f = j2;
-        cg6Var.g = habVar.b;
-        dg6 dg6Var = new dg6(cg6Var);
-        ud3 ud3Var = this.y;
-        ud3Var.c.getClass();
-        ud3Var.f.o(dg6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    public final int o(fs4 fs4Var) {
+        j(false);
+        z84 z84Var = this.G;
+        z84Var.getClass();
+        int v = z84Var.v();
+        eu3 eu3Var = fs4Var.x;
+        if (eu3Var == null) {
+            int h = qm7.h(fs4Var.t);
+            int i = 0;
+            while (true) {
+                int[] iArr = this.f;
+                if (i < iArr.length) {
+                    if (iArr[i] == h) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i == -1) {
+                return 0;
+            }
+        } else if (this.L == null) {
+            UUID uuid = this.a;
+            if (h(eu3Var, uuid, true).isEmpty()) {
+                if (eu3Var.d == 1 && eu3Var.a[0].a(a71.c)) {
+                    zpd.f("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + uuid);
+                }
+                return 1;
+            }
+            String str = eu3Var.c;
+            if (str != null && !"cenc".equals(str) && (!"cbcs".equals(str) ? "cbc1".equals(str) || "cens".equals(str) : Build.VERSION.SDK_INT < 25)) {
+                return 1;
+            }
+        }
+        return v;
+    }
+
+    @Override
+    public final void release() {
+        j(true);
+        int i = this.F - 1;
+        this.F = i;
+        if (i != 0) {
+            return;
+        }
+        if (this.w != -9223372036854775807L) {
+            ArrayList arrayList = new ArrayList(this.x);
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                ((od3) arrayList.get(i2)).c(null);
+            }
+        }
+        ujc n = iv5.q(this.y).n();
+        while (n.hasNext()) {
+            ((rd3) n.next()).release();
+        }
+        i();
     }
 }

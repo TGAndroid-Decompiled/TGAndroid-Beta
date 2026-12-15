@@ -27,13 +27,13 @@ public final class y6 implements View.OnKeyListener {
                 t7Var.d.d(true);
                 return true;
             case 1:
-                hw1 hw1Var = (hw1) obj;
-                hw1Var.getClass();
+                gw1 gw1Var = (gw1) obj;
+                gw1Var.getClass();
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor.length() != 0) {
                     return false;
                 }
-                hw1Var.Ka();
+                gw1Var.Ga();
                 return true;
             case 2:
                 s82 s82Var = (s82) obj;
@@ -47,29 +47,29 @@ public final class y6 implements View.OnKeyListener {
                 }
                 return true;
             case 3:
-                mz3 mz3Var = (mz3) obj;
-                if (i != 82 || keyEvent.getRepeatCount() != 0 || keyEvent.getAction() != 1 || !mz3Var.isShowing()) {
+                a04 a04Var = (a04) obj;
+                if (i != 82 || keyEvent.getRepeatCount() != 0 || keyEvent.getAction() != 1 || !a04Var.isShowing()) {
                     return false;
                 }
-                mz3Var.dismiss();
+                a04Var.dismiss();
                 return true;
             case 4:
-                m88 m88Var = (m88) obj;
-                if (i != 67 || m88Var.Z[2].length() != 0) {
+                o98 o98Var = (o98) obj;
+                if (i != 67 || o98Var.Z[2].length() != 0) {
                     return false;
                 }
-                m88Var.Z[1].requestFocus();
-                EditTextBoldCursor editTextBoldCursor3 = m88Var.Z[1];
+                o98Var.Z[1].requestFocus();
+                EditTextBoldCursor editTextBoldCursor3 = o98Var.Z[1];
                 editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                m88Var.Z[1].dispatchKeyEvent(keyEvent);
+                o98Var.Z[1].dispatchKeyEvent(keyEvent);
                 return true;
             default:
-                kp8 kp8Var = (kp8) obj;
+                kq8 kq8Var = (kq8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor4.length() != 0) {
                     return false;
                 }
-                ImageView imageView2 = kp8Var.f;
+                ImageView imageView2 = kq8Var.f;
                 if (imageView2 != null) {
                     imageView2.callOnClick();
                 }

@@ -1,70 +1,170 @@
 package defpackage;
 
-import android.os.CountDownTimer;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Date;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ad9 extends CountDownTimer {
-    public final fd9 a;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ad9 extends rg9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final gd9 e;
 
-    public ad9(fd9 fd9Var) {
-        super(Long.MAX_VALUE, 1000L);
-        this.a = fd9Var;
+    public ad9(gd9 gd9Var) {
+        this.e = gd9Var;
+    }
+
+    public static ValueAnimator c(float f, float f2, fw2 fw2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
+        duration.addUpdateListener(new b29(fw2Var, (byte) 10));
+        duration.addListener(new w09(runnable, (byte) 5));
+        duration.start();
+        return duration;
     }
 
     @Override
-    public final void onTick(long j) {
-        fd9 fd9Var = this.a;
-        ye9 ye9Var = fd9Var.j1;
-        ArrayList arrayList = fd9Var.P1;
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
-            if (tL_myBoost.cooldown_until_date > 0) {
-                arrayList2.add(tL_myBoost);
-            }
-            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
-                tL_myBoost.cooldown_until_date = 0;
-            }
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        float f;
+        gd9 gd9Var = this.e;
+        wh2 wh2Var = gd9Var.a0;
+        boolean z2 = false;
+        if (wh2Var.K0() != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (!arrayList2.isEmpty()) {
-            for (int i2 = 0; i2 < ye9Var.getChildCount(); i2++) {
-                View childAt = ye9Var.getChildAt(i2);
-                if (childAt instanceof vaa) {
-                    vaa vaaVar = (vaa) childAt;
-                    if (arrayList2.contains(vaaVar.getBoost())) {
-                        kua kuaVar = vaaVar.e;
-                        ng0 ng0Var = vaaVar.d;
-                        int i3 = vaaVar.K.cooldown_until_date;
-                        if (i3 > 0) {
-                            vaaVar.setSubtitle(jh6.a0(null, null, 2131753581, vaa.f((i3 * 1000) - System.currentTimeMillis())));
-                            ng0Var.setAlpha(0.65f);
-                            kuaVar.setAlpha(0.65f);
-                            vaaVar.i(false, 0.3f);
-                        } else {
-                            vaaVar.setSubtitle(jh6.a0(null, null, 2131753648, jh6.D0().n0().format(new Date(vaaVar.K.expires * 1000))));
-                            if (ng0Var.getAlpha() < 1.0f) {
-                                ng0Var.animate().alpha(1.0f).start();
-                                kuaVar.animate().alpha(1.0f).start();
-                                vaaVar.i(true, 1.0f);
-                            } else {
-                                ng0Var.setAlpha(1.0f);
-                                kuaVar.setAlpha(1.0f);
-                                vaaVar.i(false, 1.0f);
-                            }
-                        }
+        float f2 = 0.0f;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float f3 = gd9Var.r;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.c = c(f3, f, new fw2(this) {
+                public final ad9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    ad9 ad9Var = this.b;
+                    Float f4 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            gd9 gd9Var2 = ad9Var.e;
+                            Paint paint = gd9Var2.h;
+                            float floatValue = f4.floatValue();
+                            gd9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            gd9Var2.invalidate();
+                            return;
+                        default:
+                            gd9 gd9Var3 = ad9Var.e;
+                            Paint paint2 = gd9Var3.n;
+                            float floatValue2 = f4.floatValue();
+                            gd9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            gd9Var3.invalidate();
+                            return;
                     }
                 }
-            }
-        }
-    }
+            }, new Runnable(this) {
+                public final ad9 b;
 
-    @Override
-    public final void onFinish() {
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    ad9 ad9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            ad9Var.c = null;
+                            return;
+                        default:
+                            ad9Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.a = z;
+        }
+        if (wh2Var.M0() != gd9Var.b0.b() - 1) {
+            z2 = true;
+        }
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            float f4 = gd9Var.s;
+            if (z2) {
+                f2 = 1.0f;
+            }
+            this.d = c(f4, f2, new fw2(this) {
+                public final ad9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    ad9 ad9Var = this.b;
+                    Float f42 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            gd9 gd9Var2 = ad9Var.e;
+                            Paint paint = gd9Var2.h;
+                            float floatValue = f42.floatValue();
+                            gd9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            gd9Var2.invalidate();
+                            return;
+                        default:
+                            gd9 gd9Var3 = ad9Var.e;
+                            Paint paint2 = gd9Var3.n;
+                            float floatValue2 = f42.floatValue();
+                            gd9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            gd9Var3.invalidate();
+                            return;
+                    }
+                }
+            }, new Runnable(this) {
+                public final ad9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    ad9 ad9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            ad9Var.c = null;
+                            return;
+                        default:
+                            ad9Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.b = z2;
+        }
     }
 }

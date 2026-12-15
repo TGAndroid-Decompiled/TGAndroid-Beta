@@ -1,17 +1,28 @@
 package defpackage;
-public final class yxd implements fy7 {
-    public static final yxd a = new Object();
+public final class yxd extends pmd {
+    public static final yxd n = new yxd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+    public yxd(Object obj, Object[] objArr, int i) {
+        super((byte) 3);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.yxd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxd.c(int, java.lang.Object[], kq):yxd");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

@@ -1,484 +1,88 @@
 package defpackage;
+public abstract class v9d {
+    public static final dp a;
+    public static final dp b;
+    public static final dp c;
+    public static final dp d;
+    public static final dp e;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import org.telegram.utils.twidget.p;
-import org.telegram.utils.twidget.z;
-public final class v9d {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public byte H;
-    public int I;
-    public float J;
-    public float K;
-    public int L;
-    public long M;
-    public float N;
-    public float O;
-    public float P;
-    public float Q;
-    public int R;
-    public final u9d a;
-    public final float b;
-    public final Handler c = new Handler(Looper.getMainLooper());
-    public final Paint d;
-    public final Matrix e;
-    public final float[] f;
-    public final float[] g;
-    private final Path h;
-    public final RectF i;
-    public final float[] j;
-    public final t9d k;
-    public final t9d l;
-    public final p m;
-    public final t9d n;
-    public z9d o;
-    public q9d p;
-    public boolean q;
-    public boolean r;
-    public long s;
-    public long t;
-    public float u;
-    public float v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-
-    public v9d(u9d u9dVar, float f) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = new Matrix();
-        this.f = new float[9];
-        this.g = new float[7];
-        this.h = new Path();
-        this.i = new RectF();
-        this.j = new float[8];
-        this.k = new Runnable(this) {
-            public final v9d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                q9d q9dVar;
-                byte b = r2;
-                v9d v9dVar = this.b;
-                switch (b) {
-                    case 0:
-                        v9dVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (v9dVar.w && v9dVar.x) {
-                            v9dVar.a(v9dVar.m.f(SystemClock.uptimeMillis()));
-                            v9dVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (v9dVar.o != null && (q9dVar = v9dVar.p) != null) {
-                            z9d d = q9dVar.d();
-                            z9d z9dVar = v9dVar.o;
-                            if (d == z9dVar) {
-                                z9dVar.a.f();
-                                v9dVar.a.i();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.l = new Runnable(this) {
-            public final v9d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                q9d q9dVar;
-                byte b = r2;
-                v9d v9dVar = this.b;
-                switch (b) {
-                    case 0:
-                        v9dVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (v9dVar.w && v9dVar.x) {
-                            v9dVar.a(v9dVar.m.f(SystemClock.uptimeMillis()));
-                            v9dVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (v9dVar.o != null && (q9dVar = v9dVar.p) != null) {
-                            z9d d = q9dVar.d();
-                            z9d z9dVar = v9dVar.o;
-                            if (d == z9dVar) {
-                                z9dVar.a.f();
-                                v9dVar.a.i();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.m = new Object();
-        this.n = new Runnable(this) {
-            public final v9d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                q9d q9dVar;
-                byte b = r2;
-                v9d v9dVar = this.b;
-                switch (b) {
-                    case 0:
-                        v9dVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (v9dVar.w && v9dVar.x) {
-                            v9dVar.a(v9dVar.m.f(SystemClock.uptimeMillis()));
-                            v9dVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (v9dVar.o != null && (q9dVar = v9dVar.p) != null) {
-                            z9d d = q9dVar.d();
-                            z9d z9dVar = v9dVar.o;
-                            if (d == z9dVar) {
-                                z9dVar.a.f();
-                                v9dVar.a.i();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.L = -1;
-        this.a = u9dVar;
-        this.b = f;
-        paint.setTextSize(f * 14.0f);
-        paint.setColor(-8355712);
+    static {
+        new dp("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
+        new dp("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
+        new dp("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
+        new dp("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
+        new dp("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
+        new dp("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
+        new dp("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
+        new dp("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
+        new dp("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
+        new dp("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
+        new dp("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
+        new dp("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
+        new dp("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
+        new dp("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
+        new dp("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
+        new dp("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
+        new dp("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
+        new dp("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
+        new dp("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
+        new dp("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
+        new dp("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
+        new dp("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
+        new dp("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
+        new dp("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
+        new dp("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
+        new dp("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
+        new dp("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
+        new dp("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
+        a = new dp("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
+        new dp("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
+        new dp("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
+        new dp("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
+        new dp("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
+        new dp("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
+        new dp("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
+        new dp("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
+        new dp("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
+        new dp("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
+        new z9b();
+        new z9b();
+        new z9b();
+        new dp("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
+        new t9d();
+        new dp("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
+        b = new dp("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
+        new dp("FORCE_DARK", "FORCE_DARK", (byte) 6);
+        new dp("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
+        c = new dp("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
+        d = new dp("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
+        new dp("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
+        new dp("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
+        new dp("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
+        new dp("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
+        new dp("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
+        new dp("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
+        new u9d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
+        new dp("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
+        new dp("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
+        new dp("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
+        new dp("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
+        new dp("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
+        new dp("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
+        new dp("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
+        new u9d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
+        new dp("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
+        new dp("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
+        new dp("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
+        new dp("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
+        new dp("SAVE_STATE", "SAVE_STATE", (byte) 2);
+        new dp("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
+        e = new dp("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
+        new dp("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
+        new dp("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
     }
 
-    public static int k(MotionEvent motionEvent) {
-        int i;
-        int i2;
-        int i3;
-        int metaState = motionEvent.getMetaState();
-        int i4 = 0;
-        if ((metaState & 2) != 0) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if ((metaState & 4096) != 0) {
-            i2 = 2;
-        } else {
-            i2 = 0;
-        }
-        int i5 = i | i2;
-        if ((65536 & metaState) != 0) {
-            i3 = 4;
-        } else {
-            i3 = 0;
-        }
-        int i6 = i5 | i3;
-        if ((metaState & 1) != 0) {
-            i4 = 8;
-        }
-        return i6 | i4;
-    }
-
-    public final void a(int i) {
-        if (i != -1) {
-            this.L = i;
-            if ((i & 32) != 0 && !this.A) {
-                this.A = true;
-                q9d q9dVar = this.p;
-                float f = this.P;
-                float f2 = this.Q;
-                boolean z = this.E;
-                int i2 = this.I;
-                byte b = this.H;
-                z zVar = q9dVar.e;
-                if (zVar != null) {
-                    zVar.i(3, f, f2, 0, true, z, i2, b);
-                }
-            }
-            int i3 = i & 3;
-            u9d u9dVar = this.a;
-            if (i3 == 2) {
-                h();
-                if (((i >> 6) & 7) == 1 && !this.D) {
-                    this.D = true;
-                    u9dVar.d();
-                }
-            } else if (i3 == 1 && o() && !this.C) {
-                if (this.B) {
-                    u9dVar.b(true);
-                } else {
-                    i();
-                }
-            }
-        }
-    }
-
-    public final void b(q9d q9dVar) {
-        if (this.p != q9dVar) {
-            r();
-            this.p = q9dVar;
-            if (q9dVar == null) {
-                return;
-            }
-            q9dVar.g = this;
-            q9dVar.l(this.q);
-        }
-    }
-
-    public final boolean c(android.graphics.Canvas r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9d.c(android.graphics.Canvas, int):boolean");
-    }
-
-    public final void d() {
-        if (!this.F) {
-            return;
-        }
-        this.F = false;
-        q9d q9dVar = this.p;
-        if (q9dVar != null && !this.r) {
-            float f = this.J;
-            float f2 = this.K;
-            z zVar = q9dVar.e;
-            if (zVar != null) {
-                long j = zVar.v;
-                if (!zVar.A && j != 0) {
-                    zVar.c.e(j, 1, f, f2, 0);
-                }
-            }
-        }
-        this.a.setCursor("auto");
-    }
-
-    public final void e() {
-        t9d t9dVar = this.k;
-        Handler handler = this.c;
-        handler.removeCallbacks(t9dVar);
-        handler.removeCallbacks(this.l);
-        this.w = false;
-        this.x = false;
-    }
-
-    public final void f() {
-        q9d q9dVar;
-        if (this.G) {
-            this.G = false;
-            this.A = true;
-        }
-        if (this.w && !this.A && (q9dVar = this.p) != null) {
-            this.A = true;
-            float f = this.P;
-            float f2 = this.Q;
-            boolean z = this.E;
-            int i = this.I;
-            byte b = this.H;
-            z zVar = q9dVar.e;
-            if (zVar != null) {
-                zVar.i(3, f, f2, 0, true, z, i, b);
-            }
-        }
-    }
-
-    public final void g() {
-        if (this.G) {
-            this.G = false;
-            q9d q9dVar = this.p;
-            if (q9dVar != null) {
-                float f = this.N;
-                float f2 = this.O;
-                boolean z = this.E;
-                int i = this.I;
-                byte b = this.H;
-                z zVar = q9dVar.e;
-                if (zVar != null) {
-                    zVar.i(0, f, f2, 0, true, z, i, b);
-                }
-            }
-        }
-    }
-
-    public final void h() {
-        if (!this.C) {
-            this.C = true;
-            if (this.B) {
-                this.a.b(false);
-            }
-        }
-    }
-
-    public final void i() {
-        if (!this.B && !this.C) {
-            this.B = true;
-            this.a.b(true);
-        }
-    }
-
-    public final float j(float f) {
-        int i;
-        if (jh6.a0 && (i = this.R) > 0) {
-            return (i / this.b) - f;
-        }
-        return f;
-    }
-
-    public final void l(boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        boolean z5;
-        if (this.w && !this.x) {
-            this.c.removeCallbacks(this.k);
-            this.x = true;
-            int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
-            boolean z6 = false;
-            if ((b & 2048) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            if (z && !z4) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            this.y = z5;
-            if (z3 && !z4) {
-                z6 = true;
-            }
-            this.z = z6;
-            a(b);
-            if (this.P != this.N || this.Q != this.O) {
-                a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
-            }
-            if (!this.y && !this.z && !this.E) {
-                h();
-            } else {
-                i();
-                if ((this.y || this.E) && !this.C) {
-                    this.a.b(true);
-                }
-            }
-            p();
-        }
-    }
-
-    public final void m(MotionEvent motionEvent, boolean z) {
-        q9d q9dVar;
-        z zVar;
-        float f = this.b;
-        int actionMasked = motionEvent.getActionMasked();
-        if (z && actionMasked != 10 && (q9dVar = this.p) != null && !this.r && (zVar = q9dVar.e) != null && zVar.I) {
-            this.F = true;
-            this.J = motionEvent.getX() / f;
-            float y = motionEvent.getY() / f;
-            this.K = y;
-            q9d q9dVar2 = this.p;
-            float f2 = this.J;
-            int k = k(motionEvent);
-            z zVar2 = q9dVar2.e;
-            if (zVar2 != null) {
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0) {
-                    zVar2.c.e(j, 0, f2, y, k);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        d();
-    }
-
-    public final boolean n(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9d.n(android.view.MotionEvent):boolean");
-    }
-
-    public final boolean o() {
-        int i = this.L;
-        int i2 = (i >> 2) & 7;
-        if ((i & 3) == 1) {
-            if (i2 == 4 || i2 == 5 || i2 == 3) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void p() {
-        Handler handler = this.c;
-        t9d t9dVar = this.l;
-        handler.removeCallbacks(t9dVar);
-        double c = this.m.c();
-        if (this.w && c >= 0.0d) {
-            handler.postDelayed(t9dVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
-        }
-    }
-
-    public final void q(boolean z) {
-        if (this.q != z) {
-            this.q = z;
-            q9d q9dVar = this.p;
-            if (q9dVar != null && !this.r) {
-                q9dVar.l(z);
-            }
-        }
-    }
-
-    public final void r() {
-        if (this.p == null) {
-            return;
-        }
-        if (this.r) {
-            this.r = false;
-            this.p = null;
-            return;
-        }
-        f();
-        d();
-        this.p.l(false);
-        q9d q9dVar = this.p;
-        if (q9dVar.g == this) {
-            q9dVar.g = null;
-        }
-        this.p = null;
-        this.c.removeCallbacks(this.n);
-        this.o = null;
-        e();
-        this.m.e();
+    public static boolean a(java.lang.String r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9d.a(java.lang.String):boolean");
     }
 }

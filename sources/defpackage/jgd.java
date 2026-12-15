@@ -1,32 +1,29 @@
 package defpackage;
+public final class jgd extends xgd {
+    public final byte b = 0;
+    public final Object c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class jgd extends c4 implements wl9 {
-    public static final Parcelable.Creator<jgd> CREATOR = new qed((byte) 10);
-    public final ArrayList a;
-    public final String b;
-
-    public jgd(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public jgd(kgd kgdVar, kgd kgdVar2) {
+        super(kgdVar2);
+        this.c = kgdVar;
     }
 
     @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((kgd) obj).J0(1);
+                return;
+            default:
+                ((ph0) obj).a(new mv2(16, null, null));
+                return;
         }
-        return Status.r;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.n(parcel, 1, this.a);
-        i7f.l(parcel, 2, this.b);
-        i7f.s(parcel, r);
+    public jgd(ngd ngdVar, wgd wgdVar, ph0 ph0Var) {
+        super(wgdVar);
+        this.c = ph0Var;
     }
 }

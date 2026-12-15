@@ -1,14 +1,33 @@
 package defpackage;
-public final class yt6 {
-    public final ca7 a;
-    public final float b;
-    public final int c;
-    public final int d;
 
-    public yt6(ca7 ca7Var) {
-        this.a = ca7Var;
-        this.b = ca7Var.b0;
-        this.c = ca7Var.d0;
-        this.d = ca7Var.i0;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class yt6 implements Runnable {
+    public final byte a;
+    public final qmc b;
+    public final Uri c;
+
+    public yt6(qmc qmcVar, Uri uri, byte b) {
+        this.a = b;
+        this.b = qmcVar;
+        this.c = uri;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Uri uri = this.c;
+        qmc qmcVar = this.b;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                qmcVar.a(uri);
+                return;
+            default:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.J1;
+                qmcVar.a(uri);
+                return;
+        }
     }
 }

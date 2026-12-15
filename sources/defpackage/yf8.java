@@ -1,52 +1,18 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class yf8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ag8 c;
-    public AnimatorSet d;
-    public ic7 e;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+public final class yf8 extends a {
+    public final eg8 I1;
 
-    public final void a(String str, int i, float f) {
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
-        }
-        am.r(this.e);
-        textView2.setTag(null);
-        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        if (f > 0.0f) {
-            textView2.setText("+" + ((int) f));
-        } else {
-            textView2.setText(String.valueOf((int) f));
-        }
-        textView2.setAlpha(0.0f);
-        textView.setAlpha(1.0f);
-        ag8 ag8Var = this.c;
-        ag8Var.h = i;
-        ag8Var.n = (byte) 100;
-        ag8Var.a((int) f, false);
+    public yf8(eg8 eg8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = eg8Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(40.0f), 1073741824));
-    }
-
-    public void setSeekBarDelegate(zf8 zf8Var) {
-        this.c.setDelegate(new ld8(this, zf8Var, (byte) 1));
-    }
-
-    @Override
-    public void setTag(Object obj) {
-        super.setTag(obj);
-        this.c.setTag(obj);
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

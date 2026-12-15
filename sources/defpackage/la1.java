@@ -1,25 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class la1 extends AnimatorListenerAdapter {
-    public final AtomicBoolean a;
-    public final hc6 b;
-    public final String c;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class la1 extends rg9 {
+    public boolean a;
+    public final wa1 b;
 
-    public la1(AtomicBoolean atomicBoolean, hc6 hc6Var, String str) {
-        this.a = atomicBoolean;
-        this.b = hc6Var;
-        this.c = str;
+    public la1(wa1 wa1Var) {
+        this.b = wa1Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        AtomicBoolean atomicBoolean = this.a;
-        if (!atomicBoolean.get()) {
-            atomicBoolean.set(true);
-            this.b.setText(this.c);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int abs;
+        wa1 wa1Var = this.b;
+        ArrayList arrayList = wa1Var.x;
+        int K0 = wa1Var.b.K0();
+        boolean z = false;
+        if (K0 == -1) {
+            abs = 0;
+        } else {
+            abs = Math.abs(wa1Var.b.M0() - K0) + 1;
         }
+        if (abs > 0) {
+            int size = wa1Var.c.h3.E.size();
+            if (!wa1Var.F && !wa1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                bm.f3(new i41(this, (ta1) o40.h(1, arrayList), (byte) 7));
+            }
+        }
+        if (i2 != 0 && this.a) {
+            tt4 tt4Var = wa1Var.f;
+            if (i2 < 0) {
+                z = true;
+            }
+            tt4Var.e(z, true);
+        }
+        this.a = true;
     }
 }

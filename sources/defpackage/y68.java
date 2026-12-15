@@ -1,85 +1,24 @@
 package defpackage;
+public final class y68 implements Runnable {
+    public final byte a;
+    public final zm2 b;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class y68 implements n43 {
-    public final fn6 a;
-    public final Context b;
-    public final int c;
-
-    public y68(fn6 fn6Var, Context context, int i) {
-        this.a = fn6Var;
-        this.b = context;
-        this.c = i;
+    public y68(zm2 zm2Var, byte b) {
+        this.a = b;
+        this.b = zm2Var;
     }
 
     @Override
-    public final void D(Object obj) {
-        yy4 yy4Var = (yy4) obj;
-        boolean z = yy4Var instanceof wt7;
-        fn6 fn6Var = this.a;
-        if (z) {
-            fn6Var.a(0L, null, "EMPTY");
-        } else if (yy4Var instanceof vy4) {
-            fn6Var.a(0L, null, "CANCELLED");
-        } else if (yy4Var instanceof zy4) {
-            fn6Var.a(0L, null, "CANCELLED");
-        } else if (yy4Var != null) {
-            fn6Var.a(0L, null, yy4Var.getMessage());
-        }
-    }
-
-    @Override
-    public final void onResult(Object obj) {
-        final fn6 fn6Var = this.a;
-        k43 k43Var = ((bz4) obj).a;
-        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
-        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) k43Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            finishpasskeylogin.credential.id = jSONObject.getString("id");
-            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
-            ce ceVar = new ce(3, null, this.b);
-            ceVar.r(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                finishpasskeylogin.flags |= 1;
-                finishpasskeylogin.from_dc_id = currentDatacenterId;
-                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
-            }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new sc((byte) 0), new iz4(ceVar, fn6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            ceVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    fn6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
-                }
-            });
-        } catch (Exception e) {
-            lf4.g(e, true);
-            fn6Var.a(0L, null, e.getMessage());
+    public final void run() {
+        byte b = this.a;
+        zm2 zm2Var = this.b;
+        switch (b) {
+            case 0:
+                zm2Var.E(1.0f);
+                return;
+            default:
+                zm2Var.E(1.0f);
+                return;
         }
     }
 }

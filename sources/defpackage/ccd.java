@@ -1,96 +1,100 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class ccd implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public acd e;
-    public boolean f;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
+public class ccd {
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public edd a;
+    public final FrameLayout b;
+    public int c;
+    public final nh9 d = new nh9(0, false);
 
-    public ccd(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new rx7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            acd acdVar = this.e;
-            if (acdVar != null && acdVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((bcd) this.d.poll());
-            } else {
-                c();
-                return;
-            }
-        }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        bcd bcdVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        bcdVar = new bcd(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        bcdVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new cyb(scheduledThreadPoolExecutor.schedule(new j2d(bcdVar, (byte) 12), 20L, TimeUnit.SECONDS), (byte) 28));
-        this.d.add(bcdVar);
-        a();
-        return bcdVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ccd.c():void");
-    }
-
-    @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
-        }
-        this.f = false;
-        if (!(iBinder instanceof acd)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((bcd) arrayDeque.poll()).b.trySetResult(null);
-            }
+    public ccd(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = jrc.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            ncd.g(frameLayout, this);
             return;
         }
-        this.e = (acd) iBinder;
-        a();
+        PathInterpolator pathInterpolator = lcd.e;
+        View.OnApplyWindowInsetsListener kcdVar = new kcd(frameLayout, this);
+        frameLayout.setTag(2131296700, kcdVar);
+        if (frameLayout.getTag(2131296688) == null && frameLayout.getTag(2131296689) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(kcdVar);
+        }
     }
 
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+    public static edd a(edd eddVar, View view, View view2) {
+        if (view != null && view2 != null && eddVar != null) {
+            RectF rectF = e;
+            if (ysc.c(view, view2, rectF)) {
+                Rect rect = f;
+                rectF.round(rect);
+                int i = rect.left;
+                int i2 = rect.top;
+                int width = view2.getWidth() - rect.right;
+                int height = view2.getHeight() - rect.bottom;
+                if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+                    return eddVar;
+                }
+                return eddVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+            }
+            return null;
         }
-        a();
+        return null;
+    }
+
+    public void b(pcd pcdVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((bcd) it.next()).Q();
+                }
+            }
+        }
+    }
+
+    public final void d(edd eddVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((pcd) it.next()).a.c();
+        }
+        if (z3e.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                bcd bcdVar = (bcd) it2.next();
+                edd a = a(eddVar, bcdVar.S(), this.b);
+                if (a != null) {
+                    bcdVar.p(a);
+                }
+            }
+        }
+    }
+
+    public jgc e(pcd pcdVar, jgc jgcVar) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((bcd) it.next()).x();
+            }
+        }
+        this.c++;
+        return jgcVar;
+    }
+
+    public void c(pcd pcdVar) {
     }
 }

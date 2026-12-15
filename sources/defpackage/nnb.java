@@ -1,35 +1,78 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class nnb {
-    public final ewb a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+public final class nnb extends Drawable {
+    public km0 a;
+    public int b;
+    public int c;
     public int f;
-    public int g;
-    public int h;
+    public w45 j;
+    public boolean l;
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final z45 h = new z45();
+    public final float[] i = new float[8];
+    public int k = xyb.b;
 
-    public nnb(ewb ewbVar) {
-        this.a = ewbVar;
+    public final void a() {
+        this.k = xyb.b;
+        km0 km0Var = this.a;
+        if (km0Var == null) {
+            return;
+        }
+        this.b = vxb.p1(this.d, km0Var.M());
+        this.c = vxb.p1(this.d, this.a.A0());
+        this.j = new w45(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(jh6.M0(2131743917, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.k != xyb.b) {
+            try {
+                a();
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
         }
-        sb.append(jh6.M0(i, null));
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
+        }
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
+        }
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+        }
     }
 
-    public final void a(defpackage.ca7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nnb.a(ca7):void");
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,100 +1,154 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.InputFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public abstract class sz9 {
-    public static byte[] a(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length > 256) {
-            byte[] bArr = new byte[256];
-            System.arraycopy(byteArray, 1, bArr, 0, 256);
-            return bArr;
-        } else if (byteArray.length < 256) {
-            byte[] bArr2 = new byte[256];
-            System.arraycopy(byteArray, 0, bArr2, 256 - byteArray.length, byteArray.length);
-            for (int i = 0; i < 256 - byteArray.length; i++) {
-                bArr2[i] = 0;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class sz9 extends d6 {
+    public final zz9 a;
+
+    public sz9(zz9 zz9Var) {
+        this.a = zz9Var;
+    }
+
+    @Override
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        String str;
+        final zz9 zz9Var = this.a;
+        ze2 ze2Var = zz9Var.c;
+        zz9Var.j();
+        if (i == -1) {
+            zz9Var.onBackPressed();
+        } else if (i == 1) {
+            d0a.d(zz9Var.a);
+        } else if (i == 9) {
+            zz9Var.f();
+        } else if (i == 10) {
+            AlertDialog$Builder c = zz9Var.c();
+            de deVar = c.a;
+            if (bf2.W(zz9Var.d)) {
+                i5 = 2131743007;
+            } else {
+                i5 = 2131742874;
             }
-            return bArr2;
-        } else {
-            return byteArray;
-        }
-    }
-
-    public static byte[] b(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
-        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
-        Pattern pattern = Utilities.a;
-        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
-            return null;
-        }
-        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
-        a(valueOf);
-        return a(valueOf.modPow(new BigInteger(1, c(bArr, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)), new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p)));
-    }
-
-    public static byte[] c(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1;
-        byte[] q = Utilities.q(bArr2, bArr, bArr2);
-        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
-        byte[] m = Utilities.m(Utilities.q(bArr3, q, bArr3), tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1);
-        byte[] bArr4 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
-        return Utilities.q(bArr4, m, bArr4);
-    }
-
-    public static TLRPC.TL_inputCheckPasswordSRP d(byte[] bArr, long j, byte[] bArr2, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] a;
-        byte[] bArr3;
-        byte[] bArr4;
-        byte[] bArr5;
-        if (bArr != null && bArr2 != null && bArr2.length != 0) {
-            byte[] bArr6 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
-            int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
-            Pattern pattern = Utilities.a;
-            if (ConnectionsManager.native_isGoodPrime(bArr6, i)) {
-                BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
-                byte[] a2 = a(valueOf);
-                BigInteger bigInteger = new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
-                BigInteger bigInteger2 = new BigInteger(1, Utilities.q(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p, a2));
-                BigInteger bigInteger3 = new BigInteger(1, bArr);
-                byte[] bArr7 = new byte[256];
-                Utilities.b.nextBytes(bArr7);
-                BigInteger bigInteger4 = new BigInteger(1, bArr7);
-                byte[] a3 = a(valueOf.modPow(bigInteger4, bigInteger));
-                BigInteger bigInteger5 = new BigInteger(1, bArr2);
-                BigInteger bigInteger6 = BigInteger.ZERO;
-                if (bigInteger5.compareTo(bigInteger6) > 0 && bigInteger5.compareTo(bigInteger) < 0) {
-                    byte[] a4 = a(bigInteger5);
-                    BigInteger bigInteger7 = new BigInteger(1, Utilities.q(a3, a4));
-                    if (bigInteger7.compareTo(bigInteger6) != 0) {
-                        BigInteger subtract = bigInteger5.subtract(bigInteger2.multiply(valueOf.modPow(bigInteger3, bigInteger)).mod(bigInteger));
-                        if (subtract.compareTo(bigInteger6) < 0) {
-                            subtract = subtract.add(bigInteger);
-                        }
-                        if (Utilities.w(subtract, bigInteger)) {
-                            byte[] o = Utilities.o(a.length, a(subtract.modPow(bigInteger4.add(bigInteger7.multiply(bigInteger3)), bigInteger)));
-                            byte[] o2 = Utilities.o(bArr3.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
-                            byte[] o3 = Utilities.o(a2.length, a2);
-                            for (int i2 = 0; i2 < o2.length; i2++) {
-                                o2[i2] = (byte) (o3[i2] ^ o2[i2]);
+            deVar.S = fi6.M0(i5, null);
+            TLRPC.Chat chat = zz9Var.d;
+            if (chat != null) {
+                str = chat.title;
+            } else {
+                str = "";
+            }
+            final EditTextBoldCursor d = zz9Var.d(c, str);
+            d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
+            if (!TextUtils.isEmpty(ze2Var.b.title)) {
+                d.setText(ze2Var.b.title);
+                d.setSelection(d.length());
+            }
+            c.j(fi6.M0(2131745586, null), new vd() {
+                @Override
+                public final void o(de deVar2, int i6) {
+                    byte b = r3;
+                    EditTextBoldCursor editTextBoldCursor = d;
+                    zz9 zz9Var2 = zz9Var;
+                    switch (b) {
+                        case 0:
+                            bm.w1(editTextBoldCursor);
+                            zz9Var2.c.C(2, editTextBoldCursor.getText().toString());
+                            zz9Var2.J.j(100, 0L, null);
+                            if (VoIPService.getSharedInstance() != null) {
+                                VoIPService.getSharedInstance().playStartRecordSound();
+                                return;
                             }
-                            TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = new TLRPC.TL_inputCheckPasswordSRP();
-                            tL_inputCheckPasswordSRP.M1 = Utilities.q(o2, Utilities.o(bArr4.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1), Utilities.o(bArr5.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2), a3, a4, o);
-                            tL_inputCheckPasswordSRP.A = a3;
-                            tL_inputCheckPasswordSRP.srp_id = j;
-                            return tL_inputCheckPasswordSRP;
-                        }
-                        return null;
+                            return;
+                        default:
+                            bm.w1(editTextBoldCursor);
+                            zz9Var2.c.z(editTextBoldCursor.getText().toString());
+                            return;
                     }
-                    return null;
                 }
-                return null;
+            });
+            c.g(fi6.M0(2131752564, null), new ai4(d, (byte) 4));
+            deVar.setOnShowListener(new ci4(d, (byte) 2));
+            d.setOnEditorActionListener(new nz9(deVar, (byte) 0));
+            zz9.o(deVar);
+        } else if (i == 11) {
+            AlertDialog$Builder c2 = zz9Var.c();
+            de deVar2 = c2.a;
+            if (ze2Var.w) {
+                boolean z = ze2Var.b.record_video_active;
+                deVar2.S = fi6.M0(2131742875, null);
+                if (bf2.W(zz9Var.d)) {
+                    i4 = 2131743008;
+                } else {
+                    i4 = 2131742876;
+                }
+                deVar2.U = fi6.M0(i4, null);
+                c2.j(fi6.M0(2131744401, null), new c61((byte) 13, zz9Var, z));
+                c2.g(fi6.M0(2131752564, null), null);
+                zz9.o(deVar2);
+                return;
             }
-            return null;
+            deVar2.S = fi6.M0(2131742880, null);
+            deVar2.U = fi6.M0(2131742882, null);
+            final EditTextBoldCursor d2 = zz9Var.d(c2, fi6.M0(2131742897, null));
+            c2.j(fi6.M0(2131744475, null), new vd() {
+                @Override
+                public final void o(de deVar22, int i6) {
+                    byte b = r3;
+                    EditTextBoldCursor editTextBoldCursor = d2;
+                    zz9 zz9Var2 = zz9Var;
+                    switch (b) {
+                        case 0:
+                            bm.w1(editTextBoldCursor);
+                            zz9Var2.c.C(2, editTextBoldCursor.getText().toString());
+                            zz9Var2.J.j(100, 0L, null);
+                            if (VoIPService.getSharedInstance() != null) {
+                                VoIPService.getSharedInstance().playStartRecordSound();
+                                return;
+                            }
+                            return;
+                        default:
+                            bm.w1(editTextBoldCursor);
+                            zz9Var2.c.z(editTextBoldCursor.getText().toString());
+                            return;
+                    }
+                }
+            });
+            c2.g(fi6.M0(2131752564, null), new ai4(d2, (byte) 3));
+            deVar2.setOnShowListener(new ci4(d2, (byte) 2));
+            d2.setOnEditorActionListener(new nz9(deVar2, (byte) 0));
+            zz9.o(deVar2);
+        } else if (i == 12) {
+            AlertDialog$Builder c3 = zz9Var.c();
+            de deVar3 = c3.a;
+            boolean W = bf2.W(zz9Var.d);
+            if (W) {
+                i2 = 2131743036;
+            } else {
+                i2 = 2131742935;
+            }
+            deVar3.S = fi6.M0(i2, null);
+            if (W) {
+                i3 = 2131743037;
+            } else {
+                i3 = 2131742936;
+            }
+            deVar3.U = fi6.M0(i3, null);
+            c3.j(fi6.M0(2131742937, null), new mz9(zz9Var));
+            c3.g(fi6.M0(2131752564, null), null);
+            zz9.o(deVar3);
+            View d3 = deVar3.d(-1);
+            if (d3 instanceof TextView) {
+                ((TextView) d3).setTextColor(vxb.v0(null, vxb.eh, false));
+            }
         }
-        return null;
     }
 }

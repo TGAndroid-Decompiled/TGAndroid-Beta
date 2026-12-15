@@ -1,52 +1,11 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.List;
-public final class hr8 implements gr8, Serializable {
-    public final List a;
+import android.content.Context;
+public final class hr8 extends kr8 {
+    public final ir8 e;
 
-    public hr8(List list) {
-        this.a = list;
-    }
-
-    @Override
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i < list.size()) {
-                if (!((gr8) list.get(i)).apply(obj)) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
-            }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof hr8) {
-            return this.a.equals(((hr8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+    public hr8(ir8 ir8Var, Context context) {
+        super(ir8Var.s, context);
+        this.e = ir8Var;
     }
 }

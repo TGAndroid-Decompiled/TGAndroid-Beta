@@ -1,35 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wt2 implements RequestDelegate {
-    public final byte a;
-    public final ConferenceCall b;
-    public final long c;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class wt2 extends h2 {
+    public static final vl4 f;
+    public List e;
 
-    public wt2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    static {
+        pb4 pb4Var = new pb4(wt2.class, "CompositionTimeToSample.java");
+        pb4Var.e(pb4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = pb4Var.e(pb4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                return;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                return;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = d6e.a(w0f.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new vt2(d6e.a(w0f.g(byteBuffer)), byteBuffer.getInt()));
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (vt2 vt2Var : this.e) {
+            byteBuffer.putInt(vt2Var.a);
+            byteBuffer.putInt(vt2Var.b);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class fne {
-    public static final void a(qz2 qz2Var, Throwable th) {
-        try {
-            xk xkVar = (xk) qz2Var.get(cl5.b);
-            if (xkVar != null) {
-                xkVar.c(th);
-            } else {
-                ane.a(qz2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                mte.a(runtimeException, th);
-                th = runtimeException;
-            }
-            ane.a(qz2Var, th);
+public final class fne implements cz7 {
+    public static final fne a = new Object();
+
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

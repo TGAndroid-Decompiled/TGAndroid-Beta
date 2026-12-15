@@ -1,91 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-public final class g76 implements xkc {
+public final class g76 implements Runnable {
     public final byte a;
-    public final LaunchActivity b;
-    public final b76 c;
-    public final Long d;
+    public final gw1 b;
+    public final long c;
+    public final TLRPC.Chat d;
 
-    public g76(LaunchActivity launchActivity, b76 b76Var, Long l, byte b) {
+    public g76(gw1 gw1Var, long j, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = launchActivity;
-        this.c = b76Var;
-        this.d = l;
+        this.b = gw1Var;
+        this.c = j;
+        this.d = chat;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        Long l = this.d;
-        b76 b76Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.D1;
-                try {
-                    b76Var.run();
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                }
-                e Q = LaunchActivity.Q();
-                if (storyItem == null) {
-                    m41 Y = m41.Y();
-                    if (Y != null) {
-                        ku2.u(null, 2131744179, Y, 2131624234, 36);
-                        return;
-                    }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    m41 Y2 = m41.Y();
-                    if (Y2 != null) {
-                        ku2.u(null, 2131744179, Y2, 2131624233, 36);
-                        return;
-                    }
-                    return;
-                } else if (Q != null) {
-                    storyItem.dialogId = l.longValue();
-                    ukb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-                    createOverlayStoryViewer.z();
-                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
-                }
+                m41.b0(gw1Var).I(2131624223, fi6.M0(2131744554, null), bm.V2(fi6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                return;
             default:
-                String str2 = LaunchActivity.D1;
-                try {
-                    b76Var.run();
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                }
-                e Q2 = LaunchActivity.Q();
-                if (storyItem == null) {
-                    m41 Y3 = m41.Y();
-                    if (Y3 != null) {
-                        ku2.u(null, 2131744179, Y3, 2131624234, 36);
-                        return;
-                    }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    m41 Y4 = m41.Y();
-                    if (Y4 != null) {
-                        ku2.u(null, 2131744179, Y4, 2131624233, 36);
-                        return;
-                    }
-                    return;
-                } else if (Q2 != null) {
-                    storyItem.dialogId = l.longValue();
-                    ukb createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
-                    createOverlayStoryViewer2.z();
-                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
-                }
+                m41.b0(gw1Var).I(2131624223, fi6.M0(2131744554, null), bm.V2(fi6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                return;
         }
     }
 }

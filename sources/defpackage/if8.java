@@ -1,15 +1,18 @@
 package defpackage;
 
-import android.view.View;
-public final class if8 extends View {
-    public int a;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class if8 {
+    public final String a;
+    public final long b;
+    public final List c;
+    public final List d;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(zr8.B(2.0f, this.a, 1073741824), zr8.B(2.0f, this.a, 1073741824));
-    }
-
-    public void setItemSize(int i) {
-        this.a = i;
+    public if8(String str, long j, ArrayList arrayList, List list) {
+        this.a = str;
+        this.b = j;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
     }
 }

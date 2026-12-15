@@ -1,18 +1,17 @@
 package defpackage;
-
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class nbc extends xbc {
-    public final Runnable P1;
-
-    public nbc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
-    }
+public final class nbc {
+    public int a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public long f;
+    public fs4 g;
+    public boolean h;
+    public qbc[] i;
+    public int j;
+    public yu5 k;
+    public yu5 l;
+    public boolean m;
+    public int n;
 }

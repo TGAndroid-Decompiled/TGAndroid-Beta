@@ -1,35 +1,25 @@
 package defpackage;
-public final class ngb implements Runnable {
-    public final byte a;
-    public final tgb b;
 
-    public ngb(tgb tgbVar, byte b) {
-        this.a = b;
-        this.b = tgbVar;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ngb {
+    public int a;
+    public View b;
+
+    public ngb() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        tgb tgbVar = this.b;
-        switch (b) {
-            case 0:
-                tgbVar.b();
-                return;
-            case 1:
-                am.f3(new ngb(tgbVar, (byte) 0));
-                return;
-            case 2:
-                tgbVar.dismiss();
-                return;
-            default:
-                ox9 ox9Var = tgbVar.I;
-                if (ox9Var != null) {
-                    ox9Var.a(null);
-                    tgbVar.I = null;
-                }
-                tgbVar.dismiss();
-                return;
-        }
+    public final void a(long j, View view, lgb lgbVar) {
+        int i = wkc.t0;
+        this.a = i;
+        this.b = view;
+        ij7 s1 = ij7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = ij7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new hu2(this, j, view, lgbVar, s1, (byte) 3));
     }
 }

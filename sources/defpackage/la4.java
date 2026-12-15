@@ -1,18 +1,14 @@
 package defpackage;
 
-import java.util.List;
-public interface la4 {
-    la4 a();
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+public final class la4 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    int b(ma4 ma4Var, e31 e31Var);
-
-    boolean c(ma4 ma4Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(na4 na4Var);
-
-    void release();
+    public la4(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
+    }
 }

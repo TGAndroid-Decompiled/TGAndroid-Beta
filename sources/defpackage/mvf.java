@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class mvf extends scd implements yid {
-    public static final int b = 0;
+
+import java.util.concurrent.Executor;
+public final class mvf {
+    public final Executor a;
+    public final Runnable b;
+
+    public mvf(Runnable runnable, Executor executor) {
+        this.a = executor;
+        this.b = runnable;
+    }
 }

@@ -1,30 +1,43 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class uf6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final s76 d = new s76(this, (byte) 6);
-    public final vf6 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class uf6 extends LinearLayout {
+    public r9b a;
+    Path b;
+    public final yf6 c;
 
-    public uf6(vf6 vf6Var) {
-        this.e = vf6Var;
+    public uf6(yf6 yf6Var, Context context) {
+        super(context);
+        this.c = yf6Var;
+        this.b = new Path();
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            am.f3(this.d);
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            r9b r9bVar = this.a;
+            if (r9bVar == null) {
+                r9bVar = new r9b(1, 250);
+                this.a = r9bVar;
+            }
+            r9bVar.f(0, 0, getWidth(), getHeight());
+            r9b r9bVar2 = this.a;
+            r9bVar2.h = 30.0f;
+            r9bVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
         }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
-        }
+        super.dispatchDraw(canvas);
     }
 }

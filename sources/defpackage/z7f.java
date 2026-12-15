@@ -1,26 +1,18 @@
 package defpackage;
+public enum z7f implements gzd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
-public abstract class z7f {
-    public static int a(int i, int i2, int i3) {
-        return (ywe.m(i) * i2) + i3;
+    z7f(int i) {
+        this.a = i;
     }
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return ywe.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return urf.o(i) + i2 + i3;
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

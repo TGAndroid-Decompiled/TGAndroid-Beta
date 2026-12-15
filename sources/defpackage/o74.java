@@ -1,38 +1,20 @@
 package defpackage;
+public enum o74 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final o74[] e;
+    public final byte a;
 
-import java.util.Map;
-public final class o74 {
-    public final String a;
-    public final long b;
-    public final Map c;
-
-    public o74(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
+    static {
+        o74 o74Var;
+        o74 o74Var2 = L;
+        e = new o74[]{M, o74Var2, H, o74Var};
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof o74) {
-                o74 o74Var = (o74) obj;
-                if (!this.a.equals(o74Var.a) || this.b != o74Var.b || !fx5.a(this.c, o74Var.c)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    o74(int i) {
+        this.a = i;
     }
 }

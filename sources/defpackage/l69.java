@@ -1,125 +1,331 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.PointF;
+import android.content.SharedPreferences;
 import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.TextureView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.Utilities;
-public final class l69 implements Runnable {
-    public final byte a;
-    public final rd1 b;
+import android.util.Base64;
+import j$.util.Objects;
+import java.io.UnsupportedEncodingException;
+import java.net.IDN;
+import java.net.URLEncoder;
+import java.util.Locale;
+import java.util.regex.Pattern;
+public final class l69 {
+    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
+    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
+    public static final l69 i = a().c();
+    public final int a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public l69(rd1 rd1Var, byte b) {
-        this.a = b;
-        this.b = rd1Var;
+    public l69(ad6 ad6Var) {
+        int i2 = ad6Var.a;
+        this.a = i2;
+        this.b = (String) ad6Var.c;
+        if (i2 == 3) {
+            this.f = (String) ad6Var.f;
+            this.c = 0;
+            this.d = "";
+            this.e = "";
+        } else if (i2 == 2) {
+            this.f = (String) ad6Var.f;
+            this.c = ad6Var.b;
+            this.d = "";
+            this.e = "";
+        } else if (i2 == 1) {
+            this.f = "";
+            this.c = ad6Var.b;
+            this.d = (String) ad6Var.d;
+            this.e = (String) ad6Var.e;
+        } else {
+            fd8.h();
+            throw null;
+        }
     }
 
-    @Override
-    public final void run() {
+    public static ad6 a() {
+        ?? obj = new Object();
+        obj.a = 1;
+        obj.c = "";
+        obj.d = "";
+        obj.e = "";
+        obj.f = "";
+        return obj;
+    }
+
+    public static String b(String str) {
+        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
+            try {
+                byte[] decode = Base64.decode(str, 11);
+                if (decode.length >= 17 && (decode[0] & 255) == 112) {
+                    char[] cArr = new char[(decode.length - 1) << 1];
+                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+                    for (int i2 = 1; i2 < decode.length; i2++) {
+                        byte b = decode[i2];
+                        int i3 = (i2 - 1) << 1;
+                        cArr[i3] = cArr2[(b & 255) >>> 4];
+                        cArr[i3 + 1] = cArr2[b & 15];
+                    }
+                    String str2 = new String(cArr);
+                    if (!h(str2)) {
+                        return null;
+                    }
+                    if (Base64.encodeToString(decode, 11).equals(str)) {
+                        return str2;
+                    }
+                }
+            } catch (IllegalArgumentException unused) {
+            }
+        }
+        return null;
+    }
+
+    public static l69 c(SharedPreferences sharedPreferences) {
+        int i2;
+        String str = "";
+        String string = sharedPreferences.getString("proxy_ip", "");
+        String string2 = sharedPreferences.getString("proxy_user", "");
+        String string3 = sharedPreferences.getString("proxy_pass", "");
+        String string4 = sharedPreferences.getString("proxy_secret", "");
+        int i3 = sharedPreferences.getInt("proxy_port", 1080);
+        int i4 = 2;
+        if (TextUtils.isEmpty(string4)) {
+            i2 = 1;
+        } else {
+            i2 = 2;
+        }
+        int F = zs8.F(i2);
+        if (F != 1) {
+            if (F != 2) {
+                i4 = 0;
+            }
+        } else {
+            i4 = 1;
+        }
+        int f = f(sharedPreferences.getInt("proxy_type", i4));
+        ad6 a = a();
+        if (string == null) {
+            string = "";
+        }
+        a.c = string;
+        if (string2 == null) {
+            string2 = "";
+        }
+        a.d = string2;
+        if (string3 == null) {
+            string3 = "";
+        }
+        a.e = string3;
+        if (string4 != null) {
+            str = string4;
+        }
+        a.f = str;
+        a.b = i3;
+        a.o(f);
+        return a.c();
+    }
+
+    public static defpackage.l69 d(android.net.Uri r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l69.d(android.net.Uri):l69");
+    }
+
+    public static int f(int i2) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return 2;
+            }
+            if (i2 == 2) {
+                return 3;
+            }
+        }
+        return 1;
+    }
+
+    public static boolean h(String str) {
+        if (str != null) {
+            if (str.length() == 32) {
+                for (int i2 = 0; i2 < str.length(); i2++) {
+                    if (Character.digit(str.charAt(i2), 16) < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
+                for (int i3 = 2; i3 < str.length(); i3++) {
+                    if (Character.digit(str.charAt(i3), 16) < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final String e() {
+        StringBuilder sb;
         boolean z;
-        ig0 ig0Var;
-        byte b = this.a;
-        m69 m69Var = null;
-        rd1 rd1Var = this.b;
-        switch (b) {
-            case 0:
-                if (((AtomicReference) rd1Var.b).get() != null && ((gjb) rd1Var.f) != null && !((AtomicBoolean) rd1Var.c).get()) {
-                    TextureView textureView = ((gjb) rd1Var.f).getTextureView();
-                    if (textureView != null) {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        if (width > 720 || height > 720) {
-                            float f = width;
-                            float f2 = height;
-                            float min = Math.min(720.0f / f, 720.0f / f2);
-                            width = (int) (f * min);
-                            height = (int) (f2 * min);
-                        }
-                        boolean z2 = true;
-                        int max = Math.max(1, width);
-                        int max2 = Math.max(1, height);
-                        Bitmap bitmap = (Bitmap) rd1Var.g;
-                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) rd1Var.g).getHeight()) {
-                            rd1Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
-                        }
-                        textureView.getBitmap((Bitmap) rd1Var.g);
-                        Bitmap bitmap2 = (Bitmap) rd1Var.g;
-                        String str = (String) rd1Var.a;
-                        if (bitmap2 != null && (ig0Var = (ig0) ((AtomicReference) rd1Var.b).get()) != null && ig0Var.b.k()) {
-                            int width2 = bitmap2.getWidth();
-                            int height2 = bitmap2.getHeight();
-                            wo3 wo3Var = new wo3((byte) 4);
-                            int width3 = bitmap2.getWidth();
-                            int height3 = bitmap2.getHeight();
-                            wo3Var.d = bitmap2;
-                            zd0 zd0Var = (zd0) wo3Var.b;
-                            zd0Var.a = width3;
-                            zd0Var.b = height3;
-                            SparseArray h = ig0Var.h(wo3Var);
-                            for (int i = 0; i < h.size(); i++) {
-                                hg0 hg0Var = (hg0) h.valueAt(i);
-                                String str2 = hg0Var.b;
-                                Point[] pointArr = hg0Var.e;
-                                if (str2 != null) {
-                                    String trim = str2.trim();
-                                    if (!trim.startsWith(str)) {
-                                        if (!trim.startsWith("https://" + str)) {
-                                            if (!trim.startsWith("http://" + str)) {
-                                            }
-                                        }
-                                    }
-                                    PointF[] pointFArr = new PointF[pointArr.length];
-                                    for (int i2 = 0; i2 < pointArr.length; i2++) {
-                                        Point point = pointArr[i2];
-                                        pointFArr[i2] = new PointF(point.x / width2, point.y / height2);
-                                    }
-                                    m69Var = new m69(trim, pointFArr);
-                                }
-                            }
-                        }
-                        m69 m69Var2 = (m69) rd1Var.e;
-                        if (m69Var2 != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (m69Var == null) {
-                            z2 = false;
-                        }
-                        if (z == z2) {
-                            if (m69Var != null && m69Var2 != null) {
-                                PointF[] pointFArr2 = m69Var.b;
-                                PointF[] pointFArr3 = m69Var2.b;
-                                if (TextUtils.equals(m69Var.a, m69Var2.a)) {
-                                    if (pointFArr2 != pointFArr3) {
-                                        if (pointFArr2.length == pointFArr3.length) {
-                                            for (int i3 = 0; i3 < pointFArr2.length; i3++) {
-                                                if (Math.abs(pointFArr2[i3].x - pointFArr3[i3].x) <= 0.001f && Math.abs(pointFArr2[i3].y - pointFArr3[i3].y) <= 0.001f) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        rd1Var.e = m69Var;
-                        am.f3(new iz8(rd1Var, m69Var, (byte) 9));
+        String str = this.e;
+        String str2 = this.d;
+        String str3 = this.b;
+        String str4 = this.f;
+        int i2 = this.a;
+        int F = zs8.F(i2);
+        if (F != 1) {
+            if (F != 2) {
+                sb = new StringBuilder("https://t.me/socks?");
+            } else {
+                sb = new StringBuilder("https://t.me/webproxy?");
+            }
+        } else {
+            sb = new StringBuilder("https://t.me/proxy?");
+        }
+        try {
+            sb.append("server=");
+            sb.append(URLEncoder.encode(str3, "UTF-8"));
+            if (i2 != 3) {
+                sb.append("&port=");
+                sb.append(this.c);
+            }
+            if (!TextUtils.isEmpty(str2)) {
+                sb.append("&user=");
+                sb.append(URLEncoder.encode(str2, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(str)) {
+                sb.append("&pass=");
+                sb.append(URLEncoder.encode(str, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(str4)) {
+                if (i2 == 3) {
+                    if (str3 != null && str3.indexOf(47) >= 0) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                    if (!((AtomicBoolean) rd1Var.c).get()) {
-                        Utilities.e.a((l69) rd1Var.h);
-                        Utilities.e.c((l69) rd1Var.h, rd1Var.d());
-                        return;
+                    if (z && h(str4)) {
+                        int length = str4.length() / 2;
+                        byte[] bArr = new byte[length];
+                        for (int i3 = 0; i3 < length; i3++) {
+                            int i4 = i3 << 1;
+                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
+                        }
+                        byte[] bArr2 = new byte[length + 1];
+                        bArr2[0] = 112;
+                        System.arraycopy(bArr, 0, bArr2, 1, length);
+                        str4 = Base64.encodeToString(bArr2, 11);
                     }
+                }
+                sb.append("&secret=");
+                sb.append(URLEncoder.encode(str4, "UTF-8"));
+            }
+        } catch (UnsupportedEncodingException unused) {
+        }
+        return sb.toString();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof l69) {
+                l69 l69Var = (l69) obj;
+                if (this.c == l69Var.c && this.a == l69Var.a && Objects.equals(this.b, l69Var.b) && Objects.equals(this.d, l69Var.d) && Objects.equals(this.e, l69Var.e) && Objects.equals(this.f, l69Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean g() {
+        boolean z;
+        String str;
+        String str2;
+        String str3 = this.b;
+        if (!TextUtils.isEmpty(str3)) {
+            if (this.a == 3) {
+                if (!TextUtils.isEmpty(str3)) {
+                    int indexOf = str3.indexOf(47);
+                    if (indexOf >= 0) {
+                        str = str3.substring(0, indexOf);
+                        str2 = str3.substring(indexOf + 1);
+                    } else {
+                        str = str3;
+                        str2 = null;
+                    }
+                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
+                        try {
+                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
+                        } catch (IllegalArgumentException unused) {
+                        }
+                        if (!z && h(this.f)) {
+                            return true;
+                        }
+                    }
+                }
+                z = false;
+                return !z ? false : false;
+            } else if (this.c > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(zs8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
+    }
+
+    public final void i(SharedPreferences.Editor editor) {
+        int i2;
+        int i3 = this.a;
+        int F = zs8.F(i3);
+        if (F != 1) {
+            if (F != 2) {
+                i2 = 0;
+            } else {
+                i2 = 2;
+            }
+        } else {
+            i2 = 1;
+        }
+        editor.putInt("proxy_type", i2);
+        editor.putString("proxy_ip", this.b);
+        int F2 = zs8.F(i3);
+        int i4 = this.c;
+        if (F2 != 0) {
+            String str = this.f;
+            if (F2 != 1) {
+                if (F2 != 2) {
                     return;
                 }
+                editor.putString("proxy_secret", str);
+                editor.remove("proxy_port");
+                editor.remove("proxy_pass");
+                editor.remove("proxy_user");
                 return;
-            default:
-                ((kib) rd1Var.d).a(null);
-                return;
+            }
+            editor.putString("proxy_secret", str);
+            editor.putInt("proxy_port", i4);
+            editor.remove("proxy_pass");
+            editor.remove("proxy_user");
+            return;
+        }
+        editor.putInt("proxy_port", i4);
+        editor.remove("proxy_secret");
+        String str2 = this.e;
+        if (TextUtils.isEmpty(str2)) {
+            editor.remove("proxy_pass");
+        } else {
+            editor.putString("proxy_pass", str2);
+        }
+        String str3 = this.d;
+        if (TextUtils.isEmpty(str3)) {
+            editor.remove("proxy_user");
+        } else {
+            editor.putString("proxy_user", str3);
         }
     }
 }

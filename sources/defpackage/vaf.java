@@ -1,17 +1,15 @@
 package defpackage;
-public final class vaf implements fy7 {
-    public static final vaf a = new Object();
+public abstract class vaf {
+    public static final zaf a;
+    public static final zaf b;
 
     static {
-        gwb.y(gwb.p(wvd.class, new rtd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+        zaf zafVar = null;
+        try {
+            zafVar = (zaf) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = zafVar;
+        b = new Object();
     }
 }

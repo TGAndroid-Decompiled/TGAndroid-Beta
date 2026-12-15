@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class eye {
-    public static volatile eye a;
-    public static volatile eye b;
-    public static final eye c;
+public final class eye implements cz7 {
+    public static final eye a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        c4c.y(c4c.q(szd.class, new kyd(1)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (eye.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

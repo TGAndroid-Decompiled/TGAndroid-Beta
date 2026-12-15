@@ -17,13 +17,13 @@ public final class jt0 implements Runnable {
     public final Object n;
     public final Object r;
 
-    public jt0(int i, TLRPC.TL_error tL_error, zt0 zt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, f00 f00Var, e eVar, long j) {
+    public jt0(int i, TLRPC.TL_error tL_error, zt0 zt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, g00 g00Var, e eVar, long j) {
         this.d = i;
         this.b = tL_error;
         this.e = zt0Var;
         this.f = tL_inputCheckPasswordSRP;
         this.h = twoStepVerificationActivity;
-        this.n = f00Var;
+        this.n = g00Var;
         this.r = eVar;
         this.c = j;
     }
@@ -33,8 +33,8 @@ public final class jt0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.jt0.run():void");
     }
 
-    public jt0(es5 es5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = es5Var;
+    public jt0(zs5 zs5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = zs5Var;
         this.d = i;
         this.e = str;
         this.f = inputFile;
@@ -44,25 +44,25 @@ public final class jt0 implements Runnable {
         this.c = j;
     }
 
-    public jt0(TLObject tLObject, int i, ce ceVar, Context context, long j, ewb ewbVar, kv0 kv0Var, p pVar) {
+    public jt0(TLObject tLObject, int i, de deVar, Context context, long j, rxb rxbVar, kv0 kv0Var, p pVar) {
         this.b = tLObject;
         this.d = i;
-        this.e = ceVar;
+        this.e = deVar;
         this.f = context;
         this.c = j;
-        this.h = ewbVar;
+        this.h = rxbVar;
         this.n = kv0Var;
         this.r = pVar;
     }
 
-    public jt0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, zt0 zt0Var, f00 f00Var, int i) {
+    public jt0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, zt0 zt0Var, g00 g00Var, int i) {
         this.e = tL_error;
         this.b = tLObject;
         this.f = twoStepVerificationActivity;
         this.h = eVar;
         this.c = j;
         this.n = zt0Var;
-        this.r = f00Var;
+        this.r = g00Var;
         this.d = i;
     }
 

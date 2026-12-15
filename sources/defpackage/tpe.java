@@ -1,14 +1,17 @@
 package defpackage;
+public final class tpe implements cz7 {
+    public static final tpe a = new Object();
 
-import java.util.concurrent.Executor;
-public final class tpe {
-    public static final tpe d = new tpe(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public tpe c;
+    static {
+        c4c.y(c4c.q(szd.class, new kyd(1)));
+    }
 
-    public tpe(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,43 @@
 package defpackage;
-public final class dye implements fy7 {
-    public static final dye a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+import java.util.concurrent.Future;
+public abstract class dye {
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (future.isDone()) {
+            while (true) {
+                try {
+                    obj = future.get();
+                    break;
+                } catch (InterruptedException unused) {
+                    z = true;
+                } catch (Throwable th) {
+                    if (z) {
+                        Thread.currentThread().interrupt();
+                    }
+                    throw th;
+                }
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+            return obj;
+        }
+        irb.b(gaf.a("Future was expected to be done: %s", future));
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static ju5 b(RuntimeException runtimeException) {
+        ?? obj = new Object();
+        obj.m(runtimeException);
+        return obj;
+    }
+
+    public static ku5 c(Object obj) {
         if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+            return ku5.b;
         }
-        throw new ClassCastException();
+        return new ku5(obj);
     }
 }

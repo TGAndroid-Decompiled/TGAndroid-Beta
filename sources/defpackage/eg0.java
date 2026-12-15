@@ -3,15 +3,17 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class eg0 extends c4 {
-    public static final Parcelable.Creator<eg0> CREATOR = new eve((byte) 15);
-    public String a;
+    public static final Parcelable.Creator<eg0> CREATOR = new xwe((byte) 21);
+    public int a;
     public String b;
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.l(parcel, 3, this.b);
-        i7f.s(parcel, r);
+        int r = c9f.r(parcel, 20293);
+        int i2 = this.a;
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        c9f.l(parcel, 3, this.b);
+        c9f.s(parcel, r);
     }
 }

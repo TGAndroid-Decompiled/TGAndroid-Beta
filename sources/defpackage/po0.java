@@ -7,20 +7,20 @@ public final class po0 implements Runnable {
     public final TLRPC.Chat b;
     public final int c;
     public final ArrayList d;
-    public final xkc e;
+    public final qmc e;
 
-    public po0(TLRPC.Chat chat, int i, ArrayList arrayList, xkc xkcVar, byte b) {
+    public po0(TLRPC.Chat chat, int i, ArrayList arrayList, qmc qmcVar, byte b) {
         this.a = b;
         this.b = chat;
         this.c = i;
         this.d = arrayList;
-        this.e = xkcVar;
+        this.e = qmcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        xkc xkcVar = this.e;
+        qmc qmcVar = this.e;
         ArrayList arrayList = this.d;
         int i = this.c;
         TLRPC.Chat chat = this.b;
@@ -29,13 +29,13 @@ public final class po0 implements Runnable {
                 if (chat == null) {
                     xo0.o(i, arrayList);
                 }
-                xkcVar.a(arrayList);
+                qmcVar.a(arrayList);
                 return;
             default:
                 if (chat == null) {
                     xo0.o(i, arrayList);
                 }
-                xkcVar.a(arrayList);
+                qmcVar.a(arrayList);
                 return;
         }
     }

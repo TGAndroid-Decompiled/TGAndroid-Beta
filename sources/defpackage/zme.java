@@ -1,23 +1,43 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zme extends c4 {
-    public static final Parcelable.Creator<zme> CREATOR = new fce((byte) 14);
-    public final int a;
-    public final fsd b;
+import java.math.RoundingMode;
+public abstract class zme {
+    public static final int[] a;
 
-    public zme(int i, fsd fsdVar) {
-        this.a = i;
-        this.b = fsdVar;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.k(parcel, 3, this.b, i);
-        i7f.s(parcel, r);
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

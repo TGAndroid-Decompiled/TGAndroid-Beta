@@ -1,43 +1,140 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-public final class f25 implements xkc {
-    public final byte a;
-    public final a35 b;
+import org.telegram.tgnet.TLRPC;
+public final class f25 {
+    public final TLRPC.TL_premiumGiftOption a;
+    public final TLRPC.TL_premiumGiftCodeOption b;
+    public final TLRPC.TL_premiumGiftOption c;
+    public final TLRPC.TL_premiumGiftCodeOption d;
+    public int e;
+    public long f;
+    public long g;
+    public ox8 h;
 
-    public f25(a35 a35Var, byte b) {
-        this.a = b;
-        this.b = a35Var;
+    public f25(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
+        this.a = null;
+        this.b = tL_premiumGiftCodeOption;
+        this.c = null;
+        this.d = zs8.B(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        a35 a35Var = this.b;
-        switch (b) {
-            case 0:
-                a35Var.r2.setTitleMinSideInset(am.M(6.0f) + ((Integer) obj).intValue());
-                return;
-            default:
-                List list = (List) obj;
-                if (a35Var.getContext() != null && !a35Var.I) {
-                    ArrayList c = xo0.c(1, list);
-                    a35Var.Q1 = c;
-                    List d = xo0.d(c);
-                    a35Var.Q1 = d;
-                    if (!((ArrayList) d).isEmpty()) {
-                        a35Var.W0();
-                        rhc rhcVar = a35Var.P1;
-                        if (rhcVar != null) {
-                            rhcVar.O(true);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final String a() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            if (o21.b() || tL_premiumGiftOption.store_product == null) {
+                return tL_premiumGiftOption.currency;
+            }
+        } else {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (o21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.currency;
+            }
         }
+        ox8 ox8Var = this.h;
+        if (ox8Var == null) {
+            return "";
+        }
+        return ox8Var.a().c;
+    }
+
+    public final int b() {
+        if (this.e == 0) {
+            if (f() == 0) {
+                return 0;
+            }
+            if (this.g != 0) {
+                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
+                this.e = f;
+                if (f == 0) {
+                    this.e = -1;
+                }
+            }
+        }
+        return this.e;
+    }
+
+    public final String c() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
+        if (!o21.b() && (((tL_premiumGiftOption = this.a) == null || tL_premiumGiftOption.store_product != null) && ((tL_premiumGiftCodeOption = this.b) == null || tL_premiumGiftCodeOption.store_product != null))) {
+            if (this.h == null) {
+                return "";
+            }
+            mj0.h();
+            return mj0.f(a(), 6, e(), false);
+        }
+        return mj0.h().e(e(), a());
+    }
+
+    public final int d() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.months;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.months;
+        }
+        return 1;
+    }
+
+    public final long e() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            if (o21.b() || tL_premiumGiftOption.store_product == null) {
+                return tL_premiumGiftOption.amount;
+            }
+        } else {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (o21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.amount;
+            }
+        }
+        ox8 ox8Var = this.h;
+        if (ox8Var == null) {
+            return 0L;
+        }
+        return ox8Var.a().b;
+    }
+
+    public final long f() {
+        if (this.f == 0) {
+            long e = e();
+            if (e != 0) {
+                this.f = e / d();
+            }
+        }
+        return this.f;
+    }
+
+    public final long g() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.amount;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.amount;
+        }
+        return 0L;
+    }
+
+    public final String h() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.store_product;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.store_product;
+        }
+        return null;
+    }
+
+    public f25(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
+        this.a = tL_premiumGiftOption;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 }

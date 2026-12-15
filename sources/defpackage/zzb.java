@@ -1,39 +1,18 @@
 package defpackage;
-public final class zzb implements o0a {
-    public final o0a a;
-    public final long b;
+public final class zzb extends p0c {
+    public final gw1 m2;
+    public final boolean n2;
 
-    public zzb(o0a o0aVar, long j) {
-        this.a = o0aVar;
-        this.b = j;
+    public zzb(Object obj, gw1 gw1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = gw1Var;
+        this.n2 = z;
     }
 
     @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override
-    public final int n(long j) {
-        return this.a.n(j - this.b);
-    }
-
-    @Override
-    public final int r(bq4 bq4Var, zb3 zb3Var, int i) {
-        int r = this.a.r(bq4Var, zb3Var, i);
-        if (r == -4) {
-            zb3Var.e += this.b;
-        }
-        return r;
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        ew1 ew1Var = this.m2.Ga;
+        ew1Var.r(ew1Var.f, ew1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

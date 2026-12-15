@@ -2,7 +2,7 @@ package defpackage;
 
 import java.lang.ref.WeakReference;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class k72 implements yx4 {
+public final class k72 implements my4 {
     public final WeakReference a;
 
     public k72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
@@ -10,20 +10,20 @@ public final class k72 implements yx4 {
     }
 
     @Override
-    public final void a(vx4 vx4Var, int[] iArr) {
+    public final void a(jy4 jy4Var, int[] iArr) {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
         if (chatAttachAlertPhotoLayout == null) {
-            zx4.a().c(this);
+            ny4.a().c(this);
             return;
         }
-        boolean z = ChatAttachAlertPhotoLayout.J1;
+        boolean z = ChatAttachAlertPhotoLayout.W1;
         if (chatAttachAlertPhotoLayout.S != null) {
-            if (vx4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
+            if (jy4Var == chatAttachAlertPhotoLayout.u1 && chatAttachAlertPhotoLayout.v1 == null) {
                 return;
             }
-            chatAttachAlertPhotoLayout.j1 = vx4Var;
-            am.r(chatAttachAlertPhotoLayout.k1);
-            chatAttachAlertPhotoLayout.g0();
+            chatAttachAlertPhotoLayout.v1 = jy4Var;
+            bm.r(chatAttachAlertPhotoLayout.w1);
+            chatAttachAlertPhotoLayout.i0();
         }
     }
 }

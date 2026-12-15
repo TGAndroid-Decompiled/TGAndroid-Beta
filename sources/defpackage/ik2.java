@@ -1,93 +1,99 @@
 package defpackage;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-public final class ik2 implements gk2, s26, q26 {
-    public static final Map b;
-    public final Class a;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.Random;
+public final class ik2 {
+    public float g;
+    public float j;
+    private Path a = new Path();
+    public final float[] b = new float[4];
+    public final float[] c = new float[4];
+    public final Matrix d = new Matrix();
+    public final Random h = new Random();
+    public final byte f = 6;
+    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
+    public final float[] i = new float[6];
 
-    static {
-        int i = 0;
-        List b2 = tn2.b(bv4.class, dv4.class, rv4.class, tv4.class, uv4.class, vv4.class, wv4.class, xv4.class, yv4.class, zv4.class, cv4.class, ev4.class, fv4.class, gv4.class, hv4.class, iv4.class, jv4.class, kv4.class, lv4.class, mv4.class, ov4.class, pv4.class, qv4.class);
-        ArrayList arrayList = new ArrayList(un2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i >= 0) {
-                arrayList.add(new b58((Class) obj, Integer.valueOf(i)));
-                i = i2;
+    public ik2() {
+        for (int i = 0; i < this.f; i++) {
+            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+        }
+    }
+
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        float f3;
+        int i;
+        float f4;
+        float f5 = this.g;
+        float f6 = (f5 - 0.0f) - 0.0f;
+        float f7 = f5 + 0.0f + 0.0f;
+        float max = Math.max(f6, f7);
+        float f8 = this.e;
+        float f9 = max * f8 * 1.0f;
+        this.a.reset();
+        byte b = 0;
+        while (true) {
+            byte b2 = this.f;
+            if (b < b2) {
+                Matrix matrix = this.d;
+                matrix.reset();
+                float f10 = 360.0f / b2;
+                matrix.setRotate(b * f10, f, f2);
+                if (b % 2 == 0) {
+                    f3 = f6;
+                } else {
+                    f3 = f7;
+                }
+                float f11 = this.j;
+                float[] fArr = this.i;
+                float f12 = (fArr[b] * f11) + f3;
+                float[] fArr2 = this.b;
+                fArr2[0] = f;
+                float f13 = f2 - f12;
+                fArr2[1] = f13;
+                float f14 = f7;
+                fArr2[2] = o40.y(f11, fArr[b], f8, f + f9);
+                fArr2[3] = f13;
+                matrix.mapPoints(fArr2);
+                int i2 = b + 1;
+                if (i2 >= b2) {
+                    i = 0;
+                } else {
+                    i = i2;
+                }
+                if (i % 2 == 0) {
+                    f4 = f6;
+                } else {
+                    f4 = f14;
+                }
+                float f15 = this.j;
+                float[] fArr3 = this.c;
+                fArr3[0] = f;
+                float f16 = f2 - ((fArr[i] * f15) + f4);
+                fArr3[1] = f16;
+                float f17 = f6;
+                fArr3[2] = o40.y(f15, fArr[i], f8, f - f9);
+                fArr3[3] = f16;
+                matrix.reset();
+                matrix.setRotate(f10 * i, f, f2);
+                matrix.mapPoints(fArr3);
+                if (b == 0) {
+                    this.a.moveTo(fArr2[0], fArr2[1]);
+                }
+                this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
+                b = i2;
+                f7 = f14;
+                f6 = f17;
             } else {
-                throw new ArithmeticException("Index overflow has happened.");
+                canvas.save();
+                canvas.rotate(0.0f, f, f2);
+                canvas.drawPath(this.a, paint);
+                canvas.restore();
+                return;
             }
         }
-        b = rq6.e(arrayList);
-    }
-
-    public ik2(Class cls) {
-        cls.getClass();
-        this.a = cls;
-    }
-
-    @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (cls.isLocalClass()) {
-            String simpleName = cls.getSimpleName();
-            Method enclosingMethod = cls.getEnclosingMethod();
-            if (enclosingMethod != null) {
-                return mlb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-            }
-            Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-            if (enclosingConstructor != null) {
-                return mlb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
-            }
-            int g = mlb.g(simpleName, '$', 0, 6);
-            if (g == -1) {
-                return simpleName;
-            }
-            return simpleName.substring(g + 1, simpleName.length());
-        } else if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = z4e.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            if (str == null) {
-                return "Array";
-            }
-            return str;
-        } else {
-            String b3 = z4e.b(cls.getName());
-            if (b3 == null) {
-                return cls.getSimpleName();
-            }
-            return b3;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof ik2) && tze.a(this).equals(tze.a((ik2) obj))) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return tze.a(this).hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
     }
 }

@@ -1,21 +1,14 @@
 package defpackage;
-public enum gv3 implements dk {
-    ED256(-260),
-    ED512(-261),
-    ED25519(-8),
-    ES256(-7),
-    ECDH_HKDF_256(-25),
-    ES384(-35),
-    ES512(-36);
-    
-    public final short a;
+public final class gv3 {
+    public final int a;
+    public final boolean b;
+    public final byte[] c;
+    public final byte[] d;
 
-    gv3(int i) {
+    public gv3(int i, boolean z, byte[] bArr, byte[] bArr2) {
         this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+        this.b = z;
+        this.c = bArr;
+        this.d = bArr2;
     }
 }

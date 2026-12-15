@@ -20,12 +20,12 @@ public final class f12 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 1:
                 ((Float) valueAnimator.getAnimatedValue()).getClass();
-                b32Var.G();
+                b32Var.H();
                 b32Var.b.invalidate();
                 return;
             case 2:
                 b32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b32Var.F(b32Var.o3.a);
+                b32Var.G(b32Var.o3.a);
                 return;
             case 3:
                 b32Var.w1();

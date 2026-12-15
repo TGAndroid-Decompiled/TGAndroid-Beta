@@ -1,253 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.ui.PhotoViewer;
-public final class a58 extends FrameLayout {
-    public Bitmap a;
-    public HashMap b;
-    public boolean c;
-    public BitmapDrawable d;
-    public boolean e;
-    public boolean f;
-    public z48 h;
-    public boolean n;
-    public final ic7 r;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class a58 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final gd9 b;
 
-    public a58(Context context) {
-        super(context);
-        this.e = true;
-        this.r = new ic7(this, (byte) 5);
-    }
-
-    public final void a() {
-        this.a = null;
-        this.d = null;
-        setBackground(null);
-        HashMap hashMap = this.b;
-        if (hashMap != null) {
-            hashMap.clear();
-        }
-        removeAllViews();
-    }
-
-    public final void b(java.util.ArrayList r26, boolean r27, boolean r28, boolean r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a58.b(java.util.ArrayList, boolean, boolean, boolean):void");
-    }
-
-    public final void c() {
-        this.f = false;
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            getChildAt(i).setVisibility(0);
-        }
-        setBackground(this.d);
-    }
-
-    public final void d() {
-        z48 z48Var;
-        long j;
-        boolean z;
-        if (this.b != null && (z48Var = this.h) != null) {
-            PhotoViewer photoViewer = ((rh8) z48Var).a;
-            Drawable[] drawableArr = PhotoViewer.f9;
-            tnc tncVar = photoViewer.G2;
-            if (tncVar != null) {
-                j = tncVar.S();
-            } else {
-                j = 0;
-            }
-            for (Map.Entry entry : this.b.entrySet()) {
-                umc umcVar = (umc) entry.getValue();
-                if (umcVar.a == 11) {
-                    boolean z2 = true;
-                    int i = 0;
-                    if (!this.f && j >= umcVar.V && j < umcVar.W) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    View view = (View) entry.getKey();
-                    if (view.getVisibility() != 0) {
-                        z2 = false;
-                    }
-                    if (z2 != z) {
-                        if (!z) {
-                            i = 4;
-                        }
-                        view.setVisibility(i);
-                    }
-                    if (z && (view instanceof ww3)) {
-                        ((ww3) view).B(j);
-                    }
-                }
-            }
-        }
+    public a58(gd9 gd9Var, byte b) {
+        this.a = b;
+        this.b = gd9Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (!this.e) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gd9 gd9Var = this.b;
+        switch (b) {
+            case 0:
+                bm.E2(gd9Var);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                gd9Var.M0.e();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                gd9Var.R = null;
+                gd9Var.o0 = 0.0f;
+                gd9Var.m0 = null;
+                gd9Var.invalidate();
+                return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public Bitmap getBitmap() {
-        return this.a;
-    }
-
-    public Bitmap getThumb() {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        float max = Math.max(measuredWidth / am.M(120.0f), measuredHeight / am.M(120.0f));
-        Bitmap createBitmap = Bitmap.createBitmap((int) (measuredWidth / max), (int) (measuredHeight / max), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        float f = 1.0f / max;
-        canvas.scale(f, f);
-        draw(canvas);
-        return createBitmap;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ic7 ic7Var = this.r;
-        removeCallbacks(ic7Var);
-        if (this.n) {
-            postOnAnimation(ic7Var);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.r);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int measuredHeight;
-        if (this.b != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight2 = getMeasuredHeight();
-            int childCount = getChildCount();
-            for (int i8 = 0; i8 < childCount; i8++) {
-                View childAt = getChildAt(i8);
-                umc umcVar = (umc) this.b.get(childAt);
-                if (umcVar != null) {
-                    int measuredWidth2 = childAt.getMeasuredWidth();
-                    int measuredHeight3 = childAt.getMeasuredHeight();
-                    if (childAt instanceof ww3) {
-                        if (umcVar.A) {
-                            i5 = ((int) (((umcVar.f / 2.0f) + umcVar.c) * measuredWidth)) - (childAt.getMeasuredWidth() / 2);
-                            i7 = (int) (((umcVar.g / 2.0f) + umcVar.d) * measuredHeight2);
-                            measuredHeight = childAt.getMeasuredHeight() / 2;
-                        } else {
-                            i5 = ((int) (measuredWidth * umcVar.y)) - (childAt.getMeasuredWidth() / 2);
-                            i7 = (int) (measuredHeight2 * umcVar.z);
-                            measuredHeight = childAt.getMeasuredHeight() / 2;
-                        }
-                        i6 = i7 - measuredHeight;
-                    } else {
-                        i5 = (int) (measuredWidth * umcVar.c);
-                        i6 = (int) (measuredHeight2 * umcVar.d);
-                    }
-                    childAt.layout(i5, i6, measuredWidth2 + i5, measuredHeight3 + i6);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        this.c = true;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        if (this.b != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            int childCount = getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                umc umcVar = (umc) this.b.get(childAt);
-                if (umcVar != null) {
-                    if (childAt instanceof ww3) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(umcVar.q, 1073741824), 0);
-                        if (umcVar.A) {
-                            f = (umcVar.f * getMeasuredWidth()) / umcVar.q;
-                        } else {
-                            f = umcVar.v * ((umcVar.w * measuredWidth) / umcVar.q);
-                        }
-                        childAt.setScaleX(f);
-                        childAt.setScaleY(f);
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec((int) (measuredWidth * umcVar.f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (measuredHeight * umcVar.g), 1073741824));
-                    }
-                }
-            }
-        }
-        this.c = false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        BitmapDrawable bitmapDrawable = this.d;
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setAlpha((int) (255.0f * f));
-        }
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt != null && childAt.getParent() == this) {
-                childAt.setAlpha(f);
-            }
-        }
-    }
-
-    public void setBitmap(Bitmap bitmap) {
-        this.a = bitmap;
-        BitmapDrawable bitmapDrawable = new BitmapDrawable(bitmap);
-        this.d = bitmapDrawable;
-        setBackground(bitmapDrawable);
-    }
-
-    public void setVideoPosition(z48 z48Var) {
-        this.h = z48Var;
     }
 }

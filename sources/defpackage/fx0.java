@@ -1,5 +1,5 @@
 package defpackage;
-public final class fx0 implements u32, ny4, ud {
+public final class fx0 implements u32, bz4, vd {
     public final fy0 a;
 
     public fx0(fy0 fy0Var) {
@@ -7,7 +7,7 @@ public final class fx0 implements u32, ny4, ud {
     }
 
     @Override
-    public final void e(boolean z) {
+    public final void c(boolean z) {
         fy0 fy0Var = this.a;
         if (fy0Var.f0 && z) {
             return;
@@ -16,10 +16,10 @@ public final class fx0 implements u32, ny4, ud {
     }
 
     @Override
-    public final Object j(Object obj) {
+    public final Object n(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
-        if (this.a.f.getKeyboardHeight() >= am.M(20.0f)) {
+        if (this.a.f.getKeyboardHeight() >= bm.M(20.0f)) {
             z = true;
         } else {
             z = false;
@@ -28,7 +28,7 @@ public final class fx0 implements u32, ny4, ud {
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
+    public final void o(de deVar, int i) {
         this.a.m(false);
     }
 }

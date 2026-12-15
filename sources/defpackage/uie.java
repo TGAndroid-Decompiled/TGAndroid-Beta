@@ -1,17 +1,6 @@
 package defpackage;
-public final class uie implements fy7 {
-    public static final uie a = new Object();
-
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class uie extends aje {
+    public uie() {
+        super("Protocol message tag had invalid wire type.");
     }
 }

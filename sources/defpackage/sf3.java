@@ -1,21 +1,26 @@
 package defpackage;
-public abstract class sf3 {
-    public final int a;
-    public final z9c b;
-    public final int c;
-    public final sr4 d;
 
-    public sf3(int i, z9c z9cVar, int i2) {
-        this.a = i;
-        this.b = z9cVar;
-        this.c = i2;
-        this.d = z9cVar.d[i2];
-    }
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.lang.reflect.InvocationTargetException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class sf3 extends saf {
+    public final Object a = new Object();
+    public final ExecutorService b = Executors.newFixedThreadPool(4, new rf3());
+    public volatile Handler c;
 
-    public abstract int a();
-
-    public boolean b(sf3 sf3Var) {
-        mf3 mf3Var = (mf3) sf3Var;
-        return false;
+    public static Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return gp.c(looper);
+        }
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
+            return new Handler(looper);
+        } catch (InvocationTargetException unused2) {
+            return new Handler(looper);
+        }
     }
 }

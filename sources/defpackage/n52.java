@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class n52 implements qkc {
+public final class n52 implements jmc {
     public final byte a;
     public final u52 b;
 
@@ -31,8 +31,8 @@ public final class n52 implements qkc {
                         u52Var.T = walletuseraddress.public_key;
                     }
                     u52Var.M.a(u52Var.S, user);
-                    u52Var.w0();
-                    u52Var.m0();
+                    u52Var.x0();
+                    u52Var.n0();
                     return;
                 }
                 return;
@@ -41,7 +41,7 @@ public final class n52 implements qkc {
                 String str2 = (String) obj2;
                 if (!u52Var.W && wallettransaction != null) {
                     u52Var.s0 = wallettransaction.fee;
-                    u52Var.x0();
+                    u52Var.y0();
                     return;
                 }
                 return;

@@ -1,17 +1,15 @@
 package defpackage;
-public final class q2e implements fy7 {
-    public static final q2e a = new Object();
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
-    }
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class q2e extends PhantomReference {
+    public final Set a;
+    public final pw b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public q2e(zk2 zk2Var, ReferenceQueue referenceQueue, Set set, pw pwVar) {
+        super(zk2Var, referenceQueue);
+        this.a = set;
+        this.b = pwVar;
     }
 }

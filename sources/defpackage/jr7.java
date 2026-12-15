@@ -1,28 +1,22 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.view.View;
-public final class jr7 implements be9, ty7 {
-    public final ms7 a;
+public final class jr7 extends View.BaseSavedState {
+    public static final Parcelable.Creator<jr7> CREATOR = new n37((byte) 4);
+    public int a;
 
-    public jr7(ms7 ms7Var) {
-        this.a = ms7Var;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" scrollPosition=");
+        return ms9.k(sb, this.a, "}");
     }
 
     @Override
-    public final kbd F0(View view, kbd kbdVar) {
-        xv5 I0 = am.I0(kbdVar, false);
-        int i = I0.d;
-        ms7 ms7Var = this.a;
-        ms7Var.H = i;
-        ms7Var.Q = kbdVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        ms7Var.b2(false);
-        view.post(new mr7(ms7Var, (byte) 2));
-        return kbd.b;
-    }
-
-    @Override
-    public final void e() {
-        this.a.g2();
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.a);
     }
 }

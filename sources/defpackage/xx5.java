@@ -1,49 +1,36 @@
 package defpackage;
+public final class xx5 extends es5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class xx5 implements xkc {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+    public xx5(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+    }
 
-    public xx5(li7 li7Var, ce ceVar, hw1 hw1Var, pn1 pn1Var, long j, wz wzVar) {
-        this.a = (byte) 1;
-        this.d = li7Var;
-        this.b = ceVar;
-        this.e = hw1Var;
-        this.f = pn1Var;
-        this.c = j;
-        this.g = wzVar;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && xx5.class == obj.getClass()) {
+                xx5 xx5Var = (xx5) obj;
+                if (this.c.equals(xx5Var.c) && this.b.equals(xx5Var.b) && this.d.equals(xx5Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.d.hashCode() + zu2.h(zu2.h(527, 31, this.b), 31, this.c);
     }
 
     @Override
-    public final void a(java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xx5.a(java.lang.Object):void");
-    }
-
-    public xx5(d3b d3bVar, boolean[] zArr, ce ceVar, d25 d25Var, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload) {
-        this.a = (byte) 2;
-        this.d = d3bVar;
-        this.e = zArr;
-        this.b = ceVar;
-        this.f = d25Var;
-        this.c = j;
-        this.g = stargiftdepositpayload;
-    }
-
-    public xx5(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.f = tLObject;
-        this.g = tLObject2;
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

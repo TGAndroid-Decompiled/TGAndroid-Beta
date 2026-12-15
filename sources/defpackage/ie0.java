@@ -1,15 +1,15 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class ie0 extends ez2 {
-    public Iterator a;
-    public Object b;
+public final class ie0 extends rz2 {
+    public Object[] a;
+    public int b;
     public int c;
+    public Object d;
+    public int e;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return k1e.b(null, this);
+        this.d = obj;
+        this.e |= Integer.MIN_VALUE;
+        return c3e.c(null, this);
     }
 }

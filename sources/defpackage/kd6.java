@@ -1,378 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Handler;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
-public abstract class kd6 implements msa {
-    public static final Method Q;
-    public static final Method R;
-    public static final Method S;
-    public b73 E;
-    public View F;
-    public AdapterView.OnItemClickListener G;
-    public final Handler L;
-    public Rect N;
-    public boolean O;
-    public final mq P;
-    public final Context a;
-    public ListAdapter b;
-    public eu3 c;
-    public int f;
-    public int h;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public final int d = -2;
-    public int e = -2;
-    public final short n = 1002;
-    public int x = 0;
-    public final int y = Integer.MAX_VALUE;
-    public final id6 H = new id6(this, (byte) 1);
-    public final u34 I = new u34(this, (byte) 3);
-    public final jd6 J = new jd6(this);
-    public final id6 K = new id6(this, (byte) 0);
-    public final Rect M = new Rect();
+import android.graphics.Color;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
+public final class kd6 {
+    public float A;
+    public boolean B;
+    public final RenderNode a;
+    public final RuntimeShader b;
+    public RuntimeShader c;
+    public RuntimeShader d;
+    public RenderEffect e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public int s;
+    public float t;
+    public float u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        Class cls = Boolean.TYPE;
-        if (i <= 28) {
-            try {
-                Q = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
-            } catch (NoSuchMethodException unused) {
-                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
-            }
-            try {
-                S = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
-            } catch (NoSuchMethodException unused2) {
-                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
-            }
-        }
-        if (Build.VERSION.SDK_INT <= 23) {
-            try {
-                R = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
-            } catch (NoSuchMethodException unused3) {
-                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
-            }
-        }
+    public kd6(RenderNode renderNode) {
+        this.a = renderNode;
+        RuntimeShader e = gc.e(bm.y2(null, 2131624084));
+        this.b = e;
+        this.d = e;
+        RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(e, "img");
+        this.e = createRuntimeShaderEffect;
+        renderNode.setRenderEffect(createRuntimeShaderEffect);
     }
 
-    public kd6(Context context, AttributeSet attributeSet, int i) {
-        Drawable drawable;
-        int resourceId;
-        this.a = context;
-        this.L = new Handler(context.getMainLooper());
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, u99.o, i, 0);
-        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
-        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
-        this.h = dimensionPixelOffset;
-        if (dimensionPixelOffset != 0) {
-            this.r = true;
-        }
-        obtainStyledAttributes.recycle();
-        ?? popupWindow = new PopupWindow(context, attributeSet, i, 0);
-        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, u99.s, i, 0);
-        if (obtainStyledAttributes2.hasValue(2)) {
-            popupWindow.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
-        }
-        if (obtainStyledAttributes2.hasValue(0) && (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) != 0) {
-            drawable = b0e.a(context, resourceId);
-        } else {
-            drawable = obtainStyledAttributes2.getDrawable(0);
-        }
-        popupWindow.setBackgroundDrawable(drawable);
-        obtainStyledAttributes2.recycle();
-        this.P = popupWindow;
-        popupWindow.setInputMethodMode(1);
-    }
-
-    @Override
-    public final boolean a() {
-        return this.P.isShowing();
-    }
-
-    public final int b() {
-        return this.f;
-    }
-
-    public final void c(int i) {
-        this.f = i;
-    }
-
-    @Override
-    public final eu3 d() {
-        return this.c;
-    }
-
-    @Override
-    public final void dismiss() {
-        mq mqVar = this.P;
-        mqVar.dismiss();
-        mqVar.setContentView(null);
-        this.c = null;
-        this.L.removeCallbacks(this.H);
-    }
-
-    @Override
-    public final void f() {
-        int i;
-        boolean z;
-        int a;
-        int makeMeasureSpec;
-        int i2;
-        int i3;
-        boolean z2;
-        eu3 eu3Var;
-        int i4;
-        int i5;
-        eu3 eu3Var2 = this.c;
-        Context context = this.a;
-        mq mqVar = this.P;
-        int i6 = 0;
-        if (eu3Var2 == null) {
-            eu3 q = q(context, !this.O);
-            this.c = q;
-            q.setAdapter(this.b);
-            this.c.setOnItemClickListener(this.G);
-            this.c.setFocusable(true);
-            this.c.setFocusableInTouchMode(true);
-            this.c.setOnItemSelectedListener(new fd6(this, (byte) 0));
-            this.c.setOnScrollListener(this.J);
-            mqVar.setContentView(this.c);
-        } else {
-            ViewGroup viewGroup = (ViewGroup) mqVar.getContentView();
-        }
-        Drawable background = mqVar.getBackground();
-        Rect rect = this.M;
-        if (background != null) {
-            background.getPadding(rect);
-            int i7 = rect.top;
-            i = rect.bottom + i7;
-            if (!this.r) {
-                this.h = -i7;
-            }
-        } else {
-            rect.setEmpty();
-            i = 0;
-        }
-        if (mqVar.getInputMethodMode() == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        View view = this.F;
-        int i8 = this.h;
-        if (Build.VERSION.SDK_INT <= 23) {
-            Method method = R;
-            if (method != null) {
-                try {
-                    a = ((Integer) method.invoke(mqVar, view, Integer.valueOf(i8), Boolean.valueOf(z))).intValue();
-                } catch (Exception unused) {
-                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
-                }
-            }
-            a = mqVar.getMaxAvailableHeight(view, i8);
-        } else {
-            a = gd6.a(mqVar, view, i8, z);
-        }
-        int i9 = this.d;
-        if (i9 == -1) {
-            i3 = a + i;
-        } else {
-            int i10 = this.e;
-            if (i10 != -2) {
-                if (i10 != -1) {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i10, 1073741824);
-                } else {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), 1073741824);
-                }
-            } else {
-                makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), Integer.MIN_VALUE);
-            }
-            int a2 = this.c.a(makeMeasureSpec, a);
-            if (a2 > 0) {
-                i2 = this.c.getPaddingBottom() + this.c.getPaddingTop() + i;
-            } else {
-                i2 = 0;
-            }
-            i3 = a2 + i2;
-        }
-        if (mqVar.getInputMethodMode() == 2) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        mqVar.setWindowLayoutType(this.n);
-        if (mqVar.isShowing()) {
-            View view2 = this.F;
-            WeakHashMap weakHashMap = qpc.a;
-            if (view2.isAttachedToWindow()) {
-                int i11 = this.e;
-                if (i11 == -1) {
-                    i11 = -1;
-                } else if (i11 == -2) {
-                    i11 = this.F.getWidth();
-                }
-                if (i9 == -1) {
-                    if (z2) {
-                        i9 = i3;
-                    } else {
-                        i9 = -1;
-                    }
-                    int i12 = this.e;
-                    if (z2) {
-                        if (i12 == -1) {
-                            i5 = -1;
-                        } else {
-                            i5 = 0;
-                        }
-                        mqVar.setWidth(i5);
-                        mqVar.setHeight(0);
-                    } else {
-                        if (i12 == -1) {
-                            i6 = -1;
-                        }
-                        mqVar.setWidth(i6);
-                        mqVar.setHeight(-1);
-                    }
-                } else if (i9 == -2) {
-                    i9 = i3;
-                }
-                mqVar.setOutsideTouchable(true);
-                View view3 = this.F;
-                int i13 = i11;
-                int i14 = this.f;
-                int i15 = this.h;
-                if (i13 < 0) {
-                    i4 = -1;
-                } else {
-                    i4 = i13;
-                }
-                if (i9 < 0) {
-                    i9 = -1;
-                }
-                mqVar.update(view3, i14, i15, i4, i9);
-                return;
-            }
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        if (this.x == f && this.y == f2 && this.z == f3 && this.A == f4 && this.t == f5 && this.u == f6 && this.v == f7 && this.w == f8) {
             return;
         }
-        int i16 = this.e;
-        if (i16 == -1) {
-            i16 = -1;
-        } else if (i16 == -2) {
-            i16 = this.F.getWidth();
+        this.x = f;
+        this.y = f2;
+        this.z = f3;
+        this.A = f4;
+        this.t = f5;
+        this.u = f6;
+        this.v = f7;
+        this.w = f8;
+        this.B = true;
+    }
+
+    public final void b(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, int i, float f12, float f13, int i2) {
+        float f14;
+        float f15;
+        float f16;
+        float f17;
+        int length;
+        float f18 = f5 + f8;
+        if (f18 > f2) {
+            float f19 = f5 / f18;
+            f14 = f2 * f19;
+            f15 = (1.0f - f19) * f2;
+        } else {
+            f14 = f5;
+            f15 = f8;
         }
-        if (i9 == -1) {
-            i9 = -1;
-        } else if (i9 == -2) {
-            i9 = i3;
+        float f20 = f6 + f7;
+        if (f20 > f2) {
+            float f21 = f6 / f20;
+            f16 = f2 * f21;
+            f17 = (1.0f - f21) * f2;
+        } else {
+            f16 = f6;
+            f17 = f7;
         }
-        mqVar.setWidth(i16);
-        mqVar.setHeight(i9);
-        if (Build.VERSION.SDK_INT <= 28) {
-            Method method2 = Q;
-            if (method2 != null) {
-                try {
-                    method2.invoke(mqVar, Boolean.TRUE);
-                } catch (Exception unused2) {
-                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
+        if (this.i != i2 || Math.abs(this.j - f) > 0.1f || Math.abs(this.k - f2) > 0.1f || Math.abs(this.l - f14) > 0.1f || Math.abs(this.m - f16) > 0.1f || Math.abs(this.n - f17) > 0.1f || Math.abs(this.o - f15) > 0.1f || Math.abs(this.p - f9) > 0.1f || Math.abs(this.q - f10) > 0.1f || Math.abs(this.r - f11) > 0.1f || this.s != i || this.B) {
+            this.B = false;
+            if (this.t > 0.0f) {
+                RuntimeShader runtimeShader = this.c;
+                if (runtimeShader == null) {
+                    gc.c();
+                    runtimeShader = gc.e(bm.y2(null, 2131624083));
+                    this.c = runtimeShader;
                 }
+                this.d = runtimeShader;
+            } else {
+                this.d = this.b;
             }
-        } else {
-            hd6.b(mqVar, true);
-        }
-        mqVar.setOutsideTouchable(true);
-        mqVar.setTouchInterceptor(this.I);
-        if (this.w) {
-            mqVar.setOverlapAnchor(this.s);
-        }
-        if (Build.VERSION.SDK_INT <= 28) {
-            Method method3 = S;
-            if (method3 != null) {
-                try {
-                    method3.invoke(mqVar, this.N);
-                } catch (Exception e) {
-                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
-                }
+            this.s = i;
+            float alpha = Color.alpha(i) / 255.0f;
+            float f22 = 1.0f / i2;
+            this.i = i2;
+            this.j = f;
+            this.k = f2;
+            this.n = f17;
+            this.m = f16;
+            this.o = f15;
+            this.l = f14;
+            this.p = f9;
+            this.d.setFloatUniform("size", (f / 2.0f) * f22, (f2 / 2.0f) * f22);
+            this.d.setFloatUniform("radius", f17 * f22, f16 * f22, f15 * f22, f14 * f22);
+            this.d.setFloatUniform("thickness", f9 * f22);
+            RuntimeShader runtimeShader2 = this.d;
+            this.q = f10;
+            runtimeShader2.setFloatUniform("refract_intensity", f10);
+            RuntimeShader runtimeShader3 = this.d;
+            this.r = f11;
+            runtimeShader3.setFloatUniform("refract_index", f11);
+            this.d.setFloatUniform("foreground_color_premultiplied", (Color.red(i) / 255.0f) * alpha, (Color.green(i) / 255.0f) * alpha, (Color.blue(i) / 255.0f) * alpha, alpha);
+            RuntimeShader runtimeShader4 = this.d;
+            if (runtimeShader4 == this.c) {
+                runtimeShader4.setFloatUniform("arrow", this.t * f22, this.u * f22, this.v * f22, this.w * f22);
+                this.d.setFloatUniform("arrow_axis", this.x * f22, this.y * f22, this.z, this.A);
             }
-        } else {
-            hd6.a(mqVar, this.N);
-        }
-        mqVar.showAsDropDown(this.F, this.f, this.h, this.x);
-        this.c.setSelection(-1);
-        if ((!this.O || this.c.isInTouchMode()) && (eu3Var = this.c) != null) {
-            eu3Var.setListSelectionHidden(true);
-            eu3Var.requestLayout();
-        }
-        if (!this.O) {
-            this.L.post(this.K);
-        }
-    }
-
-    public final Drawable h() {
-        return this.P.getBackground();
-    }
-
-    public final void j(Drawable drawable) {
-        this.P.setBackgroundDrawable(drawable);
-    }
-
-    public final void k(int i) {
-        this.h = i;
-        this.r = true;
-    }
-
-    public final int n() {
-        if (!this.r) {
-            return 0;
-        }
-        return this.h;
-    }
-
-    public void o(ListAdapter listAdapter) {
-        b73 b73Var = this.E;
-        if (b73Var == null) {
-            this.E = new b73(this, (byte) 1);
-        } else {
-            ListAdapter listAdapter2 = this.b;
-            if (listAdapter2 != null) {
-                listAdapter2.unregisterDataSetObserver(b73Var);
+            int i3 = (i2 * i2) + 1;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr != null && renderEffectArr.length == i3) {
+                Arrays.fill(renderEffectArr, (Object) null);
+            } else {
+                this.f = new RenderEffect[i3];
+                this.g = new float[i3];
+                this.h = new float[i3];
             }
         }
-        this.b = listAdapter;
-        if (listAdapter != null) {
-            listAdapter.registerDataSetObserver(this.E);
+        float f23 = i2;
+        float f24 = (((f / 2.0f) + f3) - f12) / f23;
+        float f25 = (((f2 / 2.0f) + f4) - f13) / f23;
+        if (f12 == ((int) f12) && f13 == ((int) f13)) {
+            int i4 = (int) (-f13);
+            int i5 = i4 % i2;
+            if (i5 == 0) {
+                i5 = 0;
+            } else if ((((i4 ^ i2) >> 31) | 1) <= 0) {
+                i5 += i2;
+            }
+            int i6 = (int) (-f12);
+            int i7 = i6 % i2;
+            length = (i5 * i2) + (i7 == 0 ? 0 : (((i6 ^ i2) >> 31) | 1) > 0 ? i7 : i7 + i2);
+        } else {
+            length = this.f.length - 1;
         }
-        eu3 eu3Var = this.c;
-        if (eu3Var != null) {
-            eu3Var.setAdapter(this.b);
+        RenderEffect renderEffect = this.f[length];
+        if (renderEffect == null || this.g[length] != f24 || this.h[length] != f25) {
+            this.d.setFloatUniform("center", f24, f25);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.d, "img");
+            this.f[length] = renderEffect;
+            this.g[length] = f24;
+            this.h[length] = f25;
         }
-    }
-
-    public eu3 q(Context context, boolean z) {
-        return new eu3(context, z);
-    }
-
-    public final void r(int i) {
-        Drawable background = this.P.getBackground();
-        if (background != null) {
-            Rect rect = this.M;
-            background.getPadding(rect);
-            this.e = rect.left + rect.right + i;
-            return;
+        if (this.e != renderEffect) {
+            RenderNode renderNode = this.a;
+            this.e = renderEffect;
+            renderNode.setRenderEffect(renderEffect);
         }
-        this.e = i;
     }
 }

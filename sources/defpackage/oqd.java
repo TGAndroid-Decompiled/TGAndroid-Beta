@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class oqd {
-    public static final psf a = new psf((byte) 25);
+public final class oqd extends ym9 {
 }

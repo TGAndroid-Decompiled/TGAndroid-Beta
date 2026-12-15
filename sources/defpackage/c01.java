@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class c01 implements ry7 {
+public final class c01 implements qz7 {
     public long a;
     public long b;
     public Object c;
@@ -9,29 +9,23 @@ public final class c01 implements ry7 {
 
     public c01(long j, int i) {
         boolean z;
-        if (((gk) this.c) == null) {
+        if (((hk) this.c) == null) {
             z = true;
         } else {
             z = false;
         }
-        g5f.p(z);
+        a7f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
-    public final q6a C() {
-        boolean z;
-        if (this.a != -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        g5f.p(z);
-        return new yd0((nn4) this.c, this.a, (byte) 1);
+    public final void T(long j) {
+        long[] jArr = (long[]) ((r37) this.d).b;
+        this.b = jArr[gmc.f(jArr, j, true)];
     }
 
-    public final od4 a(int i, long j) {
+    public final ce4 a(int i, long j) {
         boolean z;
         String str;
         boolean z2;
@@ -48,13 +42,13 @@ public final class c01 implements ry7 {
             }
             z |= z2;
         }
-        od4 od4Var = (od4) this.c;
+        ce4 ce4Var = (ce4) this.c;
         if (z) {
             str = "opened";
         } else {
             str = "neighbour";
         }
-        return new od4(od4Var.a, od4Var.b, str);
+        return new ce4(ce4Var.a, ce4Var.b, str);
     }
 
     public final void b(Exception exc) {
@@ -64,9 +58,9 @@ public final class c01 implements ry7 {
             this.c = exc;
         }
         if (this.a == -9223372036854775807L) {
-            ((u50) ((qc3) this.d).r).getClass();
-            synchronized (s50.s) {
-                if (s50.u > 0) {
+            ((v50) ((ed3) this.d).r).getClass();
+            synchronized (t50.s) {
+                if (t50.u > 0) {
                     z = true;
                 } else {
                     z = false;
@@ -92,13 +86,7 @@ public final class c01 implements ry7 {
     }
 
     @Override
-    public final void h0(long j) {
-        long[] jArr = (long[]) ((w27) this.d).b;
-        this.b = jArr[nkc.f(jArr, j, true)];
-    }
-
-    @Override
-    public final long o(kd3 kd3Var) {
+    public final long g(yd3 yd3Var) {
         long j = this.b;
         if (j < 0) {
             return -1L;
@@ -108,6 +96,18 @@ public final class c01 implements ry7 {
         return j2;
     }
 
+    @Override
+    public final u7a j() {
+        boolean z;
+        if (this.a != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7f.p(z);
+        return new zd0((bo4) this.c, this.a, (byte) 1);
+    }
+
     public c01(Object obj, Object obj2, long j, long j2) {
         this.c = obj;
         this.d = obj2;
@@ -115,8 +115,8 @@ public final class c01 implements ry7 {
         this.b = j2;
     }
 
-    public c01(qc3 qc3Var) {
-        this.d = qc3Var;
+    public c01(ed3 ed3Var) {
+        this.d = ed3Var;
         this.a = -9223372036854775807L;
         this.b = -9223372036854775807L;
     }

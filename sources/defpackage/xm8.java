@@ -1,8 +1,43 @@
 package defpackage;
-public final class xm8 extends bn8 {
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xm8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ym8 b;
+
+    public xm8(ym8 ym8Var, byte b) {
+        this.a = b;
+        this.b = ym8Var;
+    }
+
     @Override
-    public void u(zm8 zm8Var, k07 k07Var) {
-        super.u(zm8Var, k07Var);
-        k07Var.a.putInt("deviceType", zm8Var.a.getDeviceType());
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ym8 ym8Var = this.b;
+        switch (b) {
+            case 0:
+                ym8Var.h = false;
+                ym8Var.a = ym8Var.c;
+                ym8Var.invalidate();
+                int i = ym8Var.K;
+                if (i >= 0) {
+                    ym8Var.b(i);
+                    ym8Var.K = -1;
+                    return;
+                }
+                return;
+            default:
+                ym8Var.n = false;
+                ym8Var.h = false;
+                ym8Var.invalidate();
+                int i2 = ym8Var.K;
+                if (i2 >= 0) {
+                    ym8Var.b(i2);
+                    ym8Var.K = -1;
+                }
+                ym8Var.a();
+                return;
+        }
     }
 }

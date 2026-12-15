@@ -1,113 +1,59 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-public final class ej1 implements ewb {
-    public final fj1 a;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ej1 extends zf9 {
+    public final int c;
+    public final rxb d;
+    public final gj1 e;
 
-    public ej1(fj1 fj1Var) {
-        this.a = fj1Var;
+    public ej1(gj1 gj1Var, int i, rxb rxbVar) {
+        this.e = gj1Var;
+        this.c = i;
+        this.d = rxbVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.a.K;
+    public final boolean D(bh9 bh9Var) {
+        return true;
     }
 
     @Override
-    public final void c(float f, float f2, int i, int i2) {
-        jwb.q(f, f2, i, i2);
+    public final int b() {
+        return this.e.c.size();
     }
 
     @Override
-    public final ColorFilter d() {
-        return jwb.v3;
+    public final void t(defpackage.bh9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ej1.t(bh9, int):void");
     }
 
     @Override
-    public final Paint e(String str) {
-        if (str.equals("paintDivider")) {
-            return this.a.z0;
-        }
-        return jwb.U0(str);
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new bh9(new a1c(this.c, 3, this.d, context));
     }
 
     @Override
-    public final boolean f() {
-        return uma.C0;
-    }
-
-    @Override
-    public final int g(int i) {
-        return j(i);
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        fj1 fj1Var = this.a;
-        Drawable drawable = fj1Var.y0;
-        Drawable drawable2 = fj1Var.x0;
-        if (str.equals("drawableMsgIn")) {
-            return fj1Var.t0;
-        }
-        if (str.equals("drawableMsgInSelected")) {
-            return fj1Var.u0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return fj1Var.v0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return fj1Var.w0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(j(jwb.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(j(jwb.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        } else {
-            ewb ewbVar = fj1Var.r0;
-            if (ewbVar != null) {
-                return ewbVar.getDrawable(str);
+    public final void y(bh9 bh9Var) {
+        TLRPC.WallPaper wallPaper;
+        gj1 gj1Var = this.e;
+        ArrayList arrayList = gj1Var.c;
+        int b = bh9Var.b();
+        View view = bh9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            ug2 ug2Var = (ug2) arrayList.get(b);
+            a1c a1cVar = (a1c) view;
+            a1cVar.h(ug2Var.d, false);
+            if (ug2Var.a.b) {
+                wallPaper = null;
+            } else {
+                wallPaper = gj1Var.w;
             }
-            return jwb.Q0(str);
+            a1cVar.setFallbackWallpaper(wallPaper);
         }
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final int j(int i) {
-        fj1 fj1Var = this.a;
-        SparseIntArray sparseIntArray = fj1Var.s0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        ewb ewbVar = fj1Var.r0;
-        if (ewbVar != null) {
-            return ewbVar.j(i);
-        }
-        return jwb.x0(null, i, false);
-    }
-
-    @Override
-    public final int l(int i) {
-        return j(i);
-    }
-
-    @Override
-    public final ewb i() {
-        return this;
-    }
-
-    @Override
-    public final void k(int i, int i2) {
     }
 }

@@ -1,20 +1,68 @@
 package defpackage;
-public interface kaf {
-    boolean a(Object obj);
+public abstract class kaf {
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
+        }
+        if ("American Express".equalsIgnoreCase(str)) {
+            return "American Express";
+        }
+        if ("MasterCard".equalsIgnoreCase(str)) {
+            return "MasterCard";
+        }
+        if ("Diners Club".equalsIgnoreCase(str)) {
+            return "Diners Club";
+        }
+        if ("Discover".equalsIgnoreCase(str)) {
+            return "Discover";
+        }
+        if ("JCB".equalsIgnoreCase(str)) {
+            return "JCB";
+        }
+        if ("Visa".equalsIgnoreCase(str)) {
+            return "Visa";
+        }
+        return "Unknown";
+    }
 
-    void b(Object obj);
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
+        }
+        if ("credit".equalsIgnoreCase(str)) {
+            return "credit";
+        }
+        if ("debit".equalsIgnoreCase(str)) {
+            return "debit";
+        }
+        if ("prepaid".equalsIgnoreCase(str)) {
+            return "prepaid";
+        }
+        return "unknown";
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, kod kodVar);
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
-    void d(Object obj, uj9 uj9Var);
+    public static boolean d(String str) {
+        if (str != null && str.trim().length() != 0) {
+            return false;
+        }
+        return true;
+    }
 
-    void e(a1f a1fVar, a1f a1fVar2);
-
-    boolean f(a1f a1fVar, a1f a1fVar2);
-
-    int g(a1f a1fVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
+    }
 }

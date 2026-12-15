@@ -1,282 +1,195 @@
 package defpackage;
+
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import java.util.ArrayList;
 public final class jf1 {
-    public final byte a;
-    public byte[] b;
-    public int c;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
     public int d;
     public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
     public jf1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
         this.e = 0;
+        this.f = 0;
+        this.h = i2;
     }
 
-    public final void a() {
-        boolean z;
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
+        }
+    }
+
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if1 if1Var = (if1) arrayList.get(size);
+                int i = if1Var.c;
+                if (i == length) {
+                    if1Var.c = i - 1;
+                } else {
+                    return;
+                }
+            }
+        }
+    }
+
+    public final h73 c(int i) {
+        float f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
+        }
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
+            return null;
+        }
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
+                i5 = 1;
+            } else if (this.g == 2 && i4 > 0) {
+                i5 = 2;
+            } else {
+                i5 = 0;
+            }
+        }
+        if (i5 != 1) {
+            if (i5 != 2) {
+                f = o40.B(i3, 32.0f, 0.8f, 0.1f);
+            } else {
+                f = o40.B(32 - length, 32.0f, 0.8f, 0.1f);
+            }
+        } else {
+            f = 0.5f;
+        }
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new h73(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+    }
+
+    public final SpannableString d() {
         int i;
-        int i2 = this.c;
-        if (i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0))) {
-            z = true;
-        } else {
-            z = false;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = -1;
+        int i7 = 0;
+        int i8 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i7 >= arrayList.size()) {
+                break;
+            }
+            if1 if1Var = (if1) arrayList.get(i7);
+            boolean z2 = if1Var.b;
+            int i9 = if1Var.a;
+            if (i9 != 8) {
+                if (i9 == 7) {
+                    z = true;
+                } else {
+                    i6 = kf1.B[i9];
+                    z = false;
+                }
+            }
+            int i10 = if1Var.c;
+            i7++;
+            if (i7 < arrayList.size()) {
+                i = ((if1) arrayList.get(i7)).c;
+            } else {
+                i = length;
+            }
+            if (i10 != i) {
+                if (i3 != -1) {
+                    if (!z2) {
+                        i2 = 33;
+                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
+                        i3 = -1;
+                    } else {
+                        i2 = 33;
+                    }
+                } else {
+                    i2 = 33;
+                    if (z2) {
+                        i3 = i10;
+                    }
+                }
+                if (i4 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
+                        i4 = -1;
+                    }
+                } else if (z) {
+                    i4 = i10;
+                }
+                if (i6 != i5) {
+                    if (i5 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
+                    }
+                    i5 = i6;
+                    i8 = i10;
+                }
+            }
         }
-        g5f.p(z);
-    }
-
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
-
-    public final void c() {
-        if (this.d == 0) {
-            return;
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
         }
-        this.d = 0;
-        this.c++;
-        a();
-    }
-
-    public final int d() {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
+        if (i4 != -1 && i4 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
         }
-        g5f.p(z);
-        return this.c;
+        if (i8 != length && i5 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
     }
 
     public final boolean e() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 1:
-                if ((this.b[this.c] & (128 >> this.d)) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                m();
-                return z;
-            default:
-                if ((((this.b[this.d] & 255) >> this.e) & 1) == 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                n(1);
-                return z2;
+        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
+            return true;
         }
-    }
-
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 > 8) {
-                        int i4 = i3 - 8;
-                        this.d = i4;
-                        byte[] bArr = this.b;
-                        int i5 = this.c;
-                        this.c = i5 + 1;
-                        i2 |= (bArr[i5] & 255) << i4;
-                    } else {
-                        byte[] bArr2 = this.b;
-                        int i6 = this.c;
-                        int i7 = (i2 | ((bArr2[i6] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i6 + 1;
-                        }
-                        a();
-                        return i7;
-                    }
-                }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (255 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
-                }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
-        }
-    }
-
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
-            return;
-        }
-        byte b3 = (byte) (bArr[i2] & (255 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
-
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = nkc.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = nkc.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
-
-    public final void i(int i, byte[] bArr) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        g5f.p(z);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
-
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
-
-    public final void k(o58 o58Var) {
-        j(o58Var.c, o58Var.a);
-        l(o58Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
-    }
-
-    public final void n(int i) {
-        boolean z;
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
-                }
-                a();
-                return;
-            default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                if (i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                g5f.p(z);
-                return;
-        }
-    }
-
-    public final void o(int i) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        g5f.p(z);
-        this.c += i;
-        a();
-    }
-
-    public jf1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public jf1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
-
-    public jf1() {
-        this.a = (byte) 1;
-        this.b = nkc.b;
+        return false;
     }
 }

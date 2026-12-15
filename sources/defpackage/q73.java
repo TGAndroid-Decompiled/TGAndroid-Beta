@@ -1,57 +1,135 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
+import android.database.Cursor;
 import android.view.View;
-import java.util.HashSet;
-public final class q73 extends View implements bwb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.Filter;
+import android.widget.Filterable;
+import android.widget.ImageView;
+public abstract class q73 extends BaseAdapter implements Filterable {
+    public boolean a;
+    public boolean b;
+    public Cursor c;
+    public int d;
+    public o73 e;
+    public p73 f;
+    public r73 h;
 
-    public q73(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(am.M(24.0f));
-        textPaint2.setTextSize(am.M(14.0f));
-        textPaint.setColor(jwb.x0(null, jwb.G6, false));
-        textPaint2.setColor(jwb.x0(null, jwb.H6, false));
+    public abstract void a(View view, Cursor cursor);
+
+    public void b(Cursor cursor) {
+        Cursor cursor2 = this.c;
+        if (cursor == cursor2) {
+            cursor2 = null;
+        } else {
+            if (cursor2 != null) {
+                o73 o73Var = this.e;
+                if (o73Var != null) {
+                    cursor2.unregisterContentObserver(o73Var);
+                }
+                p73 p73Var = this.f;
+                if (p73Var != null) {
+                    cursor2.unregisterDataSetObserver(p73Var);
+                }
+            }
+            this.c = cursor;
+            if (cursor != null) {
+                o73 o73Var2 = this.e;
+                if (o73Var2 != null) {
+                    cursor.registerContentObserver(o73Var2);
+                }
+                p73 p73Var2 = this.f;
+                if (p73Var2 != null) {
+                    cursor.registerDataSetObserver(p73Var2);
+                }
+                this.d = cursor.getColumnIndexOrThrow("_id");
+                this.a = true;
+                notifyDataSetChanged();
+            } else {
+                this.d = -1;
+                this.a = false;
+                notifyDataSetInvalidated();
+            }
+        }
+        if (cursor2 != null) {
+            cursor2.close();
+        }
+    }
+
+    public abstract String c(Cursor cursor);
+
+    @Override
+    public final int getCount() {
+        Cursor cursor;
+        if (this.a && (cursor = this.c) != null) {
+            return cursor.getCount();
+        }
+        return 0;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public View getDropDownView(int i, View view, ViewGroup viewGroup) {
+        if (this.a) {
+            this.c.moveToPosition(i);
+            if (view == null) {
+                apb apbVar = (apb) this;
+                view = apbVar.s.inflate(apbVar.r, viewGroup, false);
+            }
+            a(view, this.c);
+            return view;
+        }
+        return null;
     }
 
     @Override
-    public final void updateColors() {
-        this.a.setColor(jwb.x0(null, jwb.G6, false));
-        this.b.setColor(jwb.x0(null, jwb.H6, false));
-        invalidate();
+    public final Filter getFilter() {
+        r73 r73Var = this.h;
+        if (r73Var == null) {
+            ?? filter = new Filter();
+            filter.a = this;
+            this.h = filter;
+            return filter;
+        }
+        return r73Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object getItem(int i) {
+        Cursor cursor;
+        if (this.a && (cursor = this.c) != null) {
+            cursor.moveToPosition(i);
+            return this.c;
+        }
+        return null;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        Cursor cursor;
+        if (!this.a || (cursor = this.c) == null || !cursor.moveToPosition(i)) {
+            return 0L;
+        }
+        return this.c.getLong(this.d);
+    }
+
+    @Override
+    public View getView(int i, View view, ViewGroup viewGroup) {
+        if (this.a) {
+            if (this.c.moveToPosition(i)) {
+                if (view == null) {
+                    apb apbVar = (apb) this;
+                    view = apbVar.s.inflate(apbVar.n, viewGroup, false);
+                    view.setTag(new zob(view));
+                    ((ImageView) view.findViewById(2131296422)).setImageResource(apbVar.F);
+                }
+                a(view, this.c);
+                return view;
+            }
+            irb.b(ms9.j(i, "couldn't move cursor to position "));
+            return null;
+        }
+        irb.b("this should only be called when the cursor is valid");
+        return null;
     }
 }

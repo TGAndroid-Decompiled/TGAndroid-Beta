@@ -1,10 +1,8 @@
 package defpackage;
-public final class k84 {
-    public final byte[] a;
-    public final String b;
 
-    public k84(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
+import java.io.Closeable;
+public abstract class k84 extends g03 implements Closeable, AutoCloseable {
+    static {
+        g03.b.getClass();
     }
 }

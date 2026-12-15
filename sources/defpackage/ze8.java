@@ -1,27 +1,92 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ze8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final cf8 b;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class ze8 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final eq g = new eq((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final ab9 t;
+    public final ab9 u;
 
-    public ze8(cf8 cf8Var, byte b) {
-        this.a = b;
-        this.b = cf8Var;
+    public ze8(Context context) {
+        this.m = context.getDrawable(2131231765);
+        this.o = context.getDrawable(2131231751);
+        this.n = context.getDrawable(2131231762);
+        Drawable drawable = context.getDrawable(2131231752);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(2131231757);
+        this.r = context.getDrawable(2131231904);
+        this.s = context.getDrawable(2131232118);
+        this.u = new ab9(2131624090, bm.M(28.0f), bm.M(28.0f), true, null);
+        ab9 ab9Var = new ab9(2131624090, bm.M(28.0f), bm.M(28.0f), true, null);
+        this.t = ab9Var;
+        ab9Var.J(20, false, true);
+        ab9Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int o = hp2.o(-16777216, 102);
+        this.d = context.getDrawable(2131232749);
+        this.e = context.getDrawable(2131232748);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(o);
+        this.f = new ColorDrawable(hp2.f(0.1f, -16777216, -1));
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        cf8 cf8Var = this.b;
-        switch (b) {
-            case 0:
-                cf8Var.s1 = null;
-                return;
-            default:
-                cf8Var.t1 = null;
-                return;
+    public final void a(boolean z, boolean z2) {
+        int i;
+        int i2 = 20;
+        ab9 ab9Var = this.u;
+        if (!z2) {
+            if (z) {
+                i = 20;
+            } else {
+                i = 0;
+            }
+            ab9Var.J(i, false, false);
+            if (!z) {
+                i2 = 0;
+            }
+            ab9Var.L(i2);
+        } else if (z) {
+            if (ab9Var.b0 > 20) {
+                ab9Var.J(0, false, false);
+            }
+            ab9Var.L(20);
+            ab9Var.start();
+        } else {
+            int i3 = ab9Var.b0;
+            if (i3 != 0 && i3 < 43) {
+                ab9Var.L(43);
+                ab9Var.start();
+            }
         }
     }
 }

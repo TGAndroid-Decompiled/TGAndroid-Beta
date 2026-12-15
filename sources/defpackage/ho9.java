@@ -1,52 +1,67 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class ho9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final fn b = new fn(new b59(this, (byte) 20), 420, r63.h, 0);
-    public int d = 255;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
+public final class ho9 extends yhc {
+    public static final int b = 0;
 
-    public ho9(int i) {
-        a(i);
-    }
-
-    public final void a(int i) {
-        this.a.setColor(i);
+    static {
+        yhc.h(new yhc());
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float d = this.b.d(this.c);
-        if (d <= 0.0f) {
-            return;
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        boolean z2;
+        float f;
+        io9 io9Var = (io9) view;
+        wl0 wl0Var = (wl0) zhcVar.H;
+        pq9 pq9Var = (pq9) zhcVar.I;
+        vo9 vo9Var = io9Var.d;
+        boolean z3 = false;
+        if (io9Var.f != wl0Var) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * d));
-        paint.setShadowLayer(am.M(12.0f) * d, 0.0f, am.M(3.0f), jwb.r1(d, 805306368));
-        Rect bounds = getBounds();
-        float M = am.M(8.0f) * d;
-        float M2 = am.M(0.0f) * d;
-        float M3 = am.M(12.0f) * d;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (am.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
+        io9Var.f = wl0Var;
+        io9Var.h = pq9Var;
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            AnimatedArrowDrawable animatedArrowDrawable = io9Var.c;
+            if (pageblockdetails.open) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            animatedArrowDrawable.a(f);
+            SpannableStringBuilder r = ev9.r(pageblockdetails.title, null, true);
+            if (!wl0Var.s) {
+                wl0Var.s = true;
+                if (r.length() == 0 || (ev9.q(0, r.length(), r) & 1) != 0) {
+                    z3 = true;
+                }
+                wl0Var.r = z3;
+            }
+            vo9Var.setAutoBold(wl0Var.r);
+            if (!z2 && String.valueOf(vo9Var.getText()).equals(ev9.l(pageblockdetails.title))) {
+                return;
+            }
+            vo9Var.setTextSilently(r);
+            vo9Var.f();
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new io9(context, rxbVar);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final boolean f() {
+        return false;
     }
 }

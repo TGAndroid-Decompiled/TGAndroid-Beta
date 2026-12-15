@@ -1,17 +1,16 @@
 package defpackage;
-public final class gie implements fy7 {
+public final class gie implements cz7 {
     public static final gie a = new Object();
-
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
-    }
+    public static final pe4 b = new pe4("logEventKey", o40.o(c4c.p(nxd.class, new ivd(1))));
+    public static final pe4 c = new pe4("eventCount", o40.o(c4c.p(nxd.class, new ivd(2))));
+    public static final pe4 d = new pe4("inferenceDurationStats", o40.o(c4c.p(nxd.class, new ivd(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        z7e z7eVar = (z7e) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, z7eVar.a);
+        dz7Var.a(c, z7eVar.b);
+        dz7Var.a(d, z7eVar.c);
     }
 }

@@ -1,39 +1,27 @@
 package defpackage;
-
-import android.view.View;
 public final class ho4 implements Runnable {
     public final byte a;
-    public final jo4 b;
+    public final mo4 b;
+    public final kq9 c;
 
-    public ho4(jo4 jo4Var, byte b) {
+    public ho4(mo4 mo4Var, kq9 kq9Var, byte b) {
         this.a = b;
-        this.b = jo4Var;
+        this.b = mo4Var;
+        this.c = kq9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        jo4 jo4Var = this.b;
+        kq9 kq9Var = this.c;
+        mo4 mo4Var = this.b;
+        mo4Var.getClass();
         switch (b) {
             case 0:
-                View view = jo4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    io4 io4Var = jo4Var.s;
-                    io4Var.getClass();
-                    System.currentTimeMillis();
-                    io4Var.c = false;
-                    jo4Var.s.a();
-                    return;
-                }
+                bm.g3(new ho4(mo4Var, kq9Var, (byte) 1), 320L);
                 return;
             default:
-                View view2 = jo4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    io4 io4Var2 = jo4Var.s;
-                    io4Var2.b = false;
-                    io4Var2.a();
-                    return;
-                }
+                kq9Var.a(new sm3(mo4Var, (byte) 9));
                 return;
         }
     }

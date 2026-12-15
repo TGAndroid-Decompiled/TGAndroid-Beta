@@ -1,97 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class a79 extends View {
-    public final pm a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class a79 extends c4 {
+    public static final Parcelable.Creator<a79> CREATOR = new dkd((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public a79(o79 o79Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        int i2;
-        if (document != null) {
-            this.a = pm.l(o79Var.a, 5, document);
-            this.b = null;
-            return;
+    public a79(String str, String str2, String str3) {
+        z6f.h(str);
+        this.a = str;
+        z6f.h(str2);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof a79)) {
+            return false;
         }
-        this.a = null;
-        if (i == 0) {
-            i2 = 2131231069;
-        } else {
-            i2 = 2131232135;
+        a79 a79Var = (a79) obj;
+        if (!x5f.a(this.a, a79Var.a) || !x5f.a(this.b, a79Var.b) || !x5f.a(this.c, a79Var.c)) {
+            return false;
         }
-        Drawable mutate = context.getDrawable(i2).mutate();
-        this.b = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return o40.l(sb, this.c, "'}");
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pm pmVar = this.a;
-        if (pmVar != null) {
-            pmVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pm pmVar = this.a;
-        if (pmVar != null) {
-            pmVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = ah4.A(f, f3, 0.35f, f3);
-            }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (r63.g.getInterpolation(this.c) * 0.15f)) * am.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            c79.b(canvas, drawable);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.l(parcel, 4, this.c);
+        c9f.s(parcel, r);
     }
 }

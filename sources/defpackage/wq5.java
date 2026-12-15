@@ -1,33 +1,40 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public interface wq5 extends IInterface {
-    void A(long j, boolean z);
+import org.telegram.tgnet.TLRPC;
+public interface wq5 {
+    boolean a();
 
-    void D(long j, float f);
+    void b(boolean z, boolean z2);
 
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, yq5 yq5Var);
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 
-    void H(long j);
+    boolean g();
 
-    void K(long j, int i, float f, float f2, int i2);
+    float getAlpha();
 
-    void L();
+    float getCheckBoxTranslation();
 
-    void M(long j, byte[] bArr);
+    float getDeltaBottom();
 
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
+    int getHeight();
 
-    void l(long j, long j2, int i, byte[] bArr);
+    int getMeasuredHeight();
 
-    void r(long j);
+    xa7 getMessageObject();
 
-    void s(long j, byte[] bArr);
+    float getPivotX();
 
-    void u(long j, byte[] bArr);
+    float getScaleX();
 
-    void v(IBinder iBinder);
+    float getScaleY();
 
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean k();
+
+    boolean l();
 }

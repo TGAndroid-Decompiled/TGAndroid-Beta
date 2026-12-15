@@ -1,48 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
-import org.telegram.tgnet.tl.TL_iv;
-public final class aw extends HorizontalScrollView {
-    public final jo5 a;
-    public final cw b;
+import org.telegram.ui.o;
+public final class aw implements View.OnScrollChangeListener {
+    public final byte a;
+    public final Object b;
 
-    public aw(cw cwVar, Activity activity, jo5 jo5Var) {
-        super(activity);
-        this.b = cwVar;
-        this.a = jo5Var;
+    public aw(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        cw cwVar;
-        TL_iv.pageBlockPreformatted pageblockpreformatted;
-        super.onScrollChanged(i, i2, i3, i4);
-        jo5 jo5Var = this.a;
-        if (jo5Var.d != null) {
-            jo5Var.d = null;
-            jo5Var.f = null;
-        }
-        cw cwVar2 = this.b;
-        TL_iv.pageBlockPreformatted pageblockpreformatted2 = cwVar2.f;
-        if (pageblockpreformatted2 != null && pageblockpreformatted2.diff && !cwVar2.n) {
-            zx zxVar = cwVar2.b;
-            if (zxVar != null) {
-                zxVar.I = i;
-            }
-            if (cwVar2.getParent() instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) cwVar2.getParent();
-                for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
-                    View childAt = viewGroup.getChildAt(i5);
-                    if (childAt != cwVar2 && (childAt instanceof cw) && (pageblockpreformatted = (cwVar = (cw) childAt).f) != null && pageblockpreformatted.diff) {
-                        cwVar.n = true;
-                        cwVar.d.scrollTo(i, 0);
-                        cwVar.n = false;
-                    }
+    public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yvb yvbVar = ((o) ((ep5) obj)).Q0;
+                if (yvbVar != null && yvbVar.w()) {
+                    yvbVar.v();
+                    return;
                 }
-            }
+                return;
+            default:
+                cd4 cd4Var = (cd4) obj;
+                float f = cd4Var.d0;
+                if (f <= 0.0f || f >= 1.0f) {
+                    if (f >= 1.0f) {
+                        for (int i5 = 0; i5 < cd4Var.a0; i5++) {
+                            if (cd4Var.p(i5)) {
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                cd4Var.requestLayout();
+                return;
         }
     }
 }

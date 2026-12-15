@@ -30,13 +30,13 @@ public final class ro0 implements RequestDelegate {
     public final Object e;
     public final Object f;
 
-    public ro0(l5a l5aVar, TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, ca7 ca7Var, String str) {
+    public ro0(p6a p6aVar, TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, xa7 xa7Var, String str) {
         this.a = (byte) 15;
-        this.e = l5aVar;
+        this.e = p6aVar;
         this.b = decryptedMessage;
         this.c = encryptedChat;
         this.d = message;
-        this.f = ca7Var;
+        this.f = xa7Var;
     }
 
     @Override
@@ -56,69 +56,69 @@ public final class ro0 implements RequestDelegate {
         Object obj5 = this.e;
         switch (b) {
             case 0:
-                am.f3(new eg7(tL_error, (xkc) ((cp0) obj5), tLObject, (li7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (xkc) ((cp0) obj), (byte) 2));
+                bm.f3(new bh7(tL_error, (qmc) ((cp0) obj5), tLObject, (ij7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (qmc) ((cp0) obj), (byte) 2));
                 return;
             case 1:
-                am.f3(new eg7(tL_error, (xkc) obj5, tLObject, (li7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (xkc) obj, (byte) 3));
+                bm.f3(new bh7(tL_error, (qmc) obj5, tLObject, (ij7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (qmc) obj, (byte) 3));
                 return;
             case 2:
-                am.f3(new ze7(tLObject, (String[]) obj5, (FrameLayout) obj4, (hc6) obj3, (vy0) obj2, (ewb) obj, (byte) 5));
+                bm.f3(new wf7(tLObject, (String[]) obj5, (FrameLayout) obj4, (dd6) obj3, (vy0) obj2, (rxb) obj, (byte) 5));
                 return;
             case 3:
-                am.f3(new ze7((Object) ((hw1) obj5), (Object) ((mr1) obj4), (Object) ((td2) obj3), (String) obj2, tLObject, (Object) ((CharacterStyle) obj), (byte) 7));
+                bm.f3(new wf7((Object) ((gw1) obj5), (Object) ((kr1) obj4), (Object) ((yd2) obj3), (String) obj2, tLObject, (Object) ((CharacterStyle) obj), (byte) 7));
                 return;
             case 4:
-                am.f3(new eg7((nu7) ((hw1) obj5), tL_error, (TLObject) obj4, (Object) tLObject, (Object) ((yn1) obj3), (Object) ((String) obj2), (Object) ((mr1) obj), (byte) 6));
+                bm.f3(new bh7((kv7) ((gw1) obj5), tL_error, (TLObject) obj4, (Object) tLObject, (Object) ((xn1) obj3), (Object) ((String) obj2), (Object) ((kr1) obj), (byte) 6));
                 return;
             case 5:
-                am.f3(new eg7((rv1) obj5, (ce) obj4, tLObject, (HashSet) obj3, (TLRPC.TL_inputGroupCallInviteMessage) obj2, (ca7) obj, tL_error));
+                bm.f3(new bh7((qv1) obj5, (de) obj4, tLObject, (HashSet) obj3, (TLRPC.TL_inputGroupCallInviteMessage) obj2, (xa7) obj, tL_error));
                 return;
             case 6:
                 String str2 = LaunchActivity.D1;
-                am.f3(new eg7((LaunchActivity) obj5, (ce) obj4, tL_error, (String) obj3, (Bundle) obj2, tLObject, (TL_account.sendConfirmPhoneCode) obj));
+                bm.f3(new bh7((LaunchActivity) obj5, (de) obj4, tL_error, (String) obj3, (Bundle) obj2, tLObject, (TL_account.sendConfirmPhoneCode) obj));
                 return;
             case 7:
-                wm6 wm6Var = (wm6) obj5;
+                sn6 sn6Var = (sn6) obj5;
                 TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = (TLRPC.TL_inputStorePaymentAuthCode) obj4;
                 Purchase purchase = (Purchase) obj3;
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = (TLRPC.TL_payments_canPurchaseStore) obj2;
-                tb5 tb5Var = (tb5) obj;
+                eb5 eb5Var = (eb5) obj;
                 if (tLObject instanceof TLRPC.Updates) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ArrayList z0 = li7.z0(updates, TL_update.TL_updateSentPhoneCode.class);
+                    ArrayList z0 = ij7.z0(updates, TL_update.TL_updateSentPhoneCode.class);
                     int size = z0.size();
                     int i2 = 0;
                     while (i2 < size) {
                         Object obj6 = z0.get(i2);
                         i2++;
-                        am.f3(new vm6(wm6Var, tL_inputStorePaymentAuthCode, (TL_update.TL_updateSentPhoneCode) obj6, (byte) 1));
+                        bm.f3(new rn6(sn6Var, tL_inputStorePaymentAuthCode, (TL_update.TL_updateSentPhoneCode) obj6, (byte) 1));
                     }
-                    wm6Var.w.getMessagesController().Z3(updates, false);
+                    sn6Var.w.getMessagesController().Z3(updates, false);
                     mj0.h().d(purchase, tL_payments_canPurchaseStore.purpose, null);
-                    am.f3(new rm6(wm6Var, (byte) 4));
+                    bm.f3(new nn6(sn6Var, (byte) 4));
                     return;
                 } else if (tL_error != null) {
-                    am.f3(new s76(tb5Var, (byte) 16));
+                    bm.f3(new d86(eb5Var, (byte) 17));
                     return;
                 } else {
                     return;
                 }
             case 8:
-                am.f3(new eg7((nu7) ((mn6) obj5), tL_error, tLObject, (Object) ((Bundle) obj4), (Object) ((String) obj3), (Object) ((wo3) obj2), (Object) ((TLObject) obj), (byte) 14));
+                bm.f3(new bh7((kv7) ((ho6) obj5), tL_error, tLObject, (Object) ((Bundle) obj4), (Object) ((String) obj3), (Object) ((jp3) obj2), (Object) ((TLObject) obj), (byte) 14));
                 return;
             case 9:
-                am.f3(new ze7(tL_error, (Context) obj5, (ewb) obj4, (l61) obj3, (z71) obj2, (Runnable) obj, (byte) 20));
+                bm.f3(new wf7(tL_error, (Context) obj5, (rxb) obj4, (o61) obj3, (c81) obj2, (Runnable) obj, (byte) 20));
                 return;
             case 10:
-                final li7 li7Var = (li7) obj4;
+                final ij7 ij7Var = (ij7) obj4;
                 TLRPC.TL_theme tL_theme = (TLRPC.TL_theme) obj5;
-                final iwb iwbVar = (iwb) obj3;
+                final uxb uxbVar = (uxb) obj3;
                 TLRPC.TL_inputThemeSettings tL_inputThemeSettings = (TLRPC.TL_inputThemeSettings) obj2;
-                final hwb hwbVar = (hwb) obj;
+                final txb txbVar = (txb) obj;
                 if (tL_theme != null) {
                     l = tL_theme.title;
                 } else {
-                    l = iwbVar.l();
+                    l = uxbVar.l();
                 }
                 int lastIndexOf = l.lastIndexOf(".attheme");
                 if (lastIndexOf > 0) {
@@ -146,85 +146,85 @@ public final class ro0 implements RequestDelegate {
                             updatetheme.flags = i3 | 15;
                         }
                         updatetheme.format = "android";
-                        li7Var.getConnectionsManager().sendRequest(updatetheme, new RequestDelegate() {
+                        ij7Var.getConnectionsManager().sendRequest(updatetheme, new RequestDelegate() {
                             @Override
                             public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error2) {
                                 switch (r4) {
                                     case 0:
-                                        final li7 li7Var2 = li7Var;
-                                        final iwb iwbVar2 = iwbVar;
-                                        final hwb hwbVar2 = hwbVar;
-                                        am.f3(new Runnable() {
+                                        final ij7 ij7Var2 = ij7Var;
+                                        final uxb uxbVar2 = uxbVar;
+                                        final txb txbVar2 = txbVar;
+                                        bm.f3(new Runnable() {
                                             @Override
                                             public final void run() {
                                                 boolean z;
                                                 byte b2 = r5;
-                                                hwb hwbVar3 = hwbVar2;
-                                                iwb iwbVar3 = iwbVar2;
+                                                txb txbVar3 = txbVar2;
+                                                uxb uxbVar3 = uxbVar2;
                                                 TLObject tLObject3 = tLObject2;
-                                                li7 li7Var3 = li7Var2;
+                                                ij7 ij7Var3 = ij7Var2;
                                                 switch (b2) {
                                                     case 0:
                                                         if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                            jwb.I1(iwbVar3, hwbVar3, (TLRPC.TL_theme) tLObject3, li7Var3.currentAccount, false);
-                                                            li7Var3.getNotificationCenter().k(184, iwbVar3, hwbVar3);
+                                                            vxb.H1(uxbVar3, txbVar3, (TLRPC.TL_theme) tLObject3, ij7Var3.currentAccount, false);
+                                                            ij7Var3.getNotificationCenter().k(184, uxbVar3, txbVar3);
                                                             return;
                                                         }
-                                                        li7Var3.getNotificationCenter().k(185, iwbVar3, hwbVar3);
+                                                        ij7Var3.getNotificationCenter().k(185, uxbVar3, txbVar3);
                                                         return;
                                                     default:
                                                         if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                            jwb.I1(iwbVar3, hwbVar3, (TLRPC.TL_theme) tLObject3, li7Var3.currentAccount, false);
-                                                            if (iwbVar3 == jwb.J) {
+                                                            vxb.H1(uxbVar3, txbVar3, (TLRPC.TL_theme) tLObject3, ij7Var3.currentAccount, false);
+                                                            if (uxbVar3 == vxb.J) {
                                                                 z = true;
                                                             } else {
                                                                 z = false;
                                                             }
-                                                            li7Var3.h2(iwbVar3, hwbVar3, z);
-                                                            li7Var3.getNotificationCenter().k(184, iwbVar3, hwbVar3);
+                                                            ij7Var3.h2(uxbVar3, txbVar3, z);
+                                                            ij7Var3.getNotificationCenter().k(184, uxbVar3, txbVar3);
                                                             return;
                                                         }
-                                                        li7Var3.getNotificationCenter().k(185, iwbVar3, hwbVar3);
+                                                        ij7Var3.getNotificationCenter().k(185, uxbVar3, txbVar3);
                                                         return;
                                                 }
                                             }
                                         });
                                         return;
                                     default:
-                                        final li7 li7Var3 = li7Var;
-                                        final iwb iwbVar3 = iwbVar;
-                                        final hwb hwbVar3 = hwbVar;
-                                        am.f3(new Runnable() {
+                                        final ij7 ij7Var3 = ij7Var;
+                                        final uxb uxbVar3 = uxbVar;
+                                        final txb txbVar3 = txbVar;
+                                        bm.f3(new Runnable() {
                                             @Override
                                             public final void run() {
                                                 boolean z;
                                                 byte b2 = r5;
-                                                hwb hwbVar32 = hwbVar3;
-                                                iwb iwbVar32 = iwbVar3;
+                                                txb txbVar32 = txbVar3;
+                                                uxb uxbVar32 = uxbVar3;
                                                 TLObject tLObject3 = tLObject2;
-                                                li7 li7Var32 = li7Var3;
+                                                ij7 ij7Var32 = ij7Var3;
                                                 switch (b2) {
                                                     case 0:
                                                         if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                            jwb.I1(iwbVar32, hwbVar32, (TLRPC.TL_theme) tLObject3, li7Var32.currentAccount, false);
-                                                            li7Var32.getNotificationCenter().k(184, iwbVar32, hwbVar32);
+                                                            vxb.H1(uxbVar32, txbVar32, (TLRPC.TL_theme) tLObject3, ij7Var32.currentAccount, false);
+                                                            ij7Var32.getNotificationCenter().k(184, uxbVar32, txbVar32);
                                                             return;
                                                         }
-                                                        li7Var32.getNotificationCenter().k(185, iwbVar32, hwbVar32);
+                                                        ij7Var32.getNotificationCenter().k(185, uxbVar32, txbVar32);
                                                         return;
                                                     default:
                                                         if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                            jwb.I1(iwbVar32, hwbVar32, (TLRPC.TL_theme) tLObject3, li7Var32.currentAccount, false);
-                                                            if (iwbVar32 == jwb.J) {
+                                                            vxb.H1(uxbVar32, txbVar32, (TLRPC.TL_theme) tLObject3, ij7Var32.currentAccount, false);
+                                                            if (uxbVar32 == vxb.J) {
                                                                 z = true;
                                                             } else {
                                                                 z = false;
                                                             }
-                                                            li7Var32.h2(iwbVar32, hwbVar32, z);
-                                                            li7Var32.getNotificationCenter().k(184, iwbVar32, hwbVar32);
+                                                            ij7Var32.h2(uxbVar32, txbVar32, z);
+                                                            ij7Var32.getNotificationCenter().k(184, uxbVar32, txbVar32);
                                                             return;
                                                         }
-                                                        li7Var32.getNotificationCenter().k(185, iwbVar32, hwbVar32);
+                                                        ij7Var32.getNotificationCenter().k(185, uxbVar32, txbVar32);
                                                         return;
                                                 }
                                             }
@@ -247,85 +247,85 @@ public final class ro0 implements RequestDelegate {
                         createtheme.settings = tL_inputThemeSettings;
                         createtheme.flags |= 8;
                     }
-                    li7Var.getConnectionsManager().sendRequest(createtheme, new RequestDelegate() {
+                    ij7Var.getConnectionsManager().sendRequest(createtheme, new RequestDelegate() {
                         @Override
                         public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error2) {
                             switch (r4) {
                                 case 0:
-                                    final li7 li7Var2 = li7Var;
-                                    final iwb iwbVar2 = iwbVar;
-                                    final hwb hwbVar2 = hwbVar;
-                                    am.f3(new Runnable() {
+                                    final ij7 ij7Var2 = ij7Var;
+                                    final uxb uxbVar2 = uxbVar;
+                                    final txb txbVar2 = txbVar;
+                                    bm.f3(new Runnable() {
                                         @Override
                                         public final void run() {
                                             boolean z;
                                             byte b2 = r5;
-                                            hwb hwbVar32 = hwbVar2;
-                                            iwb iwbVar32 = iwbVar2;
+                                            txb txbVar32 = txbVar2;
+                                            uxb uxbVar32 = uxbVar2;
                                             TLObject tLObject3 = tLObject2;
-                                            li7 li7Var32 = li7Var2;
+                                            ij7 ij7Var32 = ij7Var2;
                                             switch (b2) {
                                                 case 0:
                                                     if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                        jwb.I1(iwbVar32, hwbVar32, (TLRPC.TL_theme) tLObject3, li7Var32.currentAccount, false);
-                                                        li7Var32.getNotificationCenter().k(184, iwbVar32, hwbVar32);
+                                                        vxb.H1(uxbVar32, txbVar32, (TLRPC.TL_theme) tLObject3, ij7Var32.currentAccount, false);
+                                                        ij7Var32.getNotificationCenter().k(184, uxbVar32, txbVar32);
                                                         return;
                                                     }
-                                                    li7Var32.getNotificationCenter().k(185, iwbVar32, hwbVar32);
+                                                    ij7Var32.getNotificationCenter().k(185, uxbVar32, txbVar32);
                                                     return;
                                                 default:
                                                     if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                        jwb.I1(iwbVar32, hwbVar32, (TLRPC.TL_theme) tLObject3, li7Var32.currentAccount, false);
-                                                        if (iwbVar32 == jwb.J) {
+                                                        vxb.H1(uxbVar32, txbVar32, (TLRPC.TL_theme) tLObject3, ij7Var32.currentAccount, false);
+                                                        if (uxbVar32 == vxb.J) {
                                                             z = true;
                                                         } else {
                                                             z = false;
                                                         }
-                                                        li7Var32.h2(iwbVar32, hwbVar32, z);
-                                                        li7Var32.getNotificationCenter().k(184, iwbVar32, hwbVar32);
+                                                        ij7Var32.h2(uxbVar32, txbVar32, z);
+                                                        ij7Var32.getNotificationCenter().k(184, uxbVar32, txbVar32);
                                                         return;
                                                     }
-                                                    li7Var32.getNotificationCenter().k(185, iwbVar32, hwbVar32);
+                                                    ij7Var32.getNotificationCenter().k(185, uxbVar32, txbVar32);
                                                     return;
                                             }
                                         }
                                     });
                                     return;
                                 default:
-                                    final li7 li7Var3 = li7Var;
-                                    final iwb iwbVar3 = iwbVar;
-                                    final hwb hwbVar3 = hwbVar;
-                                    am.f3(new Runnable() {
+                                    final ij7 ij7Var3 = ij7Var;
+                                    final uxb uxbVar3 = uxbVar;
+                                    final txb txbVar3 = txbVar;
+                                    bm.f3(new Runnable() {
                                         @Override
                                         public final void run() {
                                             boolean z;
                                             byte b2 = r5;
-                                            hwb hwbVar32 = hwbVar3;
-                                            iwb iwbVar32 = iwbVar3;
+                                            txb txbVar32 = txbVar3;
+                                            uxb uxbVar32 = uxbVar3;
                                             TLObject tLObject3 = tLObject2;
-                                            li7 li7Var32 = li7Var3;
+                                            ij7 ij7Var32 = ij7Var3;
                                             switch (b2) {
                                                 case 0:
                                                     if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                        jwb.I1(iwbVar32, hwbVar32, (TLRPC.TL_theme) tLObject3, li7Var32.currentAccount, false);
-                                                        li7Var32.getNotificationCenter().k(184, iwbVar32, hwbVar32);
+                                                        vxb.H1(uxbVar32, txbVar32, (TLRPC.TL_theme) tLObject3, ij7Var32.currentAccount, false);
+                                                        ij7Var32.getNotificationCenter().k(184, uxbVar32, txbVar32);
                                                         return;
                                                     }
-                                                    li7Var32.getNotificationCenter().k(185, iwbVar32, hwbVar32);
+                                                    ij7Var32.getNotificationCenter().k(185, uxbVar32, txbVar32);
                                                     return;
                                                 default:
                                                     if (tLObject3 instanceof TLRPC.TL_theme) {
-                                                        jwb.I1(iwbVar32, hwbVar32, (TLRPC.TL_theme) tLObject3, li7Var32.currentAccount, false);
-                                                        if (iwbVar32 == jwb.J) {
+                                                        vxb.H1(uxbVar32, txbVar32, (TLRPC.TL_theme) tLObject3, ij7Var32.currentAccount, false);
+                                                        if (uxbVar32 == vxb.J) {
                                                             z = true;
                                                         } else {
                                                             z = false;
                                                         }
-                                                        li7Var32.h2(iwbVar32, hwbVar32, z);
-                                                        li7Var32.getNotificationCenter().k(184, iwbVar32, hwbVar32);
+                                                        ij7Var32.h2(uxbVar32, txbVar32, z);
+                                                        ij7Var32.getNotificationCenter().k(184, uxbVar32, txbVar32);
                                                         return;
                                                     }
-                                                    li7Var32.getNotificationCenter().k(185, iwbVar32, hwbVar32);
+                                                    ij7Var32.getNotificationCenter().k(185, uxbVar32, txbVar32);
                                                     return;
                                             }
                                         }
@@ -336,46 +336,46 @@ public final class ro0 implements RequestDelegate {
                     });
                     return;
                 }
-                am.f3(new vm6(li7Var, iwbVar, hwbVar, (byte) 21));
+                bm.f3(new rn6(ij7Var, uxbVar, txbVar, (byte) 21));
                 return;
             case 11:
-                li7 li7Var2 = (li7) obj4;
-                ce ceVar = (ce) obj5;
-                nr1 nr1Var = (nr1) obj3;
+                ij7 ij7Var2 = (ij7) obj4;
+                de deVar = (de) obj5;
+                lr1 lr1Var = (lr1) obj3;
                 e eVar = (e) obj2;
                 Bundle bundle = (Bundle) obj;
                 if (tLObject != null) {
-                    am.f3(new ze7(li7Var2, ceVar, nr1Var, tLObject, eVar, bundle, (byte) 21));
+                    bm.f3(new wf7(ij7Var2, deVar, lr1Var, tLObject, eVar, bundle, (byte) 21));
                     return;
                 }
                 return;
             case 12:
-                am.f3(new ze7((Object) ((bt7) obj5), (Object) ((iu1) obj4), (Object) ((hc6) obj3), (String) obj2, tLObject, (Object) ((CharacterStyle) obj), (byte) 23));
+                bm.f3(new wf7((Object) ((yt7) obj5), (Object) ((hu1) obj4), (Object) ((dd6) obj3), (String) obj2, tLObject, (Object) ((CharacterStyle) obj), (byte) 23));
                 return;
             case 13:
-                am.f3(new eg7((s78) obj5, tLObject, (String) obj4, (TLRPC.TL_secureRequiredType) obj3, (t78) obj2, tL_error, (it4) obj));
+                bm.f3(new bh7((t88) obj5, tLObject, (String) obj4, (TLRPC.TL_secureRequiredType) obj3, (u88) obj2, tL_error, (vt4) obj));
                 return;
             case 14:
-                l5a l5aVar = (l5a) obj5;
+                p6a p6aVar = (p6a) obj5;
                 Activity activity = (Activity) obj4;
-                ce ceVar2 = (ce) obj3;
+                de deVar2 = (de) obj3;
                 byte[] bArr2 = (byte[]) obj2;
                 TLRPC.User user = (TLRPC.User) obj;
                 if (tL_error == null) {
-                    am.f3(new i5a(l5aVar, activity, ceVar2, tLObject, bArr2, user, (byte) 0));
+                    bm.f3(new m6a(p6aVar, activity, deVar2, tLObject, bArr2, user, (byte) 0));
                     return;
                 }
-                l5aVar.f.clear();
-                am.f3(new h5a(l5aVar, activity, ceVar2, (byte) 1));
+                p6aVar.f.clear();
+                bm.f3(new l6a(p6aVar, activity, deVar2, (byte) 1));
                 return;
             case 15:
-                l5a l5aVar2 = (l5a) obj5;
+                p6a p6aVar2 = (p6a) obj5;
                 TLRPC.DecryptedMessage decryptedMessage = (TLRPC.DecryptedMessage) obj4;
                 TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) obj3;
                 TLRPC.Message message = (TLRPC.Message) obj2;
-                ca7 ca7Var = (ca7) obj;
+                xa7 xa7Var = (xa7) obj;
                 if (tL_error == null && (decryptedMessage.action instanceof TLRPC.TL_decryptedMessageActionNotifyLayer)) {
-                    TLRPC.EncryptedChat a1 = l5aVar2.getMessagesController().a1(Integer.valueOf(encryptedChat2.id));
+                    TLRPC.EncryptedChat a1 = p6aVar2.getMessagesController().a1(Integer.valueOf(encryptedChat2.id));
                     if (a1 == null) {
                         encryptedChat = encryptedChat2;
                     } else {
@@ -384,7 +384,7 @@ public final class ro0 implements RequestDelegate {
                     byte[] bArr3 = encryptedChat.key_hash;
                     if (bArr3 == null) {
                         byte[] bArr4 = encryptedChat.auth_key;
-                        Typeface typeface = am.a;
+                        Typeface typeface = bm.a;
                         byte[] bArr5 = new byte[16];
                         System.arraycopy(Utilities.n(bArr4), 0, bArr5, 0, 16);
                         encryptedChat.key_hash = bArr5;
@@ -397,17 +397,17 @@ public final class ro0 implements RequestDelegate {
                             System.arraycopy(encryptedChat2.key_hash, 0, bArr6, 0, 16);
                             System.arraycopy(o, 0, bArr6, 16, 20);
                             encryptedChat.key_hash = bArr6;
-                            l5aVar2.getMessagesStorage().Y1(encryptedChat);
+                            p6aVar2.getMessagesStorage().Z1(encryptedChat);
                         } catch (Throwable th) {
-                            lf4.g(th, true);
+                            zf4.g(th, true);
                         }
                     }
-                    l5aVar2.a.remove(Integer.valueOf(encryptedChat.id));
+                    p6aVar2.a.remove(Integer.valueOf(encryptedChat.id));
                     int i4 = encryptedChat.layer;
-                    Typeface typeface2 = am.a;
+                    Typeface typeface2 = bm.a;
                     encryptedChat.layer = (i4 & (-65536)) | 151;
-                    zk7 messagesStorage = l5aVar2.getMessagesStorage();
-                    messagesStorage.a.b(new zi7(messagesStorage, encryptedChat, (byte) 2));
+                    wl7 messagesStorage = p6aVar2.getMessagesStorage();
+                    messagesStorage.a.b(new wj7(messagesStorage, encryptedChat, (byte) 2));
                 }
                 if (tL_error == null) {
                     String str3 = message.attachPath;
@@ -419,13 +419,13 @@ public final class ro0 implements RequestDelegate {
                             message.date = messages_sentencryptedmessage.date;
                         }
                     }
-                    if (ca7Var != null) {
+                    if (xa7Var != null) {
                         TLRPC.EncryptedFile encryptedFile = messages_sentencryptedmessage.file;
                         if (encryptedFile instanceof TLRPC.TL_encryptedFile) {
-                            TLRPC.Message message2 = ca7Var.k;
+                            TLRPC.Message message2 = xa7Var.k;
                             TLRPC.MessageMedia messageMedia = message2.media;
                             if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (photo = messageMedia.photo) != null) {
-                                TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) j10.g(1, photo.sizes);
+                                TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) o40.h(1, photo.sizes);
                                 String str4 = photoSize.location.volume_id + "_" + photoSize.location.local_id;
                                 TLRPC.TL_fileEncryptedLocation tL_fileEncryptedLocation = new TLRPC.TL_fileEncryptedLocation();
                                 photoSize.location = tL_fileEncryptedLocation;
@@ -436,13 +436,13 @@ public final class ro0 implements RequestDelegate {
                                 tL_fileEncryptedLocation.volume_id = encryptedFile.id;
                                 tL_fileEncryptedLocation.secret = encryptedFile.access_hash;
                                 tL_fileEncryptedLocation.local_id = encryptedFile.key_fingerprint;
-                                File file = new File(gf4.A(4), str4.concat(".jpg"));
-                                l5aVar2.getFileLoader().getClass();
-                                file.renameTo(gf4.K(photoSize));
-                                us5.z().O(str4, photoSize.location.volume_id + "_" + photoSize.location.local_id, vs5.i(photoSize, message2.media.photo), true);
+                                File file = new File(uf4.A(4), str4.concat(".jpg"));
+                                p6aVar2.getFileLoader().getClass();
+                                file.renameTo(uf4.K(photoSize));
+                                pt5.z().O(str4, photoSize.location.volume_id + "_" + photoSize.location.local_id, qt5.i(photoSize, message2.media.photo), true);
                                 ArrayList arrayList = new ArrayList();
                                 arrayList.add(message2);
-                                l5aVar2.getMessagesStorage().l1(arrayList, false, true, false, 0, false, 0, 0L);
+                                p6aVar2.getMessagesStorage().m1(arrayList, false, true, false, 0, false, 0, 0L);
                             } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (document = messageMedia.document) != null) {
                                 messageMedia.document = new TLRPC.TL_documentEncrypted();
                                 TLRPC.Document document3 = message2.media.document;
@@ -464,51 +464,51 @@ public final class ro0 implements RequestDelegate {
                                     message2.media.document.thumbs.add(tL_photoSizeEmpty);
                                 }
                                 String str5 = message2.attachPath;
-                                if (str5 != null && str5.startsWith(gf4.A(4).getAbsolutePath())) {
+                                if (str5 != null && str5.startsWith(uf4.A(4).getAbsolutePath())) {
                                     File file2 = new File(message2.attachPath);
-                                    gf4 fileLoader = l5aVar2.getFileLoader();
+                                    uf4 fileLoader = p6aVar2.getFileLoader();
                                     TLRPC.Document document4 = message2.media.document;
                                     fileLoader.getClass();
-                                    if (file2.renameTo(gf4.K(document4))) {
-                                        ca7Var.z0 = ca7Var.y0;
-                                        ca7Var.y0 = false;
+                                    if (file2.renameTo(uf4.K(document4))) {
+                                        xa7Var.z0 = xa7Var.y0;
+                                        xa7Var.y0 = false;
                                         message2.attachPath = "";
                                     }
                                 }
                                 ArrayList arrayList3 = new ArrayList();
                                 arrayList3.add(message2);
-                                l5aVar2.getMessagesStorage().l1(arrayList3, false, true, false, 0, false, 0, 0L);
+                                p6aVar2.getMessagesStorage().m1(arrayList3, false, true, false, 0, false, 0, 0L);
                             }
-                            i = ca7Var.p1();
+                            i = xa7Var.p1();
                         }
                     }
-                    l5aVar2.getMessagesStorage().a.b(new p96(l5aVar2, message, messages_sentencryptedmessage, i, (byte) 29));
+                    p6aVar2.getMessagesStorage().a.b(new la6(p6aVar2, message, messages_sentencryptedmessage, i, (byte) 29));
                     return;
                 }
-                l5aVar2.getMessagesStorage().O0(0, message);
-                am.f3(new nx9(l5aVar2, message, (byte) 9));
+                p6aVar2.getMessagesStorage().P0(0, message);
+                bm.f3(new ty9(p6aVar2, message, (byte) 9));
                 return;
             case 16:
-                am.f3(new i5a((s9a) obj5, tL_error, (TLRPC.TL_inputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj));
+                bm.f3(new m6a((xaa) obj5, tL_error, (TLRPC.TL_inputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj));
                 return;
             case 17:
-                am.f3(new i5a((Object) ((ifa) obj5), tLObject, (Object) ((TLRPC.InputMedia) obj4), (Object) ((uea) obj3), (Object) ((String) obj2), (Object) ((ca7) obj), (byte) 4));
+                bm.f3(new m6a((Object) ((nga) obj5), tLObject, (Object) ((TLRPC.InputMedia) obj4), (Object) ((zfa) obj3), (Object) ((String) obj2), (Object) ((xa7) obj), (byte) 4));
                 return;
             case 18:
-                am.f3(new eg7((o5b) obj5, tLObject, (ca7) obj4, (TLRPC.InputInvoice) obj3, (xkc) obj2, (m41) obj, tL_error));
+                bm.f3(new bh7((a7b) obj5, tLObject, (xa7) obj4, (TLRPC.InputInvoice) obj3, (qmc) obj2, (m41) obj, tL_error));
                 return;
             case 19:
-                am.f3(new i5a((Object) ((adb) obj5), tLObject, (Object) ((EditTextBoldCursor) obj4), (Object) ((TextView) obj3), (Object) ((TextView) obj2), (Object) ((int[]) obj), (byte) 12));
+                bm.f3(new m6a((Object) ((meb) obj5), tLObject, (Object) ((EditTextBoldCursor) obj4), (Object) ((TextView) obj3), (Object) ((TextView) obj2), (Object) ((int[]) obj), (byte) 12));
                 return;
             default:
-                am.f3(new i5a((Object) ((int[]) obj5), tLObject, (Object) ((li7) obj4), (Object) ((TLRPC.User[]) obj3), (Object) ((o5d) obj2), (Object) ((u62) obj), (byte) 17));
+                bm.f3(new m6a((Object) ((int[]) obj5), tLObject, (Object) ((ij7) obj4), (Object) ((TLRPC.User[]) obj3), (Object) ((i7d) obj2), (Object) ((u62) obj), (byte) 17));
                 return;
         }
     }
 
-    public ro0(li7 li7Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public ro0(ij7 ij7Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = li7Var;
+        this.b = ij7Var;
         this.e = obj;
         this.c = obj2;
         this.d = obj3;

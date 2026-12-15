@@ -1,70 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.io.Serializable;
-public final class bb5 implements ud, vkc {
-    public final byte a;
-    public final db5 b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class bb5 {
+    public final long a;
+    public final List b;
+    public final long c;
 
-    public bb5(db5 db5Var, byte b) {
-        this.a = b;
-        this.b = db5Var;
-    }
-
-    @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        ggc ggcVar = (ggc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        db5 db5Var = this.b;
-        if (!db5Var.c.h(ggcVar)) {
-            int i = ggcVar.d;
-            if (i != 2 && ggcVar.a != 17) {
-                if (i == 1) {
-                    db5Var.r = !db5Var.r;
-                    db5Var.b.h3.O(true);
-                    db5Var.a0(true);
-                    return;
-                } else if (i == 3) {
-                    d61 d61Var = db5Var.c;
-                    db5Var.s = true;
-                    d61Var.h = true;
-                    db5Var.b.h3.O(true);
-                    db5Var.a0(true);
-                    return;
-                } else if (i == 4) {
-                    d61 d61Var2 = db5Var.c;
-                    db5Var.s = false;
-                    d61Var2.h = false;
-                    db5Var.b.h3.O(true);
-                    db5Var.a0(true);
-                    return;
+    public bb5(JSONObject jSONObject) {
+        boolean z;
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() != 0 && jSONArray.length() <= 255 && optLong >= 0) {
+            ArrayList arrayList = new ArrayList();
+            long j = 0;
+            int i = 0;
+            while (i < jSONArray.length()) {
+                ab5 ab5Var = new ab5(jSONArray.getJSONObject(i));
+                long j2 = ab5Var.e;
+                long j3 = j + j2;
+                if ((j2 ^ j) < 0) {
+                    z = true;
                 } else {
-                    return;
+                    z = false;
+                }
+                if (z | ((j ^ j3) >= 0)) {
+                    arrayList.add(ab5Var);
+                    i++;
+                    j = j3;
+                } else {
+                    throw new ArithmeticException();
                 }
             }
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", db5Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "hello");
-            db5Var.presentFragment(new hw1(bundle));
+            this.c = j;
+            this.b = DesugarCollections.unmodifiableList(arrayList);
+            return;
         }
+        throw new JSONException("Invalid transaction");
     }
 
-    @Override
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        db5 db5Var = this.b;
-        switch (b) {
-            case 0:
-                db5Var.d0();
-                return;
-            default:
-                db5Var.finishFragment();
-                return;
+    public final String[] a() {
+        String str;
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            ab5 ab5Var = (ab5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = ab5Var.a;
+            strArr[i2 + 1] = Long.toString(ab5Var.e);
+            strArr[i2 + 2] = ab5Var.b;
+            strArr[i2 + 3] = ab5Var.c;
+            int i3 = i2 + 4;
+            if (ab5Var.f) {
+                str = "1";
+            } else {
+                str = "0";
+            }
+            strArr[i3] = str;
         }
+        return strArr;
     }
 }

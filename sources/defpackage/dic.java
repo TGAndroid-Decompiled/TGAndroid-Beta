@@ -1,112 +1,56 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class dic implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public class dic extends URLSpan {
+    public final boolean a;
+    public final owb b;
+    public TLObject c;
+    public String d;
 
-    public dic(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public dic(String str, owb owbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = owbVar;
     }
 
-    public final void a() {
-        hm7 hm7Var;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                hm7Var = new hm7((byte) 28);
-            } else {
-                hm7Var = new hm7((byte) 28);
-            }
-            if (hm7Var.c(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+    @Override
+    public void onClick(View view) {
+        String url = getURL();
+        if (url.startsWith("@")) {
+            v11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+            return;
         }
+        v11.u(view.getContext(), url);
+    }
+
+    @Override
+    public void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        owb owbVar = this.b;
+        if (owbVar != null) {
+            owbVar.a(textPaint);
+        }
+        if (i == color && !this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+    }
+
+    public dic(String str, int i) {
+        this(str, (owb) null);
         this.a = true;
     }
 
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return ui0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return ui0.c(this.b);
-    }
-
-    public dic(Spannable spannable) {
-        this.b = spannable;
+    public dic(String str) {
+        this(str, (owb) null);
     }
 }

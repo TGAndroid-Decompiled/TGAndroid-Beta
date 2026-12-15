@@ -1,67 +1,47 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.WindowInsets;
-public final class ala implements u35, ty7, m8, v35 {
-    public final byte a;
-    public final gma b;
+import java.util.concurrent.atomic.AtomicReference;
+public final class ala {
+    public final s1c a;
+    public final ja3 b;
+    public final AtomicReference c;
 
-    public ala(gma gmaVar, byte b) {
-        this.a = b;
-        this.b = gmaVar;
+    public ala(d03 d03Var, s1c s1cVar, ja3 ja3Var) {
+        d03Var.getClass();
+        s1cVar.getClass();
+        ja3Var.getClass();
+        this.a = s1cVar;
+        this.b = ja3Var;
+        this.c = new AtomicReference();
+        i5e.b(lpe.a(d03Var), new yka(this, null, (byte) 0));
     }
 
-    @Override
-    public final kbd F0(View view, kbd kbdVar) {
-        WindowInsets g = kbdVar.g();
-        gma gmaVar = this.b;
-        gmaVar.m0(g);
-        xv5 f = kbdVar.a.f(519);
-        if (!gmaVar.x2.equals(f)) {
-            gmaVar.x2 = f;
-            gmaVar.c.requestLayout();
-        }
-        return kbd.b;
-    }
-
-    @Override
-    public final int f() {
-        return jwb.w0(jwb.d6, this.b.H0);
-    }
-
-    @Override
-    public final void h(KeyEvent keyEvent) {
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        gma gmaVar = this.b;
-        switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = gmaVar.A2) != null && o8Var.isShowing()) {
-                    gmaVar.A2.d(true);
-                    return;
-                }
-                return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = gmaVar.A2) != null && o8Var2.isShowing()) {
-                    gmaVar.A2.d(true);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void o(int i) {
-        gma gmaVar = this.b;
-        ct3 ct3Var = gmaVar.F2;
-        if (Build.VERSION.SDK_INT >= 31 && ct3Var != null) {
-            if (h2e.a(i, 4)) {
-                ct3Var.h(gmaVar.V0.e());
+    public final nia a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = d5e.a(new yka(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
             }
-            ct3Var.e(gmaVar.K2, gmaVar.b.getWidth(), gmaVar.b.getHeight());
         }
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (nia) obj;
+    }
+
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l != null && num != null) {
+            this.a.getClass();
+            if (s1c.a().c - l.longValue() < num.intValue()) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final java.lang.Object c(defpackage.nia r5, defpackage.rz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ala.c(nia, rz2):java.lang.Object");
     }
 }

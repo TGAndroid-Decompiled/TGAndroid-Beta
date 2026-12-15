@@ -1,49 +1,82 @@
 package defpackage;
-public final class rd4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final od4 j;
-    public final String k;
-    public int l;
 
-    public rd4(long j, int i, long j2, int i2, int i3, int i4, int i5, od4 od4Var, String str) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = od4Var;
-        this.k = str;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class rd4 extends TextView implements oxb {
+    public final boolean a;
+    public final sd4 b;
+
+    public rd4(sd4 sd4Var, Context context, boolean z) {
+        super(context);
+        this.b = sd4Var;
+        this.a = z;
+        setTextSize(14.0f);
+        setTypeface(bm.o());
+        setIncludeFontPadding(false);
+        setGravity(17);
+        setSingleLine();
+        setEllipsize(TextUtils.TruncateAt.END);
+        setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
+        setMinWidth(bm.M(72.0f));
+        h9f.b(this, 0.04f, 1.2f);
+        updateColors();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.e);
-        sb.append(" ");
-        sb.append(this.f);
-        sb.append("/");
-        sb.append(this.g);
-        sb.append("ms ");
-        sb.append(this.h);
-        sb.append("/");
-        sb.append(this.i);
-        sb.append("‰ ");
-        sb.append(this.k);
-        sb.append(" ");
-        Object obj = this.j;
-        if (obj == null) {
-            obj = "-#0 -";
+    @Override
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        updateColors();
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        int i2;
+        int p1;
+        int p12;
+        float f;
+        rxb rxbVar = this.b.a;
+        boolean z = this.a;
+        if (z) {
+            i = vxb.xi;
+        } else {
+            i = vxb.h6;
         }
-        sb.append(obj);
-        return sb.toString();
+        int u0 = vxb.u0(i, rxbVar);
+        if (z) {
+            i2 = vxb.Bi;
+        } else {
+            i2 = vxb.h6;
+        }
+        int u02 = vxb.u0(i2, rxbVar);
+        if (isEnabled()) {
+            p1 = u02;
+        } else {
+            p1 = vxb.p1(0.6f, u02);
+        }
+        setTextColor(p1);
+        int M = bm.M(15.0f);
+        if (z) {
+            p12 = u0;
+        } else {
+            p12 = vxb.p1(0.1f, u0);
+        }
+        setBackground(vxb.Y(M, p12));
+        int M2 = bm.M(15.0f);
+        if (z) {
+            f = 0.18f;
+            u0 = u02;
+        } else {
+            f = 0.25f;
+        }
+        int p13 = vxb.p1(f, u0);
+        setForeground(vxb.g0(M2, M2, M2, M2, 0, p13, p13));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

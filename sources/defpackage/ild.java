@@ -1,41 +1,23 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class ild extends zcd implements Set, j$.util.Set {
-    public transient hkd n;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+public final class ild implements Continuation, xcc, fuf {
+    public static final ild a = new Object();
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public final Object apply(Object obj) {
+        return ((z3f) obj).a();
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new gm2(intent);
         }
-        return i2;
+        return null;
     }
 }

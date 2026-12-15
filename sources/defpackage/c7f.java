@@ -1,18 +1,17 @@
 package defpackage;
-public final class c7f {
-    public final ref a;
-    public final r6f b;
-    public final g6f c;
-    public final oaf d;
-    public final daf e;
-    public final d3e f;
+public final class c7f implements cz7 {
+    public static final c7f a = new Object();
 
-    public c7f(dq dqVar) {
-        this.a = (ref) dqVar.a;
-        this.b = (r6f) dqVar.b;
-        this.c = (g6f) dqVar.c;
-        this.d = (oaf) dqVar.d;
-        this.e = (daf) dqVar.e;
-        this.f = (d3e) dqVar.f;
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

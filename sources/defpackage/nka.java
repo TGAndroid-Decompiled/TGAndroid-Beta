@@ -1,33 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class nka {
-    public final fd a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
+public final class nka implements omc, pmc, sz7 {
+    public final wka a;
 
-    public nka(View view) {
-        fd fdVar = new fd(view, (byte) 5);
-        this.b = System.currentTimeMillis();
-        this.a = fdVar;
-        mcd mcdVar = Utilities.c;
-        this.c = am.U1(5.0f, 9.0f, Utilities.l(mcdVar.nextFloat()));
-        this.d = am.U1(2.5f, 5.0f, Utilities.l(mcdVar.nextFloat()));
-        this.e = am.U1(2.5f, 5.2f, Utilities.l(mcdVar.nextFloat()));
+    public nka(wka wkaVar) {
+        this.a = wkaVar;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * am.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * am.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    @Override
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.k0(zhcVar, view));
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.j0((zhc) obj);
+    }
+
+    @Override
+    public final edd r1(View view, edd eddVar) {
+        sw5 I0 = bm.I0(eddVar, false);
+        int i = I0.d;
+        wka wkaVar = this.a;
+        wkaVar.e0 = i;
+        int i2 = I0.b;
+        if (wkaVar.Q != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = wkaVar.Q.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                wkaVar.Q.setLayoutParams(layoutParams);
+            }
         }
+        oh0.i(wkaVar.c, i2, i, bm.M(12.0f), wkaVar.f0);
+        return edd.b;
     }
 }

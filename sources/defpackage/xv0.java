@@ -3,20 +3,20 @@ package defpackage;
 import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
-public final class xv0 implements nu7, ou7 {
+public final class xv0 implements kv7, lv7 {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public xv0(ru7 ru7Var, nu7 nu7Var) {
+    public xv0(ov7 ov7Var, kv7 kv7Var) {
         this.a = (byte) 2;
-        this.b = new k7d(ru7Var, this);
-        this.c = new WeakReference(nu7Var);
+        this.b = new f9d(ov7Var, this);
+        this.c = new WeakReference(kv7Var);
     }
 
     @Override
     public final void a() {
-        ((k7d) this.b).a();
+        ((f9d) this.b).a();
     }
 
     @Override
@@ -30,12 +30,12 @@ public final class xv0 implements nu7, ou7 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        ru7.e().n(this, 312);
+                        ov7.e().n(this, 312);
                         zw0 zw0Var = (zw0) obj2;
                         if (iArr[0] == 0) {
                             Activity activity = zw0Var.a0;
                             if (activity != null) {
-                                zw0Var.h0 = wb1.k0(activity, 3, new no6(zw0Var));
+                                zw0Var.h0 = zb1.k0(activity, 3, new ui9(zw0Var));
                                 return;
                             }
                             return;
@@ -48,27 +48,27 @@ public final class xv0 implements nu7, ou7 {
                 return;
             case 1:
                 if (i == 280) {
-                    ((ce) obj).dismiss();
-                    ru7.e().n(this, i);
-                    am.g3(new cb5(this, (byte) 22), 100L);
+                    ((de) obj).dismiss();
+                    ov7.e().n(this, i);
+                    bm.g3(new ub5(this, (byte) 23), 100L);
                     return;
                 }
                 return;
             default:
-                nu7 nu7Var = (nu7) ((WeakReference) obj2).get();
-                if (nu7Var != null) {
-                    nu7Var.didReceivedNotification(i, i2, objArr);
+                kv7 kv7Var = (kv7) ((WeakReference) obj2).get();
+                if (kv7Var != null) {
+                    kv7Var.didReceivedNotification(i, i2, objArr);
                     return;
                 }
-                lf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                zf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
                 a();
                 return;
         }
     }
 
-    public xv0(nu7 nu7Var, Object obj, byte b) {
+    public xv0(kv7 kv7Var, Object obj, byte b) {
         this.a = b;
-        this.c = nu7Var;
+        this.c = kv7Var;
         this.b = obj;
     }
 }

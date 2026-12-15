@@ -1,27 +1,29 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-public final class a6c implements Runnable {
-    public final byte a;
-    public final f6c b;
-
-    public a6c(f6c f6cVar, byte b) {
-        this.a = b;
-        this.b = f6cVar;
+public enum a6c extends t6c {
+    public a6c() {
+        super("AfterDoctypeName", 53);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        f6c f6cVar = this.b;
-        switch (b) {
-            case 0:
-                new os8((e) f6cVar, 11, false).show();
-                return;
-            default:
-                f6cVar.e.requestFocus();
-                am.H3(f6cVar.e);
-                return;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        boolean j = ul1Var.j();
+        o4c o4cVar = t6c.a;
+        if (j) {
+            d4cVar.l(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+        } else if (ul1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            ul1Var.a();
+        } else if (ul1Var.m('>')) {
+            d4cVar.j();
+            d4cVar.a(o4cVar);
+        } else if (ul1Var.l("PUBLIC")) {
+            d4cVar.c = t6c.s0;
+        } else if (ul1Var.l("SYSTEM")) {
+            d4cVar.c = t6c.y0;
+        } else {
+            d4cVar.m(this);
+            d4cVar.a(t6c.D0);
         }
     }
 }

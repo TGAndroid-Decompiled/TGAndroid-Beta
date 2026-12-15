@@ -1,30 +1,19 @@
 package defpackage;
-public final class gna implements Runnable {
-    public final byte a;
-    public final ypa b;
-    public final int c;
 
-    public gna(ypa ypaVar, int i, byte b) {
-        this.a = b;
-        this.b = ypaVar;
-        this.c = i;
+import android.content.Context;
+public final class gna extends tna {
+    public final ina O;
+
+    public gna(ina inaVar, Context context, rxb rxbVar) {
+        super(0, rxbVar, context);
+        this.O = inaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ypa ypaVar = this.b;
-        switch (b) {
-            case 0:
-                ypaVar.h.scrollBy(0, i);
-                return;
-            case 1:
-                ypaVar.h.scrollBy(0, i);
-                return;
-            default:
-                ypaVar.h.scrollBy(0, i);
-                return;
+    public final String a() {
+        if (this.O.f.R1) {
+            return fi6.M0(2131745824, null);
         }
+        return fi6.M0(2131750439, null);
     }
 }

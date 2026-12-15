@@ -1,16 +1,57 @@
 package defpackage;
-public final class pp7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
 
-    public pp7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class pp7 extends r3 {
+    public final r3 e;
+    public final ul4 f;
+
+    public pp7(r3 r3Var, ul4 ul4Var) {
+        r3Var.getClass();
+        this.e = r3Var;
+        this.f = ul4Var;
+    }
+
+    @Override
+    public final void b() {
+        this.e.b();
+    }
+
+    @Override
+    public final Map d() {
+        return new jr6(this.e.a(), new rs6(this, (byte) 14));
+    }
+
+    @Override
+    public final Collection e() {
+        return new q3(this, (byte) 0);
+    }
+
+    @Override
+    public final Set f() {
+        return this.e.j();
+    }
+
+    @Override
+    public final Iterator h() {
+        return new y06(this.e.g().iterator(), new gr6(this.f));
+    }
+
+    @Override
+    public final Collection i(Object obj) {
+        return o3f.b((List) this.e.i(obj), new er6(this.f, obj));
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        return i(obj).remove(obj2);
+    }
+
+    @Override
+    public final int l() {
+        return this.e.l();
     }
 }

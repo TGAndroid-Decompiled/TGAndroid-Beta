@@ -1,93 +1,77 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.DeadObjectException;
 import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
-public final class kgd extends rfd {
-    public final fsb b;
-    public final TaskCompletionSource c;
-    public final rrf d;
+import java.util.Set;
+public final class kgd implements wgd {
+    public final ygd a;
 
-    public kgd(int i, fsb fsbVar, TaskCompletionSource taskCompletionSource, rrf rrfVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = fsbVar;
-        this.d = rrfVar;
-        if (i == 2 && fsbVar.b) {
-            ih6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    public kgd(ygd ygdVar) {
+        this.a = ygdVar;
     }
 
     @Override
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = wzd.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i == 8) {
-                    if (str == null) {
-                        str = o6e.a(i2);
-                    }
-                    a = new d50(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = o6e.a(i2);
-                    }
-                    a = new d50(str);
-                    break;
-                }
-        }
-        this.c.trySetException(a);
+    public final void J0(int i) {
+        ygd ygdVar = this.a;
+        ygdVar.h();
+        ygdVar.p.c(i);
     }
 
     @Override
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
+    public final boolean c1() {
+        ygd ygdVar = this.a;
+        ygdVar.o.getClass();
+        ygdVar.h();
+        return true;
     }
 
     @Override
-    public final void c(qec qecVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        TaskCompletionSource taskCompletionSource = this.c;
-        ((Map) qecVar.c).put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new sxa(qecVar, taskCompletionSource));
-    }
-
-    @Override
-    public final void d(jfd jfdVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
+    public final th0 g(th0 th0Var) {
+        ygd ygdVar = this.a;
         try {
-            this.b.c(jfdVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(mgd.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+            tgd tgdVar = ygdVar.o;
+            r37 r37Var = tgdVar.N;
+            ((Set) r37Var.b).add(th0Var);
+            th0Var.g.set((rhd) r37Var.c);
+            yo yoVar = th0Var.o;
+            w55 w55Var = (w55) tgdVar.F.get(yoVar);
+            z6f.i(w55Var, "Appropriate Api was not requested.");
+            if (!w55Var.q() && ygdVar.i.containsKey(yoVar)) {
+                th0Var.o(new Status(17, null, null, null));
+                return th0Var;
+            }
+            try {
+                th0Var.n(w55Var);
+            } catch (DeadObjectException e) {
+                th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return th0Var;
+        } catch (DeadObjectException unused) {
+            jgd jgdVar = new jgd(this, this);
+            rgd rgdVar = ygdVar.e;
+            rgdVar.sendMessage(rgdVar.obtainMessage(1, jgdVar));
+            return th0Var;
         }
     }
 
     @Override
-    public final hb4[] f(jfd jfdVar) {
-        return this.b.a;
+    public final void a() {
     }
 
     @Override
-    public final boolean g(jfd jfdVar) {
-        return this.b.b;
+    public final void x1() {
     }
 
     @Override
-    public final int h(jfd jfdVar) {
-        return this.b.c;
+    public final void O(Bundle bundle) {
+    }
+
+    @Override
+    public final void h1(mv2 mv2Var, ap apVar, boolean z) {
     }
 }

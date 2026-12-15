@@ -1,13 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class jy5 extends FrameLayout {
-    public TextView a;
+import java.io.IOException;
+public class jy5 extends IOException {
+    public boolean a;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(84.0f), 1073741824));
+    public static jy5 a() {
+        return new IOException("Protocol message had invalid UTF-8.");
+    }
+
+    public static iy5 b() {
+        return new IOException("Protocol message tag had invalid wire type.");
+    }
+
+    public static jy5 c() {
+        return new IOException("CodedInputStream encountered a malformed varint.");
+    }
+
+    public static jy5 d() {
+        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static jy5 e() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 }

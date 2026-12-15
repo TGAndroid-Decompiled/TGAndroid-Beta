@@ -1,17 +1,22 @@
 package defpackage;
-public final class e0e implements fy7 {
-    public static final e0e a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class e0e extends g2f {
+    public final TaskCompletionSource b;
+    public final m1e c;
+
+    public e0e(TaskCompletionSource taskCompletionSource, m1e m1eVar) {
+        this.b = taskCompletionSource;
+        this.c = m1eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(dle dleVar) {
+        taf.a(dleVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

@@ -1,73 +1,46 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class ipc {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-        }
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class ipc implements ca3 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
+
+    public ipc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
-    public static kbd b(View view, kbd kbdVar, Rect rect) {
-        WindowInsets g = kbdVar.g();
-        if (g != null) {
-            return kbd.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return kbdVar;
+    @Override
+    public final void addTransferListener(ucc uccVar) {
+        this.a.addTransferListener(uccVar);
     }
 
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
+    @Override
+    public final void close() {
+        this.a.close();
     }
 
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
     }
 
-    public static float e(View view) {
-        return view.getElevation();
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
     }
 
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
+    @Override
+    public final long open(ia3 ia3Var) {
+        ha3 a = ia3Var.a();
+        a.e = ia3Var.e + this.b;
+        return this.a.open(a.a());
     }
 
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, ty7 ty7Var) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
-        if (ty7Var != null) {
-            onApplyWindowInsetsListener = new hpc(view, ty7Var);
-        } else {
-            onApplyWindowInsetsListener = null;
-        }
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(2131296689, onApplyWindowInsetsListener);
-        }
-        if (view.getTag(2131296688) != null) {
-            return;
-        }
-        if (onApplyWindowInsetsListener != null) {
-            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
-        }
-    }
-
-    public static void j(View view) {
-        view.stopNestedScroll();
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

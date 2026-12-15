@@ -1,145 +1,266 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ea2 extends qg0 implements bwb {
-    public int E;
-    public final ImageView s;
-    public da2 w;
-    public TLRPC.Chat x;
-    public boolean y;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+public abstract class ea2 extends fa2 {
+    public final View E0;
+    public h61 F0;
+    public final ImageReceiver G0;
+    public final ad0 H0;
+    public final lgb I0;
 
-    public ea2(Context context, ewb ewbVar) {
-        super(context, ewbVar);
+    public ea2(rxb rxbVar, Context context, boolean z) {
+        super(rxbVar, context, z);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.G0 = imageReceiver;
+        this.H0 = new ad0((rxb) null);
+        lgb lgbVar = new lgb(null, false);
+        this.I0 = lgbVar;
+        imageReceiver.q0(bm.u / 2);
+        lgbVar.a = false;
+        View view = new View(context);
+        this.E0 = view;
+        view.setBackground(vxb.c0(vxb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
+        view.setVisibility(8);
+        addView(view);
+    }
+
+    @Override
+    public final void L(Canvas canvas) {
+        super.L(canvas);
+        h61 m0 = m0();
+        if (m0 != null) {
+            k0();
+            canvas.save();
+            canvas.translate((this.J / 2.0f) + this.z0, getPaddingTop() + this.A0);
+            m0.o(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean V() {
+        h61 m0 = m0();
+        if (m0 != null && m0.M != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int Z() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ea2.Z():int");
+    }
+
+    @Override
+    public final boolean a0(MotionEvent motionEvent, boolean z) {
+        h61 m0 = m0();
+        if (z && m0 != null) {
+            if (m0.g((this.J / 2.0f) + this.z0, this.A0 + getPaddingTop(), motionEvent)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c0() {
+        float M;
+        h61 m0 = m0();
+        if (m0 != null) {
+            xa7 xa7Var = m0.i;
+            if (bm.R1()) {
+                M = bm.R0() * 0.6f;
+            } else {
+                M = (bm.q.x * 0.62f) - bm.M(34.0f);
+            }
+            int z = o40.z(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) M);
+            m0.n = z;
+            int w = (int) (m0.w(xa7Var) * z);
+            m0.n = w;
+            m0.o = w - bm.M(106.0f);
+            m0.T(xa7Var);
+            m0.e.q0(m0.u());
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.E0) {
+            float a = this.e.a(0.02f);
+            canvas.save();
+            canvas.scale(a, a, (view.getMeasuredWidth() / 2.0f) + view.getX(), (view.getMeasuredHeight() / 2.0f) + view.getY());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    public e61 getBounce() {
+        return this.e;
+    }
+
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public pa7 getCurrentPosition() {
+        return null;
+    }
+
+    public Paint getDimPaint() {
+        if (this.n0 > 0.0f) {
+            return this.o0;
+        }
+        return null;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public ImageReceiver getPhotoImage() {
+        return this.G0;
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public final boolean h0() {
+        h61 m0 = m0();
+        if (m0 != null && m0.S()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final q8 j0(xa7 xa7Var, boolean z) {
+        h61 h61Var = this.F0;
+        if (h61Var == null) {
+            h61 l0 = l0();
+            this.F0 = l0;
+            return l0;
+        }
+        return h61Var;
+    }
+
+    @Override
+    public final void k0() {
+        super.k0();
+        h61 m0 = m0();
+        if (m0 != null) {
+            float f = this.z0;
+            float f2 = this.A0;
+            m0.k = f;
+            m0.l = f2;
+        }
+    }
+
+    public abstract h61 l0();
+
+    public final h61 m0() {
+        if (this.y0 != null) {
+            return this.F0;
+        }
+        return null;
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.G0.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.G0.K();
+        this.I0.g();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        h61 m0 = m0();
+        if (m0 != null) {
+            k0();
+            RectF rectF = m0.t;
+            float f = (this.J / 2.0f) + this.z0;
+            float paddingTop = getPaddingTop() + this.A0;
+            this.E0.layout((int) (rectF.left + f), (int) (rectF.top + paddingTop), (int) (rectF.right + f), (int) (rectF.bottom + paddingTop));
+        }
+    }
+
+    @Override
+    public final void v(xa7 xa7Var, boolean z, boolean z2) {
         int i;
-        float f;
-        float f2;
-        float f3;
-        this.d.setTypeface(am.o());
-        ImageView imageView = new ImageView(context);
-        this.s = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int x0 = jwb.x0(null, jwb.Ki, false);
-        this.E = x0;
-        imageView.setBackground(jwb.f0(x0, 1, -1));
-        imageView.setImageResource(2131232587);
-        hxb.s(imageView, jwb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(jh6.M0(2131751557, null));
-        boolean z = jh6.a0;
-        if (z) {
-            i = 3;
+        ImageReceiver imageReceiver = this.G0;
+        imageReceiver.N(0);
+        imageReceiver.e();
+        super.v(xa7Var, z, z2);
+        h61 m0 = m0();
+        if (m0 != null) {
+            i = 0;
         } else {
-            i = 5;
+            i = 8;
         }
-        int i2 = i | 17;
-        if (z) {
-            f = 3.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z) {
-            f2 = 0.0f;
-        } else {
-            f2 = 3.0f;
-        }
-        addView(imageView, b1f.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
-        ng0 ng0Var = this.d;
-        if (jh6.a0) {
-            f3 = 24.0f;
-        } else {
-            f3 = 0.0f;
-        }
-        ng0Var.setPadding(am.M(f3), 0, am.M(jh6.a0 ? 0.0f : 24.0f), 0);
-    }
-
-    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
-        String str;
-        int i3;
-        String M0;
-        String str2;
-        this.y = z;
-        this.x = chat;
-        zc0 zc0Var = this.b;
-        zc0Var.p(chat);
-        int M = am.M(20.0f);
-        lf0 lf0Var = this.c;
-        lf0Var.setRoundRadius(M);
-        lf0Var.g(chat, zc0Var);
-        String str3 = chat.title;
-        ng0 ng0Var = this.d;
-        ng0Var.k(ay3.m(str3, ng0Var.getPaint().getFontMetricsInt(), false, null, 0));
-        boolean V = ve2.V(chat);
-        if (z) {
-            if (i2 >= 1) {
-                if (V) {
-                    str2 = "Subscribers";
-                } else {
-                    str2 = "Members";
-                }
-                M0 = jh6.G(i2, str2, new Object[0]);
-            } else {
-                if (V) {
-                    i3 = 2131751349;
-                } else {
-                    i3 = 2131754872;
-                }
-                M0 = jh6.M0(i3, null);
+        this.E0.setVisibility(i);
+        if (m0 != null) {
+            if (m0.i != xa7Var) {
+                m0.a0 = null;
             }
-            setSubtitle(M0);
-        } else {
-            if (V) {
-                str = "BoostingChannelWillReceiveBoost";
-            } else {
-                str = "BoostingGroupWillReceiveBoost";
+            m0.i = xa7Var;
+            m0.j = m0.F(xa7Var);
+            m0.f0 = false;
+            g61 g61Var = m0.H;
+            if (g61Var != null && z2) {
+                bn.release(g61Var.i.a, g61Var.h);
+                m0.H = null;
+                m0.C = false;
             }
-            setSubtitle(jh6.G(i, str, new Object[0]));
+            m0.P(xa7Var, z2);
+            return;
         }
-        hxb.W(this.e, jwb.r5, this.a);
-        setDivider(true);
-        ImageView imageView = this.s;
-        if (z) {
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(4);
-        }
-        imageView.setOnClickListener(new cd1(this, chat, (byte) 14));
-    }
-
-    public TLRPC.Chat getChat() {
-        return this.x;
+        imageReceiver.v0 = true;
+        imageReceiver.h1 = null;
+        imageReceiver.g0(null);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.s.measure(View.MeasureSpec.makeMeasureSpec(am.M(48.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(48.0f), 1073741824));
-    }
-
-    public void setChatDeleteListener(da2 da2Var) {
-        this.w = da2Var;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int x0 = jwb.x0(null, jwb.Ki, false);
-            ImageView imageView = this.s;
-            if (imageView != null && x0 != this.E) {
-                this.E = x0;
-                jwb.H1(imageView.getBackground(), x0, true);
-                imageView.invalidate();
-            }
-        } catch (Exception e) {
-            lf4.g(e, true);
+    public final boolean verifyDrawable(Drawable drawable) {
+        h61 h61Var = this.F0;
+        if ((h61Var != null && h61Var.U(drawable)) || super.verifyDrawable(drawable)) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void y(CharSequence charSequence) {
+        h61 m0 = m0();
+        if (m0 != null) {
+            m0.l(charSequence);
+        }
     }
 }

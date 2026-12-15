@@ -1,0 +1,27 @@
+package defpackage;
+
+import android.content.DialogInterface;
+import android.widget.EditText;
+public final class rf implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final EditText b;
+
+    public rf(EditText editText, byte b) {
+        this.a = b;
+        this.b = editText;
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditText editText = this.b;
+        switch (b) {
+            case 0:
+                bm.w1(editText);
+                return;
+            default:
+                bm.w1(editText);
+                return;
+        }
+    }
+}

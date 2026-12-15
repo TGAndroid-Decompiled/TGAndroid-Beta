@@ -1,51 +1,73 @@
 package defpackage;
 
-import android.view.View;
+import android.os.SystemClock;
 public final class qe9 implements Runnable {
-    public final View a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final re9 e;
+    public final byte a;
+    public final se9 b;
 
-    public qe9(re9 re9Var, View view, int i, float f, float f2) {
-        this.e = re9Var;
-        this.a = view;
-        this.b = i;
-        this.c = f;
-        this.d = f2;
+    public qe9(se9 se9Var, byte b) {
+        this.a = b;
+        this.b = se9Var;
     }
 
     @Override
     public final void run() {
-        vz5 vz5Var = this.e.b;
-        ye9 ye9Var = (ye9) vz5Var.b;
-        if (this == ye9Var.R1) {
-            ye9Var.R1 = null;
-        }
-        View view = this.a;
-        if (view != null) {
-            ye9Var.r1(view, 0.0f, 0.0f, false);
-            if (!((ye9) vz5Var.b).Q1) {
-                try {
-                    view.playSoundEffect(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(1);
-                int i = this.b;
-                if (i != -1) {
-                    ye9 ye9Var2 = (ye9) vz5Var.b;
-                    me9 me9Var = ye9Var2.U0;
-                    if (me9Var != null) {
-                        me9Var.d(i, view);
+        byte b = this.a;
+        se9 se9Var = this.b;
+        switch (b) {
+            case 0:
+                se9Var.s0 = false;
+                se9Var.A0 = false;
+                se9Var.w0 = SystemClock.elapsedRealtime();
+                se9Var.v0 = true;
+                se9Var.x0 = false;
+                se9Var.K.c(false);
+                se9Var.L.c(false);
+                se9Var.M.c(false);
+                ((nkb) se9Var.a).e(true);
+                return;
+            case 1:
+                se9Var.R = System.currentTimeMillis();
+                se9Var.S = 0L;
+                se9Var.s0 = true;
+                ((nkb) se9Var.a).a.K0.a(0L, true);
+                return;
+            case 2:
+                if (!se9Var.s0 && !se9Var.b()) {
+                    if (!((nkb) se9Var.a).a.Z()) {
+                        se9Var.x0 = false;
+                        se9Var.K.c(false);
+                        se9Var.L.c(false);
+                        se9Var.M.c(false);
                         return;
                     }
-                    ne9 ne9Var = ye9Var2.V0;
-                    if (ne9Var != null) {
-                        ne9Var.c(this.c - view.getX(), this.d - view.getY(), i, view);
-                    }
+                    se9Var.A0 = true;
+                    se9Var.B0 = true;
+                    ((nkb) se9Var.a).f(new qe9(se9Var, (byte) 4), true);
+                    return;
                 }
-            }
+                return;
+            case 3:
+                if (!se9Var.s0 && !se9Var.b()) {
+                    skb skbVar = ((nkb) se9Var.a).a.C0;
+                    if (skbVar != null) {
+                        skbVar.toggleDual();
+                    }
+                    se9Var.d(360.0f);
+                    se9Var.x0 = false;
+                    se9Var.K.c(false);
+                    se9Var.L.c(false);
+                    se9Var.M.c(false);
+                    return;
+                }
+                return;
+            default:
+                se9Var.R = System.currentTimeMillis();
+                se9Var.s0 = true;
+                re9 re9Var = se9Var.a;
+                se9Var.S = 0L;
+                ((nkb) re9Var).a.K0.a(0L, true);
+                return;
         }
     }
 }

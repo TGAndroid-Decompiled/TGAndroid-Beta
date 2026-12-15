@@ -1,87 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
+import android.graphics.Point;
+import android.graphics.Rect;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class it9 extends fgc {
-    public static final int b = 0;
+public final class it9 extends ht9 {
+    public final TL_iv.pageBlockPhoto t0;
+    public final TLRPC.Photo u0;
+    public final TLRPC.PhotoSize v0;
+    public final TLRPC.TL_photoStrippedSize w0;
 
-    static {
-        fgc.h(new fgc());
+    public it9(zt9 zt9Var, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
+        super(zt9Var, rect, i, z);
+        int i2;
+        int i3;
+        this.t0 = pageblockphoto;
+        TLRPC.Photo u = zt9Var.u(pageblockphoto.photo_id);
+        this.u0 = u;
+        TLRPC.PhotoSize photoSize = null;
+        if (u != null) {
+            photoSize = uf4.x(u.sizes, bm.a1(false), false, null, false);
+            this.v0 = photoSize;
+            this.w0 = uf4.S(u.sizes);
+        } else {
+            this.v0 = null;
+            this.w0 = null;
+        }
+        if (photoSize != null) {
+            i2 = photoSize.w;
+            i3 = photoSize.h;
+        } else {
+            i2 = 100;
+            i3 = 100;
+        }
+        int i4 = this.c;
+        int max = (int) ((i4 / Math.max(1, i2)) * i3);
+        Point point = bm.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
+            max = max2;
+        }
+        this.e0 = i4;
+        this.f0 = max;
+        n0();
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        boolean z2;
-        kt9 kt9Var = (kt9) view;
-        wl0 wl0Var = (wl0) ggcVar.H;
-        jp9 jp9Var = (jp9) ggcVar.I;
-        mt9 mt9Var = kt9Var.w;
-        boolean z3 = true;
-        if (kt9Var.a != wl0Var) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        kt9Var.a = wl0Var;
-        kt9Var.F = jp9Var;
-        kt9Var.E = jh6.a0;
-        kt9Var.c(wl0Var);
-        TL_iv.PageBlock pageBlock = wl0Var.b;
-        if (!(pageBlock instanceof TL_iv.pageBlockTable)) {
-            return;
-        }
-        krb krbVar = new krb((TL_iv.pageBlockTable) pageBlock);
-        kt9Var.G = krbVar;
-        mt9Var.setModel(krbVar);
-        LinkedHashSet linkedHashSet = kt9Var.I;
-        Objects.requireNonNull(linkedHashSet);
-        mt9Var.setSelectionProvider(new hj9(linkedHashSet, (byte) 10));
-        kt9Var.A();
-        pn9 pn9Var = kt9Var.r;
-        wl0 wl0Var2 = kt9Var.a;
-        if (wl0Var2 != null) {
-            TL_iv.PageBlock pageBlock2 = wl0Var2.b;
-            if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                TL_iv.RichText richText = pageblocktable.title;
-                if (richText == null) {
-                    richText = new TL_iv.textEmpty();
-                    pageblocktable.title = richText;
-                }
-                String l = zt9.l(richText);
-                SpannableStringBuilder r = zt9.r(pageblocktable.title, null, true);
-                wl0 wl0Var3 = kt9Var.a;
-                if (!wl0Var3.s) {
-                    wl0Var3.s = true;
-                    if (r.length() != 0 && (zt9.q(0, r.length(), r) & 1) == 0) {
-                        z3 = false;
-                    }
-                    wl0Var3.r = z3;
-                }
-                pn9Var.setAutoBold(kt9Var.a.r);
-                if (z2 || !String.valueOf(pn9Var.getText()).equals(l)) {
-                    pn9Var.setTextSilently(ay3.m(r, pn9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                    pn9Var.f();
-                }
+    public final void k0(boolean z) {
+        TLRPC.PhotoSize photoSize;
+        qt5 qt5Var;
+        TLRPC.Photo photo = this.u0;
+        if (photo != null && (photoSize = this.v0) != null) {
+            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
+            if (tL_photoStrippedSize != null) {
+                qt5Var = qt5.i(tL_photoStrippedSize, photo);
+            } else {
+                qt5Var = null;
+            }
+            qt5 qt5Var2 = qt5Var;
+            qt5 i = qt5.i(photoSize, photo);
+            ImageReceiver imageReceiver = this.a0;
+            imageReceiver.O = i;
+            zt9 zt9Var = this.a;
+            if (z) {
+                imageReceiver.Y(null, null, qt5.i(photoSize, photo), null, qt5Var2, "b1", null, photoSize.size, null, zt9Var.b, 1);
+            } else {
+                imageReceiver.Y(null, null, null, null, qt5Var2, "b1", null, photoSize.size, null, zt9Var.b, 1);
             }
         }
-        kt9Var.updateColors();
-        kt9Var.x.requestLayout();
     }
 
     @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        kt9 kt9Var = new kt9(context, ewbVar);
-        kt9Var.setBackground(new ho9(jwb.w0(jwb.d6, ewbVar)));
-        return kt9Var;
+    public final boolean m0() {
+        TLRPC.PhotoSize photoSize = this.v0;
+        if (photoSize != null) {
+            zt9 zt9Var = this.a;
+            uf4.H(zt9Var.a);
+            File L = uf4.L(photoSize, null, true, true);
+            uf4.H(zt9Var.a);
+            File L2 = uf4.L(photoSize, null, false, true);
+            if (!L.exists() && (L2 == null || !L2.exists())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
-    public final boolean f() {
+    public final TL_iv.PageBlock o0() {
+        return this.t0;
+    }
+
+    @Override
+    public final String p0() {
+        return uf4.s(null, this.v0);
+    }
+
+    @Override
+    public final boolean s0() {
+        TL_iv.pageBlockPhoto pageblockphoto = this.t0;
+        if (pageblockphoto != null && pageblockphoto.spoiler) {
+            return true;
+        }
         return false;
     }
 }

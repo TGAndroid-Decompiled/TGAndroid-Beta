@@ -1,77 +1,87 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class tt6 {
-    public final int a;
-    public TLRPC.TL_inputDocument b;
-    public long c = -9223372036854775807L;
-    public final ArrayList d = new ArrayList();
-    public final s76 e = new s76(this, (byte) 20);
+public final class tt6 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final Object e;
 
-    public tt6(int i) {
-        this.a = i;
+    public tt6(Object obj, int i, long j, int i2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            return;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                MediaController mediaController = (MediaController) this.e;
+                int i = this.b;
+                long j = this.c;
+                int i2 = this.d;
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                mediaController.x1 = null;
+                if (mediaController.y1) {
+                    MediaController.h0(true);
+                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
+                    mediaController.e1 = tL_document;
+                    tL_document.file_reference = new byte[0];
+                    tL_document.dc_id = Integer.MIN_VALUE;
+                    tL_document.id = doa.p();
+                    mediaController.e1.user_id = wkc.h(i).e();
+                    mediaController.e1.mime_type = "audio/ogg";
+                    doa.x();
+                    try {
+                        mediaController.w1 = new b40(a.b, uf4.A(1), new au6(mediaController));
+                        q40 q40Var = mediaController.w1.b;
+                        q40Var.getClass();
+                        q40.s();
+                        if (q40Var.G == 1 && q40Var.g()) {
+                            q40Var.h.b("start requested");
+                            q40Var.d();
+                            q40Var.u(2);
+                            q40Var.w(0L, -1L, null);
+                            if (o21.a) {
+                                zf4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
+                                return;
+                            }
+                            return;
+                        }
+                        throw new IllegalStateException("Unable to start AudioRecorderV2");
+                    } catch (Exception e) {
+                        zf4.e("AudioRecorderV2 failed", e);
+                        ov7.f(mediaController.g1).k(159, Integer.valueOf(mediaController.f1));
+                        mediaController.t(false);
+                        return;
+                    }
+                }
+                return;
+            default:
+                wl7 wl7Var = (wl7) this.e;
+                int i3 = this.b;
+                long j2 = this.c;
+                int i4 = this.d;
+                try {
+                    SQLiteDatabase sQLiteDatabase = wl7Var.b;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    SQLiteDatabase sQLiteDatabase2 = wl7Var.b;
+                    sQLiteDatabase2.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    wl7Var.p(e2, true);
+                    return;
+                }
         }
-        d();
-        this.b = null;
-    }
-
-    public final long b() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        long j = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Pair pair = (Pair) obj;
-            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
-        }
-        return j;
-    }
-
-    public final void c(long j, long j2) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
-                break;
-            }
-            i++;
-        }
-        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
-        int max = Math.max(0, i - 1);
-        while (max < arrayList.size() - 1) {
-            Pair pair = (Pair) arrayList.get(max);
-            int i2 = max + 1;
-            Pair pair2 = (Pair) arrayList.get(i2);
-            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
-                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
-                arrayList.remove(i2);
-            } else {
-                max = i2;
-            }
-        }
-    }
-
-    public final void d() {
-        am.r(this.e);
-        if (this.b == null || b() < 3000) {
-            return;
-        }
-        TLRPC.TL_messages_reportMusicListen tL_messages_reportMusicListen = new TLRPC.TL_messages_reportMusicListen();
-        tL_messages_reportMusicListen.id = this.b;
-        tL_messages_reportMusicListen.listened_duration = (int) Math.round(b() / 1000.0d);
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_reportMusicListen, null);
-        this.c = -9223372036854775807L;
-        this.d.clear();
     }
 }

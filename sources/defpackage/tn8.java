@@ -1,166 +1,212 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class tn8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
-    public final int b;
-    public final my6 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.opengl.GLU;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Message;
+import java.util.Arrays;
+import java.util.Locale;
+public final class tn8 extends HandlerThread implements Handler.Callback {
+    public xv3 a;
+    public Handler b;
+    public Error c;
+    public RuntimeException d;
+    public un8 e;
 
-    static {
-        String str = nkc.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
-    }
-
-    public tn8(Object obj, int i, my6 my6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+    public final void a(int i) {
         boolean z;
-        if (i >= 0) {
+        boolean z2;
+        boolean z3;
+        EGLSurface eglCreatePbufferSurface;
+        boolean z4;
+        this.a.getClass();
+        xv3 xv3Var = this.a;
+        int[] iArr = xv3Var.b;
+        boolean z5 = false;
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        if (eglGetDisplay != null) {
             z = true;
         } else {
             z = false;
         }
-        g5f.f(z);
-        g5f.f(i2 >= 0);
-        this.a = obj;
-        this.b = i;
-        this.c = my6Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
+        qye.a("eglGetDisplay failed", z);
+        int[] iArr2 = new int[2];
+        qye.a("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
+        xv3Var.c = eglGetDisplay;
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        int[] iArr3 = new int[1];
+        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, xv3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
+        if (eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
+        String str = gmc.a;
+        qye.a(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z2);
+        EGLConfig eGLConfig = eGLConfigArr[0];
+        EGLContext eglCreateContext = EGL14.eglCreateContext(xv3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
+        if (eglCreateContext != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        qye.a("eglCreateContext failed", z3);
+        xv3Var.d = eglCreateContext;
+        EGLDisplay eGLDisplay = xv3Var.c;
+        if (i == 1) {
+            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
+        } else {
+            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
+            if (eglCreatePbufferSurface != null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            qye.a("eglCreatePbufferSurface failed", z4);
+        }
+        qye.a("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
+        xv3Var.e = eglCreatePbufferSurface;
+        GLES20.glGenTextures(1, iArr, 0);
+        StringBuilder sb = new StringBuilder();
+        i7e.b(4, "initialCapacity");
+        Object[] objArr2 = new Object[4];
+        boolean z6 = false;
+        int i2 = 0;
+        while (true) {
+            int glGetError = GLES20.glGetError();
+            if (glGetError == 0) {
+                break;
+            }
+            if (z6) {
+                sb.append('\n');
+            }
+            String gluErrorString = GLU.gluErrorString(glGetError);
+            if (gluErrorString == null) {
+                gluErrorString = "error code: 0x" + Integer.toHexString(glGetError);
+            }
+            sb.append("glError: ");
+            sb.append(gluErrorString);
+            Integer valueOf = Integer.valueOf(glGetError);
+            int i3 = i2 + 1;
+            int b = pu5.b(objArr2.length, i3);
+            if (b > objArr2.length) {
+                objArr2 = Arrays.copyOf(objArr2, b);
+            }
+            objArr2[i2] = valueOf;
+            i2 = i3;
+            z6 = true;
+        }
+        if (!z6) {
+            SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
+            xv3Var.f = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(xv3Var);
+            SurfaceTexture surfaceTexture2 = this.a.f;
+            surfaceTexture2.getClass();
+            if (i != 0) {
+                z5 = true;
+            }
+            this.e = new un8(this, surfaceTexture2, z5);
+            return;
+        }
+        throw new v35(sb.toString(), wu5.o(i2, objArr2));
     }
 
-    public final boolean a(tn8 tn8Var) {
-        if (this.b == tn8Var.b && this.e == tn8Var.e && this.f == tn8Var.f && this.g == tn8Var.g && this.h == tn8Var.h && this.i == tn8Var.i && Objects.equals(this.c, tn8Var.c)) {
+    public final void b() {
+        this.a.getClass();
+        xv3 xv3Var = this.a;
+        xv3Var.a.removeCallbacks(xv3Var);
+        try {
+            SurfaceTexture surfaceTexture = xv3Var.f;
+            if (surfaceTexture != null) {
+                surfaceTexture.release();
+                GLES20.glDeleteTextures(1, xv3Var.b, 0);
+            }
+        } finally {
+            EGLDisplay eGLDisplay = xv3Var.c;
+            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
+                EGLDisplay eGLDisplay2 = xv3Var.c;
+                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+            }
+            EGLSurface eGLSurface2 = xv3Var.e;
+            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
+                EGL14.eglDestroySurface(xv3Var.c, xv3Var.e);
+            }
+            EGLContext eGLContext = xv3Var.d;
+            if (eGLContext != null) {
+                EGL14.eglDestroyContext(xv3Var.c, eGLContext);
+            }
+            EGL14.eglReleaseThread();
+            EGLDisplay eGLDisplay3 = xv3Var.c;
+            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
+                EGL14.eglTerminate(xv3Var.c);
+            }
+            xv3Var.c = null;
+            xv3Var.d = null;
+            xv3Var.e = null;
+            xv3Var.f = null;
+        }
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        try {
+            if (i != 1) {
+                if (i == 2) {
+                    try {
+                        b();
+                    } finally {
+                        try {
+                            return true;
+                        } finally {
+                        }
+                    }
+                    return true;
+                }
+            } else {
+                try {
+                    try {
+                        a(message.arg1);
+                        synchronized (this) {
+                            notify();
+                        }
+                        return true;
+                    } catch (RuntimeException e) {
+                        zpd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e);
+                        this.d = e;
+                        synchronized (this) {
+                            notify();
+                        }
+                    }
+                } catch (Error e2) {
+                    zpd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
+                    this.c = e2;
+                    synchronized (this) {
+                        notify();
+                    }
+                } catch (v35 e3) {
+                    zpd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
+                    this.d = new IllegalStateException(e3);
+                    synchronized (this) {
+                        notify();
+                    }
+                }
+            }
             return true;
-        }
-        return false;
-    }
-
-    public final tn8 b(boolean z, boolean z2) {
-        int i;
-        my6 my6Var;
-        long j2;
-        long j3;
-        int i2;
-        int i3;
-        if (z && z2) {
-            return this;
-        }
-        int i4 = 0;
-        if (z2) {
-            i = this.b;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            my6Var = this.c;
-        } else {
-            my6Var = null;
-        }
-        if (z2) {
-            i4 = this.e;
-        }
-        int i5 = i4;
-        if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i2 = this.h;
-            i3 = this.i;
-            j3 = j5;
-            j2 = j4;
-        } else {
-            j2 = 0;
-            j3 = 0;
-            i2 = -1;
-            i3 = -1;
-        }
-        return new tn8(this.a, i, my6Var, this.d, i5, j2, j3, i2, i3);
-    }
-
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        my6 my6Var = this.c;
-        if (my6Var != null) {
-            bundle.putBundle(k, my6Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && tn8.class == obj.getClass()) {
-            tn8 tn8Var = (tn8) obj;
-            if (a(tn8Var) && Objects.equals(this.a, tn8Var.a) && Objects.equals(this.d, tn8Var.d)) {
-                return true;
+        } catch (Throwable th) {
+            synchronized (this) {
+                notify();
+                throw th;
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
-    }
-
-    public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
-        }
-        StringBuilder l2 = j10.l(str, ", contentPos=");
-        l2.append(this.g);
-        l2.append(", adGroup=");
-        l2.append(i);
-        l2.append(", ad=");
-        l2.append(this.i);
-        return l2.toString();
     }
 }

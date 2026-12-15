@@ -1,22 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class py2 extends o8 {
-    public final ry2 p;
+import android.content.ClipData;
+import android.view.ContentInfo;
+public final class py2 implements qy2 {
+    public final ContentInfo a;
 
-    public py2(ry2 ry2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = ry2Var;
+    public py2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        vy2 vy2Var = this.p.a;
-        vy2Var.k = null;
-        vy2Var.K = false;
-        if (vy2Var.R) {
-            vy2Var.b();
-        }
+    public final int a() {
+        return this.a.getFlags();
+    }
+
+    @Override
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

@@ -1,19 +1,12 @@
 package defpackage;
+public final class b6f extends lfe {
+    public final void c(boolean z) {
+        b();
+        j6f.n((j6f) this.b, z);
+    }
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class b6f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = v59.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
-        }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+    public final void d(int i) {
+        b();
+        j6f.o((j6f) this.b, i);
     }
 }

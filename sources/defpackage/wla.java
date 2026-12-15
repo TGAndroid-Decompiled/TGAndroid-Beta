@@ -1,19 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-public final class wla extends jma {
-    public final yla O;
+import android.view.View;
+public final class wla extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public wla(yla ylaVar, Context context, ewb ewbVar) {
-        super(0, ewbVar, context);
-        this.O = ylaVar;
+    public wla(Context context, ms9 ms9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
+    }
+
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        if (z) {
+            if (z2) {
+                return 2131231235;
+            }
+            return 2131231236;
+        } else if (z2) {
+            return 2131231237;
+        } else {
+            return 2131232823;
+        }
     }
 
     @Override
-    public final String a() {
-        if (this.O.f.R1) {
-            return jh6.M0(2131745840, null);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), 1073741824));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public wla(Context context, Object obj) {
+        this(context, (ms9) null);
+    }
+
+    public wla(Context context) {
+        this(context, (ms9) null);
+    }
+
+    public wla(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
         }
-        return jh6.M0(2131750443, null);
     }
 }

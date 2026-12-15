@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.UUID;
-public final class qe1 implements wo {
-    public final CastDevice a;
-    public final ivf b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class qe1 extends c4 {
+    public static final Parcelable.Creator<qe1> CREATOR = new xde((byte) 10);
+    public ArrayList a;
+    public boolean b;
+    public boolean c;
+    public int d;
 
-    public qe1(x27 x27Var) {
-        this.a = (CastDevice) x27Var.b;
-        this.b = (ivf) x27Var.c;
-        this.c = (Bundle) x27Var.d;
-    }
-
-    public final boolean equals(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe1.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.h(parcel, 1, this.a);
+        boolean z = this.b;
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.c;
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        int i2 = this.d;
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        c9f.s(parcel, r);
     }
 }

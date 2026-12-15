@@ -1,16 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class yfd extends fsb {
-    public final esb d;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class yfd implements cgd, IInterface {
+    public final IBinder a;
 
-    public yfd(esb esbVar, hb4[] hb4VarArr, boolean z, int i) {
-        super(hb4VarArr, z, i);
-        this.d = esbVar;
+    public yfd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void c(h55 h55Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(h55Var, taskCompletionSource);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

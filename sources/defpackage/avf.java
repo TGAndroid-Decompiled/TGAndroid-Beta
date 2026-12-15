@@ -1,81 +1,56 @@
 package defpackage;
 
-import android.text.TextUtils;
-import com.google.android.gms.cast.CastDevice;
 import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-public final class avf {
-    public static final dk6 n = new dk6("SessionFlowSummary", null);
-    public static final String o = "21.4.0";
-    public static long p = System.currentTimeMillis();
-    public final wy2 a;
-    public final List b;
-    public final List c;
-    public final List d;
-    public final Map e;
-    public final uje f;
-    public final String g;
-    public final long h;
-    public final long i;
-    public we1 j;
-    public String k;
-    public String l;
-    public String m;
+public final class avf extends evf {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    public avf(uje ujeVar, String str) {
-        wcf wcfVar = wcf.F;
-        wy2 wy2Var = new wy2((byte) 2);
-        wy2Var.c = wcfVar;
-        this.a = wy2Var;
-        this.b = DesugarCollections.synchronizedList(new ArrayList());
-        this.c = DesugarCollections.synchronizedList(new ArrayList());
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.e = DesugarCollections.synchronizedMap(new HashMap());
-        this.f = ujeVar;
-        this.g = str;
-        this.h = System.currentTimeMillis();
-        long j = p;
-        p = 1 + j;
-        this.i = j;
-    }
-
-    public final void a(we1 we1Var) {
-        if (we1Var == null) {
-            b(2);
-            return;
+    @Override
+    public final void b(long j, Object obj, Object obj2) {
+        wuf wufVar;
+        List list = (List) mwf.g(obj2, j);
+        int size = list.size();
+        List list2 = (List) mwf.g(obj, j);
+        if (list2.isEmpty()) {
+            if (list2 instanceof yuf) {
+                list2 = new wuf(size);
+            } else if ((list2 instanceof vvf) && (list2 instanceof juf)) {
+                list2 = ((juf) list2).zzg(size);
+            } else {
+                list2 = new ArrayList(size);
+            }
+            mwf.i(obj, j, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList = new ArrayList(list2.size() + size);
+                arrayList.addAll(list2);
+                mwf.i(obj, j, arrayList);
+                wufVar = arrayList;
+            } else if (list2 instanceof kwf) {
+                kwf kwfVar = (kwf) list2;
+                wuf wufVar2 = new wuf(kwfVar.size() + size);
+                wufVar2.addAll(wufVar2.b.size(), kwfVar);
+                mwf.i(obj, j, wufVar2);
+                wufVar = wufVar2;
+            } else if ((list2 instanceof vvf) && (list2 instanceof juf)) {
+                juf jufVar = (juf) list2;
+                if (!((rsf) jufVar).a) {
+                    list2 = jufVar.zzg(list2.size() + size);
+                    mwf.i(obj, j, list2);
+                }
+            }
+            list2 = wufVar;
         }
-        f5f.e("Must be called from the main thread.");
-        CastDevice castDevice = we1Var.k;
-        if (castDevice == null) {
-            b(3);
-            return;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        this.j = we1Var;
-        String str = this.l;
-        String str2 = castDevice.x;
-        if (str == null) {
-            this.l = str2;
-            this.m = castDevice.e;
-            we1Var.e();
-        } else if (!TextUtils.equals(str, str2)) {
-            b(5);
+        if (size2 > 0) {
+            list = list2;
         }
-    }
-
-    public final void b(int i) {
-        Integer valueOf = Integer.valueOf(i - 1);
-        Map map = this.e;
-        qjd qjdVar = (qjd) map.get(valueOf);
-        if (qjdVar == null) {
-            qjd qjdVar2 = new qjd(new l10(i));
-            qjdVar2.c = this.h;
-            map.put(valueOf, qjdVar2);
-            return;
-        }
-        qjdVar.d.incrementAndGet();
-        qjdVar.b = System.currentTimeMillis();
+        mwf.i(obj, j, list);
     }
 }

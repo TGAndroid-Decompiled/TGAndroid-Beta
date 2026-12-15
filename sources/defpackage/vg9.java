@@ -1,27 +1,19 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public class vg9 extends Handler {
-    public vg9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            default:
-                Looper.getMainLooper();
-                return;
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vg9 extends x1 {
+    public static final Parcelable.Creator<vg9> CREATOR = new w1((byte) 1);
+    public Parcelable c;
+
+    public vg9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? mg9.class.getClassLoader() : classLoader);
     }
 
-    public vg9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

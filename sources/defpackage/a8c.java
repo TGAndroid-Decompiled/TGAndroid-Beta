@@ -1,21 +1,44 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class a8c implements ud {
-    public final c8c a;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+public final class a8c {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public a8c(c8c c8cVar) {
-        this.a = c8cVar;
+    public a8c(String str, String str2) {
+        String str3;
+        if (str2 != null && str2.startsWith("/topics/")) {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        } else {
+            str3 = str2;
+        }
+        if (str3 != null && d.matcher(str3).matches()) {
+            this.a = str3;
+            this.b = str;
+            this.c = go4.p(str, "!", str2);
+            return;
+        }
+        ei6.j(go4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+        throw null;
     }
 
-    @Override
-    public final void p(ce ceVar, int i) {
-        f8c f8cVar = this.a.a;
-        Iterator it = f8cVar.e.iterator();
-        while (it.hasNext()) {
-            f8cVar.a0(((Integer) it.next()).intValue());
+    public final boolean equals(Object obj) {
+        if (obj instanceof a8c) {
+            a8c a8cVar = (a8c) obj;
+            if (this.a.equals(a8cVar.a) && this.b.equals(a8cVar.b)) {
+                return true;
+            }
+            return false;
         }
-        f8cVar.e.clear();
-        f8cVar.b0();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

@@ -1,131 +1,143 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class dm6 implements Runnable {
-    public final byte a;
-    public final qm6 b;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class dm6 extends pwa {
+    public final io6 E;
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final db9 e;
+    public Bundle f;
+    public boolean h;
+    public TL_account.Password n;
+    public String r;
+    public String s;
+    public String w;
+    public String x;
+    public final t28 y;
 
-    public dm6(qm6 qm6Var, byte b) {
-        this.a = b;
-        this.b = qm6Var;
+    public dm6(defpackage.io6 r21, android.content.Context r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dm6.<init>(io6, android.content.Context):void");
     }
 
     @Override
-    public final void run() {
-        nm2[] nm2VarArr;
-        View view;
-        byte b = this.a;
-        int i = 0;
-        qm6 qm6Var = this.b;
-        switch (b) {
-            case 0:
-                ca9 ca9Var = qm6Var.H;
-                zl2 zl2Var = qm6Var.f;
-                byte b2 = qm6Var.i0;
-                if (b2 != 3 && (nm2VarArr = zl2Var.f) != null) {
-                    for (int length = nm2VarArr.length - 1; length >= 0; length--) {
-                        if (length == 0 || zl2Var.f[length].length() != 0) {
-                            zl2Var.f[length].requestFocus();
-                            nm2 nm2Var = zl2Var.f[length];
-                            nm2Var.setSelection(nm2Var.length());
-                            qm6Var.v0.O1(zl2Var.f[length]);
-                        }
-                    }
-                }
-                z99 z99Var = qm6Var.a;
-                if (z99Var != null) {
-                    z99Var.start();
-                }
-                if (b2 == 15) {
-                    ca9Var.getAnimatedDrawable().J(0, false, false);
-                    ca9Var.getAnimatedDrawable().start();
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final boolean c(boolean z) {
+        this.h = false;
+        this.E.z1(true, true);
+        this.f = null;
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        this.h = false;
+    }
+
+    @Override
+    public String getHeaderName() {
+        return fi6.M0(2131748444, "LoginPassword");
+    }
+
+    @Override
+    public final void h(String str) {
+        if (!this.h && this.n != null) {
+            String obj = this.a.getText().toString();
+            if (obj.length() == 0) {
+                if (this.E.getParentActivity() == null) {
                     return;
                 }
+                io6.F1(this.y, true);
                 return;
-            case 1:
-                am.f3(new dm6(qm6Var, (byte) 6));
-                return;
-            case 2:
-                yk6 yk6Var = qm6Var.x;
-                qm6Var.t0 = false;
-                while (true) {
-                    nm2[] nm2VarArr2 = qm6Var.f.f;
-                    if (i < nm2VarArr2.length) {
-                        nm2VarArr2[i].B(0.0f);
-                        i++;
-                    } else {
-                        if (qm6Var.i0 == 15) {
-                            view = qm6Var.G;
-                        } else {
-                            view = qm6Var.E;
-                        }
-                        if (yk6Var.getCurrentView() != view) {
-                            yk6Var.showNext();
-                            return;
-                        }
-                        return;
-                    }
-                }
-            case 3:
-                am.f3(new dm6(qm6Var, (byte) 4));
-                return;
-            case 4:
-                ca9 ca9Var2 = qm6Var.s;
-                ca9Var2.setAutoRepeat(true);
-                z99 z99Var2 = qm6Var.R;
-                z99Var2.J(0, false, false);
-                z99Var2.G(1);
-                ca9Var2.setAnimation(z99Var2);
-                ca9Var2.d();
-                return;
-            case 5:
-                try {
-                    qm6Var.v0.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(qm6Var.getContext());
-                String M0 = jh6.M0(2131742275, null);
-                ce ceVar = alertDialog$Builder.a;
-                ceVar.S = M0;
-                ceVar.U = jh6.a0(null, null, 2131752509, gwb.k(new StringBuilder("+"), qm6Var.d, qe8.g()));
-                alertDialog$Builder.j(jh6.M0(2131747489, null), null);
-                ceVar.setOnDismissListener(new mm6(qm6Var, (byte) 1));
-                alertDialog$Builder.o();
-                return;
-            case 6:
-                z99 z99Var3 = qm6Var.S;
-                z99Var3.u0 = new dm6(qm6Var, (byte) 8);
-                ca9 ca9Var3 = qm6Var.s;
-                ca9Var3.setAutoRepeat(false);
-                z99Var3.J(0, false, false);
-                ca9Var3.setAnimation(z99Var3);
-                ca9Var3.d();
-                return;
-            case 7:
-                qm6Var.postDelayed(new dm6(qm6Var, (byte) 9), 150L);
-                return;
-            case 8:
-                am.f3(new dm6(qm6Var, (byte) 10));
-                return;
-            case 9:
-                zl2 zl2Var2 = qm6Var.f;
-                zl2Var2.e = false;
-                zl2Var2.f[0].requestFocus();
-                while (true) {
-                    nm2[] nm2VarArr3 = zl2Var2.f;
-                    if (i < nm2VarArr3.length) {
-                        nm2VarArr3[i].B(0.0f);
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
-            default:
-                ca9 ca9Var4 = qm6Var.s;
-                ca9Var4.setAutoRepeat(false);
-                ca9Var4.setAnimation(qm6Var.a);
-                return;
+            }
+            this.h = true;
+            this.E.C1(0, true);
+            Utilities.e.b(new x76(this, obj, (byte) 19));
         }
+    }
+
+    @Override
+    public final void j() {
+        bm.g3(new d86(this, (byte) 12), io6.C0);
+    }
+
+    @Override
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("passview_params");
+        this.f = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
+        String string = bundle.getString("passview_code");
+        if (string != null) {
+            this.a.setText(string);
+        }
+    }
+
+    @Override
+    public final void l(Bundle bundle) {
+        String obj = this.a.getText().toString();
+        if (obj.length() != 0) {
+            bundle.putString("passview_code", obj);
+        }
+        Bundle bundle2 = this.f;
+        if (bundle2 != null) {
+            bundle.putBundle("passview_params", bundle2);
+        }
+    }
+
+    @Override
+    public final void m(Bundle bundle, boolean z) {
+        if (bundle == null) {
+            return;
+        }
+        boolean isEmpty = bundle.isEmpty();
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        if (isEmpty) {
+            bm.w1(editTextBoldCursor);
+            return;
+        }
+        editTextBoldCursor.setText("");
+        this.f = bundle;
+        String string = bundle.getString("password");
+        this.r = string;
+        if (string != null) {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            this.n = TL_account.Password.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+        }
+        this.s = bundle.getString("phoneFormated");
+        this.w = bundle.getString("phoneHash");
+        this.x = bundle.getString("code");
+        TL_account.Password password = this.n;
+        if (password != null && !TextUtils.isEmpty(password.hint)) {
+            editTextBoldCursor.setHint(this.n.hint);
+        } else {
+            editTextBoldCursor.setHint((CharSequence) null);
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = vxb.A6;
+        this.d.setTextColor(vxb.v0(null, i, false));
+        this.b.setTextColor(vxb.v0(null, vxb.x6, false));
+        int v0 = vxb.v0(null, i, false);
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setTextColor(v0);
+        editTextBoldCursor.setCursorColor(vxb.v0(null, i, false));
+        editTextBoldCursor.setHintTextColor(vxb.v0(null, vxb.B6, false));
+        this.c.setTextColor(vxb.v0(null, vxb.k6, false));
+        this.y.f();
     }
 }

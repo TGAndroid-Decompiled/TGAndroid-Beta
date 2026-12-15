@@ -1,31 +1,44 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class bx2 implements Comparator {
-    public final byte a;
-    public final Collator b;
-    public final Object c;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
+public final class bx2 extends rg9 {
+    public boolean a;
+    public boolean b;
+    public final ContactsActivity c;
 
-    public bx2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    public bx2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                px2 px2Var = (px2) obj3;
-                return collator.compare(rjc.k(px2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), rjc.k(px2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
-            default:
-                vn6 vn6Var = (vn6) obj3;
-                return collator.compare(rjc.k((TLRPC.User) vn6Var.f(((TLRPC.TL_contact) obj).user_id), true), rjc.k((TLRPC.User) vn6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            ContactsActivity contactsActivity = this.c;
+            if (contactsActivity.E && contactsActivity.y) {
+                bm.w1(contactsActivity.getParentActivity().getCurrentFocus());
+            }
+            this.b = true;
+            return;
+        }
+        this.b = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s != null && !contactsActivity.E) {
+            if (i2 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (i2 != 0 && this.a && (z || this.b)) {
+                contactsActivity.w = !z;
+                contactsActivity.f0();
+            }
+            this.a = true;
         }
     }
 }

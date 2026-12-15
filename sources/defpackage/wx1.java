@@ -55,7 +55,7 @@ public final class wx1 extends AnimatorListenerAdapter {
                 }
                 return;
             case 1:
-                if (chatActivityEnterView.S7) {
+                if (chatActivityEnterView.Q7) {
                     ImageView imageView = chatActivityEnterView.l2;
                     if (!this.b) {
                         i = 8;
@@ -66,8 +66,8 @@ public final class wx1 extends AnimatorListenerAdapter {
                 return;
             case 2:
                 if (!this.b) {
-                    int i2 = ChatActivityEnterView.W7;
-                    chatActivityEnterView.t(1.0f);
+                    int i2 = ChatActivityEnterView.U7;
+                    chatActivityEnterView.s(1.0f);
                 }
                 chatActivityEnterView.R0.setRotation(0.0f);
                 chatActivityEnterView.X5 = false;
@@ -81,9 +81,9 @@ public final class wx1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                s3b s3bVar = chatActivityEnterView.L5;
-                if (s3bVar != null) {
-                    s3bVar.a();
+                e5b e5bVar = chatActivityEnterView.L5;
+                if (e5bVar != null) {
+                    e5bVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

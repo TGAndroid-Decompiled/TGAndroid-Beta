@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class ane {
-    public static final void a(qz2 qz2Var, Throwable th) {
-        Throwable runtimeException;
-        for (xk xkVar : uz2.a) {
-            try {
-                xkVar.c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    mte.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
+public final class ane implements cz7 {
+    public static final ane a = new Object();
+
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        try {
-            mte.a(th, new ih3(qz2Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+        throw new ClassCastException();
     }
 }

@@ -1,55 +1,22 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReference;
-public final class ia implements bw4, Serializable {
-    public final AtomicReference a;
-    public final boolean b = false;
-    public final int c = 2;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class ia {
+    public final long a;
+    public final int b;
+    public final List c;
+    public final List d;
+    public final List e;
+    public final List f;
 
-    public ia(AtomicReference atomicReference) {
-        this.a = atomicReference;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ia) {
-            ia iaVar = (ia) obj;
-            if (this.b == iaVar.b && this.c == iaVar.c && fx5.a(this.a, iaVar.a) && AtomicReference.class.equals(AtomicReference.class)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int getArity() {
-        return 2;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        AtomicReference atomicReference = this.a;
-        if (atomicReference != null) {
-            i = atomicReference.hashCode();
-        } else {
-            i = 0;
-        }
-        int hashCode = (((((AtomicReference.class.hashCode() + (i * 31)) * 31) + 113762) * 31) - 869290769) * 31;
-        if (this.b) {
-            i2 = 1231;
-        } else {
-            i2 = 1237;
-        }
-        return ((((hashCode + i2) * 31) + 2) * 31) + this.c;
-    }
-
-    public final String toString() {
-        mg9.a.getClass();
-        return ng9.a(this);
+    public ia(long j, int i, ArrayList arrayList, List list, List list2, List list3) {
+        this.a = j;
+        this.b = i;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
     }
 }

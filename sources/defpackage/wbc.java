@@ -1,40 +1,16 @@
 package defpackage;
+public interface wbc {
+    void a(long j, int i, int i2, int i3, vbc vbcVar);
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class wbc extends df9 {
-    public Context c;
-    public View d;
-    public int e;
+    void b(p68 p68Var, int i, int i2);
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
+    int c(u93 u93Var, int i, boolean z);
 
-    @Override
-    public final int b() {
-        return 2;
-    }
+    void d(long j);
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
+    void e(int i, p68 p68Var);
 
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new zf9(new vbc(this.c, (byte) 0));
-        }
-        return new zf9(this.d);
-    }
+    int f(u93 u93Var, int i, boolean z);
+
+    void g(fs4 fs4Var);
 }

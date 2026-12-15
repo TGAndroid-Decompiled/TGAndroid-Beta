@@ -1,12 +1,12 @@
 package defpackage;
+public final class z7e {
+    public final p7e a;
+    public final Integer b;
+    public final jif c;
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class z7e {
-    public static lh6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new lh6(new oh6(ui0.j(configuration)));
-        }
-        return lh6.a(configuration.locale);
+    public z7e(pxd pxdVar) {
+        this.a = (p7e) pxdVar.b;
+        this.b = (Integer) pxdVar.c;
+        this.c = (jif) pxdVar.d;
     }
 }

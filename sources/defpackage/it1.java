@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.app.Activity;
-public final class it1 extends lcc {
-    public final hw1 E;
+public final class it1 extends eec {
+    public final gw1 E;
 
-    public it1(hw1 hw1Var, Activity activity, hw1 hw1Var2, ewb ewbVar) {
-        super(hw1Var2, ewbVar, activity);
-        this.E = hw1Var;
+    public it1(gw1 gw1Var, Activity activity, gw1 gw1Var2, rxb rxbVar) {
+        super(gw1Var2, rxbVar, activity);
+        this.E = gw1Var;
     }
 }

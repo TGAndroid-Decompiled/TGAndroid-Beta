@@ -1,30 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class dcc extends xxa {
-    public final wo3 V;
-    public final gcc W;
+import java.util.Arrays;
+public final class dcc {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final sbc b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    public dcc(gcc gccVar, Context context) {
-        super(context);
-        this.W = gccVar;
-        this.V = new wo3((byte) 8);
+    static {
+        String str = gmc.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int M = am.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), 255, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        bya.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = am.P;
-        rectF.set((getWidth() - M) - am.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.r(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public dcc(sbc sbcVar, boolean z, int[] iArr, boolean[] zArr) {
+        boolean z2;
+        int i2 = sbcVar.a;
+        this.a = i2;
+        boolean z3 = false;
+        if (i2 == iArr.length && i2 == zArr.length) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        a7f.f(z2);
+        this.b = sbcVar;
+        if (z && i2 > 1) {
+            z3 = true;
+        }
+        this.c = z3;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && dcc.class == obj.getClass()) {
+                dcc dccVar = (dcc) obj;
+                if (this.c == dccVar.c && this.b.equals(dccVar.b) && Arrays.equals(this.d, dccVar.d) && Arrays.equals(this.e, dccVar.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.d);
+        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

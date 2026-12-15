@@ -1,37 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import org.telegram.ui.Dictation.DictationAsr;
 public final class wn1 implements Runnable {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final boolean[] b;
 
-    public wn1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
+    public wn1(boolean[] zArr, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
+        this.b = zArr;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn1.run():void");
-    }
-
-    public wn1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = tLObject;
-        this.h = obj4;
-        this.b = j;
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                return;
+            case 1:
+                hp3[] hp3VarArr = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 2:
+                hp3[] hp3VarArr2 = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 3:
+                zArr[0] = true;
+                return;
+            case 4:
+                zArr[0] = true;
+                return;
+            case 5:
+                zArr[0] = true;
+                return;
+            case 6:
+                zArr[0] = true;
+                return;
+            case 7:
+                zArr[0] = true;
+                return;
+            case 8:
+                if (!zArr[0]) {
+                    SharedPreferences e1 = ij7.e1();
+                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+            default:
+                zArr[0] = true;
+                return;
+        }
     }
 }

@@ -1,42 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d72 extends t7 {
-    public final byte C0;
-    public final nu7 D0;
+public final class d72 implements og9 {
+    public final byte a;
+    public final Object b;
 
-    public d72(FrameLayout frameLayout, Context context, s6 s6Var, ewb ewbVar, byte b) {
-        super(context, s6Var, 0, 0, false, ewbVar);
-        this.C0 = b;
-        this.D0 = (nu7) frameLayout;
+    public d72(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.C0;
-        nu7 nu7Var = this.D0;
-        switch (b) {
+    public final void b(View view) {
+        switch (this.a) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) nu7Var).O.getText());
-                return;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((kx4) nu7Var).E.getText());
                 return;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((zyb) nu7Var).h.getText());
+                ((j45) this.b).i++;
                 return;
         }
     }
 
-    public d72(zyb zybVar, Context context, s6 s6Var) {
-        super(context, s6Var, 0);
-        this.C0 = (byte) 2;
-        this.D0 = zybVar;
+    @Override
+    public final void c(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                if ((view instanceof qg8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.S.L((qg8) view, ((Integer) view.getTag()).intValue());
+                }
+                boolean z = ChatAttachAlertPhotoLayout.W1;
+                chatAttachAlertPhotoLayout.W0(view, chatAttachAlertPhotoLayout.s0());
+                return;
+            default:
+                ((j45) obj).i++;
+                return;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

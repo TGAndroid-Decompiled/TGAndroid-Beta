@@ -1,23 +1,17 @@
 package defpackage;
+public final class q1f implements cz7 {
+    public static final q1f a = new Object();
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class q1f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        l5e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(aze.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
     }
 
-    public static AbstractList b(List list, nv4 nv4Var) {
-        if (list instanceof RandomAccess) {
-            return new yd6(list, nv4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return new zd6(list, nv4Var);
+        throw new ClassCastException();
     }
 }

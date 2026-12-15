@@ -1,53 +1,141 @@
 package defpackage;
-public final class l45 {
-    public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
 
-    public l45(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+public final class l45 extends wye {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final p45 g;
+
+    public l45(p45 p45Var, boolean z) {
+        this.g = p45Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public final boolean a() {
-        if (this.e > 0.05f && (this.f >>> 24) != 0) {
-            if (this.g > 0.0f || this.h > 0.0f || this.i > 0.0f) {
-                return true;
+    @Override
+    public final void b() {
+        this.e = -1;
+    }
+
+    @Override
+    public final void c(Canvas canvas) {
+        boolean z;
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        p45 p45Var;
+        float f3;
+        float f4;
+        p45 p45Var2 = this.g;
+        Rect bounds = p45Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z2 = this.a;
+        if (z2) {
+            z = p45Var2.w;
+        } else {
+            z = p45Var2.x;
+        }
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z && this.e == width && this.f == height) {
+            p45Var = p45Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = p45Var2.y;
+            if (i != 1 && i != 4) {
+                paint = paint4;
+                f = f5;
+            } else {
+                paint = paint4;
+                f = f6;
             }
-            return false;
+            if (z2) {
+                q45 q45Var = p45Var2.E;
+                q45Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(p45Var2.l(q45Var, f, 0.0f, -1, 5));
+                q45 q45Var2 = p45Var2.F;
+                q45Var2.getClass();
+                paint3.setShader(p45Var2.l(q45Var2, f, 0.0f, p45Var2.I, 5));
+                p45Var = p45Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                q45 q45Var3 = p45Var2.G;
+                q45Var3.getClass();
+                p45Var = p45Var2;
+                paint3.setShader(p45Var2.l(q45Var3, f, 0.0f, p45Var2.K, 1));
+            }
+            this.e = width;
+            this.f = height;
+            if (z2) {
+                p45Var.w = false;
+            } else {
+                p45Var.x = false;
+            }
         }
-        return false;
+        Paint paint6 = this.b;
+        if (!z2) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
+            return;
+        }
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z2) {
+            canvas.drawColor((p45Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = p45Var.d;
+            float f10 = bounds.left + f9;
+            float f11 = p45Var.e;
+            float f12 = bounds.top + f11;
+            canvas.translate(-f10, -f12);
+            p45Var.f.J(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
+        }
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
     }
 
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        if (f == f2 && this.h == f2) {
-            return true;
-        }
-        return false;
-    }
-
-    public l45(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+    @Override
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

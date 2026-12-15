@@ -7,7 +7,7 @@ public abstract class ygf {
         int length;
         int length2;
         int indexOf;
-        String j;
+        String sb;
         int i = 0;
         int i2 = 0;
         while (true) {
@@ -17,41 +17,44 @@ public abstract class ygf {
             }
             Object obj = objArr[i2];
             if (obj == null) {
-                j = "null";
+                sb = "null";
             } else {
                 try {
-                    j = obj.toString();
+                    sb = obj.toString();
                 } catch (Exception e) {
-                    String y = ah4.y(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(y), (Throwable) e);
-                    j = j10.j("<", y, " threw ", e.getClass().getName(), ">");
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = zs8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
                 }
             }
-            objArr[i2] = j;
+            objArr[i2] = sb;
             i2++;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
         int i3 = 0;
         while (true) {
             length2 = objArr.length;
             if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
                 break;
             }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
             i++;
             i3 = indexOf + 2;
         }
-        sb.append((CharSequence) str, i3, str.length());
+        sb2.append((CharSequence) str, i3, str.length());
         if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
+            sb2.append(" [");
+            sb2.append(objArr[i]);
             for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
             }
-            sb.append(']');
+            sb2.append(']');
         }
-        return sb.toString();
+        return sb2.toString();
     }
 }

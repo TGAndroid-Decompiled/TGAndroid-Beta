@@ -1,10 +1,12 @@
 package defpackage;
-public class yr2 extends RuntimeException {
-    public yr2(java.lang.String r5, android.os.Parcel r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr2.<init>(java.lang.String, android.os.Parcel):void");
-    }
-
-    public yr2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+public final class yr2 extends as2 {
+    public static as2 f(int i) {
+        if (i < 0) {
+            return as2.b;
+        }
+        if (i > 0) {
+            return as2.c;
+        }
+        return as2.a;
     }
 }

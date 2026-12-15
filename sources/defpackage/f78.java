@@ -1,77 +1,38 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class f78 implements ud, n03 {
+import android.animation.ValueAnimator;
+import android.widget.TextView;
+public final class f78 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final m88 b;
+    public final q78 b;
 
-    public f78(m88 m88Var, byte b) {
+    public f78(q78 q78Var, byte b) {
         this.a = b;
-        this.b = m88Var;
+        this.b = q78Var;
     }
 
     @Override
-    public final void D(k03 k03Var) {
-        String str;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        m88 m88Var = this.b;
-        switch (b) {
-            case 2:
-                m88Var.Z[5].setText(k03Var.a);
-                m88Var.s = k03Var.d;
-                return;
-            default:
-                m88Var.Z[0].setText(k03Var.a);
-                if (m88Var.V0.indexOf(k03Var.a) != -1) {
-                    m88Var.a1 = true;
-                    String str2 = (String) m88Var.W0.get(k03Var.a);
-                    m88Var.Z[1].setText(str2);
-                    String str3 = (String) m88Var.Y0.get(str2);
-                    EditTextBoldCursor editTextBoldCursor = m88Var.Z[2];
-                    if (str3 != null) {
-                        str = str3.replace('X', (char) 8211);
-                    } else {
-                        str = null;
-                    }
-                    editTextBoldCursor.setHintText(str);
-                    m88Var.a1 = false;
-                }
-                am.g3(new c78(m88Var, (byte) 3), 300L);
-                m88Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor2 = m88Var.Z[2];
-                editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
-                return;
-        }
-    }
-
-    @Override
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        m88 m88Var = this.b;
+        q78 q78Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    m88Var.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                    return;
-                }
-            case 1:
-                m88Var.finishFragment();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q78Var.b0 = floatValue;
+                q78Var.h(floatValue);
+                q78Var.setAlpha(q78Var.b0);
                 return;
-            case 2:
-            case 3:
             default:
-                m88Var.r1();
-                return;
-            case 4:
-                m88Var.s1();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b6 b6Var = q78Var.e;
+                b6Var.setScaleX(bm.U1(0.8f, 1.0f, floatValue2));
+                b6Var.setScaleY(bm.U1(0.8f, 1.0f, floatValue2));
+                b6Var.setAlpha(bm.U1(0.0f, 1.0f, floatValue2));
+                TextView textView = q78Var.x;
+                textView.setScaleX(bm.U1(1.0f, 0.9f, floatValue2));
+                textView.setScaleY(bm.U1(1.0f, 0.9f, floatValue2));
+                textView.setAlpha(bm.U1(1.0f, 0.0f, floatValue2));
+                q78Var.s.setAlpha(bm.U1(0.0f, 1.0f, floatValue2));
                 return;
         }
     }

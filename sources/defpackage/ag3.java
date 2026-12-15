@@ -1,8 +1,16 @@
 package defpackage;
-public interface ag3 extends t06 {
-    Object await(dz2 dz2Var);
+public final class ag3 implements Comparable {
+    public final boolean a;
+    public final boolean b;
 
-    Object getCompleted();
+    public ag3(fs4 fs4Var, int i) {
+        this.a = (fs4Var.e & 1) != 0;
+        this.b = a37.c(i, false);
+    }
 
-    Throwable getCompletionExceptionOrNull();
+    @Override
+    public final int compareTo(Object obj) {
+        ag3 ag3Var = (ag3) obj;
+        return as2.a.c(this.b, ag3Var.b).c(this.a, ag3Var.a).e();
+    }
 }

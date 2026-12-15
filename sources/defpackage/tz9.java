@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-import com.google.android.gms.common.data.DataHolder;
-public final class tz9 extends c4 {
-    public static final Parcelable.Creator<tz9> CREATOR = new eve((byte) 8);
-    public String a;
-    public DataHolder b;
-    public ParcelFileDescriptor c;
-    public long d;
-    public byte[] e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class tz9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zz9 b;
+
+    public tz9(zz9 zz9Var, byte b) {
+        this.a = b;
+        this.b = zz9Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.k(parcel, 3, this.b, i);
-        i7f.k(parcel, 4, this.c, i);
-        long j = this.d;
-        i7f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        i7f.c(parcel, 6, this.e);
-        i7f.s(parcel, r);
-        this.c = null;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zz9 zz9Var = this.b;
+        switch (b) {
+            case 0:
+                zz9Var.Y = null;
+                return;
+            case 1:
+                zz9Var.V = null;
+                return;
+            default:
+                zz9Var.p0 = null;
+                return;
+        }
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class n32 implements ud, u32, ny4 {
+public final class n32 implements vd, u32, bz4 {
     public final w32 a;
 
     public n32(w32 w32Var) {
@@ -7,18 +7,18 @@ public final class n32 implements ud, u32, ny4 {
     }
 
     @Override
-    public final void e(boolean z) {
+    public final void c(boolean z) {
         w32 w32Var = this.a;
-        if (!w32Var.c0()) {
+        if (!w32Var.d0()) {
             w32Var.U.d(0.0f);
         }
     }
 
     @Override
-    public final Object j(Object obj) {
+    public final Object n(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
-        if (this.a.d.y2.getKeyboardHeight() >= am.M(20.0f)) {
+        if (this.a.d.y2.getKeyboardHeight() >= bm.M(20.0f)) {
             z = true;
         } else {
             z = false;
@@ -27,7 +27,7 @@ public final class n32 implements ud, u32, ny4 {
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
+    public final void o(de deVar, int i) {
         this.a.d.dismiss();
     }
 }

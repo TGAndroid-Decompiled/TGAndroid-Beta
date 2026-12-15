@@ -1,54 +1,75 @@
 package defpackage;
-public final class an7 implements il7 {
-    public final long a;
-    public final long b;
+
+import android.util.Pair;
+public final class an7 implements z7a {
+    public final long[] a;
+    public final long[] b;
     public final long c;
-    public final long d;
-    public final long e;
 
-    public an7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public an7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? gmc.T(jArr2[jArr2.length - 1]) : j;
+    }
+
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        double d;
+        int f = gmc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+        }
+        long j4 = jArr[i];
+        long j5 = jArr2[i];
+        if (j4 == j2) {
+            d = 0.0d;
+        } else {
+            d = (j - j2) / (j4 - j2);
+        }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
     }
 
     @Override
-    public final sr4 a() {
-        return null;
+    public final long a() {
+        return -1L;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public final long b() {
+        return 0L;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && an7.class == obj.getClass()) {
-            an7 an7Var = (an7) obj;
-            if (this.a == an7Var.a && this.b == an7Var.b && this.c == an7Var.c && this.d == an7Var.d && this.e == an7Var.e) {
-                return true;
-            }
-        }
+    @Override
+    public final long c(long j) {
+        return gmc.T(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
         return false;
     }
 
-    public final int hashCode() {
-        int b = z1f.b(this.b);
-        int b2 = z1f.b(this.c);
-        int b3 = z1f.b(this.d);
-        return z1f.b(this.e) + ((b3 + ((b2 + ((b + ((z1f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    @Override
+    public final t7a f(long j) {
+        Pair i = i(gmc.i0(gmc.j(j, 0L, this.c)), this.b, this.a);
+        w7a w7aVar = new w7a(gmc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new t7a(w7aVar, w7aVar);
     }
 
     @Override
-    public final void b(sy6 sy6Var) {
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

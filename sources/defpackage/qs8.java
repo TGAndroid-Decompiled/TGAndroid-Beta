@@ -1,18 +1,24 @@
 package defpackage;
+public final class qs8 {
+    public final String a;
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class qs8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
-
-    @Override
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    public qs8(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean equals(Object obj) {
+        if (obj instanceof qs8) {
+            return by5.a(this.a, ((qs8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

@@ -1,99 +1,185 @@
 package defpackage;
 
-import java.util.List;
-public final class rua implements la4 {
+import android.content.SharedPreferences;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_account;
+public final class rua {
     public final int a;
-    public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public na4 f;
-    public dac g;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public TL_account.inputSimBindDiagnosticEvent i;
 
-    public rua(int i, int i2, String str) {
+    public rua(int i) {
         this.a = i;
-        this.b = i2;
-        this.c = str;
     }
 
-    @Override
-    public final int b(ma4 ma4Var, e31 e31Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
+    public final void a() {
+        this.b.clear();
+        this.h = false;
+        this.c = true;
+        g().edit().remove("queue").remove("flush").apply();
+    }
+
+    public final void b() {
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.b;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            long j = currentTimeMillis - ((qua) arrayList.get(size)).a;
+            if (j > 2592000000L || j < -2592000000L) {
+                arrayList.remove(size);
             }
-            xpb.b();
-            return 0;
         }
-        dac dacVar = this.g;
-        dacVar.getClass();
-        int f = dacVar.f(ma4Var, 1024, true);
-        if (f == -1) {
-            this.e = (byte) 2;
-            this.g.a(0L, 1, this.d, 0, null);
-            this.d = 0;
-            return 0;
-        }
-        this.d += f;
-        return 0;
     }
 
-    @Override
-    public final boolean c(ma4 ma4Var) {
-        boolean z;
-        int i = this.b;
-        int i2 = this.a;
-        if (i2 != -1 && i != -1) {
-            z = true;
+    public final void c(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
+        String str;
+        d();
+        b();
+        qua quaVar = new qua(System.currentTimeMillis(), inputsimbinddiagnosticevent);
+        ArrayList arrayList = this.b;
+        arrayList.add(quaVar);
+        while (arrayList.size() > 20) {
+            arrayList.remove(0);
+        }
+        String str2 = inputsimbinddiagnosticevent.trigger;
+        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
+            this.h = true;
+        }
+        h();
+        StringBuilder sb = new StringBuilder("queued ");
+        sb.append(inputsimbinddiagnosticevent.trigger);
+        String str3 = "";
+        if (inputsimbinddiagnosticevent.ui_event == null) {
+            str = "";
         } else {
-            z = false;
+            str = "/" + inputsimbinddiagnosticevent.ui_event;
         }
-        g5f.p(z);
-        o58 o58Var = new o58(i);
-        ((kd3) ma4Var).d(o58Var.a, 0, i, false);
-        if (o58Var.H() == i2) {
-            return true;
+        sb.append(str);
+        if (inputsimbinddiagnosticevent.reason != null) {
+            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
         }
-        return false;
+        sb.append(str3);
+        sb.append(", pending ");
+        sb.append(arrayList.size());
+        f(sb.toString());
     }
 
-    @Override
-    public final void d(long j, long j2) {
-        if (j != 0 && this.e != 1) {
+    public final void d() {
+        ArrayList arrayList = this.b;
+        if (!this.c) {
+            this.c = true;
+            this.h = g().getBoolean("flush", false);
+            SerializedData serializedData = null;
+            String string = g().getString("queue", null);
+            if (string == null) {
+                return;
+            }
+            try {
+                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
+                try {
+                    int readInt32 = serializedData2.readInt32(true);
+                    for (int i = 0; i < readInt32; i++) {
+                        long readInt64 = serializedData2.readInt64(true);
+                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
+                        if (TLdeserialize != null) {
+                            arrayList.add(new qua(readInt64, TLdeserialize));
+                        }
+                    }
+                    serializedData2.cleanup();
+                } catch (Throwable th) {
+                    th = th;
+                    serializedData = serializedData2;
+                    try {
+                        zf4.g(th, true);
+                        arrayList.clear();
+                        b();
+                    } finally {
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+            b();
+        }
+    }
+
+    public final boolean e() {
+        return ij7.s1(this.a).n4.A.f;
+    }
+
+    public final void f(String str) {
+        if (o21.a) {
+            zf4.b("simbind" + this.a + " diag: " + str);
+        }
+    }
+
+    public final SharedPreferences g() {
+        return ds1.o(new StringBuilder("simbind_diag"), this.a, a.b, 0);
+    }
+
+    public final void h() {
+        ArrayList arrayList = this.b;
+        int i = 0;
+        if (arrayList.isEmpty()) {
+            this.h = false;
+            g().edit().remove("queue").remove("flush").apply();
             return;
         }
-        this.e = (byte) 1;
-        this.d = 0;
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(arrayList.size());
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            qua quaVar = (qua) obj;
+            serializedData.writeInt64(quaVar.a);
+            quaVar.b.serializeToStream(serializedData);
+        }
+        g().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
+        serializedData.cleanup();
     }
 
-    @Override
-    public final List e() {
-        zt5 zt5Var = bu5.b;
-        return dh9.e;
+    public final boolean i(aq9 aq9Var) {
+        b();
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        TL_account.reportSimBindDiagnostics reportsimbinddiagnostics = new TL_account.reportSimBindDiagnostics();
+        HashSet hashSet = new HashSet();
+        for (int i = 0; i < arrayList.size() && i < 20; i++) {
+            reportsimbinddiagnostics.events.add(((qua) arrayList.get(i)).b);
+            hashSet.add(((qua) arrayList.get(i)).b.event_id);
+        }
+        this.d = true;
+        f("upload " + reportsimbinddiagnostics.events.size());
+        ConnectionsManager.getInstance(this.a).sendRequest(reportsimbinddiagnostics, new ew8(this, hashSet, aq9Var, (byte) 16), 2);
+        return true;
     }
 
-    @Override
-    public final void f(na4 na4Var) {
-        this.f = na4Var;
-        dac o0 = na4Var.o0(1024, 4);
-        this.g = o0;
-        rr4 rr4Var = new rr4();
-        String str = this.c;
-        rr4Var.r = tl7.n(str);
-        rr4Var.s = tl7.n(str);
-        gwb.v(rr4Var, o0);
-        this.f.B();
-        this.f.Q0(new Object());
-        this.e = (byte) 1;
-    }
-
-    @Override
-    public final la4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final void j() {
+        int currentTime;
+        if (!this.d && !this.g && e()) {
+            d();
+            ArrayList arrayList = this.b;
+            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
+                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((qua) arrayList.get(0)).a >= 86400000) {
+                    i(null);
+                }
+            }
+        }
     }
 }

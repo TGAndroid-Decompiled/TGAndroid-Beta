@@ -1,13 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class gb3 extends FrameLayout {
-    public TextView a;
+import java.io.File;
+public final class gb3 extends l56 implements qv4 {
+    public final byte b;
+    public final Object c;
+
+    public gb3(Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = obj;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final Object invoke(Object obj) {
+        switch (this.b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                jb3 jb3Var = (jb3) this.c;
+                if (th != null) {
+                    jb3Var.h.W(new ql4(th));
+                }
+                if (jb3Var.j.b != xl5.d) {
+                    ((ch4) jb3Var.j.getValue()).close();
+                }
+                return fjc.a;
+            default:
+                File file = (File) obj;
+                file.getClass();
+                return new jp7(((oz2) this.c).a, file);
+        }
     }
 }

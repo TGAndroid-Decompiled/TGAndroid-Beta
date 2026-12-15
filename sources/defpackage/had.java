@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.view.View;
-public interface had {
-    void Q();
+import java.util.Set;
+public final class had {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Set d;
 
-    View S();
-
-    void p(kbd kbdVar);
-
-    void x();
+    public had(String str, int i, String str2, Set set) {
+        this.b = i;
+        this.a = str;
+        this.c = str2;
+        this.d = set;
+    }
 }

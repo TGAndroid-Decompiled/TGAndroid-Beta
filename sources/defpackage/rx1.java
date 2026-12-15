@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class rx1 implements ukc {
+public final class rx1 implements nmc {
     public final byte a;
     public final ChatActivityEnterView b;
     public final long c;
@@ -22,11 +22,11 @@ public final class rx1 implements ukc {
                 Integer num = (Integer) obj2;
                 Integer num2 = (Integer) obj3;
                 Boolean bool = (Boolean) obj4;
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 chatActivityEnterView.B1((TL_iv.RichMessage) obj);
                 if (chatActivityEnterView.c() && num.intValue() == 0) {
-                    ck.I(chatActivityEnterView.D3, j, new py1(chatActivityEnterView), chatActivityEnterView.K4);
+                    dk.I(chatActivityEnterView.D3, j, new py1(chatActivityEnterView), chatActivityEnterView.K4);
                     return;
                 } else {
                     chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
@@ -36,14 +36,14 @@ public final class rx1 implements ukc {
                 Integer num3 = (Integer) obj2;
                 Integer num4 = (Integer) obj3;
                 Boolean bool2 = (Boolean) obj4;
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 chatActivityEnterView2.F0.setText((CharSequence) obj);
                 if (chatActivityEnterView2.O2 != null) {
                     chatActivityEnterView2.v0();
                     return;
                 } else if (chatActivityEnterView2.c() && num3.intValue() == 0) {
-                    ck.I(chatActivityEnterView2.D3, j, new my1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                    dk.I(chatActivityEnterView2.D3, j, new my1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
                     return;
                 } else {
                     chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);

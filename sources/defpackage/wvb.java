@@ -1,82 +1,28 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class wvb extends b97 {
-    public final byte U;
-    public final Object V;
+import android.view.Menu;
+public final class wvb implements p56, o56 {
+    public final sw3 a;
+    public final Menu b;
 
-    public wvb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
+    public wvb(sw3 sw3Var, Menu menu) {
+        this.a = sw3Var;
+        this.b = menu;
     }
 
     @Override
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey > 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                return jwb.fm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
-        }
+    public final void a(String str) {
+        sw3 sw3Var = this.a;
+        sw3Var.b = str;
+        sw3Var.b(this.b);
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
-        }
-    }
-
-    @Override
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((zyb) this.V).f2) {
-                    super.o(i, i2, i3);
-                    return;
-                }
-                return;
-            default:
-                super.o(i, i2, i3);
-                return;
-        }
-    }
-
-    @Override
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((zyb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    return;
-                }
-                return;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                return;
-        }
-    }
-
-    public wvb(zyb zybVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = zybVar;
+    public final void k(Exception exc) {
+        zf4.d("mlkit: failed to detect language in selection");
+        zf4.g(exc, true);
+        sw3 sw3Var = this.a;
+        sw3Var.b = null;
+        sw3Var.b(this.b);
     }
 }

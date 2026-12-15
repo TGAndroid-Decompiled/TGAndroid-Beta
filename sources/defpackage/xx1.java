@@ -69,7 +69,7 @@ public final class xx1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.W0 = null;
                 e02 e02Var = chatActivityEnterView.O3;
                 if (e02Var != null) {
-                    e02Var.m(0.0f);
+                    e02Var.j(0.0f);
                 }
                 chatActivityEnterView.requestLayout();
                 chatActivityEnterView.z4.e();

@@ -1,4 +1,3 @@
 package defpackage;
-public interface rl2 {
-    void close();
+public abstract class rl2 {
 }

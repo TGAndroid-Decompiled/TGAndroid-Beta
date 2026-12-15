@@ -1,253 +1,141 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class pcb implements ty2 {
-    public final adb a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+public abstract class pcb extends o61 {
+    public final gn0 m0;
+    public final RectF n0;
+    public byte o0;
+    public final fdb p0;
+    public final rxb q0;
+    public int r0;
+    public boolean s0;
 
-    public pcb(adb adbVar) {
-        this.a = adbVar;
+    public pcb(fdb fdbVar, ContextThemeWrapper contextThemeWrapper, rxb rxbVar, cn0 cn0Var) {
+        super(rxbVar, contextThemeWrapper, false);
+        this.n0 = new RectF();
+        this.r0 = 8;
+        this.q0 = rxbVar;
+        this.p0 = fdbVar;
+        this.m0 = new gn0(cn0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(bm.o());
+        removeView(this.r);
+        setForeground(vxb.V(vxb.p1(0.08f, -1), 8, 8));
+        setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
     }
 
     @Override
-    public final boolean B() {
-        return true;
-    }
-
-    @Override
-    public final boolean C(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final void D(TLRPC.Document document) {
-        adb adbVar = this.a;
-        adbVar.I1.documents.remove(document);
-        boolean isEmpty = adbVar.I1.documents.isEmpty();
-        if (isEmpty) {
-            adbVar.dismiss();
+    public void onDraw(Canvas canvas) {
+        boolean z = this.i0;
+        RectF rectF = this.n0;
+        if (z) {
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+        } else {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        adbVar.j1.f();
-        ce ceVar = new ce(3, adbVar.H0, adbVar.getContext());
-        ceVar.r(350L);
-        TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = rx6.c0(document, "").document;
-        ConnectionsManager.getInstance(adbVar.a).sendRequest(tL_stickers_removeStickerFromSet, new fk1(this, isEmpty, ceVar, (byte) 15));
+        super.onDraw(canvas);
     }
 
     @Override
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final boolean H() {
-        return true;
-    }
-
-    @Override
-    public final uz5 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final void J(bfa bfaVar) {
-        this.a.H0(bfaVar);
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override
-    public final boolean U() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        e eVar = this.a.B1;
-        if (eVar instanceof hw1) {
-            return ((hw1) eVar).a();
+    public final void onMeasure(int i, int i2) {
+        if (this.s0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
         }
-        return 0L;
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final boolean b() {
-        xcb xcbVar = this.a.R1;
-        if (xcbVar != null && xcbVar.b()) {
-            return true;
+    public void setAlpha(float f) {
+        cdb[] cdbVarArr;
+        fdb fdbVar = this.p0;
+        super.setAlpha((!fdbVar.E || (cdbVarArr = fdbVar.I) == null || cdbVarArr.length <= 0) ? 0.0f : 0.0f);
+    }
+
+    public void setCancelState(boolean z) {
+        this.o0 = (byte) 2;
+        i(fi6.M0(2131752564, null), z, true);
+    }
+
+    public void setCutOutState(boolean z) {
+        this.o0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231756, 0);
+        ip2Var.c(bm.M(22.0f));
+        ip2Var.r = bm.M(1.0f);
+        ip2Var.s = bm.M(2.0f);
+        ip2Var.H = 1.2f;
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) fi6.M0(2131745314, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setEraseState(boolean z) {
+        this.o0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231735, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) fi6.M0(2131745312, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setOutlineState(boolean z) {
+        this.o0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231766, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) fi6.M0(2131745311, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setRad(int i) {
+        this.r0 = i;
+        setForeground(vxb.V(vxb.u0(vxb.c6, this.q0), i, i));
+    }
+
+    public void setRestoreState(boolean z) {
+        this.o0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231736, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) fi6.M0(2131745310, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setUndoCutState(boolean z) {
+        this.o0 = (byte) 1;
+    }
+
+    public void setUndoState(boolean z) {
+        this.o0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131232557, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) fi6.M0(2131745308, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        xcb xcbVar = this.a.R1;
-        if (xcbVar != null && xcbVar.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        if (this.a.N1 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.a.I1;
-        if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null && stickerSet.emojis) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j(int i) {
-        if (this.a.R1 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        adb adbVar = this.a;
-        xcb xcbVar = adbVar.R1;
-        if (xcbVar == null) {
-            return;
-        }
-        xcbVar.e(document, str, obj, null, adbVar.Y1, z, i, 0);
-        adbVar.dismiss();
-    }
-
-    @Override
-    public final void m(TLRPC.Document document) {
-        adb adbVar = this.a;
-        adb.B0(adbVar.B1, adbVar.I1, document);
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final boolean t() {
-        return true;
-    }
-
-    @Override
-    public final ca7 x() {
-        return null;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void P() {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void l(String str) {
-    }
-
-    @Override
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void v(String str) {
-    }
-
-    @Override
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void w(CharSequence charSequence, String str, tx1 tx1Var) {
-    }
-
-    @Override
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

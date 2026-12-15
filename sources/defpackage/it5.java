@@ -1,37 +1,35 @@
 package defpackage;
+public final class it5 implements Runnable {
+    public final byte a;
+    public final kt5 b;
+    public final Boolean c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class it5 extends nk8 {
-    public final ArrayList a;
-    public final lt5 b;
-
-    public it5(lt5 lt5Var, ArrayList arrayList) {
-        this.b = lt5Var;
-        this.a = arrayList;
+    public it5(kt5 kt5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = kt5Var;
+        this.c = bool;
     }
 
     @Override
-    public final void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((vt6) this.a.get(0));
-    }
-
-    @Override
-    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        kt5 kt5Var = this.b.b;
-        if (kt5Var == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        kt5 kt5Var = this.b;
+        switch (b) {
+            case 0:
+                kt5Var.h.u.remove(kt5Var.a.e);
+                bm.f3(new it5(kt5Var, bool, (byte) 1));
+                return;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                dt5 dt5Var = kt5Var.a;
+                if (booleanValue) {
+                    ov7.f(dt5Var.o).k(145, dt5Var.e, dt5Var.p);
+                    return;
+                } else {
+                    ov7.f(dt5Var.o).k(146, dt5Var.e, 2);
+                    return;
+                }
         }
-        return kt5Var.getCloseIntoObject();
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
     }
 }

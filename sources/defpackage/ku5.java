@@ -1,83 +1,56 @@
 package defpackage;
-public final class ku5 extends nu5 {
-    public final byte d;
-    public final lu5 e;
 
-    public ku5(lu5 lu5Var, byte b) {
-        this.d = b;
-        this.e = lu5Var;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class ku5 implements le6 {
+    public static final ku5 b = new ku5(null);
+    public static final w86 c = new w86(ku5.class, (byte) 0);
+    public final Object a;
+
+    public ku5(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        lu5 lu5Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof by7) {
-                    by7 by7Var = (by7) obj;
-                    if (by7Var.a() > 0) {
-                        if (((jh9) lu5Var).e.b(by7Var.a) == by7Var.a()) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ((jh9) lu5Var).contains(obj);
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
     }
 
     @Override
-    public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
     @Override
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
     }
 
     @Override
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
-        }
+    public final boolean isCancelled() {
+        return false;
     }
 
     @Override
-    public final bic iterator() {
-        return h().listIterator(0);
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
     }
 
     @Override
-    public final bu5 r() {
-        return new zu5(this);
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.d;
-        lu5 lu5Var = this.e;
-        switch (b) {
-            case 0:
-                jh9 jh9Var = (jh9) lu5Var;
-                ku5 ku5Var = jh9Var.h;
-                if (ku5Var == null) {
-                    ku5Var = new ku5(jh9Var, (byte) 1);
-                    jh9Var.h = ku5Var;
-                }
-                return ku5Var.size();
-            default:
-                return ((jh9) lu5Var).e.c;
-        }
+    public final Object get() {
+        return this.a;
     }
 }

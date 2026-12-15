@@ -1,50 +1,57 @@
 package defpackage;
 
-import org.telegram.ui.p;
-public final class i98 implements Runnable {
-    public final byte a;
-    public final p b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class i98 implements TextWatcher {
+    public final int a;
+    public final k98 b;
 
-    public i98(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public i98(k98 k98Var, int i) {
+        this.b = k98Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                am.H3(pVar.f[0]);
-                return;
-            case 1:
-                if (pVar.e0 != null) {
-                    pVar.B0();
-                    pVar.e0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                pVar.j0();
-                return;
-            default:
-                pVar.getMessagesController().e4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    la8 la8Var = pVar.a1;
-                    if (la8Var != null) {
-                        la8Var.d(4);
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        k98 k98Var = this.b;
+        if (!k98Var.I && (length = editable.length()) >= 1) {
+            int i = this.a;
+            if (length > 1) {
+                String obj = editable.toString();
+                k98Var.I = true;
+                for (int i2 = 0; i2 < Math.min(k98Var.P - i, length); i2++) {
+                    if (i2 == 0) {
+                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+                    } else {
+                        k98Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
                     }
-                    pVar.finishFragment();
-                    return;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    return;
-                } else {
-                    return;
                 }
+                k98Var.I = false;
+            }
+            if (i != k98Var.P - 1) {
+                int i3 = i + 1;
+                EditTextBoldCursor editTextBoldCursor = k98Var.d[i3];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                k98Var.d[i3].requestFocus();
+            }
+            int i4 = k98Var.P;
+            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+                code = k98Var.getCode();
+                if (code.length() == k98Var.P) {
+                    k98Var.h(null);
+                }
+            }
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,40 +1,52 @@
 package defpackage;
-public final class id4 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final int c;
 
-    public id4(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class id4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final float a;
+
+    public id4(float f) {
+        this.a = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                nd4.j.f(i, iArr[0], 0, false);
-                return;
-            case 1:
-                am.f3(new id4((byte) 2, i, iArr));
-                return;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    nd4.a(nd4.j.f(i, i2, 0, false));
-                    return;
-                }
-                return;
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= bm.M(10.0f);
+                fontMetricsInt.top -= bm.M(10.0f);
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = bm.M(10.0f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = bm.M(10.0f) + fontMetricsInt.bottom;
+            }
         }
     }
 
-    public id4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return bm.M(2.0f);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+        textPaint.setTextScaleX(1.0f);
+    }
+
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

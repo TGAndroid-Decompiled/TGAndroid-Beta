@@ -1,65 +1,39 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class fb0 {
     public final String a;
-    public final String b;
-    public final String c;
+    public final ArrayList b;
 
-    public fb0(String str, String str2, String str3) {
+    public fb0(String str, ArrayList arrayList) {
         if (str != null) {
             this.a = str;
-            this.b = str2;
-            this.c = str3;
+            this.b = arrayList;
             return;
         }
-        t8d.i("Null crashlyticsInstallId");
+        oad.f("Null userAgent");
         throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof fb0) {
-            fb0 fb0Var = (fb0) obj;
-            if (this.a.equals(fb0Var.a)) {
-                String str = fb0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = fb0Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
+        if (obj != this) {
+            if (obj instanceof fb0) {
+                fb0 fb0Var = (fb0) obj;
+                if (this.a.equals(fb0Var.a) && this.b.equals(fb0Var.b)) {
+                    return true;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        int i = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        String str2 = this.c;
-        if (str2 != null) {
-            i = str2.hashCode();
-        }
-        return i2 ^ i;
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
-        sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
-        sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return j10.k(sb, this.c, "}");
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

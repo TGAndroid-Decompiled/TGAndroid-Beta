@@ -1,18 +1,17 @@
 package defpackage;
-public enum qxe {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
+public final class qxe implements cz7 {
+    public static final qxe a = new Object();
 
-    qxe(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
     @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

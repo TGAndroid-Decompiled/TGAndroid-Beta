@@ -1,137 +1,351 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class zw7 extends xe9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public yw7 f;
-    public final g3a h;
-    public final NotificationsCustomSettingsActivity n;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public class zw7 extends FrameLayout {
+    public final TextView a;
+    public final jo b;
+    public final TextView c;
+    public final ImageView d;
+    public final yw7 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final byte r;
+    public boolean s;
 
-    public zw7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        g3a g3aVar = new g3a(true);
-        this.h = g3aVar;
-        g3aVar.a = new cp6(this, (byte) 20);
-    }
-
-    @Override
-    public final boolean D(zf9 zf9Var) {
-        return true;
-    }
-
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
-        }
-        int j = ku2.j(1, i, this.d);
-        if (j >= 0 && j < arrayList.size()) {
-            return arrayList.get(j);
-        }
-        return null;
-    }
-
-    public final void F(String str) {
-        boolean z;
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            this.h.f(null, null);
-            g3a g3aVar = this.h;
-            int i = this.n.s;
-            if (i != 1 && i != 3) {
-                z = true;
+    public zw7(Context context, int i, int i2, boolean z, rxb rxbVar) {
+        super(context);
+        int i3;
+        int i4;
+        int i5;
+        float f;
+        float f2;
+        int i6;
+        int i7;
+        int i8;
+        float f3;
+        int i9;
+        float f4;
+        int i10;
+        int i11;
+        int i12;
+        float f5;
+        float f6;
+        int i13;
+        int i14;
+        int i15;
+        this.h = true;
+        setWillNotDraw(false);
+        this.r = i2;
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.d = imageView;
+            imageView.setFocusable(false);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            if (fi6.a0) {
+                i15 = 5;
             } else {
-                z = false;
+                i15 = 3;
             }
-            g3aVar.g(null, true, z, true, false, 0L, false, 0, 0);
-            f();
-            return;
+            addView(imageView, x2f.d(48, 48.0f, i15 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
-        cr3 cr3Var = Utilities.g;
-        yw7 yw7Var = new yw7(this, str, (byte) 0);
-        this.f = yw7Var;
-        cr3Var.c(yw7Var, 300L);
-    }
-
-    @Override
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        if (!arrayList.isEmpty()) {
-            return arrayList.size() + 1 + size;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == this.d.size()) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(zf9 zf9Var, int i) {
-        int i2 = zf9Var.f;
-        View view = zf9Var.a;
-        boolean z = true;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
-            }
-            ((ab5) view).setText(jh6.M0(2131754369, "AddToExceptions"));
-            return;
-        }
-        ajc ajcVar = (ajc) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        boolean z2 = false;
-        if (i < size) {
-            cx7 cx7Var = (cx7) arrayList.get(i);
-            CharSequence charSequence = (CharSequence) this.e.get(i);
-            if (i == this.d.size() - 1) {
-                z = false;
-            }
-            ajcVar.f(cx7Var, charSequence, z);
-            ajcVar.setAddButtonVisible(false);
-            return;
-        }
-        int j = ku2.j(1, i, arrayList);
-        ArrayList arrayList2 = this.h.e;
-        TLObject tLObject = (TLObject) arrayList2.get(j);
-        String M0 = jh6.M0(2131747550, "NotificationsOn");
-        if (j != arrayList2.size() - 1) {
-            z2 = true;
-        }
-        ajcVar.d(tLObject, null, M0, z2);
-        ajcVar.setAddButtonVisible(true);
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View ajcVar;
-        if (i != 0) {
-            ajcVar = new ab5(this.c, null);
-            ajcVar.setBackgroundColor(0);
-            ajcVar.setTag(-33024);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        xyb.X(textView, vxb.A6, rxbVar);
+        zs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (fi6.a0) {
+            i3 = 5;
         } else {
-            ajcVar = new ajc(4, 0, null, this.c, false, true);
+            i3 = 3;
         }
-        return new zf9(ajcVar);
+        textView.setGravity(i3 | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = fi6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i16 = i4 | 48;
+        if (z2) {
+            f = 80.0f;
+        } else {
+            if (z) {
+                i5 = 64;
+            } else {
+                i5 = i;
+            }
+            f = i5;
+        }
+        int i17 = (i2 - 70) / 2;
+        float f7 = i17 + 13;
+        if (z2) {
+            if (z) {
+                i14 = 64;
+            } else {
+                i14 = i;
+            }
+            f2 = i14;
+        } else {
+            f2 = 80.0f;
+        }
+        addView(textView, x2f.d(-1, -2.0f, i16, f, f7, f2, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.b = joVar;
+        joVar.b(0.55f, 320L, f73.h);
+        int i18 = vxb.t6;
+        xyb.U(joVar, i18, rxbVar);
+        joVar.setTextSize(bm.M(13.0f));
+        if (fi6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        joVar.setGravity(i6);
+        joVar.setPadding(0, 0, 0, 0);
+        joVar.setEllipsizeByGradient(true);
+        boolean z3 = fi6.a0;
+        if (z3) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        int i19 = i7 | 48;
+        if (z3) {
+            f3 = 80.0f;
+        } else {
+            if (z) {
+                i8 = 64;
+            } else {
+                i8 = i;
+            }
+            f3 = i8;
+        }
+        if (z) {
+            i9 = 2;
+        } else {
+            i9 = 0;
+        }
+        float f8 = (29 - i9) + i17;
+        if (z3) {
+            if (z) {
+                i13 = 64;
+            } else {
+                i13 = i;
+            }
+            f4 = i13;
+        } else {
+            f4 = 80.0f;
+        }
+        addView(joVar, x2f.d(-1, -2.0f, i19, f3, f8, f4, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        xyb.X(textView2, i18, rxbVar);
+        textView2.setTextSize(1, 13.0f);
+        if (fi6.a0) {
+            i10 = 5;
+        } else {
+            i10 = 3;
+        }
+        textView2.setGravity(i10);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setVisibility(8);
+        boolean z4 = fi6.a0;
+        if (z4) {
+            i11 = 5;
+        } else {
+            i11 = 3;
+        }
+        int i20 = i11 | 48;
+        if (z4) {
+            f5 = 80.0f;
+        } else {
+            if (z) {
+                i12 = 64;
+            } else {
+                i12 = i;
+            }
+            f5 = i12;
+        }
+        float f9 = (38 - (z ? 2 : 0)) + i17;
+        if (z4) {
+            f6 = z ? 64 : i;
+        } else {
+            f6 = 80.0f;
+        }
+        addView(textView2, x2f.d(-2, -2.0f, i20, f5, f9, f6, 0.0f));
+        yw7 yw7Var = new yw7(this, context, rxbVar);
+        this.e = yw7Var;
+        int i21 = vxb.G6;
+        int i22 = vxb.H6;
+        int i23 = vxb.X5;
+        yw7Var.d(i21, i22, i23, i23);
+        addView(yw7Var, x2f.d(37, 40.0f, (fi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        yw7Var.setFocusable(false);
+    }
+
+    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
+        this.a.setText(charSequence);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setImageResource(i);
+            xyb.s(imageView, vxb.D5, null, PorterDuff.Mode.MULTIPLY);
+        }
+        boolean z5 = this.s;
+        yw7 yw7Var = this.e;
+        yw7Var.b(i2, z, z5);
+        setMultiline(z2);
+        boolean z6 = this.n;
+        jo joVar = this.b;
+        TextView textView = this.c;
+        if (z6) {
+            textView.setText(charSequence2);
+        } else {
+            joVar.c(charSequence2, z4, true);
+        }
+        if (this.n) {
+            joVar = textView;
+        }
+        joVar.setVisibility(0);
+        yw7Var.setContentDescription(charSequence);
+        this.f = z3;
+    }
+
+    public Switch getCheckBox() {
+        return this.e;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int x;
+        int E;
+        float f;
+        float M;
+        int i;
+        if (this.f) {
+            boolean z = fi6.a0;
+            float f2 = 20.0f;
+            ImageView imageView = this.d;
+            if (z) {
+                M = 0.0f;
+            } else {
+                if (imageView != null) {
+                    f = 64.0f;
+                } else {
+                    f = 20.0f;
+                }
+                M = bm.M(f);
+            }
+            float f3 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fi6.a0) {
+                if (imageView != null) {
+                    f2 = 64.0f;
+                }
+                i = bm.M(f2);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, vxb.h0);
+        }
+        if (this.h) {
+            if (fi6.a0) {
+                x = bm.M(76.0f);
+            } else {
+                x = a37.x(76.0f, getMeasuredWidth(), 1);
+            }
+            canvas.drawRect(x, zs8.E(22.0f, getMeasuredHeight(), 2), x + 2, bm.M(22.0f) + E, vxb.h0);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (this.n) {
+            TextView textView = this.c;
+            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                sb.append("\n");
+                sb.append(textView.getText());
+            }
+        } else {
+            jo joVar = this.b;
+            if (joVar != null && !TextUtils.isEmpty(joVar.getText())) {
+                sb.append("\n");
+                sb.append(joVar.getText());
+            }
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.e.h);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.n) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.r), 1073741824));
+        }
+    }
+
+    public void setAnimationsEnabled(boolean z) {
+        this.s = z;
+    }
+
+    public void setChecked(boolean z) {
+        this.e.c(z, true);
+    }
+
+    public void setDrawLine(boolean z) {
+        this.h = z;
+    }
+
+    public void setMultiline(boolean z) {
+        this.n = z;
+        jo joVar = this.b;
+        TextView textView = this.c;
+        if (z) {
+            textView.setVisibility(0);
+            joVar.setVisibility(8);
+            textView.setPadding(0, 0, 0, bm.M(14.0f));
+            return;
+        }
+        textView.setVisibility(8);
+        joVar.setVisibility(0);
+        joVar.setPadding(0, 0, 0, 0);
+    }
+
+    public void setValue(CharSequence charSequence) {
+        if (this.n) {
+            this.c.setText(charSequence);
+        } else {
+            this.b.c(charSequence, true, true);
+        }
+    }
+
+    public int a(int i) {
+        return i;
+    }
+
+    public zw7(Context context) {
+        this(context, 21, 70, false, null);
     }
 }

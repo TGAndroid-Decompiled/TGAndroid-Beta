@@ -1,113 +1,159 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-public final class nqa extends xe9 {
-    public final Context c;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class nqa implements ViewTreeObserver.OnPreDrawListener {
+    public final qpa a;
+    public final SparseBooleanArray b;
+    public final oo4 c;
     public final int d;
-    public final ewb e;
-    public final lqa f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public hoa r;
-    public final era s;
+    public final nsa e;
 
-    public nqa(era eraVar, Context context, int i, ewb ewbVar) {
-        this.s = eraVar;
-        this.c = context;
+    public nqa(nsa nsaVar, qpa qpaVar, SparseBooleanArray sparseBooleanArray, oo4 oo4Var, int i) {
+        this.e = nsaVar;
+        this.a = qpaVar;
+        this.b = sparseBooleanArray;
+        this.c = oo4Var;
         this.d = i;
-        this.e = ewbVar;
-        this.f = new lqa(this, i, ewbVar);
-        E();
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList c = this.s.w1[8].c();
-        int i = 0;
-        for (int i2 = 0; i2 < c.size(); i2++) {
-            ca7 ca7Var = (ca7) c.get(i2);
-            if (ca7Var.X != i) {
-                int i3 = ca7Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = jh6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                ca7 ca7Var2 = new ca7(this.d, tL_message, false, false);
-                ca7Var2.D = 10;
-                ca7Var2.U = 1;
-                ca7Var2.l0 = true;
-                arrayList.add(ca7Var2);
-                i = ca7Var.X;
-            }
-            arrayList.add(ca7Var);
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ((ca7) arrayList.get(i)).U;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override
-    public final void t(zf9 zf9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ca7 ca7Var = (ca7) arrayList.get(i);
-                int i2 = zf9Var.f;
-                View view = zf9Var.a;
-                if (i2 == 0) {
-                    ((td2) view).A3(ca7Var, null, false, false, false, false);
-                } else {
-                    ((mm1) view).setMessageObject(ca7Var);
+    public final boolean onPreDraw() {
+        View childAt;
+        nsa nsaVar = this.e;
+        nsaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        final qpa qpaVar = this.a;
+        fg9 adapter = qpaVar.getAdapter();
+        if (adapter != nsaVar.K && adapter != nsaVar.N && adapter != nsaVar.P && adapter != nsaVar.O) {
+            int childCount = qpaVar.getChildCount();
+            AnimatorSet animatorSet = new AnimatorSet();
+            for (int i = 0; i < childCount; i++) {
+                View childAt2 = qpaVar.getChildAt(i);
+                oo4 oo4Var = this.c;
+                if (childAt2 != oo4Var && RecyclerView.T(childAt2) >= this.d - 1) {
+                    childAt2.setAlpha(0.0f);
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
+                    ofFloat.setStartDelay((int) ((Math.min(qpaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / qpaVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat.setDuration(200L);
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b = r2;
+                            qpa qpaVar2 = qpaVar;
+                            switch (b) {
+                                case 0:
+                                    if (qpaVar2.g1()) {
+                                        qpaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    if (qpaVar2.g1()) {
+                                        qpaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (qpaVar2.g1()) {
+                                        qpaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    animatorSet.playTogether(ofFloat);
+                }
+                if (oo4Var != null && oo4Var.getParent() == null) {
+                    qpaVar.addView(oo4Var);
+                    mg9 layoutManager = qpaVar.getLayoutManager();
+                    if (layoutManager != null) {
+                        layoutManager.L(oo4Var);
+                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(oo4Var, View.ALPHA, oo4Var.getAlpha(), 0.0f);
+                        ofFloat2.addListener(new w09(this, layoutManager));
+                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                            @Override
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b = r2;
+                                qpa qpaVar2 = qpaVar;
+                                switch (b) {
+                                    case 0:
+                                        if (qpaVar2.g1()) {
+                                            qpaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                    case 1:
+                                        if (qpaVar2.g1()) {
+                                            qpaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (qpaVar2.g1()) {
+                                            qpaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        ofFloat2.start();
+                    }
                 }
             }
+            animatorSet.start();
+            return true;
         }
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            mqa mqaVar = new mqa(this.c, this.d, false, null, this.e);
-            mqaVar.setDelegate(this.f);
-            return new zf9(mqaVar);
+        SparseBooleanArray sparseBooleanArray = this.b;
+        if (sparseBooleanArray != null) {
+            int childCount2 = qpaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount2; i2++) {
+                int S = nsa.S(qpaVar.getChildAt(i2));
+                if (S != 0 && sparseBooleanArray.get(S, false)) {
+                    nsaVar.U1.put(S, Float.valueOf(0.0f));
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ofFloat3.addUpdateListener(new c64(this, S, qpaVar, (byte) 4));
+                    ofFloat3.addListener(new eo(this, S, (byte) 11));
+                    ofFloat3.setStartDelay((int) ((Math.min(qpaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / qpaVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat3.setDuration(250L);
+                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b = r2;
+                            qpa qpaVar2 = qpaVar;
+                            switch (b) {
+                                case 0:
+                                    if (qpaVar2.g1()) {
+                                        qpaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    if (qpaVar2.g1()) {
+                                        qpaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (qpaVar2.g1()) {
+                                        qpaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    ofFloat3.start();
+                }
+                qpaVar.invalidate();
+            }
         }
-        return new zf9(new mm1(this.e, this.c, false));
+        return true;
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class jze implements fy7 {
-    public static final jze a = new Object();
+public enum jze {
+    BROADCAST_ACTION_UNSPECIFIED(0),
+    PURCHASES_UPDATED_ACTION(1),
+    LOCAL_PURCHASES_UPDATED_ACTION(2),
+    ALTERNATIVE_BILLING_ACTION(3);
+    
+    public final byte a;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    jze(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

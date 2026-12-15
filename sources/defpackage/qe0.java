@@ -1,42 +1,25 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class qe0 extends ImageView {
-    public long a;
-    public final re0 b;
+import android.window.BackEvent;
+public final class qe0 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final int d;
 
-    public qe0(re0 re0Var, Activity activity) {
-        super(activity);
-        this.b = re0Var;
-        this.a = 0L;
+    public qe0(BackEvent backEvent) {
+        zo zoVar = zo.a;
+        float d = zoVar.d(backEvent);
+        float e = zoVar.e(backEvent);
+        float b = zoVar.b(backEvent);
+        int c = zoVar.c(backEvent);
+        this.a = d;
+        this.b = e;
+        this.c = b;
+        this.d = c;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xkc xkcVar;
-        int action = motionEvent.getAction();
-        re0 re0Var = this.b;
-        if (action == 0) {
-            if (System.currentTimeMillis() < this.a + 350) {
-                return false;
-            }
-            this.a = System.currentTimeMillis();
-            re0Var.b = true;
-            re0Var.c = false;
-            am.g3(new ae(re0Var, 350, (byte) 9), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            re0Var.b = false;
-            if (!re0Var.c && (xkcVar = re0Var.d) != null) {
-                xkcVar.a(Boolean.FALSE);
-                try {
-                    re0Var.a.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
+    public final String toString() {
+        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
     }
 }

@@ -1,152 +1,144 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.view.ActionMode;
 import android.view.Menu;
-import android.view.MotionEvent;
-public final class pw3 extends hw3 {
-    public Drawable f2;
-    public final int g2;
-    public final vw3 h2;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class pw3 extends ActionMode.Callback2 {
+    public final byte a;
+    public final ActionMode.Callback b;
+    public final Object c;
 
-    public pw3(vw3 vw3Var, Context context, ewb ewbVar, int i) {
-        super(context, ewbVar);
-        this.h2 = vw3Var;
-        this.g2 = i;
-        this.f2 = null;
+    public pw3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
     @Override
-    public final void H(int i, int i2) {
-        this.h2.t(i, i2);
-    }
-
-    @Override
-    public final int e() {
-        return this.h2.i();
-    }
-
-    @Override
-    public final int getActionModeStyle() {
-        int i = this.g2;
-        if (i == 2 || i == 3) {
-            return 2;
-        }
-        return super.getActionModeStyle();
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        boolean z;
-        vw3 vw3Var = this.h2;
-        if (vw3Var.a()) {
-            if (vw3Var.L == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            hw1.F6(menu, null, z, true, true, true);
-            return;
-        }
-        vw3Var.j(actionMode, menu);
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        boolean z2;
-        super.onFocusChanged(z, i, rect);
-        vw3 vw3Var = this.h2;
-        uw3 uw3Var = vw3Var.Q;
-        if (uw3Var != null) {
-            if (z && ((b32) ((xhd) uw3Var).a).G) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            vw3Var.w = z2;
-            if (!z) {
-                vw3Var.e();
-            }
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((sw3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((sw3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
         }
     }
 
     @Override
-    public final void onSelectionChanged(int i, int i2) {
-        boolean z;
-        super.onSelectionChanged(i, i2);
-        vw3 vw3Var = this.h2;
-        si9 si9Var = vw3Var.c;
-        if (si9Var != null) {
-            boolean z2 = false;
-            if (i2 != i) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (vw3Var.a() && z) {
-                ncf.b();
-                z2 = true;
-            }
-            if (vw3Var.n != z2) {
-                vw3Var.n = z2;
-                if (z2) {
-                    this.f2 = si9Var.d;
-                    si9Var.a(2131232126, true);
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((sw3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((sw3) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.F1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.Z0 = null;
+                return;
+            case 1:
+                ((sw3) obj).onDestroyActionMode(actionMode);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
                     return;
                 }
-                si9Var.b(this.f2, true);
-                this.f2 = null;
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        qw3 qw3Var;
-        vw3 vw3Var = this.h2;
-        if (vw3Var.e && motionEvent.getAction() == 0) {
-            vw3Var.x();
-            if (vw3Var.y && (qw3Var = vw3Var.d) != null) {
-                qw3Var.s(false);
-                vw3Var.y = false;
-                vw3Var.m(true);
-                am.H3(this);
-            } else {
-                if (am.D) {
-                    i = 0;
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
                 } else {
-                    i = 2;
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
                 }
-                vw3Var.B(i);
-            }
-            vw3Var.z();
-        }
-        if (motionEvent.getAction() == 0) {
-            boolean isFocused = isFocused();
-            requestFocus();
-            if (!am.H3(this)) {
-                clearFocus();
-                requestFocus();
-            }
-            if (!isFocused) {
-                setSelection(getText().length());
-            }
-        }
-        try {
-            return super.onTouchEvent(motionEvent);
-        } catch (Exception e) {
-            lf4.g(e, true);
-            return false;
+            default:
+                kwb kwbVar = (kwb) this.c;
+                if (kwbVar.w()) {
+                    kwbVar.N();
+                    int[] k = kwbVar.k();
+                    int i2 = 1;
+                    if (kwbVar.W != null) {
+                        int[] A = kwbVar.A(kwbVar.u);
+                        i = A[0] + kwbVar.a;
+                        int M = (((-kwbVar.l()) / 2) + ((A[1] + kwbVar.b) + k[1])) - bm.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = kwbVar.F.getWidth();
+                    kwbVar.M();
+                    if (kwbVar.W != null) {
+                        width = kwbVar.A(kwbVar.v)[0] + kwbVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void scrollTo(int i, int i2) {
-        if (this.h2.w(i2)) {
-            super.scrollTo(i, i2);
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((sw3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((sw3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
         }
+    }
+
+    public pw3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

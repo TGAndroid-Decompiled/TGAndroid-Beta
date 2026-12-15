@@ -1,49 +1,63 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class djb extends AnimatorListenerAdapter {
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class djb implements qmc {
     public final byte a;
-    public final bkb b;
+    public final ljb b;
 
-    public djb(bkb bkbVar, byte b) {
+    public djb(ljb ljbVar, byte b) {
         this.a = b;
-        this.b = bkbVar;
+        this.b = ljbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        bkb bkbVar = this.b;
+        ljb ljbVar = this.b;
         switch (b) {
             case 0:
-                bkbVar.k2 = null;
-                bkbVar.r.setTranslationY(0.0f);
-                bkbVar.r.b(0.0f);
+                rjb rjbVar = ljbVar.a0;
+                rjbVar.i1 = (TLRPC.InputPeer) obj;
+                HashSet hashSet = rjbVar.q1;
+                hashSet.clear();
+                if (rjbVar.A1 && rjbVar.w1) {
+                    rjbVar.w1 = false;
+                }
+                qmc qmcVar = rjbVar.M1;
+                if (qmcVar != null) {
+                    qmcVar.a(rjbVar.i1);
+                }
+                xjb xjbVar = rjbVar.N1;
+                if (xjbVar != null) {
+                    xjbVar.a(new HashSet(hashSet));
+                }
+                ljbVar.h(true);
                 return;
             case 1:
-                bkbVar.n.removeView(bkbVar.N0);
-                bkbVar.N0 = null;
-                bkbVar.o2 = null;
-                bkbVar.q2 = null;
-                f36 f36Var = bkbVar.d1.M;
-                boolean z = true;
-                if (bkbVar.g0 == 1) {
-                    z = false;
+                rjb rjbVar2 = ljbVar.a0;
+                int i = rjb.T1;
+                rjbVar2.B0(new pjb(5, rjbVar2.a, (ArrayList) obj), new pe8(rjbVar2, (byte) 1), false);
+                return;
+            case 2:
+                rjb rjbVar3 = ljbVar.a0;
+                HashSet hashSet2 = rjbVar3.q1;
+                hashSet2.add(Integer.valueOf(((sfb) obj).a));
+                ljbVar.h(true);
+                xjb xjbVar2 = rjbVar3.N1;
+                if (xjbVar2 != null) {
+                    xjbVar2.a(new HashSet(hashSet2));
+                    return;
                 }
-                f36Var.b(z);
                 return;
             default:
-                ljb ljbVar = bkbVar.E2;
-                if (ljbVar != null) {
-                    if (ljbVar.getParent() != null) {
-                        ((ViewGroup) bkbVar.E2.getParent()).removeView(bkbVar.E2);
-                    }
-                    bkbVar.E2 = null;
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
                 }
-                bkbVar.G2 = null;
-                super.onAnimationEnd(animator);
+                ljbVar.J = str;
+                ljbVar.h(false);
                 return;
         }
     }

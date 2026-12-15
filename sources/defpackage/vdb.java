@@ -1,43 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class vdb implements RequestDelegate {
-    public final byte a = 0;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+import org.telegram.ui.StickersActivity;
+public final class vdb implements omc, pmc {
+    public final StickersActivity a;
 
-    public vdb(meb mebVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = mebVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
+    @Override
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (zhcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.s0((kdb) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                am.f3(new s37((meb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
-                return;
-            default:
-                am.f3(new jg7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
-                return;
-        }
-    }
-
-    public vdb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.m0((zhc) obj, (View) obj2);
     }
 }

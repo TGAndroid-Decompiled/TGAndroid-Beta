@@ -1,26 +1,41 @@
 package defpackage;
-public final class db0 extends ka4 {
-    public final cb0 a;
+public final class db0 extends xa4 {
+    public final Integer a;
 
-    public db0(cb0 cb0Var) {
-        this.a = cb0Var;
+    public db0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ka4) {
-            return this.a.equals(((db0) ((ka4) obj)).a);
+        if (!(obj instanceof xa4)) {
+            return false;
         }
-        return false;
+        Integer num = this.a;
+        db0 db0Var = (db0) ((xa4) obj);
+        if (num == null) {
+            if (db0Var.a == null) {
+                return true;
+            }
+            return false;
+        }
+        return num.equals(db0Var.a);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        int hashCode;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
+        }
+        return 1000003 ^ hashCode;
     }
 
     public final String toString() {
-        return "ExternalPrivacyContext{prequest=" + this.a + "}";
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

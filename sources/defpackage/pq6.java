@@ -1,65 +1,34 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-public final class pq6 extends AbstractMap {
-    public final Map a;
-    public final oq6 b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class pq6 extends qna {
+    public final qq6 Q2;
 
-    public pq6(Map map, oq6 oq6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = oq6Var;
+    public pq6(qq6 qq6Var, Context context, String str, String str2, rxb rxbVar) {
+        super(context, null, str, false, str2, false, rxbVar);
+        this.Q2 = qq6Var;
     }
 
     @Override
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            return null;
+    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        tq6 tq6Var = this.Q2.L;
+        if (!z) {
+            return;
         }
-        return this.b.c(obj, obj2);
-    }
-
-    @Override
-    public final Set keySet() {
-        return this.a.keySet();
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.c(obj, map.remove(obj));
+        if (ro6Var != null && ro6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) ro6Var.n(0)).id;
+            if (j != 0 && j != tq6Var.getUserConfig().e()) {
+                a0 = fi6.a0(null, null, 2131748905, tq6Var.getMessagesController().A1(j, true));
+            } else {
+                a0 = fi6.M0(2131748906, null);
+            }
+        } else {
+            a0 = fi6.a0(null, null, 2131748908, fi6.G(i, "Chats", new Object[0]));
         }
-        return null;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
+        e41 Q = m41.b0(tq6Var).Q(2131624029, 36, bm.V2(a0));
+        Q.s = false;
+        Q.k(true);
     }
 }

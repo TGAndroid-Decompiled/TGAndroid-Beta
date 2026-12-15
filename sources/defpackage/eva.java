@@ -1,366 +1,264 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class eva extends View {
-    public float E;
-    public int F;
-    public String[] G;
-    public int[] H;
-    public Drawable[] I;
-    public int J;
-    public int K;
-    public float L;
-    public final fn M;
-    public final fn N;
-    public dva O;
-    public final ewb P;
-    public final ee6 a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public boolean x;
-    public float y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class eva extends LinearLayout {
+    public final yua a;
+    public final boolean b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final pd6 e;
+    public boolean f;
 
-    public eva(Context context, ewb ewbVar) {
+    public eva(Context context, yua yuaVar, boolean z) {
         super(context);
-        this.s = -1;
-        this.K = Integer.MIN_VALUE;
-        r63 r63Var = r63.f;
-        this.M = new fn(120L, this, r63Var);
-        this.N = new fn(150L, this, r63Var);
-        this.P = ewbVar;
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStrokeWidth(am.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        textPaint.setTextSize(am.M(13.0f));
-        this.a = new ee6(this, (byte) 2);
+        this.c = new HashMap();
+        this.d = new ArrayList();
+        this.e = new pd6(new cva(this), f73.h, 380L);
+        this.f = true;
+        this.a = yuaVar;
+        this.b = z;
+        setOrientation(0);
+        setGravity(21);
     }
 
-    public void setOption(int i) {
-        if (this.J != i) {
-            am.Z3(this);
+    public static int e(View view) {
+        int measuredWidth;
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        if (view.getMeasuredWidth() > 0 || (measuredWidth = layoutParams.width) <= 0) {
+            measuredWidth = view.getMeasuredWidth();
         }
-        this.J = i;
-        dva dvaVar = this.O;
-        if (dvaVar != null) {
-            dvaVar.k(i);
-        }
-        invalidate();
+        return measuredWidth + layoutParams.leftMargin + layoutParams.rightMargin;
     }
 
-    public final void b(int i, Drawable[] drawableArr, String... strArr) {
-        String[] strArr2;
-        this.G = strArr;
-        this.I = drawableArr;
-        this.J = i;
-        this.H = new int[strArr.length];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.G.length) {
-                break;
+    public static boolean g(View view) {
+        if (view.getVisibility() != 8) {
+            if (!(view instanceof fva) || ((fva) view).F0) {
+                return true;
             }
-            this.H[i2] = (int) Math.ceil(this.d.measureText(strArr2[i2]));
-            i2++;
+            return false;
         }
-        Drawable[] drawableArr2 = this.I;
-        if (drawableArr2 != null) {
-            for (Drawable drawable : drawableArr2) {
-                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            }
-        }
-        requestLayout();
+        return false;
     }
 
-    public int getSelectedIndex() {
-        return this.J;
+    public final fva a(int i, int i2) {
+        return b(i, i2, null, null, bm.M(48.0f), null);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        float f5;
-        int M;
-        int M2;
-        int i2;
-        Canvas canvas2 = canvas;
-        char c = 0;
-        float e = this.M.e(false, this.J);
-        float f6 = 0.0f;
-        float f7 = 1.0f;
-        if (this.w) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e2 = this.N.e(false, f);
-        int i3 = 2;
-        int M3 = am.M(11.0f) + (getMeasuredHeight() / 2);
-        int i4 = 0;
-        while (true) {
-            int length = this.G.length;
-            int i5 = this.n;
-            int i6 = this.r;
-            ewb ewbVar = this.P;
-            Paint paint = this.b;
-            if (i4 < length) {
-                int i7 = i6 + (this.h << 1);
-                int i8 = this.f;
-                int i9 = (i8 / i3) + ((i7 + i8) * i4) + i5;
-                float f8 = i4;
-                float f9 = f8 - e;
-                char c2 = c;
-                float max = Math.max(f6, f7 - Math.abs(f9));
-                float a = i2f.a((e - f8) + f7, f6, f7);
-                int w0 = jwb.w0(jwb.M6, ewbVar);
-                float f10 = f7;
-                int w02 = jwb.w0(jwb.N6, ewbVar);
-                int i10 = this.K;
-                int i11 = i3;
-                if (i10 != Integer.MIN_VALUE && i4 <= i10) {
-                    f2 = 0.5f;
-                } else {
-                    f2 = f10;
-                }
-                int f11 = vo2.f(a, w0, jwb.r1(f2, w02));
-                paint.setColor(f11);
-                Paint paint2 = this.c;
-                paint2.setColor(f11);
-                float f12 = M3;
-                canvas2.drawCircle(i9, f12, am.X1(max, this.f / 2, am.M(6.0f)), paint);
-                if (i4 != 0) {
-                    int i12 = (i9 - (this.f / 2)) - this.h;
-                    int i13 = this.r;
-                    int i14 = i12 - i13;
-                    f3 = 3.0f;
-                    int i15 = this.s;
-                    if (i15 != -1 && i4 - 1 >= i15) {
-                        int M4 = am.M(3.0f) + i14;
-                        int M5 = (i13 - am.M(3.0f)) / am.M(13.0f);
-                        if (this.e != M5) {
-                            i2 = M4;
-                            i = i9;
-                            float[] fArr = new float[i11];
-                            fArr[c2] = am.M(6.0f);
-                            fArr[1] = (M2 - (am.M(8.0f) * M5)) / (M5 - 1);
-                            paint2.setPathEffect(new DashPathEffect(fArr, 0.0f));
-                            this.e = M5;
-                        } else {
-                            i2 = M4;
-                            i = i9;
-                        }
-                        canvas2 = canvas;
-                        canvas2.drawLine(am.M(f10) + i2, f12, (i2 + M2) - am.M(f10), f12, paint2);
-                    } else {
-                        i = i9;
-                        float f13 = f9 - f10;
-                        float a2 = i2f.a(f10 - Math.abs(f13), 0.0f, f10);
-                        int M6 = (int) (i13 - (am.M(3.0f) * i2f.a(f10 - Math.min(Math.abs(f9), Math.abs(f13)), 0.0f, f10)));
-                        f10 = 1.0f;
-                        canvas2 = canvas;
-                        canvas2.drawRect((int) ((am.M(3.0f) * a2) + i14), M3 - am.M(1.0f), M6 + M, am.M(1.0f) + M3, paint);
-                    }
-                } else {
-                    i = i9;
-                    f3 = 3.0f;
-                }
-                int i16 = this.H[i4];
-                String str = this.G[i4];
-                int f14 = vo2.f(max, jwb.w0(jwb.y6, ewbVar), jwb.w0(jwb.n6, ewbVar));
-                TextPaint textPaint = this.d;
-                textPaint.setColor(f14);
-                if (this.I != null) {
-                    canvas2.save();
-                    if (i4 == 0) {
-                        canvas2.translate(am.M(12.0f), am.M(15.5f));
-                    } else if (i4 == this.G.length - 1) {
-                        canvas2.translate(((getMeasuredWidth() - i16) - am.M(22.0f)) - am.M(10.0f), am.M(28.0f) - am.M(12.5f));
-                    } else {
-                        canvas2.translate((i - (i16 / 2)) - am.M(10.0f), am.M(28.0f) - am.M(12.5f));
-                    }
-                    this.I[i4].setColorFilter(textPaint.getColor(), PorterDuff.Mode.MULTIPLY);
-                    this.I[i4].draw(canvas2);
-                    canvas2.restore();
-                    canvas2.save();
-                    float intrinsicWidth = this.I[i4].getIntrinsicWidth() / 2.0f;
-                    if (i4 == 0) {
-                        f5 = f3;
-                    } else {
-                        f5 = 2.0f;
-                    }
-                    f4 = 0.0f;
-                    canvas2.translate(intrinsicWidth - am.M(f5), 0.0f);
-                } else {
-                    f4 = 0.0f;
-                }
-                if (i4 == 0) {
-                    canvas2.drawText(str, am.M(22.0f), am.M(28.0f), textPaint);
-                } else if (i4 == this.G.length - 1) {
-                    canvas2.drawText(str, (getMeasuredWidth() - i16) - am.M(22.0f), am.M(28.0f), textPaint);
-                } else {
-                    canvas2.drawText(str, i - (i16 / 2), am.M(28.0f), textPaint);
-                }
-                if (this.I != null) {
-                    canvas2.restore();
-                }
-                i4++;
-                f6 = f4;
-                c = c2;
-                f7 = f10;
-                i3 = 2;
-            } else {
-                int i17 = this.f;
-                float f15 = ((i6 + (this.h << 1) + i17) * e) + i5 + (i17 / 2);
-                int i18 = jwb.N6;
-                paint.setColor(vo2.o(jwb.w0(i18, ewbVar), 80));
-                float f16 = M3;
-                canvas2.drawCircle(f15, f16, am.M(e2 * 12.0f), paint);
-                paint.setColor(jwb.w0(i18, ewbVar));
-                canvas2.drawCircle(f15, f16, am.M(6.0f), paint);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.e(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(74.0f), 1073741824));
-        this.f = am.M(6.0f);
-        this.h = am.M(2.0f);
-        this.n = am.M(22.0f);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.f;
-        String[] strArr = this.G;
-        this.r = (((measuredWidth - (i3 * strArr.length)) - ((strArr.length - 1) * (this.h << 1))) - (this.n << 1)) / Math.max(1, strArr.length - 1);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
+    public final fva b(int i, int i2, String str, Drawable drawable, int i3, String str2) {
+        int i4;
+        int i5;
         boolean z;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        float a = i2f.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + i), 0.0f, this.G.length - 1);
-        if (Math.abs(a - Math.round(a)) < 0.35f) {
+        LinearLayout.LayoutParams layoutParams;
+        Context context = getContext();
+        yua yuaVar = this.a;
+        boolean z2 = this.b;
+        if (z2) {
+            i4 = yuaVar.u0;
+        } else {
+            i4 = yuaVar.t0;
+        }
+        if (z2) {
+            i5 = yuaVar.s0;
+        } else {
+            i5 = yuaVar.r0;
+        }
+        if (str != null) {
             z = true;
         } else {
             z = false;
         }
-        if (z) {
-            a = Math.round(a);
-        }
-        int i2 = this.K;
-        if (i2 != Integer.MIN_VALUE) {
-            a = Math.max(a, i2);
-        }
-        if (motionEvent.getAction() == 0) {
-            this.y = x;
-            this.E = y;
-            this.L = a;
-            this.F = this.J;
-            this.x = true;
-            invalidate();
-            return true;
-        } else if (motionEvent.getAction() == 2) {
-            if (!this.w && Math.abs(this.y - x) > Math.abs(this.E - y)) {
-                getParent().requestDisallowInterceptTouchEvent(true);
+        fva fvaVar = new fva(context, this, i4, i5, z, yuaVar.a);
+        fvaVar.setTag(Integer.valueOf(i));
+        if (str != null) {
+            fvaVar.F.setText(str);
+            if (i3 == 0) {
+                i3 = -2;
             }
-            if (this.x && Math.abs(this.y - x) >= am.e) {
-                this.w = true;
-                this.x = false;
-            }
-            if (this.w) {
-                this.L = a;
-                invalidate();
-                if (Math.round(this.L) != this.J && z) {
-                    setOption(Math.round(this.L));
-                }
-            }
-            invalidate();
-            return true;
-        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            return true;
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int M = bm.M(6.0f);
+            layoutParams.rightMargin = M;
+            layoutParams.leftMargin = M;
         } else {
-            if (!this.w) {
-                this.L = a;
-                if (motionEvent.getAction() == 1 && Math.round(this.L) != this.J) {
-                    setOption(Math.round(this.L));
-                }
-            } else {
-                int i3 = this.J;
-                if (i3 != this.F) {
-                    setOption(i3);
-                }
+            boolean z3 = drawable instanceof ab9;
+            db9 db9Var = fvaVar.y;
+            if (z3) {
+                db9Var.setAnimation((ab9) drawable);
+            } else if (drawable != null) {
+                db9Var.setImageDrawable(drawable);
+            } else if (i2 != 0) {
+                db9Var.setImageResource(i2);
             }
-            dva dvaVar = this.O;
-            if (dvaVar != null) {
-                dvaVar.n();
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int i6 = -bm.M(5.0f);
+            layoutParams.rightMargin = i6;
+            layoutParams.leftMargin = i6;
+        }
+        addView(fvaVar, -1, layoutParams);
+        fvaVar.setOnClickListener(new ue(this, fvaVar, i, (byte) 17));
+        if (str2 != null) {
+            fvaVar.setContentDescription(str2);
+        }
+        return fvaVar;
+    }
+
+    public final fva c(int i, int i2, int i3, String str) {
+        return b(i, i2, null, null, i3, str);
+    }
+
+    public final void d() {
+        int i;
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
             }
-            this.x = false;
-            this.w = false;
-            invalidate();
-            getParent().requestDisallowInterceptTouchEvent(false);
-            return true;
+            ((dva) it.next()).b = false;
+        }
+        float width = getWidth() - getPaddingRight();
+        pd6 pd6Var = this.e;
+        float f = pd6Var.d.f.a;
+        float min = Math.min(1.0f, getPillWidth() / bm.M(46.0f));
+        ArrayList arrayList = pd6Var.b;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            md6 md6Var = (md6) obj;
+            dva dvaVar = (dva) md6Var.a;
+            View view = dvaVar.a;
+            RectF b = md6Var.b();
+            dvaVar.b = true;
+            view.setTranslationX((((width - Math.max(f, b.right)) + b.left) + ((LinearLayout.LayoutParams) view.getLayoutParams()).leftMargin) - view.getLeft());
+            dvaVar.c(md6Var.c(), min);
+        }
+    }
+
+    public final void f() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof t7) {
+                ((t7) childAt).p();
+            }
+        }
+    }
+
+    public float getPillWidth() {
+        od6 od6Var = this.e.d;
+        return (bm.M(8.0f) * od6Var.c.a) + od6Var.f.a;
+    }
+
+    public float getTargetPillWidth() {
+        View childAt;
+        int childCount = getChildCount();
+        float f = 0.0f;
+        for (int i = 0; i < childCount; i++) {
+            if (g(getChildAt(i))) {
+                f += e(childAt);
+            }
+        }
+        if (f <= 0.0f) {
+            return 0.0f;
+        }
+        return f + bm.M(8.0f);
+    }
+
+    public final void h() {
+        int i;
+        int i2;
+        int i3;
+        yua yuaVar = this.a;
+        boolean z = this.b;
+        if (z) {
+            i = yuaVar.s0;
+        } else {
+            i = yuaVar.r0;
+        }
+        if (z) {
+            i2 = yuaVar.u0;
+        } else {
+            i2 = yuaVar.t0;
+        }
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof t7) {
+                t7 t7Var = (t7) childAt;
+                TextView textView = t7Var.F;
+                t7Var.setIconColor(i);
+                if (textView != null) {
+                    textView.setTextColor(i);
+                    i3 = 5;
+                } else {
+                    i3 = 1;
+                }
+                t7Var.setBackground(vxb.c0(i2, i3, -1));
+            }
         }
     }
 
     @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.g(this, i, bundle)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void setCallback(dva dvaVar) {
-        this.O = dvaVar;
-    }
-
-    public void setDashedFrom(int i) {
-        this.s = i;
-    }
-
-    public void setMinAllowedIndex(int i) {
-        String[] strArr;
-        if (i != -1 && (strArr = this.G) != null) {
-            i = Math.min(i, strArr.length - 1);
-        }
-        if (this.K != i) {
-            this.K = i;
-            if (this.J < i) {
-                this.J = i;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        HashMap hashMap;
+        boolean z2;
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int childCount = getChildCount();
+        int i5 = 0;
+        while (true) {
+            hashMap = this.c;
+            if (i5 >= childCount) {
+                break;
             }
-            invalidate();
+            View childAt = getChildAt(i5);
+            dva dvaVar = (dva) hashMap.get(childAt);
+            if (dvaVar != null && g(childAt)) {
+                arrayList.add(dvaVar);
+            }
+            i5++;
         }
+        if (!this.f && isLaidOut()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.e.m(arrayList, z2);
+        this.f = false;
+        d();
+        int childCount2 = getChildCount();
+        for (int i6 = 0; i6 < childCount2; i6++) {
+            View childAt2 = getChildAt(i6);
+            dva dvaVar2 = (dva) hashMap.get(childAt2);
+            if (dvaVar2 != null && !dvaVar2.b && childAt2.getVisibility() != 8 && !g(childAt2)) {
+                if (childAt2 instanceof fva) {
+                    ((fva) childAt2).X();
+                } else {
+                    childAt2.setVisibility(8);
+                }
+            }
+        }
+        this.a.invalidate();
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.c.put(view, new dva(view));
+    }
+
+    @Override
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.c.remove(view);
     }
 }

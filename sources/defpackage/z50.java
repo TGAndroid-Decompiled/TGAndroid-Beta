@@ -1,71 +1,35 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.Build;
-import android.security.identity.IdentityCredential;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
-public final class z50 extends BiometricPrompt$AuthenticationCallback {
-    public final c60 a;
-
-    public z50(c60 c60Var) {
-        this.a = c60Var;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public abstract class z50 {
+    public static void a() {
+        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
+        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
     }
 
-    public void onAuthenticationError(int i, CharSequence charSequence) {
-        this.a.a(i, charSequence);
-    }
-
-    public void onAuthenticationFailed() {
-        WeakReference weakReference = ((uk0) this.a).a;
-        if (weakReference.get() != null && ((wk0) weakReference.get()).l) {
-            wk0 wk0Var = (wk0) weakReference.get();
-            dp7 dp7Var = wk0Var.s;
-            if (dp7Var == null) {
-                dp7Var = new dp7();
-                wk0Var.s = dp7Var;
-            }
-            wk0.f(dp7Var, Boolean.TRUE);
+    public static ArrayList b() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
+        int i = sharedPreferences.getInt("count", 0);
+        if (i == 0) {
+            return null;
         }
-    }
-
-    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        BiometricPrompt.CryptoObject cryptoObject;
-        IdentityCredential b;
-        rk0 rk0Var = null;
-        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
-            Cipher d = p63.d(cryptoObject);
-            if (d != null) {
-                rk0Var = new rk0(d);
-            } else {
-                Signature f = p63.f(cryptoObject);
-                if (f != null) {
-                    rk0Var = new rk0(f);
-                } else {
-                    Mac e = p63.e(cryptoObject);
-                    if (e != null) {
-                        rk0Var = new rk0(e);
-                    } else if (Build.VERSION.SDK_INT >= 30 && (b = q63.b(cryptoObject)) != null) {
-                        rk0Var = new rk0(b);
-                    }
+        ArrayList arrayList = new ArrayList();
+        for (int i2 = 0; i2 < i; i2++) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
+                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
+                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
                 }
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
         }
-        int i = Build.VERSION.SDK_INT;
-        int i2 = -1;
-        if (i >= 30) {
-            if (authenticationResult != null) {
-                i2 = b60.a(authenticationResult);
-            }
-        } else if (i != 29) {
-            i2 = 2;
-        }
-        this.a.b(new qk0(rk0Var, i2));
-    }
-
-    public void onAuthenticationHelp(int i, CharSequence charSequence) {
+        return arrayList;
     }
 }

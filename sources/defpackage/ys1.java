@@ -6,14 +6,14 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.widget.TextView;
 public final class ys1 extends sw1 {
-    public pg0 e;
+    public tv9 e;
     public int f;
     public final boolean h;
-    public final hw1 n;
+    public final gw1 n;
 
-    public ys1(hw1 hw1Var, Context context, boolean z) {
+    public ys1(gw1 gw1Var, Context context, boolean z) {
         super(context);
-        this.n = hw1Var;
+        this.n = gw1Var;
         this.h = z;
     }
 
@@ -21,13 +21,13 @@ public final class ys1 extends sw1 {
     public final void d() {
         int i;
         try {
-            int themedColor = this.n.getThemedColor(jwb.nf);
+            int themedColor = this.n.getThemedColor(vxb.gf);
             if (this.e != null) {
                 Drawable background = getBackground();
                 Drawable drawable = this.e;
                 if (background == drawable) {
                     if (themedColor != this.f) {
-                        jwb.H1(drawable, 436207615 & themedColor, true);
+                        vxb.F1(drawable, 436207615 & themedColor, true);
                     }
                     if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
                         getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
@@ -40,14 +40,14 @@ public final class ys1 extends sw1 {
                 }
             }
             if (this.h) {
-                i = am.M(4.0f);
+                i = bm.M(4.0f);
             } else {
                 i = 0;
             }
             int i2 = i;
-            pg0 W = jwb.W(am.M(19.0f), themedColor & 436207615, i2, am.M(3.0f), 0, am.M(3.0f));
-            this.e = W;
-            setBackground(W);
+            tv9 T = vxb.T(bm.M(19.0f), themedColor & 436207615, i2, bm.M(3.0f), 0, bm.M(3.0f));
+            this.e = T;
+            setBackground(T);
             if (getImageView() != null) {
                 getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
             }
@@ -55,7 +55,7 @@ public final class ys1 extends sw1 {
             if (getTextView() == null) {
             }
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
@@ -66,7 +66,7 @@ public final class ys1 extends sw1 {
         if (this.h) {
             TextView textView = getTextView();
             if (z) {
-                i = am.M(116.0f);
+                i = bm.M(116.0f);
             } else {
                 i = Integer.MAX_VALUE;
             }

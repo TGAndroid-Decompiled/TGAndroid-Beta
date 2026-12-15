@@ -1,18 +1,42 @@
 package defpackage;
-public final class t6b implements nu7 {
-    public final boolean[] a;
-    public final vy0[] b;
 
-    public t6b(boolean[] zArr, vy0[] vy0VarArr) {
-        this.a = zArr;
-        this.b = vy0VarArr;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class t6b {
+    public final long a;
+    public final int b;
+
+    public t6b(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        vy0 vy0Var;
-        if (i == ru7.D3 && this.a[0] && (vy0Var = this.b[0]) != null) {
-            vy0Var.dismiss();
+    public static t6b a(int i, long j) {
+        return new t6b(j, i);
+    }
+
+    public static t6b b(xa7 xa7Var) {
+        if (xa7Var == null) {
+            return null;
         }
+        TLRPC.Message message = xa7Var.k;
+        if (message != null && ((message.isThreadMessage || xa7Var.m3()) && xa7Var.k.fwd_from != null)) {
+            return new t6b(xa7Var.a1(), xa7Var.k.fwd_from.saved_from_msg_id);
+        }
+        return new t6b(xa7.B0(xa7Var.k), xa7Var.f1());
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof t6b) {
+            t6b t6bVar = (t6b) obj;
+            if (t6bVar.a == this.a && t6bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

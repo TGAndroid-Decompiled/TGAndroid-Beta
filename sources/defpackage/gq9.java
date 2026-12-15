@@ -1,57 +1,12 @@
 package defpackage;
+public final class gq9 implements mu9, to9 {
+    public final gr9 a;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-public final class gq9 extends HorizontalScrollView {
-    public final byte a;
-    public final FrameLayout b;
-
-    public gq9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = frameLayout;
+    public gq9(gr9 gr9Var) {
+        this.a = gr9Var;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode == 1073741824) {
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                int measuredWidth = getMeasuredWidth();
-                int i3 = ((hq9) this.b).L;
-                if (mode == Integer.MIN_VALUE) {
-                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                }
-                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        lub textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                jp9 jp9Var = ((kt9) this.b).F;
-                if (jp9Var != null && (textSelectionHelper = jp9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
-                return;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                return;
-        }
+    public final void a(defpackage.vo9 r11, defpackage.ur9 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq9.a(vo9, ur9, boolean):void");
     }
 }

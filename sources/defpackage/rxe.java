@@ -1,21 +1,17 @@
 package defpackage;
+public final class rxe implements cz7 {
+    public static final rxe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class rxe {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

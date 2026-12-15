@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final ewb c;
+    public final rxb c;
     public final ChatActivityEnterView d;
 
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, ewb ewbVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, rxb rxbVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = ewbVar;
+        this.c = rxbVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -23,19 +23,19 @@ public final class a extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         ChatActivityEnterView chatActivityEnterView = this.d;
-        if (!chatActivityEnterView.b1 && !chatActivityEnterView.S7) {
+        if (!chatActivityEnterView.b1 && !chatActivityEnterView.Q7) {
             dy1 dy1Var = chatActivityEnterView.T0;
             float f = 1.0f;
             if (dy1Var != null && dy1Var.getVisibility() == 0) {
                 f = 1.0f - chatActivityEnterView.T0.getAlpha();
             }
-            float O = am.O(19.0f);
-            int I0 = chatActivityEnterView.I0(jwb.Pe);
+            float O = bm.O(19.0f);
+            int I0 = chatActivityEnterView.I0(vxb.Je);
             Paint paint = this.a;
             paint.setColor(I0);
-            float O2 = am.O(3.0f);
-            float O3 = am.O(38.0f);
-            float measuredWidth = (getMeasuredWidth() - am.O(38.0f)) - O2;
+            float O2 = bm.O(3.0f);
+            float O3 = bm.O(38.0f);
+            float measuredWidth = (getMeasuredWidth() - bm.O(38.0f)) - O2;
             float measuredHeight = (getMeasuredHeight() - O3) - O2;
             float measuredWidth2 = getMeasuredWidth() - O2;
             float measuredHeight2 = getMeasuredHeight() - O2;
@@ -51,7 +51,7 @@ public final class a extends FrameLayout {
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.d.S7) {
+        if (this.d.Q7) {
             return false;
         }
         return true;

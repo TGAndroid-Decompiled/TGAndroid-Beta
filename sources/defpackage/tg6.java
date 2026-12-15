@@ -1,109 +1,75 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class tg6 extends Drawable {
-    public final Bitmap a;
-    public final Paint b = new Paint(2);
-    public long c;
-    public LinearGradient d;
-    public final Matrix e;
-    public float f;
-    public float g;
-    public final lf0 h;
-    public int i;
-    public int j;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+public final class tg6 implements k0a, TextureView.SurfaceTextureListener {
+    public final en8 a;
+    public volatile Surface b;
+    public boolean c;
 
-    public tg6(lf0 lf0Var, String str, int i, int i2) {
-        Bitmap bitmap;
-        try {
-            Path b = qob.b(str);
-            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmap);
-            canvas.scale(i / 512.0f, i2 / 512.0f);
-            Paint paint = new Paint();
-            paint.setColor(-1);
-            canvas.drawPath(b, paint);
-        } catch (Exception e) {
-            lf4.g(e, true);
-            bitmap = null;
+    public tg6(en8 en8Var) {
+        this.a = en8Var;
+        en8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = en8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
         }
-        this.a = bitmap;
-        this.h = lf0Var;
-        this.e = new Matrix();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            return;
-        }
-        int i = jwb.h5;
-        int i2 = jwb.i5;
-        int x0 = jwb.x0(null, i, false);
-        int x02 = jwb.x0(null, i2, false);
-        int i3 = this.i;
-        Paint paint = this.b;
-        Matrix matrix = this.e;
-        if (i3 != x0 || this.j != x02) {
-            this.i = x0;
-            this.j = x02;
-            int x03 = am.x0(x02, x0);
-            paint.setColor(x02);
-            float M = am.M(500.0f);
-            this.g = M;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{x02, x03, x02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
-            this.d = linearGradient;
-            linearGradient.setLocalMatrix(matrix);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
-        }
-        Rect bounds = getBounds();
-        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long abs = Math.abs(this.c - elapsedRealtime);
-        if (abs > 17) {
-            abs = 16;
-        }
-        this.c = elapsedRealtime;
-        this.f = xz6.d((float) abs, this.g, 1800.0f, this.f);
-        while (true) {
-            float f = this.f;
-            float f2 = this.g * 2.0f;
-            if (f >= f2) {
-                this.f = f - f2;
-            } else {
-                matrix.setTranslate(f, 0.0f);
-                this.d.setLocalMatrix(matrix);
-                this.h.invalidate();
+    public final boolean b() {
+        return true;
+    }
+
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                fz9.I(this, new d86(surfaceTexture, (byte) 8));
                 return;
             }
+            return;
         }
+        this.c = true;
+        Surface surface = this.b;
+        this.b = null;
+        fz9.I(this, new sg6(surface, surfaceTexture, (byte) 1));
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final Surface getSurface() {
+        return this.b;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        this.b = new Surface(surfaceTexture);
+        fz9.I(this, null);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
+        }
+        Surface surface = this.b;
+        this.b = null;
+        fz9.I(this, new sg6(surface, surfaceTexture, (byte) 0));
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override
+    public final void a(int i, int i2) {
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

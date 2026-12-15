@@ -1,20 +1,25 @@
 package defpackage;
+public final class sr2 extends ur2 {
+    public final byte f;
+    public final wr2 h;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
-public abstract class sr2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+    public sr2(wr2 wr2Var, byte b) {
+        super(wr2Var);
+        this.f = b;
+        this.h = wr2Var;
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
-    }
-
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    @Override
+    public final Object a(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                return wr2Var.g(i);
+            case 1:
+                return new vr2(wr2Var, i);
+            default:
+                return wr2Var.l(i);
+        }
     }
 }

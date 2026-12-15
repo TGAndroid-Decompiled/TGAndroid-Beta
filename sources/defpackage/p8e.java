@@ -1,17 +1,64 @@
 package defpackage;
-public final class p8e implements fy7 {
-    public static final p8e a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class p8e extends led {
+    public final rqd Z() {
+        rqd ledVar;
+        Parcel Q = Q(R(), 4);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            ledVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
+            if (queryLocalInterface instanceof rqd) {
+                ledVar = (rqd) queryLocalInterface;
+            } else {
+                ledVar = new led(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
+            }
+        }
+        Q.recycle();
+        return ledVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final qbf a0(ez7 ez7Var) {
+        qbf ledVar;
+        Parcel R = R();
+        zvd.c(R, ez7Var);
+        R.writeInt(0);
+        Parcel Q = Q(R, 3);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            ledVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
+            if (queryLocalInterface instanceof qbf) {
+                ledVar = (qbf) queryLocalInterface;
+            } else {
+                ledVar = new led(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
+            }
         }
-        throw new ClassCastException();
+        Q.recycle();
+        return ledVar;
+    }
+
+    public final vwe b0() {
+        vwe ledVar;
+        Parcel Q = Q(R(), 5);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        int i = ire.b;
+        if (readStrongBinder == null) {
+            ledVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
+            if (queryLocalInterface instanceof vwe) {
+                ledVar = (vwe) queryLocalInterface;
+            } else {
+                ledVar = new led(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
+            }
+        }
+        Q.recycle();
+        return ledVar;
     }
 }

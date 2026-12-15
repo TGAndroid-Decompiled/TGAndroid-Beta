@@ -1,15 +1,15 @@
 package defpackage;
-public final class kz2 {
-    public final byte a;
-    public final String b;
+public final class kz2 implements Runnable {
+    public final boolean a;
+    public final mz2 b;
 
-    public kz2(int i) {
-        this.a = i;
-        this.b = null;
+    public kz2(mz2 mz2Var, boolean z) {
+        this.b = mz2Var;
+        this.a = z;
     }
 
-    public kz2(String str) {
-        this.a = (byte) 1;
-        this.b = str;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kz2.run():void");
     }
 }

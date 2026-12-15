@@ -1,40 +1,65 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class oh4 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final AlertDialog$Builder b;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+public final class oh4 extends Thread {
+    public final byte a = 1;
+    public final Object b;
 
-    public oh4(AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = alertDialog$Builder;
+    public oh4(mva mvaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = mvaVar;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                am.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            case 1:
-                am.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            case 2:
-                am.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            default:
-                if (i != 5) {
-                    return false;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(doa.d0)) {
+                    ArrayList f1 = bm.f1();
+                    int size = f1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) f1.get(i);
+                            if (file.getAbsolutePath().startsWith(doa.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
                 }
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return true;
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                zf4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                bm.f3(new ty3(this, (byte) 22));
+                return;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        gja.l(e);
+                        return;
+                    }
+                } while (((mva) this.b).j());
+                return;
         }
+    }
+
+    public oh4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

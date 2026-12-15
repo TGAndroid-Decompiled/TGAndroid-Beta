@@ -1,39 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ProfileActivity;
-public final class zs7 implements Runnable {
-    public final byte a;
-    public final bt7 b;
-    public final long c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class zs7 extends View implements o06 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final jt7 d;
 
-    public zs7(bt7 bt7Var, long j, byte b) {
-        this.a = b;
-        this.b = bt7Var;
-        this.c = j;
+    public zs7(jt7 jt7Var, Context context) {
+        super(context);
+        this.d = jt7Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        bt7 bt7Var = this.b;
-        switch (b) {
-            case 0:
-                bt7Var.a.presentFragment(hw1.ha(j));
-                return;
-            case 1:
-                bt7Var.a.presentFragment(ProfileActivity.b3(j));
-                return;
-            default:
-                ms7 ms7Var = bt7Var.a;
-                Activity parentActivity = ms7Var.getParentActivity();
-                int i = jwb.uj;
-                ewb ewbVar = bt7Var.b;
-                e41 v = m41.v(parentActivity, ms7Var, null, 1, this.c, 1, jwb.w0(i, ewbVar), jwb.w0(jwb.wj, ewbVar), 5000, true, null);
-                v.k = true;
-                v.k(true);
-                return;
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(vxb.X5);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{hp2.o(themedColor, (alpha * 232) / 285), hp2.o(themedColor, (alpha * 176) / 285), hp2.o(themedColor, (alpha * 96) / 285), hp2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

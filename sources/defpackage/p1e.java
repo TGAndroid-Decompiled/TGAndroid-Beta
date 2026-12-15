@@ -1,8 +1,11 @@
 package defpackage;
-public abstract class p1e {
-    public void a() {
-    }
 
-    public void b(int i, int i2) {
+import com.google.android.gms.common.api.Status;
+public abstract class p1e {
+    public static bp a(Status status) {
+        if (status.c != null) {
+            return new bp(status);
+        }
+        return new bp(status);
     }
 }

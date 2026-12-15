@@ -1,32 +1,36 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
+import java.util.concurrent.Delayed;
 import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-public final class vrf implements n0e {
-    public final WeakReference a;
-    public final hqf b = new hqf(this);
+public final class vrf extends jhf implements ScheduledFuture, le6, Future {
+    public final brf b;
+    public final ScheduledFuture c;
 
-    public vrf(vkf vkfVar) {
-        this.a = new WeakReference(vkfVar);
+    public vrf(brf brfVar, ScheduledFuture scheduledFuture) {
+        this.b = brfVar;
+        this.c = scheduledFuture;
     }
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
     @Override
     public final boolean cancel(boolean z) {
-        vkf vkfVar = (vkf) this.a.get();
         boolean cancel = this.b.cancel(z);
-        if (cancel && vkfVar != null) {
-            vkfVar.a = null;
-            vkfVar.b = null;
-            vkfVar.c.i(null);
-            return true;
+        if (cancel) {
+            this.c.cancel(z);
         }
         return cancel;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
     }
 
     @Override
@@ -35,17 +39,18 @@ public final class vrf implements n0e {
     }
 
     @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
     public final boolean isCancelled() {
-        return this.b.a instanceof w6e;
+        return this.b.a instanceof tqf;
     }
 
     @Override
     public final boolean isDone() {
         return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
     }
 
     @Override

@@ -1,66 +1,195 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.List;
-public final class z46 implements Comparator {
-    public final byte a;
-    public final gh6 b;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class z46 implements n44 {
+    public final h56 a;
 
-    public z46(gh6 gh6Var, byte b) {
-        this.a = b;
-        this.b = gh6Var;
+    public z46(h56 h56Var) {
+        this.a = h56Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        gh6 gh6Var = this.b;
-        gh6 gh6Var2 = (gh6) obj;
-        gh6 gh6Var3 = (gh6) obj2;
-        switch (b) {
-            case 0:
-                if (gh6Var2 != gh6Var) {
-                    if (gh6Var3 != gh6Var) {
-                        int i = gh6Var2.k;
-                        int i2 = gh6Var3.k;
-                        if (i == i2) {
-                            return gh6Var2.a.compareTo(gh6Var3.a);
-                        }
-                        if (i <= i2) {
-                            if (i >= i2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
-            default:
-                if (gh6Var2 != gh6Var) {
-                    if (gh6Var3 != gh6Var) {
-                        List list = hdc.O;
-                        int indexOf = list.indexOf(gh6Var2.f);
-                        int indexOf2 = list.indexOf(gh6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                return indexOf - indexOf2;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = gh6Var2.k;
-                            int i4 = gh6Var3.k;
-                            if (i3 == i4) {
-                                return gh6Var2.a.compareTo(gh6Var3.a);
-                            }
-                            if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                    return 0;
-                                }
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        kx3 editText = ((pvb) this.a.t0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
         }
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        pvb pvbVar;
+        kx3 editText;
+        ly3[] ly3VarArr;
+        e74 e74Var = this.a.t0;
+        if (!(e74Var instanceof pvb) || (editText = (pvbVar = (pvb) e74Var).getEditText()) == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = oy3.m(str, pvbVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (ly3VarArr = (ly3[]) ((Spanned) m).getSpans(0, m.length(), ly3.class)) != null) {
+                for (ly3 ly3Var : ly3VarArr) {
+                    ly3Var.b = 0.85f;
+                }
+            }
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void n() {
+        h56 h56Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h56Var.r1, h56Var.getContext());
+        String M0 = fi6.M0(2131752027, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = fi6.M0(2131752028, null);
+        alertDialog$Builder.j(fi6.M0(2131752058, null), new x55(this, (byte) 19));
+        alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        bn bnVar;
+        kx3 editText = ((pvb) this.a.t0).getEditText();
+        if (editText == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                bnVar = new bn(document, editText.getPaint().getFontMetricsInt());
+            } else {
+                bnVar = new bn(j, editText.getPaint().getFontMetricsInt());
+            }
+            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void g(dgc dgcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void j(int i) {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, int i) {
     }
 }

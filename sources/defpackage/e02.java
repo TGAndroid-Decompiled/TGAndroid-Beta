@@ -4,95 +4,95 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 public interface e02 {
-    void A();
+    vv1 A();
 
-    void B(boolean z);
+    void B0();
 
-    void C();
+    void C1();
 
-    void D0(int i);
+    boolean E0();
 
-    int E0();
+    void F();
 
-    void E1();
+    boolean I();
 
-    wv1 I();
+    void L();
 
-    void K();
+    void L0();
 
-    TL_stories.StoryItem L0();
+    void O0();
 
-    boolean M0(long j);
+    void P0();
 
-    void O1(int i);
+    void S();
 
-    void P1();
+    void S0(View view, CharSequence charSequence, boolean z);
 
-    void Q1(boolean z);
+    void T0(CharSequence charSequence);
 
-    boolean R0();
+    boolean U0();
 
-    void S1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    void U0(CharSequence charSequence, boolean z, boolean z2);
+    void V();
 
     void V0();
 
-    boolean W0();
-
-    void X1();
-
-    void Z0();
-
-    void Z1();
-
-    boolean a0();
-
-    void a1();
+    void Y0();
 
     void c();
-
-    void c1();
-
-    void c2();
 
     void d();
 
     boolean e();
 
-    void e1(View view, CharSequence charSequence, boolean z);
+    int f();
 
-    void g1(CharSequence charSequence);
+    TLRPC.Peer g();
 
-    void h0();
+    void h();
 
-    boolean h1();
+    void i1();
 
-    int i();
+    void j(float f);
 
-    TLRPC.Peer j();
+    void k(boolean z);
 
     void l();
 
-    void l1();
+    void l1(int i);
 
-    void m(float f);
+    void m0(int i);
 
-    void o(boolean z);
+    void m1();
 
-    void o0();
+    void o();
 
-    void p();
+    void p(CharSequence charSequence, boolean z, int i, int i2, long j);
 
-    void s();
+    int p0();
 
-    void t1();
+    TL_stories.StoryItem q0();
 
-    void v(CharSequence charSequence, boolean z, int i, int i2, long j);
+    void q1(boolean z);
 
-    TLRPC.TL_channels_sendAsPeers w();
+    void r1(int i, int i2, int i3, long j, long j2, boolean z);
 
-    void x(float f, int i);
+    TLRPC.TL_channels_sendAsPeers s();
 
-    void y0();
+    boolean s0(long j);
+
+    void u1();
+
+    void v(float f, int i);
+
+    boolean v0();
+
+    void w();
+
+    void w0(CharSequence charSequence, boolean z, boolean z2);
+
+    void x1();
+
+    void y(boolean z);
+
+    void z();
 }

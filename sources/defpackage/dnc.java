@@ -1,65 +1,177 @@
 package defpackage;
 
-import android.util.Range;
-public final class dnc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.security.MessageDigest;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class dnc implements t34 {
+    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
+    public boolean a;
+    public int b;
+    public Object c;
 
-    public dnc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public dnc(MessageDigest messageDigest, int i) {
+        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        this.c = messageDigest;
+        this.b = i;
     }
 
-    public final void a(long j, long j2) {
-        boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
+    public static long b(int i, boolean z, byte[] bArr) {
+        long j = bArr[0] & 255;
+        if (z) {
+            j &= ~d[i - 1];
         }
-        g5f.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
+        for (int i2 = 1; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
         }
-        g5f.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
+        return j;
+    }
+
+    public final boolean a() {
+        e54 e54Var;
+        az1 az1Var;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        if (chatActivityEnterView.m4) {
+            if ((chatActivityEnterView.o4 || (az1Var = chatActivityEnterView.F0) == null || az1Var.length() <= 0) && (e54Var = chatActivityEnterView.V0.z0) != null && e54Var.b() > 0 && !chatActivityEnterView.Z3) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean c(Bitmap bitmap) {
+        Bitmap bitmap2;
+        int i;
+        if (this.a) {
+            WeakReference weakReference = (WeakReference) this.c;
+            if (weakReference != null) {
+                bitmap2 = (Bitmap) weakReference.get();
+            } else {
+                bitmap2 = null;
+            }
+            if (bitmap2 == bitmap) {
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    i = bitmap.getGenerationId();
+                } else {
+                    i = 0;
+                }
+                if (i == this.b) {
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void d() {
+        int i;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        jwa jwaVar = chatActivityEnterView.b2;
+        if (a()) {
+            AnimatorSet animatorSet = chatActivityEnterView.q4;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            chatActivityEnterView.t4 = true;
+            this.a = chatActivityEnterView.o4;
+            chatActivityEnterView.o4 = true;
+            ov7.e().k(ov7.l1, 1);
+            int height = ((((jwaVar.getHeight() - bm.m) - bm.n) - bm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
+            chatActivityEnterView.s4 = height;
+            if (chatActivityEnterView.G2 == 2) {
+                int M = bm.M(175.0f);
+                Point point = bm.q;
+                if (point.x > point.y) {
+                    i = chatActivityEnterView.n3;
+                } else {
+                    i = chatActivityEnterView.m3;
+                }
+                chatActivityEnterView.s4 = Math.min(height, M + i);
+            }
+            if (chatActivityEnterView.F7 == null) {
+                chatActivityEnterView.V0.getLayoutParams().height = chatActivityEnterView.s4;
+            }
+            chatActivityEnterView.V0.setLayerType(2, null);
+            jwaVar.requestLayout();
+            if (chatActivityEnterView.i6) {
+                jwaVar.setForeground(new mc1(chatActivityEnterView));
+            }
+            this.b = (int) chatActivityEnterView.getTranslationY();
+            e02 e02Var = chatActivityEnterView.O3;
+            if (e02Var != null) {
+                e02Var.P0();
             }
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
     }
 
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final long e(yd3 yd3Var, boolean z, boolean z2, int i) {
+        int i2;
+        byte[] bArr = (byte[]) this.c;
+        if (!this.a) {
+            if (!yd3Var.d(bArr, 0, 1, z)) {
+                return -1L;
+            }
+            int i3 = bArr[0] & 255;
+            int i4 = 0;
+            while (true) {
+                if (i4 < 8) {
+                    if ((d[i4] & i3) != 0) {
+                        i2 = i4 + 1;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            this.b = i2;
+            if (i2 != -1) {
+                this.a = true;
+            } else {
+                irb.b("No valid varint length mask found");
+                return 0L;
+            }
         }
-        g5f.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+        int i5 = this.b;
+        if (i5 > i) {
+            this.a = false;
+            return -2L;
+        }
+        if (i5 != 1) {
+            yd3Var.d(bArr, 1, i5 - 1, false);
+        }
+        this.a = false;
+        return b(this.b, z2, bArr);
+    }
+
+    public final void f(Bitmap bitmap) {
+        WeakReference weakReference;
+        int i;
+        if (bitmap != null) {
+            weakReference = new WeakReference(bitmap);
+        } else {
+            weakReference = null;
+        }
+        this.c = weakReference;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            i = bitmap.getGenerationId();
+        } else {
+            i = 0;
+        }
+        this.b = i;
+        this.a = true;
+    }
+
+    public dnc() {
+        this.c = new byte[8];
     }
 }

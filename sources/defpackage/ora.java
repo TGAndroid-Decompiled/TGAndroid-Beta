@@ -1,6 +1,7 @@
 package defpackage;
-
-import java.util.LinkedHashSet;
-public abstract class ora {
-    public static final LinkedHashSet a = new LinkedHashSet();
+public final class ora extends lj6 {
+    @Override
+    public final boolean k0() {
+        return true;
+    }
 }

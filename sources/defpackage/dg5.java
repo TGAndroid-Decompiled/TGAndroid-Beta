@@ -1,62 +1,9 @@
 package defpackage;
+public final class dg5 extends bh9 {
+    public final eg5 v;
 
-import android.animation.AnimatorSet;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-import org.telegram.messenger.a;
-public final class dg5 extends FrameLayout {
-    public float a;
-    public float b;
-    public boolean c;
-    public AnimatorSet d;
-    public final cg5 e;
-    public final po3 f;
-    public final float h;
-    public final fg5 n;
-
-    public dg5(fg5 fg5Var, Context context, float f) {
-        super(context);
-        this.n = fg5Var;
-        this.h = f;
-        this.e = new cg5(this);
-        this.f = new po3((byte) 15);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Point point = am.q;
-        int i3 = point.x;
-        fg5 fg5Var = this.n;
-        if (i3 != fg5Var.K || fg5Var.L != point.y) {
-            fg5Var.K = i3;
-            fg5Var.L = point.y;
-            if (fg5Var.M < 0.0f) {
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("groupcallpipconfig", 0);
-                this.n.M = sharedPreferences.getFloat("relativeX", 1.0f);
-                this.n.N = sharedPreferences.getFloat("relativeY", 0.4f);
-            }
-            fg5 fg5Var2 = fg5.f0;
-            if (fg5Var2 != null) {
-                fg5 fg5Var3 = this.n;
-                float f = fg5Var3.M;
-                float f2 = fg5Var3.N;
-                float f3 = -am.M(36.0f);
-                fg5Var2.s.x = (int) ah4.A(point.x - (2.0f * f3), am.M(105.0f), f, f3);
-                fg5Var2.s.y = (int) ((point.y - am.M(105.0f)) * f2);
-                fg5Var2.i();
-                dg5 dg5Var = fg5Var2.a;
-                if (dg5Var.getParent() != null) {
-                    fg5Var2.n.updateViewLayout(dg5Var, fg5Var2.s);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dg5.onTouchEvent(android.view.MotionEvent):boolean");
+    public dg5(eg5 eg5Var) {
+        super(eg5Var);
+        this.v = eg5Var;
     }
 }

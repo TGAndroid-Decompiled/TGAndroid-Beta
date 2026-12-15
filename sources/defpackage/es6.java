@@ -1,50 +1,92 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public interface es6 {
-    void a(int i, n63 n63Var, long j, int i2);
+public final class es6 {
+    public static final es6 j = new es6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final es6 k = new es6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final es6 l = new es6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final es6 m = new es6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final double h;
+    public final double i;
 
-    void b(int i, int i2, int i3, long j);
+    public es6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
+        this.a = d5;
+        this.b = d6;
+        this.c = d7;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = d8;
+        this.i = d9;
+    }
 
-    boolean c(av4 av4Var);
+    public static es6 a(ByteBuffer byteBuffer) {
+        double d = w0f.d(byteBuffer);
+        double d2 = w0f.d(byteBuffer);
+        double c = w0f.c(byteBuffer);
+        return new es6(d, d2, w0f.d(byteBuffer), w0f.d(byteBuffer), c, w0f.c(byteBuffer), w0f.c(byteBuffer), w0f.d(byteBuffer), w0f.d(byteBuffer));
+    }
 
-    void d(int i);
+    public final void b(ByteBuffer byteBuffer) {
+        x0f.b(byteBuffer, this.d);
+        x0f.b(byteBuffer, this.e);
+        x0f.a(byteBuffer, this.a);
+        x0f.b(byteBuffer, this.f);
+        x0f.b(byteBuffer, this.g);
+        x0f.a(byteBuffer, this.b);
+        x0f.b(byteBuffer, this.h);
+        x0f.b(byteBuffer, this.i);
+        x0f.a(byteBuffer, this.c);
+    }
 
-    void e();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || es6.class != obj.getClass()) {
+            return false;
+        }
+        es6 es6Var = (es6) obj;
+        if (Double.compare(es6Var.d, this.d) == 0 && Double.compare(es6Var.e, this.e) == 0 && Double.compare(es6Var.f, this.f) == 0 && Double.compare(es6Var.g, this.g) == 0 && Double.compare(es6Var.h, this.h) == 0 && Double.compare(es6Var.i, this.i) == 0 && Double.compare(es6Var.a, this.a) == 0 && Double.compare(es6Var.b, this.b) == 0 && Double.compare(es6Var.c, this.c) == 0) {
+            return true;
+        }
+        return false;
+    }
 
-    void f(int i, long j);
+    public final int hashCode() {
+        long doubleToLongBits = Double.doubleToLongBits(this.a);
+        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
+        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
+        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
+        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
+        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
+        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
+        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
+        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
+        return (((((((((((((((((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)))) * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)))) * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)))) * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)))) * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)))) * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)))) * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)))) * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    }
 
-    void flush();
-
-    int g();
-
-    ByteBuffer getInputBuffer(int i);
-
-    ByteBuffer getOutputBuffer(int i);
-
-    MediaFormat getOutputFormat();
-
-    int h(MediaCodec.BufferInfo bufferInfo);
-
-    void i(szb szbVar);
-
-    void j(int i);
-
-    void k(Surface surface);
-
-    void l(ArrayList arrayList);
-
-    void m(vs6 vs6Var, Handler handler);
-
-    void n(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    public final String toString() {
+        if (equals(j)) {
+            return "Rotate 0°";
+        }
+        if (equals(k)) {
+            return "Rotate 90°";
+        }
+        if (equals(l)) {
+            return "Rotate 180°";
+        }
+        if (equals(m)) {
+            return "Rotate 270°";
+        }
+        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
+    }
 }

@@ -1,101 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ContextWrapper;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
-public abstract class t86 {
-    protected final x86 mLifecycleFragment;
+import android.content.ComponentName;
+import android.content.Context;
+public enum t86 {
+    DEFAULT("DefaultIcon", 2131231496, 2131558426, 2131754222, false),
+    VINTAGE("VintageIcon", 2131231491, 2131558419, 2131754218, false),
+    AQUA("AquaIcon", 2131231485, 2131558426, 2131754224, false),
+    PREMIUM("PremiumIcon", 2131231482, 2131558407, 2131754220, true),
+    TURBO("TurboIcon", 2131231488, 2131558414, 2131754219, true),
+    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
+    
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
 
-    public t86(x86 x86Var) {
-        this.mLifecycleFragment = x86Var;
+    t86(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    public static x86 getFragment(s86 s86Var) {
-        bid bidVar;
-        c1e c1eVar;
-        Activity activity = s86Var.a;
-        if (activity instanceof rs4) {
-            rs4 rs4Var = (rs4) activity;
-            WeakHashMap weakHashMap = c1e.m0;
-            tt4 s = rs4Var.s();
-            WeakHashMap weakHashMap2 = c1e.m0;
-            WeakReference weakReference = (WeakReference) weakHashMap2.get(rs4Var);
-            if (weakReference != null && (c1eVar = (c1e) weakReference.get()) != null) {
-                return c1eVar;
-            }
-            try {
-                c1e c1eVar2 = (c1e) s.D("SLifecycleFragmentImpl");
-                if (c1eVar2 == null || c1eVar2.x) {
-                    c1eVar2 = new c1e();
-                    se0 se0Var = new se0(s);
-                    se0Var.f(0, c1eVar2, "SLifecycleFragmentImpl");
-                    se0Var.e(true, true);
-                }
-                weakHashMap2.put(rs4Var, new WeakReference(c1eVar2));
-                return c1eVar2;
-            } catch (ClassCastException e) {
-                fu3.e("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e);
-                return null;
-            }
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName == null) {
+            String packageName = context.getPackageName();
+            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
+            this.f = componentName2;
+            return componentName2;
         }
-        WeakHashMap weakHashMap3 = bid.b;
-        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(activity);
-        if (weakReference2 != null && (bidVar = (bid) weakReference2.get()) != null) {
-            return bidVar;
-        }
-        try {
-            bid bidVar2 = (bid) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
-            if (bidVar2 == null || bidVar2.isRemoving()) {
-                bidVar2 = new bid();
-                activity.getFragmentManager().beginTransaction().add(bidVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
-            }
-            weakHashMap3.put(activity, new WeakReference(bidVar2));
-            return bidVar2;
-        } catch (ClassCastException e2) {
-            fu3.e("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e2);
-            return null;
-        }
-    }
-
-    public Activity getActivity() {
-        Activity e = this.mLifecycleFragment.e();
-        f5f.h(e);
-        return e;
-    }
-
-    public abstract void onStop();
-
-    public void onDestroy() {
-    }
-
-    public void onResume() {
-    }
-
-    public void onStart() {
-    }
-
-    public void onCreate(Bundle bundle) {
-    }
-
-    public void onSaveInstanceState(Bundle bundle) {
-    }
-
-    public void onActivityResult(int i, int i2, Intent intent) {
-    }
-
-    public static x86 getFragment(Activity activity) {
-        return getFragment(new s86(activity));
-    }
-
-    public static x86 getFragment(ContextWrapper contextWrapper) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        return componentName;
     }
 }

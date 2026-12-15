@@ -1,32 +1,17 @@
 package defpackage;
+public final class x5e implements cz7 {
+    public static final x5e a = new Object();
 
-import java.util.Arrays;
-public final class x5e {
-    public final ajf a;
-    public final Boolean b;
-    public final bqf c;
-
-    public x5e(r0e r0eVar) {
-        this.a = (ajf) r0eVar.b;
-        this.b = (Boolean) r0eVar.c;
-        this.c = (bqf) r0eVar.d;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        if (!(obj instanceof x5e)) {
-            return false;
-        }
-        x5e x5eVar = (x5e) obj;
-        if (d4f.a(this.a, x5eVar.a) && d4f.a(this.b, x5eVar.b) && d4f.a(null, null) && d4f.a(this.c, x5eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

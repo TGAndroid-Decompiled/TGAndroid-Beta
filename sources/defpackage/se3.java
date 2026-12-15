@@ -1,36 +1,74 @@
 package defpackage;
 
-import java.math.BigInteger;
-public final class se3 implements q6a {
-    public final te3 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class se3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final te3 b;
+    public final ViewPropertyAnimator c;
+    public final View d;
+    public final ve3 e;
 
-    public se3(te3 te3Var) {
-        this.a = te3Var;
+    public se3(ve3 ve3Var, te3 te3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = ve3Var;
+        this.b = te3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
     @Override
-    public final boolean c() {
-        return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ve3 ve3Var = this.e;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        te3 te3Var = this.b;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                if (ve3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                bh9 bh9Var = te3Var.a;
+                ve3Var.O();
+                ve3Var.d(te3Var.a);
+                ve3Var.B.remove(te3Var.a);
+                ve3Var.G();
+                return;
+            default:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                if (ve3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                bh9 bh9Var2 = te3Var.b;
+                ve3Var.O();
+                ve3Var.d(te3Var.b);
+                ve3Var.B.remove(te3Var.b);
+                ve3Var.G();
+                return;
+        }
     }
 
     @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final p6a f(long j) {
-        te3 te3Var = this.a;
-        long j2 = te3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((te3Var.d.i * j) / 1000000);
-        long j3 = te3Var.c;
-        s6a s6aVar = new s6a(j, nkc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(te3Var.f)).longValue() + j2) - 30000, te3Var.b, j3 - 1));
-        return new p6a(s6aVar, s6aVar);
-    }
-
-    @Override
-    public final long h() {
-        te3 te3Var = this.a;
-        return (te3Var.f * 1000000) / te3Var.d.i;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                bh9 bh9Var = this.b.a;
+                return;
+            default:
+                bh9 bh9Var2 = this.b.b;
+                return;
+        }
     }
 }

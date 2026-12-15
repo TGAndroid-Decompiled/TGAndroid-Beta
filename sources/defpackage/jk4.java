@@ -1,14 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public interface jk4 {
-    void H(ca7 ca7Var);
+import android.content.Context;
+public final class jk4 extends oo4 {
+    public final byte V;
+    public final Object W;
 
-    boolean U();
+    public jk4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.V = b;
+        this.W = obj;
+    }
 
-    boolean e(ck4 ck4Var);
-
-    void j();
-
-    void r(ca7 ca7Var, View view, int i);
+    @Override
+    public final int getColumnsCount() {
+        byte b = this.V;
+        Object obj = this.W;
+        switch (b) {
+            case 0:
+                return ((wk4) obj).s;
+            default:
+                return ((uk4) obj).d.s;
+        }
+    }
 }

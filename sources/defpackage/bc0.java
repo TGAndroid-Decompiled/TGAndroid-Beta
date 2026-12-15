@@ -1,66 +1,90 @@
 package defpackage;
-
-import android.util.Base64;
-import java.util.Arrays;
 public final class bc0 {
     public final String a;
-    public final byte[] b;
-    public final ju8 c;
+    public final long b;
+    public final int c;
 
-    public bc0(String str, byte[] bArr, ju8 ju8Var) {
+    public bc0(String str, long j, int i) {
         this.a = str;
-        this.b = bArr;
-        this.c = ju8Var;
-    }
-
-    public static x27 a() {
-        x27 x27Var = new x27((byte) 8);
-        x27Var.d = ju8.a;
-        return x27Var;
-    }
-
-    public final bc0 b(ju8 ju8Var) {
-        x27 a = a();
-        a.m0(this.a);
-        if (ju8Var != null) {
-            a.d = ju8Var;
-            a.c = this.b;
-            return a.u();
-        }
-        t8d.i("Null priority");
-        return null;
+        this.b = j;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof bc0) {
-            bc0 bc0Var = (bc0) obj;
-            if (this.a.equals(bc0Var.a) && Arrays.equals(this.b, bc0Var.b) && this.c.equals(bc0Var.c)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof bc0) {
+                bc0 bc0Var = (bc0) obj;
+                String str = bc0Var.a;
+                String str2 = this.a;
+                if (str2 == null) {
+                    if (str != null) {
+                        return false;
+                    }
+                } else if (!str2.equals(str)) {
+                    return false;
+                }
+                if (this.b == bc0Var.b) {
+                    int i = bc0Var.c;
+                    int i2 = this.c;
+                    if (i2 == 0) {
+                        if (i == 0) {
+                            return true;
+                        }
+                        return false;
+                    } else if (zs8.c(i2, i)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        long j = this.b;
+        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i3 = this.c;
+        if (i3 != 0) {
+            i = zs8.F(i3);
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        String encodeToString;
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            encodeToString = "";
-        } else {
-            encodeToString = Base64.encodeToString(bArr, 2);
-        }
-        StringBuilder sb = new StringBuilder("TransportContext(");
+        String str;
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
         sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.c);
-        sb.append(", ");
-        return j10.k(sb, encodeToString, ")");
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", responseCode=");
+        int i = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    str = "null";
+                } else {
+                    str = "AUTH_ERROR";
+                }
+            } else {
+                str = "BAD_CONFIG";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append("}");
+        return sb.toString();
     }
 }

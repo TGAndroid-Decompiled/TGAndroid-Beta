@@ -1,15 +1,17 @@
 package defpackage;
+public final class e1e implements cz7 {
+    public static final e1e a = new Object();
 
-import dalvik.system.PathClassLoader;
-public final class e1e extends PathClassLoader {
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return super.loadClass(str, z);
+        throw new ClassCastException();
     }
 }

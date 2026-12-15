@@ -1,35 +1,43 @@
 package defpackage;
+public final class yk7 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-import j$.util.Objects;
-public final class yk7 {
-    public long a;
-    public long b;
-
-    public static yk7 a(long j, long j2) {
-        ?? obj = new Object();
-        obj.a = j;
-        obj.b = j2;
-        return obj;
+    public yk7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((wl7) obj).E1(i4, i3, i2, i);
+                return;
+            default:
+                ywb ywbVar = (ywb) obj;
+                ywbVar.J = null;
+                ywbVar.h = i4;
+                ywbVar.n = i3;
+                ywbVar.e = i2;
+                ywbVar.f = i;
+                ywbVar.g();
+                ywbVar.requestLayout();
+                return;
         }
-        if (obj != null && yk7.class == obj.getClass()) {
-            yk7 yk7Var = (yk7) obj;
-            if (this.a == yk7Var.a && this.b == yk7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

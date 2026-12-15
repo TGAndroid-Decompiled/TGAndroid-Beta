@@ -1,59 +1,35 @@
 package defpackage;
+public final class i3d implements qmc {
+    public final byte a;
+    public final n3d b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class i3d extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
-
-    public i3d(int i, boolean z) {
-        this.b = z;
-        this.c = i;
+    public i3d(n3d n3dVar, byte b) {
+        this.a = b;
+        this.b = n3dVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+    public final void a(Object obj) {
+        byte b = this.a;
+        n3d n3dVar = this.b;
+        switch (b) {
+            case 0:
+                n3dVar.i0((qmc) obj);
+                return;
+            case 1:
+                String str = (String) obj;
+                if (str != null) {
+                    m41.b0(n3dVar).f0(str, false);
+                    return;
+                }
+                e41 I = m41.b0(n3dVar).I(2131623990, fi6.M0(2131742741, null), fi6.M0(2131742739, null));
+                I.j = 5000;
+                I.j();
+                n3dVar.a.h3.O(true);
+                return;
+            default:
+                n3dVar.f0((Boolean) obj);
+                return;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return am.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return am.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

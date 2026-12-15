@@ -1,22 +1,37 @@
 package defpackage;
-public final class sta {
-    public static final sta a;
-    public static final sta b;
-    public static final sta[] c;
 
-    static {
-        ?? r0 = new Enum("GLASS", 0);
-        a = r0;
-        ?? r1 = new Enum("ACCENT", 1);
-        b = r1;
-        c = new sta[]{r0, r1};
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
+public final class sta implements Callable {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+
+    public sta(bn7 bn7Var, qw5 qw5Var) {
+        this.b = bn7Var;
+        this.c = qw5Var;
     }
 
-    public static sta valueOf(String str) {
-        return (sta) Enum.valueOf(sta.class, str);
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (uta) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = pef.a;
+                ohf.M3();
+                int i2 = khf.a;
+                ohf.M3();
+                int i3 = pef.a;
+                return ((bn7) obj2).b.h((qw5) obj);
+        }
     }
 
-    public static sta[] values() {
-        return (sta[]) c.clone();
+    public sta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

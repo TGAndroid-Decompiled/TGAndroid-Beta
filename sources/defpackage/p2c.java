@@ -1,17 +1,27 @@
 package defpackage;
-public enum p2c extends a5c {
-    public p2c() {
-        super("RawtextLessthanSign", 13);
+public class p2c {
+    public final String c;
+    public int d;
+    public final q2c e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
+
+    public p2c(q2c q2cVar, String str) {
+        this.e = q2cVar;
+        this.c = str;
+        q2cVar.a++;
     }
 
-    @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        if (rl1Var.m('/')) {
-            k2cVar.e();
-            k2cVar.a(a5c.E);
-            return;
+    public String toString() {
+        String p;
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        if (this.b < 0) {
+            p = "not done";
+        } else {
+            p = a37.p(new StringBuilder(), this.b - this.a, "ms");
         }
-        k2cVar.f('<');
-        k2cVar.c = a5c.e;
+        sb.append(p);
+        return sb.toString();
     }
 }

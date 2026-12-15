@@ -1,17 +1,20 @@
 package defpackage;
-public final class dcf implements fy7 {
-    public static final dcf a = new Object();
+public interface dcf {
+    boolean a(Object obj);
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, cqd cqdVar);
+
+    void d(t2f t2fVar, t2f t2fVar2);
+
+    void e(Object obj, mid midVar);
+
+    boolean f(t2f t2fVar, t2f t2fVar2);
+
+    int g(t2f t2fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

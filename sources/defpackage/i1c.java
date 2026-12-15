@@ -1,9 +1,13 @@
 package defpackage;
+public final class i1c implements iq4 {
+    public final Throwable a;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-public interface i1c {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+    public i1c(Throwable th) {
+        this.a = th;
+    }
 
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+    @Override
+    public final Object c(Object obj, qz2 qz2Var) {
+        throw this.a;
+    }
 }

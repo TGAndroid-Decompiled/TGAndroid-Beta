@@ -1,50 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class gb8 extends czb {
-    public final byte I = 1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
+public final class gb8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final p c;
 
-    public gb8(Context context, iq5 iq5Var, int i) {
-        super(context, iq5Var, i);
-    }
-
-    public final void b(Canvas canvas) {
-        super.draw(canvas);
+    public gb8(p pVar, boolean z, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = z;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.I) {
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
             case 0:
-                if (canvas.isHardwareAccelerated()) {
-                    super.draw(canvas);
-                    return;
-                } else {
-                    gqc.a(canvas, this, new vn7(this, (byte) 10));
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
                     return;
                 }
+                return;
             default:
-                super.draw(canvas);
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.I) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        return;
+                    }
                 }
-                return super.onInterceptTouchEvent(motionEvent);
+                return;
             default:
-                return super.onInterceptTouchEvent(motionEvent);
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.V.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    public gb8(Context context, iq5 iq5Var, int i, long j, ewb ewbVar) {
-        super(context, iq5Var, i, j, ewbVar);
     }
 }

@@ -17,14 +17,14 @@ public final class fs0 implements View.OnClickListener {
         ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                zna znaVar = ps0Var.a0;
-                zdb zdbVar = ps0Var.a;
-                if (zdbVar == null) {
+                hpa hpaVar = ps0Var.a0;
+                lfb lfbVar = ps0Var.a;
+                if (lfbVar == null) {
                     str = "";
                 } else {
-                    str = zdbVar.E;
+                    str = lfbVar.E;
                 }
-                znaVar.a(str);
+                hpaVar.a(str);
                 return;
             default:
                 ps0Var.a0.b(ps0Var.a.E);

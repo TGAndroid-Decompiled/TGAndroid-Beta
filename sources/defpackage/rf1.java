@@ -1,170 +1,164 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class rf1 extends e {
-    public n51 a;
-    public jw3 b;
-    public tta c;
-    public c6a d;
-    public ewb e;
-    public int f;
+import java.util.ArrayDeque;
+public abstract class rf1 implements dob {
+    public final ArrayDeque a = new ArrayDeque();
+    public final ArrayDeque b;
+    public final ArrayDeque c;
+    public pf1 d;
+    public long e;
+    public long f;
+    public long g;
 
-    public final void a0() {
-        String str;
-        if (TextUtils.isEmpty(this.a.getText())) {
-            gy0.APP_ERROR.a();
-            n51 n51Var = this.a;
-            int i = -this.f;
-            this.f = i;
-            am.D3(i, n51Var, null);
-            return;
+    public rf1() {
+        for (int i = 0; i < 10; i++) {
+            this.a.add(new iob());
         }
-        TLRPC.User f = djc.h(this.currentAccount).f();
-        if (f != null && this.b.getText() != null && this.a.getText() != null) {
-            String charSequence = this.a.getText().toString();
-            String charSequence2 = this.b.getText().toString();
-            String str2 = f.first_name;
-            if (str2 == null || !str2.equals(charSequence) || (str = f.last_name) == null || !str.equals(charSequence2)) {
-                TL_account.updateProfile updateprofile = new TL_account.updateProfile();
-                updateprofile.flags = 3;
-                updateprofile.first_name = charSequence;
-                f.first_name = charSequence;
-                updateprofile.last_name = charSequence2;
-                f.last_name = charSequence2;
-                TLRPC.User X1 = li7.s1(this.currentAccount).X1(Long.valueOf(djc.h(this.currentAccount).e()));
-                if (X1 != null) {
-                    X1.first_name = updateprofile.first_name;
-                    X1.last_name = updateprofile.last_name;
+        this.b = new ArrayDeque();
+        for (int i2 = 0; i2 < 2; i2++) {
+            ArrayDeque arrayDeque = this.b;
+            ff1 ff1Var = new ff1(this, (byte) 1);
+            ?? obj = new Object();
+            obj.c = ff1Var;
+            arrayDeque.add(obj);
+        }
+        this.c = new ArrayDeque();
+        this.g = -9223372036854775807L;
+    }
+
+    @Override
+    public final void a(long j) {
+        this.g = j;
+    }
+
+    @Override
+    public final void b(long j) {
+        this.e = j;
+    }
+
+    @Override
+    public final Object d() {
+        boolean z;
+        if (this.d == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7f.p(z);
+        ArrayDeque arrayDeque = this.a;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        pf1 pf1Var = (pf1) arrayDeque.pollFirst();
+        this.d = pf1Var;
+        return pf1Var;
+    }
+
+    @Override
+    public final void e(Object obj) {
+        boolean z;
+        iob iobVar = (iob) obj;
+        if (iobVar == this.d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7f.f(z);
+        pf1 pf1Var = (pf1) iobVar;
+        if (!pf1Var.isEndOfStream()) {
+            long j = pf1Var.e;
+            if (j != Long.MIN_VALUE) {
+                long j2 = this.g;
+                if (j2 != -9223372036854775807L && j < j2) {
+                    pf1Var.clear();
+                    this.a.add(pf1Var);
+                    this.d = null;
                 }
-                djc.h(this.currentAccount).u(true);
-                ru7.f(this.currentAccount).k(ru7.l0, new Object[0]);
-                ru7.f(this.currentAccount).k(2, 1);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateprofile, new vg2((byte) 0));
             }
         }
-        finishFragment();
+        long j3 = this.f;
+        this.f = 1 + j3;
+        pf1Var.s = j3;
+        this.c.add(pf1Var);
+        this.d = null;
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(jwb.a7));
-        hashSet.add(Integer.valueOf(jwb.d6));
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.H6));
-    }
+    public abstract pv2 f();
 
     @Override
-    public final View createView(Context context) {
-        n51 n51Var;
-        ewb ewbVar = this.e;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(jh6.M0(2131751223, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 19));
-        this.c = this.simpleActionBar.C(1, jh6.M0(2131751313, null), null, null);
-        TLRPC.User X1 = li7.s1(this.currentAccount).X1(Long.valueOf(djc.h(this.currentAccount).e()));
-        if (X1 == null) {
-            X1 = djc.h(this.currentAccount).f();
+    public void flush() {
+        ArrayDeque arrayDeque;
+        this.f = 0L;
+        this.e = 0L;
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            boolean isEmpty = arrayDeque2.isEmpty();
+            arrayDeque = this.a;
+            if (isEmpty) {
+                break;
+            }
+            pf1 pf1Var = (pf1) arrayDeque2.poll();
+            String str = gmc.a;
+            pf1Var.clear();
+            arrayDeque.add(pf1Var);
         }
-        TLRPC.User user = X1;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        u1 u1Var = new u1(context, (byte) 9);
-        u1Var.setOrientation(1);
-        c6a c6aVar = new c6a(context, u1Var, ewbVar, false);
-        this.d = c6aVar;
-        c6aVar.setFillViewport(true);
-        this.d.setVerticalScrollBarEnabled(false);
-        hxb.h(jwb.a7, ewbVar, this.d);
-        this.d.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.d, b1f.c(-1.0f, -1));
-        n51 n51Var2 = new n51(this, context, jh6.M0(2131750648, null), ewbVar);
-        this.a = n51Var2;
-        int i = jwb.d6;
-        hxb.h(i, ewbVar, n51Var2);
-        this.a.setDivider(true);
-        this.a.d.setInputType(49153);
-        this.a.d.setImeOptions(5);
-        this.a.d.setOnEditorActionListener(new t6(this, (byte) 3));
-        u1Var.addView(this.a, b1f.o(-1, -2));
-        jw3 jw3Var = new jw3(context, jh6.M0(2131748759, null), false, false, -1, this.e);
-        this.b = jw3Var;
-        hxb.h(i, ewbVar, jw3Var);
-        this.b.d.setInputType(49153);
-        this.b.d(new qf1(this, (byte) 1));
-        u1Var.addView(this.b, b1f.o(-1, -2));
-        if (user != null) {
-            this.a.setText(user.first_name);
-            iw3 iw3Var = this.a.d;
-            iw3Var.setSelection(iw3Var.length());
-            this.b.setText(user.last_name);
-        }
-        tta ttaVar = this.c;
-        if (ttaVar != null && (n51Var = this.a) != null) {
-            ttaVar.a(!TextUtils.isEmpty(n51Var.getText()), false);
-        }
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ewb getResourceProvider() {
-        return this.e;
-    }
-
-    @Override
-    public final c6a getScrollViewForSimpleGlass() {
-        return this.d;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final kbd onInsetsInternal(View view, kbd kbdVar) {
-        kbd onInsetsInternal = super.onInsetsInternal(view, kbdVar);
-        int i = kbdVar.a.f(8).d;
-        c6a c6aVar = this.d;
-        if (c6aVar != null && i > this.mSystemInsets.d) {
-            c6aVar.setPadding(c6aVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
-        }
-        return onInsetsInternal;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        if (!li7.e1().getBoolean("view_animations", true)) {
-            this.a.d.requestFocus();
-            am.H3(this.a.d);
+        pf1 pf1Var2 = this.d;
+        if (pf1Var2 != null) {
+            pf1Var2.clear();
+            arrayDeque.add(pf1Var2);
+            this.d = null;
         }
     }
 
+    public abstract void g(pf1 pf1Var);
+
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (z) {
-            am.g3(new qf1(this, (byte) 0), 100L);
+    public job c() {
+        ArrayDeque arrayDeque = this.b;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            if (!arrayDeque2.isEmpty()) {
+                String str = gmc.a;
+                if (((pf1) arrayDeque2.peek()).e <= this.e) {
+                    pf1 pf1Var = (pf1) arrayDeque2.poll();
+                    boolean isEndOfStream = pf1Var.isEndOfStream();
+                    ArrayDeque arrayDeque3 = this.a;
+                    if (isEndOfStream) {
+                        job jobVar = (job) arrayDeque.pollFirst();
+                        jobVar.addFlag(4);
+                        pf1Var.clear();
+                        arrayDeque3.add(pf1Var);
+                        return jobVar;
+                    }
+                    g(pf1Var);
+                    if (i()) {
+                        pv2 f = f();
+                        job jobVar2 = (job) arrayDeque.pollFirst();
+                        long j = pf1Var.e;
+                        jobVar2.timeUs = j;
+                        jobVar2.a = f;
+                        jobVar2.b = j;
+                        pf1Var.clear();
+                        arrayDeque3.add(pf1Var);
+                        return jobVar2;
+                    }
+                    pf1Var.clear();
+                    arrayDeque3.add(pf1Var);
+                } else {
+                    return null;
+                }
+            } else {
+                return null;
+            }
         }
     }
 
+    public abstract boolean i();
+
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void release() {
     }
 }

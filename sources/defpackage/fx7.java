@@ -1,45 +1,22 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
-public final class fx7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class fx7 implements Runnable {
+    public final byte a;
+    public final mx7 b;
+    public final LongSparseIntArray c;
+    public final ArrayList d;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            String str = document.file_name_fixed;
-            String B = gf4.B(document);
-            if (B != null) {
-                String lowerCase = B.toLowerCase();
-                if (!str.endsWith(lowerCase)) {
-                    str = ah4.y(str, ".", lowerCase);
-                }
-                File file = new File(am.E0(), str);
-                if (!file.exists()) {
-                    try {
-                        gf4.H(i);
-                        am.E(gf4.K(this.e), file);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                return Uri.fromFile(file);
-            }
-            return null;
-        }
-        return null;
+    public fx7(mx7 mx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = mx7Var;
+        this.c = longSparseIntArray;
+        this.d = arrayList;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fx7.run():void");
     }
 }

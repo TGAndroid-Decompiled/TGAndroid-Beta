@@ -1,59 +1,57 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class zja extends LinearLayout {
-    public TextView a;
-    public hc6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
+public final class zja implements yb1 {
+    public TLObject a = null;
+    public TLRPC.TL_error b = null;
+    public final SessionsActivity c;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public zja(SessionsActivity sessionsActivity) {
+        this.c = sessionsActivity;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        hc6 hc6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i == 0) {
-            textView2.setText(jh6.a0(null, null, 2131752115, gwb.k(new StringBuilder("+"), li7.s1(i2).X1(Long.valueOf(djc.h(i2).n)).phone, qe8.g())));
-            String M0 = jh6.M0(2131752114, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-            int indexOf = M0.indexOf("**");
-            int lastIndexOf = M0.lastIndexOf("**");
-            if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-                spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-                try {
-                    spannableStringBuilder.setSpan(new kgc(jh6.M0(2131752113, null), (bvb) null), indexOf, lastIndexOf - 2, 33);
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                }
+    @Override
+    public final void I(String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.TL_authorization) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
+            boolean z = tL_authorization.password_pending;
+            SessionsActivity sessionsActivity = this.c;
+            if (z) {
+                sessionsActivity.e.add(0, tL_authorization);
+                sessionsActivity.V = 4;
+                sessionsActivity.q0(false);
+            } else {
+                sessionsActivity.d.add(0, tL_authorization);
             }
-            hc6Var.setText(spannableStringBuilder);
-            textView.setText(jh6.M0(2131752111, null));
-            textView3.setVisibility(0);
-            textView3.setText(jh6.M0(2131752112, null));
-        } else if (i == 1) {
-            textView2.setText(jh6.M0(2131742280, null));
-            hc6Var.setText(jh6.M0(2131742279, null));
-            textView.setText(jh6.M0(2131742277, null));
-            textView3.setVisibility(0);
-            textView3.setText(jh6.M0(2131742278, null));
-        } else if (i == 2) {
-            textView2.setText(jh6.M0(2131749273, null));
-            hc6Var.setText(jh6.M0(2131749274, null));
-            textView.setText(jh6.M0(2131749275, null));
-            textView3.setVisibility(8);
+            sessionsActivity.s0();
+            sessionsActivity.a.f();
+            sessionsActivity.r.m(0L, this.a, 11);
+        } else if (this.b != null) {
+            bm.f3(new yja(this, (byte) 0));
         }
+    }
+
+    @Override
+    public final String c1() {
+        return null;
+    }
+
+    @Override
+    public final boolean h0(String str, rb1 rb1Var) {
+        this.a = null;
+        this.b = null;
+        bm.g3(new aq9(this, str, rb1Var, (byte) 22), 750L);
+        return true;
+    }
+
+    @Override
+    public final void P1(oo7 oo7Var) {
+    }
+
+    @Override
+    public final void onDismiss() {
     }
 }

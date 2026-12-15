@@ -1,51 +1,68 @@
 package defpackage;
 
 import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
-public final class jq3 implements Runnable {
-    public final byte a;
-    public final lq3 b;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+public final class jq3 implements kv7 {
+    public final String a;
+    public final long[] b;
+    public final kq3 c;
+    public final File[] d;
+    public final File e;
+    public final CountDownLatch f;
 
-    public jq3(lq3 lq3Var, byte b) {
-        this.a = b;
-        this.b = lq3Var;
+    public jq3(String str, long[] jArr, kq3 kq3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
+        this.a = str;
+        this.b = jArr;
+        this.c = kq3Var;
+        this.d = fileArr;
+        this.e = file;
+        this.f = countDownLatch;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                lq3 lq3Var = this.b;
-                if (!lq3Var.i && !lq3Var.h) {
-                    lq3Var.f.postDelayed(this, 700L);
-                    if (!lq3Var.v && DictationLid.c != 0) {
-                        int c = lq3Var.l.c();
-                        if (c - lq3Var.y >= 16000) {
-                            lq3Var.y = c;
-                            lq3Var.v = true;
-                            byte[] b = lq3Var.l.b(0, c);
-                            DictationLid.a.execute(new fg3(b, new tx1(this, b, (byte) 15), (byte) 20));
-                            return;
-                        }
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        Object obj;
+        File file;
+        if (objArr.length != 0) {
+            Object obj2 = objArr[0];
+            String str = this.a;
+            if (str.equals(obj2)) {
+                this.b[0] = SystemClock.elapsedRealtime();
+                if (i == ov7.Z1) {
+                    kq3 kq3Var = this.c;
+                    if (kq3Var != null) {
+                        kq3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
                         return;
                     }
                     return;
                 }
-                return;
-            default:
-                lq3 lq3Var2 = this.b;
-                if (!lq3Var2.i) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - lq3Var2.K;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < lq3Var2.I) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                if (i == ov7.a2) {
+                    if (objArr.length > 1) {
+                        Object obj3 = objArr[1];
+                        if (obj3 instanceof File) {
+                            file = (File) obj3;
+                            this.d[0] = file;
+                        }
                     }
-                    lq3Var2.d.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    lq3Var2.f.postDelayed(this, 50L);
+                    file = this.e;
+                    this.d[0] = file;
+                } else if (i == ov7.b2) {
+                    StringBuilder p = zs8.p("Dictation: speech models: ", str, " download failed (");
+                    if (objArr.length > 1) {
+                        obj = objArr[1];
+                    } else {
+                        obj = "";
+                    }
+                    p.append(obj);
+                    p.append(")");
+                    zf4.b(p.toString());
+                    ij7.e1().edit().remove("speech_models_checked").apply();
+                } else {
                     return;
                 }
-                return;
+                this.f.countDown();
+            }
         }
     }
 }

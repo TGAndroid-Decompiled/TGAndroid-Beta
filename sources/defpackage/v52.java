@@ -2,20 +2,20 @@ package defpackage;
 
 import org.telegram.ui.ActionBar.a;
 public final class v52 {
-    public static final on i = new on("headerAlpha", (byte) 9);
+    public static final pn i = new pn("headerAlpha", (byte) 9);
     public final a a;
-    public final qta b;
-    public final ou9 c;
+    public final yua b;
+    public final vv9 c;
     public float d;
     public float e;
     public boolean f;
     public boolean g = true;
     public boolean h = true;
 
-    public v52(a aVar, qta qtaVar, ou9 ou9Var) {
+    public v52(a aVar, yua yuaVar, vv9 vv9Var) {
         this.a = aVar;
-        this.b = qtaVar;
-        this.c = ou9Var;
+        this.b = yuaVar;
+        this.c = vv9Var;
         a();
     }
 
@@ -43,12 +43,12 @@ public final class v52 {
             i2 = 4;
         }
         aVar.setVisibility(i2);
-        qta qtaVar = this.b;
-        qtaVar.setAlpha(f2);
+        yua yuaVar = this.b;
+        yuaVar.setAlpha(f2);
         if (f2 > 0.0f) {
             i3 = 0;
         }
-        qtaVar.setVisibility(i3);
+        yuaVar.setVisibility(i3);
     }
 
     public final void b(float f) {
@@ -89,11 +89,11 @@ public final class v52 {
                 Object tag = v12Var.getTag();
                 p22 p22Var2 = b32Var.H1;
                 if (tag == null) {
-                    if (p22Var2 == null || p22Var2.X()) {
+                    if (p22Var2 == null || p22Var2.Y()) {
                         v12Var2.setAlpha(1.0f - f);
-                        v12Var2.setTranslationY(am.M(44.0f) * f);
+                        v12Var2.setTranslationY(bm.M(44.0f) * f);
                     }
-                    v12Var.setTranslationY(am.M(48.0f) * f);
+                    v12Var.setTranslationY(bm.M(48.0f) * f);
                 } else if (p22Var2 == null) {
                     if (i2 == 0) {
                         f3 = 1.0f;

@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class w6f {
-    public static final ul9 a(Throwable th) {
-        th.getClass();
-        return new ul9(th);
+public final class w6f implements cz7 {
+    public static final w6f a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
     }
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof ul9)) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        throw ((ul9) obj).a;
+        throw new ClassCastException();
     }
 }

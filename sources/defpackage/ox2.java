@@ -1,7 +1,31 @@
 package defpackage;
-public final class ox2 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
+
+import java.text.Collator;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class ox2 implements Comparator {
+    public final byte a;
+    public final Collator b;
+    public final Object c;
+
+    public ox2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Collator collator = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                by2 by2Var = (by2) obj3;
+                return collator.compare(klc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), klc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+            default:
+                ro6 ro6Var = (ro6) obj3;
+                return collator.compare(klc.k((TLRPC.User) ro6Var.f(((TLRPC.TL_contact) obj).user_id), true), klc.k((TLRPC.User) ro6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+        }
+    }
 }

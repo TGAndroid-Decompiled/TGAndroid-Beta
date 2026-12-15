@@ -1,16 +1,9 @@
 package defpackage;
+public final class lc1 extends js2 {
+    public static final long c = cy.a.objectFieldOffset(lc1.class.getDeclaredField("_resumed$volatile"));
+    private volatile int _resumed$volatile;
 
-import android.animation.TimeInterpolator;
-public final class lc1 implements TimeInterpolator {
-    public final byte a;
-
-    @Override
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
-            default:
-                return f;
-        }
+    public lc1(defpackage.jc1 r3, java.lang.Throwable r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc1.<init>(jc1, java.lang.Throwable, boolean):void");
     }
 }

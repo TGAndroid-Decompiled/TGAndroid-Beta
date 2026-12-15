@@ -1,51 +1,57 @@
 package defpackage;
-
-import java.util.List;
-public final class g47 implements s47, t47 {
+public final class g47 implements q47 {
     public final byte a;
-    public final y47 b;
+    public final r47 b;
     public final int c;
 
-    public g47(y47 y47Var, int i, byte b) {
+    public g47(r47 r47Var, int i, byte b) {
         this.a = b;
-        this.b = y47Var;
+        this.b = r47Var;
         this.c = i;
     }
 
     @Override
-    public final void b(fo8 fo8Var, d27 d27Var, List list) {
+    public final void a(x27 x27Var) {
         byte b = this.a;
-        int i = this.c;
-        y47 y47Var = this.b;
-        switch (b) {
-            case 1:
-                fo8Var.Z(y47Var.f(d27Var, fo8Var, i), list);
-                return;
-            case 2:
-                if (list.size() == 1) {
-                    fo8Var.A0(y47Var.f(d27Var, fo8Var, i), (my6) list.get(0));
-                    return;
-                } else {
-                    fo8Var.r0(list, y47Var.f(d27Var, fo8Var, i), y47Var.f(d27Var, fo8Var, i + 1));
-                    return;
-                }
-            default:
-                fo8Var.Z(y47Var.f(d27Var, fo8Var, i), list);
-                return;
-        }
-    }
-
-    @Override
-    public final void f(fo8 fo8Var, d27 d27Var) {
-        byte b = this.a;
-        int i = this.c;
-        y47 y47Var = this.b;
+        int i = 0;
+        r0 = false;
+        boolean z = false;
+        i = 0;
+        i = 0;
+        int i2 = this.c;
+        r47 r47Var = this.b;
         switch (b) {
             case 0:
-                fo8Var.W(y47Var.f(d27Var, fo8Var, i));
+                a47 a47Var = r47Var.j;
+                a47Var.t();
+                fp8 fp8Var = a47Var.t;
+                int i3 = a96.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2 && i2 != 3) {
+                            zpd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
+                        } else {
+                            i = 2;
+                        }
+                    } else {
+                        i = 1;
+                    }
+                }
+                fp8Var.n0(i);
                 return;
             default:
-                fo8Var.O(y47Var.f(d27Var, fo8Var, i));
+                a47 a47Var2 = r47Var.j;
+                a47Var2.t();
+                fp8 fp8Var2 = a47Var2.t;
+                int i4 = a96.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1 && i2 != 2) {
+                        ei6.j(ms9.j(i2, "Unrecognized ShuffleMode: "));
+                        return;
+                    }
+                    z = true;
+                }
+                fp8Var2.v(z);
                 return;
         }
     }

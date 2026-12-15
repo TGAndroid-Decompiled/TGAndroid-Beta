@@ -1,25 +1,12 @@
 package defpackage;
-public final class xa1 implements Runnable {
-    public final byte a;
-    public final za1 b;
+public final class xa1 {
+    public final zm8 a;
+    public final byte b;
+    public final byte c;
 
-    public xa1(za1 za1Var, byte b) {
-        this.a = b;
-        this.b = za1Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        za1 za1Var = this.b;
-        switch (b) {
-            case 0:
-                za1Var.x = false;
-                za1Var.c();
-                return;
-            default:
-                za1Var.a.setVisibility(4);
-                return;
-        }
+    public xa1(zm8 zm8Var, int i, int i2) {
+        this.a = zm8Var;
+        this.b = i;
+        this.c = i2;
     }
 }

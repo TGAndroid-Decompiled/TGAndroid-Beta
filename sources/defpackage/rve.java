@@ -1,17 +1,5 @@
 package defpackage;
-public final class rve implements fy7 {
-    public static final rve a = new Object();
-
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class rve {
+    public static final rve b = new rve();
+    public final dud a = new dud(new Object());
 }

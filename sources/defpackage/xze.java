@@ -1,17 +1,25 @@
 package defpackage;
-public final class xze implements fy7 {
-    public static final xze a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class xze {
+    public static volatile xze a;
+    public static volatile xze b;
+    public static final xze c;
 
     static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (xze.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

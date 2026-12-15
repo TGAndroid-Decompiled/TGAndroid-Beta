@@ -2,24 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class tt0 extends ca7 {
-    public TL_iv.RichMessage u3;
-    public final boolean v3;
-    public final TLRPC.BotInlineResult w3;
+public final class tt0 extends xa7 {
+    public TL_iv.RichMessage v3;
+    public final boolean w3;
+    public final TLRPC.BotInlineResult x3;
 
     public tt0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
         super(i, tL_message, true, true);
-        this.v3 = z;
-        this.w3 = botInlineResult;
+        this.w3 = z;
+        this.x3 = botInlineResult;
     }
 
     @Override
     public final TL_iv.RichMessage E0() {
-        if (this.v3) {
-            TL_iv.RichMessage richMessage = this.u3;
+        if (this.w3) {
+            TL_iv.RichMessage richMessage = this.v3;
             if (richMessage == null) {
-                TL_iv.RichMessage n = j9d.n(j9d.w(this.K1, this.w3));
-                this.u3 = n;
+                TL_iv.RichMessage n = ebd.n(ebd.w(this.K1, this.x3));
+                this.v3 = n;
                 return n;
             }
             return richMessage;
@@ -28,12 +28,12 @@ public final class tt0 extends ca7 {
     }
 
     @Override
-    public final boolean O3() {
+    public final boolean P3() {
         return false;
     }
 
     @Override
-    public final boolean P3() {
+    public final boolean Q3() {
         return false;
     }
 }

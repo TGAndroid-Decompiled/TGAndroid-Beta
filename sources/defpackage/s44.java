@@ -1,70 +1,115 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class s44 implements Runnable {
-    public String a;
-    public int b;
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList(0);
-    public final ArrayList s = new ArrayList(0);
-    public final LongSparseArray w = new LongSparseArray(0);
-    public final t44 x;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class s44 extends ma4 {
+    public final ewa X;
+    public final m54 Y;
 
-    public s44(t44 t44Var) {
-        this.x = t44Var;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        String str;
-        String[] G0 = am.G0();
-        if (G0.length == 0) {
-            str = "";
-        } else {
-            str = G0[0];
-        }
-        rx6.d0(this.x.R.d1).c2(false, str, this.a, new u62(this, z, runnable, (byte) 1), z);
+    public s44(m54 m54Var) {
+        super(100, true);
+        this.Y = m54Var;
+        this.X = new Object();
+        this.O = new is1(this, (byte) 5);
     }
 
     @Override
-    public final void run() {
-        t44 t44Var = this.x;
-        y44 y44Var = t44Var.R;
-        if (TextUtils.isEmpty(t44Var.O)) {
-            df9 adapter = y44Var.E0.getAdapter();
-            q44 q44Var = y44Var.z0;
-            if (adapter != q44Var) {
-                y44Var.E0.setAdapter(q44Var);
+    public final ewa B1(int i) {
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.Document document;
+        m54 m54Var = this.Y;
+        r44 r44Var = m54Var.k0;
+        fg9 adapter = m54Var.i0.getAdapter();
+        r44 r44Var2 = m54Var.o0;
+        TLRPC.Document document2 = null;
+        r4 = null;
+        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
+        if (adapter == r44Var2) {
+            int i2 = r44Var2.I;
+            if (i > i2) {
+                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) r44Var2.y.get((i - i2) - 1);
+                document = botInlineResult.document;
+                if (document != null) {
+                    arrayList2 = document.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument = botInlineResult.content;
+                    if (webDocument != null) {
+                        arrayList2 = webDocument.attributes;
+                    } else {
+                        TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                        if (webDocument2 != null) {
+                            arrayList2 = webDocument2.attributes;
+                        }
+                    }
+                }
+                arrayList = arrayList2;
+                document2 = document;
+                return D1(document2, arrayList);
+            } else if (i == i2) {
+                return null;
+            } else {
+                document2 = (TLRPC.Document) m54Var.j1.get(i);
+                arrayList = document2.attributes;
+                return D1(document2, arrayList);
             }
-            t44Var.f();
-            return;
-        }
-        int i = t44Var.N + 1;
-        t44Var.N = i;
-        this.b = i;
-        this.a = t44Var.O;
-        t44Var.E = false;
-        this.c.clear();
-        this.d.clear();
-        this.e.clear();
-        this.f.clear();
-        this.h.clear();
-        this.r.clear();
-        this.s.clear();
-        this.w.clear();
-        y44Var.H0.d(true);
-        if ("premium".equalsIgnoreCase(this.a)) {
-            Utilities.B(new g24(this, (byte) 1), new r44(this, (byte) 1));
+        } else if (!r44Var.y.isEmpty()) {
+            TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) r44Var.y.get(i);
+            document = botInlineResult2.document;
+            if (document != null) {
+                arrayList2 = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument3 = botInlineResult2.content;
+                if (webDocument3 != null) {
+                    arrayList2 = webDocument3.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
+                    if (webDocument4 != null) {
+                        arrayList2 = webDocument4.attributes;
+                    }
+                }
+            }
+            arrayList = arrayList2;
+            document2 = document;
+            return D1(document2, arrayList);
         } else {
-            Utilities.B(new g24(this, (byte) 1), new r44(this, (byte) 2), new r44(this, (byte) 3), new r44(this, (byte) 4), new r44(this, (byte) 5), new r44(this, (byte) 6), new r44(this, (byte) 7));
+            arrayList = null;
+            return D1(document2, arrayList);
         }
+    }
+
+    public final ewa D1(TLRPC.Document document, List list) {
+        TLRPC.PhotoSize x;
+        int i;
+        int i2;
+        ewa ewaVar = this.X;
+        ewaVar.b = 100.0f;
+        ewaVar.a = 100.0f;
+        if (document != null && (x = uf4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
+            ewaVar.a = i;
+            ewaVar.b = i2;
+        }
+        if (list != null) {
+            for (int i3 = 0; i3 < list.size(); i3++) {
+                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    ewaVar.a = documentAttribute.w;
+                    ewaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return ewaVar;
+    }
+
+    @Override
+    public final int z() {
+        m54 m54Var = this.Y;
+        fg9 adapter = m54Var.i0.getAdapter();
+        r44 r44Var = m54Var.k0;
+        if (adapter == r44Var && r44Var.y.isEmpty()) {
+            return 0;
+        }
+        return A() - 1;
     }
 }

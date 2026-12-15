@@ -1,72 +1,18 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
 import java.util.List;
-public final class jn5 implements il7 {
-    public final String a;
-    public final String b;
-    public final List c;
+public final class jn5 extends kn5 {
+    public final String x;
+    public final wu5 y;
 
-    public jn5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
+    public jn5(String str, jn5 jn5Var, String str2, long j, int i, long j2, eu3 eu3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, jn5Var, j, i, j2, eu3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = wu5.q(list);
     }
 
-    @Override
-    public final sr4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jn5.class == obj.getClass()) {
-            jn5 jn5Var = (jn5) obj;
-            if (TextUtils.equals(this.a, jn5Var.a) && TextUtils.equals(this.b, jn5Var.b) && this.c.equals(jn5Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return this.c.hashCode() + ((i3 + i2) * 31);
-    }
-
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = j10.k(zr8.p(" [", str2, ", "), this.b, "]");
-        } else {
-            str = "";
-        }
-        return "HlsTrackMetadataEntry".concat(str);
-    }
-
-    @Override
-    public final void b(sy6 sy6Var) {
+    public jn5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, fi9.e);
+        uu5 uu5Var = wu5.b;
     }
 }

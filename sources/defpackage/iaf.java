@@ -1,107 +1,32 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 public abstract class iaf {
-    public static int[] a;
-
-    public static int a(ArrayList arrayList, pd pdVar) {
-        int size = arrayList.size();
-        ArrayList arrayList2 = (ArrayList) pdVar.c;
-        int size2 = arrayList2.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList2.get(i);
-            i++;
-            c5c c5cVar = (c5c) obj;
-            ?? obj2 = new Object();
-            obj2.a = c5cVar.a;
-            obj2.b = c5cVar.b;
-            obj2.c = c5cVar.c;
-            obj2.d = new int[c5cVar.d.length];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = c5cVar.d;
-                if (i2 < iArr.length) {
-                    obj2.d[i2] = iArr[i2] + size;
-                    i2++;
-                }
+    public static HashMap a(ne1 ne1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", kaf.e((String) ne1Var.a));
+        hashMap2.put("cvc", kaf.e((String) ne1Var.b));
+        hashMap2.put("exp_month", (Integer) ne1Var.m);
+        hashMap2.put("exp_year", (Integer) ne1Var.n);
+        hashMap2.put("name", kaf.e((String) ne1Var.c));
+        hashMap2.put("currency", kaf.e((String) ne1Var.l));
+        hashMap2.put("address_line1", kaf.e((String) ne1Var.d));
+        hashMap2.put("address_line2", kaf.e((String) ne1Var.e));
+        hashMap2.put("address_city", kaf.e((String) ne1Var.f));
+        hashMap2.put("address_zip", kaf.e((String) ne1Var.h));
+        hashMap2.put("address_state", kaf.e((String) ne1Var.g));
+        hashMap2.put("address_country", kaf.e((String) ne1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
             }
-            arrayList.add(obj2);
         }
-        return pdVar.b + size;
-    }
-
-    public static pd b(byte[] bArr) {
-        boolean z;
-        if (c(0, 4, bArr) == -1242653582) {
-            int i = bArr[4];
-            if ((i & 128) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int i2 = i & 7;
-            int i3 = bArr[5] & 255;
-            int c = c(6, i2, bArr);
-            int i4 = 6 + i2;
-            int c2 = c(i4, i2, bArr);
-            int i5 = i4 + i2 + i2 + i3;
-            if (c2 == 1) {
-                int c3 = c(i5, i2, bArr);
-                int i6 = i5 + i2;
-                if (z) {
-                    i6 += i3 * c;
-                }
-                pd pdVar = new pd((byte) 18, false);
-                pdVar.c = new ArrayList();
-                pdVar.b = c3;
-                for (int i7 = 0; i7 < c; i7++) {
-                    ?? obj = new Object();
-                    int i8 = i6 + 1;
-                    int i9 = bArr[i6];
-                    obj.a = i9 & 255;
-                    int i10 = i6 + 2;
-                    int i11 = bArr[i8] & 255;
-                    obj.b = i11;
-                    if ((i9 & 16) == 0) {
-                        int i12 = i9 & 7;
-                        int i13 = (i11 + 1) / 2;
-                        byte[] bArr2 = new byte[i13];
-                        obj.c = bArr2;
-                        System.arraycopy(bArr, i10, bArr2, 0, i13);
-                        i6 = i10 + i13;
-                        obj.d = new int[i12];
-                        for (int i14 = 0; i14 < i12; i14++) {
-                            obj.d[i14] = c(i6, i2, bArr);
-                            i6 += i2;
-                        }
-                        ((ArrayList) pdVar.c).add(obj);
-                    } else {
-                        ih6.i("Cells with cached hashes are not supported");
-                        return null;
-                    }
-                }
-                return pdVar;
-            }
-            ih6.i("Expected one root cell");
-            return null;
-        }
-        ih6.i("Unsupported BOC");
-        return null;
-    }
-
-    public static int c(int i, int i2, byte[] bArr) {
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 = (i3 << 8) | (bArr[i + i4] & 255);
-        }
-        return i3;
-    }
-
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= 0; i3--) {
-            byteArrayOutputStream.write((i >>> (i3 << 3)) & 255);
-        }
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

@@ -9,8 +9,8 @@ public final class uy0 extends DrawableWrapper {
     public final byte a = 0;
     public Object b;
 
-    public uy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, pg0 pg0Var) {
-        super(pg0Var);
+    public uy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, tv9 tv9Var) {
+        super(tv9Var);
         this.b = scrollSlidingTextTabStrip;
     }
 
@@ -32,7 +32,7 @@ public final class uy0 extends DrawableWrapper {
                     rect.set(0, 0, 0, 0);
                     return false;
                 }
-                rect.set(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
+                rect.set(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
                 return true;
             default:
                 return super.getPadding(rect);
@@ -48,7 +48,7 @@ public final class uy0 extends DrawableWrapper {
                     int height = rect.height();
                     int i = ScrollSlidingTextTabStrip.q0;
                     int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
-                    drawable.setBounds(am.M(4.0f) + rect.left, rect.top + d, rect.right - am.M(4.0f), rect.bottom - d);
+                    drawable.setBounds(bm.M(4.0f) + rect.left, rect.top + d, rect.right - bm.M(4.0f), rect.bottom - d);
                     return;
                 }
                 return;

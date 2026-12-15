@@ -1,24 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public abstract class cga extends ega {
-    public static List a(xfa xfaVar) {
-        xfaVar.getClass();
-        Iterator it = xfaVar.iterator();
-        if (!it.hasNext()) {
-            return h54.a;
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return tn2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cga implements RequestDelegate {
+    public final String a;
+    public final ega b;
+
+    public cga(ega egaVar, String str) {
+        this.b = egaVar;
+        this.a = str;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new ty9(this, this.a, (byte) 19));
     }
 }

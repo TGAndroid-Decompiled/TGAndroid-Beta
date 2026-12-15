@@ -1,49 +1,251 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class u67 implements Runnable {
-    public final TLRPC.Chat a;
-    public final String b;
-    public final long c;
-    public final ArrayList d;
-    public final vn6 e;
-    public final li7 f;
-    public final y67 h;
+public final class u67 extends FrameLayout {
+    public final ad0 a;
+    public final mf0 b;
+    public final sva c;
+    public final sva d;
+    public TLRPC.TL_chatInviteImporter e;
+    public boolean f;
 
-    public u67(y67 y67Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, vn6 vn6Var, li7 li7Var) {
-        this.h = y67Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = vn6Var;
-        this.f = li7Var;
+    public u67(Context context, final t67 t67Var, boolean z) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        int i6;
+        float f5;
+        float f6;
+        int i7;
+        int M;
+        this.a = new ad0((rxb) null);
+        mf0 mf0Var = new mf0(getContext());
+        this.b = mf0Var;
+        sva svaVar = new sva(getContext());
+        this.c = svaVar;
+        sva svaVar2 = new sva(getContext());
+        this.d = svaVar2;
+        mf0Var.setRoundRadius(bm.M(23.0f));
+        if (fi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(mf0Var, x2f.d(46, 46.0f, i, 12.0f, 8.0f, 12.0f, 0.0f));
+        if (fi6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        svaVar.setGravity(i2);
+        svaVar.setMaxLines(1);
+        xyb.W(svaVar, vxb.A6, null);
+        svaVar.setTextSize(17);
+        svaVar.setTypeface(bm.o());
+        boolean z2 = fi6.a0;
+        if (z2) {
+            f = 12.0f;
+        } else {
+            f = 74.0f;
+        }
+        if (z2) {
+            f2 = 74.0f;
+        } else {
+            f2 = 12.0f;
+        }
+        addView(svaVar, x2f.d(-1, -2.0f, 48, f, 12.0f, f2, 0.0f));
+        if (fi6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        svaVar2.setGravity(i3);
+        svaVar2.setMaxLines(1);
+        xyb.W(svaVar2, vxb.s6, null);
+        svaVar2.setTextSize(14);
+        boolean z3 = fi6.a0;
+        if (z3) {
+            f3 = 12.0f;
+        } else {
+            f3 = 74.0f;
+        }
+        if (z3) {
+            f4 = 74.0f;
+        } else {
+            f4 = 12.0f;
+        }
+        addView(svaVar2, x2f.d(-1, -2.0f, 48, f3, 36.0f, f4, 0.0f));
+        int M2 = bm.M(17.0f);
+        TextView textView = new TextView(getContext());
+        textView.setBackground(nxb.f(vxb.xi, 16.0f));
+        if (fi6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        textView.setGravity(i4 | 16);
+        textView.setMaxLines(1);
+        textView.setPadding(M2, 0, M2, 0);
+        if (z) {
+            i5 = 2131754371;
+        } else {
+            i5 = 2131754366;
+        }
+        textView.setText(fi6.M0(i5, null));
+        xyb.X(textView, vxb.Bi, null);
+        textView.setTextSize(14.0f);
+        textView.setTypeface(bm.o());
+        textView.setOnClickListener(new View.OnClickListener(this) {
+            public final u67 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r3;
+                t67 t67Var2 = t67Var;
+                u67 u67Var = this.b;
+                switch (b) {
+                    case 0:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = u67Var.e;
+                        if (tL_chatInviteImporter != null) {
+                            ((g77) t67Var2).d(tL_chatInviteImporter, true);
+                            return;
+                        }
+                        return;
+                    default:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = u67Var.e;
+                        if (tL_chatInviteImporter2 != null) {
+                            ((g77) t67Var2).d(tL_chatInviteImporter2, false);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        boolean z4 = fi6.a0;
+        if (z4) {
+            i6 = 5;
+            f5 = 0.0f;
+        } else {
+            i6 = 3;
+            f5 = 73.0f;
+        }
+        if (z4) {
+            f6 = 73.0f;
+        } else {
+            f6 = 0.0f;
+        }
+        addView(textView, x2f.d(-2, 32.0f, i6, f5, 62.0f, f6, 0.0f));
+        float measureText = textView.getPaint().measureText(textView.getText().toString()) + (M2 << 1);
+        TextView textView2 = new TextView(getContext());
+        int M3 = bm.M(16.0f);
+        textView2.setBackground(vxb.g0(M3, M3, M3, M3, 0, vxb.v0(null, vxb.c6, false), -16777216));
+        if (fi6.a0) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        textView2.setGravity(i7 | 16);
+        textView2.setMaxLines(1);
+        textView2.setPadding(M2, 0, M2, 0);
+        textView2.setText(fi6.M0(2131751328, null));
+        xyb.X(textView2, vxb.h6, null);
+        textView2.setTextSize(14.0f);
+        textView2.setTypeface(bm.o());
+        textView2.setOnClickListener(new View.OnClickListener(this) {
+            public final u67 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r3;
+                t67 t67Var2 = t67Var;
+                u67 u67Var = this.b;
+                switch (b) {
+                    case 0:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = u67Var.e;
+                        if (tL_chatInviteImporter != null) {
+                            ((g77) t67Var2).d(tL_chatInviteImporter, true);
+                            return;
+                        }
+                        return;
+                    default:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = u67Var.e;
+                        if (tL_chatInviteImporter2 != null) {
+                            ((g77) t67Var2).d(tL_chatInviteImporter2, false);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, bm.M(32.0f), fi6.a0 ? 5 : 3);
+        layoutParams.topMargin = bm.M(62.0f);
+        if (fi6.a0) {
+            M = 0;
+        } else {
+            M = (int) (bm.M(79.0f) + measureText);
+        }
+        layoutParams.leftMargin = M;
+        layoutParams.rightMargin = fi6.a0 ? (int) (measureText + bm.M(79.0f)) : 0;
+        addView(textView2, layoutParams);
+    }
+
+    public mf0 getAvatarImageView() {
+        return this.b;
+    }
+
+    public TLRPC.TL_chatInviteImporter getImporter() {
+        return this.e;
+    }
+
+    public String getStatus() {
+        return this.d.getText().toString();
     }
 
     @Override
-    public final void run() {
-        y67 y67Var = this.h;
-        if (y67Var.F != this) {
-            return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.f) {
+            if (fi6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(72.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fi6.a0) {
+                i = bm.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, vxb.h0);
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = li7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
-        }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = y67Var.j0 + 1;
-        y67Var.j0 = i2;
-        y67Var.k0 = ConnectionsManager.getInstance(y67Var.f).sendRequest(tL_channels_getParticipants, new nv0(this, i2, this.d, this.e, this.f, (byte) 8));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(107.0f), 1073741824));
     }
 }

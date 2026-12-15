@@ -1,63 +1,54 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class fi9 implements TextureView.SurfaceTextureListener {
-    public final cn0 a;
-    public final ji9 b;
+import j$.util.Objects;
+public final class fi9 extends wu5 {
+    public static final fi9 e = new fi9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public fi9(ji9 ji9Var, cn0 cn0Var) {
-        this.b = ji9Var;
-        this.a = cn0Var;
+    public fi9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            ji9 ji9Var = this.b;
-            if (ji9Var.d == null) {
-                hi9 hi9Var = new hi9(ji9Var, surfaceTexture, this.a);
-                ji9Var.d = hi9Var;
-                hi9Var.n = i;
-                hi9Var.r = i2;
-                ji9Var.i();
-                ji9Var.post(new ei9(this, (byte) 1));
-                x48 x48Var = ji9Var.c;
-                if (x48Var.v) {
-                    x48Var.f.f(new u48(x48Var, x48Var.w, (byte) 0));
-                    x48Var.w = null;
-                    x48Var.v = false;
-                }
-            }
-        }
+    public final Object get(int i) {
+        a7f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ji9 ji9Var = this.b;
-        if (ji9Var.d != null && !ji9Var.E) {
-            x48 x48Var = ji9Var.c;
-            x48Var.f.f(new m38(x48Var, new ei9(this, (byte) 2), (byte) 2));
-        }
-        return true;
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
     @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ji9 ji9Var = this.b;
-        hi9 hi9Var = ji9Var.d;
-        if (hi9Var == null) {
-            return;
-        }
-        hi9Var.n = i;
-        hi9Var.r = i2;
-        ji9Var.i();
-        hi9 hi9Var2 = ji9Var.d;
-        hi9Var2.postRunnable(hi9Var2.x);
-        ji9Var.d.postRunnable(new ei9(this, (byte) 0));
+    public final Object[] j() {
+        return this.c;
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

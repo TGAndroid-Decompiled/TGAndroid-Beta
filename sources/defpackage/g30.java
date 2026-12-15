@@ -24,37 +24,37 @@ public final class g30 extends j30 {
         Context context = this.F;
         switch (b) {
             case 0:
-                dr6 dr6Var = new dr6((Activity) context);
-                hxb.X(dr6Var, jwb.Dj, ((p30) callback).H0);
-                dr6Var.setTextSize(1, 17.0f);
-                dr6Var.setTypeface(am.o());
-                dr6Var.setEllipsize(TextUtils.TruncateAt.END);
-                dr6Var.setSingleLine(true);
-                return dr6Var;
+                xr6 xr6Var = new xr6((Activity) context);
+                xyb.X(xr6Var, vxb.xj, ((p30) callback).H0);
+                xr6Var.setTextSize(1, 17.0f);
+                xr6Var.setTypeface(bm.o());
+                xr6Var.setEllipsize(TextUtils.TruncateAt.END);
+                xr6Var.setSingleLine(true);
+                return xr6Var;
             case 1:
-                dr6 dr6Var2 = new dr6((Activity) context);
+                xr6 xr6Var2 = new xr6((Activity) context);
                 p30 p30Var = (p30) callback;
-                hxb.X(dr6Var2, jwb.Hj, p30Var.H0);
-                dr6Var2.setTextSize(1, 13.0f);
-                dr6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                dr6Var2.setSingleLine(true);
-                dr6Var2.setPadding(am.M(6.0f), 0, am.M(6.0f), am.M(1.0f));
-                int i = jwb.i6;
-                pg0 Y = jwb.Y(jwb.w0(i, p30Var.H0), am.M(4.0f), am.M(4.0f));
-                dxb M = hxb.M(i);
-                ewb ewbVar = p30Var.H0;
-                dr6Var2.setBackground(Y);
-                hxb.j(dr6Var2, Y, null, M, ewbVar);
-                dr6Var2.setOnClickListener(new t(this, dr6Var2, (byte) 21));
-                return dr6Var2;
+                xyb.X(xr6Var2, vxb.Bj, p30Var.H0);
+                xr6Var2.setTextSize(1, 13.0f);
+                xr6Var2.setEllipsize(TextUtils.TruncateAt.END);
+                xr6Var2.setSingleLine(true);
+                xr6Var2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), bm.M(1.0f));
+                int i = vxb.c6;
+                tv9 V = vxb.V(vxb.u0(i, p30Var.H0), bm.M(4.0f), bm.M(4.0f));
+                tyb M = xyb.M(i);
+                rxb rxbVar = p30Var.H0;
+                xr6Var2.setBackground(V);
+                xyb.j(xr6Var2, V, null, M, rxbVar);
+                xr6Var2.setOnClickListener(new t(this, xr6Var2, (byte) 21));
+                return xr6Var2;
             default:
-                dr6 dr6Var3 = new dr6(context);
-                hxb.X(dr6Var3, jwb.Hj, ((l6a) callback).O);
-                dr6Var3.setTextSize(1, 12.0f);
-                dr6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                dr6Var3.setSingleLine(true);
-                dr6Var3.setPadding(am.M(0.0f), 0, am.M(0.0f), am.M(0.0f));
-                return dr6Var3;
+                xr6 xr6Var3 = new xr6(context);
+                xyb.X(xr6Var3, vxb.Bj, ((p7a) callback).O);
+                xr6Var3.setTextSize(1, 12.0f);
+                xr6Var3.setEllipsize(TextUtils.TruncateAt.END);
+                xr6Var3.setSingleLine(true);
+                xr6Var3.setPadding(bm.M(0.0f), 0, bm.M(0.0f), bm.M(0.0f));
+                return xr6Var3;
         }
     }
 }

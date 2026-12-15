@@ -1,16 +1,28 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class erc {
-    public final ViewGroup a;
-    public final drc b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import android.view.View;
+public abstract class erc {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
+    }
 
-    public erc(ViewGroup viewGroup, drc drcVar) {
-        this.a = viewGroup;
-        this.b = drcVar;
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
+
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

@@ -1,36 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.ui.ProfileActivity;
-public final class i19 implements xkc {
-    public final byte a;
-    public final d29 b;
+public final class i19 extends TextView implements oxb {
+    public final ProfileActivity a;
 
-    public i19(d29 d29Var, byte b) {
-        this.a = b;
-        this.b = d29Var;
+    public i19(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.a = profileActivity;
+        updateColors();
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        d29 d29Var = this.b;
-        switch (b) {
-            case 0:
-                d29Var.f(true);
-                brc brcVar = d29Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                brcVar.f(i, d29Var.e.f(i) + 1);
-                e eVar = d29Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).v3(true);
-                }
-                d29Var.r();
-                return;
-            default:
-                d29Var.e.b(new i19(d29Var, (byte) 0), (String) obj);
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.A6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        setTextColor(vxb.u0(vxb.A6, this.a.O5));
     }
 }

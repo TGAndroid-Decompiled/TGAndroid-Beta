@@ -1,8 +1,13 @@
 package defpackage;
-public interface uec {
-    void a(int i, o58 o58Var);
 
-    void c(d1c d1cVar, na4 na4Var, tec tecVar);
-
-    void d();
+import java.util.ArrayList;
+public final class uec {
+    public ffb a;
+    public String e;
+    public int g;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

@@ -1,31 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-public final class fc6 extends kua {
-    public final ewb O0;
-    public final ec6 P0;
-    public ic6 Q0;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class fc6 extends EditText {
+    public final byte a;
 
-    public fc6(Context context, ewb ewbVar) {
+    public fc6(Context context, byte b) {
         super(context);
-        this.P0 = new ec6(this);
-        this.O0 = ewbVar;
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.P0.g(canvas)) {
-            invalidate();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fc6.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

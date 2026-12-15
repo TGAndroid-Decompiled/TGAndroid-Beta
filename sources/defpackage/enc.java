@@ -1,27 +1,59 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class enc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class enc extends c4 {
+    public static final Parcelable.Creator<enc> CREATOR = new y4e((byte) 7);
+    public final String a;
+    public final String b;
 
-    public enc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    public enc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public abstract void a();
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
+            }
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
 
-    public abstract void b();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof enc)) {
+            return false;
+        }
+        enc encVar = (enc) obj;
+        if (ef1.d(this.a, encVar.a) && ef1.d(this.b, encVar.b)) {
+            return true;
+        }
+        return false;
+    }
 
-    @Override
-    public final void onDisplayAdded(int i) {
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.s(parcel, r);
     }
 }

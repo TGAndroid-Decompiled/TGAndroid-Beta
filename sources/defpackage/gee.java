@@ -1,17 +1,15 @@
 package defpackage;
-public final class gee implements fy7 {
+public final class gee implements cz7 {
     public static final gee a = new Object();
-
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+    public static final pe4 b = new pe4("confidence", o40.o(c4c.o(snd.class, new lmd(1))));
+    public static final pe4 c = new pe4("languageCode", o40.o(c4c.o(snd.class, new lmd(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        k1f k1fVar = (k1f) obj;
+        dz7 dz7Var = (dz7) obj2;
+        k1fVar.getClass();
+        dz7Var.a(b, null);
+        dz7Var.a(c, k1fVar.a);
     }
 }

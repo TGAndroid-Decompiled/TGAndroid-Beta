@@ -1,43 +1,74 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class ixc extends pg6 {
-    public final Paint M;
-    public final kxc N;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+public final class ixc implements mob {
+    public static final k73 e;
+    public final p68 a = new p68();
+    public final p68 b = new p68();
+    public final hxc c;
+    public Inflater d;
 
-    public ixc(kxc kxcVar, ewb ewbVar) {
-        super(ewbVar);
-        this.N = kxcVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    static {
+        uu5 uu5Var = wu5.b;
+        e = new k73(-9223372036854775807L, -9223372036854775807L, fi9.e);
     }
 
-    @Override
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        kxc kxcVar = this.N;
-        RectF rectF = kxcVar.f;
-        if (kxcVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            kxcVar.o0.c((am.M(206.0f) - kxcVar.o0.j()) / 2.0f, (rectF.bottom - am.M(7.0f)) - kxcVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    public ixc(List list) {
+        String[] split;
+        int i;
+        hxc hxcVar = new hxc();
+        this.c = hxcVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = gmc.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split2 = str2.substring(9).split(",", -1);
+                hxcVar.f = new int[split2.length];
+                for (int i2 = 0; i2 < split2.length; i2++) {
+                    int[] iArr = hxcVar.f;
+                    try {
+                        i = Integer.parseInt(split2[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        zpd.g("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
+                }
+            } else if (str2.startsWith("size: ")) {
+                String[] split3 = str2.substring(6).trim().split("x", -1);
+                if (split3.length != 2) {
+                    zpd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        hxcVar.g = Integer.parseInt(split3[0]);
+                        hxcVar.h = Integer.parseInt(split3[1]);
+                        hxcVar.d = true;
+                    } catch (RuntimeException e3) {
+                        zpd.g("VobsubParser", "Parsing IDX failed", e3);
+                    }
+                }
+            }
         }
     }
 
     @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    public final cob i(int i, int i2, byte[] bArr) {
+        return ms9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void l(byte[] r26, int r27, int r28, defpackage.lob r29, defpackage.ew2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ixc.l(byte[], int, int, lob, ew2):void");
+    }
+
+    @Override
+    public final int p() {
+        return 2;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

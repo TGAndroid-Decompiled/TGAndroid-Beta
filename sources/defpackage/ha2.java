@@ -1,84 +1,145 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ha2 implements xkc {
-    public final byte a;
-    public final oa2 b;
+public final class ha2 extends qg0 implements oxb {
+    public int E;
+    public final ImageView s;
+    public ga2 w;
+    public TLRPC.Chat x;
+    public boolean y;
 
-    public ha2(oa2 oa2Var, byte b) {
-        this.a = b;
-        this.b = oa2Var;
+    public ha2(Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        int i;
+        float f;
+        float f2;
+        float f3;
+        this.d.setTypeface(bm.o());
+        ImageView imageView = new ImageView(context);
+        this.s = imageView;
+        imageView.setFocusable(false);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int v0 = vxb.v0(null, vxb.Ei, false);
+        this.E = v0;
+        imageView.setBackground(vxb.c0(v0, 1, -1));
+        imageView.setImageResource(2131232587);
+        xyb.s(imageView, vxb.g6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setContentDescription(fi6.M0(2131751557, null));
+        boolean z = fi6.a0;
+        if (z) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        int i2 = i | 17;
+        if (z) {
+            f = 3.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (z) {
+            f2 = 0.0f;
+        } else {
+            f2 = 3.0f;
+        }
+        addView(imageView, x2f.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
+        og0 og0Var = this.d;
+        if (fi6.a0) {
+            f3 = 24.0f;
+        } else {
+            f3 = 0.0f;
+        }
+        og0Var.setPadding(bm.M(f3), 0, bm.M(fi6.a0 ? 0.0f : 24.0f), 0);
+    }
+
+    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
+        String str;
+        int i3;
+        String M0;
+        String str2;
+        this.y = z;
+        this.x = chat;
+        ad0 ad0Var = this.b;
+        ad0Var.p(chat);
+        int M = bm.M(20.0f);
+        mf0 mf0Var = this.c;
+        mf0Var.setRoundRadius(M);
+        mf0Var.g(chat, ad0Var);
+        String str3 = chat.title;
+        og0 og0Var = this.d;
+        og0Var.k(oy3.m(str3, og0Var.getPaint().getFontMetricsInt(), false, null, 0));
+        boolean V = bf2.V(chat);
+        if (z) {
+            if (i2 >= 1) {
+                if (V) {
+                    str2 = "Subscribers";
+                } else {
+                    str2 = "Members";
+                }
+                M0 = fi6.G(i2, str2, new Object[0]);
+            } else {
+                if (V) {
+                    i3 = 2131751349;
+                } else {
+                    i3 = 2131754872;
+                }
+                M0 = fi6.M0(i3, null);
+            }
+            setSubtitle(M0);
+        } else {
+            if (V) {
+                str = "BoostingChannelWillReceiveBoost";
+            } else {
+                str = "BoostingGroupWillReceiveBoost";
+            }
+            setSubtitle(fi6.G(i, str, new Object[0]));
+        }
+        xyb.W(this.e, vxb.l5, this.a);
+        setDivider(true);
+        ImageView imageView = this.s;
+        if (z) {
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(4);
+        }
+        imageView.setOnClickListener(new fd1(this, chat, (byte) 14));
+    }
+
+    public TLRPC.Chat getChat() {
+        return this.x;
     }
 
     @Override
-    public final void a(Object obj) {
-        an[] anVarArr;
-        ftb ftbVar;
-        long j;
-        byte b = this.a;
-        oa2 oa2Var = this.b;
-        switch (b) {
-            case 0:
-                oa2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!oa2Var.I.keySet().equals(oa2Var.K.keySet())) {
-                    oa2Var.f0(false);
-                    return;
-                }
-                return;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                ga2 ga2Var = oa2Var.b0;
-                if (!oa2Var.h0()) {
-                    int editTextSelectionEnd = oa2Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(oa2Var.h.getText());
-                    for (an anVar : (an[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), an.class)) {
-                        if (spannableStringBuilder.getSpanEnd(anVar) == editTextSelectionEnd) {
-                            oa2Var.I.remove(Long.valueOf(anVar.documentId));
-                            oa2Var.J.remove(Long.valueOf(anVar.documentId));
-                            oa2Var.b.A(Long.valueOf(anVar.documentId));
-                            if (anVar.documentId == -1 && (ftbVar = oa2Var.r) != null) {
-                                ftbVar.setChecked(false);
-                                oa2Var.h.setMaxLength(oa2Var.O);
-                            }
-                            if (bool.booleanValue()) {
-                                oa2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                am.r(ga2Var);
-                                am.g3(ga2Var, 350L);
-                                return;
-                            }
-                            anVar.setRemoved(new pk7(oa2Var, anVar, editTextSelectionEnd, (byte) 17));
-                            oa2Var.d0(anVar);
-                            oa2Var.f0(false);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!oa2Var.isFinishing()) {
-                    oa2Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        oa2Var.finishFragment();
-                        return;
-                    }
-                    gz1 gz1Var = new gz1(oa2Var, tL_error, (byte) 23);
-                    if (oa2Var.X == null) {
-                        j = 200;
-                    } else {
-                        j = 0;
-                    }
-                    am.g3(gz1Var, j);
-                    return;
-                }
-                return;
-            default:
-                oa2Var.V = ((Integer) obj).intValue();
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.s.measure(View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    }
+
+    public void setChatDeleteListener(ga2 ga2Var) {
+        this.w = ga2Var;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int v0 = vxb.v0(null, vxb.Ei, false);
+            ImageView imageView = this.s;
+            if (imageView != null && v0 != this.E) {
+                this.E = v0;
+                vxb.F1(imageView.getBackground(), v0, true);
+                imageView.invalidate();
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

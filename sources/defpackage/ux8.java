@@ -1,135 +1,125 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class ux8 extends ye9 implements seb {
-    public final ProfileActivity g3;
-    public VelocityTracker h3;
-    public final ProfileActivity i3;
+public final class ux8 implements qmc {
+    public final byte a = 1;
+    public final boolean b;
+    public final Object c;
+    public final kv7 d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public ux8(ProfileActivity profileActivity, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.i3 = profileActivity;
-        this.g3 = profileActivity;
+    public ux8(jaa jaaVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
+        this.d = jaaVar;
+        this.b = z;
+        this.e = linkedHashSet;
+        this.c = str;
+        this.f = hashMap;
+        this.g = arrayList;
     }
 
     @Override
-    public final boolean K0(View view) {
-        if (view != this.i3.O) {
-            return true;
+    public final void a(Object obj) {
+        boolean z;
+        ArrayList<TLRPC.Document> arrayList;
+        ArrayList<TLRPC.Document> arrayList2;
+        byte b = this.a;
+        Object obj2 = this.c;
+        Object obj3 = this.g;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        kv7 kv7Var = this.d;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) kv7Var;
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
+                TLRPC.User user = (TLRPC.User) obj4;
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
+                String str = (String) obj2;
+                Integer num = (Integer) obj;
+                RectF rectF = ProfileActivity.s7;
+                boolean z2 = this.b;
+                if (channelParticipant != null) {
+                    profileActivity.p3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z2);
+                    return;
+                } else {
+                    profileActivity.p3(num.intValue(), user, chatParticipant, null, null, str, z2);
+                    return;
+                }
+            case 1:
+                jaa jaaVar = (jaa) kv7Var;
+                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
+                String str2 = (String) obj2;
+                HashMap hashMap = (HashMap) obj4;
+                ArrayList arrayList3 = (ArrayList) obj3;
+                Runnable runnable = (Runnable) obj;
+                int i = jaaVar.W;
+                if (this.b) {
+                    ArrayList t0 = my6.d0(i).t0(5);
+                    for (int i2 = 0; i2 < t0.size(); i2++) {
+                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
+                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                                String V = xa7.V(arrayList2.get(i3), null, null);
+                                long j = arrayList2.get(i3).id;
+                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
+                                    linkedHashSet.add(Long.valueOf(j));
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList4 = my6.d0(i).t0[1];
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
+                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                                String V2 = xa7.V(arrayList.get(i5), null, null);
+                                long j2 = arrayList.get(i5).id;
+                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
+                                    linkedHashSet.add(Long.valueOf(j2));
+                                }
+                            }
+                        }
+                    }
+                    runnable.run();
+                    return;
+                }
+                my6 d0 = my6.d0(i);
+                String[] strArr = jaa.c2;
+                rh rhVar = new rh(jaaVar, linkedHashSet, hashMap, arrayList3, runnable);
+                if (jaaVar.a0 == 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                d0.X(strArr, str2, false, rhVar, true, z, false, false, 30);
+                return;
+            default:
+                ((nga) kv7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (zfa) obj2, this.b);
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final boolean M0(View view, float f, float f2) {
-        return !(view instanceof t1);
+    public ux8(nga ngaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, zfa zfaVar, boolean z) {
+        this.d = ngaVar;
+        this.e = arrayList;
+        this.f = arrayList2;
+        this.g = arrayList3;
+        this.c = zfaVar;
+        this.b = z;
     }
 
-    @Override
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.g3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.i3.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        sx8 sx8Var = this.i3.O;
-        if (sx8Var != null && sx8Var.r0()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.s7;
-        this.i3.U3();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int i;
-        int e2;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.i3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.h3;
-            if (velocityTracker2 == null) {
-                this.h3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.h3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.h3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.h3.recycle();
-            this.h3 = null;
-        }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            if (aVar.getOccupyStatusBar()) {
-                i = am.m;
-            } else {
-                i = 0;
-            }
-            int i2 = currentActionBarHeight + i;
-            if (profileActivity.o2 && !profileActivity.J0) {
-                e2 = profileActivity.o2();
-            } else {
-                i2 = profileActivity.a.getMeasuredWidth();
-                e2 = profileActivity.e2();
-            }
-            if (profileActivity.Q1 >= (e2 + i2) - 1.0f) {
-                profileActivity.l3(true);
-                onTouchEvent = false;
-            }
-        }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.O1) {
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-            }
-            profileActivity.L3(m, profileActivity.j2);
-        }
-        return onTouchEvent;
-    }
-
-    @Override
-    public final void v0(View view, View view2) {
+    public ux8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
+        this.d = profileActivity;
+        this.e = channelParticipant;
+        this.f = user;
+        this.g = chatParticipant;
+        this.b = z;
+        this.c = str;
     }
 }

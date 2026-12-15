@@ -2,185 +2,207 @@ package defpackage;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
+import android.graphics.Bitmap;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.method.KeyListener;
-import android.text.method.NumberKeyListener;
+import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
 import android.util.AttributeSet;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.MultiAutoCompleteTextView;
-public final class lq extends MultiAutoCompleteTextView implements i1c {
-    public static final int[] d = {16843126};
-    public final ay4 a;
-    public final or b;
-    public final w27 c;
+import android.widget.ImageView;
+public class lq extends ImageView {
+    public final oy4 a;
+    public final kq b;
+    public boolean c;
 
-    public lq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968624);
-        g1c.a(context);
-        lzb.a(getContext(), this);
-        op9 v = op9.v(getContext(), attributeSet, d, 2130968624);
-        if (((TypedArray) v.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(v.m(0));
-        }
-        v.y();
-        ay4 ay4Var = new ay4(this);
-        this.a = ay4Var;
-        ay4Var.h(attributeSet, 2130968624);
-        or orVar = new or(this);
-        this.b = orVar;
-        orVar.f(attributeSet, 2130968624);
-        orVar.b();
-        w27 w27Var = new w27(this, (byte) 4);
-        this.c = w27Var;
-        w27Var.F(attributeSet, 2130968624);
-        KeyListener keyListener = getKeyListener();
-        if (!(keyListener instanceof NumberKeyListener)) {
-            boolean isFocusable = isFocusable();
-            boolean isClickable = isClickable();
-            boolean isLongClickable = isLongClickable();
-            int inputType = getInputType();
-            KeyListener B = w27Var.B(keyListener);
-            if (B != keyListener) {
-                super.setKeyListener(B);
-                setRawInputType(inputType);
-                setFocusable(isFocusable);
-                setClickable(isClickable);
-                setLongClickable(isLongClickable);
-            }
-        }
+    public lq(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        y2c.a(context);
+        this.c = false;
+        c1c.a(getContext(), this);
+        oy4 oy4Var = new oy4(this);
+        this.a = oy4Var;
+        oy4Var.h(attributeSet, i);
+        kq kqVar = new kq(this);
+        this.b = kqVar;
+        kqVar.t(attributeSet, i);
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            ay4Var.b();
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            oy4Var.b();
         }
-        or orVar = this.b;
-        if (orVar != null) {
-            orVar.b();
+        kq kqVar = this.b;
+        if (kqVar != null) {
+            kqVar.c();
         }
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            return ay4Var.f();
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            return oy4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            return ay4Var.g();
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            return oy4Var.g();
         }
         return null;
     }
 
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
+    public ColorStateList getSupportImageTintList() {
+        a64 a64Var;
+        kq kqVar = this.b;
+        if (kqVar == null || (a64Var = (a64) kqVar.d) == null) {
+            return null;
+        }
+        return (ColorStateList) a64Var.c;
     }
 
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
+    public PorterDuff.Mode getSupportImageTintMode() {
+        a64 a64Var;
+        kq kqVar = this.b;
+        if (kqVar == null || (a64Var = (a64) kqVar.d) == null) {
+            return null;
+        }
+        return (PorterDuff.Mode) a64Var.d;
     }
 
     @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        a0e.a(editorInfo, onCreateInputConnection, this);
-        return this.c.G(onCreateInputConnection, editorInfo);
+    public final boolean hasOverlappingRendering() {
+        if (!(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            ay4Var.i();
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            oy4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            ay4Var.j(i);
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            oy4Var.j(i);
         }
     }
 
     @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        or orVar = this.b;
-        if (orVar != null) {
-            orVar.b();
+    public void setImageBitmap(Bitmap bitmap) {
+        super.setImageBitmap(bitmap);
+        kq kqVar = this.b;
+        if (kqVar != null) {
+            kqVar.c();
         }
     }
 
     @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        or orVar = this.b;
-        if (orVar != null) {
-            orVar.b();
+    public void setImageDrawable(Drawable drawable) {
+        kq kqVar = this.b;
+        if (kqVar != null && drawable != null && !this.c) {
+            kqVar.b = drawable.getLevel();
+        }
+        super.setImageDrawable(drawable);
+        if (kqVar != null) {
+            kqVar.c();
+            if (!this.c) {
+                ImageView imageView = (ImageView) kqVar.c;
+                if (imageView.getDrawable() != null) {
+                    imageView.getDrawable().setLevel(kqVar.b);
+                }
+            }
         }
     }
 
     @Override
-    public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(b0e.a(getContext(), i));
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        this.c.P(z);
+    public void setImageLevel(int i) {
+        super.setImageLevel(i);
+        this.c = true;
     }
 
     @Override
-    public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.B(keyListener));
+    public void setImageResource(int i) {
+        kq kqVar = this.b;
+        if (kqVar != null) {
+            ImageView imageView = (ImageView) kqVar.c;
+            if (i != 0) {
+                Drawable a = u1e.a(imageView.getContext(), i);
+                if (a != null) {
+                    zt3.a(a);
+                }
+                imageView.setImageDrawable(a);
+            } else {
+                imageView.setImageDrawable(null);
+            }
+            kqVar.c();
+        }
+    }
+
+    @Override
+    public void setImageURI(Uri uri) {
+        super.setImageURI(uri);
+        kq kqVar = this.b;
+        if (kqVar != null) {
+            kqVar.c();
+        }
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            ay4Var.p(colorStateList);
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            oy4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ay4 ay4Var = this.a;
-        if (ay4Var != null) {
-            ay4Var.q(mode);
+        oy4 oy4Var = this.a;
+        if (oy4Var != null) {
+            oy4Var.q(mode);
         }
     }
 
-    @Override
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        or orVar = this.b;
-        orVar.l(colorStateList);
-        orVar.b();
+    public void setSupportImageTintList(ColorStateList colorStateList) {
+        kq kqVar = this.b;
+        if (kqVar != null) {
+            a64 a64Var = (a64) kqVar.d;
+            a64 a64Var2 = a64Var;
+            if (a64Var == null) {
+                Object obj = new Object();
+                kqVar.d = obj;
+                a64Var2 = obj;
+            }
+            a64Var2.c = colorStateList;
+            a64Var2.b = true;
+            kqVar.c();
+        }
     }
 
-    @Override
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        or orVar = this.b;
-        orVar.m(mode);
-        orVar.b();
-    }
-
-    @Override
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        or orVar = this.b;
-        if (orVar != null) {
-            orVar.g(context, i);
+    public void setSupportImageTintMode(PorterDuff.Mode mode) {
+        kq kqVar = this.b;
+        if (kqVar != null) {
+            a64 a64Var = (a64) kqVar.d;
+            a64 a64Var2 = a64Var;
+            if (a64Var == null) {
+                Object obj = new Object();
+                kqVar.d = obj;
+                a64Var2 = obj;
+            }
+            a64Var2.d = mode;
+            a64Var2.a = true;
+            kqVar.c();
         }
     }
 }

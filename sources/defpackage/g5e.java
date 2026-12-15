@@ -1,20 +1,17 @@
 package defpackage;
+public final class g5e implements cz7 {
+    public static final g5e a = new Object();
 
-import android.net.Uri;
-public abstract class g5e {
-    public static Uri a(Uri uri) {
-        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
-            Uri.Builder buildUpon = uri.buildUpon();
-            buildUpon.clearQuery();
-            for (String str : uri.getQueryParameterNames()) {
-                if (!str.equals("CMCD")) {
-                    for (String str2 : uri.getQueryParameters(str)) {
-                        buildUpon.appendQueryParameter(str, str2);
-                    }
-                }
-            }
-            return buildUpon.build();
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return uri;
+        throw new ClassCastException();
     }
 }

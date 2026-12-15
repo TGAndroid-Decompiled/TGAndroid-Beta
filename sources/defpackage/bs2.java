@@ -1,69 +1,51 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class bs2 extends c4 {
-    public static final Parcelable.Creator<bs2> CREATOR = new ytd((byte) 6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+public final class bs2 implements SensorEventListener {
+    public float E;
+    public boolean F;
+    public float G;
+    public boolean H;
+    public long I;
+    public final ti6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public bs2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
+    public bs2(ti6 ti6Var) {
+        this.a = ti6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bs2)) {
-            return false;
+    public final void a(Location location) {
+        if (location == null) {
+            return;
         }
-        bs2 bs2Var = (bs2) obj;
-        if (this.a != bs2Var.a || this.b != bs2Var.b || this.c != bs2Var.c || this.d != bs2Var.d) {
-            return false;
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        i7f.s(parcel, r);
+    public final void onSensorChanged(android.hardware.SensorEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bs2.onSensorChanged(android.hardware.SensorEvent):void");
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

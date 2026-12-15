@@ -1,33 +1,55 @@
 package defpackage;
-public final class pe3 implements vnb {
-    public final byte a;
-    public final Object b;
 
-    public pe3(Object obj, byte b) {
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+public final class pe3 implements Runnable {
+    public final byte a;
+    public final ArrayList b;
+    public final ve3 c;
+
+    public pe3(ve3 ve3Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = ve3Var;
+        this.b = arrayList;
     }
 
     @Override
-    public final Object get() {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        ArrayList arrayList = this.b;
+        ve3 ve3Var = this.c;
         switch (b) {
             case 0:
-                try {
-                    return (a57) ((Class) obj).getConstructor(null).newInstance(null);
-                } catch (Exception e) {
-                    sma.l(e);
-                    return null;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ue3 ue3Var = (ue3) obj;
+                    ve3Var.C(ue3Var.a, ue3Var);
+                    ve3Var.w.add(ue3Var);
                 }
-            case 1:
-                return (me3) obj;
-            case 2:
-                return (uf3) obj;
-            case 3:
-                return (we3) obj;
+                arrayList.clear();
+                ve3Var.u.remove(arrayList);
+                return;
             default:
-                return (dz9) obj;
+                int i2 = Integer.MAX_VALUE;
+                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                    i2 = Math.min(i2, ((bh9) arrayList.get(size2)).b());
+                }
+                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                    bh9 bh9Var = (bh9) arrayList.get(size3);
+                    View view = bh9Var.a;
+                    ViewPropertyAnimator animate = view.animate();
+                    ve3Var.y.add(bh9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(ve3Var.h()).setStartDelay((bh9Var.b() - i2) * ve3Var.D).setInterpolator(ve3Var.h);
+                    animate.setUpdateListener(new ne3(ve3Var, bh9Var, (byte) 1));
+                    animate.setListener(new qe3(ve3Var, bh9Var, view, animate)).start();
+                }
+                arrayList.clear();
+                ve3Var.t.remove(arrayList);
+                return;
         }
     }
 }

@@ -1,31 +1,35 @@
 package defpackage;
-public final class ja0 {
-    public long a;
-    public String b;
-    public String c;
-    public long d;
-    public int e;
-    public byte f;
 
-    public final ka0 a() {
-        String str;
-        if (this.f == 7 && (str = this.b) != null) {
-            return new ka0(str, this.e, this.c, this.a, this.d);
+import java.util.List;
+public final class ja0 extends f23 {
+    public final String a;
+    public final int b;
+    public final List c;
+
+    public ja0(String str, int i, List list) {
+        this.a = str;
+        this.b = i;
+        this.c = list;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.f & 1) == 0) {
-            sb.append(" pc");
+        if (obj instanceof f23) {
+            ja0 ja0Var = (ja0) ((f23) obj);
+            if (this.a.equals(ja0Var.a) && this.b == ja0Var.b && this.c.equals(ja0Var.c)) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" symbol");
-        }
-        if ((this.f & 2) == 0) {
-            sb.append(" offset");
-        }
-        if ((this.f & 4) == 0) {
-            sb.append(" importance");
-        }
-        xpb.d(ku2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
     }
 }

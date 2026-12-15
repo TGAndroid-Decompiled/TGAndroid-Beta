@@ -1,79 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-import org.telegram.ui.PhotoViewer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 public final class ry4 {
-    public static final int x;
-    public static final int y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final d1 f;
-    public final qy4 g;
-    public py4 h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public MotionEvent n;
-    public MotionEvent o;
-    public MotionEvent p;
-    public boolean q;
-    public float r;
-    public float s;
-    public float t;
-    public float u;
-    public boolean v;
-    public VelocityTracker w;
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    static {
-        ViewConfiguration.getLongPressTimeout();
-        x = ViewConfiguration.getTapTimeout();
-        y = ViewConfiguration.getDoubleTapTimeout();
-    }
-
-    public ry4(Context context, qy4 qy4Var) {
-        int scaledTouchSlop;
-        int i;
-        int i2;
-        this.f = new d1(this, (byte) 4);
-        this.g = qy4Var;
-        if (qy4Var instanceof py4) {
-            this.h = (py4) qy4Var;
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (matcher.find()) {
+            try {
+                String group = matcher.group(1);
+                String str2 = gmc.a;
+                int parseInt = Integer.parseInt(group, 16);
+                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+                if (parseInt > 0 || parseInt2 > 0) {
+                    this.a = parseInt;
+                    this.b = parseInt2;
+                    return true;
+                }
+                return false;
+            } catch (NumberFormatException unused) {
+                return false;
+            }
         }
-        this.v = true;
-        if (context == null) {
-            i = ViewConfiguration.getTouchSlop();
-            this.d = ViewConfiguration.getMinimumFlingVelocity();
-            this.e = ViewConfiguration.getMaximumFlingVelocity();
-            i2 = 100;
-            scaledTouchSlop = i;
-        } else {
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
-            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
-            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
-            i = scaledTouchSlop2;
-            i2 = scaledDoubleTapSlop;
-        }
-        this.a = i * i;
-        this.b = scaledTouchSlop * scaledTouchSlop;
-        this.c = i2 * i2;
+        return false;
     }
 
-    public final boolean a(android.view.MotionEvent r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ry4.a(android.view.MotionEvent):boolean");
-    }
-
-    public ry4(Context context, PhotoViewer photoViewer) {
-        this(context, (qy4) photoViewer);
+    public final void b(defpackage.hm7 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ry4.b(hm7):void");
     }
 }

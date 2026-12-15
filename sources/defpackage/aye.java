@@ -1,12 +1,17 @@
 package defpackage;
+public final class aye implements cz7 {
+    public static final aye a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class aye {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

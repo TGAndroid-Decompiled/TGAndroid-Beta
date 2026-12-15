@@ -1,17 +1,12 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ji6 extends o8 {
-    public final pi6 p;
+import java.util.Locale;
+public interface ji6 {
+    String a();
 
-    public ji6(pi6 pi6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = pi6Var;
-    }
+    Object b();
 
-    @Override
-    public final void dismiss() {
-        d(true);
-        this.p.P0 = null;
-    }
+    Locale get(int i);
+
+    int size();
 }

@@ -1,32 +1,39 @@
 package defpackage;
+public abstract class e27 {
+    public abstract void e(j27 j27Var);
 
-import java.util.List;
-public final class e27 {
-    public final bu5 a;
-    public final int b;
-    public final long c;
-
-    public e27(List list, int i, long j) {
-        this.a = bu5.q(list);
-        this.b = i;
-        this.c = j;
+    public void h(l27 l27Var, j27 j27Var, int i) {
+        g(j27Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof e27)) {
-            return false;
-        }
-        e27 e27Var = (e27) obj;
-        if (this.a.equals(e27Var.a) && this.b == e27Var.b && this.c == e27Var.c) {
-            return true;
-        }
-        return false;
+    public void j(l27 l27Var, j27 j27Var, int i) {
+        i();
     }
 
-    public final int hashCode() {
-        return z1f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(j27 j27Var) {
+    }
+
+    public void f(j27 j27Var) {
+    }
+
+    public void g(j27 j27Var) {
+    }
+
+    public void k(j27 j27Var) {
+    }
+
+    public void l(n27 n27Var) {
     }
 }

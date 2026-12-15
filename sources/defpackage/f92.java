@@ -10,26 +10,26 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
-public final class f92 implements qkc {
+public final class f92 implements jmc {
     public final byte a = 0;
     public final boolean[] b;
-    public final l61 c;
+    public final o61 c;
     public final boolean d;
-    public final ewb e;
+    public final rxb e;
     public final Object f;
     public final Object g;
     public final Object h;
     public final Object i;
     public final KeyEvent.Callback j;
 
-    public f92(String str, String[] strArr, ImageView imageView, ewb ewbVar, boolean z, int[] iArr, l61 l61Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
+    public f92(String str, String[] strArr, ImageView imageView, rxb rxbVar, boolean z, int[] iArr, o61 o61Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
         this.f = str;
         this.g = strArr;
         this.h = imageView;
-        this.e = ewbVar;
+        this.e = rxbVar;
         this.d = z;
         this.i = iArr;
-        this.c = l61Var;
+        this.c = o61Var;
         this.j = horizontalScrollView;
         this.b = zArr;
     }
@@ -39,12 +39,12 @@ public final class f92 implements qkc {
         int i;
         CharSequence V;
         byte b = this.a;
-        ewb ewbVar = this.e;
+        rxb rxbVar = this.e;
         KeyEvent.Callback callback = this.j;
         Object obj3 = this.i;
         Object obj4 = this.h;
         boolean z = this.d;
-        l61 l61Var = this.c;
+        o61 o61Var = this.c;
         Object obj5 = this.g;
         Object obj6 = this.f;
         boolean[] zArr = this.b;
@@ -57,19 +57,19 @@ public final class f92 implements qkc {
                 Boolean bool = (Boolean) obj2;
                 if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
                     if (bool.booleanValue()) {
-                        hxb.s(imageView, jwb.q7, ewbVar, PorterDuff.Mode.SRC_IN);
+                        xyb.s(imageView, vxb.k7, rxbVar, PorterDuff.Mode.SRC_IN);
                         if (!z) {
                             int i2 = -iArr[0];
                             iArr[0] = i2;
-                            am.D3(i2, imageView, null);
+                            bm.D3(i2, imageView, null);
                         }
                     } else {
-                        hxb.s(imageView, jwb.G6, ewbVar, PorterDuff.Mode.SRC_IN);
+                        xyb.s(imageView, vxb.A6, rxbVar, PorterDuff.Mode.SRC_IN);
                     }
                     if (bitmap != null) {
                         imageView.setImageBitmap(bitmap);
                     }
-                    l61Var.setEnabled(!bool.booleanValue());
+                    o61Var.setEnabled(!bool.booleanValue());
                     if (bitmap != null) {
                         i = 0;
                     } else {
@@ -81,25 +81,25 @@ public final class f92 implements qkc {
                 }
                 return;
             default:
-                ha5 ha5Var = (ha5) obj6;
+                ya5 ya5Var = (ya5) obj6;
                 boolean[] zArr2 = (boolean[]) obj5;
                 c cVar = (c) obj4;
                 TextView textView = (TextView) obj3;
-                hq7 hq7Var = (hq7) callback;
+                dr7 dr7Var = (dr7) callback;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str = (String) obj2;
-                if (!zArr[0] && !ha5Var.m && !ha5Var.n) {
-                    boolean z2 = ha5Var.p;
+                if (!zArr[0] && !ya5Var.m && !ya5Var.n) {
+                    boolean z2 = ya5Var.p;
                     zArr2[0] = z2;
-                    l61Var.setEnabled(z2);
+                    o61Var.setEnabled(z2);
                     if (zArr2[0]) {
                         if (!z) {
                             SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                             CharSequence q = cVar.q(wallettransaction.fee, true);
                             if (TextUtils.isEmpty(q)) {
-                                V = jh6.V(null, null, 2131742689, r);
+                                V = fi6.V(null, null, 2131742672, r);
                             } else {
-                                V = jh6.V(null, null, 2131742688, r, q);
+                                V = fi6.V(null, null, 2131742671, r, q);
                             }
                             textView.setText(V);
                             return;
@@ -107,25 +107,25 @@ public final class f92 implements qkc {
                         return;
                     }
                     if (str == null) {
-                        str = jh6.M0(2131742477, null);
-                        la5.m("preview", str);
+                        str = fi6.M0(2131742457, null);
+                        cb5.m("preview", str);
                     }
-                    m41.d0(str, hq7Var.E, ewbVar);
+                    m41.d0(str, dr7Var.E, rxbVar);
                     return;
                 }
                 return;
         }
     }
 
-    public f92(boolean[] zArr, ha5 ha5Var, boolean[] zArr2, l61 l61Var, boolean z, c cVar, TextView textView, hq7 hq7Var, ewb ewbVar) {
+    public f92(boolean[] zArr, ya5 ya5Var, boolean[] zArr2, o61 o61Var, boolean z, c cVar, TextView textView, dr7 dr7Var, rxb rxbVar) {
         this.b = zArr;
-        this.f = ha5Var;
+        this.f = ya5Var;
         this.g = zArr2;
-        this.c = l61Var;
+        this.c = o61Var;
         this.d = z;
         this.h = cVar;
         this.i = textView;
-        this.j = hq7Var;
-        this.e = ewbVar;
+        this.j = dr7Var;
+        this.e = rxbVar;
     }
 }

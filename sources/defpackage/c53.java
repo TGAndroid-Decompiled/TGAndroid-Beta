@@ -1,101 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.ServiceInfo;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public final class c53 {
-    public final Context a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class c53 extends c4 {
+    public static final Parcelable.Creator<c53> CREATOR = new p41((byte) 13);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public c53(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.a = context;
-                return;
-            default:
-                context.getClass();
-                this.a = context;
-                return;
+    public c53(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
+        boolean z;
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        boolean z2 = true;
+        if (!ymb.h(str3) && !ymb.h(str4)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        z2 = (!ymb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
+        if (!z && !z2) {
+            StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
+            a37.u(sb, "Either type: ", str, ", or requestType: ", str3);
+            ei6.j(a37.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+            throw null;
         }
     }
 
-    public static q43 a(c53 c53Var, Object obj) {
-        if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
-            return c53Var.c();
-        }
-        if (obj instanceof az4) {
-            for (p43 p43Var : ((az4) obj).a) {
-                if (p43Var instanceof cz4) {
-                    return c53Var.c();
-                }
-            }
-        }
-        Context context = c53Var.a;
-        context.getClass();
-        if (!context.getPackageManager().hasSystemFeature("android.software.leanback") && !context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
-            int i = Build.VERSION.SDK_INT;
-            f53 f53Var = null;
-            if (i >= 34) {
-                f53 f53Var2 = new f53(context);
-                if (f53Var2.isAvailableOnDevice()) {
-                    f53Var = f53Var2;
-                }
-                if (f53Var == null) {
-                    return c53Var.c();
-                }
-                return f53Var;
-            } else if (i > 33) {
-                return null;
-            } else {
-                return c53Var.c();
-            }
-        }
-        return c53Var.c();
-    }
-
-    public final PackageInfo b(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
-    }
-
-    public final q43 c() {
-        String string;
-        Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 132);
-        ArrayList arrayList = new ArrayList();
-        ServiceInfo[] serviceInfoArr = packageInfo.services;
-        if (serviceInfoArr != null) {
-            for (ServiceInfo serviceInfo : serviceInfoArr) {
-                Bundle bundle = serviceInfo.metaData;
-                if (bundle != null && (string = bundle.getString("androidx.credentials.CREDENTIAL_PROVIDER_KEY")) != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        List<String> k = sn2.k(arrayList);
-        if (k.isEmpty()) {
-            return null;
-        }
-        q43 q43Var = null;
-        for (String str : k) {
-            try {
-                Object newInstance = Class.forName(str).getConstructor(Context.class).newInstance(context);
-                newInstance.getClass();
-                q43 q43Var2 = (q43) newInstance;
-                if (!q43Var2.isAvailableOnDevice()) {
-                    continue;
-                } else if (q43Var != null) {
-                    Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
-                    return null;
-                } else {
-                    q43Var = q43Var2;
-                }
-            } catch (Throwable unused) {
-            }
-        }
-        return q43Var;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.b(parcel, 2, this.b);
+        c9f.b(parcel, 3, this.c);
+        c9f.l(parcel, 4, this.d);
+        c9f.l(parcel, 5, this.e);
+        c9f.l(parcel, 6, this.f);
+        c9f.s(parcel, r);
     }
 }

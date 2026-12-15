@@ -1,40 +1,29 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class uud implements OnCompleteListener, Runnable {
-    public static final vg9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public w0e b;
-    public Task c;
+import java.util.AbstractMap;
+public final class uud extends xrd {
+    public final yud h;
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            w0e w0eVar = this.b;
-            if (w0eVar != null) {
-                Task task = this.c;
-                int i = w0e.d;
-                w0eVar.a(task);
-            }
-        }
+    public uud(yud yudVar) {
+        super((byte) 1);
+        this.h = yudVar;
     }
 
     @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    public final Object get(int i) {
+        yud yudVar = this.h;
+        clf.a(i, yudVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = yudVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final void run() {
-        e.delete(this.a);
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

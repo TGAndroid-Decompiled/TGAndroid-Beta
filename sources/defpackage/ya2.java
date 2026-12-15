@@ -1,45 +1,84 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ya2 extends nk8 {
-    public final cb2 a;
+public final class ya2 implements vd, ql7, hj6, nl7 {
+    public final byte a;
+    public final fb2 b;
 
-    public ya2(cb2 cb2Var) {
-        this.a = cb2Var;
+    public ya2(fb2 fb2Var, byte b) {
+        this.a = b;
+        this.b = fb2Var;
     }
 
     @Override
-    public final void F() {
-        this.a.e.getImageReceiver().v0(true, true);
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+        tL_channelLocation.address = messageMedia.address;
+        tL_channelLocation.geo_point = messageMedia.geo;
+        fb2 fb2Var = this.b;
+        TLRPC.ChatFull chatFull = fb2Var.y0;
+        chatFull.location = tL_channelLocation;
+        chatFull.flags |= 32768;
+        fb2Var.v0(false, true);
+        fb2Var.getMessagesController().e3(0, fb2Var.w0, true);
     }
 
     @Override
-    public final defpackage.vk8 M(defpackage.ca7 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ya2.M(ca7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):vk8");
-    }
-
-    @Override
-    public final boolean N() {
-        cb2 cb2Var = this.a;
-        long j = cb2Var.C0;
-        if (j == 0) {
-            return true;
+    public final void n(boolean z) {
+        boolean R1 = bm.R1();
+        int i = ov7.s;
+        fb2 fb2Var = this.b;
+        if (R1) {
+            fb2Var.getNotificationCenter().k(i, Long.valueOf(-fb2Var.w0));
+        } else {
+            fb2Var.getNotificationCenter().k(i, new Object[0]);
         }
-        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
-        tL_photos_updateProfilePhoto.bot = cb2Var.getMessagesController().o1(j);
-        tL_photos_updateProfilePhoto.flags |= 2;
-        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
-        cb2Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new sf(this, (byte) 12));
-        return false;
+        fb2Var.finishFragment();
+        fb2Var.getNotificationCenter().k(ov7.L2, Long.valueOf(-fb2Var.x0.id), null, fb2Var.x0, Boolean.valueOf(z));
     }
 
     @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.s.p(str, str2, z);
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        fb2 fb2Var = this.b;
+        switch (b) {
+            case 0:
+                fb2Var.p0();
+                return;
+            case 1:
+                fb2Var.finishFragment();
+                return;
+            case 2:
+                fb2Var.p0();
+                return;
+            default:
+                fb2Var.finishFragment();
+                return;
+        }
     }
 
     @Override
-    public final int x() {
-        return 1;
+    public final void run(long j) {
+        byte b = this.a;
+        fb2 fb2Var = this.b;
+        switch (b) {
+            case 4:
+                fb2Var.z0(Long.valueOf(j));
+                return;
+            default:
+                if (j == 0) {
+                    fb2Var.O0 = false;
+                    return;
+                }
+                fb2Var.w0 = j;
+                fb2Var.x0 = fb2Var.getMessagesController().M0(Long.valueOf(j));
+                fb2Var.O0 = false;
+                TLRPC.ChatFull chatFull = fb2Var.y0;
+                if (chatFull != null) {
+                    chatFull.hidden_prehistory = true;
+                }
+                fb2Var.p0();
+                return;
+        }
     }
 }

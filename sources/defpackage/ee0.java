@@ -1,44 +1,120 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-public final class ee0 extends x06 {
-    public static final long n = ay.a.objectFieldOffset(ee0.class.getDeclaredField("_disposer$volatile"));
-    private volatile Object _disposer$volatile;
-    public final gc1 e;
-    public nr3 f;
-    public final ge0 h;
+import java.util.List;
+public final class ee0 implements za4 {
+    public final byte a;
+    public final p68 b;
+    public final zva c;
 
-    public ee0(ge0 ge0Var, gc1 gc1Var) {
-        this.h = ge0Var;
-        this.e = gc1Var;
+    public ee0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new p68(4);
+                this.c = new zva(-1, -1, "image/webp");
+                return;
+            default:
+                this.b = new p68(4);
+                this.c = new zva(-1, -1, "image/avif");
+                return;
+        }
     }
 
     @Override
-    public final void l(Throwable th) {
-        gc1 gc1Var = this.e;
-        if (th != null) {
-            qv2 E = gc1Var.E(new xr2(th, false), null);
-            if (E != null) {
-                gc1Var.e(E);
-                fe0 fe0Var = (fe0) ay.a.getObjectVolatile(this, n);
-                if (fe0Var != null) {
-                    fe0Var.b();
-                    return;
+    public final za4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(ab4 ab4Var, e31 e31Var) {
+        byte b = this.a;
+        zva zvaVar = this.c;
+        switch (b) {
+            case 0:
+                return zvaVar.b(ab4Var, e31Var);
+            default:
+                return zvaVar.b(ab4Var, e31Var);
+        }
+    }
+
+    @Override
+    public final boolean c(ab4 ab4Var) {
+        byte b = this.a;
+        p68 p68Var = this.b;
+        switch (b) {
+            case 0:
+                yd3 yd3Var = (yd3) ab4Var;
+                yd3Var.a(4, false);
+                p68Var.K(4);
+                yd3Var.f(p68Var.a, 0, 4, false);
+                if (p68Var.C() == 1718909296) {
+                    p68Var.K(4);
+                    yd3Var.f(p68Var.a, 0, 4, false);
+                    if (p68Var.C() == 1635150182) {
+                        return true;
+                    }
                 }
+                return false;
+            default:
+                p68Var.K(4);
+                yd3 yd3Var2 = (yd3) ab4Var;
+                yd3Var2.f(p68Var.a, 0, 4, false);
+                if (p68Var.C() == 1380533830) {
+                    yd3Var2.a(4, false);
+                    p68Var.K(4);
+                    yd3Var2.f(p68Var.a, 0, 4, false);
+                    if (p68Var.C() == 1464156752) {
+                        return true;
+                    }
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        zva zvaVar = this.c;
+        switch (b) {
+            case 0:
+                zvaVar.d(j, j2);
                 return;
-            }
-            return;
+            default:
+                zvaVar.d(j, j2);
+                return;
         }
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = ge0.b;
-        ge0 ge0Var = this.h;
-        if (atomicIntegerFieldUpdater.decrementAndGet(ge0Var) == 0) {
-            ag3[] ag3VarArr = ge0Var.a;
-            ArrayList arrayList = new ArrayList(ag3VarArr.length);
-            for (ag3 ag3Var : ag3VarArr) {
-                arrayList.add(ag3Var.getCompleted());
-            }
-            gc1Var.resumeWith(arrayList);
+    }
+
+    @Override
+    public final List e() {
+        byte b = this.a;
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
+    }
+
+    @Override
+    public final void f(bb4 bb4Var) {
+        byte b = this.a;
+        zva zvaVar = this.c;
+        switch (b) {
+            case 0:
+                zvaVar.f(bb4Var);
+                return;
+            default:
+                zvaVar.f(bb4Var);
+                return;
         }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

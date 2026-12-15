@@ -1,152 +1,110 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.LinearLayout;
+import j$.time.LocalDate;
+import j$.time.Period;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class m19 extends uqc {
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class m19 {
     public final int a;
-    public final ewb b;
-    public final aoa c;
+    public boolean b;
+    public o19 c;
+    public final boolean[] g;
+    public boolean i;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList j = new ArrayList();
 
-    public m19(aoa aoaVar, int i, ewb ewbVar) {
-        this.c = aoaVar;
-        this.a = i;
-        this.b = ewbVar;
-    }
-
-    @Override
-    public final void a(ArrayList arrayList) {
-        aoa aoaVar = this.c;
-        e5b e5bVar = aoaVar.e;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2) {
-                arrayList2.add(num);
-            }
-        }
-        e5bVar.l(arrayList2);
-        z19 currentPage = aoaVar.getCurrentPage();
-        if (currentPage != null) {
-            if (currentPage.d) {
-                i = e5bVar.f(currentPage.e.d) + 1;
-            }
-            aoaVar.n.g(0.0f, i, i);
-        }
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
-        f5b f5bVar;
-        boolean z;
-        z19 z19Var = (z19) view;
-        aoa aoaVar = this.c;
-        e5b e5bVar = aoaVar.e;
-        int i3 = 0;
-        if (i2 == 0) {
-            f5bVar = aoaVar.d;
-            z = false;
+    public m19(int i, int i2) {
+        boolean[] zArr = new boolean[2];
+        this.g = zArr;
+        this.a = i2;
+        if (i2 <= 0) {
+            zArr[0] = true;
         } else {
-            int i4 = i - 1;
-            if (i4 >= 0) {
-                if (i4 < e5bVar.d().size()) {
-                    f5bVar = e5bVar.e(((TL_stars.TL_starGiftCollection) e5bVar.d().get(i4)).collection_id);
-                    z = true;
+            ArrayList arrayList = new ArrayList();
+            HashSet hashSet = new HashSet();
+            String valueOf = String.valueOf(i2);
+            for (int i3 = 0; i3 < valueOf.length(); i3++) {
+                int charAt = valueOf.charAt(i3) - '0';
+                if (charAt >= 0 && charAt <= 9) {
+                    arrayList.add(Integer.valueOf(charAt));
+                    hashSet.add(Integer.valueOf(charAt));
                 }
+            }
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            String[] strArr = p19.s;
+            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
+            my6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new ut7(this, hashSet, arrayList, (byte) 5));
+        }
+        String str = p19.s[Utilities.b.nextInt(3)];
+        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
+        my6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new j85(this, str, (byte) 25));
+    }
+
+    public static m19 c(int i, TLRPC.UserFull userFull, m19 m19Var) {
+        int i2;
+        TL_account.TL_birthday tL_birthday;
+        if (we6.e(2) && zk0.d(userFull)) {
+            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
+                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
             } else {
-                e5bVar.getClass();
+                i2 = 0;
             }
-            f5bVar = null;
-            z = true;
-        }
-        z19Var.d = z;
-        z19Var.e = f5bVar;
-        if (f5bVar != null) {
-            f5bVar.a();
-        }
-        z19Var.g(false);
-        LinearLayout linearLayout = z19Var.E;
-        if (linearLayout != null) {
-            if (!z19Var.a.e.h()) {
-                i3 = 8;
+            if (m19Var != null) {
+                if (m19Var.a == i2) {
+                    return m19Var;
+                }
+                m19Var.b(false);
             }
-            linearLayout.setVisibility(i3);
-        }
-        z19Var.setVisibleHeight(aoaVar.W);
-        z19Var.setHasTabs(!e5bVar.d().isEmpty());
-    }
-
-    @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final View d(int i) {
-        if (i == -1) {
+            return new m19(i, i2);
+        } else if (m19Var != null) {
+            m19Var.b(false);
+            return null;
+        } else {
             return null;
         }
-        int i2 = this.a;
-        ewb ewbVar = this.b;
-        aoa aoaVar = this.c;
-        z19 z19Var = new z19(aoaVar, i2, ewbVar);
-        y35 y35Var = aoaVar.P;
-        if (y35Var != null) {
-            y35Var.b(z19Var.f);
-        }
-        return z19Var;
     }
 
-    @Override
-    public final int e() {
-        return this.c.e.d().size() + 1;
+    public final void a() {
+        if (!this.b && this.f.size() >= this.e.size()) {
+            boolean[] zArr = this.g;
+            int i = 0;
+            if (zArr[0] && zArr[1]) {
+                this.b = true;
+                ArrayList arrayList = this.h;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((Runnable) obj).run();
+                }
+                arrayList.clear();
+            }
+        }
     }
 
-    @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return -2;
+    public final void b(boolean z) {
+        if (!z && !this.j.isEmpty()) {
+            this.i = true;
+            return;
         }
-        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return jh6.M0(2131750201, null);
+        this.h.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                ((o19) arrayList.get(i)).K();
+                i++;
+            } else {
+                arrayList.clear();
+                return;
+            }
         }
-        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
-        if (tL_starGiftCollection == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
-        if (tL_starGiftCollection.icon != null) {
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTextSize(am.M(16.0f));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
-            spannableStringBuilder2.setSpan(new an(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return 1;
     }
 }

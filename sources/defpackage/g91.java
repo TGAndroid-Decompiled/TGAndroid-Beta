@@ -1,322 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public abstract class g91 extends FrameLayout implements bwb, rq7 {
-    public static final int H = 0;
-    public boolean E;
-    public final ib F;
-    public v81 G;
-    public final oe0 a;
-    public final ArrayList b;
-    public final FrameLayout c;
-    public final brc d;
-    public final e e;
-    public final ArrayList f;
-    public m81 h;
-    public final crc n;
-    public final e91[] r;
-    public t81 s;
-    public int w;
-    public final vsa x;
-    public int y;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class g91 extends v81 {
+    public final j91 n;
 
-    public g91(Context context, e eVar, y35 y35Var, vsa vsaVar) {
-        super(context);
-        crc bf9Var;
-        float f;
-        this.b = new ArrayList();
-        this.f = new ArrayList();
-        e91[] e91VarArr = new e91[5];
-        this.r = e91VarArr;
-        this.F = new ib(this, (byte) 1);
-        this.e = eVar;
-        this.x = vsaVar;
-        if (vsaVar != null) {
-            setClipChildren(false);
-            setClipToPadding(false);
-        }
-        e91VarArr[0] = new e91(jh6.M0(2131750755, null), 0, new w81(this));
-        e91VarArr[1] = new e91(jh6.M0(2131748378, null), 1, new b91(this));
-        e91VarArr[2] = new e91(jh6.M0(2131745064, null), 2, new y81(this));
-        e91VarArr[3] = new e91(jh6.M0(2131748046, null), 3, new d91(this));
-        int i = 0;
-        while (true) {
-            e91[] e91VarArr2 = this.r;
-            if (i >= e91VarArr2.length) {
-                break;
-            }
-            e91 e91Var = e91VarArr2[i];
-            if (e91Var != null) {
-                this.f.add(i, e91Var);
-            }
-            i++;
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        if (vsaVar == null) {
-            bf9Var = new crc(getContext(), null);
-        } else {
-            bf9Var = new bf9(context, eVar.getResourceProvider(), vsaVar);
-        }
-        this.n = bf9Var;
-        bf9Var.setAllowDisallowInterceptTouch(false);
-        if (y35Var != null) {
-            y35Var.c(bf9Var);
-        }
-        if (y35Var == null && vsaVar == null) {
-            f = 48.0f;
-        } else {
-            f = 0.0f;
-        }
-        addView(bf9Var, b1f.d(-1, -1.0f, 48, 0.0f, f, 0.0f, 0.0f));
-        brc k = bf9Var.k(y35Var != null ? -2 : 3, true);
-        this.d = k;
-        frameLayout.addView(k, b1f.c(48.0f, -1));
-        if (y35Var != null) {
-            frameLayout.setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
-        }
-        addView(frameLayout, b1f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        bf9Var.setAdapter(new q81(this, context, y35Var, eVar, vsaVar));
-        LinearLayout linearLayout = new LinearLayout(context);
-        hxb.h(jwb.d6, null, linearLayout);
-        linearLayout.setAlpha(0.0f);
-        linearLayout.setClickable(true);
-        addView(linearLayout, b1f.c(48.0f, -1));
-        am.W3(linearLayout, false, 1.0f, true, false);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        oe0 oe0Var = new oe0(true);
-        this.a = oe0Var;
-        imageView.setImageDrawable(oe0Var);
-        int i2 = jwb.y8;
-        oe0Var.a(jwb.x0(null, i2, false));
-        int i3 = jwb.z8;
-        pg0 f0 = jwb.f0(jwb.x0(null, i3, false), 1, -1);
-        dxb M = hxb.M(i3);
-        imageView.setBackground(f0);
-        hxb.j(imageView, f0, null, M, null);
-        imageView.setContentDescription(jh6.M0(2131752000, null));
-        linearLayout.addView(imageView, new LinearLayout.LayoutParams(am.M(54.0f), -1));
-        this.b.add(imageView);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final g91 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                g91 g91Var = this.b;
-                switch (b) {
-                    case 0:
-                        g91Var.G.z();
-                        return;
-                    default:
-                        g91Var.G.clear();
-                        return;
-                }
-            }
-        });
-        io ioVar = new io(context, true, true, true);
-        ioVar.setTextSize(am.M(18.0f));
-        ioVar.setTypeface(am.o());
-        hxb.U(ioVar, i2, null);
-        linearLayout.addView(ioVar, b1f.m(1.0f, 0, -1, 18, 0, 0));
-        this.b.add(ioVar);
-        t7 t7Var = new t7(context, null, jwb.x0(null, i3, false), jwb.x0(null, i2, false), false, null);
-        t7Var.setIcon(2131232102);
-        if (t7Var.getBackground() != null) {
-            Drawable background = t7Var.getBackground();
-            dxb M2 = hxb.M(i3);
-            t7Var.setBackground(background);
-            hxb.j(t7Var, background, null, M2, null);
-        }
-        if (t7Var.getIconView() != null) {
-            hxb.s(t7Var.getIconView(), i2, null, PorterDuff.Mode.SRC_IN);
-        }
-        t7Var.setContentDescription(jh6.M0(2131751557, null));
-        t7Var.setDuplicateParentStateEnabled(false);
-        linearLayout.addView(t7Var, new LinearLayout.LayoutParams(am.M(54.0f), -1));
-        this.b.add(t7Var);
-        t7Var.setOnClickListener(new View.OnClickListener(this) {
-            public final g91 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                g91 g91Var = this.b;
-                switch (b) {
-                    case 0:
-                        g91Var.G.z();
-                        return;
-                    default:
-                        g91Var.G.clear();
-                        return;
-                }
-            }
-        });
+    public g91(j91 j91Var) {
+        super(j91Var, 3);
+        this.n = j91Var;
     }
 
-    public final ye9 a(View view) {
-        if (view == null) {
-            return null;
-        }
-        if (view instanceof f91) {
-            return ((f91) view).a;
-        }
-        return (ye9) view;
-    }
-
-    public final void b(l81 l81Var, x81 x81Var) {
+    @Override
+    public final void t(bh9 bh9Var, int i) {
         boolean z;
-        ye9 listView = getListView();
-        if (x81Var.e == 2) {
-            if (listView.getAdapter() instanceof y81) {
-                y81 y81Var = (y81) listView.getAdapter();
-                PhotoViewer r0 = PhotoViewer.r0();
-                e eVar = this.e;
-                r0.T1(null, eVar, null);
-                t81 t81Var = this.s;
-                if (t81Var == null) {
-                    t81Var = new t81(this);
-                    this.s = t81Var;
-                }
-                t81Var.a = listView;
-                File file = l81Var.a;
-                File file2 = l81Var.a;
-                String lowerCase = file.getName().toLowerCase();
-                if (!file.getName().endsWith("mp4") && !file.getName().endsWith(".jpg") && !lowerCase.endsWith(".jpeg") && !lowerCase.endsWith(".png") && !lowerCase.endsWith(".gif")) {
-                    am.v2(file2, file2.getName(), null, eVar.getParentActivity(), null, false);
-                } else {
-                    ArrayList arrayList = new ArrayList();
-                    String path = file2.getPath();
-                    if (l81Var.d == 1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    arrayList.add(new vt6(0, path, 0, z, 0, 0));
-                    PhotoViewer.r0().o1(arrayList, 0, -1, false, this.s, null);
-                }
+        boolean z2;
+        float f;
+        a91 a91Var = (a91) bh9Var.a;
+        boa boaVar = (boa) a91Var.b.getChildAt(0);
+        o81 o81Var = ((c91) this.e.get(i)).d;
+        if (o81Var == a91Var.getTag()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i != this.e.size() - 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        a91Var.setTag(o81Var);
+        j91 j91Var = this.n;
+        xa7 xa7Var = o81Var.f;
+        if (xa7Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            tL_message.id = i;
+            tL_message.peer_id = new TLRPC.TL_peerUser();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_message.from_id = tL_peerUser;
+            TLRPC.Peer peer = tL_message.peer_id;
+            long e = wkc.h(j91Var.e.getCurrentAccount()).e();
+            tL_peerUser.user_id = e;
+            peer.user_id = e;
+            tL_message.date = (int) (System.currentTimeMillis() / 1000);
+            tL_message.message = "";
+            tL_message.attachPath = o81Var.a.getPath();
+            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+            tL_message.media = tL_messageMediaDocument;
+            tL_messageMediaDocument.flags |= 3;
+            tL_messageMediaDocument.document = new TLRPC.TL_document();
+            tL_message.flags |= 768;
+            tL_message.dialog_id = o81Var.b;
+            String E = uf4.E(o81Var.a);
+            TLRPC.Document document = tL_message.media.document;
+            document.id = 0L;
+            document.access_hash = 0L;
+            document.file_reference = new byte[0];
+            document.date = tL_message.date;
+            if (E.length() <= 0) {
+                E = "mp3";
+            }
+            document.mime_type = "audio/".concat(E);
+            TLRPC.Document document2 = tL_message.media.document;
+            document2.size = o81Var.c;
+            document2.dc_id = 0;
+            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+            if (o81Var.e == null) {
+                qv5 qv5Var = new qv5();
+                o81Var.e = qv5Var;
+                qv5Var.b = true;
+                Utilities.e.b(new xw0(j91Var, o81Var, tL_documentAttributeAudio, (byte) 10));
+            }
+            tL_documentAttributeAudio.flags |= 3;
+            tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+            tL_documentAttributeFilename.file_name = o81Var.a.getName();
+            tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+            xa7 xa7Var2 = new xa7(j91Var.e.getCurrentAccount(), tL_message, false, false);
+            o81Var.f = xa7Var2;
+            xa7Var2.z0 = true;
+            xa7Var = xa7Var2;
+        }
+        boaVar.f(xa7Var, z2);
+        boolean z3 = o81Var.e.b;
+        boolean z4 = !z3;
+        if (!z) {
+            if (!z3) {
+                f = 1.0f;
             } else {
-                return;
+                f = 0.0f;
             }
+            boaVar.h0 = f;
         }
-        if (x81Var.e == 3) {
-            if (MediaController.y().I(l81Var.f)) {
-                if (!MediaController.y().H()) {
-                    MediaController.y().Q(l81Var.f, true);
-                    return;
-                } else {
-                    MediaController.y().R(l81Var.f);
-                    return;
-                }
-            }
-            MediaController.y().R(l81Var.f);
+        if (boaVar.g0 != z4) {
+            boaVar.g0 = z4;
+            boaVar.invalidate();
         }
-    }
-
-    public final void c(z81 z81Var, b91 b91Var, ye9 ye9Var) {
-        ArrayList arrayList = b91Var.e;
-        PhotoViewer.r0().T1(null, this.e, null);
-        t81 t81Var = this.s;
-        if (t81Var == null) {
-            t81Var = new t81(this);
-            this.s = t81Var;
-        }
-        t81Var.a = ye9Var;
-        if (arrayList.indexOf(z81Var) >= 0) {
-            PhotoViewer.r0().o1(b91Var.r, arrayList.indexOf(z81Var), -1, false, this.s, null);
-        }
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g91.d():void");
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            crc crcVar = this.n;
-            if (i < crcVar.getViewPages().length) {
-                ye9 a = a(crcVar.getViewPages()[i]);
-                if (a != null) {
-                    am.Y3(a);
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public ye9 getListView() {
-        return a(this.n.getCurrentView());
-    }
-
-    public crc getViewPager() {
-        return this.n;
+        a91Var.d = z2;
+        a91Var.c.setText(bm.j0(o81Var.c, false, false));
+        a91Var.a.a(this.n.h.j.contains(o81Var), z);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.F);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        getViewTreeObserver().removeOnPreDrawListener(this.F);
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-    }
-
-    public void setCacheModel(m81 m81Var) {
-        this.h = m81Var;
-        d();
-    }
-
-    public void setDelegate(v81 v81Var) {
-        this.G = v81Var;
-    }
-
-    public void setTargetTabsPosition(int i) {
-        this.y = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.a(jwb.x0(null, jwb.y8, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        a91 a91Var = new a91(this, viewGroup.getContext(), (byte) 1);
+        a91Var.e = (byte) 3;
+        f91 f91Var = new f91(this, viewGroup.getContext(), a91Var);
+        f91Var.setCheckForButtonPress(true);
+        a91Var.b.addView(f91Var);
+        return new bh9(a91Var);
     }
 }

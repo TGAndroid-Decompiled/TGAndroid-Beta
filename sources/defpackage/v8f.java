@@ -1,16 +1,18 @@
 package defpackage;
-public abstract class v8f {
-    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v8f.a(java.lang.String, long, long, long):long");
-    }
+public final class v8f {
+    public final jgf a;
+    public final k8f b;
+    public final z7f c;
+    public final hcf d;
+    public final wbf e;
+    public final v4e f;
 
-    public static int b(int i, int i2, String str) {
-        int i3;
-        if ((i2 & 8) != 0) {
-            i3 = Integer.MAX_VALUE;
-        } else {
-            i3 = 2097150;
-        }
-        return (int) a(str, i, 1L, i3);
+    public v8f(eq eqVar) {
+        this.a = (jgf) eqVar.a;
+        this.b = (k8f) eqVar.b;
+        this.c = (z7f) eqVar.c;
+        this.d = (hcf) eqVar.d;
+        this.e = (wbf) eqVar.e;
+        this.f = (v4e) eqVar.f;
     }
 }

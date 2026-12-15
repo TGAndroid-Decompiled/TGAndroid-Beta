@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
-public final class v66 implements ValueAnimator.AnimatorUpdateListener {
+public final class v66 implements DialogInterface.OnDismissListener {
     public final byte a;
     public final LaunchActivity b;
 
@@ -12,18 +12,21 @@ public final class v66 implements ValueAnimator.AnimatorUpdateListener {
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.D1;
-                launchActivity.v0.invalidate();
+                launchActivity.x1 = false;
+                return;
+            case 1:
+                String str2 = LaunchActivity.D1;
+                bm.g3(new i66(launchActivity, (byte) 3), 30000L);
                 return;
             default:
-                String str2 = LaunchActivity.D1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                String str3 = LaunchActivity.D1;
+                bm.g3(new i66(launchActivity, (byte) 0), 30000L);
                 return;
         }
     }

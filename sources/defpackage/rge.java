@@ -1,17 +1,18 @@
 package defpackage;
-public final class rge implements fy7 {
-    public static final rge a = new Object();
+public enum rge implements h3f {
+    MODE_UNKNOWN(0),
+    MODE_ACCURATE(1),
+    MODE_FAST(2),
+    MODE_SELFIE(3);
+    
+    public final byte a;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+    rge(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + rge.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

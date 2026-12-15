@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class zye {
-    public static dz2 a(dz2 dz2Var) {
-        ez2 ez2Var;
-        dz2 intercepted;
-        dz2Var.getClass();
-        if (dz2Var instanceof ez2) {
-            ez2Var = (ez2) dz2Var;
-        } else {
-            ez2Var = null;
+public final class zye implements cz7 {
+    public static final zye a = new Object();
+
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        if (ez2Var != null && (intercepted = ez2Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return dz2Var;
+        throw new ClassCastException();
     }
 }

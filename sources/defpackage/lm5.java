@@ -1,69 +1,17 @@
 package defpackage;
-
-import android.net.Uri;
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class lm5 {
-    public final String a;
-    public final Uri b;
-    public final Uri c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final ArrayList h;
-    public final boolean i;
-    public final long j;
-    public final long k;
-    public final bu5 l;
-    public final bu5 m;
-    public final dh9 n;
-    public final boolean o;
-    public final String p;
-    public final String q;
-    public final long r;
-    public final long s;
-    public final String t;
-
-    public lm5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
-        g5f.f(uri == null ? uri2 != null : uri2 == null);
-        this.a = str;
-        this.b = uri;
-        this.c = uri2;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.g = j4;
-        this.h = arrayList;
-        this.i = z;
-        this.j = j5;
-        this.k = j6;
-        this.l = bu5.q(arrayList2);
-        this.m = bu5.q(arrayList3);
-        this.n = bu5.w(new j23((byte) 26), arrayList4);
-        this.o = z2;
-        this.p = str2;
-        this.q = str3;
-        this.r = j7;
-        this.s = j8;
-        this.t = str4;
+public abstract class lm5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof lm5) {
-                lm5 lm5Var = (lm5) obj;
-                if (this.d == lm5Var.d && this.e == lm5Var.e && this.f == lm5Var.f && this.g == lm5Var.g && this.i == lm5Var.i && this.j == lm5Var.j && this.k == lm5Var.k && this.o == lm5Var.o && this.r == lm5Var.r && this.s == lm5Var.s && this.a.equals(lm5Var.a) && Objects.equals(this.b, lm5Var.b) && Objects.equals(this.c, lm5Var.c) && this.h.equals(lm5Var.h) && Objects.equals(this.l, lm5Var.l) && Objects.equals(this.m, lm5Var.m) && Objects.equals(this.n, lm5Var.n) && Objects.equals(this.p, lm5Var.p) && Objects.equals(this.q, lm5Var.q) && Objects.equals(this.t, lm5Var.t)) {
-                    return true;
-                }
-                return false;
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = ij7.s1(i).W3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
             }
-            return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
+        return 0;
     }
 }

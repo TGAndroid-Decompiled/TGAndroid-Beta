@@ -1,38 +1,19 @@
 package defpackage;
-public final class tbf implements fy7 {
-    public static final tbf a = new Object();
-    public static final be4 b = new be4("appId", j10.n(gwb.p(wvd.class, new rtd(1))));
-    public static final be4 c = new be4("appVersion", j10.n(gwb.p(wvd.class, new rtd(2))));
-    public static final be4 d = new be4("firebaseProjectId", j10.n(gwb.p(wvd.class, new rtd(3))));
-    public static final be4 e = new be4("mlSdkVersion", j10.n(gwb.p(wvd.class, new rtd(4))));
-    public static final be4 f = new be4("tfliteSchemaVersion", j10.n(gwb.p(wvd.class, new rtd(5))));
-    public static final be4 g = new be4("gcmSenderId", j10.n(gwb.p(wvd.class, new rtd(6))));
-    public static final be4 h = new be4("apiKey", j10.n(gwb.p(wvd.class, new rtd(7))));
-    public static final be4 i = new be4("languages", j10.n(gwb.p(wvd.class, new rtd(8))));
-    public static final be4 j = new be4("mlSdkInstanceId", j10.n(gwb.p(wvd.class, new rtd(9))));
-    public static final be4 k = new be4("isClearcutClient", j10.n(gwb.p(wvd.class, new rtd(10))));
-    public static final be4 l = new be4("isStandaloneMlkit", j10.n(gwb.p(wvd.class, new rtd(11))));
-    public static final be4 m = new be4("isJsonLogging", j10.n(gwb.p(wvd.class, new rtd(12))));
-    public static final be4 n = new be4("buildLevel", j10.n(gwb.p(wvd.class, new rtd(13))));
-    public static final be4 o = new be4("optionalModuleVersion", j10.n(gwb.p(wvd.class, new rtd(14))));
+public final class tbf {
+    public static final zk6 k = new zk6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final zld a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        oqf oqfVar = (oqf) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, oqfVar.a);
-        gy7Var.a(c, oqfVar.b);
-        gy7Var.a(d, null);
-        gy7Var.a(e, oqfVar.c);
-        gy7Var.a(f, oqfVar.d);
-        gy7Var.a(g, null);
-        gy7Var.a(h, null);
-        gy7Var.a(i, oqfVar.e);
-        gy7Var.a(j, oqfVar.f);
-        gy7Var.a(k, oqfVar.g);
-        gy7Var.a(l, oqfVar.h);
-        gy7Var.a(m, oqfVar.i);
-        gy7Var.a(n, oqfVar.j);
-        gy7Var.a(o, oqfVar.k);
+    public tbf(zld zldVar) {
+        this.a = zldVar;
     }
 }

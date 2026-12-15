@@ -1,67 +1,259 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class xwa implements View.OnClickListener {
-    public final byte a;
-    public final zwa b;
+import android.graphics.Bitmap;
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RLottieNative;
+public final class xwa extends za9 {
+    public int c1;
+    public int d1;
+    public int e1;
+    public Bitmap f1;
+    public final RLottieNative[] g1;
+    public final int[] h1;
+    public final int[] i1;
+    public final RLottieNative[] j1;
+    public final int[] k1;
+    public final int[] l1;
+    public boolean m1;
 
-    public xwa(zwa zwaVar, byte b) {
-        this.a = b;
-        this.b = zwaVar;
+    public xwa(String str, int i, int i2) {
+        super(str, i, i2);
+        this.g1 = new RLottieNative[5];
+        this.h1 = new int[5];
+        this.i1 = new int[5];
+        this.j1 = new RLottieNative[3];
+        this.k1 = new int[3];
+        this.l1 = new int[3];
+    }
+
+    public static int T(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == 1) {
+            return 2;
+        }
+        if (i != 2) {
+            return 4;
+        }
+        return 3;
+    }
+
+    public final void S(boolean z) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            RLottieNative[] rLottieNativeArr = this.g1;
+            if (i2 >= rLottieNativeArr.length) {
+                break;
+            }
+            RLottieNative rLottieNative = rLottieNativeArr[i2];
+            if (rLottieNative != null) {
+                if (z && rLottieNative == this.n0) {
+                    this.n0 = null;
+                }
+                this.g1[i2].d();
+                this.g1[i2] = null;
+            }
+            i2++;
+        }
+        while (true) {
+            RLottieNative[] rLottieNativeArr2 = this.j1;
+            if (i < rLottieNativeArr2.length) {
+                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
+                if (rLottieNative2 != null) {
+                    if (z && rLottieNative2 == this.V0) {
+                        this.V0 = null;
+                    }
+                    this.j1[i].d();
+                    this.j1[i] = null;
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        zwa zwaVar = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.n0(!DictationAsr.A());
-                zwaVar.j0();
-                return;
-            default:
-                Activity parentActivity = zwaVar.getParentActivity();
-                ewb resourceProvider = zwaVar.getResourceProvider();
-                int i = jwb.N6;
-                u1 u1Var = new u1((byte) 10, parentActivity, false);
-                u1Var.setOrientation(1);
-                u1Var.addView(new uwa(i, resourceProvider, parentActivity), b1f.t(-1, 120, 1, 0, 16, 0, 10));
-                TextView textView = new TextView(parentActivity);
-                textView.setTextSize(1, 20.0f);
-                int i2 = jwb.j5;
-                textView.setTextColor(jwb.w0(i2, resourceProvider));
-                textView.setTypeface(am.o());
-                textView.setGravity(1);
-                textView.setText(jh6.M0(2131744862, null));
-                u1Var.addView(textView, b1f.t(-1, -2, 1, 32, 0, 32, 9));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setTextColor(jwb.w0(jwb.z6, resourceProvider));
-                textView2.setGravity(1);
-                textView2.setText(jh6.M0(2131744863, null));
-                u1Var.addView(textView2, b1f.t(-1, -2, 1, 32, 0, 32, 25));
-                int w0 = jwb.w0(i2, resourceProvider);
-                u1Var.addView(i8f.a(parentActivity, resourceProvider, 2131232778, w0, jh6.M0(2131744873, null), jh6.M0(2131744872, null)), b1f.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(i8f.a(parentActivity, resourceProvider, 2131232776, w0, jh6.M0(2131744869, null), jh6.M0(2131744868, null)), b1f.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(i8f.a(parentActivity, resourceProvider, 2131232777, w0, jh6.M0(2131744871, null), jh6.M0(2131744870, null)), b1f.t(-1, -2, 7, 32, 0, 32, 16));
-                l61 l61Var = new l61(resourceProvider, parentActivity, true);
-                l61Var.setRoundRadius(24);
-                l61Var.i(d3b.h2(jh6.M0(2131743462, null)), false, true);
-                l61Var.setOnClickListener(new g5(r1, (byte) 3));
-                u1Var.addView(l61Var, b1f.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-                FrameLayout frameLayout = new FrameLayout(parentActivity);
-                frameLayout.addView(u1Var, b1f.e(-1, -2, 1));
-                vy0 i3 = zr8.i(parentActivity, false, 1, resourceProvider);
-                i3.N = frameLayout;
-                i3.S0 = (byte) 49;
-                i3.show();
-                vy0[] vy0VarArr = {i3};
-                i3.H(jwb.h5);
-                return;
+    public final int e() {
+        if (this.m0) {
+            return 3;
         }
+        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void l() {
+        if (this.W) {
+            i();
+            if (this.Q == null) {
+                S(false);
+            }
+        }
+        if (this.n0 == null && this.V0 == null) {
+            A();
+            return;
+        }
+        this.U = true;
+        if (!r()) {
+            stop();
+        }
+        E();
+    }
+
+    @Override
+    public final int x(Bitmap bitmap, boolean z) {
+        Runnable runnable;
+        boolean z2;
+        if (this.f1 == null) {
+            try {
+                this.f1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
+            } catch (Throwable th) {
+                zf4.g(th, true);
+                return 2;
+            }
+        }
+        int i = -1;
+        if (this.K == 1) {
+            int i2 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr = this.g1;
+                if (i2 >= rLottieNativeArr.length) {
+                    break;
+                }
+                RLottieNative rLottieNative = rLottieNativeArr[i2];
+                int i3 = this.i1[i2];
+                Bitmap bitmap2 = this.f1;
+                if (i2 == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                i = rLottieNative.c(i3, bitmap2, z2);
+                if (i2 != 0) {
+                    int[] iArr = this.i1;
+                    int i4 = iArr[i2] + 1;
+                    if (i4 < this.h1[i2]) {
+                        iArr[i2] = i4;
+                    } else if (i2 != 4) {
+                        iArr[i2] = 0;
+                        this.O = false;
+                        if (this.V0 != null) {
+                            this.K = (byte) 2;
+                        }
+                    }
+                }
+                i2++;
+            }
+        } else {
+            if (this.Y0) {
+                int i5 = 0;
+                while (true) {
+                    int[] iArr2 = this.l1;
+                    if (i5 >= iArr2.length) {
+                        break;
+                    }
+                    iArr2[i5] = this.k1[i5] - 1;
+                    i5++;
+                }
+            }
+            if (this.m1) {
+                int[] iArr3 = this.i1;
+                int i6 = iArr3[0] + 1;
+                if (i6 < this.h1[0]) {
+                    iArr3[0] = i6;
+                } else {
+                    iArr3[0] = -1;
+                }
+            }
+            this.g1[0].c(Math.max(this.i1[0], 0), this.f1, true);
+            int i7 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr2 = this.j1;
+                if (i7 >= rLottieNativeArr2.length) {
+                    break;
+                }
+                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
+                int i8 = this.l1[i7];
+                if (i8 < 0) {
+                    i8 = this.k1[i7] - 1;
+                }
+                rLottieNative2.c(i8, this.f1, false);
+                if (!this.O) {
+                    int[] iArr4 = this.l1;
+                    int i9 = iArr4[i7] + 1;
+                    if (i9 < this.k1[i7]) {
+                        iArr4[i7] = i9;
+                    } else {
+                        iArr4[i7] = -1;
+                    }
+                }
+                i7++;
+            }
+            int c = this.g1[4].c(this.i1[4], this.f1, false);
+            int[] iArr5 = this.i1;
+            int i10 = iArr5[4] + 1;
+            if (i10 < this.h1[4]) {
+                iArr5[4] = i10;
+            }
+            int[] iArr6 = this.l1;
+            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
+                this.O = true;
+                this.N++;
+            }
+            int i11 = this.c1;
+            int i12 = this.e1;
+            if (i11 == i12 && i12 == this.d1) {
+                if (this.l1[0] == this.k1[0] - 100) {
+                    this.m1 = true;
+                    if (i11 == 5) {
+                        WeakReference weakReference = this.I;
+                        if (weakReference == null) {
+                            runnable = null;
+                        } else {
+                            runnable = (Runnable) weakReference.get();
+                        }
+                        if (runnable != null) {
+                            bm.f3(runnable);
+                        }
+                    }
+                }
+            } else {
+                this.i1[0] = -1;
+            }
+            i = c;
+        }
+        if (i < 0) {
+            return 2;
+        }
+        Utilities.copyBitmaps(this.f1, bitmap);
+        return 1;
+    }
+
+    @Override
+    public final void y(boolean z) {
+        this.l0 = false;
+        this.m0 = true;
+        i();
+        g();
+        if (!this.Z0 && !this.W0) {
+            if (this.Q == null) {
+                S(true);
+                A();
+                return;
+            }
+            this.W = true;
+            return;
+        }
+        this.X0 = true;
+    }
+
+    @Override
+    public final void d() {
     }
 }

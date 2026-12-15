@@ -1,45 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class jc7 extends aa2 {
-    public final nc7 B0;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
+public final class jc7 implements Runnable {
+    public final byte a;
+    public final yc7 b;
+    public final EditText c;
 
-    public jc7(nc7 nc7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = nc7Var;
+    public jc7(yc7 yc7Var, EditText editText, byte b) {
+        this.a = b;
+        this.b = yc7Var;
+        this.c = editText;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        nc7 nc7Var = this.B0;
-        nc7Var.X.i0(nc7Var.c0.getAvatarImageView().getX(), nc7Var.c0.getAvatarImageView().getY(), nc7Var.c0.getAvatarImageView().getWidth(), nc7Var.c0.getAvatarImageView().getHeight());
-        if (nc7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, nc7Var.X.r(), nc7Var.X.s());
-            nc7Var.X.h(canvas, null);
-            canvas.restore();
+    public final void run() {
+        byte b = this.a;
+        EditText editText = this.c;
+        yc7 yc7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!yc7Var.t0) {
+                    try {
+                        Window window = yc7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        yc7Var.t0 = true;
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                    }
+                }
+                bm.g3(new jc7(yc7Var, editText, (byte) 1), 100L);
+                return;
+            default:
+                bm.H3(editText);
+                if (yc7Var.W != null) {
+                    yc7Var.b(yc7Var.r0);
+                    yc7Var.X.setScaleX(yc7Var.W.getScaleX());
+                    yc7Var.X.setScaleY(yc7Var.W.getScaleY());
+                    return;
+                }
+                return;
         }
-        if (nc7Var.Y) {
-            int r = (int) (nc7Var.X.r() - (jwb.T0.getIntrinsicWidth() / 2));
-            int s = (int) (nc7Var.X.s() - (jwb.T0.getIntrinsicHeight() / 2));
-            Drawable drawable = jwb.T0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, jwb.T0.getIntrinsicHeight() + s);
-            jwb.T0.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
     }
 }

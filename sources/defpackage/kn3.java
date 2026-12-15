@@ -1,58 +1,40 @@
 package defpackage;
 
-import android.view.View;
-public final class kn3 implements View.OnClickListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class kn3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Runnable b;
+    public final ln3 b;
 
-    public kn3(Runnable runnable, byte b) {
+    public kn3(ln3 ln3Var, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = ln3Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Runnable runnable = this.b;
+        ln3 ln3Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
+                Runnable runnable = ln3Var.b;
                 if (runnable != null) {
                     runnable.run();
+                }
+                if (animator == ln3Var.e) {
+                    ln3Var.e = null;
                     return;
                 }
                 return;
-            case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                runnable.run();
-                return;
-            case 9:
-                runnable.run();
-                return;
-            case 10:
-                runnable.run();
-                return;
             default:
-                runnable.run();
+                Runnable runnable2 = ln3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == ln3Var.e) {
+                    ln3Var.e = null;
+                    return;
+                }
                 return;
         }
     }

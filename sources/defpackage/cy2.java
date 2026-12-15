@@ -1,198 +1,50 @@
 package defpackage;
 
-import android.content.ClipData;
 import android.content.Context;
-import android.net.Uri;
-import android.os.Bundle;
-import android.view.ContentInfo;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.Executor;
-public final class cy2 implements by2, ey2 {
-    public static cy2 g;
-    public final byte a = 0;
-    public Object b;
-    public byte c;
-    public boolean d;
-    public Object e;
-    public Object f;
-
-    public cy2(cy2 cy2Var) {
-        ClipData clipData = (ClipData) cy2Var.b;
-        clipData.getClass();
-        this.b = clipData;
-        byte b = cy2Var.c;
-        if (b >= 0) {
-            if (b <= 5) {
-                this.c = b;
-                this.d = cy2Var.d;
-                this.e = (Uri) cy2Var.e;
-                this.f = (Bundle) cy2Var.f;
-                return;
-            }
-            Locale locale = Locale.US;
-            ih6.i("source is out of range of [0, 5] (too high)");
-            throw null;
-        }
-        Locale locale2 = Locale.US;
-        ih6.i("source is out of range of [0, 5] (too low)");
-        throw null;
-    }
-
-    public static synchronized cy2 g(Context context) {
-        cy2 cy2Var;
-        synchronized (cy2.class) {
-            cy2Var = g;
-            if (cy2Var == null) {
-                cy2Var = new cy2(context);
-                g = cy2Var;
-            }
-        }
-        return cy2Var;
-    }
-
-    @Override
-    public final int a() {
-        return this.d ? 1 : 0;
-    }
-
-    @Override
-    public final ClipData b() {
-        return (ClipData) this.b;
-    }
-
-    @Override
-    public final fy2 build() {
-        return new fy2(new cy2(this));
-    }
-
-    @Override
-    public final void c(Uri uri) {
-        this.e = uri;
-    }
-
-    @Override
-    public final void d(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final ContentInfo e() {
-        return null;
-    }
-
-    @Override
-    public final int f() {
-        return this.c;
-    }
-
-    public final int h() {
-        byte b;
-        synchronized (this.f) {
-            b = this.c;
-        }
-        return b;
-    }
-
-    public final void i(int i) {
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            xq7 xq7Var = (xq7) it.next();
-            if (xq7Var.a.get() == null) {
-                copyOnWriteArrayList.remove(xq7Var);
-            }
-        }
-        synchronized (this.f) {
-            if (this.d && this.c == i) {
-                return;
-            }
-            this.d = true;
-            this.c = i;
-            Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
-            while (it2.hasNext()) {
-                xq7 xq7Var2 = (xq7) it2.next();
-                xq7Var2.b.execute(new qa7(xq7Var2, (byte) 10));
-            }
-        }
-    }
-
-    @Override
-    public final void setExtras(Bundle bundle) {
-        this.f = bundle;
-    }
-
-    public final String toString() {
-        String str;
-        String valueOf;
-        String str2;
-        switch (this.a) {
-            case 1:
-                Uri uri = (Uri) this.e;
-                StringBuilder sb = new StringBuilder("ContentInfoCompat{clip=");
-                sb.append(((ClipData) this.b).getDescription());
-                sb.append(", source=");
-                byte b = this.c;
-                if (b != 0) {
-                    if (b != 1) {
-                        if (b != 2) {
-                            if (b != 3) {
-                                if (b != 4) {
-                                    if (b != 5) {
-                                        str = String.valueOf((int) b);
-                                    } else {
-                                        str = "SOURCE_PROCESS_TEXT";
-                                    }
-                                } else {
-                                    str = "SOURCE_AUTOFILL";
-                                }
-                            } else {
-                                str = "SOURCE_DRAG_AND_DROP";
-                            }
-                        } else {
-                            str = "SOURCE_INPUT_METHOD";
-                        }
-                    } else {
-                        str = "SOURCE_CLIPBOARD";
-                    }
-                } else {
-                    str = "SOURCE_APP";
-                }
-                sb.append(str);
-                sb.append(", flags=");
-                boolean z = this.d;
-                if (z) {
-                    valueOf = "FLAG_CONVERT_TO_PLAIN_TEXT";
-                } else {
-                    valueOf = String.valueOf(z ? 1 : 0);
-                }
-                sb.append(valueOf);
-                String str3 = "";
-                if (uri == null) {
-                    str2 = "";
-                } else {
-                    str2 = ", hasLinkUri(" + uri.toString().length() + ")";
-                }
-                sb.append(str2);
-                if (((Bundle) this.f) != null) {
-                    str3 = ", hasExtras";
-                }
-                return j10.k(sb, str3, "}");
-            default:
-                return super.toString();
-        }
-    }
+import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class cy2 extends LinearLayout {
+    public final mf0 a;
 
     public cy2(Context context) {
-        Executor a = ze0.a();
-        this.b = a;
-        this.e = new CopyOnWriteArrayList();
-        this.f = new Object();
-        this.c = (byte) 0;
-        a.execute(new fk7(this, context, (byte) 4));
+        super(context);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.setImageDrawable(new ph6(mf0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", bm.M(110.0f), bm.M(110.0f)));
+        if (!bm.R1()) {
+            addView(mf0Var, x2f.r(110, 110, 49));
+        }
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        xyb.X(textView, vxb.A6, null);
+        textView.setGravity(1);
+        textView.setText(fi6.M0(2131747865, null));
+        textView.setTypeface(bm.o());
+        addView(textView, x2f.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        xyb.X(textView2, vxb.W6, null);
+        textView2.setGravity(1);
+        textView2.setText(fi6.M0(2131747864, null));
+        textView2.setMaxWidth(bm.M(260.0f));
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, x2f.t(-2, -2, 49, 0, 0, 0, 19));
+        o61 o61Var = new o61(null, context, true);
+        o61Var.setUseWrapContent(true);
+        o61Var.f();
+        o61Var.setPadding(bm.M(28.0f), 0, bm.M(28.0f), 0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new ip2(2131231137, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) fi6.M0(2131747994, null));
+        o61Var.i(spannableStringBuilder, false, true);
+        addView(o61Var, x2f.r(-2, 44, 49));
     }
 
-    public cy2() {
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.setImageDrawable(new ab9(2131624318, bm.M(110.0f), bm.M(110.0f)));
     }
 }

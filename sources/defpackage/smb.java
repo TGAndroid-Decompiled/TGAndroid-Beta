@@ -1,4 +1,4 @@
 package defpackage;
-public interface smb extends ub3 {
-    void b(long j);
+public final class smb implements na4 {
+    public final byte a;
 }

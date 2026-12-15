@@ -1,344 +1,189 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.HashSet;
-public abstract class i71 extends View implements bwb {
-    public static final int[] a0;
-    public static final int[] b0;
-    public static long c0;
-    public static Long d0;
-    public static Long e0;
-    public final Paint E;
-    public RectF F;
-    private Path G;
-    public final Paint H;
-    public final Paint I;
-    public final LinearGradient J;
-    public final LinearGradient K;
-    public final Matrix L;
-    public final Matrix M;
-    public final ho N;
-    public final ho O;
-    public final ho P;
-    public final ho Q;
-    public j3b R;
-    public boolean S;
-    public boolean T;
-    public int U;
-    public int[] V;
-    public float[] W;
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final boolean d;
-    public final boolean e;
-    public final int[] f;
-    public boolean h;
-    public final fn n;
-    public boolean r;
-    public final fn s;
-    public final g71[] w;
-    public final float[] x;
-    public final RectF y;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class i71 {
+    public final int a;
+    public boolean b = false;
+    public final int[] c = {-1, -1, -1, -1};
 
-    static {
-        int i = jwb.ak;
-        int i2 = jwb.Wj;
-        int i3 = jwb.Xj;
-        int i4 = jwb.ek;
-        int i5 = jwb.bk;
-        int i6 = jwb.Yj;
-        int i7 = jwb.ck;
-        int i8 = jwb.fk;
-        int i9 = jwb.Zj;
-        a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
-        b0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
-        c0 = -1L;
+    public i71(int i) {
+        this.a = i;
     }
 
-    public i71(Context context, int i, int[] iArr, int i2, int[] iArr2) {
-        super(context);
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.h = true;
-        r63 r63Var = r63.h;
-        this.n = new fn(750L, this, r63Var);
-        this.r = false;
-        this.s = new fn(650L, this, r63Var);
-        this.x = new float[2];
-        this.y = new RectF();
-        Paint paint = new Paint(1);
-        this.E = paint;
-        this.G = new Path();
-        Paint paint2 = new Paint(1);
-        this.H = paint2;
-        Paint paint3 = new Paint(1);
-        this.I = paint3;
-        ho hoVar = new ho(false, true, true);
-        this.N = hoVar;
-        ho hoVar2 = new ho(false, true, true);
-        this.O = hoVar2;
-        ho hoVar3 = new ho(false, true, true);
-        this.P = hoVar3;
-        ho hoVar4 = new ho(false, true, true);
-        this.Q = hoVar4;
-        this.S = true;
-        this.U = -1;
-        setLayerType(2, null);
-        this.f = iArr2;
-        this.d = i2;
-        this.e = i2 == 0;
-        this.w = new g71[i];
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(jwb.x0(null, jwb.i6, false));
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
-        this.J = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
-        this.K = linearGradient2;
-        this.L = new Matrix();
-        this.M = new Matrix();
-        paint2.setShader(linearGradient);
-        paint3.setShader(linearGradient);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        hoVar.n(0.2f, 450L, r63Var);
-        hoVar.B = 0.6f;
-        hoVar.u(jwb.x0(null, jwb.G6, false));
-        hoVar.x(am.o());
-        hoVar.w(am.M(32.0f));
-        hoVar.b = 17;
-        hoVar2.n(0.6f, 450L, r63Var);
-        hoVar2.B = 0.6f;
-        hoVar2.u(jwb.x0(null, jwb.y6, false));
-        hoVar2.w(am.M(12.0f));
-        hoVar2.b = 17;
-        hoVar3.n(0.2f, 450L, r63Var);
-        hoVar3.B = 0.6f;
-        hoVar3.a.setShader(linearGradient2);
-        hoVar3.x(am.o());
-        hoVar3.w(am.M(32.0f));
-        hoVar3.b = 17;
-        hoVar4.n(0.6f, 450L, r63Var);
-        hoVar4.B = 0.6f;
-        hoVar4.a.setShader(linearGradient2);
-        hoVar4.x(am.o());
-        hoVar4.w(am.M(12.0f));
-        hoVar4.b = 17;
-        int i3 = 0;
-        while (true) {
-            g71[] g71VarArr = this.w;
-            if (i3 < g71VarArr.length) {
-                g71 g71Var = new g71(this);
-                g71VarArr[i3] = g71Var;
-                int v = jwb.v(jwb.x0(null, iArr[i3], false), 50331648);
-                int v2 = jwb.v(jwb.x0(null, iArr[i3], false), 822083583);
-                Typeface typeface = am.a;
-                RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, am.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
-                g71Var.v = radialGradient;
-                Matrix matrix = new Matrix();
-                g71Var.w = matrix;
-                radialGradient.setLocalMatrix(matrix);
-                g71Var.q.setShader(g71Var.v);
-                i3++;
-            } else {
-                return;
+    public static long a(int i) {
+        if (i == 0) {
+            return 604800L;
+        }
+        if (i == 1) {
+            return 2592000L;
+        }
+        if (i == 3) {
+            return 86400L;
+        }
+        if (i == 6) {
+            return 172800L;
+        }
+        if (i == 5) {
+            boolean z = o21.a;
+            return Long.MAX_VALUE;
+        }
+        return Long.MAX_VALUE;
+    }
+
+    public static int b(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == 1) {
+            return 1;
+        }
+        if (i == 2) {
+            return 0;
+        }
+        if (i == 3) {
+            return 6;
+        }
+        return doa.F;
+    }
+
+    public static String f(int i) {
+        if (i == 5) {
+            return fi6.G(1, "Minutes", new Object[0]);
+        }
+        if (i == 3) {
+            return fi6.G(1, "Days", new Object[0]);
+        }
+        if (i == 6) {
+            return fi6.G(2, "Days", new Object[0]);
+        }
+        if (i == 0) {
+            return fi6.G(1, "Weeks", new Object[0]);
+        }
+        if (i == 1) {
+            return fi6.G(1, "Months", new Object[0]);
+        }
+        return fi6.M0(2131753837, null);
+    }
+
+    public final int c(int i) {
+        boolean z = this.b;
+        int[] iArr = this.c;
+        if (!z) {
+            this.b = true;
+            for (int i2 = 0; i2 < 4; i2++) {
+                iArr[i2] = doa.q().getInt(ms9.j(i2, "keep_media_type_"), b(i2));
             }
         }
-    }
-
-    public static void a(Canvas canvas, ho hoVar, float f, float f2, float f3, float f4) {
-        if (f4 <= 0.0f) {
-            return;
+        int i3 = iArr[i];
+        if (i3 == -1) {
+            return doa.F;
         }
-        hoVar.C = (int) (f4 * 255.0f);
-        hoVar.setBounds(0, 0, 0, 0);
-        canvas.save();
-        canvas.translate(f, f2);
-        canvas.scale(f3, f3);
-        hoVar.draw(canvas);
-        canvas.restore();
-        hoVar.h();
+        return i3;
     }
 
-    public static float f(float f) {
-        return (float) ((f / 180.0f) * 3.141592653589793d);
-    }
-
-    public int b() {
-        return 200;
-    }
-
-    public abstract void c(int i, boolean z);
-
-    public int d() {
-        return 0;
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r65) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i71.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i71.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public final void e(long r30, boolean r32, defpackage.h71... r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i71.e(long, boolean, h71[]):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T = true;
-        int i = 0;
-        while (true) {
-            g71[] g71VarArr = this.w;
-            if (i < g71VarArr.length) {
-                g71 g71Var = g71VarArr[i];
-                if (g71Var.b == null) {
-                    boolean z = this.e;
-                    int[] iArr = this.f;
-                    if (z) {
-                        g71Var.b = qob.d(iArr[i], am.M(16.0f), am.M(16.0f), -1);
-                    } else {
-                        g71Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
-                    }
-                }
-                i++;
-            } else {
-                return;
+    public final ArrayList d(int i) {
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        SharedPreferences j = wkc.h(this.a).j();
+        String string = j.getString("keep_media_exceptions_" + i, "");
+        if (TextUtils.isEmpty(string)) {
+            return arrayList;
+        }
+        ByteBuffer wrap = ByteBuffer.wrap(Utilities.v(string));
+        int i2 = wrap.getInt();
+        for (int i3 = 0; i3 < i2; i3++) {
+            long j2 = wrap.getLong();
+            g71 g71Var = new g71(j2, wrap.getInt());
+            if (!hashSet.contains(Long.valueOf(j2))) {
+                hashSet.add(Long.valueOf(j2));
+                arrayList.add(g71Var);
             }
         }
+        wrap.clear();
+        return arrayList;
     }
 
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = 0;
-        this.T = false;
-        while (true) {
-            g71[] g71VarArr = this.w;
-            if (i < g71VarArr.length) {
-                Bitmap bitmap = g71VarArr[i].b;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    g71VarArr[i].b = null;
-                }
-                i++;
-            } else {
-                return;
+    public final LongSparseArray e() {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        for (int i = 0; i < 3; i++) {
+            ArrayList d = d(i);
+            for (int i2 = 0; i2 < d.size(); i2++) {
+                longSparseArray.put(((g71) d.get(i2)).a, (g71) d.get(i2));
             }
         }
+        return longSparseArray;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = am.M(b());
-        int M2 = am.M(172.0f);
-        RectF rectF = this.a;
-        rectF.set((size - M2) / 2.0f, (M - M2) / 2.0f, (size + M2) / 2.0f, (M2 + M) / 2.0f);
-        Matrix matrix = this.L;
-        matrix.reset();
-        matrix.setTranslate(rectF.left, 0.0f);
-        this.J.setLocalMatrix(matrix);
-        Matrix matrix2 = this.M;
-        matrix2.reset();
-        matrix2.setTranslate(rectF.left, -rectF.centerY());
-        this.K.setLocalMatrix(matrix2);
-        j3b j3bVar = this.R;
-        if (j3bVar != null) {
-            j3bVar.a.set(0.0f, 0.0f, am.M(140.0f), am.M(140.0f));
-            this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
-            this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            this.R.f();
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
-    }
-
-    public void setInterceptTouch(boolean z) {
-        this.S = z;
-    }
-
-    public void setSelected(int i) {
-        boolean z;
-        if (i == this.U) {
-            return;
-        }
-        int i2 = 0;
-        while (true) {
-            g71[] g71VarArr = this.w;
-            if (i2 < g71VarArr.length) {
-                if (i == i2 && g71VarArr[i2].d <= 0.0f) {
-                    i = -1;
-                }
-                g71 g71Var = g71VarArr[i2];
-                if (i == i2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                g71Var.n = z;
-                i2++;
-            } else {
-                this.U = i;
-                invalidate();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void updateColors() {
+    public final void g(ArrayList arrayList) {
+        int i;
+        int i2 = this.a;
+        gg4 gg4Var = uf4.H(i2).d;
+        gg4Var.getClass();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        LongSparseArray longSparseArray = new LongSparseArray();
+        gg4Var.i(new kp1(gg4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
         try {
-            this.E.setColor(jwb.x0(null, jwb.i6, false));
-            try {
-                ho hoVar = this.N;
-                if (hoVar != null) {
-                    hoVar.u(jwb.x0(null, jwb.G6, false));
+            countDownLatch.await();
+        } catch (InterruptedException e) {
+            zf4.g(e, true);
+        }
+        LongSparseArray e2 = e();
+        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
+            long keyAt = longSparseArray.keyAt(i3);
+            ArrayList arrayList2 = (ArrayList) longSparseArray.valueAt(i3);
+            if (keyAt >= 0) {
+                i = 0;
+            } else {
+                long j = -keyAt;
+                TLRPC.Chat M0 = ij7.s1(i2).M0(Long.valueOf(j));
+                if (M0 == null) {
+                    M0 = wl7.a0(i2).Q(j);
                 }
-                ho hoVar2 = this.O;
-                if (hoVar2 != null) {
-                    hoVar2.u(jwb.x0(null, jwb.y6, false));
+                if (M0 == null) {
+                    i = -1;
+                } else if (bf2.T(M0)) {
+                    i = 2;
+                } else {
+                    i = 1;
                 }
-            } catch (Exception e) {
-                lf4.g(e, true);
             }
-            invalidate();
-        } catch (Exception e2) {
-            lf4.g(e2, true);
+            g71 g71Var = (g71) e2.get(keyAt);
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                h71 h71Var = (h71) arrayList2.get(i4);
+                if (i >= 0) {
+                    h71Var.c = i;
+                }
+                if (g71Var != null) {
+                    h71Var.b = g71Var.b;
+                }
+            }
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void h(int i, ArrayList arrayList) {
+        String j = ms9.j(i, "keep_media_exceptions_");
+        boolean isEmpty = arrayList.isEmpty();
+        int i2 = this.a;
+        if (isEmpty) {
+            wkc.h(i2).j().edit().remove(j).apply();
+            return;
+        }
+        int size = arrayList.size();
+        ByteBuffer allocate = ByteBuffer.allocate((size * 12) + 4);
+        allocate.putInt(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            allocate.putLong(((g71) arrayList.get(i3)).a);
+            allocate.putInt(((g71) arrayList.get(i3)).b);
+        }
+        wkc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
+        allocate.clear();
     }
 }

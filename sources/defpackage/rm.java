@@ -1,147 +1,106 @@
 package defpackage;
 
 import android.graphics.Rect;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
 public final class rm {
-    public static int m;
-    public pm a;
-    public Rect b;
-    public ArrayList c;
-    public View d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public ImageReceiver j;
-    public int k;
-    public long l;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public long i;
+    public boolean j;
+    public float k;
+    public final sm l;
 
-    public static rm a(pm pmVar, boolean z, boolean z2) {
-        int i = djc.t0;
-        ?? obj = new Object();
-        obj.b = new Rect();
-        obj.c = new ArrayList();
-        obj.g = true;
-        obj.k = -1;
-        obj.a = pmVar;
-        obj.f = z;
-        obj.h = i;
-        obj.i = z2;
-        obj.e = System.currentTimeMillis();
-        if (z2 && ae6.e(4112)) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            obj.j = imageReceiver;
-            if (z) {
-                imageReceiver.b = true;
-            }
-        }
-        return obj;
+    public rm(sm smVar) {
+        this.l = smVar;
     }
 
-    public final void b(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm.b(android.graphics.Canvas):void");
-    }
-
-    public final boolean c() {
-        if (System.currentTimeMillis() - this.e > 2500) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(View view) {
-        this.a.o(view);
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-            imageReceiver.f();
-        }
-    }
-
-    public final void e(int i, int i2, int i3, int i4) {
-        Rect rect = this.b;
-        rect.set(i, i2, i3, i4);
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null) {
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public final void f(View view) {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_availableReaction tL_availableReaction;
-        TLRPC.Document document;
-        boolean z3 = this.f;
-        int i = this.h;
-        pm pmVar = this.a;
-        pmVar.b(view);
-        this.d = view;
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null && this.i) {
-            imageReceiver.I();
-            TLRPC.Document document2 = pmVar.e;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
-            String V = ca7.V(document2, null, null);
-            if (V != null && (tL_availableReaction = (TLRPC.TL_availableReaction) rx6.d0(i).r.get(V)) != null && (document = tL_availableReaction.around_animation) != null) {
-                if (z3) {
-                    StringBuilder sb = new StringBuilder();
-                    int i2 = m;
-                    m = i2 + 1;
-                    imageReceiver.w1 = gp9.l(sb, i2, " ");
-                    int f = ey3.f();
-                    TLRPC.Document document3 = tL_availableReaction.around_animation;
-                    z = true;
-                    imageReceiver.d0(vs5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
-                } else {
-                    vs5 b = vs5.b(document);
-                    String a = oc9.a();
-                    TLRPC.Document document4 = tL_availableReaction.around_animation;
-                    z = true;
-                    imageReceiver.d0(b, a, null, null, document4, 0);
-                }
-                z2 = z;
-            } else {
-                z = true;
-                z2 = false;
-            }
-            if (!z2) {
-                String str = djc.h(i).e0;
-                if (str != null && (tL_messages_stickerSet = rx6.d0(i).q0(str)) == null) {
-                    tL_messages_stickerSet = rx6.d0(i).o0(str);
-                }
-                if (tL_messages_stickerSet != null) {
-                    int i3 = this.k;
-                    if (i3 < 0) {
-                        i3 = Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size());
-                        this.k = i3;
-                    }
-                    if (z3) {
-                        StringBuilder sb2 = new StringBuilder();
-                        int i4 = m;
-                        m = i4 + 1;
-                        imageReceiver.w1 = gp9.l(sb2, i4, " ");
-                        int f2 = ey3.f();
-                        imageReceiver.d0(vs5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
-                    } else {
-                        imageReceiver.d0(vs5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
-                    }
-                    z2 = z;
+    public final void a() {
+        float f;
+        long j;
+        sm smVar = this.l;
+        boolean z = smVar.f;
+        ArrayList arrayList = smVar.c;
+        Rect rect = smVar.b;
+        float f2 = 0.0f;
+        this.h = 0.0f;
+        float b = b();
+        float c = c();
+        for (int i = 0; i < 20; i++) {
+            float b2 = b();
+            float c2 = c();
+            float f3 = 2.1474836E9f;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                float f4 = ((rm) arrayList.get(i2)).c - b2;
+                float f5 = ((rm) arrayList.get(i2)).d - c2;
+                float f6 = (f5 * f5) + (f4 * f4);
+                if (f6 < f3) {
+                    f3 = f6;
                 }
             }
-            if (z2) {
-                if (imageReceiver.y() != null) {
-                    imageReceiver.y().J(0, false, z);
-                }
-                imageReceiver.M(0);
-                return;
+            if (f3 > f2) {
+                b = b2;
+                c = c2;
+                f2 = f3;
             }
-            imageReceiver.g0(new z99(2131623995, am.M(60.0f), am.M(60.0f), false, null));
         }
+        if (z) {
+            f = 0.8f;
+        } else {
+            f = 0.5f;
+        }
+        this.c = b;
+        if (b > rect.width() * f) {
+            this.a = rect.width() * f;
+        } else {
+            float width = rect.width() * f;
+            this.a = width;
+            if (this.c > width) {
+                this.c = width - 0.1f;
+            }
+        }
+        fed fedVar = Utilities.c;
+        this.b = o40.B(Math.abs(((int) fedVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
+        if (z) {
+            float B = o40.B(Math.abs(((int) fedVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B;
+            this.g = (((Math.abs(((int) fedVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = o40.B(Math.abs(((int) fedVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.e = rect.height() + this.f;
+            j = Math.abs(((int) fedVar.nextLong()) % 600) + 1000;
+            this.i = j;
+        } else {
+            float B2 = o40.B(Math.abs(((int) fedVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B2;
+            this.g = (((Math.abs(((int) fedVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.d = c;
+            this.e = c + rect.height();
+            j = 1800;
+            this.i = 1800L;
+        }
+        this.i = ((float) j) / 1.75f;
+        this.j = fedVar.nextBoolean();
+        this.k = ((((int) fedVar.nextLong()) % 100) / 100.0f) * 20.0f;
+    }
+
+    public final float b() {
+        sm smVar = this.l;
+        boolean z = smVar.f;
+        Rect rect = smVar.b;
+        if (z) {
+            float width = rect.width() * 1.5f;
+            return o40.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, width, rect.width() * (-0.25f));
+        }
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
+    }
+
+    public final float c() {
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
     }
 }

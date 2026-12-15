@@ -1,20 +1,16 @@
 package defpackage;
-public final class oua extends ez2 {
-    public kp7 a;
-    public boolean b;
-    public Object c;
-    public final qua d;
-    public int e;
 
-    public oua(qua quaVar, dz2 dz2Var) {
-        super(dz2Var);
-        this.d = quaVar;
-    }
+import android.telephony.SubscriptionManager;
+import org.telegram.messenger.Utilities;
+public final class oua extends SubscriptionManager.OnSubscriptionsChangedListener {
+    public boolean a;
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, this);
+    public final void onSubscriptionsChanged() {
+        if (this.a) {
+            this.a = false;
+        } else {
+            Utilities.d.b(new in6((byte) 29));
+        }
     }
 }

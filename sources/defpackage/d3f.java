@@ -1,36 +1,22 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.ArrayList;
 public abstract class d3f {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((eac) obj).a.g.t;
-            if (tl7.m(str2)) {
-                return "video/mp4";
-            }
-            if (tl7.i(str2)) {
-                z = true;
-            } else if (tl7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
+    public static final void a(orc orcVar, op opVar, n96 n96Var) {
+        AutoCloseable autoCloseable;
+        opVar.getClass();
+        n96Var.getClass();
+        prc prcVar = orcVar.a;
+        synchronized (prcVar.a) {
+            autoCloseable = (AutoCloseable) prcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+        }
+        j2a j2aVar = (j2a) autoCloseable;
+        if (j2aVar != null && !j2aVar.c) {
+            j2aVar.a(opVar, n96Var);
+            m96 m96Var = ((x96) n96Var).b;
+            if (m96Var != m96.b && m96Var.compareTo(m96.d) < 0) {
+                n96Var.a(new xe3(n96Var, opVar, (byte) 1));
+            } else {
+                opVar.g();
             }
         }
-        if (z) {
-            return "audio/mp4";
-        }
-        if (str != null) {
-            return str;
-        }
-        return "application/mp4";
     }
 }

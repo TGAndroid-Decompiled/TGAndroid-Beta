@@ -1,12 +1,10 @@
 package defpackage;
+public interface mob {
+    cob i(int i, int i2, byte[] bArr);
 
-import android.graphics.RectF;
-public final class mob {
-    public final RectF a;
-    public final float b;
+    void l(byte[] bArr, int i, int i2, lob lobVar, ew2 ew2Var);
 
-    public mob(RectF rectF, float f) {
-        this.a = rectF;
-        this.b = f;
-    }
+    int p();
+
+    void reset();
 }

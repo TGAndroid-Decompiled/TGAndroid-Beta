@@ -1,24 +1,18 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.NinePatchDrawable;
-import java.util.Arrays;
-public final class y25 {
-    public NinePatchDrawable b;
-    public NinePatchDrawable d;
-    public NinePatchDrawable f;
-    public final float[] g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public final Bitmap[] a = new Bitmap[1];
-    public final Bitmap[] c = new Bitmap[1];
-    public final Bitmap[] e = new Bitmap[1];
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
+public final class y25 extends vda {
+    public final n35 q2;
 
-    public y25() {
-        float[] fArr = new float[8];
-        this.g = fArr;
-        Arrays.fill(fArr, am.M(11.0f));
+    public y25(n35 n35Var, Context context, int i, TL_stars.StarGift starGift, long j, t25 t25Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, t25Var, z, z2);
+        this.q2 = n35Var;
+    }
+
+    @Override
+    public final m41 U0() {
+        n35 n35Var = this.q2;
+        return new m41(n35Var.c, n35Var.H0);
     }
 }

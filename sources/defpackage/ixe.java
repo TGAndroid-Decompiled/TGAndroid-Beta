@@ -1,35 +1,6 @@
 package defpackage;
-public final class ixe extends rfe {
-    private static final ixe zzb;
-
-    static {
-        ?? rfeVar = new rfe();
-        zzb = rfeVar;
-        rfe.k(ixe.class, rfeVar);
-    }
-
-    public static ixe n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new tde(zzb);
-                }
-                return new rfe();
-            }
-            return new ioe(zzb, "\u0004\u0000", null);
-        }
-        return (byte) 1;
+public abstract class ixe {
+    public static final java.lang.Object a(defpackage.iq4 r8, defpackage.kx8 r9, boolean r10, defpackage.rz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ixe.a(iq4, kx8, boolean, rz2):java.lang.Object");
     }
 }

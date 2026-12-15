@@ -1,17 +1,39 @@
 package defpackage;
-public final class p2e implements fy7 {
-    public static final p2e a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class p2e implements Parcelable {
+    public static final Parcelable.Creator<p2e> CREATOR = new tod((byte) 17);
+    public final Messenger a;
+
+    public p2e(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((p2e) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

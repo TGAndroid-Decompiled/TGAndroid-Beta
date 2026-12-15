@@ -1,40 +1,26 @@
 package defpackage;
-
-import org.telegram.ui.PasscodeActivity;
 public final class w58 implements Runnable {
     public final byte a;
-    public final PasscodeActivity b;
-    public final boolean c;
+    public final y58 b;
+    public final oy c;
 
-    public w58(PasscodeActivity passcodeActivity, boolean z, byte b) {
+    public w58(y58 y58Var, oy oyVar, byte b) {
         this.a = b;
-        this.b = passcodeActivity;
-        this.c = z;
+        this.b = y58Var;
+        this.c = oyVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        PasscodeActivity passcodeActivity = this.b;
+        oy oyVar = this.c;
+        y58 y58Var = this.b;
         switch (b) {
             case 0:
-                passcodeActivity.getMediaDataController().o();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    pb6 pb6Var = passcodeActivity.V;
-                    if (pb6Var != null) {
-                        am.f3(pb6Var);
-                        passcodeActivity.V = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                }
-                ru7.e().k(53, new Object[0]);
+                y58Var.p(oyVar, true);
                 return;
             default:
-                passcodeActivity.x.e(true, z);
-                am.r(passcodeActivity.U);
+                y58Var.f.f(new w58(y58Var, oyVar, (byte) 0));
                 return;
         }
     }

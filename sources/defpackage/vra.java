@@ -1,20 +1,39 @@
 package defpackage;
-public final class vra extends ez2 {
-    public String a;
-    public tra b;
-    public Object c;
-    public final wra d;
-    public int e;
 
-    public vra(wra wraVar, dz2 dz2Var) {
-        super(dz2Var);
-        this.d = wraVar;
+import android.content.Context;
+public final class vra extends yd2 {
+    public final byte je = 1;
+
+    public vra(Context context, int i) {
+        super(context, i);
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, null, this);
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.je) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = bm.M(24.0f);
+                } else {
+                    i = bm.q.x;
+                    M = bm.M(24.0f);
+                }
+                return i - M;
+            default:
+                return super.getParentWidth();
+        }
+    }
+
+    @Override
+    public final boolean isPressed() {
+        byte b = this.je;
+        return false;
+    }
+
+    public vra(Context context, int i, boolean z, s37 s37Var, rxb rxbVar) {
+        super(context, i, z, s37Var, rxbVar);
     }
 }

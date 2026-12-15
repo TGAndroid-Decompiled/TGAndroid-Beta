@@ -1,10 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qa1 {
-    public long a;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public byte d;
-    public boolean e;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+public final class qa1 extends zi5 {
+    public final int w0;
+    public final e x0;
+
+    public qa1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.w0 = i;
+        this.x0 = eVar;
+    }
+
+    @Override
+    public final void s0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.w0;
+        if (size == 1) {
+            TLRPC.User X1 = ij7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = ij7.s1(i).Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = ij7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new th7(this, i, X1, (byte) 2));
+                return;
+            }
+            zuc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new th7(i, hashSet, this.x0, (byte) 3));
+        }
+        finishFragment();
+    }
 }

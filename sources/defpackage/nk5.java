@@ -1,32 +1,32 @@
 package defpackage;
-
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
 public final class nk5 {
-    public final long a;
-    public final int b;
+    public final wbc a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-    public nk5(TLRPC.Message message) {
-        long B0 = ca7.B0(message);
-        int i = message.id;
-        this.a = B0;
-        this.b = i;
+    public nk5(wbc wbcVar) {
+        this.a = wbcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && nk5.class == obj.getClass()) {
-            nk5 nk5Var = (nk5) obj;
-            if (this.a == nk5Var.a && this.b == nk5Var.b) {
-                return true;
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                boolean z = this.m;
+                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

@@ -1,244 +1,344 @@
 package defpackage;
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.os.Handler;
-import android.util.Size;
-import android.view.Surface;
-public final class xu9 extends CameraCaptureSession.StateCallback {
-    public final byte a;
-    public final cv9 b;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_iv;
+public final class xu9 implements uo9 {
+    public final cv9 a;
 
-    public xu9(cv9 cv9Var, byte b) {
-        this.a = b;
-        this.b = cv9Var;
+    public xu9(cv9 cv9Var) {
+        this.a = cv9Var;
     }
 
     @Override
-    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
-        byte b = this.a;
-        cv9 cv9Var = this.b;
-        switch (b) {
-            case 0:
-                if (cv9Var.A == cameraCaptureSession) {
-                    cv9Var.A = null;
-                    cv9Var.C = null;
-                    cv9Var.o0 = false;
-                    return;
-                }
-                return;
-            default:
-                if (cv9Var.z == cameraCaptureSession) {
-                    cv9Var.z = null;
-                    cv9Var.B = null;
-                    cv9Var.P = false;
-                    cv9Var.j.b("capture session closed");
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
-        switch (this.a) {
-            case 0:
-                cameraCaptureSession.close();
-                cv9 cv9Var = this.b;
-                if (cv9Var.m0 && cv9Var.q0 != null && cameraCaptureSession.getDevice() == cv9Var.q0) {
-                    cv9Var.z("standby session configuration failed", null, true);
-                    return;
-                }
-                return;
-            default:
-                cameraCaptureSession.close();
-                cv9 cv9Var2 = this.b;
-                if (cv9Var2.y != null) {
-                    CameraDevice device = cameraCaptureSession.getDevice();
-                    cv9 cv9Var3 = this.b;
-                    if (device != cv9Var3.y) {
-                        cv9Var2 = cv9Var3;
-                    } else {
-                        if (cv9Var3.z == cameraCaptureSession) {
-                            cv9Var3.z = null;
-                            cv9Var3.B = null;
-                        }
-                        if (cv9Var3.U) {
-                            cv9 cv9Var4 = this.b;
-                            if (cv9Var4.y != null && !cv9Var4.Y) {
-                                cv9 cv9Var5 = this.b;
-                                if (cv9Var5.m0) {
-                                    cv9Var5.z("active session configuration failed", null, false);
-                                    return;
-                                } else if (cv9Var5.I == rw9.FPS_60) {
-                                    cv9Var5.A("60 fps session configuration failed", null);
-                                    return;
-                                } else {
-                                    cv9Var5.N(new IllegalStateException("Camera capture session configuration failed"));
-                                    return;
-                                }
-                            }
-                        }
-                        this.b.j.b("stale capture session configuration failure ignored");
-                        return;
-                    }
-                }
-                gv9 gv9Var = cv9Var2.j;
-                gv9Var.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
-                return;
-        }
-    }
-
-    @Override
-    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
-        Surface surface;
-        av9 av9Var;
+    public final void F1(vo9 vo9Var) {
+        int length;
+        SpannableStringBuilder spannableStringBuilder;
         boolean z;
         boolean z2;
-        String str;
-        switch (this.a) {
-            case 0:
-                if (this.b.U) {
-                    cv9 cv9Var = this.b;
-                    if (cv9Var.m0 && cv9Var.q0 != null) {
-                        CameraDevice device = cameraCaptureSession.getDevice();
-                        cv9 cv9Var2 = this.b;
-                        CameraDevice cameraDevice = cv9Var2.q0;
-                        if (device == cameraDevice && (surface = cv9Var2.u) != null && (av9Var = cv9Var2.r0) != null) {
-                            try {
-                                cv9Var2.A = cameraCaptureSession;
-                                cv9Var2.C = cv9Var2.v(cameraDevice, surface, av9Var, false, true);
-                                CaptureRequest build = this.b.C.build();
-                                cv9 cv9Var3 = this.b;
-                                cameraCaptureSession.setRepeatingRequest(build, cv9Var3.u1, cv9Var3.n);
-                                cv9 cv9Var4 = this.b;
-                                cv9Var4.o0 = true;
-                                cv9Var4.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + cv9.y(this.b.G0));
-                                this.b.o();
-                                return;
-                            } catch (Exception e) {
-                                this.b.z("standby request submission failed", e, true);
-                                return;
+        byte b;
+        int i;
+        vo9 editText;
+        Editable text;
+        cv9 cv9Var = this.a;
+        if (cv9Var.E != null && cv9Var.y != null) {
+            String obj = vo9Var.getText().toString();
+            ((qq9) cv9Var.E).a.q3.b(cv9Var, null);
+            String E = cv9.E(obj);
+            if (E != null) {
+                ArrayList a = co9.a(E);
+                if (!a.isEmpty()) {
+                    cv9Var.C((co9) a.get(0));
+                    return;
+                }
+            }
+            int p = cv9.p(vo9Var.getText().toString());
+            if (p != 0) {
+                ((qq9) cv9Var.E).c(cv9Var.y, p);
+                return;
+            }
+            bv9 q = cv9.q(cv9Var.y, vo9Var.getText().toString());
+            if (q != null) {
+                ((qq9) cv9Var.E).d(cv9Var.y, q.a, q.b, q.c, q.d, q.e);
+            } else if ((cv9Var.y.b instanceof TL_iv.pageBlockPullquote) && cv9Var.f.length() > 0) {
+                cv9Var.f();
+            } else {
+                zu9 zu9Var = cv9Var.E;
+                wl0 wl0Var = cv9Var.y;
+                gr9 gr9Var = ((qq9) zu9Var).a;
+                ArrayList arrayList = gr9Var.y4;
+                kjc kjcVar = gr9Var.h3;
+                ArrayList arrayList2 = gr9Var.u3;
+                int indexOf = arrayList2.indexOf(wl0Var);
+                if (indexOf >= 0) {
+                    tp9 tp9Var = gr9Var.S3;
+                    if (tp9Var != null) {
+                        tp9Var.d();
+                    }
+                    View J1 = gr9Var.J1(wl0Var);
+                    boolean z3 = J1 instanceof cv9;
+                    if (z3) {
+                        vo9 editText2 = ((cv9) J1).getEditText();
+                        Editable text2 = editText2.getText();
+                        length = editText2.getSelectionEnd();
+                        spannableStringBuilder = text2;
+                    } else {
+                        SpannableStringBuilder z4 = cv9.z(wl0Var.b);
+                        length = z4.length();
+                        spannableStringBuilder = z4;
+                    }
+                    if (length < 0 || length > spannableStringBuilder.length()) {
+                        length = spannableStringBuilder.length();
+                    }
+                    if (spannableStringBuilder.length() == 0) {
+                        if (!wl0Var.k.isEmpty()) {
+                            ArrayList arrayList3 = wl0Var.k;
+                            arrayList3.remove(arrayList3.size() - 1);
+                            gr9Var.A4();
+                            kjcVar.O(false);
+                            tp9 tp9Var2 = gr9Var.S3;
+                            if (tp9Var2 != null) {
+                                tp9Var2.h();
                             }
+                            gr9Var.post(new bq9(gr9Var, wl0Var, (byte) 27));
+                            return;
+                        } else if (wl0Var.c > 0) {
+                            gr9Var.w2(indexOf);
+                            gr9Var.A4();
+                            kjcVar.O(false);
+                            tp9 tp9Var3 = gr9Var.S3;
+                            if (tp9Var3 != null) {
+                                tp9Var3.h();
+                            }
+                            gr9Var.post(new bq9(gr9Var, wl0Var, (byte) 28));
+                            return;
                         }
                     }
+                    CharSequence subSequence = spannableStringBuilder.subSequence(0, length);
+                    CharSequence subSequence2 = spannableStringBuilder.subSequence(length, spannableStringBuilder.length());
+                    TL_iv.PageBlock pageBlock = wl0Var.b;
+                    ArrayList arrayList4 = wl0Var.k;
+                    if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                        long a2 = eo9.a();
+                        TL_iv.RichText richText = ((TL_iv.pageBlockBlockquote) wl0Var.b).caption;
+                        if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
+                            z = true;
+                            gr9Var.v3.put(Long.valueOf(a2), richText);
+                        } else {
+                            z = true;
+                        }
+                        arrayList4.add(Long.valueOf(a2));
+                        pageBlock = new TL_iv.pageBlockParagraph();
+                        wl0Var.b = pageBlock;
+                        z2 = z;
+                    } else {
+                        z = true;
+                        z2 = false;
+                    }
+                    cv9.b(pageBlock, subSequence);
+                    TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+                    cv9.b(pageblockparagraph, subSequence2);
+                    int i2 = wl0Var.d;
+                    if (i2 > 0) {
+                        i2++;
+                    }
+                    wl0 wl0Var2 = new wl0(pageblockparagraph, wl0Var.c, i2);
+                    wl0Var2.e = wl0Var.e;
+                    wl0Var2.k.addAll(arrayList4);
+                    int i3 = indexOf + 1;
+                    arrayList2.add(i3, wl0Var2);
+                    gr9Var.A4();
+                    if (z2) {
+                        kjcVar.O(false);
+                        tp9 tp9Var4 = gr9Var.S3;
+                        if (tp9Var4 != null) {
+                            tp9Var4.h();
+                        }
+                        gr9Var.post(new bq9(gr9Var, wl0Var2, (byte) 29));
+                        return;
+                    }
+                    if (z3 && (text = (editText = ((cv9) J1).getEditText()).getText()) != null && length >= 0 && length < text.length()) {
+                        editText.j2 = z;
+                        text.delete(length, text.length());
+                        editText.j2 = false;
+                    }
+                    kjcVar.T();
+                    gr9Var.x4(i3);
+                    int indexOf2 = arrayList.indexOf(wl0Var2);
+                    if (indexOf2 < 0) {
+                        kjcVar.f();
+                    } else {
+                        kg9 itemAnimator = gr9Var.getItemAnimator();
+                        gr9Var.setItemAnimator(null);
+                        kjcVar.i(indexOf2);
+                        if (wl0Var.d > 0 && (i = indexOf2 + 1) < arrayList.size()) {
+                            b = 1;
+                            kjcVar.m(i, (arrayList.size() - indexOf2) - 1);
+                        } else {
+                            b = 1;
+                        }
+                        gr9Var.post(new cq9(gr9Var, itemAnimator, b));
+                    }
+                    tp9 tp9Var5 = gr9Var.S3;
+                    if (tp9Var5 != null) {
+                        tp9Var5.h();
+                    }
+                    gr9Var.post(new lq9(gr9Var, wl0Var2, (byte) 0));
                 }
-                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
-                return;
-            default:
-                if (this.b.U && this.b.y != null) {
-                    CameraDevice device2 = cameraCaptureSession.getDevice();
-                    cv9 cv9Var5 = this.b;
-                    CameraDevice cameraDevice2 = cv9Var5.y;
-                    if (device2 == cameraDevice2) {
-                        cv9Var5.z = cameraCaptureSession;
+            }
+        }
+    }
+
+    @Override
+    public final void I(vo9 vo9Var, int i, int i2) {
+        zu9 zu9Var;
+        yvb textSelectionHelper;
+        cv9 cv9Var = this.a;
+        if (!cv9Var.G && i != i2 && (zu9Var = cv9Var.E) != null && (textSelectionHelper = ((qq9) zu9Var).a.getTextSelectionHelper()) != null) {
+            cv9Var.post(new q01(this, vo9Var, i2, textSelectionHelper, i, (byte) 6));
+        }
+    }
+
+    @Override
+    public final boolean O1(boolean z) {
+        wl0 wl0Var;
+        cv9 cv9Var = this.a;
+        zu9 zu9Var = cv9Var.E;
+        if (zu9Var != null && (wl0Var = cv9Var.y) != null) {
+            return ((qq9) zu9Var).a.c4(wl0Var, z);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean U(vo9 vo9Var) {
+        wl0 wl0Var;
+        ClipData primaryClip;
+        int indexOf;
+        cv9 cv9Var = this.a;
+        zu9 zu9Var = cv9Var.E;
+        if (zu9Var != null && (wl0Var = cv9Var.y) != null) {
+            gr9 gr9Var = ((qq9) zu9Var).a;
+            ClipboardManager clipboardManager = (ClipboardManager) gr9Var.getContext().getSystemService("clipboard");
+            if (clipboardManager != null && clipboardManager.hasPrimaryClip() && (primaryClip = clipboardManager.getPrimaryClip()) != null && primaryClip.getItemCount() != 0 && primaryClip.getDescription() != null && primaryClip.getDescription().hasMimeType("text/html")) {
+                try {
+                    String htmlText = primaryClip.getItemAt(0).getHtmlText();
+                    if (!TextUtils.isEmpty(htmlText)) {
+                        HashMap hashMap = new HashMap();
                         try {
-                            cv9Var5.F = cv9Var5.G;
-                            if (cameraDevice2 != null && cv9Var5.t != null) {
-                                cv9Var5.B = cv9Var5.v(cameraDevice2, cv9Var5.t, cv9Var5.g(), true, true);
-                                lv9 lv9Var = this.b.v;
-                                if (lv9Var != null) {
-                                    Handler handler = lv9Var.u;
-                                    if (lv9Var.r0 && handler != null) {
-                                        handler.post(new iv9(lv9Var, (byte) 0));
-                                    }
+                            ArrayList E4 = gr9Var.E4(nr9.z(htmlText, hashMap));
+                            if (!E4.isEmpty() && ((E4.size() != 1 || !gr9.I3((wl0) E4.get(0))) && (indexOf = gr9Var.u3.indexOf(wl0Var)) >= 0)) {
+                                int max = Math.max(0, Math.min(vo9Var.getSelectionStart(), vo9Var.getSelectionEnd()));
+                                boolean S4 = gr9Var.S4(indexOf, indexOf, max, Math.max(max, Math.max(vo9Var.getSelectionStart(), vo9Var.getSelectionEnd())), E4);
+                                if (S4 && !hashMap.isEmpty()) {
+                                    gr9Var.v3.putAll(hashMap);
                                 }
-                                cv9 cv9Var6 = this.b;
-                                if (cv9Var6.m0 && cv9Var6.s0 != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                if (cv9Var6.W && !z) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                CameraCaptureSession cameraCaptureSession2 = cv9Var6.z;
-                                CaptureRequest.Builder builder = cv9Var6.B;
-                                if (cameraCaptureSession2 != null && builder != null) {
-                                    cameraCaptureSession2.setRepeatingRequest(builder.build(), cv9Var6.u1, cv9Var6.n);
-                                }
-                                boolean z3 = this.b.d0;
-                                cv9 cv9Var7 = this.b;
-                                if (!z3) {
-                                    cv9Var7.n.removeCallbacks(cv9Var7.n1);
-                                    cv9 cv9Var8 = this.b;
-                                    cv9Var8.n.postDelayed(cv9Var8.n1, 2000L);
-                                } else {
-                                    cv9Var7.W();
-                                }
-                                cv9 cv9Var9 = this.b;
-                                if (cv9Var9.m0) {
-                                    cv9Var9.n0 = true;
-                                }
-                                if (!z) {
-                                    cv9Var9.W = false;
-                                }
-                                if (z2) {
-                                    cv9Var9.V = false;
-                                }
-                                cv9Var9.X = z2;
-                                gv9 gv9Var = this.b.j;
-                                StringBuilder sb = new StringBuilder("capture session configured: facing=");
-                                sb.append(this.b.F);
-                                sb.append(", fpsRange=");
-                                sb.append(this.b.J);
-                                sb.append(", elapsedMs=");
-                                sb.append(cv9.y(this.b.G0));
-                                sb.append(", segmentElapsedMs=");
-                                sb.append(cv9.y(this.b.E0));
-                                if (z2) {
-                                    str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + cv9.y(this.b.H0);
-                                } else {
-                                    str = "";
-                                }
-                                sb.append(str);
-                                gv9Var.b(sb.toString());
-                                cv9 cv9Var10 = this.b;
-                                cv9Var10.c.post(new su9(cv9Var10, (byte) 4));
-                                cv9 cv9Var11 = this.b;
-                                uj9 uj9Var = cv9Var11.k;
-                                pw9 pw9Var = cv9Var11.F;
-                                qw9 qw9Var = cv9Var11.H;
-                                rw9 rw9Var = cv9Var11.I;
-                                Size size = cv9Var11.q;
-                                cv9 cv9Var12 = this.b;
-                                ((ww9) uj9Var.b).i.post(new jx6(uj9Var, new zu9(pw9Var, qw9Var, rw9Var, size, cv9Var12.N, cv9Var12.F()), z2, (byte) 21));
-                                cv9 cv9Var13 = this.b;
-                                if (z) {
-                                    cv9Var13.o();
-                                    return;
-                                }
-                                pw9 pw9Var2 = cv9Var13.E;
-                                cv9 cv9Var14 = this.b;
-                                if (pw9Var2 != cv9Var14.F) {
-                                    cv9Var14.a0(cv9Var14.E);
-                                    return;
-                                }
-                                return;
+                                return S4;
                             }
-                            throw new IllegalStateException("Camera request surfaces are unavailable");
-                        } catch (Exception e2) {
-                            cv9 cv9Var15 = this.b;
-                            if (cv9Var15.m0) {
-                                cv9Var15.z("active request submission failed", e2, false);
-                                return;
-                            } else if (cv9Var15.I == rw9.FPS_60) {
-                                cv9Var15.A("60 fps request submission rejected", e2);
-                                return;
-                            } else {
-                                cv9Var15.N(e2);
-                                return;
-                            }
+                        } catch (Exception e) {
+                            zf4.g(e, true);
                         }
                     }
+                } catch (Exception unused) {
                 }
-                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void U0(CharSequence charSequence) {
+        zu9 zu9Var = this.a.E;
+        if (zu9Var != null) {
+            qq9 qq9Var = (qq9) zu9Var;
+            if (charSequence != null && charSequence.length() > 0) {
+                qq9Var.a.B4(charSequence.toString());
+            }
+        }
+    }
+
+    @Override
+    public final void d(vo9 vo9Var) {
+        zu9 zu9Var = this.a.E;
+        if (zu9Var != null) {
+            gr9 gr9Var = ((qq9) zu9Var).a;
+            gr9Var.p4(vo9Var);
+            gr9Var.q3.r(vo9Var, true);
+        }
+    }
+
+    @Override
+    public final boolean l() {
+        cv9 cv9Var = this.a;
+        zu9 zu9Var = cv9Var.E;
+        if (zu9Var != null && cv9Var.y != null) {
+            return ((qq9) zu9Var).a.c5();
+        }
+        return false;
+    }
+
+    @Override
+    public final void l1(Editable editable) {
+        wl0 wl0Var;
+        cv9 cv9Var = this.a;
+        if (cv9Var.y != null) {
+            cv9Var.D(editable);
+            cv9Var.K();
+            cv9.b(cv9Var.y.b, editable);
+            cv9Var.B();
+            cv9Var.G();
+            int i = 0;
+            if (cv9Var.m() && !cv9Var.i()) {
+                ((TL_iv.pageBlockBlockquote) cv9Var.y.b).collapsed = false;
+            }
+            cv9Var.H();
+            zu9 zu9Var = cv9Var.E;
+            if (zu9Var != null) {
+                gr9 gr9Var = ((qq9) zu9Var).a;
+                tp9 tp9Var = gr9Var.S3;
+                if (tp9Var != null) {
+                    tp9Var.g();
+                }
+                gr9Var.q3.onContentChanged();
+            }
+            zu9 zu9Var2 = cv9Var.E;
+            if (zu9Var2 != null) {
+                ((qq9) zu9Var2).a.q3.b(cv9Var, cv9.E(editable.toString()));
+            }
+            String obj = editable.toString();
+            wl0 wl0Var2 = cv9Var.y;
+            if (wl0Var2 != null && obj != null && wl0Var2.c == 0 && (wl0Var2.b instanceof TL_iv.pageBlockParagraph) && obj.equals("> ")) {
+                i = 6;
+            }
+            if (i != 0 && cv9Var.E != null) {
+                cv9Var.post(new pf4(this, cv9Var.y, i, (byte) 14));
+            } else {
+                bv9 r = cv9.r(cv9Var.y, editable.toString());
+                if (r != null && cv9Var.E != null) {
+                    cv9Var.post(new aq9(this, cv9Var.y, r, (byte) 3));
+                }
+            }
+            if (!cv9Var.W && ((wl0Var = cv9Var.y) == null || !(wl0Var.b instanceof TL_iv.pageBlockPullquote))) {
                 return;
+            }
+            cv9Var.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean s0(vo9 vo9Var) {
+        wl0 wl0Var;
+        cv9 cv9Var = this.a;
+        zu9 zu9Var = cv9Var.E;
+        if (zu9Var == null || (wl0Var = cv9Var.y) == null) {
+            return false;
+        }
+        return ((qq9) zu9Var).a.b4(wl0Var, false);
+    }
+
+    @Override
+    public final void v0() {
+        wl0 wl0Var;
+        cv9 cv9Var = this.a;
+        zu9 zu9Var = cv9Var.E;
+        if (zu9Var != null && (wl0Var = cv9Var.y) != null) {
+            ((qq9) zu9Var).a.b4(wl0Var, true);
+        }
+    }
+
+    @Override
+    public final void z(int i, int i2) {
+        tp9 tp9Var;
+        cv9 cv9Var = this.a;
+        zu9 zu9Var = cv9Var.E;
+        if (zu9Var != null && cv9Var.y != null && (tp9Var = ((qq9) zu9Var).a.S3) != null) {
+            tp9Var.f(i, i2);
         }
     }
 }

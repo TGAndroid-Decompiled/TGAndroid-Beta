@@ -1,6 +1,3 @@
 package defpackage;
-public abstract class co4 {
-    public abstract float a(Object obj);
-
-    public abstract void b(Object obj, float f);
+public final class co4 extends do4 {
 }

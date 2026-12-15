@@ -1,33 +1,12 @@
 package defpackage;
-public final class yze extends rfe {
-    private static final yze zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? rfeVar = new rfe();
-        zzb = rfeVar;
-        rfe.k(yze.class, rfeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new tde(zzb);
-                }
-                return new rfe();
-            }
-            return new ioe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", n4e.g});
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class yze {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        return (byte) 1;
+        return null;
     }
 }

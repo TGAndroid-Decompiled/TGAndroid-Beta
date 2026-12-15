@@ -1,45 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.view.View;
-public final class gf3 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import java.math.BigInteger;
+public final class gf3 implements u7a {
+    public final hf3 a;
 
-    public gf3(s5c s5cVar) {
-        this.a = (byte) 2;
-        this.c = s5cVar;
-        Context context = s5cVar.a.getContext();
-        CharSequence charSequence = s5cVar.h;
-        ?? obj = new Object();
-        obj.e = 4096;
-        obj.g = 4096;
-        obj.l = null;
-        obj.m = null;
-        obj.n = false;
-        obj.o = false;
-        obj.p = 16;
-        obj.i = context;
-        obj.a = charSequence;
-        this.b = obj;
+    public gf3(hf3 hf3Var) {
+        this.a = hf3Var;
     }
 
     @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gf3.onClick(android.view.View):void");
+    public final boolean d() {
+        return true;
     }
 
-    public gf3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    @Override
+    public final boolean e() {
+        return false;
     }
 
-    public gf3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    @Override
+    public final t7a f(long j) {
+        hf3 hf3Var = this.a;
+        long j2 = hf3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((hf3Var.d.i * j) / 1000000);
+        long j3 = hf3Var.c;
+        w7a w7aVar = new w7a(j, gmc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(hf3Var.f)).longValue() + j2) - 30000, hf3Var.b, j3 - 1));
+        return new t7a(w7aVar, w7aVar);
+    }
+
+    @Override
+    public final long h() {
+        hf3 hf3Var = this.a;
+        return (hf3Var.f * 1000000) / hf3Var.d.i;
     }
 }

@@ -4,18 +4,18 @@ import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class si0 extends c4 {
-    public static final Parcelable.Creator<si0> CREATOR = new qed((byte) 18);
+    public static final Parcelable.Creator<si0> CREATOR = new igd((byte) 18);
     public final PendingIntent a;
 
     public si0(PendingIntent pendingIntent) {
-        f5f.h(pendingIntent);
+        z6f.h(pendingIntent);
         this.a = pendingIntent;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.k(parcel, 1, this.a, i);
-        i7f.s(parcel, r);
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 1, this.a, i);
+        c9f.s(parcel, r);
     }
 }

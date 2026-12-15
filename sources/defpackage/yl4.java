@@ -1,232 +1,169 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
-import android.util.JsonReader;
 import android.util.Log;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.nio.charset.Charset;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class yl4 {
-    public static final Pattern d = Pattern.compile("[0-9]+s");
-    public static final Charset e = Charset.forName("UTF-8");
-    public final Context a;
-    public final v49 b;
-    public final cf1 c;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+public class yl4 extends oi3 {
+    public final Handler B0 = new Handler(Looper.getMainLooper());
+    public final bx3 C0 = new bx3(this, (byte) 6);
+    public wk0 D0;
+    public int E0;
+    public int F0;
+    public ImageView G0;
+    public TextView H0;
 
-    public yl4(Context context, v49 v49Var) {
-        this.a = context;
-        this.b = v49Var;
-        ?? obj = new Object();
-        rje rjeVar = rje.E;
-        rje rjeVar2 = rjeVar;
-        if (rjeVar == null) {
-            Pattern pattern = blc.b;
-            ?? obj2 = new Object();
-            rje.E = obj2;
-            rjeVar2 = obj2;
-        }
-        blc blcVar = blc.c;
-        if (blcVar == null) {
-            blcVar = new blc(rjeVar2);
-            blc.c = blcVar;
-        }
-        obj.c = blcVar;
-        this.c = obj;
+    @Override
+    public final void E() {
+        this.V = true;
+        this.B0.removeCallbacksAndMessages(null);
     }
 
-    public static URL a(String str) {
-        try {
-            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
-        } catch (MalformedURLException e2) {
-            throw new d50(e2.getMessage());
+    @Override
+    public final void F() {
+        this.V = true;
+        wk0 wk0Var = this.D0;
+        wk0Var.w = 0;
+        wk0Var.d(1);
+        wk0 wk0Var2 = this.D0;
+        String q = q(2131689608);
+        zp7 zp7Var = wk0Var2.y;
+        if (zp7Var == null) {
+            zp7Var = new zp7();
+            wk0Var2.y = zp7Var;
         }
+        wk0.f(zp7Var, q);
     }
 
-    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
-        String i;
-        InputStream errorStream = httpURLConnection.getErrorStream();
-        String str4 = null;
-        if (errorStream != null) {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
-            try {
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    sb.append(readLine);
-                    sb.append('\n');
-                }
-                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
-            } catch (IOException unused) {
-            } catch (Throwable th) {
-                try {
-                    bufferedReader.close();
-                } catch (IOException unused2) {
-                }
-                throw th;
-            }
-            try {
-                bufferedReader.close();
-            } catch (IOException unused3) {
-            }
-        }
-        if (!TextUtils.isEmpty(str4)) {
-            Log.w("Firebase-Installations", str4);
-            if (TextUtils.isEmpty(str)) {
-                i = "";
-            } else {
-                i = j10.i(", ", str);
-            }
-            Log.w("Firebase-Installations", j10.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, i));
-        }
-    }
-
-    public static long d(String str) {
-        f5f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
-        if (str != null && str.length() != 0) {
-            return Long.parseLong(str.substring(0, str.length() - 1));
-        }
-        return 0L;
-    }
-
-    public static gb0 e(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        String str2 = null;
+    @Override
+    public final Dialog P() {
+        String str;
+        String str2;
+        qd qdVar = new qd(K(), (byte) 0);
+        sk0 sk0Var = this.D0.d;
         String str3 = null;
-        String str4 = null;
-        ac0 ac0Var = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("name")) {
-                str2 = jsonReader.nextString();
-            } else if (nextName.equals("fid")) {
-                str3 = jsonReader.nextString();
-            } else if (nextName.equals("refreshToken")) {
-                str4 = jsonReader.nextString();
-            } else if (nextName.equals("authToken")) {
-                jsonReader.beginObject();
-                while (jsonReader.hasNext()) {
-                    String nextName2 = jsonReader.nextName();
-                    if (nextName2.equals("token")) {
-                        str = jsonReader.nextString();
-                    } else if (nextName2.equals("expiresIn")) {
-                        j = d(jsonReader.nextString());
-                        b = (byte) (b | 1);
-                    } else {
-                        jsonReader.skipValue();
-                    }
-                }
-                if (b == 1) {
-                    ac0Var = new ac0(str, j, 0);
-                    jsonReader.endObject();
-                } else {
-                    xpb.d("Missing required properties: tokenExpirationTimestamp");
-                    return null;
-                }
+        if (sk0Var != null) {
+            str = sk0Var.a;
+        } else {
+            str = null;
+        }
+        bd bdVar = (bd) qdVar.c;
+        bdVar.d = str;
+        View inflate = LayoutInflater.from(bdVar.a).inflate(2131492911, (ViewGroup) null);
+        TextView textView = (TextView) inflate.findViewById(2131296438);
+        if (textView != null) {
+            this.D0.getClass();
+            textView.setVisibility(8);
+        }
+        TextView textView2 = (TextView) inflate.findViewById(2131296435);
+        if (textView2 != null) {
+            sk0 sk0Var2 = this.D0.d;
+            if (sk0Var2 != null) {
+                str2 = sk0Var2.b;
             } else {
-                jsonReader.skipValue();
+                str2 = null;
             }
-        }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        return new gb0(str2, str3, str4, ac0Var, 1);
-    }
-
-    public static ac0 f(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("token")) {
-                str = jsonReader.nextString();
-            } else if (nextName.equals("expiresIn")) {
-                j = d(jsonReader.nextString());
-                b = (byte) (b | 1);
+            if (TextUtils.isEmpty(str2)) {
+                textView2.setVisibility(8);
             } else {
-                jsonReader.skipValue();
+                textView2.setVisibility(0);
+                textView2.setText(str2);
             }
         }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        if (b == 1) {
-            return new ac0(str, j, 1);
-        }
-        xpb.d("Missing required properties: tokenExpirationTimestamp");
-        return null;
-    }
-
-    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("fid", str);
-            jSONObject.put("appId", str2);
-            jSONObject.put("authVersion", "FIS_v2");
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            sma.l(e2);
-        }
-    }
-
-    public static void h(HttpURLConnection httpURLConnection) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("installation", jSONObject);
-            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            sma.l(e2);
-        }
-    }
-
-    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
-        OutputStream outputStream = httpURLConnection.getOutputStream();
-        if (outputStream != null) {
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
-            try {
-                gZIPOutputStream.write(bArr);
-                try {
-                    return;
-                } catch (IOException unused) {
-                    return;
-                }
-            } finally {
-                try {
-                    gZIPOutputStream.close();
-                    outputStream.close();
-                } catch (IOException unused2) {
+        this.G0 = (ImageView) inflate.findViewById(2131296437);
+        this.H0 = (TextView) inflate.findViewById(2131296436);
+        if (b3e.b(this.D0.c())) {
+            str3 = q(2131689577);
+        } else {
+            wk0 wk0Var = this.D0;
+            String str4 = wk0Var.i;
+            if (str4 != null) {
+                str3 = str4;
+            } else {
+                sk0 sk0Var3 = wk0Var.d;
+                if (sk0Var3 != null && (str3 = sk0Var3.c) == null) {
+                    str3 = "";
                 }
             }
         }
-        fu3.d("Cannot send request to FIS servers. No OutputStream available.");
+        vk0 vk0Var = new vk0(this);
+        bdVar.f = str3;
+        bdVar.g = vk0Var;
+        bdVar.k = inflate;
+        ee Z = qdVar.Z();
+        Z.setCanceledOnTouchOutside(false);
+        return Z;
     }
 
-    public final java.net.HttpURLConnection c(java.net.URL r9, java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl4.c(java.net.URL, java.lang.String):java.net.HttpURLConnection");
+    public final int Q(int i) {
+        Context n = n();
+        et4 k = k();
+        if (n != null && k != null) {
+            TypedValue typedValue = new TypedValue();
+            n.getTheme().resolveAttribute(i, typedValue, true);
+            TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
+            int color = obtainStyledAttributes.getColor(0, 0);
+            obtainStyledAttributes.recycle();
+            return color;
+        }
+        Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
+        return 0;
+    }
+
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        wk0 wk0Var = this.D0;
+        zp7 zp7Var = wk0Var.v;
+        if (zp7Var == null) {
+            zp7Var = new zp7();
+            wk0Var.v = zp7Var;
+        }
+        wk0.f(zp7Var, Boolean.TRUE);
+    }
+
+    @Override
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        et4 k = k();
+        int i = 0;
+        if (k != null) {
+            wk0 wk0Var = (wk0) new hx8(k).g(wk0.class);
+            this.D0 = wk0Var;
+            zp7 zp7Var = wk0Var.x;
+            if (zp7Var == null) {
+                zp7Var = new zp7();
+                wk0Var.x = zp7Var;
+            }
+            zp7Var.d(this, new ul4(this, (byte) 0));
+            wk0 wk0Var2 = this.D0;
+            zp7 zp7Var2 = wk0Var2.y;
+            if (zp7Var2 == null) {
+                zp7Var2 = new zp7();
+                wk0Var2.y = zp7Var2;
+            }
+            zp7Var2.d(this, new vl4(this, (byte) 0));
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            this.E0 = Q(xl4.a());
+        } else {
+            Context n = n();
+            if (n != null) {
+                i = n.getColor(2131099681);
+            }
+            this.E0 = i;
+        }
+        this.F0 = Q(16842808);
     }
 }

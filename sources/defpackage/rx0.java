@@ -33,18 +33,18 @@ public final class rx0 implements View.OnLayoutChangeListener {
                     wx0Var.setSwipeOffsetAnimationDisallowed(false);
                 }
                 fy0Var.E.l(true, true);
-                po poVar = new po((int[]) null);
-                poVar.d();
+                qo qoVar = new qo((int[]) null);
+                qoVar.d();
                 if (!fy0Var.H0 && !fy0Var.p()) {
-                    zxa zxaVar = new zxa((Object) wx0Var, (co4) v32.c0, 0.0f);
-                    aya ayaVar = new aya(0.0f);
-                    ayaVar.a(0.75f);
-                    ayaVar.b(500.0f);
-                    zxaVar.m = ayaVar;
-                    zxaVar.a(new qx0(poVar, (byte) 0));
-                    zxaVar.h();
+                    jza jzaVar = new jza((Object) wx0Var, (qo4) v32.c0, 0.0f);
+                    kza kzaVar = new kza(0.0f);
+                    kzaVar.a(0.75f);
+                    kzaVar.b(500.0f);
+                    jzaVar.m = kzaVar;
+                    jzaVar.a(new qx0(qoVar, (byte) 0));
+                    jzaVar.h();
                 } else {
-                    wx0Var.e(wx0Var.getTopActionBarOffsetY() + (-wx0Var.getOffsetY()), false, new ct0(poVar, (byte) 6));
+                    wx0Var.e(wx0Var.getTopActionBarOffsetY() + (-wx0Var.getOffsetY()), false, new ct0(qoVar, (byte) 6));
                 }
                 wx0Var.L = true;
                 if (fy0Var.f0 && hr0Var != null) {
@@ -64,7 +64,7 @@ public final class rx0 implements View.OnLayoutChangeListener {
                     Resources resources = searchView.getContext().getResources();
                     int paddingLeft = searchView.I.getPaddingLeft();
                     Rect rect = new Rect();
-                    boolean a = mrc.a(searchView);
+                    boolean a = ftc.a(searchView);
                     if (searchView.g0) {
                         i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
                     }

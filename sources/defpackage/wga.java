@@ -1,36 +1,43 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
-public final class wga implements View.OnClickListener {
-    public final nia a;
-    public final TLRPC.TL_authorization b;
-    public final SessionsActivity c;
-    public final xga d;
+public final class wga extends LinearLayout {
+    public final jva a;
+    public final TextView b;
+    public final TextView c;
 
-    public wga(xga xgaVar, nia niaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
-        this.d = xgaVar;
-        this.a = niaVar;
-        this.b = tL_authorization;
-        this.c = sessionsActivity;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = jh6.M0(2131743776, null);
-        ce ceVar = alertDialog$Builder.a;
-        ceVar.U = M0;
-        ceVar.S = jh6.M0(2131754058, null);
-        alertDialog$Builder.j(jh6.M0(2131743781, null), new zb8(this, this.a, this.b, (byte) 12));
-        alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-        this.c.showDialog(ceVar);
-        TextView textView = (TextView) ceVar.d(-1);
-        if (textView != null) {
-            hxb.X(textView, jwb.q7, null);
-        }
+    public wga(Context context, rxb rxbVar) {
+        super(context);
+        setLayoutParams(new ng9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = bm.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        jva jvaVar = new jva(context);
+        this.a = jvaVar;
+        addView(jvaVar, x2f.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, x2f.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = vxb.y8;
+        xyb.X(textView, i2, rxbVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        xyb.Y(textView2, xyb.g(i2, 102), rxbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
     }
 }

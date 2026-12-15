@@ -1,68 +1,111 @@
 package defpackage;
-public enum ajf implements jvd {
-    NO_ERROR(0),
-    NATIVE_LIBRARY_LOAD_ERROR(1),
-    INCOMPATIBLE_OUTPUT(2),
-    INCOMPATIBLE_TFLITE_VERSION(3),
-    MISSING_OP(4),
-    DATA_TYPE_ERROR(6),
-    TFLITE_INTERNAL_ERROR(7),
-    TFLITE_UNKNOWN_ERROR(8),
-    REMOTE_MODEL_INVALID(9),
-    TIME_OUT_FETCHING_MODEL_METADATA(5),
-    MODEL_NOT_DOWNLOADED(100),
-    URI_EXPIRED(101),
-    NO_NETWORK_CONNECTION(102),
-    METERED_NETWORK(103),
-    DOWNLOAD_FAILED(104),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(105),
-    NATIVE_LIBRARY_LOAD_ERROR(106),
-    REMOTE_MODEL_INVALID(107),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(108),
-    NATIVE_LIBRARY_LOAD_ERROR(109),
-    REMOTE_MODEL_INVALID(110),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(111),
-    NATIVE_LIBRARY_LOAD_ERROR(112),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(113),
-    NATIVE_LIBRARY_LOAD_ERROR(114),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(115),
-    NATIVE_LIBRARY_LOAD_ERROR(116),
-    OPTIONAL_MODULE_NOT_AVAILABLE(201),
-    OPTIONAL_MODULE_INIT_ERROR(202),
-    OPTIONAL_MODULE_INFERENCE_ERROR(203),
-    NATIVE_LIBRARY_LOAD_ERROR(204),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(205),
-    NATIVE_LIBRARY_LOAD_ERROR(206),
-    OPTIONAL_MODULE_CREATE_ERROR(207),
-    CAMERAX_SOURCE_ERROR(301),
-    CAMERA1_SOURCE_CANT_START_ERROR(302),
-    CAMERA1_SOURCE_NO_SUITABLE_SIZE_ERROR(303),
-    CAMERA1_SOURCE_NO_SUITABLE_FPS_ERROR(304),
-    CAMERA1_SOURCE_NO_BYTE_SOURCE_FOUND_ERROR(305),
-    CODE_SCANNER_UNAVAILABLE(400),
-    CODE_SCANNER_CANCELLED(401),
-    CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED(402),
-    CODE_SCANNER_APP_NAME_UNAVAILABLE(403),
-    CODE_SCANNER_TASK_IN_PROGRESS(404),
-    CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR(405),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
-    LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE(500),
-    LOW_LIGHT_IMAGE_CAPTURE_PROCESSING_FAILURE(501),
-    PERMISSION_DENIED(600),
-    CANCELLED(601),
-    GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(602),
-    LOW_MEMORY(603),
-    UNKNOWN_ERROR(9999);
-    
-    public final short a;
 
-    ajf(int i) {
-        this.a = i;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+public final class ajf implements Runnable {
+    public final byte a = 0;
+    public final long b;
+    public final Object c;
+    public final Object d;
+
+    public ajf(ytf ytfVar, p7e p7eVar, long j) {
+        vkf vkfVar = vkf.UNKNOWN_EVENT;
+        this.c = ytfVar;
+        this.d = p7eVar;
+        this.b = j;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void run() {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                gjf gjfVar = (gjf) obj2;
+                j4e j4eVar = (j4e) obj;
+                HashMap hashMap = gjfVar.j;
+                k8f k8fVar = k8f.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
+                if (!hashMap.containsKey(k8fVar)) {
+                    wr2 wr2Var = new wr2((byte) 2);
+                    ?? obj3 = new Object();
+                    if (wr2Var.isEmpty()) {
+                        obj3.c = wr2Var;
+                        hashMap.put(k8fVar, obj3);
+                    } else {
+                        fd8.h();
+                        throw null;
+                    }
+                }
+                tmd tmdVar = (tmd) hashMap.get(k8fVar);
+                Long valueOf = Long.valueOf(j);
+                wr2 wr2Var2 = tmdVar.c;
+                Collection collection = (Collection) wr2Var2.get(j4eVar);
+                if (collection == null) {
+                    ArrayList arrayList = new ArrayList(3);
+                    if (arrayList.add(valueOf)) {
+                        tmdVar.d++;
+                        wr2Var2.put(j4eVar, arrayList);
+                    } else {
+                        f57.a("New Collection violated the Collection spec");
+                        return;
+                    }
+                } else if (collection.add(valueOf)) {
+                    tmdVar.d++;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (gjfVar.c(k8fVar, elapsedRealtime)) {
+                    gjfVar.i.put(k8fVar, Long.valueOf(elapsedRealtime));
+                    c4c.c(1, new j3e(gjfVar, (byte) 3));
+                    return;
+                }
+                return;
+            default:
+                ytf ytfVar = (ytf) obj2;
+                vkf vkfVar = vkf.AGGREGATED_ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE;
+                p7e p7eVar = (p7e) obj;
+                HashMap hashMap2 = ytfVar.j;
+                if (!hashMap2.containsKey(vkfVar)) {
+                    wr2 wr2Var3 = new wr2((byte) 1);
+                    ?? obj4 = new Object();
+                    if (wr2Var3.isEmpty()) {
+                        obj4.c = wr2Var3;
+                        hashMap2.put(vkfVar, obj4);
+                    } else {
+                        fd8.h();
+                        throw null;
+                    }
+                }
+                Long valueOf2 = Long.valueOf(j);
+                wr2 wr2Var4 = ((bxf) hashMap2.get(vkfVar)).c;
+                Collection collection2 = (Collection) wr2Var4.get(p7eVar);
+                if (collection2 == null) {
+                    ArrayList arrayList2 = new ArrayList(3);
+                    if (arrayList2.add(valueOf2)) {
+                        wr2Var4.put(p7eVar, arrayList2);
+                    } else {
+                        f57.a("New Collection violated the Collection spec");
+                        return;
+                    }
+                } else {
+                    collection2.add(valueOf2);
+                }
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                if (ytfVar.d(vkfVar, elapsedRealtime2)) {
+                    ytfVar.i.put(vkfVar, Long.valueOf(elapsedRealtime2));
+                    c4c.c(1, new j3e(ytfVar));
+                    return;
+                }
+                return;
+        }
+    }
+
+    public ajf(gjf gjfVar, j4e j4eVar, long j) {
+        this.c = gjfVar;
+        this.d = j4eVar;
+        this.b = j;
     }
 }

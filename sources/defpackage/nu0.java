@@ -20,7 +20,7 @@ public final class nu0 implements RequestDelegate {
         final tu0 tu0Var = this.b;
         switch (b) {
             case 0:
-                am.f3(new Runnable() {
+                bm.f3(new Runnable() {
                     @Override
                     public final void run() {
                         byte b2 = r3;
@@ -35,7 +35,7 @@ public final class nu0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         tu0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    li7.s1(tu0Var2.a).k4(tu0Var2.j, false);
+                                    ij7.s1(tu0Var2.a).k4(tu0Var2.j, false);
                                     return;
                                 }
                                 return;
@@ -45,17 +45,17 @@ public final class nu0 implements RequestDelegate {
                                 tu0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    li7.s1(i2).d4(messages_chats.chats, false);
+                                    ij7.s1(i2).d4(messages_chats.chats, false);
                                     tu0Var2.l.addAll(messages_chats.chats);
                                 }
-                                ru7.f(i2).k(242, new Object[0]);
+                                ov7.f(i2).k(242, new Object[0]);
                                 return;
                         }
                     }
                 });
                 return;
             default:
-                am.f3(new Runnable() {
+                bm.f3(new Runnable() {
                     @Override
                     public final void run() {
                         byte b2 = r3;
@@ -70,7 +70,7 @@ public final class nu0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         tu0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    li7.s1(tu0Var2.a).k4(tu0Var2.j, false);
+                                    ij7.s1(tu0Var2.a).k4(tu0Var2.j, false);
                                     return;
                                 }
                                 return;
@@ -80,10 +80,10 @@ public final class nu0 implements RequestDelegate {
                                 tu0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    li7.s1(i2).d4(messages_chats.chats, false);
+                                    ij7.s1(i2).d4(messages_chats.chats, false);
                                     tu0Var2.l.addAll(messages_chats.chats);
                                 }
-                                ru7.f(i2).k(242, new Object[0]);
+                                ov7.f(i2).k(242, new Object[0]);
                                 return;
                         }
                     }

@@ -1,34 +1,51 @@
 package defpackage;
 public final class uia {
-    public final tja a;
-    public final tja b;
+    public static final tia Companion = new Object();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    public uia(tja tjaVar, tja tjaVar2) {
-        tjaVar.getClass();
-        tjaVar2.getClass();
-        this.a = tjaVar;
-        this.b = tjaVar2;
+    public uia(int i, String str, String str2, int i2, long j) {
+        if (15 == (i & 15)) {
+            this.a = str;
+            this.b = str2;
+            this.c = i2;
+            this.d = j;
+            return;
+        }
+        v6f.a(i, 15, sia.a.d());
+        throw null;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
+        if (!(obj instanceof uia)) {
+            return false;
         }
-        return 1.0d;
+        uia uiaVar = (uia) obj;
+        if (by5.a(this.a, uiaVar.a) && by5.a(this.b, uiaVar.b) && this.c == uiaVar.c && this.d == uiaVar.d) {
+            return true;
+        }
+        return false;
     }
 
-    public final java.lang.Object b(defpackage.ez2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uia.b(ez2):java.lang.Object");
+    public final int hashCode() {
+        long j = this.d;
+        return ((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public uia(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

@@ -1,48 +1,126 @@
 package defpackage;
-public final class iif extends isf {
-    private static final iif zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
 
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(iif.class, isfVar);
-    }
-
-    public static gif l() {
-        return (gif) zzb.j();
-    }
-
-    public static void m(iif iifVar, int i) {
-        iifVar.zzd |= 2;
-        iifVar.zzf = i;
-    }
-
-    public static void n(iif iifVar, int i) {
-        iifVar.zze = i - 1;
-        iifVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.TreeMap;
+public abstract class iif {
+    public static final yue a(nve nveVar) {
+        long j;
+        try {
+            xnc d = nveVar.d();
+            if (d != null) {
+                try {
+                    byte b = d.b;
+                    byte b2 = d.a;
+                    int i = 0;
+                    if (b2 != Byte.MIN_VALUE) {
+                        if (b2 != -96) {
+                            if (b2 != -64) {
+                                if (b2 != -32) {
+                                    if (b2 != 0 && b2 != 32) {
+                                        if (b2 != 64) {
+                                            if (b2 == 96) {
+                                                nveVar.h((byte) 96);
+                                                String str = new String(nveVar.j(), StandardCharsets.UTF_8);
+                                                b(b, str.length());
+                                                return new nue(str);
+                                            }
+                                            throw new IOException("Unidentifiable major type: " + ((b2 >> 5) & 7));
+                                        }
+                                        nveVar.h((byte) 64);
+                                        byte[] j2 = nveVar.j();
+                                        int length = j2.length;
+                                        b(b, length);
+                                        return new jte(wpe.o(length, j2));
+                                    }
+                                    long b3 = nveVar.b();
+                                    if (b3 > 0) {
+                                        j = b3;
+                                    } else {
+                                        j = ~b3;
+                                    }
+                                    b(b, j);
+                                    return new aue(b3);
+                                }
+                                return new ite(nveVar.e());
+                            }
+                            throw new IOException("Tags are currently unsupported");
                         }
-                        return zzb;
+                        long c = nveVar.c();
+                        if (c <= 1000) {
+                            b(b, c);
+                            int i2 = (int) c;
+                            bza[] bzaVarArr = new bza[i2];
+                            yue yueVar = null;
+                            int i3 = 0;
+                            while (i3 < c) {
+                                yue a = a(nveVar);
+                                if (yueVar != null && a.compareTo(yueVar) <= 0) {
+                                    throw new IOException("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + yueVar.toString() + "\nCurrent key: " + a.toString());
+                                }
+                                bzaVarArr[i3] = new bza(a, a(nveVar), (byte) 21);
+                                i3++;
+                                yueVar = a;
+                            }
+                            TreeMap treeMap = new TreeMap();
+                            while (i < i2) {
+                                bza bzaVar = bzaVarArr[i];
+                                if (!treeMap.containsKey((yue) bzaVar.b)) {
+                                    treeMap.put((yue) bzaVar.b, (yue) bzaVar.c);
+                                    i++;
+                                } else {
+                                    throw new IOException("Attempted to add duplicate key to canonical CBOR Map.");
+                                }
+                            }
+                            return new jue(vyd.c(treeMap));
+                        }
+                        throw new IOException("Parser being asked to read a large CBOR map");
                     }
-                    return new hsf(zzb);
+                    long a2 = nveVar.a();
+                    if (a2 <= 1000) {
+                        b(b, a2);
+                        yue[] yueVarArr = new yue[(int) a2];
+                        while (i < a2) {
+                            yueVarArr[i] = a(nveVar);
+                            i++;
+                        }
+                        return new dte(exd.B(yueVarArr));
+                    }
+                    throw new IOException("Parser being asked to read a large CBOR array");
+                } catch (IOException | RuntimeException e) {
+                    throw new vte(e);
                 }
-                return new isf();
             }
-            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", cjf.y, "zzf"});
+            throw new IOException("Parser being asked to parse an empty input stream");
+        } catch (IOException e2) {
+            throw new vte(e2);
         }
-        return (byte) 1;
+    }
+
+    public static final void b(byte b, long j) {
+        switch (b) {
+            case 24:
+                if (j >= 24) {
+                    return;
+                }
+                throw new IOException(zs8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
+            case 25:
+                if (j < 256) {
+                    throw new IOException(zs8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
+                }
+                return;
+            case 26:
+                if (j < 65536) {
+                    throw new IOException(zs8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
+                }
+                return;
+            case 27:
+                if (j < 4294967296L) {
+                    throw new IOException(zs8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

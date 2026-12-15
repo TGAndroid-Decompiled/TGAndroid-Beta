@@ -1,52 +1,90 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-public final class pi3 implements Runnable {
-    public final byte a;
-    public final pk3 b;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class pi3 extends rg0 {
+    public boolean E;
+    public int F;
+    public boolean G;
+    public int H;
+    public TLRPC.RecentMeUrl e;
+    public ImageReceiver f;
+    public ad0 h;
+    public int n;
+    public StaticLayout r;
+    public int s;
+    public int w;
+    public int x;
+    public StaticLayout y;
 
-    public pi3(pk3 pk3Var, byte b) {
-        this.a = b;
-        this.b = pk3Var;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.I();
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
-        byte b = this.a;
-        pk3 pk3Var = this.b;
-        switch (b) {
-            case 0:
-                am3 am3Var = pk3Var.P0;
-                if (am3Var.M && am3Var.v3().H()) {
-                    am3Var.F0.h();
-                    return;
-                } else {
-                    am3Var.S4(true, true);
-                    return;
-                }
-            case 1:
-                pk3Var.P0.F0.j(0L);
-                return;
-            case 2:
-                Bundle bundle = new Bundle();
-                am3 am3Var2 = pk3Var.P0;
-                i = ((e) am3Var2).currentAccount;
-                bundle.putLong("dialog_id", djc.h(i).e());
-                bundle.putInt("type", 1);
-                bundle.putInt("start_from", 9);
-                am3Var2.presentFragment(new zr6(bundle, null));
-                return;
-            default:
-                Bundle bundle2 = new Bundle();
-                am3 am3Var3 = pk3Var.P0;
-                i2 = ((e) am3Var3).currentAccount;
-                bundle2.putLong("dialog_id", djc.h(i2).e());
-                bundle2.putInt("type", 1);
-                am3Var3.presentFragment(new zr6(bundle2, null));
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.G) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), vxb.r0);
+        } else {
+            canvas2 = canvas;
         }
+        if (this.r != null) {
+            canvas2.save();
+            canvas2.translate(this.n, bm.M(13.0f));
+            this.r.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.y != null) {
+            canvas2.save();
+            canvas2.translate(this.x, this.w);
+            try {
+                this.y.draw(canvas2);
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+            canvas2.restore();
+        }
+        if (this.E) {
+            rg0.r(this.s, bm.M(16.5f), vxb.c1);
+            rg0.r(this.s, bm.M(16.5f), vxb.g1);
+            vxb.c1.draw(canvas2);
+            vxb.g1.draw(canvas2);
+        }
+        this.f.h(canvas2, null);
+    }
+
+    @Override
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pi3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.G != z) {
+            invalidate();
+        }
+        this.G = z;
+    }
+
+    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
+        this.e = recentMeUrl;
+        requestLayout();
     }
 }

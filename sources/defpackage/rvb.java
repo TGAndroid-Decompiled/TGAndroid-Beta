@@ -1,96 +1,101 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
+import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-public final class rvb extends TextureView {
-    public static Boolean f;
-    public pvb a;
-    public final no b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class rvb extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public rvb(Context context, Runnable runnable) {
+    public rvb(Context context) {
         super(context);
-        this.b = new no(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new ix5(this, (byte) 5));
-    }
-
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            am.f3(runnable);
+        int i;
+        int i2;
+        int i3;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (fi6.a0) {
+            i = 5;
         } else {
-            runnable.run();
+            i = 3;
         }
+        textView.setGravity(i | 16);
+        if (fi6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(textView, x2f.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(bm.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (fi6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        textView2.setGravity(i3 | 16);
+        addView(textView2, x2f.d(-2, -1.0f, (fi6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(li7.e1().getBoolean("nothanos", false));
-            f = bool;
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(4);
         }
-        if (bool != null && bool.booleanValue()) {
-            return false;
+        if (z) {
+            int i = vxb.A6;
+            setTag(Integer.valueOf(i));
+            xyb.X(textView, i, null);
+            xyb.X(textView2, i, null);
+            textView.setTypeface(bm.o());
+            textView2.setTypeface(bm.o());
+        } else {
+            int i2 = vxb.t6;
+            setTag(Integer.valueOf(i2));
+            xyb.X(textView, i2, null);
+            xyb.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
         }
-        return true;
+        requestLayout();
     }
 
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            qvb qvbVar = (qvb) arrayList.get(i2);
-            if (qvbVar.a == view) {
-                Runnable runnable = qvbVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    qvbVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (!z) {
-            pvb pvbVar = this.a;
-            ArrayList arrayList2 = pvbVar.X;
-            if (pvbVar.b.get()) {
-                Handler handler = pvbVar.getHandler();
-                if (handler == null) {
-                    while (i < arrayList2.size()) {
-                        ovb ovbVar = (ovb) arrayList2.get(i);
-                        if (ovbVar.a.contains(view)) {
-                            Runnable runnable2 = ovbVar.f;
-                            if (runnable2 != null) {
-                                b(runnable2);
-                                ovbVar.f = null;
-                            }
-                            arrayList2.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    return;
-                }
-                handler.sendMessage(handler.obtainMessage(5, view));
-            }
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - bm.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

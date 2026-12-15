@@ -28,15 +28,15 @@ public final class WidgetConformanceActivity extends Activity {
             long longExtra = intent.getLongExtra("bot", 0L);
             String stringExtra = intent.getStringExtra("botUsername");
             if (longExtra == 0 && stringExtra != null) {
-                li7.s1(djc.t0).c2(stringExtra);
+                ij7.s1(wkc.t0).c2(stringExtra);
             }
             boolean z = o21.a;
             return;
         }
         for (int i = 0; i < 4; i++) {
-            if (djc.h(i).o()) {
-                zk7 a0 = zk7.a0(i);
-                a0.a.b(new xi7(a0, (byte) 4));
+            if (wkc.h(i).o()) {
+                wl7 a0 = wl7.a0(i);
+                a0.a.b(new uj7(a0, (byte) 4));
             }
         }
         Log.i("WidgetConformance", "widget heights cleared");

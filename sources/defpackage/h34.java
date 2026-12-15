@@ -1,46 +1,66 @@
 package defpackage;
-public final class h34 implements Runnable {
-    public final byte a;
-    public final float b;
-    public final int c;
-    public final Object d;
 
-    public h34(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+public final class h34 extends agc {
+    public final m54 b;
+
+    public h34(m54 m54Var) {
+        this.b = m54Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                y44 y44Var = ((i34) obj).G;
-                try {
-                    ra6 ra6Var = new ra6(y44Var.Q.getContext(), 0, f);
-                    ra6Var.a = i;
-                    y44Var.R.v0(ra6Var);
-                    return;
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                    return;
-                }
-            default:
-                e9a e9aVar = (e9a) obj;
-                try {
-                    ra6 ra6Var2 = new ra6(e9aVar.i0.getContext(), 0, f);
-                    ra6Var2.a = i;
-                    e9aVar.s0.v0(ra6Var2);
-                    return;
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                    return;
-                }
+    public final boolean a() {
+        return this.b.u1.b();
+    }
+
+    @Override
+    public final String[] b() {
+        return this.b.X0;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.b.u1.c();
+    }
+
+    @Override
+    public final boolean d(tfc tfcVar, MotionEvent motionEvent) {
+        iz2 e = iz2.e();
+        m54 m54Var = this.b;
+        m54Var.getMeasuredHeight();
+        return e.h(motionEvent, tfcVar, m54Var.h2, m54Var.a2);
+    }
+
+    @Override
+    public final boolean e(tfc tfcVar, dc9 dc9Var, MotionEvent motionEvent) {
+        iz2 e = iz2.e();
+        m54 m54Var = this.b;
+        m54Var.getMeasuredHeight();
+        return e.i(motionEvent, tfcVar, dc9Var, m54Var.h2, m54Var.a2);
+    }
+
+    @Override
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.u1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        m54 m54Var = this.b;
+        m54Var.u1.q(stickerSetCovered);
+        if (z) {
+            m54Var.Y(true);
         }
+    }
+
+    @Override
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.u1.i(stickerSetCovered);
+    }
+
+    @Override
+    public final void i(String[] strArr) {
+        this.b.X0 = strArr;
     }
 }

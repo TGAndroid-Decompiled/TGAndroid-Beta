@@ -1,8 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public interface dv3 {
-    int a(Context context, String str, boolean z);
+import java.util.concurrent.TimeUnit;
+public enum dv3 {
+    NANOSECONDS(TimeUnit.NANOSECONDS),
+    MICROSECONDS(TimeUnit.MICROSECONDS),
+    MILLISECONDS(TimeUnit.MILLISECONDS),
+    SECONDS(TimeUnit.SECONDS),
+    MINUTES(TimeUnit.MINUTES),
+    HOURS(TimeUnit.HOURS),
+    DAYS(TimeUnit.DAYS);
+    
+    public final TimeUnit a;
 
-    int b(Context context, String str);
+    dv3(TimeUnit timeUnit) {
+        this.a = timeUnit;
+    }
 }

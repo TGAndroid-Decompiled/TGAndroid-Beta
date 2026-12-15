@@ -1,17 +1,125 @@
 package defpackage;
-public enum t2c extends a5c {
-    public t2c() {
-        super("ScriptDataEndTagOpen", 17);
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class t2c {
+    public long a;
+    public boolean b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final byte e;
+    public boolean f;
+    public float g;
+    public float h;
+
+    public t2c(int i) {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = i;
+        for (int i2 = 0; i2 < i; i2++) {
+            this.d.add(new Object());
+        }
     }
 
-    @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        if (rl1Var.o()) {
-            k2cVar.d(false);
-            k2cVar.c = a5c.I;
-            return;
+    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        s2c s2cVar;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            s2c s2cVar2 = (s2c) arrayList.get(i2);
+            paint.setAlpha((int) (s2cVar2.f * 255.0f * f2));
+            canvas.drawPoint(s2cVar2.a, s2cVar2.b, paint);
         }
-        k2cVar.h("</");
-        k2cVar.c = a5c.f;
+        double d = (f - 90.0f) * 0.017453292519943295d;
+        double sin = Math.sin(d);
+        double d2 = -Math.cos(d);
+        double width = rectF.width() / 2.0f;
+        float centerX = (float) (((-d2) * width) + rectF.centerX());
+        float centerY = (float) ((width * sin) + rectF.centerY());
+        ArrayList arrayList2 = this.d;
+        boolean z = true;
+        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
+        int i3 = 0;
+        while (i3 < j) {
+            if (!arrayList2.isEmpty()) {
+                arrayList2.remove(i);
+                s2cVar = (s2c) arrayList2.get(i);
+            } else {
+                s2cVar = new Object();
+            }
+            if (this.b && this.f) {
+                float f3 = (i3 + 1) / j;
+                s2cVar.a = bm.U1(this.g, centerX, f3);
+                s2cVar.b = bm.U1(this.h, centerY, f3);
+            } else {
+                s2cVar.a = centerX;
+                s2cVar.b = centerY;
+            }
+            SecureRandom secureRandom = Utilities.b;
+            double d3 = sin;
+            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
+            if (nextInt < 0.0d) {
+                nextInt += 6.283185307179586d;
+            }
+            s2cVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
+            double d4 = nextInt;
+            s2c s2cVar3 = s2cVar;
+            s2cVar3.d = (float) zs8.d(d4, d2, Math.sin(nextInt) * d3);
+            s2cVar3.f = 1.0f;
+            s2cVar3.h = 0.0f;
+            if (this.b) {
+                s2cVar3.g = secureRandom.nextInt(200) + 600;
+                s2cVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
+            } else {
+                s2cVar3.g = secureRandom.nextInt(100) + 400;
+                s2cVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
+            }
+            arrayList.add(s2cVar3);
+            i3++;
+            sin = d3;
+            i = 0;
+            z = true;
+        }
+        this.f = z;
+        this.g = centerX;
+        this.h = centerY;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long min = Math.min(20L, elapsedRealtime - this.a);
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            s2c s2cVar4 = (s2c) arrayList.get(i4);
+            float f4 = s2cVar4.h;
+            float f5 = s2cVar4.g;
+            if (f4 >= f5) {
+                if (arrayList2.size() < this.e) {
+                    arrayList2.add(s2cVar4);
+                }
+                arrayList.remove(i4);
+                i4--;
+                size2--;
+            } else {
+                s2cVar4.f = 1.0f - bm.F.getInterpolation(f4 / f5);
+                float f6 = s2cVar4.a;
+                float f7 = s2cVar4.c;
+                float f8 = s2cVar4.e;
+                float f9 = (float) min;
+                s2cVar4.a = go4.A(f7 * f8, f9, 200.0f, f6);
+                s2cVar4.b = (((s2cVar4.d * f8) * f9) / 200.0f) + s2cVar4.b;
+                s2cVar4.h += f9;
+            }
+            i4++;
+        }
+        this.a = elapsedRealtime;
+    }
+
+    public t2c() {
+        this(40);
     }
 }

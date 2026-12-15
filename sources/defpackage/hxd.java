@@ -1,10 +1,15 @@
 package defpackage;
+public final class hxd {
+    public static final hxd a;
+    public static final hxd[] b;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class hxd extends vef {
-    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(kxd.class, Thread.class, "a");
-    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(kxd.class, kxd.class, "b");
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(qxd.class, kxd.class, "c");
-    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(qxd.class, cxd.class, "b");
-    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(qxd.class, Object.class, "a");
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new hxd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    }
+
+    public static hxd[] values() {
+        return (hxd[]) b.clone();
+    }
 }

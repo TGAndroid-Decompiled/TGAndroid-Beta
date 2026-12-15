@@ -1,37 +1,88 @@
 package defpackage;
+
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 public final class q0a {
-    public final long a;
-    public final long b;
-    public final long c;
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public q0a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final String a(String str, String str2, String str3, boolean z) {
+        int i;
+        int length = str.length();
+        int i2 = this.a;
+        if (length >= i2) {
+            int i3 = 0;
+            Matcher matcher = c.matcher(str.substring(0, i2));
+            if (matcher.find()) {
+                i = Integer.parseInt(matcher.group(0));
+            } else {
+                i = 0;
+            }
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                tf8 tf8Var = (tf8) obj;
+                if (i >= tf8Var.a && i <= tf8Var.b && str.length() <= tf8Var.c) {
+                    if (z) {
+                        int i5 = tf8Var.d;
+                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
+                            return tf8Var.a(str, str2, str3);
+                        }
+                    } else if (str3 == null) {
+                        if (str2 == null) {
+                            return tf8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null && (tf8Var.d & 2) != 0) {
+                            return tf8Var.a(str, str2, str3);
+                        }
+                    } else {
+                        if ((tf8Var.d & 1) != 0) {
+                            return tf8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null) {
+                            continue;
+                        } else {
+                            return tf8Var.a(str, str2, str3);
+                        }
+                    }
+                }
+            }
+            if (!z) {
+                if (str2 != null) {
+                    ArrayList arrayList2 = this.b;
+                    int size2 = arrayList2.size();
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        tf8 tf8Var2 = (tf8) obj2;
+                        if (i >= tf8Var2.a && i <= tf8Var2.b && str.length() <= tf8Var2.c && (str3 == null || (tf8Var2.d & 1) != 0)) {
+                            return tf8Var2.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else if (str3 != null) {
+                    ArrayList arrayList3 = this.b;
+                    int size3 = arrayList3.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        tf8 tf8Var3 = (tf8) obj3;
+                        if (i >= tf8Var3.a && i <= tf8Var3.b && str.length() <= tf8Var3.c && (str2 == null || (tf8Var3.d & 2) != 0)) {
+                            return tf8Var3.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else {
+                    return null;
+                }
+            }
+            return null;
         }
-        if (obj == null || q0a.class != obj.getClass()) {
-            return false;
-        }
-        q0a q0aVar = (q0a) obj;
-        if (this.a == q0aVar.a && this.c == q0aVar.c && this.b == q0aVar.b) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+        return null;
     }
 }

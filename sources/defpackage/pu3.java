@@ -1,18 +1,12 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public enum pu3 {
-    NANOSECONDS(TimeUnit.NANOSECONDS),
-    MICROSECONDS(TimeUnit.MICROSECONDS),
-    MILLISECONDS(TimeUnit.MILLISECONDS),
-    SECONDS(TimeUnit.SECONDS),
-    MINUTES(TimeUnit.MINUTES),
-    HOURS(TimeUnit.HOURS),
-    DAYS(TimeUnit.DAYS);
-    
-    public final TimeUnit a;
+import android.widget.AbsListView;
+public abstract class pu3 {
+    public static boolean a(AbsListView absListView) {
+        return absListView.isSelectedChildViewEnabled();
+    }
 
-    pu3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    public static void b(AbsListView absListView, boolean z) {
+        absListView.setSelectedChildViewEnabled(z);
     }
 }

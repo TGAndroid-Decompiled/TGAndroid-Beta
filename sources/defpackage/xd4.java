@@ -1,13 +1,19 @@
 package defpackage;
-public final class xd4 extends rl0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+
+import android.os.SystemClock;
+public final class xd4 implements ds4 {
+    @Override
+    public final void a() {
+        be4.b = SystemClock.elapsedRealtime();
+    }
 
     @Override
-    public final void a(hzd hzdVar) {
-        hzdVar.f(this);
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = be4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            be4.c = elapsedRealtime;
+        }
+        be4.b = 0L;
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
+public final class wne implements cz7 {
+    public static final wne a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class wne {
-    public static final wne c = new wne();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final a55 a = new a55((byte) 2);
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
 
-    public final defpackage.ooe a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wne.a(java.lang.Class):ooe");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

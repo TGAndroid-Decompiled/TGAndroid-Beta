@@ -1,6 +1,23 @@
 package defpackage;
-public interface d2a {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
+public abstract class d2a {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+    public final boolean a() {
+        if (!this.a && !this.b) {
+            return false;
+        }
+        return true;
+    }
+
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+            return;
+        }
+        this.a = true;
+        this.b = true;
+    }
 }

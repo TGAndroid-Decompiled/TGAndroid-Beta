@@ -1,109 +1,89 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
-public final class ak1 implements RequestDelegate {
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ak1 implements Runnable {
     public final byte a;
-    public final sk1 b;
+    public final vk1 b;
+    public final int c;
 
-    public ak1(sk1 sk1Var, byte b) {
+    public ak1(vk1 vk1Var, int i, byte b) {
         this.a = b;
-        this.b = sk1Var;
+        this.b = vk1Var;
+        this.c = i;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        long f;
+        boolean z;
+        String H;
         byte b = this.a;
-        final sk1 sk1Var = this.b;
+        int i = this.c;
+        vk1 vk1Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error != null) {
-                    am.f3(new ck1(tL_error, (byte) 0));
-                    return;
-                } else if (tLObject instanceof TLRPC.Updates) {
-                    am.f3(new wj1(sk1Var, (byte) 3));
-                    li7.s1(sk1Var.o0).Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
-                    return;
-                }
+                v11.u(vk1Var.getContext(), fi6.M0(i, null));
+                return;
             case 1:
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        sk1 sk1Var2 = sk1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    sk1Var2.l1 = cab.h0(tL_payments_starsRevenueStats.top_hours_graph, jh6.M0(2131748129, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    sk1Var2.m1 = cab.h0(statsGraph, jh6.M0(2131748128, null), 2, false);
-                                    o9b o9bVar = sk1Var2.l1;
-                                    if (o9bVar != null) {
-                                        o9bVar.n = true;
-                                    }
-                                    sk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    sk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    sk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(r63.h).withEndAction(new wj1(sk1Var2, (byte) 5)).start();
-                                    sk1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    sk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                ak1 ak1Var = vk1Var.f1;
+                gu0 gu0Var = vk1Var.O0;
+                e41.e();
+                if (vk1Var.D0.amount < ij7.s1(i).n4.z2.f()) {
+                    vk1Var.M0 = true;
+                    f = vk1Var.D0.amount;
+                    vk1Var.N0 = f;
+                } else {
+                    vk1Var.M0 = false;
+                    f = ij7.s1(i).n4.z2.f();
+                    vk1Var.N0 = f;
+                }
+                vk1Var.L0 = true;
+                gu0Var.setText(Long.toString(f));
+                gu0Var.setSelection(gu0Var.getText().length());
+                vk1Var.L0 = false;
+                bm.r(ak1Var);
+                ak1Var.run();
                 return;
             default:
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        sk1 sk1Var2 = sk1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    sk1Var2.l1 = cab.h0(tL_payments_starsRevenueStats.top_hours_graph, jh6.M0(2131748129, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    sk1Var2.m1 = cab.h0(statsGraph, jh6.M0(2131748128, null), 2, false);
-                                    o9b o9bVar = sk1Var2.l1;
-                                    if (o9bVar != null) {
-                                        o9bVar.n = true;
-                                    }
-                                    sk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    sk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    sk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(r63.h).withEndAction(new wj1(sk1Var2, (byte) 5)).start();
-                                    sk1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    sk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
+                ak1 ak1Var2 = vk1Var.f1;
+                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+                kk1 kk1Var = vk1Var.G0;
+                if (vk1Var.N0 <= 0 && vk1Var.B0 <= currentTime) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                kk1Var.setEnabled(z);
+                if (currentTime < vk1Var.B0) {
+                    kk1Var.i(fi6.M0(2131748078, null), true, true);
+                    if (vk1Var.e1 == null) {
+                        vk1Var.e1 = new SpannableStringBuilder("l");
+                        ip2 ip2Var = new ip2(2131231985, 0);
+                        ip2Var.n = 1;
+                        vk1Var.e1.setSpan(ip2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) vk1Var.e1).append((CharSequence) ju0.y0(vk1Var.B0 - currentTime));
+                    kk1Var.g(spannableStringBuilder, true);
+                    e41 e41Var = vk1Var.P0;
+                    if (e41Var != null) {
+                        i31 i31Var = e41Var.e;
+                        if ((i31Var instanceof l31) && i31Var.isAttachedToWindow()) {
+                            ms9.q(null, null, 2131752927, new Object[]{ju0.y0(vk1Var.B0 - currentTime)}, ((l31) vk1Var.P0.e).b);
                         }
                     }
-                });
+                    bm.r(ak1Var2);
+                    bm.g3(ak1Var2, 1000L);
+                    return;
+                }
+                kk1Var.g(null, true);
+                if (vk1Var.M0) {
+                    H = fi6.M0(2131748079, null);
+                } else {
+                    H = fi6.H(' ', "MonetizationStarsWithdraw", (int) vk1Var.N0);
+                }
+                kk1Var.i(g9b.a1(false, H, vk1Var.H0), true, true);
                 return;
         }
     }

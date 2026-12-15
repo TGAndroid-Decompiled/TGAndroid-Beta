@@ -1,105 +1,135 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.OverScroller;
-public final class oz5 implements View.OnTouchListener {
-    public boolean a;
-    public boolean b;
-    public float c;
-    public float d;
-    public VelocityTracker e;
-    public final OverScroller f;
-    public final int h;
-    public final Runnable[] n;
-    public final View.OnTouchListener r;
-    public final uz5 s;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oz5 implements Runnable {
+    public final byte a;
+    public final qz5 b;
+    public final String c;
 
-    public oz5(uz5 uz5Var, OverScroller overScroller, int i, Runnable[] runnableArr, View.OnTouchListener onTouchListener) {
-        this.s = uz5Var;
-        this.f = overScroller;
-        this.h = i;
-        this.n = runnableArr;
-        this.r = onTouchListener;
+    public oz5(qz5 qz5Var, String str, byte b) {
+        this.a = b;
+        this.b = qz5Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
+    public final void run() {
         boolean z;
         boolean z2;
-        uz5 uz5Var = this.s;
-        qz5 qz5Var = uz5Var.E;
-        int actionMasked = motionEvent.getActionMasked();
-        OverScroller overScroller = this.f;
-        if (actionMasked == 0) {
-            if (motionEvent.getX() >= 0.0f && motionEvent.getX() < view.getWidth() && motionEvent.getY() >= 0.0f && motionEvent.getY() < view.getHeight()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (qz5Var != null && !z) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.a = z2;
-            if (z2) {
-                overScroller.forceFinished(true);
-                this.b = false;
-                float rawY = motionEvent.getRawY();
-                this.d = rawY;
-                this.c = rawY;
-                VelocityTracker velocityTracker2 = this.e;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
+        int i;
+        String str;
+        String K;
+        int i2;
+        ?? r4 = 0;
+        switch (this.a) {
+            case 0:
+                qz5 qz5Var = this.b;
+                String str2 = this.c;
+                qz5Var.getClass();
+                bm.f3(new oz5(qz5Var, str2, (byte) 1));
+                return;
+            case 1:
+                qz5 qz5Var2 = this.b;
+                String str3 = this.c;
+                m4a m4aVar = qz5Var2.e;
+                ex3 ex3Var = qz5Var2.n.c2;
+                if (ex3Var != null) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                VelocityTracker obtain = VelocityTracker.obtain();
-                this.e = obtain;
-                obtain.addMovement(motionEvent);
-                return true;
-            }
-        } else if (this.a) {
-            VelocityTracker velocityTracker3 = this.e;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-            float rawY2 = motionEvent.getRawY();
-            if (actionMasked == 2) {
-                if (!this.b && Math.abs(rawY2 - this.c) > this.h) {
-                    this.b = true;
-                    this.d = rawY2;
+                if (ex3Var != null) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
-                if (this.b && qz5Var != null) {
-                    uz5Var.e0 = Math.max(0.0f, Math.min(uz5Var.d0, (uz5Var.e0 + this.d) - rawY2));
-                    this.d = rawY2;
-                    qz5Var.invalidate();
-                    return true;
+                m4aVar.g(str3, true, z, true, z2, 0L, false, 0, 0);
+                qr3 qr3Var = Utilities.g;
+                oz5 oz5Var = new oz5(qz5Var2, str3, (byte) 2);
+                qz5Var2.h = oz5Var;
+                qr3Var.b(oz5Var);
+                return;
+            default:
+                qz5 qz5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = qz5Var3.n.U1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    bm.f3(new pz5(qz5Var3, new ArrayList(), new ArrayList(), (byte) 0));
+                    return;
                 }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                this.a = false;
-                boolean z3 = this.b;
-                if (z3 && (velocityTracker = this.e) != null && qz5Var != null) {
-                    velocityTracker.computeCurrentVelocity(1000);
-                    overScroller.fling(0, (int) uz5Var.e0, 0, (int) (-this.e.getYVelocity()), 0, 0, 0, (int) uz5Var.d0);
-                    qz5Var.postOnAnimation(this.n[0]);
-                } else if (actionMasked == 1 && !z3) {
-                    uz5Var.v();
+                String S0 = fi6.D0().S0(lowerCase, true, false);
+                S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
                 }
-                VelocityTracker velocityTracker4 = this.e;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.e = null;
-                    return true;
+                int i3 = i + 1;
+                String[] strArr = new String[i3];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
                 }
-            }
-            return true;
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                int i4 = 0;
+                while (i4 < arrayList.size()) {
+                    TLObject tLObject = (TLObject) arrayList.get(i4);
+                    boolean z3 = tLObject instanceof TLRPC.User;
+                    if (z3) {
+                        TLRPC.User user = (TLRPC.User) tLObject;
+                        str = by2.m(r4, user.first_name, user.last_name).toLowerCase();
+                        K = klc.p(user);
+                    } else {
+                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                        str = chat.title;
+                        K = bf2.K(chat, r4);
+                    }
+                    String S02 = fi6.D0().S0(str, true, r4);
+                    if (str.equals(S02)) {
+                        S02 = null;
+                    }
+                    int i5 = r4;
+                    int i6 = i5;
+                    while (true) {
+                        if (i5 < i3) {
+                            String str5 = strArr[i5];
+                            if (!str.startsWith(str5) && !ms9.s(" ", str5, str) && (S02 == null || (!S02.startsWith(str5) && !ms9.s(" ", str5, S02)))) {
+                                if (K != null && K.startsWith(str5)) {
+                                    i2 = 2;
+                                } else {
+                                    i2 = i6;
+                                }
+                            } else {
+                                i2 = 1;
+                            }
+                            if (i2 != 0) {
+                                if (i2 == 1) {
+                                    if (z3) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(bm.s0(user2.first_name, user2.last_name, str5));
+                                    } else {
+                                        arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                    }
+                                } else {
+                                    arrayList3.add(bm.s0(o40.j("@", K), null, "@" + str5));
+                                }
+                                arrayList2.add(tLObject);
+                            } else {
+                                i5++;
+                                i6 = i2;
+                            }
+                        }
+                    }
+                    i4++;
+                    r4 = 0;
+                }
+                bm.f3(new pz5(qz5Var3, arrayList2, arrayList3, (byte) 0));
+                return;
         }
-        View.OnTouchListener onTouchListener = this.r;
-        if (onTouchListener == null || !onTouchListener.onTouch(view, motionEvent)) {
-            return false;
-        }
-        return true;
     }
 }

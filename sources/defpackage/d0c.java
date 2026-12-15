@@ -1,49 +1,47 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class d0c extends h2 {
-    public static final fj4 f;
-    public static final fj4 h;
-    public List e;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+public final class d0c extends ol8 {
+    public final qu6 a;
+    public final e0c b;
 
-    static {
-        bb4 bb4Var = new bb4(d0c.class, "TimeToSampleBox.java");
-        bb4Var.e(bb4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
-        f = bb4Var.e(bb4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
-        h = bb4Var.e(bb4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
+    public d0c(e0c e0cVar, qu6 qu6Var) {
+        this.b = e0cVar;
+        this.a = qu6Var;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = l4e.a(cze.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new c0c(cze.g(byteBuffer), cze.g(byteBuffer)));
+    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
+        p0c p0cVar = this.b.a;
+        qu6 qu6Var = this.a;
+        if (qu6Var.h != null) {
+            File A = uf4.A(4);
+            File file = new File(A, Utilities.b.nextInt() + ".jpg");
+            Point e1 = bm.e1();
+            Bitmap H = pt5.H(qu6Var.h, null, (float) e1.x, (float) e1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            File file2 = new File(qu6Var.h);
+            p0cVar.D1 = new q6d(file2, file2, "");
+            p0cVar.E1 = H;
+            p0cVar.d2 = 0;
+            p0cVar.z0.requestLayout();
+            p0cVar.h1(false);
+            p0cVar.y1 = null;
+            p0cVar.o1();
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (c0c c0cVar : this.e) {
-            byteBuffer.putInt((int) c0cVar.a);
-            byteBuffer.putInt((int) c0cVar.b);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
-    }
-
-    public final String toString() {
-        mga b = bb4.b(h, this, this);
-        xj9.a().getClass();
-        xj9.b(b);
-        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
+    public final boolean y() {
+        return false;
     }
 }

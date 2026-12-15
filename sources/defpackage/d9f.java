@@ -1,57 +1,15 @@
 package defpackage;
+
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class d9f {
-    public static String a(w61 w61Var) {
-        StringBuilder sb = new StringBuilder(w61Var.size());
-        for (int i = 0; i < w61Var.size(); i++) {
-            byte h = w61Var.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
-        }
-        return sb.toString();
+    public static k1a a(byte[] bArr, Parcelable.Creator creator) {
+        z6f.h(creator);
+        Parcel obtain = Parcel.obtain();
+        obtain.unmarshall(bArr, 0, bArr.length);
+        obtain.setDataPosition(0);
+        k1a k1aVar = (k1a) creator.createFromParcel(obtain);
+        obtain.recycle();
+        return k1aVar;
     }
 }

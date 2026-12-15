@@ -1,113 +1,121 @@
 package defpackage;
 
-import android.database.DataSetObserver;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import android.util.Log;
 import android.widget.ListAdapter;
-import android.widget.SpinnerAdapter;
-public final class yq implements ListAdapter, SpinnerAdapter {
-    public SpinnerAdapter a;
-    public ListAdapter b;
+import androidx.appcompat.app.AlertController$RecycleListView;
+public final class yq implements er, DialogInterface.OnClickListener {
+    public ee a;
+    public zq b;
+    public CharSequence c;
+    public final fr d;
 
-    @Override
-    public final boolean areAllItemsEnabled() {
-        ListAdapter listAdapter = this.b;
-        if (listAdapter != null) {
-            return listAdapter.areAllItemsEnabled();
-        }
-        return true;
+    public yq(fr frVar) {
+        this.d = frVar;
     }
 
     @Override
-    public final int getCount() {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return 0;
+    public final boolean a() {
+        ee eeVar = this.a;
+        if (eeVar != null) {
+            return eeVar.isShowing();
         }
-        return spinnerAdapter.getCount();
+        return false;
     }
 
     @Override
-    public final View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return null;
-        }
-        return spinnerAdapter.getDropDownView(i, view, viewGroup);
-    }
-
-    @Override
-    public final Object getItem(int i) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return null;
-        }
-        return spinnerAdapter.getItem(i);
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return -1L;
-        }
-        return spinnerAdapter.getItemId(i);
-    }
-
-    @Override
-    public final int getItemViewType(int i) {
+    public final int b() {
         return 0;
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        return getDropDownView(i, view, viewGroup);
+    public final void c(int i) {
+        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
     }
 
     @Override
-    public final int getViewTypeCount() {
-        return 1;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter != null && spinnerAdapter.hasStableIds()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        if (getCount() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        ListAdapter listAdapter = this.b;
-        if (listAdapter != null) {
-            return listAdapter.isEnabled(i);
-        }
-        return true;
-    }
-
-    @Override
-    public final void registerDataSetObserver(DataSetObserver dataSetObserver) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter != null) {
-            spinnerAdapter.registerDataSetObserver(dataSetObserver);
+    public final void dismiss() {
+        ee eeVar = this.a;
+        if (eeVar != null) {
+            eeVar.dismiss();
+            this.a = null;
         }
     }
 
     @Override
-    public final void unregisterDataSetObserver(DataSetObserver dataSetObserver) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter != null) {
-            spinnerAdapter.unregisterDataSetObserver(dataSetObserver);
+    public final CharSequence e() {
+        return this.c;
+    }
+
+    @Override
+    public final Drawable g() {
+        return null;
+    }
+
+    @Override
+    public final void h(CharSequence charSequence) {
+        this.c = charSequence;
+    }
+
+    @Override
+    public final void i(Drawable drawable) {
+        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
+    }
+
+    @Override
+    public final void k(int i) {
+        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override
+    public final void l(int i) {
+        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        if (this.b == null) {
+            return;
         }
+        fr frVar = this.d;
+        qd qdVar = new qd(frVar.getPopupContext(), (byte) 0);
+        bd bdVar = (bd) qdVar.c;
+        CharSequence charSequence = this.c;
+        if (charSequence != null) {
+            bdVar.d = charSequence;
+        }
+        zq zqVar = this.b;
+        int selectedItemPosition = frVar.getSelectedItemPosition();
+        bdVar.i = zqVar;
+        bdVar.j = this;
+        bdVar.m = selectedItemPosition;
+        bdVar.l = true;
+        ee Z = qdVar.Z();
+        this.a = Z;
+        AlertController$RecycleListView alertController$RecycleListView = Z.f.e;
+        wq.d(alertController$RecycleListView, i);
+        wq.c(alertController$RecycleListView, i2);
+        this.a.show();
+    }
+
+    @Override
+    public final int n() {
+        return 0;
+    }
+
+    @Override
+    public final void o(ListAdapter listAdapter) {
+        this.b = (zq) listAdapter;
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        fr frVar = this.d;
+        frVar.setSelection(i);
+        if (frVar.getOnItemClickListener() != null) {
+            frVar.performItemClick(null, i, this.b.getItemId(i));
+        }
+        dismiss();
     }
 }

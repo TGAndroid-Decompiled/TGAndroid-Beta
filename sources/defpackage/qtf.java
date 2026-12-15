@@ -1,6 +1,3 @@
 package defpackage;
-public interface qtf {
-    fuf zzb(Class cls);
-
-    boolean zzc(Class cls);
+public final class qtf extends led implements dp5 {
 }

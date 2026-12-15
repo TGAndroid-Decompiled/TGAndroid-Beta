@@ -1,197 +1,122 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class sk8 extends View {
-    public final Paint a;
-    public final ho b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public float f;
-    public final ho h;
-    public String n;
-    public boolean r;
-    public final fn s;
-    public boolean w;
-    public int x;
+import org.telegram.ui.PhotoViewer;
+public final class sk8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final PhotoViewer c;
 
-    public sk8(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.r = false;
-        r63 r63Var = r63.h;
-        this.s = new fn(this, 0L, 350L, r63Var);
-        paint.setColor(2130706432);
-        ho hoVar = new ho(false, true, true);
-        this.b = hoVar;
-        hoVar.n(0.3f, 320L, r63Var);
-        hoVar.u(-1);
-        hoVar.w(am.M(14.0f));
-        hoVar.x(am.o());
-        hoVar.setCallback(this);
-        hoVar.t("0", true, true);
-        Point point = am.q;
-        hoVar.N = point.x;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(am.M(14.0f));
-        textPaint.setTypeface(am.o());
-        c();
-        ho hoVar2 = new ho(false, true, true);
-        this.h = hoVar2;
-        hoVar2.n(0.3f, 320L, r63Var);
-        hoVar2.u(-1);
-        hoVar2.w(am.M(14.0f));
-        hoVar2.x(am.o());
-        hoVar2.setCallback(this);
-        hoVar2.t("0", true, true);
-        hoVar2.N = point.x;
+    public sk8(PhotoViewer photoViewer, boolean z, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = z;
     }
 
-    public final void a(int i, int i2) {
-        b(i, i2, true);
-    }
-
-    public final void b(int i, int i2, boolean z) {
-        int i3;
-        boolean z2;
-        boolean z3 = false;
-        int max = Math.max(0, i);
-        int max2 = Math.max(max, i2);
-        if (jh6.D0().B != null && !TextUtils.equals(this.n, jh6.D0().B.c)) {
-            c();
-        }
-        if (jh6.a0) {
-            i3 = max2;
-        } else {
-            i3 = max;
-        }
-        String format = String.format("%d", Integer.valueOf(i3));
-        if (z && !this.w && !jh6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(format, z2, true);
-        if (!jh6.a0) {
-            max = max2;
-        }
-        String format2 = String.format("%d", Integer.valueOf(max));
-        if (z && !this.w && !jh6.a0) {
-            z3 = true;
-        }
-        this.h.t(format2, z3, true);
-        this.w = !z;
-    }
-
-    public final void c() {
-        this.n = jh6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(jh6.M0(2131747487, null).replace("%1$d", "").replace("%2$d", ""), this.c, am.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() >= 1) {
-            this.e = this.d.getLineWidth(0);
-            this.f = this.d.getLineDescent(0);
-            return;
-        }
-        this.e = 0.0f;
-        this.f = 0.0f;
-    }
-
-    public final void d(boolean z, boolean z2) {
-        float f;
-        if (this.r != z) {
-            this.r = z;
-            if (!z) {
-                this.w = true;
-            }
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    photoViewer.x = null;
+                    return;
                 }
-                this.s.e(true, f);
-            }
-            invalidate();
+                return;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    photoViewer.M = null;
+                    return;
+                }
+                return;
+            case 3:
+                photoViewer.b8 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final boolean isShown() {
-        return this.r;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        if (this.r) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        boolean z = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    photoViewer.i3.setVisibility(8);
+                    return;
+                }
+                return;
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    if (!z) {
+                        photoViewer.Y0.setVisibility(4);
+                    }
+                    photoViewer.x = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    if (!z) {
+                        photoViewer.G.setVisibility(4);
+                        if (photoViewer.j0.getTag() != null) {
+                            photoViewer.j0.setVisibility(4);
+                        }
+                        if (photoViewer.R1.getTag() != null) {
+                            photoViewer.R1.setVisibility(4);
+                        }
+                    }
+                    photoViewer.M = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(photoViewer.b8)) {
+                    photoViewer.b8 = new AnimatorSet();
+                    if (z) {
+                        photoViewer.V7.setVisibility(0);
+                        photoViewer.W7.setVisibility(0);
+                        AnimatorSet animatorSet = photoViewer.b8;
+                        wl8 wl8Var = photoViewer.V7;
+                        Property property = View.TRANSLATION_Y;
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(wl8Var, property, 0.0f), ObjectAnimator.ofFloat(photoViewer.W7, property, 0.0f));
+                    } else {
+                        if (photoViewer.R4) {
+                            photoViewer.k0.setVisibility(8);
+                            photoViewer.k0.setAlpha(0.0f);
+                            View view = photoViewer.k0;
+                            if (photoViewer.d2 == 11) {
+                                i = -16777216;
+                            } else {
+                                i = 2130706432;
+                            }
+                            view.setBackgroundColor(i);
+                        }
+                        photoViewer.V7.setVisibility(4);
+                        photoViewer.W7.setVisibility(4);
+                        AnimatorSet animatorSet2 = photoViewer.b8;
+                        sp0 sp0Var = photoViewer.Q0;
+                        Property property2 = View.TRANSLATION_Y;
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(sp0Var, property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, property2, 0.0f));
+                    }
+                    photoViewer.b8.addListener(new x38(this, (byte) 19));
+                    photoViewer.b8.setDuration(200L);
+                    photoViewer.b8.setInterpolator(bm.F);
+                    photoViewer.b8.start();
+                    return;
+                }
+                return;
         }
-        float e = this.s.e(false, f);
-        if (e <= 0.0f) {
-            return;
-        }
-        ho hoVar = this.b;
-        float c = hoVar.c() + this.e;
-        ho hoVar2 = this.h;
-        float c2 = hoVar2.c() + c + am.M(18.0f);
-        float f2 = ((1.0f - e) * (-am.M(8.0f))) + this.x;
-        RectF rectF = am.P;
-        rectF.set((getWidth() - c2) / 2.0f, am.O(10.0f) + f2, (getWidth() + c2) / 2.0f, am.O(33.0f) + f2);
-        Paint paint = this.a;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * e));
-        canvas.drawRoundRect(rectF, am.O(12.0f), am.O(12.0f), paint);
-        paint.setAlpha(alpha);
-        canvas.save();
-        canvas.translate(((getWidth() - c2) / 2.0f) + am.M(9.0f), f2 + am.M(9.5f));
-        hoVar.setBounds(0, 0, (int) hoVar.c(), am.M(23.0f));
-        int i = (int) (e * 255.0f);
-        hoVar.C = i;
-        hoVar.draw(canvas);
-        canvas.translate(hoVar.c(), 0.0f);
-        canvas.save();
-        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (am.M(23.0f) - this.d.getHeight())) / 2.0f);
-        this.c.setAlpha(i);
-        this.d.draw(canvas);
-        canvas.restore();
-        canvas.translate(this.e, 0.0f);
-        hoVar2.setBounds(0, 0, (int) hoVar2.c(), am.M(23.0f));
-        hoVar2.C = i;
-        hoVar2.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.x = a.getCurrentActionBarHeight() + am.m;
-        this.b.N = size;
-        this.h.N = size;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), zr8.B(43.0f, this.x, 1073741824));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.h != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

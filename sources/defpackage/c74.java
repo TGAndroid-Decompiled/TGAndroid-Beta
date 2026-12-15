@@ -1,48 +1,30 @@
 package defpackage;
+public interface c74 {
+    void A(e74 e74Var);
 
-import java.util.UUID;
-public final class c74 implements st3 {
-    public final rt3 a;
+    void B(boolean z);
 
-    public c74(rt3 rt3Var) {
-        this.a = rt3Var;
-    }
+    void C();
 
-    @Override
-    public final UUID a() {
-        return x61.b;
-    }
+    void d(boolean z);
 
-    @Override
-    public final boolean b() {
-        return false;
-    }
+    void e(boolean z);
 
-    @Override
-    public final int e() {
-        return 1;
-    }
+    void f();
 
-    @Override
-    public final boolean f(String str) {
-        return false;
-    }
+    void g();
 
-    @Override
-    public final rt3 g() {
-        return this.a;
-    }
+    boolean i(e74 e74Var);
 
-    @Override
-    public final wu4 h() {
-        return null;
-    }
+    void j(boolean z);
 
-    @Override
-    public final void c(vt3 vt3Var) {
-    }
+    boolean o();
 
-    @Override
-    public final void d(vt3 vt3Var) {
-    }
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(e74 e74Var);
+
+    void x();
 }

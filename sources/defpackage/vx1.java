@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class vx1 implements xkc {
+public final class vx1 implements qmc {
     public final byte a = 0;
     public final Object b;
     public final boolean c;
@@ -14,10 +14,10 @@ public final class vx1 implements xkc {
     public final Object i;
     public final Object j;
 
-    public vx1(xz1 xz1Var, Object obj, vt6 vt6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+    public vx1(xz1 xz1Var, Object obj, qu6 qu6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
         this.h = xz1Var;
         this.b = obj;
-        this.i = vt6Var;
+        this.i = qu6Var;
         this.c = z;
         this.d = i;
         this.e = i2;
@@ -34,8 +34,8 @@ public final class vx1 implements xkc {
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                int i = ChatActivityEnterView.W7;
-                ax1 ax1Var = new ax1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (y97) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                int i = ChatActivityEnterView.U7;
+                ax1 ax1Var = new ax1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (ta7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
                 if (!chatActivityEnterView.f2(ax1Var)) {
                     ax1Var.run();
                     return;
@@ -43,7 +43,7 @@ public final class vx1 implements xkc {
                 return;
             default:
                 xz1 xz1Var = (xz1) obj3;
-                ax1 ax1Var2 = new ax1(xz1Var, this.b, (vt6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                ax1 ax1Var2 = new ax1(xz1Var, this.b, (qu6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
                 if (!xz1Var.a.f2(ax1Var2)) {
                     ax1Var2.run();
                     return;
@@ -52,11 +52,11 @@ public final class vx1 implements xkc {
         }
     }
 
-    public vx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, y97 y97Var, boolean z, int i, int i2, Object obj, boolean z2) {
+    public vx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, ta7 ta7Var, boolean z, int i, int i2, Object obj, boolean z2) {
         this.h = chatActivityEnterView;
         this.i = document;
         this.g = str;
-        this.j = y97Var;
+        this.j = ta7Var;
         this.c = z;
         this.d = i;
         this.e = i2;

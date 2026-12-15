@@ -1,165 +1,177 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
-public final class l54 extends FrameLayout {
-    public final ewb a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final ca9 d;
-    public boolean e;
-    public int f;
+import android.widget.HorizontalScrollView;
+import androidx.recyclerview.widget.RecyclerView;
+public class l54 extends rg9 {
+    public final byte a;
+    public boolean b;
+    public final m54 c;
 
-    public l54(Context context, ewb ewbVar) {
-        super(context);
-        this.a = ewbVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, b1f.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(am.M(20.0f), 0, am.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        ?? imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImportantForAccessibility(2);
-        imageView.setVisibility(8);
-        linearLayout.addView((View) imageView, b1f.t(150, 150, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        hxb.X(textView, jwb.c7, ewbVar);
-        gp9.q(textView, 1, null, 2131747829);
-        linearLayout.addView(textView, b1f.r(-2, -2, 17));
-        addView(linearLayout, b1f.c(-2.0f, -2));
-        am.W3(textView, false, 2.0f, true, false);
-        am.W3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new y52((byte) 7));
-    }
-
-    public final void a(int i, int i2, int i3) {
-        int i4;
-        if (i != 0) {
-            i4 = 0;
-        } else {
-            i4 = 8;
-        }
-        ca9 ca9Var = this.d;
-        ca9Var.setVisibility(i4);
-        if (i != 0) {
-            ca9Var.f(i, i2, i3, null);
-            ca9Var.d();
-        }
-    }
-
-    public final void b() {
-        am.W3(this.b, false, 0.9f, true, true);
-        am.W3(this.c, true, 1.0f, true, true);
-    }
-
-    public final void c() {
-        am.W3(this.b, true, 0.9f, true, true);
-        am.W3(this.c, false, 1.0f, true, true);
+    public l54(m54 m54Var, int i) {
+        this.c = m54Var;
+        this.a = i;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (am.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
-            }
-        }
-        this.e = false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (!this.e) {
-            super.requestLayout();
-        }
-    }
-
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (zr8.A(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
-        }
-    }
-
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
-    }
-
-    public void setShowAtTop(boolean z) {
-        int i;
-        if (z) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        this.f = i;
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        hxb.q(textView);
-        textView.setTextColor(i);
-    }
-
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
-    }
-
-    public void setTopImage(int i) {
-        TextView textView = this.b;
-        if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+    public void a(RecyclerView recyclerView, int i) {
+        ObjectAnimator objectAnimator;
+        a54 a54Var;
+        float f;
+        int i2;
+        final m54 m54Var = this.c;
+        ObjectAnimator[] objectAnimatorArr = m54Var.S0;
+        xg9 xg9Var = recyclerView.getLayoutManager().e;
+        boolean z = true;
+        if (xg9Var != null && xg9Var.e) {
+            this.b = true;
             return;
         }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            hxb.x(this, mutate, jwb.c7, this.a, PorterDuff.Mode.MULTIPLY);
+        final byte b = this.a;
+        if (i == 0) {
+            if (!this.b) {
+                int[] iArr = m54Var.R0;
+                n44 n44Var = m54Var.u1;
+                if ((n44Var == null || !n44Var.z()) && b != 0) {
+                    float f2 = 48.0f;
+                    if (b == 1) {
+                        f = 36.0f;
+                    } else {
+                        f = 48.0f;
+                    }
+                    float O = bm.O(f);
+                    float f3 = iArr[b] / (-O);
+                    if (f3 > 0.0f && f3 < 1.0f) {
+                        HorizontalScrollView x = m54Var.x(b);
+                        if (f3 > 0.5f) {
+                            i2 = (int) (-Math.ceil(O));
+                            m54Var.e(b, i2, false);
+                        } else {
+                            i2 = 0;
+                        }
+                        if (b == 1) {
+                            m54Var.i(i2);
+                        }
+                        ObjectAnimator objectAnimator2 = objectAnimatorArr[b];
+                        if (objectAnimator2 == null) {
+                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x, View.TRANSLATION_Y, x.getTranslationY(), i2);
+                            objectAnimatorArr[b] = ofFloat;
+                            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                                @Override
+                                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                    m54.this.R0[b] = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                }
+                            });
+                            objectAnimatorArr[b].setDuration(200L);
+                        } else {
+                            objectAnimator2.setFloatValues(x.getTranslationY(), i2);
+                        }
+                        objectAnimatorArr[b].start();
+                    } else {
+                        ag9 v = m54Var.v(b);
+                        if (b == 1) {
+                            f2 = 38.0f;
+                        }
+                        int M = bm.M(f2);
+                        bh9 M2 = v.M(0);
+                        if (M2 != null) {
+                            int bottom = M2.a.getBottom();
+                            int i3 = iArr[b];
+                            float f4 = (bottom - (M + i3)) / m54Var.c1;
+                            if (f4 > 0.0f || f4 < 1.0f) {
+                                if (f4 <= 0.5f) {
+                                    z = false;
+                                }
+                                m54Var.e(b, i3, z);
+                            }
+                        }
+                    }
+                }
+            }
+            if (m54Var.K0) {
+                m54Var.K0 = false;
+            }
+            this.b = false;
+            return;
         }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(am.M(1.0f));
+        if (i == 1) {
+            if (m54Var.K0) {
+                m54Var.K0 = false;
+            }
+            if (b != 0) {
+                if (b != 1) {
+                    if (b == 2) {
+                        a54Var = m54Var.p0;
+                    } else {
+                        ei6.j(ms9.j(b, "Unexpected argument: "));
+                        return;
+                    }
+                } else {
+                    a54Var = m54Var.W;
+                }
+            } else {
+                a54Var = m54Var.H0;
+            }
+            if (a54Var != null) {
+                a54Var.a();
+            }
+            this.b = false;
+        }
+        if (!this.b && (objectAnimator = objectAnimatorArr[b]) != null && objectAnimator.isRunning()) {
+            objectAnimatorArr[b].cancel();
+        }
+        if (b == 0) {
+            if (m54Var.U0 == null) {
+                f34 f34Var = new f34(m54Var, m54Var.d1, m54Var.u1.a(), m54Var.u1.f(), (byte) 0);
+                m54Var.U0 = f34Var;
+                f34Var.a();
+            }
+            m54Var.U0.b();
+        }
+    }
+
+    @Override
+    public void b(RecyclerView recyclerView, int i, int i2) {
+        int M;
+        m54 m54Var = this.c;
+        byte b = this.a;
+        m54Var.m(b);
+        m54Var.o(b, i2);
+        if (b != 0) {
+            if (b != 1) {
+                if (b == 2) {
+                    m54Var.k(false);
+                }
+            } else {
+                m54Var.h(false);
+            }
+        } else {
+            m54Var.n(false);
+        }
+        if (!this.b) {
+            float f = i2;
+            FrameLayout frameLayout = m54Var.n;
+            if (SystemClock.elapsedRealtime() - m54Var.D2 >= ViewConfiguration.getTapTimeout()) {
+                m54Var.I += f;
+                if (m54Var.h.getCurrentItem() == 0) {
+                    M = bm.M(38.0f);
+                } else {
+                    M = bm.M(48.0f);
+                }
+                float f2 = m54Var.I;
+                if (f2 >= M) {
+                    m54Var.M(false);
+                } else if (f2 <= (-M)) {
+                    m54Var.M(true);
+                } else if ((frameLayout.getTag() == null && m54Var.I < 0.0f) || (frameLayout.getTag() != null && m54Var.I > 0.0f)) {
+                    m54Var.I = 0.0f;
+                }
+            }
+        }
     }
 }

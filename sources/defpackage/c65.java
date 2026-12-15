@@ -1,10 +1,81 @@
 package defpackage;
-public final class c65 {
-    public final ao2 a;
-    public final tv2 b;
 
-    public c65(ao2 ao2Var, tv2 tv2Var) {
-        this.a = ao2Var;
-        this.b = tv2Var;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.text.TextUtils;
+public class c65 {
+    public static final int a;
+    public static final c65 b;
+
+    static {
+        int i = v65.e;
+        a = 12451000;
+        b = new Object();
+    }
+
+    public Intent a(int i, Context context, String str) {
+        if (i != 1 && i != 2) {
+            if (i != 3) {
+                return null;
+            }
+            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(fromParts);
+            return intent;
+        } else if (context != null && ete.a(context)) {
+            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
+            intent2.setPackage("com.google.android.wearable.app");
+            return intent2;
+        } else {
+            StringBuilder sb = new StringBuilder("gcore_");
+            sb.append(a);
+            sb.append("-");
+            if (!TextUtils.isEmpty(str)) {
+                sb.append(str);
+            }
+            sb.append("-");
+            if (context != null) {
+                sb.append(context.getPackageName());
+            }
+            sb.append("-");
+            if (context != null) {
+                try {
+                    sb.append(ydd.a(context).b(0, context.getPackageName()).versionCode);
+                } catch (PackageManager.NameNotFoundException unused) {
+                }
+            }
+            String sb2 = sb.toString();
+            Intent intent3 = new Intent("android.intent.action.VIEW");
+            Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
+            if (!TextUtils.isEmpty(sb2)) {
+                appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
+            }
+            intent3.setData(appendQueryParameter.build());
+            intent3.setPackage("com.android.vending");
+            intent3.addFlags(524288);
+            return intent3;
+        }
+    }
+
+    public int b(Context context) {
+        return c(context, a);
+    }
+
+    public final int c(Context context, int i) {
+        int c = v65.c(context, i);
+        boolean z = true;
+        if (c != 18) {
+            if (c == 1) {
+                z = v65.d(context);
+            } else {
+                z = false;
+            }
+        }
+        if (z) {
+            return 18;
+        }
+        return c;
     }
 }

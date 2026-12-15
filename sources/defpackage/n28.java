@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class n28 {
-    public static final int a = 0;
+
+import java.util.Comparator;
+public abstract class n28 implements Comparator {
+    public n28 a() {
+        return new kn9(this);
+    }
 }

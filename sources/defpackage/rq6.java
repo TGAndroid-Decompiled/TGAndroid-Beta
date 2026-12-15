@@ -1,72 +1,30 @@
 package defpackage;
+public final class rq6 implements wb6 {
+    public final xb6 a;
+    public final sq6 b;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-public abstract class rq6 {
-    public static Object a(Map map, Object obj) {
-        map.getClass();
-        if (map instanceof jq6) {
-            return ((jq6) map).a();
-        }
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
-        }
-        return obj2;
+    public rq6(sq6 sq6Var, xb6 xb6Var) {
+        this.b = sq6Var;
+        this.a = xb6Var;
     }
 
-    public static int b(int i) {
-        if (i < 0) {
-            return i;
-        }
-        if (i < 3) {
-            return i + 1;
-        }
-        if (i < 1073741824) {
-            return (int) ((i / 0.75f) + 1.0f);
-        }
-        return Integer.MAX_VALUE;
+    @Override
+    public final void e() {
+        this.b.d.l0();
     }
 
-    public static Map c(b58... b58VarArr) {
-        if (b58VarArr.length > 0) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(b(b58VarArr.length));
-            d(linkedHashMap, b58VarArr);
-            return linkedHashMap;
-        }
-        return i54.a;
+    @Override
+    public final void g() {
+        tq6 tq6Var = this.b.d;
+        tq6Var.m0 = new jz5(this.a.getContext(), tq6Var.e, tq6Var.d, tq6Var.l0, tq6Var, tq6Var.n, true, tq6Var.h);
+        tq6Var.m0.show();
     }
 
-    public static final void d(LinkedHashMap linkedHashMap, b58[] b58VarArr) {
-        for (b58 b58Var : b58VarArr) {
-            linkedHashMap.put(b58Var.a, b58Var.b);
-        }
+    @Override
+    public final void a() {
     }
 
-    public static Map e(ArrayList arrayList) {
-        int size = arrayList.size();
-        if (size != 0) {
-            int i = 0;
-            if (size != 1) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
-                int size2 = arrayList.size();
-                while (i < size2) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    b58 b58Var = (b58) obj;
-                    linkedHashMap.put(b58Var.a, b58Var.b);
-                }
-                return linkedHashMap;
-            }
-            b58 b58Var2 = (b58) arrayList.get(0);
-            b58Var2.getClass();
-            Map singletonMap = Collections.singletonMap(b58Var2.a, b58Var2.b);
-            singletonMap.getClass();
-            return singletonMap;
-        }
-        return i54.a;
+    @Override
+    public final void h() {
     }
 }

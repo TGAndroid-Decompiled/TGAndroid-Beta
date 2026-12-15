@@ -1,88 +1,71 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
-public final class px3 extends WebView {
-    public final byte a;
-    public final Context b;
-    public final KeyEvent.Callback c;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class px3 extends t06 {
+    public boolean e;
+    public final rx3 f;
 
-    public px3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = callback;
-        this.b = context2;
+    public px3(rx3 rx3Var) {
+        this.f = rx3Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                ck8 ck8Var = (ck8) this.c;
-                if (parent != ck8Var && ck8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    ck8Var.j(canvas, getWidth(), getHeight());
-                    return;
-                }
-                return;
-            default:
-                super.draw(canvas);
-                return;
+    public final void a(RecyclerView recyclerView, bh9 bh9Var) {
+        super.a(recyclerView, bh9Var);
+        bh9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2) {
+        boolean z;
+        boolean z2 = false;
+        if (bh9Var.f != bh9Var2.f) {
+            return false;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                am.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                am.u(this.b, true);
-                super.onAttachedToWindow();
-                return;
+        int b = bh9Var.b();
+        int b2 = bh9Var2.b();
+        rx3 rx3Var = this.f;
+        ox3 ox3Var = rx3Var.a;
+        rx3 rx3Var2 = ox3Var.f;
+        int i = rx3Var2.n;
+        ArrayList arrayList = rx3Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = rx3Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, (Long) arrayList.get(i2));
+            ox3Var.j(b, b2);
+            hj5 hj5Var = (hj5) bh9Var.a;
+            if (b2 != rx3Var.r - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            hj5Var.setDrawDivider(z);
+            hj5 hj5Var2 = (hj5) bh9Var2.a;
+            if (b != rx3Var.r - 1) {
+                z2 = true;
+            }
+            hj5Var2.setDrawDivider(z2);
+            this.e = true;
         }
+        return true;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                am.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                am.u(this.b, false);
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    tx3 tx3Var = (tx3) this.c;
-                    if (action == 1) {
-                        tx3Var.C0 = false;
-                    } else {
-                        tx3Var.C0 = true;
-                    }
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final void q(bh9 bh9Var, int i) {
+        rx3 rx3Var = this.f;
+        if (i != 0) {
+            rx3Var.b.O0(false);
+            bh9Var.a.setPressed(true);
+        } else if (this.e) {
+            qx3 qx3Var = rx3Var.f;
+            if (qx3Var != null) {
+                qx3Var.a();
+            }
+            this.e = false;
         }
     }
 }

@@ -1,33 +1,17 @@
 package defpackage;
-public final class qo9 implements Runnable {
+public final class qo9 implements qmc {
     public final byte a;
-    public final cq9 b;
-    public final int c;
+    public final Object b;
+    public final Object c;
 
-    public qo9(cq9 cq9Var, int i, byte b) {
+    public qo9(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = cq9Var;
-        this.c = i;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        cq9 cq9Var = this.b;
-        switch (b) {
-            case 0:
-                cq9Var.l4(i);
-                return;
-            case 1:
-                cq9Var.k4(i);
-                return;
-            case 2:
-                cq9Var.m4(i);
-                return;
-            default:
-                cq9Var.scrollBy(0, i);
-                return;
-        }
+    public final void a(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo9.a(java.lang.Object):void");
     }
 }

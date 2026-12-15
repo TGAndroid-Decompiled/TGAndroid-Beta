@@ -1,28 +1,20 @@
 package defpackage;
-public final class yc5 implements kqc {
-    public final xe5 a;
+public final class yc5 extends yp {
+    public final sf5 c;
 
-    public yc5(xe5 xe5Var) {
-        this.a = xe5Var;
+    public yc5(sf5 sf5Var) {
+        this.c = sf5Var;
     }
 
     @Override
-    public final void a(int i) {
-        xe5 xe5Var = this.a;
-        xe5Var.h1.E0.k(i);
-        uc5 uc5Var = xe5Var.p4;
-        uc5Var.K = uc5Var.M;
-        uc5Var.L = uc5Var.N;
-        uc5Var.O = 0.0f;
-        uc5Var.P = 1;
-        uc5Var.invalidate();
-    }
-
-    @Override
-    public final void c(int i) {
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size > 1 && size != 2) {
+            if (size != 3 || i == 0 || i == 1) {
+                return 3;
+            }
+            return 6;
+        }
+        return 6;
     }
 }

@@ -1,90 +1,66 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
-public class c0a implements Iterable {
-    public zz9 a;
-    public zz9 b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class c0a extends FrameLayout {
+    public final iwc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final dd7 e;
+    public final d0a f;
 
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c0a.equals(java.lang.Object):boolean");
+    public c0a(d0a d0aVar, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = d0aVar;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new dd7(this, (byte) 24);
+        setBackgroundColor(-16777216);
+        za1 za1Var = new za1(launchActivity);
+        addView(za1Var, x2f.c(-1.0f, -1));
+        iwc iwcVar = new iwc(launchActivity, false, false, false, false);
+        this.a = iwcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        hwc hwcVar = iwcVar.d;
+        hwcVar.setScalingType(scalingType);
+        iwcVar.b0 = (byte) 0;
+        hwcVar.setRotateTextureWithScreen(true);
+        hwcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = iwcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        addView(iwcVar, x2f.c(-1.0f, -1));
+        ze2 b = d0a.b();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (b != null && sharedInstance != null && sharedInstance.getChat() != null) {
+            sharedInstance.getAccount();
+            za1Var.a(sharedInstance.getChat());
+        }
     }
 
-    public zz9 h(Object obj) {
-        zz9 zz9Var = this.a;
-        while (zz9Var != null && !zz9Var.a.equals(obj)) {
-            zz9Var = zz9Var.c;
+    public final void a() {
+        float f;
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
-        return zz9Var;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            yz9 yz9Var = (yz9) it;
-            if (yz9Var.hasNext()) {
-                i += ((Map.Entry) yz9Var.next()).hashCode();
-            } else {
-                return i;
-            }
-        }
-    }
-
-    public Object i(Object obj) {
-        zz9 h = h(obj);
-        if (h == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            for (b0a b0aVar : weakHashMap.keySet()) {
-                b0aVar.a(h);
-            }
-        }
-        zz9 zz9Var = h.d;
-        zz9 zz9Var2 = h.c;
-        if (zz9Var != null) {
-            zz9Var.c = zz9Var2;
+        this.c = a;
+        iwc iwcVar = this.a;
+        iwcVar.animate().cancel();
+        ViewPropertyAnimator animate = iwcVar.animate();
+        if (a) {
+            f = 1.0f;
         } else {
-            this.a = zz9Var2;
+            f = 0.0f;
         }
-        zz9 zz9Var3 = h.c;
-        if (zz9Var3 != null) {
-            zz9Var3.d = zz9Var;
-        } else {
-            this.b = zz9Var;
-        }
-        h.c = null;
-        h.d = null;
-        return h.b;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        yz9 yz9Var = new yz9(this.a, this.b, (byte) 0);
-        this.c.put(yz9Var, Boolean.FALSE);
-        return yz9Var;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            yz9 yz9Var = (yz9) it;
-            if (yz9Var.hasNext()) {
-                sb.append(((Map.Entry) yz9Var.next()).toString());
-                if (yz9Var.hasNext()) {
-                    sb.append(", ");
-                }
-            } else {
-                sb.append("]");
-                return sb.toString();
-            }
-        }
+        zs8.t(animate, f, 200L);
     }
 }

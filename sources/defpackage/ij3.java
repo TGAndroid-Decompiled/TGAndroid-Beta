@@ -1,40 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.animation.ValueAnimator;
 public final class ij3 implements Runnable {
-    public final byte a = 0;
-    public final am3 b;
-    public final ArrayList c;
-    public final int d;
-    public final boolean e;
-    public final HashSet f;
+    public final byte a;
+    public final jj3 b;
 
-    public ij3(am3 am3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = am3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public ij3(jj3 jj3Var, byte b) {
+        this.a = b;
+        this.b = jj3Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        jj3 jj3Var = this.b;
+        switch (b) {
             case 0:
-                this.b.Z3(this.d, this.c, this.e, this.f);
+                cl3 cl3Var = jj3Var.c0;
+                ValueAnimator valueAnimator = cl3Var.k0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                cl3Var.l0 = null;
                 return;
             default:
-                this.b.L4(this.c, this.d, false, this.e, this.f);
+                jj3Var.x = false;
+                jj3Var.invalidate();
                 return;
         }
-    }
-
-    public ij3(am3 am3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = am3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

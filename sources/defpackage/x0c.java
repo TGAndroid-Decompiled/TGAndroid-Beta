@@ -1,7 +1,8 @@
 package defpackage;
-public final class x0c extends y0c {
+
+import android.content.DialogInterface;
+public final class x0c implements DialogInterface.OnCancelListener {
     @Override
-    public final String toString() {
-        return this.c;
+    public final void onCancel(DialogInterface dialogInterface) {
     }
 }

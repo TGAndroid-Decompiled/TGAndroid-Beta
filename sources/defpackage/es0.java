@@ -14,7 +14,7 @@ public final class es0 implements Runnable {
 
     @Override
     public final void run() {
-        vw3 vw3Var;
+        jx3 jx3Var;
         long j;
         p22 p22Var;
         v72 v72Var;
@@ -28,11 +28,11 @@ public final class es0 implements Runnable {
                 return;
             case 1:
                 if (b32Var.h1) {
-                    vw3Var = b32Var.Y1;
+                    jx3Var = b32Var.Y1;
                 } else {
-                    vw3Var = b32Var.N1;
+                    jx3Var = b32Var.N1;
                 }
-                if (vw3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(vw3Var.getText().toString().trim())) {
+                if (jx3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(jx3Var.getText().toString().trim())) {
                     z = false;
                 }
                 b32Var.Z0(z);
@@ -66,7 +66,7 @@ public final class es0 implements Runnable {
                 d22Var.setEffect(j2);
                 p22 p22Var2 = b32Var2.H1;
                 if (p22Var2 != b32Var2.p1 && p22Var2 != b32Var2.w1) {
-                    if (!p22Var2.W(false, 0, 0, j2, b32Var2.w0())) {
+                    if (!p22Var2.X(false, 0, 0, j2, b32Var2.w0())) {
                         b32Var2.dismiss();
                     }
                 } else {
@@ -86,8 +86,8 @@ public final class es0 implements Runnable {
                     b32Var.d.removeView(p22Var3);
                 }
                 b32Var.H1.setVisibility(8);
-                b32Var.H1.B();
-                b32Var.I1.U();
+                b32Var.H1.C();
+                b32Var.I1.V();
                 p22 p22Var4 = b32Var.I1;
                 b32Var.H1 = p22Var4;
                 b32Var.I1 = null;

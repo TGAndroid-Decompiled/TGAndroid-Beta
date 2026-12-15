@@ -1,5 +1,5 @@
 package defpackage;
-public final class uj0 implements q6a {
+public final class uj0 implements u7a {
     public final wj0 a;
     public final long b;
     public final long c;
@@ -17,19 +17,19 @@ public final class uj0 implements q6a {
     }
 
     @Override
-    public final boolean c() {
+    public final boolean d() {
         return true;
     }
 
     @Override
-    public final boolean d() {
+    public final boolean e() {
         return false;
     }
 
     @Override
-    public final p6a f(long j) {
-        s6a s6aVar = new s6a(j, vj0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
-        return new p6a(s6aVar, s6aVar);
+    public final t7a f(long j) {
+        w7a w7aVar = new w7a(j, vj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new t7a(w7aVar, w7aVar);
     }
 
     @Override

@@ -1,17 +1,12 @@
 package defpackage;
-public final class zsd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public zsd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.io.Serializable;
+public abstract class zsd implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(xz6.o(String.valueOf(obj), "=", String.valueOf(this.c), gwb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public boolean b() {
+        return false;
     }
 }

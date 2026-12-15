@@ -1,75 +1,120 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class o99 extends MetricAffectingSpan implements LineHeightSpan {
-    public p99 a;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class o99 implements Closeable {
+    public static final Logger h = Logger.getLogger(o99.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final l99 d;
+    public final l99 e;
+    public final byte[] f = new byte[16];
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        int i5;
-        int i6;
-        p99 p99Var = this.a;
-        if (p99Var.b) {
-            int i7 = 2;
-            if (p99Var.f) {
-                i5 = 7;
-            } else {
-                i5 = 2;
-            }
-            if (i <= p99Var.c) {
-                int i8 = fontMetricsInt.ascent;
-                if (p99Var.n) {
-                    i6 = 2;
-                } else {
-                    i6 = 0;
+    public o99(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {4096, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
                 }
-                fontMetricsInt.ascent = i8 - am.M(i6 + i5);
-                int i9 = fontMetricsInt.top;
-                if (!this.a.n) {
-                    i7 = 0;
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    tu3.d("Rename failed!");
+                    throw null;
                 }
-                fontMetricsInt.top = i9 - am.M(i7 + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = am.M(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = am.M(f) + fontMetricsInt.bottom;
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
             }
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        float f;
-        if (textPaint == null) {
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int c = c(0, bArr2);
+        this.b = c;
+        if (c <= randomAccessFile2.length()) {
+            this.c = c(4, bArr2);
+            int c2 = c(8, bArr2);
+            int c3 = c(12, bArr2);
+            this.d = b(c2);
+            this.e = b(c3);
             return;
         }
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = uma.R0 - 2;
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
+    }
+
+    public static int c(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    }
+
+    public final synchronized void a(n99 n99Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            l99 b = b(i);
+            n99Var.a(new m99(this, b), b.c);
+            i = d(b.b + 4 + b.c);
         }
-        textPaint.setTextSize(am.M(f));
+    }
+
+    public final l99 b(int i) {
+        if (i == 0) {
+            return l99.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new l99(i, randomAccessFile.readInt(), (byte) 0);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        float f;
-        float f2;
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = uma.R0 - 2;
+    public final synchronized void close() {
+        this.a.close();
+    }
+
+    public final int d(int i) {
+        int i2 = this.b;
+        if (i < i2) {
+            return i;
         }
-        textPaint.setTextSize(am.M(f));
-        if (this.a.a) {
-            f2 = 1.1f;
-        } else {
-            f2 = 1.0f;
+        return (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(o99.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new w41(sb, (byte) 10));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
         }
-        textPaint.setTextScaleX(f2);
+        sb.append("]]");
+        return sb.toString();
     }
 }

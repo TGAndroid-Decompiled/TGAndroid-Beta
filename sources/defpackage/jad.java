@@ -1,14 +1,18 @@
 package defpackage;
+public final class jad {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
-public abstract class jad {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
-    }
-
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
+    public final defpackage.g73 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jad.a():g73");
     }
 }

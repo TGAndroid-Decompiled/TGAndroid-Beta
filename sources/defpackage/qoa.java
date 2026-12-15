@@ -1,18 +1,36 @@
 package defpackage;
+public final class qoa implements Runnable {
+    public final byte a;
+    public final nsa b;
+    public final int c;
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
-public final class qoa extends ClippingImageView {
-    public final hoa S;
-
-    public qoa(Context context, hoa hoaVar) {
-        super(context);
-        this.S = hoaVar;
+    public qoa(nsa nsaVar, int i, byte b) {
+        this.a = b;
+        this.b = nsaVar;
+        this.c = i;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        nsa nsaVar = this.b;
+        switch (b) {
+            case 0:
+                nsaVar.Y0(i, nsaVar.m1, nsaVar.y1);
+                return;
+            case 1:
+                nsaVar.r1(i, false);
+                return;
+            case 2:
+                nsaVar.s1(i);
+                return;
+            case 3:
+                nsaVar.Z0(i, nsaVar.m1, nsaVar.y1);
+                return;
+            default:
+                nsaVar.s1(i);
+                return;
+        }
     }
 }

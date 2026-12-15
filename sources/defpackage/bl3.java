@@ -1,83 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class bl3 extends AnimatorListenerAdapter {
+import android.view.View;
+public final class bl3 {
     public final byte a;
-    public final float b;
-    public final am3 c;
+    public final cl3 b;
+    public final View c;
 
-    public bl3(am3 am3Var, float f, byte b) {
+    public bl3(cl3 cl3Var, View view, byte b) {
         this.a = b;
-        this.c = am3Var;
-        this.b = f;
+        this.b = cl3Var;
+        this.c = view;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(boolean z) {
         byte b = this.a;
-        float f = this.b;
-        int i = 81;
-        int i2 = 0;
-        am3 am3Var = this.c;
+        View view = this.c;
+        cl3 cl3Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                am3Var.x3 = null;
-                am3Var.P = false;
-                am3Var.R = true;
-                am3Var.S = true;
-                am3Var.fragmentView.invalidate();
-                if (!am3Var.L) {
-                    i = 0;
-                }
-                am3Var.A3 = -(am.M(i + 48) - f);
-                am3Var.f0[0].setTranslationY(0.0f);
-                while (true) {
-                    zl3[] zl3VarArr = am3Var.f0;
-                    if (i2 < zl3VarArr.length) {
-                        zl3 zl3Var = zl3VarArr[i2];
-                        if (zl3Var != null) {
-                            zl3Var.a.requestLayout();
-                        }
-                        i2++;
-                    } else {
-                        am3Var.fragmentView.requestLayout();
-                        nl3 nl3Var = am3Var.Y;
-                        if (nl3Var != null && am3Var.b.f) {
-                            nl3Var.r.requestFocus();
-                            am.H3(am3Var.Y.r);
-                            return;
-                        }
+                if (view instanceof jj3) {
+                    cl3Var.P0.F0.i((jj3) view, false);
+                    if (z) {
+                        bm.g3(new vc((byte) 28), 500L);
                         return;
                     }
+                    return;
                 }
-                break;
+                return;
             default:
-                super.onAnimationEnd(animator);
-                am3Var.x3 = null;
-                am3Var.Q = 0;
-                am3Var.P = true;
-                if (!am3Var.L) {
-                    i = 0;
-                }
-                am3Var.A3 = am.M(i + 48) - f;
-                am3Var.f0[0].setTranslationY(0.0f);
-                int i3 = 0;
-                while (true) {
-                    zl3[] zl3VarArr2 = am3Var.f0;
-                    if (i3 < zl3VarArr2.length) {
-                        zl3 zl3Var2 = zl3VarArr2[i3];
-                        if (zl3Var2 != null) {
-                            zl3Var2.a.requestLayout();
-                        }
-                        i3++;
-                    } else {
-                        am3Var.F0.l(false, 1.0f);
-                        am3Var.fragmentView.requestLayout();
+                if (view instanceof jj3) {
+                    cl3Var.P0.F0.i((jj3) view, false);
+                    if (z) {
+                        bm.g3(new vc((byte) 28), 500L);
                         return;
                     }
+                    return;
                 }
+                return;
         }
     }
 }

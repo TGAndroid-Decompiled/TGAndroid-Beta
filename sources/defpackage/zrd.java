@@ -1,6 +1,4 @@
 package defpackage;
-public abstract class zrd {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+public interface zrd {
+    byte[] c(int i, int i2, byte[] bArr);
 }

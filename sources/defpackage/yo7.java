@@ -1,387 +1,427 @@
 package defpackage;
 
-import android.content.ContentUris;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.util.Size;
-import android.view.MotionEvent;
 import android.view.View;
-import java.io.File;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class yo7 extends View implements bwb {
-    public float E;
-    public final fn F;
-    public final fn G;
-    public final ewb a;
-    public final ImageReceiver b;
-    public final Paint c;
-    public final Paint d;
-    public final ho e;
-    public boolean f;
-    public boolean h;
-    public View.OnClickListener n;
-    public final e61 r;
-    public int s;
-    public String w;
-    public float x;
-    public float y;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class yo7 extends wz0 {
+    public static yo7 l2;
+    public final vo7 O1;
+    public final uo7 P1;
+    public final wb Q1;
+    public final to7 R1;
+    public final ArrayList S1;
+    public final ArrayList T1;
+    public final HashSet U1;
+    public final ArrayList V1;
+    public final ArrayList W1;
+    public final HashMap X1;
+    public final ArrayList Y1;
+    public final LinkedHashMap Z1;
+    public String a2;
+    public iba b2;
+    public int c2;
+    public int d2;
+    public float e2;
+    public ej2 f2;
+    public final int g2;
+    public final xo7 h2;
+    public final Boolean i2;
+    public final Boolean j2;
+    public final dd7 k2;
 
-    public yo7(Context context, ewb ewbVar) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        ho hoVar = new ho(false, false, false);
-        this.e = hoVar;
-        this.r = new e61(this);
-        this.s = -1;
-        r63 r63Var = r63.h;
-        this.F = new fn(this, 0L, 320L, r63Var);
-        this.G = new fn(this, 0L, 320L, r63Var);
-        hoVar.setCallback(this);
-        hoVar.u(-1);
-        hoVar.b = 17;
-        hoVar.w(am.M(16.0f));
-        hoVar.x(am.q1("fonts/num.otf"));
-        hoVar.N = am.q.x;
-        hoVar.n(0.65f, 480L, r63Var);
-        hoVar.B = 0.35f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
-        this.a = ewbVar;
-        paint2.setColor(jwb.w0(jwb.Di, ewbVar));
-        imageReceiver.q0(am.M(6.0f));
-        n7f.a(this);
+    public yo7(e eVar, int i, Boolean bool, Boolean bool2, xo7 xo7Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        this.S1 = new ArrayList();
+        ArrayList arrayList = new ArrayList();
+        this.T1 = arrayList;
+        HashSet hashSet = new HashSet();
+        this.U1 = hashSet;
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        this.V1 = arrayList3;
+        this.W1 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        this.X1 = hashMap;
+        ArrayList arrayList4 = new ArrayList();
+        this.Y1 = arrayList4;
+        this.Z1 = new LinkedHashMap();
+        this.c2 = bm.M(120.0f);
+        this.d2 = -1;
+        this.k2 = new dd7(this, (byte) 1);
+        this.g2 = i;
+        this.i2 = bool;
+        this.j2 = bool2;
+        this.h2 = xo7Var;
+        this.k1.setTitle(E0());
+        to7 to7Var = new to7(getContext(), this.H0, (byte) 0);
+        this.R1 = to7Var;
+        to7Var.setOnCloseClickListener(new ro7(this, (byte) 0));
+        to7Var.setText(E0());
+        to7Var.setCloseImageVisible(false);
+        to7Var.f.c(false, 0.0f);
+        this.f2 = new ej2(this, (byte) 2);
+        uo7 uo7Var = new uo7(this, getContext(), this.H0, (byte) 0);
+        this.P1 = uo7Var;
+        int i2 = vxb.b5;
+        xyb.h(i2, this.H0, uo7Var);
+        uo7Var.setOnSearchTextChange(new lc7(this, (byte) 1));
+        uo7Var.b.s(fi6.M0(2131745476, null), false);
+        wb wbVar = new wb((byte) 21, getContext(), this);
+        this.Q1 = wbVar;
+        ViewGroup viewGroup = this.b;
+        int i3 = this.s0;
+        viewGroup.addView(to7Var, 0, x2f.f(-2.0f, -1, 55, i3, 0, i3, 0));
+        ViewGroup viewGroup2 = this.b;
+        int i4 = this.s0;
+        viewGroup2.addView(uo7Var, x2f.f(-2.0f, -1, 55, i4, 0, i4, 0));
+        ViewGroup viewGroup3 = this.b;
+        int i5 = this.s0;
+        viewGroup3.addView(wbVar, x2f.f(1.0f, -1, 55, i5, 0, i5, 0));
+        ms0 ms0Var = new ms0(getContext(), this.H0, (ag9) null);
+        ms0Var.setClickable(true);
+        ms0Var.setOrientation(1);
+        ms0Var.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(10.0f), bm.M(10.0f));
+        xyb.h(i2, this.H0, ms0Var);
+        vo7 vo7Var = new vo7(this, getContext(), this.H0, (byte) 0);
+        this.O1 = vo7Var;
+        vo7Var.setOnClickListener(new so7(this, (byte) 0));
+        ms0Var.addView(vo7Var, x2f.r(-1, 48, 87));
+        ViewGroup viewGroup4 = this.b;
+        int i6 = this.s0;
+        viewGroup4.addView(ms0Var, x2f.f(-2.0f, -1, 87, i6, 0, i6, 0));
+        iba ibaVar = this.b2;
+        ag9 ag9Var = this.j1;
+        ibaVar.n = arrayList;
+        ibaVar.f = ag9Var;
+        int i7 = this.s0;
+        ag9Var.setPadding(i7, 0, i7, bm.M(60.0f));
+        this.j1.k(new wo7(this, (byte) 0));
+        this.j1.setOnItemClickListener(new qh(this, i, (byte) 14));
+        ve3 ve3Var = new ve3();
+        ve3Var.n(350L);
+        ve3Var.o(f73.h);
+        ve3Var.C = false;
+        ve3Var.m = false;
+        this.j1.setItemAnimator(ve3Var);
+        this.j1.i(new ks(this, (byte) 8));
+        uo7Var.setText("");
+        uo7Var.d.b(false);
+        uo7Var.b(false, hashSet, new ro7(this, (byte) 1), null);
+        to7Var.setText(E0());
+        U0(false);
+        arrayList2.addAll(by2.r(this.a).f0);
+        hashMap.putAll(by2.r(this.a).h0);
+        arrayList4.addAll(by2.r(this.a).i0);
+        arrayList3.addAll(my6.d0(this.a).j1);
+        if (bool != null && bool.booleanValue()) {
+            arrayList3.addAll(my6.d0(this.a).m1);
+        }
+        W0(false, true);
+        G();
     }
 
-    public final void a(int i, int i2, final kgb kgbVar) {
-        String str;
-        Uri withAppendedId;
-        if (this.s != i) {
-            this.w = null;
-            this.b.f();
-            this.s = i;
-        }
-        this.e.t(Integer.toString(i2 + 1), false, true);
-        File file = kgbVar.O0;
-        if (file != null) {
-            if (!TextUtils.equals(this.w, file.getPath())) {
-                this.w = kgbVar.O0.getPath();
-                Utilities.g.b(new Runnable(this) {
-                    public final yo7 b;
+    @Override
+    public final zf9 B0(ag9 ag9Var) {
+        iba ibaVar = new iba(this.H0, getContext(), true);
+        this.b2 = ibaVar;
+        ibaVar.s = true;
+        return ibaVar;
+    }
 
-                    {
-                        this.b = this;
-                    }
+    @Override
+    public final void E() {
+        super.E();
+        l2 = null;
+        bm.r(this.k2);
+    }
 
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        kgb kgbVar2 = kgbVar;
-                        final yo7 yo7Var = this.b;
-                        switch (b) {
-                            case 0:
-                                BitmapFactory.Options options = new BitmapFactory.Options();
-                                options.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(kgbVar2.O0.getPath(), options);
-                                kgb.B(options, am.M(94.0f));
-                                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                                options.inDither = true;
-                                options.inJustDecodeBounds = false;
-                                final Bitmap decodeFile = BitmapFactory.decodeFile(kgbVar2.O0.getPath(), options);
-                                am.f3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        Bitmap bitmap = decodeFile;
-                                        yo7 yo7Var2 = yo7Var;
-                                        switch (b2) {
-                                            case 0:
-                                                yo7Var2.b.f0(bitmap);
-                                                return;
-                                            default:
-                                                yo7Var2.b.f0(bitmap);
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            default:
-                                BitmapFactory.Options options2 = new BitmapFactory.Options();
-                                options2.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(kgbVar2.L.getPath(), options2);
-                                kgb.B(options2, am.M(94.0f));
-                                options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                                options2.inDither = true;
-                                options2.inJustDecodeBounds = false;
-                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(kgbVar2.L.getPath(), options2);
-                                am.f3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        Bitmap bitmap = decodeFile2;
-                                        yo7 yo7Var2 = yo7Var;
-                                        switch (b2) {
-                                            case 0:
-                                                yo7Var2.b.f0(bitmap);
-                                                return;
-                                            default:
-                                                yo7Var2.b.f0(bitmap);
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                        }
-                    }
-                });
+    @Override
+    public final CharSequence E0() {
+        int i;
+        Boolean bool = this.i2;
+        if (bool != null && bool.booleanValue()) {
+            if (this.g2 > 1) {
+                i = 2131752095;
+            } else {
+                i = 2131752096;
             }
-        } else if (kgbVar.K) {
-            Bitmap bitmap = kgbVar.M0;
-            if (bitmap == null) {
-                bitmap = null;
-            }
-            if (bitmap == null && (str = kgbVar.N) != null && str.startsWith("vthumb://")) {
-                if (!TextUtils.equals(this.w, kgbVar.N)) {
-                    String str2 = kgbVar.N;
-                    this.w = str2;
-                    long parseLong = Long.parseLong(str2.substring(9));
-                    if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
-                        try {
-                            if (kgbVar.K) {
-                                withAppendedId = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong);
-                            } else {
-                                withAppendedId = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong);
-                            }
-                            bitmap = getContext().getContentResolver().loadThumbnail(withAppendedId, new Size(am.M(94.0f), am.M(112.0f)), null);
-                        } catch (Exception unused) {
-                        }
-                    }
-                } else {
-                    return;
-                }
-            }
-            this.b.f0(bitmap);
-        } else {
-            File file2 = kgbVar.L;
-            if (file2 != null && !TextUtils.equals(this.w, file2.getPath())) {
-                this.w = kgbVar.L.getPath();
-                Utilities.g.b(new Runnable(this) {
-                    public final yo7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        kgb kgbVar2 = kgbVar;
-                        final yo7 yo7Var = this.b;
-                        switch (b) {
-                            case 0:
-                                BitmapFactory.Options options = new BitmapFactory.Options();
-                                options.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(kgbVar2.O0.getPath(), options);
-                                kgb.B(options, am.M(94.0f));
-                                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                                options.inDither = true;
-                                options.inJustDecodeBounds = false;
-                                final Bitmap decodeFile = BitmapFactory.decodeFile(kgbVar2.O0.getPath(), options);
-                                am.f3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        Bitmap bitmap2 = decodeFile;
-                                        yo7 yo7Var2 = yo7Var;
-                                        switch (b2) {
-                                            case 0:
-                                                yo7Var2.b.f0(bitmap2);
-                                                return;
-                                            default:
-                                                yo7Var2.b.f0(bitmap2);
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            default:
-                                BitmapFactory.Options options2 = new BitmapFactory.Options();
-                                options2.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(kgbVar2.L.getPath(), options2);
-                                kgb.B(options2, am.M(94.0f));
-                                options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                                options2.inDither = true;
-                                options2.inJustDecodeBounds = false;
-                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(kgbVar2.L.getPath(), options2);
-                                am.f3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        Bitmap bitmap2 = decodeFile2;
-                                        yo7 yo7Var2 = yo7Var;
-                                        switch (b2) {
-                                            case 0:
-                                                yo7Var2.b.f0(bitmap2);
-                                                return;
-                                            default:
-                                                yo7Var2.b.f0(bitmap2);
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                        }
-                    }
-                });
-            }
+            return fi6.M0(i, null);
         }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (!z2) {
-            this.F.a(z);
-        }
-        invalidate();
+        return fi6.M0(2131752068, null);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(am.M(2.0f), am.M(4.0f), am.M(94.0f), am.M(112.0f));
-        imageReceiver.h(canvas, null);
-        Paint paint = this.c;
-        paint.setStrokeWidth(am.M(1.5f));
-        float d = this.F.d(this.f);
-        if (d > 0.0f) {
-            RectF rectF = am.P;
-            rectF.set(am.M(2.0f), am.M(4.0f), am.M(96.0f), am.M(116.0f));
-            paint.setAlpha((int) (d * 255.0f));
-            canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint);
-        }
-        this.x = (getWidth() - am.M(17.163f)) - am.M(3.0f);
-        this.y = am.M(3.0f) + am.M(17.833f);
-        this.E = am.M(12.833f);
-        float d2 = this.G.d(this.h);
-        float a = this.r.a(0.075f);
-        canvas.save();
-        canvas.scale(a, a, this.x, this.y);
-        int i = (d2 > 0.0f ? 1 : (d2 == 0.0f ? 0 : -1));
-        if (i > 0) {
-            Paint paint2 = this.d;
-            paint2.setAlpha((int) (d2 * 255.0f));
-            canvas.drawCircle(this.x, this.y, this.E, paint2);
-        }
-        paint.setAlpha(255);
-        canvas.drawCircle(this.x, this.y, this.E - am.M(1.0f), paint);
-        if (i > 0) {
-            float f = this.x;
-            float f2 = this.E;
-            float f3 = this.y;
-            ho hoVar = this.e;
-            hoVar.o(f - f2, f3, f + f2, f3);
-            hoVar.C = (int) (d2 * 255.0f);
-            hoVar.draw(canvas);
-        }
-        canvas.restore();
+    public final void H0(Canvas canvas, int i) {
+        to7 to7Var = this.R1;
+        to7Var.setTranslationY(Math.max(i, (((to7Var.getMeasuredHeight() - bm.m) - bm.M(40.0f)) / 2.0f) + bm.m) + bm.M(8.0f));
+        float translationY = to7Var.getTranslationY() + to7Var.getMeasuredHeight();
+        uo7 uo7Var = this.P1;
+        uo7Var.setTranslationY(translationY);
+        float translationY2 = uo7Var.getTranslationY() + uo7Var.getMeasuredHeight();
+        wb wbVar = this.Q1;
+        wbVar.setTranslationY(translationY2);
+        int measuredHeight = uo7Var.getMeasuredHeight() + to7Var.getMeasuredHeight();
+        this.j1.setTranslationY((wbVar.getMeasuredHeight() + measuredHeight) - bm.M(8.0f));
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.K();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(98.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(120.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        View.OnClickListener onClickListener;
-        if (motionEvent.getX() >= this.x - am.M(14.0f) && motionEvent.getX() <= this.x + am.M(14.0f) && motionEvent.getY() >= this.y - am.M(14.0f) && motionEvent.getY() <= this.y + am.M(14.0f)) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean T0(TLRPC.User user) {
+        if (user == null) {
+            return false;
         }
-        int action = motionEvent.getAction();
-        e61 e61Var = this.r;
-        if (action == 0) {
-            e61Var.c(z);
-        } else if (motionEvent.getAction() == 1) {
-            if (e61Var.i && z && (onClickListener = this.n) != null) {
-                onClickListener.onClick(this);
-            }
-            e61Var.c(false);
-        } else if (motionEvent.getAction() == 3) {
-            e61Var.c(false);
+        Boolean bool = this.i2;
+        if (bool != null && klc.v(user) != bool.booleanValue()) {
+            return false;
         }
-        if (e61Var.i || super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    public void setOnCheckboxClick(View.OnClickListener onClickListener) {
-        this.n = onClickListener;
-    }
-
-    public void setPosition(int i) {
-        String num;
-        if (i < 0) {
-            num = "";
-        } else {
-            num = Integer.toString(i + 1);
-        }
-        this.e.t(num, true, true);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.d.setColor(jwb.w0(jwb.Di, this.a));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+        Boolean bool2 = this.j2;
+        if (bool2 != null && user.premium != bool2.booleanValue()) {
             return false;
         }
         return true;
     }
 
+    public final void U0(boolean z) {
+        int i;
+        vo7 vo7Var = this.O1;
+        vo7Var.setShowZero(false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        HashSet hashSet = this.U1;
+        if (hashSet.size() == 0) {
+            spannableStringBuilder.append((CharSequence) "d").setSpan(this.f2, 0, 1, 33);
+            Boolean bool = this.i2;
+            if (bool != null && bool.booleanValue()) {
+                if (this.g2 > 1) {
+                    i = 2131752095;
+                } else {
+                    i = 2131752096;
+                }
+                spannableStringBuilder.append((CharSequence) fi6.M0(i, null));
+            } else {
+                spannableStringBuilder.append((CharSequence) fi6.M0(2131752068, null));
+            }
+        } else {
+            spannableStringBuilder.append((CharSequence) fi6.M0(2131749417, null));
+        }
+        vo7Var.c(hashSet.size(), true);
+        vo7Var.i(spannableStringBuilder, z, false);
+        vo7Var.setEnabled(true);
+    }
+
+    public final void V0(boolean z, boolean z2) {
+        float f;
+        int i;
+        long j;
+        int i2;
+        float f2;
+        iba ibaVar;
+        ArrayList arrayList = this.S1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.T1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        boolean isEmpty = TextUtils.isEmpty(this.a2);
+        float f3 = 56.0f;
+        HashSet hashSet = this.U1;
+        if (!isEmpty) {
+            ArrayList arrayList3 = this.W1;
+            int size = arrayList3.size();
+            i2 = 0;
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList3.get(i3);
+                i3++;
+                TLRPC.User user = (TLRPC.User) obj;
+                i2 += bm.M(56.0f);
+                arrayList2.add(hba.c(user, hashSet.contains(Long.valueOf(user.id))));
+            }
+        } else {
+            ArrayList arrayList4 = this.V1;
+            if (!arrayList4.isEmpty()) {
+                ArrayList arrayList5 = new ArrayList();
+                int size2 = arrayList4.size();
+                i = 0;
+                int i4 = 0;
+                while (i4 < size2) {
+                    Object obj2 = arrayList4.get(i4);
+                    i4++;
+                    int i5 = size2;
+                    TLRPC.User X1 = ij7.s1(this.a).X1(Long.valueOf(((TLRPC.TL_topPeer) obj2).peer.user_id));
+                    if (!X1.self && !X1.bot && !klc.C(X1.id) && !klc.z(X1) && T0(X1)) {
+                        i += bm.M(56.0f);
+                        arrayList5.add(hba.c(X1, hashSet.contains(Long.valueOf(X1.id))));
+                    }
+                    size2 = i5;
+                }
+                f = 32.0f;
+                if (!arrayList5.isEmpty()) {
+                    i += bm.M(32.0f);
+                    arrayList2.add(hba.b(fi6.M0(2131749428, null)));
+                    arrayList2.addAll(arrayList5);
+                }
+            } else {
+                f = 32.0f;
+                i = 0;
+            }
+            long e = wkc.h(this.a).e();
+            Boolean bool = this.i2;
+            if (bool != null && bool.booleanValue()) {
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = ij7.s1(this.a).y;
+                int size3 = arrayList7.size();
+                int i6 = 0;
+                while (i6 < size3) {
+                    Object obj3 = arrayList7.get(i6);
+                    i6++;
+                    TLRPC.Dialog dialog = (TLRPC.Dialog) obj3;
+                    long j2 = e;
+                    if (dialog.id >= 0) {
+                        TLRPC.User X12 = ij7.s1(this.a).X1(Long.valueOf(dialog.id));
+                        if (T0(X12)) {
+                            i += bm.M(56.0f);
+                            arrayList6.add(hba.c(X12, hashSet.contains(Long.valueOf(X12.id))));
+                        }
+                    }
+                    e = j2;
+                }
+                j = e;
+                if (!arrayList6.isEmpty()) {
+                    i += bm.M(f);
+                    arrayList2.add(hba.b(fi6.M0(2131745462, null)));
+                    arrayList2.addAll(arrayList6);
+                }
+            } else {
+                j = e;
+            }
+            ArrayList arrayList8 = this.Y1;
+            int size4 = arrayList8.size();
+            i2 = i;
+            int i7 = 0;
+            while (i7 < size4) {
+                Object obj4 = arrayList8.get(i7);
+                i7++;
+                String str = (String) obj4;
+                ArrayList arrayList9 = new ArrayList();
+                List<TLRPC.TL_contact> list = (List) this.X1.get(str);
+                if (list != null) {
+                    for (TLRPC.TL_contact tL_contact : list) {
+                        float f4 = f3;
+                        if (tL_contact.user_id == j) {
+                            f2 = f;
+                        } else {
+                            f2 = f;
+                            TLRPC.User X13 = ij7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
+                            if (T0(X13)) {
+                                i2 += bm.M(f4);
+                                arrayList9.add(hba.c(X13, hashSet.contains(Long.valueOf(X13.id))));
+                            }
+                        }
+                        f = f2;
+                        f3 = f4;
+                    }
+                    float f5 = f3;
+                    float f6 = f;
+                    if (!arrayList9.isEmpty()) {
+                        int M = bm.M(f6) + i2;
+                        String upperCase = str.toUpperCase();
+                        hba hbaVar = new hba(7, false);
+                        hbaVar.f = upperCase;
+                        arrayList2.add(hbaVar);
+                        arrayList2.addAll(arrayList9);
+                        i2 = M;
+                    }
+                    f = f6;
+                    f3 = f5;
+                }
+            }
+        }
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new hba(5, false));
+            i2 += bm.M(150.0f);
+        }
+        int max = Math.max(0, ((int) (bm.q.y * 0.6f)) - i2);
+        hba hbaVar2 = new hba(-1, false);
+        hbaVar2.k = max;
+        arrayList2.add(hbaVar2);
+        if (hashSet != null) {
+            int size5 = hashSet.size();
+            iba ibaVar2 = this.b2;
+            if (size5 > 0) {
+                so7 so7Var = new so7(this, (byte) 1);
+                sb5 sb5Var = ibaVar2.w;
+                if (sb5Var != null) {
+                    sb5Var.a(fi6.M0(2131743188, null), so7Var);
+                }
+            } else {
+                sb5 sb5Var2 = ibaVar2.w;
+                if (sb5Var2 != null) {
+                    sb5Var2.setRightText(null);
+                }
+            }
+        }
+        if (z2 && (ibaVar = this.b2) != null) {
+            if (z) {
+                ibaVar.E(arrayList, arrayList2);
+            } else {
+                ibaVar.f();
+            }
+        }
+    }
+
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void W(Configuration configuration) {
+        V0(false, true);
+    }
+
+    public final void W0(boolean z, boolean z2) {
+        int T;
+        V0(z, z2);
+        int i = -1;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ag9 ag9Var = this.j1;
+            if (i2 >= ag9Var.getChildCount()) {
+                break;
+            }
+            View childAt = ag9Var.getChildAt(i2);
+            if ((childAt instanceof zba) && (T = RecyclerView.T(childAt)) > 0) {
+                if (i == -1) {
+                    i = T;
+                }
+                int i4 = T - 1;
+                if (i4 >= 0) {
+                    ArrayList arrayList = this.T1;
+                    if (i4 < arrayList.size()) {
+                        zba zbaVar = (zba) childAt;
+                        zbaVar.c(((hba) arrayList.get(i4)).j, z);
+                        zbaVar.i(z, 1.0f);
+                    }
+                }
+                i3 = T;
+            }
+            i2++;
+        }
+        if (z) {
+            this.b2.m(0, i);
+            iba ibaVar = this.b2;
+            ibaVar.m(i3, ibaVar.b() - i3);
+        }
+        U0(z);
+    }
+
+    @Override
+    public final void dismiss() {
+        bm.w1(this.P1.getEditText());
+        super.dismiss();
     }
 }

@@ -1,44 +1,114 @@
 package defpackage;
-public final class ioe {
-    public final h5e a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
-
-    public ioe(h5e h5eVar, String str, Object[] objArr) {
-        this.a = h5eVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+public abstract class ioe {
+    public static final o33 a(CharSequence charSequence, String str) {
+        String str2;
+        boolean z = true;
+        switch (str.hashCode()) {
+            case -2055374133:
+                if (str.equals("android.credentials.CreateCredentialException.TYPE_USER_CANCELED")) {
+                    return new m33(charSequence);
+                }
+                break;
+            case -1166690414:
+                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
+                    return new n33(charSequence, (byte) 3);
+                }
+                break;
+            case -580283253:
+                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
+                    return new n33(charSequence, (byte) 1);
+                }
+                break;
+            case 1316905704:
+                if (str.equals("android.credentials.CreateCredentialException.TYPE_UNKNOWN")) {
+                    return new n33(charSequence, (byte) 2);
+                }
+                break;
+            case 2092588512:
+                if (str.equals("android.credentials.CreateCredentialException.TYPE_INTERRUPTED")) {
+                    return new q33(charSequence);
+                }
+                break;
+            case 2131915191:
+                if (str.equals("android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS")) {
+                    return new r33(charSequence);
+                }
+                break;
         }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
+        if (str.startsWith("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
+            int i = l43.c;
+            if (charSequence != null) {
+                str2 = charSequence.toString();
             } else {
-                this.d = i | (charAt2 << i3);
-                return;
+                str2 = null;
+            }
+            try {
+                if (ymb.f(0, 2, str, "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION") < 0) {
+                    z = false;
+                }
+                if (z) {
+                    int i2 = l43.c;
+                    return iqe.a(str, str2);
+                }
+                throw new Exception();
+            } catch (jv4 unused) {
+                return new n33(str2, str);
             }
         }
+        return new n33(charSequence, str);
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public static final mz4 b(CharSequence charSequence, String str) {
+        String str2;
+        switch (str.hashCode()) {
+            case -781118336:
+                if (str.equals("android.credentials.GetCredentialException.TYPE_UNKNOWN")) {
+                    return new lz4(charSequence, (byte) 2);
+                }
+                break;
+            case -408155724:
+                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
+                    return new lz4(charSequence, (byte) 3);
+                }
+                break;
+            case -45448328:
+                if (str.equals("android.credentials.GetCredentialException.TYPE_INTERRUPTED")) {
+                    return new nz4(charSequence);
+                }
+                break;
+            case 580557411:
+                if (str.equals("android.credentials.GetCredentialException.TYPE_USER_CANCELED")) {
+                    return new jz4(charSequence);
+                }
+                break;
+            case 627896683:
+                if (str.equals("android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL")) {
+                    return new su7(charSequence);
+                }
+                break;
+            case 1594095913:
+                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
+                    return new lz4(charSequence, (byte) 1);
+                }
+                break;
         }
-        if ((i & 4) == 4) {
-            return 3;
+        if (str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
+            int i = sz4.b;
+            if (charSequence != null) {
+                str2 = charSequence.toString();
+            } else {
+                str2 = null;
+            }
+            try {
+                if (str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
+                    int i2 = sz4.b;
+                    return iye.a(str, str2);
+                }
+                throw new Exception();
+            } catch (jv4 unused) {
+                return new lz4(str2, str);
+            }
         }
-        return 2;
+        return new lz4(charSequence, str);
     }
 }

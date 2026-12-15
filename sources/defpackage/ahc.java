@@ -1,23 +1,17 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class ahc implements xkc {
-    public final byte a;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ahc extends mhc {
+    public final TwoStepVerificationActivity h0;
+
+    public ahc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.h0 = twoStepVerificationActivity;
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                return;
-            default:
-                View view = (View) obj;
-                if (view instanceof q8c) {
-                    ((q8c) view).a(true);
-                    return;
-                }
-                return;
-        }
+    public final void C0() {
+        this.h0.J = true;
     }
 }

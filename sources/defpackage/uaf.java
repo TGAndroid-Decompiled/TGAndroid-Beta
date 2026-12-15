@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class uaf {
-    public static long a(o58 o58Var, int i, int i2) {
-        o58Var.N(i);
-        if (o58Var.a() >= 5) {
-            int m = o58Var.m();
-            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && o58Var.A() >= 7 && o58Var.a() >= 7 && (o58Var.A() & 16) == 16) {
-                byte[] bArr = new byte[6];
-                o58Var.k(0, 6, bArr);
-                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
-            }
-            return -9223372036854775807L;
+public final class uaf implements cz7 {
+    public static final uaf a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return -9223372036854775807L;
+        throw new ClassCastException();
     }
 }

@@ -1,42 +1,36 @@
 package defpackage;
-public final class eb2 implements Runnable {
-    public final byte a;
-    public final rb2 b;
 
-    public eb2(rb2 rb2Var, byte b) {
-        this.a = b;
-        this.b = rb2Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class eb2 extends ClickableSpan {
+    public final byte a;
+
+    @Override
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                v11.u(view.getContext(), "https://t.me/BotFather");
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rb2 rb2Var = this.b;
-        switch (b) {
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                rb2Var.d0 = true;
-                rb2Var.i0();
-                return;
-            case 1:
-                rb2Var.Y = rb2Var.getMessagesController().M0(Long.valueOf(rb2Var.a0));
-                rb2Var.f0();
-                return;
-            case 2:
-                rb2Var.h0(false);
-                return;
-            case 3:
-                rb2Var.d0 = true;
-                if (rb2Var.b.length() > 0) {
-                    rb2Var.d0(rb2Var.b.getText().toString());
-                }
-                rb2Var.i0();
-                return;
-            case 4:
-                rb2Var.f0();
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
                 return;
             default:
-                rb2Var.h0(true);
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
                 return;
         }
+    }
+
+    private final void a(View view) {
     }
 }

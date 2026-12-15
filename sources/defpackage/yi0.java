@@ -42,7 +42,7 @@ public final class yi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class yi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return 0;
         }
     }
@@ -90,7 +90,7 @@ public final class yi0 {
             }
             this.h = true;
             this.g = false;
-            new ao5(new y0(this, runnable, (byte) 4)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+            new vo5(new y0(this, runnable, (byte) 4)).execute("null");
         }
     }
 
@@ -98,7 +98,7 @@ public final class yi0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            ru7.e().k(ru7.W4, new Object[0]);
+            ov7.e().k(ov7.W4, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new wi0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class yi0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new xkc(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new qmc(this) {
                 public final yi0 b;
 
                 {
@@ -121,15 +121,15 @@ public final class yi0 {
                     yi0 yi0Var = this.b;
                     switch (b) {
                         case 0:
-                            am.f3(new d40(yi0Var, (File) obj, (byte) 7));
+                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
                             return;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            ru7.e().k(300, new Object[0]);
+                            ov7.e().k(300, new Object[0]);
                             return;
                     }
                 }
-            }, new xkc(this) {
+            }, new qmc(this) {
                 public final yi0 b;
 
                 {
@@ -142,11 +142,11 @@ public final class yi0 {
                     yi0 yi0Var = this.b;
                     switch (b) {
                         case 0:
-                            am.f3(new d40(yi0Var, (File) obj, (byte) 7));
+                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
                             return;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            ru7.e().k(300, new Object[0]);
+                            ov7.e().k(300, new Object[0]);
                             return;
                     }
                 }

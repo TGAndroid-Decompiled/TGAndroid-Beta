@@ -24,7 +24,7 @@ public final class h92 implements g62, i32 {
             pageblockmap.h = 400;
             q92 q92Var = this.a;
             q92Var.K.U1(pageblockmap);
-            q92Var.r0(true);
+            q92Var.s0(true);
             b32Var.W(true);
             return;
         }
@@ -32,9 +32,9 @@ public final class h92 implements g62, i32 {
     }
 
     @Override
-    public final void g(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.K.d2((ca7) arrayList.get(0));
+            this.a.K.d2((xa7) arrayList.get(0));
         }
         this.b.W(true);
     }

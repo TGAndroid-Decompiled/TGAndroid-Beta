@@ -1,52 +1,43 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class k19 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final FrameLayout d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class k19 {
+    public Bitmap a;
+    public Bitmap b;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public boolean o;
+    public float p;
+    public final Paint c = new Paint(2);
+    public final Paint d = new Paint(2);
+    public final RectF e = new RectF();
+    public final Matrix f = new Matrix();
+    public final Matrix g = new Matrix();
+    public final f55 h = new f55();
+    public final float[] i = new float[7];
+    public final int[] j = new int[3];
+    public final RectF q = new RectF();
+    public final hx8 r = new hx8(this, (byte) 2);
 
-    public k19(FrameLayout frameLayout, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                aoa aoaVar = (aoa) frameLayout;
-                if (aoaVar.e.h() && aoaVar.h.getCurrentPosition() != 0) {
-                    aoaVar.a();
-                    return;
-                }
-                int i = this.c;
-                if (z) {
-                    a35 a35Var = new a35(aoaVar.getContext(), i, aoaVar.c, null, null);
-                    a35Var.V0(zk0.a(i).c(aoaVar.c));
-                    a35Var.show();
-                    return;
-                }
-                d25.a1(false, zk0.a(i).b());
-                return;
-            default:
-                era eraVar = (era) frameLayout;
-                e eVar = eraVar.y1;
-                if (z) {
-                    eraVar.Y0(this.c, eraVar.m1, eVar);
-                    return;
-                }
-                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                bkb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
+    public final void a(Canvas canvas, float f) {
+        Bitmap bitmap = this.a;
+        if (bitmap != null && f > 0.0f) {
+            float f2 = (-this.p) / 2.0f;
+            float width = (bitmap.getWidth() - 0.5f) * this.p;
+            float height = (this.a.getHeight() - 0.5f) * this.p;
+            RectF rectF = this.e;
+            rectF.set(f2, f2, width, height);
+            int round = Math.round(Math.min(1.0f, f) * 255.0f);
+            Paint paint = this.c;
+            paint.setAlpha(round);
+            canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
         }
     }
 }

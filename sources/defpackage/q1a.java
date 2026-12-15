@@ -1,21 +1,10 @@
 package defpackage;
+public final class q1a {
+    public final fs4 a;
+    public final lu3 b;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-public abstract class q1a {
-    public final String a;
-
-    public q1a(String str) {
-        this.a = str;
+    public q1a(fs4 fs4Var, lu3 lu3Var) {
+        this.a = fs4Var;
+        this.b = lu3Var;
     }
-
-    public String a() {
-        return jh6.M0(2131743117, null);
-    }
-
-    public abstract String b();
-
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
 }

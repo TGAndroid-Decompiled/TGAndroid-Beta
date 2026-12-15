@@ -1,51 +1,28 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-public final class yz5 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final a06 b;
-
-    public yz5(a06 a06Var) {
-        this.b = a06Var;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class yz5 extends c4 {
+    public static final Parcelable.Creator<yz5> CREATOR = new iff((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
     @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        zf9 U;
-        if (this.a) {
-            a06 a06Var = this.b;
-            View m = a06Var.m(motionEvent);
-            xz5 xz5Var = a06Var.y;
-            if (m != null && (U = a06Var.I.U(m)) != null) {
-                RecyclerView recyclerView = a06Var.I;
-                int f = xz5Var.f(recyclerView, U);
-                WeakHashMap weakHashMap = qpc.a;
-                if ((xz5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                    int pointerId = motionEvent.getPointerId(0);
-                    int i = a06Var.x;
-                    if (pointerId == i) {
-                        int findPointerIndex = motionEvent.findPointerIndex(i);
-                        float x = motionEvent.getX(findPointerIndex);
-                        float y = motionEvent.getY(findPointerIndex);
-                        a06Var.d = x;
-                        a06Var.e = y;
-                        a06Var.r = 0.0f;
-                        a06Var.n = 0.0f;
-                        if (xz5Var.l()) {
-                            a06Var.q(U, 2);
-                        }
-                    }
-                }
-            }
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.h(parcel, 2, this.a);
+        c9f.l(parcel, 4, this.b);
+        c9f.l(parcel, 5, this.c);
+        c9f.h(parcel, 6, this.d);
+        boolean z = this.e;
+        c9f.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        c9f.l(parcel, 8, this.f);
+        c9f.s(parcel, r);
     }
 }

@@ -1,62 +1,131 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class xh8 implements Runnable {
-    public final byte a;
-    public final PhotoViewer b;
-    public final Bitmap c;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class xh8 extends FrameLayout {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public xh8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+    public xh8(zh8 zh8Var, Context context) {
+        super(context);
+        this.f = zh8Var;
+        View mf0Var = new mf0(context);
+        this.b = mf0Var;
+        addView(mf0Var, x2f.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(2131230870);
+        addView(linearLayout, x2f.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView m = zs8.m(linearLayout, textView, x2f.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.d = m;
+        m.setTextSize(1, 13.0f);
+        m.setTextColor(-1);
+        m.setSingleLine(true);
+        m.setEllipsize(truncateAt);
+        m.setMaxLines(1);
+        m.setGravity(80);
+        linearLayout.addView(m, x2f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.e = view;
+        view.setBackgroundDrawable(vxb.K0(false));
+        addView(view, x2f.c(-1.0f, -1));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                am.f3(new xh8(photoViewer, bitmap, (byte) 5));
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                am.f3(new xh8(photoViewer, bitmap, (byte) 4));
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                am.f3(new xh8(photoViewer, bitmap, (byte) 6));
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
+                Paint paint = (Paint) this.e;
+                Paint paint2 = (Paint) this.d;
+                RectF rectF = bm.P;
+                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+                float M = bm.M(8.0f);
+                Paint paint3 = (Paint) this.c;
+                paint3.setColor(0);
+                float O = bm.O(1.0f);
+                float O2 = bm.O(0.33f);
+                p0c p0cVar = (p0c) this.f;
+                paint3.setShadowLayer(O, 0.0f, O2, hp2.o(-16777216, (int) (p0cVar.T1.getAlpha() * 27.0f)));
+                canvas.drawRoundRect(rectF, M, M, paint3);
+                f0c f0cVar = p0cVar.z0;
+                uha uhaVar = (uha) this.b;
+                vxb.G1(this, f0cVar, uhaVar);
+                canvas.drawRoundRect(rectF, M, M, uhaVar.b(p0cVar.T1.getAlpha(), 1));
+                if (p0cVar.O1) {
+                    float f = p0cVar.p1;
+                    if (f > 0.0f) {
+                        paint.setColor(hp2.o(-16777216, (int) (f * 255.0f * p0cVar.q1)));
+                        canvas.drawRoundRect(rectF, M, M, paint);
+                    }
+                }
+                paint2.setColor(520093695);
+                paint2.setAlpha((int) (p0cVar.T1.getAlpha() * 30.0f));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                super.dispatchDraw(canvas);
                 return;
             default:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
+                super.dispatchDraw(canvas);
                 return;
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Paint paint = ((zh8) this.f).e;
+                mf0 mf0Var = (mf0) this.b;
+                if (!mf0Var.getImageReceiver().E() || mf0Var.getImageReceiver().i1 != 1.0f) {
+                    paint.setColor(vxb.v0(null, vxb.R9, false));
+                    canvas.drawRect(0.0f, 0.0f, mf0Var.getMeasuredWidth(), mf0Var.getMeasuredHeight(), paint);
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public xh8(p0c p0cVar, Activity activity) {
+        super(activity);
+        this.f = p0cVar;
+        this.b = new uha(p0cVar.a);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
     }
 }

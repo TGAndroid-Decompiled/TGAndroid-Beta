@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class jl0 extends jf9 implements ko5 {
+public final class jl0 extends lg9 implements fp5 {
     public final Rect E;
     public final RectF F;
     public Bitmap G;
@@ -17,7 +17,7 @@ public final class jl0 extends jf9 implements ko5 {
     public int J;
     public float K;
     public boolean L;
-    public we9 M;
+    public yf9 M;
     public float[] N;
     public int[] O;
     public short[] P;
@@ -31,13 +31,13 @@ public final class jl0 extends jf9 implements ko5 {
     public float X;
     public float Y;
     public float[] Z;
-    public final ye9 a;
+    public final ag9 a;
     public float[] a0;
-    public final ykc b;
+    public final rmc b;
     public short[] b0;
-    public final ykc c;
+    public final rmc c;
     public int c0;
-    public final vkc d;
+    public final omc d;
     public int d0;
     public final int e;
     public boolean e0;
@@ -55,7 +55,7 @@ public final class jl0 extends jf9 implements ko5 {
     public final Paint x;
     public final RectF y;
 
-    public jl0(ye9 ye9Var, ykc ykcVar, ykc ykcVar2, int i, float f, vkc vkcVar, boolean z, boolean z2, we9 we9Var, boolean z3) {
+    public jl0(ag9 ag9Var, rmc rmcVar, rmc rmcVar2, int i, float f, omc omcVar, boolean z, boolean z2, yf9 yf9Var, boolean z3) {
         Paint paint = new Paint();
         this.x = paint;
         this.y = new RectF();
@@ -71,40 +71,40 @@ public final class jl0 extends jf9 implements ko5 {
         this.b0 = new short[96];
         this.f0 = new float[48];
         this.h0 = new float[32];
-        this.a = ye9Var;
-        this.b = ykcVar;
-        this.c = ykcVar2;
+        this.a = ag9Var;
+        this.b = rmcVar;
+        this.c = rmcVar2;
         this.e = i;
         this.f = f;
-        this.d = vkcVar;
+        this.d = omcVar;
         this.h = z;
         this.L = z2;
-        this.M = we9Var;
+        this.M = yf9Var;
         this.j0 = z3;
         paint.setColor(-1);
     }
 
     @Override
-    public final void a(anb anbVar, RectF rectF) {
-        anbVar.b = true;
+    public final void a(lob lobVar, RectF rectF) {
+        lobVar.b = true;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
         int b;
         int M;
         if (t(view)) {
             int i = this.e;
             rect.right = i;
             rect.left = i;
-            zf9 U = recyclerView.U(view);
-            df9 adapter = recyclerView.getAdapter();
-            if (U != null && adapter != null && (b = U.b()) != -1) {
+            bh9 V = recyclerView.V(view);
+            fg9 adapter = recyclerView.getAdapter();
+            if (V != null && adapter != null && (b = V.b()) != -1) {
                 if (b == 0) {
                     if (this.h) {
                         M = i;
                     } else {
-                        M = am.M(4.0f);
+                        M = bm.M(4.0f);
                     }
                     rect.top = M;
                 }
@@ -116,10 +116,23 @@ public final class jl0 extends jf9 implements ko5 {
     }
 
     @Override
-    public final void e(Canvas canvas, RecyclerView recyclerView) {
-        ye9 ye9Var = this.a;
-        if (recyclerView == ye9Var) {
-            int sectionsBackgroundColorForDecoration = ye9Var.getSectionsBackgroundColorForDecoration();
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        try {
+            canvas.clipRect(rectF);
+            this.V = true;
+            o(canvas);
+        } finally {
+            this.V = false;
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        ag9 ag9Var = this.a;
+        if (recyclerView == ag9Var) {
+            int sectionsBackgroundColorForDecoration = ag9Var.getSectionsBackgroundColorForDecoration();
             Paint paint = this.s;
             if (paint.getColor() != sectionsBackgroundColorForDecoration) {
                 paint.setColor(sectionsBackgroundColorForDecoration);
@@ -155,28 +168,15 @@ public final class jl0 extends jf9 implements ko5 {
                 int q = q(1.0f);
                 Paint paint2 = this.w;
                 paint2.setColor(q);
-                canvas.drawRect(0.0f, 0.0f, ye9Var.getWidth(), ye9Var.getHeight(), paint2);
+                canvas.drawRect(0.0f, 0.0f, ag9Var.getWidth(), ag9Var.getHeight(), paint2);
                 l(canvas, 0.0f);
                 this.U = true;
                 o(canvas);
                 this.U = false;
                 return;
             }
-            canvas.drawRect(0.0f, 0.0f, ye9Var.getWidth(), ye9Var.getHeight(), paint);
+            canvas.drawRect(0.0f, 0.0f, ag9Var.getWidth(), ag9Var.getHeight(), paint);
             o(canvas);
-        }
-    }
-
-    @Override
-    public final void f(Canvas canvas, RectF rectF) {
-        canvas.save();
-        try {
-            canvas.clipRect(rectF);
-            this.V = true;
-            o(canvas);
-        } finally {
-            this.V = false;
-            canvas.restore();
         }
     }
 
@@ -406,13 +406,13 @@ public final class jl0 extends jf9 implements ko5 {
         jl0 jl0Var;
         float f4;
         float f5;
-        ye9 ye9Var = this.a;
-        float width = ye9Var.getWidth();
-        float height = ye9Var.getHeight();
-        int paddingLeft = ye9Var.getPaddingLeft();
+        ag9 ag9Var = this.a;
+        float width = ag9Var.getWidth();
+        float height = ag9Var.getHeight();
+        int paddingLeft = ag9Var.getPaddingLeft();
         int i = this.e;
         float max = Math.max(0.0f, Math.min(width, paddingLeft + i));
-        float max2 = Math.max(max, Math.min(width, (width - ye9Var.getPaddingRight()) - i));
+        float max2 = Math.max(max, Math.min(width, (width - ag9Var.getPaddingRight()) - i));
         if (max >= max2) {
             i(0.0f, 0.0f, width, height, canvas);
             return;
@@ -556,7 +556,7 @@ public final class jl0 extends jf9 implements ko5 {
         Paint paint = this.w;
         if (z) {
             int sectionColorForDecoration = this.a.getSectionColorForDecoration();
-            paint.setColor(vo2.o(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))));
+            paint.setColor(hp2.o(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))));
             float f4 = this.f;
             canvas.drawRoundRect(rectF, f4, f4, paint);
         } else if (this.L) {
@@ -570,7 +570,7 @@ public final class jl0 extends jf9 implements ko5 {
                 canvas.drawRect(rectF, paint);
             }
         } else {
-            this.d.i(canvas, rectF, valueOf, valueOf, Float.valueOf(f));
+            this.d.j(canvas, rectF, valueOf, valueOf, Float.valueOf(f));
         }
     }
 
@@ -590,15 +590,15 @@ public final class jl0 extends jf9 implements ko5 {
 
     public final int q(float f) {
         int sectionColorForDecoration = this.a.getSectionColorForDecoration();
-        return vo2.k(vo2.o(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))), this.s.getColor());
+        return hp2.k(hp2.o(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))), this.s.getColor());
     }
 
     public final boolean r(int i, View view) {
         if (view != null && i <= 0) {
-            df9 adapter = this.a.getAdapter();
-            int S = RecyclerView.S(view);
-            if (adapter != null && S > 0) {
-                if (((Boolean) this.c.a(Integer.valueOf(adapter.d(S - 1)))).booleanValue()) {
+            fg9 adapter = this.a.getAdapter();
+            int T = RecyclerView.T(view);
+            if (adapter != null && T > 0) {
+                if (((Boolean) this.c.a(Integer.valueOf(adapter.d(T - 1)))).booleanValue()) {
                     return true;
                 }
                 return false;
@@ -610,12 +610,12 @@ public final class jl0 extends jf9 implements ko5 {
 
     public final boolean s(int i, View view) {
         if (view != null) {
-            ye9 ye9Var = this.a;
-            if (i >= ye9Var.getChildCount() - 1) {
-                df9 adapter = ye9Var.getAdapter();
-                int S = RecyclerView.S(view);
-                if (adapter != null && S >= 0 && S < adapter.b() - 1) {
-                    if (((Boolean) this.c.a(Integer.valueOf(adapter.d(S + 1)))).booleanValue()) {
+            ag9 ag9Var = this.a;
+            if (i >= ag9Var.getChildCount() - 1) {
+                fg9 adapter = ag9Var.getAdapter();
+                int T = RecyclerView.T(view);
+                if (adapter != null && T >= 0 && T < adapter.b() - 1) {
+                    if (((Boolean) this.c.a(Integer.valueOf(adapter.d(T + 1)))).booleanValue()) {
                         return true;
                     }
                     return false;
@@ -632,17 +632,17 @@ public final class jl0 extends jf9 implements ko5 {
     }
 
     public final boolean u(int i) {
-        ye9 ye9Var = this.a;
-        df9 adapter = ye9Var.getAdapter();
+        ag9 ag9Var = this.a;
+        fg9 adapter = ag9Var.getAdapter();
         if (i >= 0 && adapter != null && i < adapter.b()) {
-            View Z0 = ye9Var.Z0(i);
-            if (Z0 != null) {
-                if (t(Z0) && !ye9Var.n1(i)) {
+            View a1 = ag9Var.a1(i);
+            if (a1 != null) {
+                if (t(a1) && !ag9Var.n1(i)) {
                     return true;
                 }
                 return false;
             }
-            if (((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !ye9Var.n1(i)) {
+            if (((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !ag9Var.n1(i)) {
                 return true;
             }
             return false;
@@ -654,17 +654,17 @@ public final class jl0 extends jf9 implements ko5 {
         int i;
         int i2 = 0;
         while (true) {
-            ye9 ye9Var = this.a;
-            if (i2 >= ye9Var.getChildCount()) {
+            ag9 ag9Var = this.a;
+            if (i2 >= ag9Var.getChildCount()) {
                 return false;
             }
-            View childAt = ye9Var.getChildAt(i2);
-            if ((childAt instanceof se9) && childAt.getVisibility() == 0) {
-                i = Math.max(0, ((era) ((se9) childAt)).getSectionContentAboveTop());
+            View childAt = ag9Var.getChildAt(i2);
+            if ((childAt instanceof uf9) && childAt.getVisibility() == 0) {
+                i = Math.max(0, ((nsa) ((uf9) childAt)).getSectionContentAboveTop());
             } else {
                 i = 0;
             }
-            if (i > 0 && Math.abs(ye9.C1(childAt) - f) < 1.0f) {
+            if (i > 0 && Math.abs(ag9.C1(childAt) - f) < 1.0f) {
                 return true;
             }
             i2++;

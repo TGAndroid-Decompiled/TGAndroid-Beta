@@ -1,28 +1,10 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class edb implements TextWatcher {
-    public final NumberTextView a;
-    public final ddb b;
-
-    public edb(NumberTextView numberTextView, ddb ddbVar) {
-        this.a = numberTextView;
-        this.b = ddbVar;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
+import android.graphics.Bitmap;
+public final class edb {
+    public Bitmap a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 }

@@ -1,24 +1,36 @@
 package defpackage;
-public final class uja {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final lr5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
 
-    public uja(String str, String str2, String str3, String str4, lr5 lr5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = lr5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
+public final class uja implements vd {
+    public final byte a;
+    public final SessionsActivity b;
+
+    public uja(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.k0();
+                return;
+        }
     }
 }

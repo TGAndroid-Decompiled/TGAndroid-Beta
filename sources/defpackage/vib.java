@@ -1,25 +1,15 @@
 package defpackage;
-public final class vib implements Runnable {
-    public final byte a;
-    public final bkb b;
 
-    public vib(bkb bkbVar, byte b) {
-        this.a = b;
-        this.b = bkbVar;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vib extends rg9 {
+    public final xib a;
+
+    public vib(xib xibVar) {
+        this.a = xibVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bkb bkbVar = this.b;
-        switch (b) {
-            case 0:
-                bkbVar.j0(false);
-                bkbVar.f2 = null;
-                return;
-            default:
-                bkbVar.T();
-                return;
-        }
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

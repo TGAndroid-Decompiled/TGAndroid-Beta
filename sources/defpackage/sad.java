@@ -1,71 +1,77 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class sad extends WindowInsetsAnimation$Callback {
-    public final iad a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class sad {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
 
-    public sad(iad iadVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = iadVar;
+    public sad(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    public final vad a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        vad vadVar = (vad) hashMap.get(windowInsetsAnimation);
-        if (vadVar == null) {
-            vadVar = new vad(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                vadVar.a = new tad(windowInsetsAnimation);
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
+    }
+
+    public static sad b(byte[] bArr) {
+        boolean z;
+        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
+            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
+                int i = order.getInt(8);
+                int i2 = order.getInt(12);
+                long j = order.getInt(16) << 2;
+                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
+                    int i3 = (int) j;
+                    int i4 = order.getInt(i3);
+                    int i5 = i3 + 4;
+                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
+                        int[] iArr = new int[i4];
+                        int i6 = i5;
+                        int[] iArr2 = new int[i4];
+                        for (int i7 = 0; i7 < i4; i7++) {
+                            int i8 = i6 + 4;
+                            if (i8 <= bArr.length) {
+                                int i9 = order.getInt(i6);
+                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
+                                    iArr[i7] = i8;
+                                    iArr2[i7] = i9;
+                                    i6 += ((i9 + 3) & (-4)) + 4;
+                                } else {
+                                    throw a();
+                                }
+                            } else {
+                                throw a();
+                            }
+                        }
+                        if (i6 <= bArr.length) {
+                            if ((i2 & 1) != 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            return new sad(order, i, z, i3, iArr, iArr2);
+                        }
+                        throw a();
+                    }
+                    throw a();
+                }
+                throw a();
             }
-            hashMap.put(windowInsetsAnimation, vadVar);
+            throw a();
         }
-        return vadVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            vad a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        kbd h = kbd.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        sxa e = this.a.e(a(windowInsetsAnimation), new sxa(bounds));
-        e.getClass();
-        cf3.d();
-        return cf3.a(((xv5) e.b).d(), ((xv5) e.c).d());
+        throw a();
     }
 }

@@ -1,30 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.TLRPC;
-public final class dl6 implements RequestDelegate {
-    public final byte a;
-    public final el6 b;
+public final class dl6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final io6 b;
     public final String c;
-    public final String d;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
 
-    public dl6(el6 el6Var, String str, String str2, byte b) {
-        this.a = b;
-        this.b = el6Var;
+    public dl6(io6 io6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = io6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
         this.c = str;
-        this.d = str2;
+        this.f = z;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onSuccess(Object obj) {
         switch (this.a) {
             case 0:
-                am.f3(new al6(this.b, tL_error, this.c, this.d, tLObject));
+                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 return;
             default:
-                am.f3(new al6(this.b, tL_error, tLObject, this.c, this.d));
+                this.b.v1(this.c, this.d, this.e, this.f, (n1a) obj);
                 return;
         }
+    }
+
+    public dl6(io6 io6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = io6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

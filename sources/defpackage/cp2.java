@@ -1,140 +1,95 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
+import android.graphics.Color;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 public final class cp2 extends FrameLayout {
-    public final ImageView a;
-    public final ho b;
-    public final Paint c;
-    public final Paint d;
+    public final TextView a;
+    public final zo2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
     public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+    public final fp2 f;
 
-    public cp2(Context context, km0 km0Var) {
+    public cp2(fp2 fp2Var, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        n7f.a(this);
-        ho hoVar = new ho(false, true, true);
-        this.b = hoVar;
-        hoVar.u(-9866632);
-        hoVar.w(am.M(9.0f));
-        hoVar.setCallback(this);
-        hoVar.x(am.q1("fonts/num.otf"));
-        hoVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        bmb bmbVar = new bmb();
-        bmbVar.a = km0Var;
-        bmbVar.a();
-        bmbVar.g.setColor(-14670806);
-        bmbVar.invalidateSelf();
-        bmbVar.f = am.M(1.0f);
-        frameLayout.setBackground(bmbVar);
-        addView(frameLayout, b1f.e(40, 40, 17));
-        ImageView k = ah4.k(context, 2131231786);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, b1f.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(2131231787);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, b1f.e(20, 20, 17));
-        imageView.setPivotX(am.M(10.27f));
-        imageView.setPivotY(am.M(9.58f));
+        this.f = fp2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(bm.o());
+        addView(textView, x2f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        zo2 zo2Var = new zo2(fp2Var, context);
+        this.b = zo2Var;
+        addView(zo2Var, x2f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(vxb.Y(bm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(fi6.M0(2131751313, null), 6);
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(bm.o());
+        editTextBoldCursor.addTextChangedListener(new b00(this));
+        editTextBoldCursor.setOnFocusChangeListener(new cu0(this, (byte) 2));
+        editTextBoldCursor.setOnEditorActionListener(new gi((byte) 2));
+        addView(editTextBoldCursor, x2f.e(72, 36, 85));
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
-            return;
-        }
-        this.e = z;
-        float f = 180.0f;
-        ImageView imageView = this.a;
-        if (z2) {
-            ViewPropertyAnimator animate = imageView.animate();
-            if (z) {
-                f = 0.0f;
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
+        if (i != 0) {
+            if (i != 1) {
+                if (i == 2) {
+                    textView.setText(fi6.M0(2131747309, null).toUpperCase());
+                }
+            } else {
+                textView.setText(fi6.M0(2131747308, null).toUpperCase());
             }
-            zr8.t(animate.rotation(f), r63.h, 420L);
-            return;
-        }
-        if (z) {
-            f = 0.0f;
-        }
-        imageView.setRotation(f);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        ho hoVar = this.b;
-        float i = hoVar.i() * f;
-        float max = Math.max(am.M(12.0f), hoVar.c() + am.M(6.0f));
-        canvas.save();
-        RectF rectF = am.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), am.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-am.M(2.0f), -am.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), am.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - hoVar.c()) / 2.0f) + rectF.left, am.M(7.0f));
-        hoVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        String E;
-        if (i <= 0) {
-            E = "";
         } else {
-            E = jh6.E(i, ',');
+            textView.setText(fi6.M0(2131747306, null).toUpperCase());
         }
-        this.b.t(E, true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
+        b();
+    }
+
+    public final void b() {
+        this.e = true;
+        zo2 zo2Var = this.b;
+        zo2Var.d = hp2.o(zo2Var.e.l1, 255);
+        zo2Var.a();
+        zo2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        fp2 fp2Var = this.f;
+        if (b != 0) {
+            if (b != 1) {
+                if (b == 2) {
+                    editTextBoldCursor.setText(String.valueOf(Color.blue(fp2Var.l1)));
+                }
+            } else {
+                editTextBoldCursor.setText(String.valueOf(Color.green(fp2Var.l1)));
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new h02(this, (byte) 16));
-            this.n.addListener(new ni2(this, (byte) 2));
-            j10.o(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
+        } else {
+            editTextBoldCursor.setText(String.valueOf(Color.red(fp2Var.l1)));
         }
-        invalidate();
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), 1073741824));
     }
 }

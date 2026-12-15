@@ -1,148 +1,85 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
-public final class gh1 implements Runnable {
-    public final byte a;
-    public final Context b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+public abstract class gh1 extends jwa {
+    public final ih1 U;
 
-    public gh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public gh1(ih1 ih1Var, Context context) {
+        super(context, null);
+        this.U = ih1Var;
     }
 
-    @Override
-    public final void run() {
-        Handler handler;
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                v11.u(context, jh6.M0(2131752475, null));
-                return;
-            case 1:
-                jwb.J(context, false);
-                return;
-            case 2:
-                new jj5(context).show();
-                return;
-            case 3:
-                fg5.k(context);
-                return;
-            case 4:
-                v11.u(context, jh6.M0(2131744542, null));
-                return;
-            case 5:
-                Activity X = am.X(context);
-                if (X == null) {
-                    X = LaunchActivity.I1;
-                }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
-                    return;
-                }
-                return;
-            case 6:
-                if (Build.VERSION.SDK_INT >= 28) {
-                    handler = n29.a(Looper.getMainLooper());
-                } else {
-                    handler = new Handler(Looper.getMainLooper());
-                }
-                handler.postDelayed(new gh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                return;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new gh1(context, (byte) 8));
-                return;
-            case 8:
-                aqd.b(context, new sc((byte) 1), aqd.a, false);
-                return;
-            case 9:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 10:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 11:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 12:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 13:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 14:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 15:
-                new jj5(context).show();
-                return;
-            case 16:
-                v11.u(context, jh6.M0(2131744542, null));
-                return;
-            case 17:
-                v11.u(context, jh6.M0(2131744542, null));
-                return;
-            case 18:
-                v11.u(context, jh6.M0(2131747392, null));
-                return;
-            case 19:
-                v11.u(context, jh6.M0(2131744595, null));
-                return;
-            case 20:
-                v11.u(context, jh6.M0(2131744542, null));
-                return;
-            case 21:
-                v11.u(context, jh6.M0(2131744620, null));
-                return;
-            case 22:
-                Activity X2 = am.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, da6.g1(10)));
-                    return;
-                }
-                return;
-            case 23:
-                Activity X3 = am.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, da6.g1(9)));
-                    return;
-                }
-                return;
-            case 24:
-                new jj5(context).show();
-                return;
-            case 25:
-                v11.w(context, jh6.M0(2131743768, null), false);
-                return;
-            case 26:
-                v11.w(context, jh6.M0(2131743768, null), false);
-                return;
-            case 27:
-                new jzc(context.getApplicationContext(), 2131232846, 46, new uc((byte) 10));
-                return;
-            case 28:
-                v11.u(context, jh6.M0(2131742420, null));
-                return;
-            default:
-                z.d(context);
-                return;
+    public final void R(Canvas canvas, RectF rectF) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        ih1 ih1Var = this.U;
+        if (ih1Var.w.e1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, ih1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
         }
-    }
-
-    public gh1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, ih1Var.w.getY());
+        ih1Var.w.getClass();
+        int i = 0;
+        while (true) {
+            int childCount = ih1Var.w.getChildCount();
+            cv cvVar = ih1Var.w;
+            if (i < childCount) {
+                View childAt = cvVar.getChildAt(i);
+                RectF rectF2 = ih1Var.Q0;
+                if (rectF != null && ih1Var.w != null && childAt != null) {
+                    rectF2.set(childAt.getX(), ih1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), ih1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                    z = !rectF2.intersect(rectF);
+                } else {
+                    z = false;
+                }
+                if (!z) {
+                    if (childAt instanceof yd2) {
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        yd2 yd2Var = (yd2) childAt;
+                        if (yd2Var.K0()) {
+                            canvas.save();
+                            canvas.translate(0.0f, yd2Var.W);
+                            yd2Var.L0(canvas, true, false);
+                            canvas.restore();
+                        }
+                        canvas.restore();
+                        ih1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                        if (yd2Var.l2()) {
+                            canvas.save();
+                            canvas.translate(yd2Var.getX(), yd2Var.getY());
+                            yd2Var.h1(canvas);
+                            canvas.restore();
+                        }
+                    } else {
+                        boolean z2 = childAt instanceof lm1;
+                        cv cvVar2 = ih1Var.w;
+                        if (z2) {
+                            cvVar2.drawChild(canvas, childAt, uptimeMillis);
+                            canvas.save();
+                            canvas.translate(childAt.getX(), childAt.getY());
+                            ((lm1) childAt).L(canvas);
+                            canvas.restore();
+                        } else {
+                            cvVar2.drawChild(canvas, childAt, uptimeMillis);
+                        }
+                    }
+                }
+                i++;
+            } else {
+                cvVar.getClass();
+                canvas.restore();
+                return;
+            }
+        }
     }
 }

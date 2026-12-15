@@ -1,61 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class up8 implements Runnable {
-    public final byte a = 1;
-    public final aq8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+import org.telegram.messenger.ImageReceiver;
+public final class up8 extends qp8 {
+    public final qu6 b;
+    public final mga c;
 
-    public up8(aq8 aq8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = aq8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        aq8 aq8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(aq8Var.I, null, null);
+    public up8(mga mgaVar) {
+        qt5 qt5Var;
+        this.c = mgaVar;
+        qu6 qu6Var = mgaVar.y;
+        this.b = qu6Var;
+        this.a.q0(bm.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(0, 0, true);
+        String str = qu6Var.g;
+        int i = qu6Var.C;
+        if (str != null) {
+            qt5Var = qt5.g(str);
+        } else {
+            String str2 = qu6Var.c;
+            if (str2 != null) {
+                qt5Var = qt5.g(str2);
+            } else if (qu6Var.I != null) {
+                if (qu6Var.b && !qu6Var.d()) {
+                    StringBuilder l = ms9.l(i, "vthumb://", ":");
+                    l.append(qu6Var.I);
+                    qt5Var = qt5.g(l.toString());
                 } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(aq8Var.I, arrayList, null);
+                    StringBuilder l2 = ms9.l(i, "thumb://", ":");
+                    l2.append(qu6Var.I);
+                    qt5Var = qt5.g(l2.toString());
+                    imageReceiver.o0(qu6Var.J, qu6Var.K, true);
                 }
-                aq8Var.b(true);
-                return;
-            default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(aq8Var.I, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(aq8Var.I, arrayList, null);
-                }
-                aq8Var.b(true);
-                return;
+            } else {
+                imageReceiver.f();
+                qt5Var = null;
+            }
         }
-    }
-
-    public up8(aq8 aq8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = aq8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+        qt5 qt5Var2 = qt5Var;
+        if (qt5Var2 != null) {
+            imageReceiver.d0(qt5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
+        }
     }
 }

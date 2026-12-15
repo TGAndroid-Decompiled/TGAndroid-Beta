@@ -1,35 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class n67 implements ox6, yy2 {
-    public final y67 a;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class n67 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final long c;
+    public final VideoTrack d;
 
-    public n67(y67 y67Var) {
-        this.a = y67Var;
+    public n67(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
-    public final void h(String str, ArrayList arrayList) {
-        boolean z;
-        y67 y67Var = this.a;
-        y67Var.O = arrayList;
-        y67Var.J = null;
-        y67Var.B0 = null;
-        y67Var.y = null;
-        y67Var.E = null;
-        y67Var.K = null;
-        y67Var.R = null;
-        y67Var.N = null;
-        y67Var.L = null;
-        y67Var.Q = null;
-        y67Var.f();
-        d77 d77Var = y67Var.W;
-        ArrayList arrayList2 = y67Var.O;
-        if (arrayList2 != null && !arrayList2.isEmpty()) {
-            z = true;
-        } else {
-            z = false;
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
+            case 0:
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
+            default:
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
-        d77Var.a(z);
     }
 }

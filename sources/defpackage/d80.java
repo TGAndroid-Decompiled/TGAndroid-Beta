@@ -1,5 +1,10 @@
 package defpackage;
-public final class d80 extends ga9 {
-    public boolean d;
-    public int e;
+
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class d80 implements RequestDelegate {
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

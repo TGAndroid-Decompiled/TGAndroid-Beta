@@ -1,31 +1,66 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-public final class ag2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final dzb b;
-    public final float c;
-    public final boolean d;
-    public final mg2 e;
+import android.widget.FrameLayout;
+public abstract class ag2 extends FrameLayout {
+    public usc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public ag2(mg2 mg2Var, dzb dzbVar, float f, boolean z) {
-        this.e = mg2Var;
-        this.b = dzbVar;
-        this.c = f;
-        this.d = z;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new h02(this, (byte) 10));
+        this.e.setInterpolator(f73.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 19, this, z));
+        this.e.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        mg2 mg2Var = this.e;
-        mg2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        usc uscVar = this.a;
+        if (uscVar != null) {
+            uscVar.setPivotX(uscVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(bm.U1(0.8f, 1.0f, f));
+            this.a.setScaleY(bm.U1(0.8f, 1.0f, f));
         }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && mg2Var.H1 > 0.5f) {
-            this.a = true;
-        }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(usc uscVar) {
+        this.a = uscVar;
+        addView(uscVar, x2f.c(-1.0f, -1));
     }
 }

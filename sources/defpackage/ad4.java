@@ -1,13 +1,12 @@
 package defpackage;
-public final class ad4 {
-    public final String a;
-    public final CharSequence b;
-    public final String c;
-    public long d;
 
-    public ad4(CharSequence charSequence, String str, String str2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = str2;
+import org.telegram.tgnet.TLRPC;
+public final class ad4 {
+    public final qt5 a;
+    public final TLRPC.PhotoSize b;
+
+    public ad4(qt5 qt5Var, TLRPC.PhotoSize photoSize) {
+        this.a = qt5Var;
+        this.b = photoSize;
     }
 }

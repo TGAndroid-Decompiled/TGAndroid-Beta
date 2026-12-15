@@ -1,65 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class tb5 implements Runnable {
+import android.os.Bundle;
+import android.view.View;
+import java.io.Serializable;
+public final class tb5 implements vd, omc {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final vb5 b;
 
-    public tb5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public tb5(vb5 vb5Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    private final void a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        ArrayList arrayList2 = (ArrayList) this.d;
-        o7a o7aVar = (o7a) this.e;
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        String lowerCase = ((String) this.b).toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
-                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
-                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
-                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
-                        String str = arrayList5.get(i2).keyword.get(i3);
-                        if (lowerCase.equals(str)) {
-                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        }
-                    }
-                }
-            }
-        }
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
-                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
-                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
-                        String str2 = arrayList6.get(i5).keyword.get(i6);
-                        if (lowerCase.equals(str2)) {
-                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        }
-                    }
-                }
-            }
-        }
-        arrayList3.addAll(arrayList4);
-        o7aVar.a(arrayList3);
+        this.b = vb5Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tb5.run():void");
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        zhc zhcVar = (zhc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        vb5 vb5Var = this.b;
+        if (!vb5Var.c.h(zhcVar)) {
+            int i = zhcVar.d;
+            if (i != 2 && zhcVar.a != 17) {
+                if (i == 1) {
+                    vb5Var.r = !vb5Var.r;
+                    vb5Var.b.h3.O(true);
+                    vb5Var.a0(true);
+                    return;
+                } else if (i == 3) {
+                    d61 d61Var = vb5Var.c;
+                    vb5Var.s = true;
+                    d61Var.h = true;
+                    vb5Var.b.h3.O(true);
+                    vb5Var.a0(true);
+                    return;
+                } else if (i == 4) {
+                    d61 d61Var2 = vb5Var.c;
+                    vb5Var.s = false;
+                    d61Var2.h = false;
+                    vb5Var.b.h3.O(true);
+                    vb5Var.a0(true);
+                    return;
+                } else {
+                    return;
+                }
+            }
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", vb5Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            vb5Var.presentFragment(new gw1(bundle));
+        }
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        vb5 vb5Var = this.b;
+        switch (b) {
+            case 0:
+                vb5Var.d0();
+                return;
+            default:
+                vb5Var.finishFragment();
+                return;
+        }
     }
 }

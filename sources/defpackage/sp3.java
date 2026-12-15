@@ -1,59 +1,31 @@
 package defpackage;
-
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 public final class sp3 implements Runnable {
-    public final byte a = 4;
-    public final int b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+    public final byte a;
+    public final xp3 b;
+    public final String c;
 
-    public sp3(tp3 tp3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = tp3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
+    public sp3(xp3 xp3Var, String str, byte b) {
+        this.a = b;
+        this.b = xp3Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sp3.run():void");
-    }
-
-    public sp3(zk7 zk7Var, long j, List list, boolean z, int i) {
-        this.e = zk7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
-    }
-
-    public sp3(zk7 zk7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = zk7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
-    }
-
-    public sp3(TLRPC.TL_error tL_error, boolean z, int i, long j, xkc xkcVar) {
-        this.e = tL_error;
-        this.d = z;
-        this.b = i;
-        this.c = j;
-        this.f = xkcVar;
-    }
-
-    public sp3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+        byte b = this.a;
+        String str = this.c;
+        xp3 xp3Var = this.b;
+        switch (b) {
+            case 0:
+                xp3Var.D(str);
+                return;
+            default:
+                xp3Var.L = str;
+                uo3 uo3Var = new uo3(qdc.A0(qdc.F0(str, null, null, false)), 0L, null, false);
+                uo3Var.e = str;
+                uo3Var.f = 2131232502;
+                xp3Var.c(uo3Var);
+                return;
+        }
     }
 }

@@ -1,138 +1,43 @@
 package defpackage;
-public final class ig3 implements Runnable {
-    public final byte a;
-    public final kg3 b;
-    public final Runnable c;
-    public final a55 d;
 
-    public ig3(kg3 kg3Var, Runnable runnable, a55 a55Var, byte b) {
-        this.a = b;
-        this.b = kg3Var;
-        this.c = runnable;
-        this.d = a55Var;
+import j$.util.DesugarCollections;
+import java.util.Iterator;
+import java.util.Set;
+public final class ig3 {
+    public final String a;
+    public final p55 b;
+
+    public ig3(Set set, p55 p55Var) {
+        this.a = b(set);
+        this.b = p55Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        final a55 a55Var = this.d;
-        final Runnable runnable = this.c;
-        kg3 kg3Var = this.b;
-        switch (b) {
-            case 0:
-                kg3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        a55 a55Var2 = a55Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((mg3) a55Var2.a).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((mg3) a55Var2.a).l(e2);
-                                    return;
-                                }
-                            default:
-                                mg3 mg3Var = (mg3) a55Var2.a;
-                                try {
-                                    runnable2.run();
-                                    mg3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    mg3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-            case 1:
-                kg3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        a55 a55Var2 = a55Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((mg3) a55Var2.a).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((mg3) a55Var2.a).l(e2);
-                                    return;
-                                }
-                            default:
-                                mg3 mg3Var = (mg3) a55Var2.a;
-                                try {
-                                    runnable2.run();
-                                    mg3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    mg3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-            default:
-                kg3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        a55 a55Var2 = a55Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((mg3) a55Var2.a).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((mg3) a55Var2.a).l(e2);
-                                    return;
-                                }
-                            default:
-                                mg3 mg3Var = (mg3) a55Var2.a;
-                                try {
-                                    runnable2.run();
-                                    mg3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    mg3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
+    public static String b(Set set) {
+        StringBuilder sb = new StringBuilder();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            jb0 jb0Var = (jb0) it.next();
+            sb.append(jb0Var.a);
+            sb.append('/');
+            sb.append(jb0Var.b);
+            if (it.hasNext()) {
+                sb.append(' ');
+            }
         }
+        return sb.toString();
+    }
+
+    public final String a() {
+        Set unmodifiableSet;
+        p55 p55Var = this.b;
+        synchronized (p55Var.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(p55Var.a);
+        }
+        boolean isEmpty = unmodifiableSet.isEmpty();
+        String str = this.a;
+        if (isEmpty) {
+            return str;
+        }
+        return str + ' ' + b(p55Var.b());
     }
 }

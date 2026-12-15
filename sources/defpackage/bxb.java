@@ -1,67 +1,161 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.util.ArrayList;
 public final class bxb {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public ewb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public exb n;
-    public fxb o;
+    public final int[] A;
+    public final int[] B;
+    public Bitmap C;
+    public final boolean D;
+    public final cxb E;
+    public final ArrayList a;
+    public long b;
+    public float c;
+    public boolean d;
+    public final Runnable e;
+    public Runnable f;
+    public float g;
+    public float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final float l;
+    public final float m;
+    public boolean n;
+    public final boolean o;
+    public final float[] p;
+    public final float[] q;
+    public final Matrix r;
+    public int s;
+    public final int t;
+    public final int u;
+    public int v;
+    public int w;
+    public float x;
+    public final float y;
+    public int z;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        if (weakReference != null && weakReference.get() == null) {
-            return true;
-        }
-        return false;
+    public bxb(defpackage.cxb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bxb.<init>(cxb, java.util.ArrayList, java.lang.Runnable):void");
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        ewb ewbVar = this.f;
-        if (ewbVar == null) {
-            WeakReference weakReference = this.e;
-            if (weakReference != null) {
-                ewbVar = (ewb) weakReference.get();
-            } else {
-                ewbVar = null;
+    public static void b(Canvas canvas, yd2 yd2Var, int i, float f, float f2) {
+        float f3;
+        canvas.save();
+        if (yd2Var.a()) {
+            f3 = yd2Var.getAlpha();
+        } else {
+            f3 = 1.0f;
+        }
+        canvas.translate(f, f2);
+        boolean z = true;
+        yd2Var.setInvalidatesParent(true);
+        if (i == 0) {
+            yd2Var.y1(f3, canvas, true);
+        } else if (i == 1) {
+            yd2Var.g1(canvas, f3);
+        } else if (i == 2) {
+            if (yd2Var.getCurrentPosition() == null || (yd2Var.getCurrentPosition().l & 1) != 0) {
+                z = false;
             }
+            yd2Var.P0(f3, canvas, z);
+        } else if (yd2Var.getCurrentPosition() == null || (yd2Var.getCurrentPosition().l & 1) != 0) {
+            yd2Var.p1(canvas, f3, null);
+            yd2Var.U0(canvas, f3);
         }
-        return hxb.P(i, i2, b, f, ewbVar);
+        yd2Var.setInvalidatesParent(false);
+        canvas.restore();
     }
 
-    public final void c(int i, int i2, int i3, float f, ewb ewbVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (ewbVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
+    public final void a() {
+        try {
+            GLES20.glDeleteBuffers(2, this.B, 0);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        Class<?> cls = ewbVar.getClass();
-        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = new WeakReference(ewbVar);
-            this.f = null;
-            return;
+        cxb cxbVar = this.E;
+        int i = cxbVar.x;
+        if (i != 0) {
+            try {
+                GLES20.glDeleteProgram(i);
+            } catch (Exception e2) {
+                zf4.g(e2, true);
+            }
+            cxbVar.x = 0;
         }
-        this.e = null;
-        this.f = ewbVar;
+        try {
+            GLES20.glDeleteTextures(1, this.A, 0);
+        } catch (Exception e3) {
+            zf4.g(e3, true);
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            exb.b(runnable);
+            this.f = null;
+        }
+    }
+
+    public final void c() {
+        Matrix matrix = this.r;
+        float[] fArr = this.q;
+        matrix.getValues(fArr);
+        float f = fArr[0];
+        float[] fArr2 = this.p;
+        fArr2[0] = f;
+        fArr2[1] = fArr[3];
+        fArr2[2] = fArr[6];
+        fArr2[3] = fArr[1];
+        fArr2[4] = fArr[4];
+        fArr2[5] = fArr[7];
+        fArr2[6] = fArr[2];
+        fArr2[7] = fArr[5];
+        fArr2[8] = fArr[8];
+        this.n = false;
+    }
+
+    public bxb(cxb cxbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.E = cxbVar;
+        this.a = new ArrayList();
+        this.b = -1L;
+        this.c = 0.0f;
+        this.d = true;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = bm.p;
+        this.l = 1.5f;
+        this.m = 1.15f;
+        this.n = true;
+        this.o = false;
+        this.p = new float[9];
+        this.q = new float[9];
+        Matrix matrix2 = new Matrix();
+        this.r = matrix2;
+        this.y = (float) (Math.random() * 2.0d);
+        this.A = new int[1];
+        this.B = new int[2];
+        this.D = true;
+        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+        matrix.mapPoints(fArr);
+        this.i = fArr[0];
+        this.j = fArr[1];
+        this.t = (int) b4f.a(fArr[2], fArr[3], fArr[6], fArr[7]);
+        this.u = (int) b4f.a(fArr[4], fArr[5], fArr[6], fArr[7]);
+        this.o = true;
+        matrix2.set(matrix);
+        c();
+        this.e = runnable;
+        this.f = runnable2;
+        this.l = 4.0f;
+        this.c = -0.1f;
+        this.C = bitmap;
+    }
+
+    public bxb(defpackage.cxb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bxb.<init>(cxb, android.view.View, float, java.lang.Runnable):void");
     }
 }

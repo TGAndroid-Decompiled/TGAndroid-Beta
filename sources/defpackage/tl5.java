@@ -1,51 +1,252 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
-public final class tl5 extends View implements xn4 {
-    public final ho a;
+import android.view.ViewPropertyAnimator;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public class tl5 extends FrameLayout {
+    public int a;
+    public final byte b;
+    public final byte c;
+    public final TextView d;
+    public final jo e;
+    public final sva f;
+    public int h;
+    public final boolean n;
 
-    public tl5(Activity activity) {
-        super(activity);
-        ho hoVar = new ho(true, true, true);
-        this.a = hoVar;
-        hoVar.n(0.35f, 300L, r63.h);
-        hoVar.u(-1);
-        hoVar.w(am.M(14.0f));
-        hoVar.s(am.M(1.4f), am.M(0.4f), 1275068416);
-        hoVar.b = 1;
-        hoVar.setCallback(this);
-        hoVar.N = am.q.x;
+    public tl5(Context context, int i, int i2, int i3, int i4, boolean z, boolean z2, rxb rxbVar) {
+        super(context);
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        this.h = 40;
+        this.b = i2;
+        this.c = i4;
+        this.n = z2;
+        if (z2) {
+            jo joVar = new jo(getContext(), false, false, false);
+            this.e = joVar;
+            joVar.setTextSize(bm.M(14.0f));
+            joVar.setTypeface(bm.o());
+            if (fi6.a0) {
+                i8 = 5;
+            } else {
+                i8 = 3;
+            }
+            joVar.setGravity(i8 | 16);
+            xyb.U(joVar, i, rxbVar);
+            joVar.setTag(Integer.valueOf(i));
+            joVar.getDrawable().r(true, false);
+            float f = this.h - i3;
+            if (fi6.a0) {
+                i9 = 5;
+            } else {
+                i9 = 3;
+            }
+            int i10 = i9 | 48;
+            float f2 = i2;
+            addView(joVar, x2f.d(-1, f, i10, f2, i3, f2, z ? 0.0f : i4));
+        } else {
+            TextView textView = new TextView(getContext());
+            this.d = textView;
+            zu2.r(textView, 1, 14.0f);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            if (fi6.a0) {
+                i5 = 5;
+            } else {
+                i5 = 3;
+            }
+            textView.setGravity(i5 | 16);
+            textView.setMinHeight(bm.M(this.h - i3));
+            xyb.X(textView, i, rxbVar);
+            textView.setTag(Integer.valueOf(i));
+            if (fi6.a0) {
+                i6 = 5;
+            } else {
+                i6 = 3;
+            }
+            int i11 = i6 | 48;
+            float f3 = i2;
+            addView(textView, x2f.d(-1, -1.0f, i11, f3, i3, f3, z ? 0.0f : i4));
+        }
+        if (z) {
+            sva svaVar = new sva(getContext());
+            this.f = svaVar;
+            svaVar.setTextSize(13);
+            if (fi6.a0) {
+                i7 = 3;
+            } else {
+                i7 = 5;
+            }
+            svaVar.setGravity(i7 | 48);
+            float f4 = i2;
+            addView(svaVar, x2f.d(-1, -1.0f, (fi6.a0 ? 3 : 5) | 48, f4, 21.0f, f4, i4));
+        }
+        WeakHashMap weakHashMap = jrc.a;
+        new xqc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        float f = 0.5f;
+        TextView textView = this.d;
+        if (arrayList != null) {
+            if (z) {
+                f = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, View.ALPHA, f));
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        textView.setAlpha(f);
+    }
+
+    public final void b(boolean z) {
+        float f;
+        super.setEnabled(z);
+        ViewPropertyAnimator animate = this.d.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        animate.alpha(f).start();
+    }
+
+    public final void c(CharSequence charSequence, boolean z) {
+        boolean z2 = fi6.a0;
+        int i = 3;
+        if (this.n) {
+            if (z2) {
+                i = 5;
+            }
+            jo joVar = this.e;
+            joVar.setGravity(i | 16);
+            joVar.c(charSequence, z, true);
+            return;
+        }
+        if (z2) {
+            i = 5;
+        }
+        TextView textView = this.d;
+        textView.setGravity(i | 16);
+        textView.setText(charSequence);
+    }
+
+    public float getAnimatedWidth() {
+        return this.e.getDrawable().c();
+    }
+
+    public TextView getTextView() {
+        return this.d;
+    }
+
+    public sva getTextView2() {
+        return this.f;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        ho hoVar = this.a;
-        hoVar.setBounds(0, 0, width, height);
-        hoVar.draw(canvas);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (Build.VERSION.SDK_INT >= 28) {
+            accessibilityNodeInfo.setHeading(true);
+        } else {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+            if (collectionItemInfo != null) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), collectionItemInfo.getRowSpan(), collectionItemInfo.getColumnIndex(), collectionItemInfo.getColumnSpan(), true));
+            }
+        }
+        accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.N = getMeasuredWidth();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
     }
 
-    @Override
-    public void setInvert(float f) {
-        this.a.u(vo2.f(f, -1, -16777216));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public void setBottomMargin(int i) {
+        float f = i;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = bm.M(f);
+        sva svaVar = this.f;
+        if (svaVar != null) {
+            ((FrameLayout.LayoutParams) svaVar.getLayoutParams()).bottomMargin = bm.M(f);
         }
-        return true;
+    }
+
+    public void setHeight(int i) {
+        this.h = i;
+        int M = bm.M(i);
+        TextView textView = this.d;
+        int i2 = M - ((FrameLayout.LayoutParams) textView.getLayoutParams()).topMargin;
+        if (textView.getMinHeight() != i2) {
+            textView.setMinHeight(i2);
+            requestLayout();
+        }
+    }
+
+    public void setOnWidthUpdateListener(Runnable runnable) {
+        this.e.setOnWidthUpdatedListener(runnable);
+    }
+
+    public void setText(CharSequence charSequence) {
+        c(charSequence, false);
+    }
+
+    public void setText2(CharSequence charSequence) {
+        sva svaVar = this.f;
+        if (svaVar == null) {
+            return;
+        }
+        svaVar.l(charSequence, false);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.d;
+        if (textView != null) {
+            textView.setTextColor(i);
+        }
+        jo joVar = this.e;
+        if (joVar != null) {
+            joVar.setTextColor(i);
+        }
+    }
+
+    public void setTextSize(float f) {
+        if (this.n) {
+            this.e.setTextSize(bm.M(f));
+            return;
+        }
+        this.d.setTextSize(1, f);
+    }
+
+    public void setTopMargin(int i) {
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = bm.M(i);
+        setHeight(this.h);
+    }
+
+    public tl5(Context context, rxb rxbVar) {
+        this(context, vxb.F6, 20, 7, false, rxbVar);
+    }
+
+    public tl5(Context context, int i) {
+        this(context, vxb.F6, i, 7, false, null);
+    }
+
+    public tl5(Context context, int i, int i2, int i3, boolean z, rxb rxbVar) {
+        this(context, i, i2, i3, 0, z, false, rxbVar);
+    }
+
+    public tl5(Context context) {
+        this(context, vxb.F6, 20, 7, false, null);
     }
 }

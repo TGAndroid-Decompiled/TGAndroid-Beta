@@ -1,30 +1,13 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class oy6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-
-    static {
-        String str = nkc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+import android.media.MediaDescription;
+import android.net.Uri;
+public abstract class oy6 {
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
     }
 
-    public static oy6 a(Bundle bundle) {
-        Bundle o = nkc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        ?? obj = new Object();
-        new Bundle(o);
-        return obj;
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

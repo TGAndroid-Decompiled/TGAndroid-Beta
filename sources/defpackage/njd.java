@@ -1,100 +1,169 @@
 package defpackage;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class njd extends erd {
-    public final byte r;
-    public final ph9 s;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class njd extends red implements List, RandomAccess, j$.util.List {
+    public static final kjd n = new kjd(pjd.w, 0);
 
-    public njd(ph9 ph9Var) {
-        super(ph9Var, true);
-        this.r = (byte) 4;
-        this.s = ph9Var;
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        ph9 ph9Var = this.s;
-        switch (b) {
-            case 0:
-                qmd qmdVar = ph9Var.c;
-                xmd o = o();
-                qmdVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = qmdVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put("type", "GET_STATUS");
-                    p57 p57Var = qmdVar.f;
-                    if (p57Var != null) {
-                        jSONObject.put("mediaSessionId", p57Var.b);
-                    }
-                } catch (JSONException unused) {
-                }
-                qmdVar.n(l, jSONObject.toString());
-                qmdVar.p.a(l, o);
-                return;
-            case 1:
-                ph9Var.c.a(o(), -1, null);
-                return;
-            case 2:
-                ph9Var.c.a(o(), 1, null);
-                return;
-            case 3:
-                ph9Var.c.a(o(), 0, 2);
-                return;
-            case 4:
-                qmd qmdVar2 = ph9Var.c;
-                xmd o2 = o();
-                qmdVar2.getClass();
-                JSONObject jSONObject2 = new JSONObject();
-                long l2 = qmdVar2.l();
-                try {
-                    jSONObject2.put("requestId", l2);
-                    jSONObject2.put("type", "QUEUE_GET_ITEM_IDS");
-                    jSONObject2.put("mediaSessionId", qmdVar2.p());
-                } catch (JSONException unused2) {
-                }
-                qmdVar2.n(l2, jSONObject2.toString());
-                qmdVar2.r.a(l2, o2);
-                return;
-            case 5:
-                qmd qmdVar3 = ph9Var.c;
-                xmd o3 = o();
-                qmdVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = qmdVar3.l();
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put("type", "PAUSE");
-                    jSONObject3.put("mediaSessionId", qmdVar3.p());
-                } catch (JSONException unused3) {
-                }
-                qmdVar3.n(l3, jSONObject3.toString());
-                qmdVar3.k.a(l3, o3);
-                return;
-            default:
-                qmd qmdVar4 = ph9Var.c;
-                xmd o4 = o();
-                qmdVar4.getClass();
-                JSONObject jSONObject4 = new JSONObject();
-                long l4 = qmdVar4.l();
-                try {
-                    jSONObject4.put("requestId", l4);
-                    jSONObject4.put("type", "PLAY");
-                    jSONObject4.put("mediaSessionId", qmdVar4.p());
-                } catch (JSONException unused4) {
-                }
-                qmdVar4.n(l4, jSONObject4.toString());
-                qmdVar4.l.a(l4, o4);
-                return;
-        }
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public njd(ph9 ph9Var, byte b) {
-        super(ph9Var, false);
-        this.r = b;
-        this.s = ph9Var;
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            Object obj2 = get(i);
+                            Object obj3 = list.get(i);
+                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+                            }
+                        }
+                        return true;
+                    }
+                    kjd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public int l(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public njd subList(int i, int i2) {
+        tef.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return pjd.w;
+        }
+        return new mjd(this, i, i3);
+    }
+
+    @Override
+    public final kjd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new kjd(this, i);
+        }
+        tu3.g(tef.c(i, size, "index"));
+        return null;
     }
 }

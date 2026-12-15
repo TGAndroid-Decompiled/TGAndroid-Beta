@@ -1,54 +1,49 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.BackupAgent;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 public final class yd7 implements Runnable {
     public final byte a;
-    public final TLObject b;
+    public final ij7 b;
+    public final j74 c;
+    public final ConcurrentHashMap d;
+    public final ConcurrentHashMap e;
 
-    public yd7(TLObject tLObject, byte b) {
+    public yd7(ij7 ij7Var, j74 j74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
         this.a = b;
-        this.b = tLObject;
+        this.b = ij7Var;
+        this.c = j74Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLObject tLObject = this.b;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        j74 j74Var = this.c;
+        ij7 ij7Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
-                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
-                    if (tL_auth_loggedOut.future_auth_token != null) {
-                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
-                        int i = sharedPreferences.getInt("count", 0);
-                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
-                        tL_auth_loggedOut.serializeToStream(serializedData);
-                        sharedPreferences.edit().putString(gp9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
-                        BackupAgent.a();
-                        return;
-                    }
-                    return;
-                }
+                j74Var.b(ij7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                bm.f3(new if7(ij7Var, j74Var, (byte) 0));
+                return;
+            case 1:
+                j74Var.b(ij7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                bm.f3(new if7(ij7Var, j74Var, (byte) 2));
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
-                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
-                    String str = tL_help_passportConfig.countries_langs.data;
-                    int i2 = tL_help_passportConfig.hash;
-                    uma.f0 = null;
-                    uma.e0 = str;
-                    uma.g0 = i2;
-                    uma.x();
-                    uma.n();
+                ij7 ij7Var2 = this.b;
+                wl7 messagesStorage = ij7Var2.getMessagesStorage();
+                j74 j74Var2 = this.c;
+                ArrayList arrayList = j74Var2.a;
+                yd7 yd7Var = new yd7(ij7Var2, j74Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new fy6(messagesStorage, arrayList, yd7Var, (byte) 3));
                     return;
                 }
-                uma.n();
                 return;
         }
     }

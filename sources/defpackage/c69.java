@@ -1,56 +1,73 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class c69 extends c4 {
-    public static final Parcelable.Creator<c69> CREATOR = new bnd((byte) 2);
-    public final doe a;
-    public final String b;
-    public final String c;
-    public final String d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class c69 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final d69 b;
 
-    public c69(String str, byte[] bArr, String str2, String str3) {
-        f5f.h(bArr);
-        this.a = doe.o(bArr.length, bArr);
-        f5f.h(str);
-        this.b = str;
-        this.c = str2;
-        f5f.h(str3);
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof c69) {
-            c69 c69Var = (c69) obj;
-            if (d4f.a(this.a, c69Var.a) && d4f.a(this.b, c69Var.b) && d4f.a(this.c, c69Var.c) && d4f.a(this.d, c69Var.d)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
-    }
-
-    public final String toString() {
-        StringBuilder p = zr8.p("PublicKeyCredentialUserEntity{\n id=", q1e.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return j10.k(p, this.d, "'}");
+    public c69(d69 d69Var, byte b) {
+        this.a = b;
+        this.b = d69Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.c(parcel, 2, this.a.p());
-        i7f.l(parcel, 3, this.b);
-        i7f.l(parcel, 4, this.c);
-        i7f.l(parcel, 5, this.d);
-        i7f.s(parcel, r);
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        d69 d69Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = d69Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    d69Var.s = null;
+                    d69Var.getClass();
+                    return;
+                }
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = d69Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    d69Var.s = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d69 d69Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = d69Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    d69Var.h = null;
+                }
+                ov7.e().k(102, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = d69Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    d69Var.s = null;
+                    if (d69Var.x) {
+                        d69Var.setLayerType(0, null);
+                    }
+                }
+                ov7.e().k(102, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = d69Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    d69Var.s = null;
+                    bm.f3(new f49(this, (byte) 2));
+                }
+                ov7.e().k(102, 512);
+                return;
+        }
     }
 }

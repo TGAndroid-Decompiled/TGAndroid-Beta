@@ -1,64 +1,322 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
-public final class cgc extends ReplacementSpan {
-    public final a04 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class cgc extends zf9 {
+    public final Context c;
+    public boolean r;
+    public boolean s;
+    public int x;
+    public final dgc y;
+    public final SparseArray d = new SparseArray();
+    public final ArrayList e = new ArrayList();
+    public final SparseArray f = new SparseArray();
+    public final HashMap h = new HashMap();
+    public final ArrayList n = new ArrayList();
+    public int w = 5;
 
-    public cgc(a04 a04Var) {
-        i5f.a(a04Var, "metadata cannot be null");
-        this.b = a04Var;
+    public cgc(dgc dgcVar, Context context) {
+        this.y = dgcVar;
+        this.c = context;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        rz3.a().getClass();
-        a04 a04Var = this.b;
-        k7d k7dVar = a04Var.b;
-        Typeface typeface = paint.getTypeface();
-        paint.setTypeface((Typeface) k7dVar.d);
-        int i6 = a04Var.a << 1;
-        canvas.drawText((char[]) k7dVar.b, i6, 2, f, i4, paint);
-        paint.setTypeface(typeface);
+    public final boolean D(bh9 bh9Var) {
+        if (bh9Var.f == 5) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void E(int r19, android.view.View r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cgc.E(int, android.view.View, boolean):void");
+    }
+
+    public final void F(org.telegram.tgnet.TLRPC.StickerSetCovered r9, android.widget.FrameLayout r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cgc.F(org.telegram.tgnet.TLRPC$StickerSetCovered, android.widget.FrameLayout):void");
+    }
+
+    public final void G() {
+        int i;
+        int i2;
+        dgc dgcVar = this.y;
+        int measuredWidth = dgcVar.getMeasuredWidth();
+        int i3 = 0;
+        if (measuredWidth != 0) {
+            int max = Math.max(5, measuredWidth / bm.M(72.0f));
+            this.w = max;
+            ufc ufcVar = dgcVar.r;
+            if (ufcVar.J != max) {
+                ufcVar.x1(max);
+                dgcVar.K = false;
+            }
+        }
+        if (dgcVar.K) {
+            return;
+        }
+        SparseArray sparseArray = this.d;
+        sparseArray.clear();
+        SparseArray sparseArray2 = this.f;
+        sparseArray2.clear();
+        HashMap hashMap = this.h;
+        hashMap.clear();
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        this.x = 0;
+        my6 d0 = my6.d0(dgcVar.a);
+        ArrayList arrayList2 = new ArrayList(d0.t0[0]);
+        int size = arrayList2.size();
+        arrayList2.addAll(this.n);
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            int i6 = 1;
+            if (i4 >= arrayList2.size()) {
+                break;
+            }
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList2.get(i4);
+            if (!stickerSetCovered.covers.isEmpty() || stickerSetCovered.cover != null) {
+                if (i4 == size) {
+                    int i7 = this.x;
+                    this.x = i7 + 1;
+                    sparseArray.put(i7, -1);
+                }
+                arrayList.add(stickerSetCovered);
+                sparseArray2.put(this.x, stickerSetCovered);
+                hashMap.put(stickerSetCovered, Integer.valueOf(this.x));
+                int i8 = this.x;
+                this.x = i8 + 1;
+                int i9 = i5 + 1;
+                sparseArray.put(i8, Integer.valueOf(i5));
+                if (!stickerSetCovered.covers.isEmpty()) {
+                    i6 = (int) Math.ceil(stickerSetCovered.covers.size() / this.w);
+                    for (int i10 = i3; i10 < stickerSetCovered.covers.size(); i10++) {
+                        sparseArray.put(this.x + i10, stickerSetCovered.covers.get(i10));
+                    }
+                } else {
+                    sparseArray.put(this.x, stickerSetCovered.cover);
+                }
+                int i11 = 0;
+                while (true) {
+                    i = this.w * i6;
+                    i2 = this.x;
+                    if (i11 >= i) {
+                        break;
+                    }
+                    sparseArray2.put(i2 + i11, stickerSetCovered);
+                    i11++;
+                }
+                this.x = i + i2;
+                i5 = i9;
+            }
+            i4++;
+            i3 = 0;
+        }
+        if (this.x != 0) {
+            dgcVar.K = true;
+            dgcVar.L = d0.Z();
+        }
+        f();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        short s;
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        a04 a04Var = this.b;
-        nl7 b = a04Var.b();
-        int a = b.a(14);
-        short s2 = 0;
-        if (a != 0) {
-            s = b.b.getShort(a + b.a);
+    public final int b() {
+        return this.x + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == this.x) {
+            return 3;
+        }
+        Object obj = this.d.get(i);
+        if (obj != null) {
+            if (obj instanceof TLRPC.Document) {
+                return 0;
+            }
+            if (obj.equals(-1)) {
+                return 4;
+            }
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        int i2 = bh9Var.f;
+        View view = bh9Var.a;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return;
+                        }
+                    } else {
+                        ((sb5) view).setText(fi6.M0(2131747406, null));
+                        return;
+                    }
+                }
+                E(i, view, false);
+                return;
+            }
+            ((r54) view).setHeight(bm.M(82.0f));
+            return;
+        }
+        ((rcb) view).d((TLRPC.Document) this.d.get(i), null, this.f.get(i), null, false, false);
+    }
+
+    @Override
+    public final void w(bh9 bh9Var, int i, List list) {
+        if (list.contains(0)) {
+            int i2 = bh9Var.f;
+            if (i2 != 2 && i2 != 5) {
+                return;
+            }
+            E(i, bh9Var.a, true);
+            return;
+        }
+        t(bh9Var, i);
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        yb4 yb4Var;
+        dgc dgcVar = this.y;
+        rxb rxbVar = dgcVar.Q;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 5) {
+                                yb4Var = null;
+                            } else {
+                                yb4 yb4Var2 = new yb4(context, rxbVar);
+                                yb4Var2.setAddOnClickListener(new View.OnClickListener(this) {
+                                    public final cgc b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void onClick(View view) {
+                                        byte b = r2;
+                                        cgc cgcVar = this.b;
+                                        switch (b) {
+                                            case 0:
+                                                cc4 cc4Var = (cc4) view.getParent();
+                                                TLRPC.StickerSetCovered stickerSet = cc4Var.getStickerSet();
+                                                dgc dgcVar2 = cgcVar.y;
+                                                LongSparseArray longSparseArray = dgcVar2.d;
+                                                LongSparseArray longSparseArray2 = dgcVar2.e;
+                                                if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
+                                                    if (cc4Var.r) {
+                                                        longSparseArray2.put(stickerSet.set.id, stickerSet);
+                                                        dgcVar2.b.h(stickerSet);
+                                                        return;
+                                                    }
+                                                    cgcVar.F(stickerSet, cc4Var);
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                yb4 yb4Var3 = (yb4) view.getParent();
+                                                TLRPC.StickerSetCovered stickerSet2 = yb4Var3.getStickerSet();
+                                                dgc dgcVar3 = cgcVar.y;
+                                                LongSparseArray longSparseArray3 = dgcVar3.d;
+                                                LongSparseArray longSparseArray4 = dgcVar3.e;
+                                                if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
+                                                    if (yb4Var3.w) {
+                                                        longSparseArray4.put(stickerSet2.set.id, stickerSet2);
+                                                        dgcVar3.b.h(stickerSet2);
+                                                        return;
+                                                    }
+                                                    cgcVar.F(stickerSet2, yb4Var3);
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                });
+                                yb4Var2.getImageView().setLayerNum(3);
+                                yb4Var = yb4Var2;
+                            }
+                        } else {
+                            yb4Var = new sb5(context, rxbVar);
+                        }
+                    } else {
+                        yb4Var = new View(context);
+                    }
+                } else {
+                    cc4 cc4Var = new cc4(17, dgcVar.Q, this.c, true, true);
+                    cc4Var.setAddOnClickListener(new View.OnClickListener(this) {
+                        public final cgc b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            cgc cgcVar = this.b;
+                            switch (b) {
+                                case 0:
+                                    cc4 cc4Var2 = (cc4) view.getParent();
+                                    TLRPC.StickerSetCovered stickerSet = cc4Var2.getStickerSet();
+                                    dgc dgcVar2 = cgcVar.y;
+                                    LongSparseArray longSparseArray = dgcVar2.d;
+                                    LongSparseArray longSparseArray2 = dgcVar2.e;
+                                    if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
+                                        if (cc4Var2.r) {
+                                            longSparseArray2.put(stickerSet.set.id, stickerSet);
+                                            dgcVar2.b.h(stickerSet);
+                                            return;
+                                        }
+                                        cgcVar.F(stickerSet, cc4Var2);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    yb4 yb4Var3 = (yb4) view.getParent();
+                                    TLRPC.StickerSetCovered stickerSet2 = yb4Var3.getStickerSet();
+                                    dgc dgcVar3 = cgcVar.y;
+                                    LongSparseArray longSparseArray3 = dgcVar3.d;
+                                    LongSparseArray longSparseArray4 = dgcVar3.e;
+                                    if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
+                                        if (yb4Var3.w) {
+                                            longSparseArray4.put(stickerSet2.set.id, stickerSet2);
+                                            dgcVar3.b.h(stickerSet2);
+                                            return;
+                                        }
+                                        cgcVar.F(stickerSet2, yb4Var3);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    yb4Var = cc4Var;
+                }
+            } else {
+                yb4Var = new r54(context);
+            }
         } else {
-            s = 0;
+            d54 d54Var = new d54(context, false, rxbVar, (byte) 3);
+            d54Var.getImageView().m0(3);
+            yb4Var = d54Var;
         }
-        this.c = abs / s;
-        nl7 b2 = a04Var.b();
-        int a2 = b2.a(14);
-        if (a2 != 0) {
-            b2.b.getShort(a2 + b2.a);
-        }
-        nl7 b3 = a04Var.b();
-        int a3 = b3.a(12);
-        if (a3 != 0) {
-            s2 = b3.b.getShort(a3 + b3.a);
-        }
-        short s3 = (short) (s2 * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-        }
-        return s3;
+        return new bh9(yb4Var);
     }
 }

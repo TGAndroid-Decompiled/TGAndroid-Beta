@@ -1,169 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
+import android.text.TextUtils;
 public final class fv3 {
-    public static Boolean d = null;
-    public static String e = null;
-    public static boolean f = false;
-    public static int g = -1;
-    public static Boolean h;
-    public static alf l;
-    public static ymf m;
-    public final Context a;
-    public static final ThreadLocal i = new ThreadLocal();
-    public static final cb4 j = new cb4((byte) 4);
-    public static final fid k = new Object();
-    public static final imd b = new Object();
-    public static final dpd c = new dpd((byte) 3);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public fv3(Context context) {
-        this.a = context;
+    public fv3(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    public static int a(Context context, String str) {
-        try {
-            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
-            StringBuilder sb = new StringBuilder(str.length() + 61);
-            sb.append("com.google.android.gms.dynamite.descriptors.");
-            sb.append(str);
-            sb.append(".ModuleDescriptor");
-            Class<?> loadClass = classLoader.loadClass(sb.toString());
-            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
-            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (!d4f.a(declaredField.get(null), str)) {
-                String valueOf = String.valueOf(declaredField.get(null));
-                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
-                sb2.append("Module descriptor id '");
-                sb2.append(valueOf);
-                sb2.append("' didn't match expected id '");
-                sb2.append(str);
-                sb2.append("'");
-                Log.e("DynamiteModule", sb2.toString());
-                return 0;
-            }
-            return declaredField2.getInt(null);
-        } catch (ClassNotFoundException unused) {
-            StringBuilder sb3 = new StringBuilder(str.length() + 45);
-            sb3.append("Local module descriptor class for ");
-            sb3.append(str);
-            sb3.append(" not found.");
-            Log.w("DynamiteModule", sb3.toString());
-            return 0;
-        } catch (Exception e2) {
-            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
-            return 0;
-        }
-    }
-
-    public static defpackage.fv3 c(android.content.Context r29, defpackage.ev3 r30, java.lang.String r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv3.c(android.content.Context, ev3, java.lang.String):fv3");
-    }
-
-    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv3.d(android.content.Context, java.lang.String, boolean):int");
-    }
-
-    public static boolean e(Context context) {
-        int i2;
-        ApplicationInfo applicationInfo;
-        Boolean bool = Boolean.TRUE;
-        if (bool.equals(null) || bool.equals(h)) {
-            return true;
-        }
-        boolean z = false;
-        if (h == null) {
-            PackageManager packageManager = context.getPackageManager();
-            if (Build.VERSION.SDK_INT >= 29) {
-                i2 = 268435456;
-            } else {
-                i2 = 0;
-            }
-            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
-            if (m55.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
-                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
-                f = true;
-            }
-        }
-        if (!z) {
-            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
-        }
-        return z;
-    }
-
-    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv3.f(android.content.Context, java.lang.String, boolean, boolean):int");
-    }
-
-    public static void g(ClassLoader classLoader) {
-        try {
-            ymf ymfVar = null;
-            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
-            if (iBinder != null) {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                if (queryLocalInterface instanceof ymf) {
-                    ymfVar = (ymf) queryLocalInterface;
-                } else {
-                    ymfVar = new tcd(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
-                }
-            }
-            m = ymfVar;
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
-            throw new Exception("Failed to instantiate dynamite loader", e2);
-        }
-    }
-
-    public static alf h(Context context) {
-        alf alfVar;
-        synchronized (fv3.class) {
-            alf alfVar2 = l;
-            if (alfVar2 != null) {
-                return alfVar2;
-            }
-            try {
-                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
-                if (iBinder == null) {
-                    alfVar = 0;
-                } else {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    if (queryLocalInterface instanceof alf) {
-                        alfVar = (alf) queryLocalInterface;
-                    } else {
-                        alfVar = new tcd(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+    public static fv3 a(String str) {
+        char c;
+        a7f.f(str.startsWith("Format:"));
+        String[] split = TextUtils.split(str.substring(7), ",");
+        int i = -1;
+        int i2 = -1;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        for (int i6 = 0; i6 < split.length; i6++) {
+            String c2 = f2e.c(split[i6].trim());
+            c2.getClass();
+            switch (c2.hashCode()) {
+                case 100571:
+                    if (c2.equals("end")) {
+                        c = 0;
+                        break;
                     }
-                }
-                if (alfVar != 0) {
-                    l = alfVar;
-                    return alfVar;
-                }
-            } catch (Exception e2) {
-                String message = e2.getMessage();
-                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
-                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
-                sb.append(message);
-                Log.e("DynamiteModule", sb.toString());
+                    c = 65535;
+                    break;
+                case 3556653:
+                    if (c2.equals("text")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 102749521:
+                    if (c2.equals("layer")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109757538:
+                    if (c2.equals("start")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109780401:
+                    if (c2.equals("style")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
             }
-            return null;
+            switch (c) {
+                case 0:
+                    i3 = i6;
+                    break;
+                case 1:
+                    i5 = i6;
+                    break;
+                case 2:
+                    i = i6;
+                    break;
+                case 3:
+                    i2 = i6;
+                    break;
+                case 4:
+                    i4 = i6;
+                    break;
+            }
         }
-    }
-
-    public final IBinder b(String str) {
-        try {
-            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
-            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
+        if (i2 != -1 && i3 != -1 && i5 != -1) {
+            return new fv3(i, i2, i3, i4, i5, split.length);
         }
+        return null;
     }
 }

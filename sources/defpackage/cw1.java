@@ -1,8 +1,17 @@
 package defpackage;
-public final class cw1 {
-    public final fw1 a;
 
-    public cw1(fw1 fw1Var) {
-        this.a = fw1Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class cw1 extends AnimatorListenerAdapter {
+    public final un7 a;
+
+    public cw1(un7 un7Var) {
+        this.a = un7Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.u(1.0f);
     }
 }

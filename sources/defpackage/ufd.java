@@ -1,12 +1,19 @@
 package defpackage;
-public final class ufd {
-    public final mgd a;
-    public final int b;
-    public final k55 c;
 
-    public ufd(mgd mgdVar, int i, k55 k55Var) {
-        this.a = mgdVar;
-        this.b = i;
-        this.c = k55Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ufd extends afd {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            ffd.b(parcel);
+            b((Bundle) ffd.a(parcel));
+            return true;
+        }
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

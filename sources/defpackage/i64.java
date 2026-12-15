@@ -1,110 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public abstract class i64 extends FrameLayout {
-    public boolean a;
-    public final dd3 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+public abstract class i64 {
+    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
+    public static final Charset b = StandardCharsets.ISO_8859_1;
 
-    public i64(Context context, dd3 dd3Var) {
-        super(context);
-        this.b = dd3Var;
+    public static void a(java.lang.String r8, defpackage.cn7 r9, defpackage.al0 r10, java.nio.charset.Charset r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i64.a(java.lang.String, cn7, al0, java.nio.charset.Charset):void");
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof qb9)) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
+    public static defpackage.ccc b(java.lang.String r27, defpackage.o74 r28, java.util.AbstractMap r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i64.b(java.lang.String, o74, java.util.AbstractMap):ccc");
     }
 
-    @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view instanceof bub) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-            return;
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        p64 p64Var;
-        dd3 dd3Var = this.b;
-        switch (dd3Var.a) {
-            case 17:
-                p64Var = ((vj8) dd3Var.b).s0;
-                break;
-            default:
-                p64Var = ((fjb) dd3Var.b).j0;
-                break;
-        }
-        if (p64Var == null) {
+    public static boolean c(String str) {
+        byte[] bytes = str.getBytes(wmb.b);
+        int length = bytes.length;
+        if (length % 2 != 0) {
             return false;
         }
-        if (motionEvent.getPointerCount() == 1) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                this.c = false;
-                p64Var.n = false;
-                p64Var.r = false;
-                this.d = motionEvent.getX();
-                this.e = motionEvent.getY();
-                this.f = false;
-                return true;
-            }
-            if (!this.f && actionMasked == 2) {
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                if (this.c || e2f.a(x, y, this.d, this.e) > am.e) {
-                    this.c = true;
-                    p64Var.n = true;
-                    p64Var.e(x - this.d, y - this.e);
-                    this.d = x;
-                    this.e = y;
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                p64Var.n = false;
-                p64Var.r = true;
-                if (!this.c) {
-                    switch (dd3Var.a) {
-                        case 17:
-                            ((vj8) dd3Var.b).n0(null, true);
-                            break;
-                        default:
-                            fjb fjbVar = (fjb) dd3Var.b;
-                            fjbVar.x0(null, true);
-                            if (fjbVar.m0) {
-                                bkb bkbVar = fjbVar.e2;
-                                bkbVar.d1.f.l();
-                                bkbVar.l0(-1, false, true);
-                                fjbVar.m0 = false;
-                            }
-                            fjbVar.I0(false);
-                            break;
-                    }
-                }
-                invalidate();
+        for (int i = 0; i < length; i += 2) {
+            int i2 = bytes[i] & 255;
+            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
                 return false;
             }
-            return true;
         }
-        p64Var.n = false;
-        p64Var.r = true;
-        this.c = false;
-        this.f = true;
-        invalidate();
+        return true;
+    }
+
+    public static boolean d(int i, ync yncVar, o74 o74Var) {
+        int i2 = yncVar.d;
+        oj0 oj0Var = yncVar.c[o74Var.ordinal()];
+        byte b2 = oj0Var.a;
+        int i3 = 0;
+        for (xnc xncVar : (xnc[]) oj0Var.b) {
+            i3 += xncVar.a;
+        }
+        if (i2 - (i3 * b2) < (i + 7) / 8) {
+            return false;
+        }
         return true;
     }
 }

@@ -1,38 +1,17 @@
 package defpackage;
-public abstract class vze {
-    public static final int[] a;
-    public static final int[] b;
+public final class vze implements cz7 {
+    public static final vze a = new Object();
 
     static {
-        int[] iArr = new int[c3f.values().length];
-        b = iArr;
-        try {
-            iArr[c3f.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        try {
-            b[c3f.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            c3f c3fVar = c3f.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[zr8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        throw new ClassCastException();
     }
 }

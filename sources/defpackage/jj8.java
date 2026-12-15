@@ -1,50 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
+import android.graphics.Canvas;
 import org.telegram.ui.PhotoViewer;
-public final class jj8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final View b;
-    public final PhotoViewer c;
+public final class jj8 implements b55, sm0 {
+    public final gn0 a;
+    public final PhotoViewer b;
 
-    public jj8(PhotoViewer photoViewer, View view, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+    public jj8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new gn0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                am.g3(new m38(this, view, (byte) 26), 100L);
-                return;
-            default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                pk8 pk8Var = photoViewer.F2;
-                if (pk8Var != null) {
-                    pk8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    return;
-                }
-                return;
-        }
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override
+    public final rm0 b() {
+        rm0 rm0Var = new rm0(this, this, this);
+        this.b.a0.add(rm0Var);
+        return rm0Var;
+    }
+
+    @Override
+    public final void c(rm0 rm0Var) {
     }
 }

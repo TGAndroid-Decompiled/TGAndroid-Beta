@@ -1,51 +1,20 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class gm2 extends fm2 {
-    public SpannableStringBuilder c;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gm2 extends c4 {
+    public static final Parcelable.Creator<gm2> CREATOR = new dkd((byte) 1);
+    public final Intent a;
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
-        }
-        return super.getSpanEnd(obj);
+    public gm2(Intent intent) {
+        this.a = intent;
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
-        }
-        return super.nextSpanTransition(i, i2, cls);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 1, this.a, i);
+        c9f.s(parcel, r);
     }
 }

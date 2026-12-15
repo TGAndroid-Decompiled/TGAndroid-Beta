@@ -1,106 +1,67 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ct9 extends mm9 implements bwb, kub {
-    public final ewb n;
-    public final pn9 r;
-    public at9 s;
-    public final ArrayList w;
-    public boolean x;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class ct9 extends vs9 {
+    public final Paint Z;
 
-    public ct9(Context context, ewb ewbVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = ewbVar;
-        f(am.M(16.0f), am.M(1.0f), am.M(16.0f), am.M(8.0f));
-        pn9 pn9Var = new pn9(context, ewbVar);
-        this.r = pn9Var;
-        pn9Var.setPadding(am.M(2.0f), am.M(1.0f), am.M(2.0f), am.M(1.0f));
-        pn9Var.setAllowNewlines(false);
-        pn9Var.setInputType(147457);
-        pn9Var.setGravity(8388659);
-        pn9Var.setTextSize(1, Math.max(8, uma.R0 - 2));
-        pn9Var.setTypeface(am.q1("fonts/rmedium.ttf"));
-        pn9Var.setTextColorKey(jwb.Di);
-        pn9Var.setAccentHint(true);
-        pn9Var.setHint(jh6.M0(2131754005, null));
-        pn9Var.setListener(new q79(this, (byte) 7));
-        pn9Var.setDelegate(new hj9(this, (byte) 8));
-        addView(pn9Var, b1f.e(-1, -2, 51));
-        updateColors();
+    public ct9(zt9 zt9Var, Rect rect, int i) {
+        super(zt9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.Di));
+    public final int J() {
+        Rect rect = this.b;
+        return ms9.v(6.0f, rect.top, 1) + rect.bottom;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        lub lubVar;
-        at9 at9Var = this.s;
-        if (at9Var != null) {
-            lubVar = ((ip9) at9Var).a.getTextSelectionHelper();
+    public final int L() {
+        Rect rect = this.b;
+        return bm.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        int i2;
+        float f;
+        zt9 zt9Var = this.a;
+        if (zt9Var.D()) {
+            i = vxb.pl;
         } else {
-            lubVar = null;
+            i = vxb.ol;
         }
-        if (lubVar != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            j(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                vub vubVar = (vub) arrayList.get(i);
-                canvas.save();
-                canvas.translate(vubVar.getX(), vubVar.getY());
-                lubVar.Y(canvas, this, i);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        wl0 wl0Var;
-        at9 at9Var = this.s;
-        if (at9Var != null && (wl0Var = this.a) != null) {
-            long j = wl0Var.t;
-            TL_iv.RichText f = zt9.f(this.r.getText());
-            HashMap hashMap = ((ip9) at9Var).a.v3;
-            if (f != null && !(f instanceof TL_iv.textEmpty)) {
-                hashMap.put(Long.valueOf(j), f);
+        int u0 = vxb.u0(i, zt9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(u0);
+        float f2 = -zt9Var.S;
+        int i3 = zt9Var.C + zt9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        float f4 = 0.0f;
+        if (zt9Var.s) {
+            if (this.U) {
+                f = 1.0f;
             } else {
-                hashMap.remove(Long.valueOf(j));
+                f = 0.0f;
             }
+            if (this.T) {
+                f4 = 1.0f;
+            }
+            f4 = bm.U1(f, f4, zt9Var.t);
+        } else if (this.T) {
+            f4 = 1.0f;
         }
-    }
-
-    public wl0 getRow() {
-        return this.a;
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        pn9 pn9Var = this.r;
-        Layout layout = pn9Var.getLayout();
-        if (layout == null) {
-            return;
+        bt9 bt9Var = this.O;
+        if (bt9Var != null) {
+            i2 = bt9Var.b.bottom;
+        } else {
+            i2 = 0;
         }
-        arrayList.add(new zs9(layout, pn9Var.getPaddingLeft() + pn9Var.getLeft(), pn9Var.getPaddingTop() + pn9Var.getTop(), (byte) 0));
-    }
-
-    @Override
-    public final void updateColors() {
-        pn9 pn9Var = this.r;
-        pn9Var.updateColors();
-        int i = jwb.Di;
-        ewb ewbVar = this.n;
-        pn9Var.setTextColor(jwb.w0(i, ewbVar));
-        pn9Var.setHintTextColor(jwb.r1(0.5f, jwb.w0(i, ewbVar)));
+        float U1 = bm.U1((-1.0f) - i2, bm.M(6.0f), f4);
+        canvas.drawRect(f2, U1, f3, U1 + 1.0f, paint);
     }
 }

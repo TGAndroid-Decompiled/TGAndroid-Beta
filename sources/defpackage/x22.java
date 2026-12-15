@@ -1,6 +1,6 @@
 package defpackage;
 public final class x22 {
-    public int a;
+    public int a = 1;
     public int b;
     public int c;
     public int d;
@@ -67,5 +67,21 @@ public final class x22 {
             }
         }
         return true;
+    }
+
+    public final void b(int i, int i2, int i3, int i4) {
+        int max = Math.max(1, i3);
+        int max2 = Math.max(0, i4);
+        int max3 = Math.max(i2, max2);
+        int max4 = Math.max(0, i - (max3 << 1));
+        int i5 = (max - 1) * max2;
+        int max5 = Math.max(0, (max4 - i5) / max);
+        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
+        int i6 = max6 / 2;
+        this.a = max;
+        this.b = max2;
+        this.c = max5;
+        this.d = max3 + i6;
+        this.e = ((max6 - i6) + max3) - max2;
     }
 }

@@ -1,51 +1,142 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.view.GestureDetector;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
-public final class rba extends yaa {
-    public final ukb O;
-    public final xba P;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public class rba extends FrameLayout implements oxb {
+    public int a;
+    public final rxb b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final pe0 f;
+    public final Paint h;
 
-    public rba(xba xbaVar, ukb ukbVar, Context context) {
+    public rba(Context context, rxb rxbVar) {
         super(context);
-        this.P = xbaVar;
-        this.O = ukbVar;
-        this.x = -1;
-        this.F = new ArrayList();
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.J = new GestureDetector(new waa(this));
-        this.d = new Scroller(context, new OvershootInterpolator());
-        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, vo2.o(-16777216, 160)});
+        int i;
+        float f;
+        float f2;
+        this.h = new Paint(1);
+        this.b = rxbVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        zs8.w(textView, 1, 20.0f);
+        if (fi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        int i2 = vxb.d5;
+        xyb.X(textView, i2, rxbVar);
+        boolean z = fi6.a0;
+        if (z) {
+            f = 16.0f;
+        } else {
+            f = 53.0f;
+        }
+        if (z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, x2f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        pe0 pe0Var = new pe0(false);
+        this.f = pe0Var;
+        imageView.setImageDrawable(pe0Var);
+        int u0 = vxb.u0(i2, rxbVar);
+        this.a = u0;
+        pe0Var.a(u0);
+        pe0Var.b(vxb.u0(i2, rxbVar));
+        pe0Var.k = 220.0f;
+        addView(imageView, x2f.d(24, 24.0f, (fi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new mu8(this, (byte) 25));
     }
 
     @Override
-    public final void b(int i) {
-        qkb qkbVar;
-        xba xbaVar = this.P;
-        sba sbaVar = xbaVar.F;
-        if (!xbaVar.x) {
-            if (sbaVar.getCurrentItem() != i) {
-                try {
-                    sbaVar.x(i, false);
-                } catch (Throwable th) {
-                    lf4.g(th, true);
-                    sbaVar.getAdapter().g();
-                    sbaVar.x(i, false);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int u0 = vxb.u0(vxb.X6, this.b);
+        Paint paint = this.h;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, getHeight() - bm.h1(), getWidth(), getHeight(), paint);
+    }
+
+    public int getHeaderHeight() {
+        return bm.M(56.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), 1073741824));
+    }
+
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
+
+    public void setCloseImageVisible(boolean z) {
+        int i;
+        float f;
+        float f2;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.c.setVisibility(i);
+        boolean z2 = fi6.a0;
+        if (!z2 && z) {
+            f = 53.0f;
+        } else {
+            f = 22.0f;
+        }
+        if (z2 && z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        this.d.setLayoutParams(x2f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        pe0 pe0Var = this.f;
+        if (pe0Var != null) {
+            try {
+                int u0 = vxb.u0(vxb.d5, this.b);
+                if (u0 != this.a) {
+                    this.a = u0;
+                    pe0Var.a(u0);
+                    pe0Var.b(u0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
+                    }
                 }
-            }
-            ukb ukbVar = this.O;
-            if (ukbVar.O0 != null && (qkbVar = ukbVar.u0) != null) {
-                if (i < 10) {
-                    qkbVar.h(false);
-                } else if (i >= this.F.size() - 10) {
-                    ukbVar.u0.h(true);
-                }
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

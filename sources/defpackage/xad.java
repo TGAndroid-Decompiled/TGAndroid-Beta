@@ -1,55 +1,31 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class xad extends abd {
-    public final WindowInsets.Builder c;
+import android.graphics.Canvas;
+public abstract class xad {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public xad(kbd kbdVar) {
-        super(kbdVar);
-        WindowInsets.Builder h;
-        WindowInsets g = kbdVar.g();
-        if (g != null) {
-            h = em1.i(g);
-        } else {
-            h = em1.h();
-        }
-        this.c = h;
+    public xad(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override
-    public kbd b() {
-        a();
-        kbd h = kbd.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
     }
 
-    @Override
-    public void e(xv5 xv5Var) {
-        this.c.setMandatorySystemGestureInsets(xv5Var.d());
-    }
-
-    @Override
-    public void f(xv5 xv5Var) {
-        this.c.setStableInsets(xv5Var.d());
-    }
-
-    @Override
-    public void g(xv5 xv5Var) {
-        this.c.setSystemGestureInsets(xv5Var.d());
-    }
-
-    @Override
-    public void h(xv5 xv5Var) {
-        this.c.setSystemWindowInsets(xv5Var.d());
-    }
-
-    @Override
-    public void i(xv5 xv5Var) {
-        this.c.setTappableElementInsets(xv5Var.d());
-    }
-
-    public xad() {
-        this.c = em1.h();
+    public void f() {
     }
 }

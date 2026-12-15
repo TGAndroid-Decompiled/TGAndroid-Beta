@@ -1,48 +1,45 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class uba extends b28 {
-    public final ukb c;
-    public final Context d;
-    public final xba e;
+import java.util.ArrayList;
+public final class uba extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final vba c;
 
-    public uba(xba xbaVar, ukb ukbVar, Context context) {
-        this.e = xbaVar;
-        this.c = ukbVar;
-        this.d = context;
+    public uba(vba vbaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = vbaVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(mqc mqcVar, Object obj) {
-        mqcVar.removeView((View) obj);
-        this.e.H.remove(obj);
-    }
-
-    @Override
-    public final int b() {
-        return this.e.G.size();
-    }
-
-    @Override
-    public final Object e(mqc mqcVar, int i) {
-        xba xbaVar = this.e;
-        tba tbaVar = new tba(this, this.c, this.d, xbaVar.I, new ox9(this, (byte) 4));
-        tbaVar.setTag(Integer.valueOf(i));
-        tbaVar.setShadowDrawable(xbaVar.s);
-        tbaVar.setPadding(0, am.M(16.0f), 0, 0);
-        tbaVar.f(xbaVar.E, (wba) xbaVar.G.get(i));
-        tbaVar.setListBottomPadding(xbaVar.d);
-        mqcVar.addView(tbaVar);
-        xbaVar.H.add(tbaVar);
-        return tbaVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vba vbaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    vbaVar.removeView((View) arrayList.get(i));
+                }
+                vbaVar.getClass();
+                vbaVar.h.clear();
+                vbaVar.b = null;
+                vbaVar.c = false;
+                ((wba) vbaVar.n).b.setAllowDrawCursor(true);
+                return;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    vbaVar.removeView((View) arrayList.get(i2));
+                }
+                vbaVar.h.clear();
+                vbaVar.b = null;
+                vbaVar.c = false;
+                ((wba) vbaVar.n).b.setAllowDrawCursor(true);
+                return;
         }
-        return false;
     }
 }

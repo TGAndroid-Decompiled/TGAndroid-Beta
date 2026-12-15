@@ -17,7 +17,7 @@ public interface jh0 {
 
     void g(int i);
 
-    boolean i();
+    boolean h();
 
     m41 j();
 
@@ -25,9 +25,9 @@ public interface jh0 {
 
     void p();
 
-    boolean t();
+    boolean s();
 
-    boolean u(Dialog dialog);
+    boolean t(Dialog dialog);
 
     boolean x();
 }

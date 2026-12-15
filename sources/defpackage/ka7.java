@@ -1,112 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ka7 extends FrameLayout implements bwb {
-    public final ewb a;
-    public final ho b;
-    public final ho c;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+public abstract class ka7 {
+    public static final char[] a;
 
-    public ka7(Context context, ewb ewbVar) {
-        super(context);
-        this.a = ewbVar;
-        ho hoVar = new ho(true, true, true);
-        this.b = hoVar;
-        r63 r63Var = r63.h;
-        hoVar.n(0.3f, 430L, r63Var);
-        hoVar.x(am.o());
-        hoVar.u(jwb.w0(jwb.A8, ewbVar));
-        hoVar.w(am.M(18.0f));
-        hoVar.q(!jh6.a0);
-        hoVar.setCallback(this);
-        Point point = am.q;
-        hoVar.N = point.x;
-        ho hoVar2 = new ho(true, true, true);
-        this.c = hoVar2;
-        hoVar2.n(0.3f, 430L, r63Var);
-        hoVar2.u(jwb.w0(jwb.B8, ewbVar));
-        hoVar2.w(am.M(14.0f));
-        hoVar2.q(!jh6.a0);
-        hoVar2.setCallback(this);
-        hoVar2.N = point.x;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !jh6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.c.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.A8));
-        hashSet.add(Integer.valueOf(jwb.B8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !jh6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = am.M(29.0f);
-        int M2 = am.M(18.83f);
-        ho hoVar = this.c;
-        int paddingLeft = getPaddingLeft();
-        int M3 = r0 - am.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = am.M(32.0f) + r0;
-        ho hoVar2 = this.b;
-        hoVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        hoVar2.draw(canvas);
-        hoVar.setBounds(getPaddingLeft(), r0 - am.M(32.0f), getMeasuredWidth() - getPaddingRight(), am.M(32.0f) + r0);
-        hoVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(56.0f), 1073741824));
-        setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            ho hoVar = this.b;
-            ewb ewbVar = this.a;
-            if (hoVar != null) {
-                hoVar.u(jwb.w0(jwb.A8, ewbVar));
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
             }
-            ho hoVar2 = this.c;
-            if (hoVar2 != null) {
-                hoVar2.u(jwb.w0(jwb.B8, ewbVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+            sb.append(a, 0, i2);
+            i -= i2;
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                z61 z61Var = z61.c;
+                sb.append(xaf.a(new z61(((String) obj).getBytes(wx5.a))));
+                sb.append('\"');
+            } else if (obj instanceof z61) {
+                sb.append(": \"");
+                sb.append(xaf.a((z61) obj));
+                sb.append('\"');
+            } else if (obj instanceof xy4) {
+                sb.append(" {");
+                c((xy4) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
         }
-        return true;
+    }
+
+    public static void c(defpackage.xy4 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.c(xy4, java.lang.StringBuilder, int):void");
     }
 }

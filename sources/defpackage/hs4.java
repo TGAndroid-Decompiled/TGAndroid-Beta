@@ -1,76 +1,59 @@
 package defpackage;
+public final class hs4 {
+    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
+    public final o74 a;
+    public final byte b;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
-public final class hs4 extends l61 implements za4 {
-    public final on0 m0;
-    public final ewb n0;
-    public boolean o0;
-
-    public hs4(Context context, ewb ewbVar) {
-        super(ewbVar, context, true);
-        this.m0 = new on0(0, this, r63.h, 320L, true);
-        this.n0 = ewbVar;
-        f();
-        setOutlineProvider(gqc.b);
+    public hs4(int i) {
+        int i2 = (i >> 3) & 3;
+        if (i2 >= 0 && i2 < 4) {
+            this.a = o74.e[i2];
+            this.b = (byte) (i & 7);
+            return;
+        }
+        fd8.h();
+        throw null;
     }
 
-    public final int m(int i) {
-        ewb ewbVar = this.n0;
-        if (ewbVar != null) {
-            return ewbVar.j(i);
-        }
-        return jwb.x0(null, i, false);
-    }
-
-    @Override
-    public final void q(int i, float f, float f2, ab4 ab4Var) {
-        boolean o;
-        this.o0 = true;
-        ewb ewbVar = this.n0;
-        if (ewbVar != null) {
-            o = ewbVar.b();
-        } else {
-            o = jwb.I.o();
-        }
-        float f3 = this.m0.e;
-        setElevation((1.0f - f3) * am.M(1.0f));
-        setColor(vo2.f(f3, m(jwb.d6), m(jwb.Di)));
-        setTextColor(vo2.f(f3, m(jwb.q7), m(jwb.Hi)));
-        if (Build.VERSION.SDK_INT >= 28) {
-            if (o) {
-                setOutlineAmbientShadowColor(553648127);
-                setOutlineSpotShadowColor(553648127);
-                return;
-            }
-            setOutlineAmbientShadowColor(1610612736);
-            setOutlineSpotShadowColor(1610612736);
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        super.updateColors();
-        on0 on0Var = this.m0;
-        if (on0Var != null && this.o0) {
-            try {
-                float f = on0Var.e;
-                int f2 = vo2.f(f, m(jwb.d6), m(jwb.Di));
-                Drawable background = getBackground();
-                if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
-                    ((ShapeDrawable) background).getPaint().setColor(f2);
-                    background.invalidateSelf();
+    public static hs4 a(int i, int i2) {
+        int bitCount;
+        int i3 = Integer.MAX_VALUE;
+        int i4 = 0;
+        for (int i5 = 0; i5 < 32; i5++) {
+            int[] iArr = c[i5];
+            int i6 = iArr[0];
+            if (i6 != i && i6 != i2) {
+                int bitCount2 = Integer.bitCount(i ^ i6);
+                if (bitCount2 < i3) {
+                    i4 = iArr[1];
+                    i3 = bitCount2;
                 }
-                setTextColor(vo2.f(f, m(jwb.q7), m(jwb.Hi)));
-            } catch (Exception e) {
-                lf4.g(e, true);
+                if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
+                    i4 = iArr[1];
+                    i3 = bitCount;
+                }
+            } else {
+                return new hs4(iArr[1]);
             }
         }
+        if (i3 <= 3) {
+            return new hs4(i4);
+        }
+        return null;
     }
 
-    @Override
-    public final void I(float f, int i) {
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hs4)) {
+            return false;
+        }
+        hs4 hs4Var = (hs4) obj;
+        if (this.a != hs4Var.a || this.b != hs4Var.b) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a.ordinal() << 3) | this.b;
     }
 }

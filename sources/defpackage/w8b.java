@@ -1,79 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class w8b implements Runnable {
-    public final byte a;
-    public final cab b;
-    public final ArrayList c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class w8b extends wz0 implements kv7 {
+    public final FrameLayout O1;
+    public kjc P1;
+    public boolean Q1;
 
-    public w8b(cab cabVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = cabVar;
-        this.c = arrayList;
+    public w8b(Context context, rxb rxbVar) {
+        super(context, null, false, false, rxbVar);
+        ag9 ag9Var = this.j1;
+        int i = this.s0;
+        ag9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new dc9(this, (byte) 15));
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        int i2 = vxb.X5;
+        p0(i2);
+        I(i2);
+        this.k1.setTitle(fi6.M0(2131744711, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.O1 = frameLayout;
+        dd6 dd6Var = new dd6(context, rxbVar);
+        frameLayout.setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
+        dd6Var.setTextSize(1, 12.0f);
+        xyb.X(dd6Var, vxb.v6, rxbVar);
+        xyb.G(dd6Var, vxb.Rc, rxbVar);
+        dd6Var.setText(bm.Q2(fi6.M0(2131744527, null), -1, 0, new u8b(this, (byte) 1), null));
+        dd6Var.setGravity(17);
+        dd6Var.setMaxWidth(sm5.a(dd6Var.getText(), dd6Var.getPaint()));
+        frameLayout.addView(dd6Var, x2f.e(-2, -1, 17));
+        xyb.h(vxb.b5, rxbVar, frameLayout);
+        this.b.addView(new on4(getContext()), x2f.c(-1.0f, -1));
+        kjc kjcVar = this.P1;
+        if (kjcVar != null) {
+            kjcVar.O(false);
+        }
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        cab cabVar = this.b;
-        switch (b) {
-            case 0:
-                feb febVar = cabVar.D0;
-                febVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!febVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (!febVar.q(0, arrayList, z)) {
-                    cabVar.n0();
-                    cabVar.s0();
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList2 = cabVar.w0;
-                ArrayList arrayList3 = cabVar.v0;
-                cabVar.A0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        ca7 ca7Var = (ca7) arrayList.get(i3);
-                        int i4 = cabVar.t0.get(ca7Var.f1(), -1);
-                        if (i4 >= 0 && ((z9b) arrayList3.get(i4)).b() == ca7Var.f1()) {
-                            ((z9b) arrayList3.get(i4)).b = ca7Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            z9b z9bVar = (z9b) arrayList3.get(i);
-                            if (z9bVar.b == null) {
-                                cabVar.s0 = z9bVar.b();
-                            } else {
-                                arrayList2.add(z9bVar);
-                                i++;
-                            }
-                        }
-                    }
-                    cabVar.s0();
-                    cabVar.T.setItemAnimator(null);
-                    cabVar.C0.e();
-                    return;
-                }
-                return;
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, true, new cr8(this, (byte) 29), this.H0);
+        this.P1 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        ov7.f(this.a).n(this, ov7.y3);
+        ov7.f(this.a).n(this, ov7.B3);
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return fi6.M0(2131744711, null);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        kjc kjcVar;
+        if ((i == ov7.y3 || i == ov7.B3) && (kjcVar = this.P1) != null) {
+            kjcVar.O(true);
         }
+    }
+
+    @Override
+    public final void show() {
+        ws1 ws1Var;
+        long j = a7b.v(this.a, false).m().amount;
+        e Q = LaunchActivity.Q();
+        if (Q instanceof gw1) {
+            gw1 gw1Var = (gw1) Q;
+            if (gw1Var.U7() && (ws1Var = gw1Var.a0) != null) {
+                ws1Var.V();
+            }
+        }
+        super.show();
+        ov7.f(this.a).b(this, ov7.y3);
+        ov7.f(this.a).b(this, ov7.B3);
     }
 }

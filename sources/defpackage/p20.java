@@ -4,7 +4,7 @@ import android.graphics.PointF;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-public final class p20 implements av3 {
+public final class p20 implements ov3 {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class p20 implements av3 {
     }
 
     @Override
-    public final void a(zxa zxaVar, float f, float f2) {
+    public final void a(jza jzaVar, float f, float f2) {
         int i;
         byte b = this.a;
         Object obj = this.b;
@@ -29,163 +29,163 @@ public final class p20 implements av3 {
                 return;
             case 2:
                 if (Math.abs(f) > ((i31) obj).getWidth()) {
-                    zxaVar.d();
+                    jzaVar.d();
                     return;
                 }
                 return;
             case 3:
                 u52 u52Var = (u52) obj;
                 u52Var.y0 = f;
-                u52Var.A0();
+                u52Var.B0();
                 return;
             case 4:
-                so4 so4Var = (so4) obj;
+                gp4 gp4Var = (gp4) obj;
                 float f3 = f / 1000.0f;
-                f6a f6aVar = so4Var.a;
-                f6aVar.setPivotX(am.M(28.0f));
-                f6aVar.setPivotY(am.M(28.0f));
-                f6aVar.setScaleX(f3);
-                f6aVar.setScaleY(f3);
-                f6aVar.setAlpha(i2f.a(f3, 0.0f, 1.0f));
-                so4Var.invalidate();
+                j7a j7aVar = gp4Var.a;
+                j7aVar.setPivotX(bm.M(28.0f));
+                j7aVar.setPivotY(bm.M(28.0f));
+                j7aVar.setScaleX(f3);
+                j7aVar.setScaleY(f3);
+                j7aVar.setAlpha(c4f.a(f3, 0.0f, 1.0f));
+                gp4Var.invalidate();
                 return;
             case 5:
-                l46 l46Var = (l46) obj;
+                h56 h56Var = (h56) obj;
                 float f4 = f / 1000.0f;
-                l46Var.d1 = f4;
-                e38 e38Var = l46Var.V0;
-                e38Var.setAlpha(f4);
-                e38Var.invalidate();
-                l46Var.D0.invalidate();
-                l46Var.U0.getTypefaceCell().setAlpha(1.0f - l46Var.d1);
+                h56Var.e1 = f4;
+                h48 h48Var = h56Var.W0;
+                h48Var.setAlpha(f4);
+                h48Var.invalidate();
+                h56Var.E0.invalidate();
+                h56Var.V0.getTypefaceCell().setAlpha(1.0f - h56Var.e1);
                 return;
             case 6:
-                bn6 bn6Var = ((nn6) obj).c0;
-                if (bn6Var != null) {
-                    int i2 = bn6.G;
-                    View view = bn6Var.c;
-                    ViewGroup viewGroup = bn6Var.b;
-                    PointF pointF = bn6Var.E;
-                    frc.b(view, viewGroup, pointF);
-                    gt4 gt4Var = bn6Var.h;
-                    gt4Var.setTranslationX(pointF.x);
-                    gt4Var.setTranslationY(pointF.y);
-                    bn6Var.requestLayout();
+                xn6 xn6Var = ((io6) obj).c0;
+                if (xn6Var != null) {
+                    int i2 = xn6.G;
+                    View view = xn6Var.c;
+                    ViewGroup viewGroup = xn6Var.b;
+                    PointF pointF = xn6Var.E;
+                    ysc.b(view, viewGroup, pointF);
+                    tt4 tt4Var = xn6Var.h;
+                    tt4Var.setTranslationX(pointF.x);
+                    tt4Var.setTranslationY(pointF.y);
+                    xn6Var.requestLayout();
                     return;
                 }
                 return;
             case 7:
-                js7 js7Var = (js7) obj;
-                boolean z = js7Var.d;
-                float f5 = js7Var.b;
+                gt7 gt7Var = (gt7) obj;
+                boolean z = gt7Var.d;
+                float f5 = gt7Var.b;
                 if (!z ? f <= f5 : f >= f5) {
-                    js7Var.e = true;
-                    js7Var.c.d();
+                    gt7Var.e = true;
+                    gt7Var.c.d();
                     return;
                 }
-                js7Var.a = f;
-                js7Var.g.z1();
+                gt7Var.a = f;
+                gt7Var.g.y1();
                 return;
             case 8:
-                m48 m48Var = (m48) obj;
+                o58 o58Var = (o58) obj;
                 float f6 = f / 1000.0f;
-                m48Var.T0 = f6;
-                e38 e38Var2 = m48Var.M0;
-                e38Var2.setAlpha(f6);
-                e38Var2.invalidate();
-                m48Var.u0.invalidate();
-                m48Var.L0.getTypefaceCell().setAlpha(1.0f - m48Var.T0);
+                o58Var.U0 = f6;
+                h48 h48Var2 = o58Var.N0;
+                h48Var2.setAlpha(f6);
+                h48Var2.invalidate();
+                o58Var.v0.invalidate();
+                o58Var.M0.getTypefaceCell().setAlpha(1.0f - o58Var.U0);
                 return;
             case 9:
-                ((xm7) obj).z();
+                ((un7) obj).A();
                 return;
             case 10:
-                ia8 ia8Var = (ia8) obj;
+                kb8 kb8Var = (kb8) obj;
                 float f7 = f / 100.0f;
-                ia8Var.b = f7;
-                TextView textView = ia8Var.d.V;
+                kb8Var.b = f7;
+                TextView textView = kb8Var.d.V;
                 if (textView != null) {
                     textView.setAlpha((f7 * 0.2f) + 0.8f);
                 }
-                ia8Var.invalidate();
+                kb8Var.invalidate();
                 return;
             case 11:
-                ik8 ik8Var = (ik8) obj;
-                ik8Var.c0 = f;
-                ik8Var.e0 = f2;
-                ik8Var.G();
+                jl8 jl8Var = (jl8) obj;
+                jl8Var.c0 = f;
+                jl8Var.e0 = f2;
+                jl8Var.G();
                 return;
             case 12:
-                al8 al8Var = (al8) obj;
-                if (al8Var.e > al8Var.f) {
-                    i = am.M(48.0f);
+                am8 am8Var = (am8) obj;
+                if (am8Var.e > am8Var.f) {
+                    i = bm.M(48.0f);
                 } else {
                     i = 0;
                 }
-                boc bocVar = al8Var.s.q3;
-                int measuredHeight = al8Var.getMeasuredHeight();
-                bocVar.h = (int) (((al8Var.getMeasuredWidth() - am.M(16.0f)) - f) - i);
-                bocVar.i = measuredHeight;
-                View view2 = bocVar.v;
+                upc upcVar = am8Var.s.q3;
+                int measuredHeight = am8Var.getMeasuredHeight();
+                upcVar.h = (int) (((am8Var.getMeasuredWidth() - bm.M(16.0f)) - f) - i);
+                upcVar.i = measuredHeight;
+                View view2 = upcVar.v;
                 if (view2 != null) {
                     view2.invalidate();
                     return;
                 }
                 return;
             case 13:
-                sk3 sk3Var = (sk3) obj;
-                sk3Var.E = f / 1000.0f;
-                sk3Var.invalidate();
+                fl3 fl3Var = (fl3) obj;
+                fl3Var.E = f / 1000.0f;
+                fl3Var.invalidate();
                 return;
             case 14:
-                ((ty9) obj).k(f);
+                ((yz9) obj).k(f);
                 return;
             case 15:
-                t5a t5aVar = (t5a) obj;
-                boc bocVar2 = t5aVar.r.P;
-                int measuredHeight2 = t5aVar.getMeasuredHeight();
-                bocVar2.h = (int) (((t5aVar.getMeasuredWidth() - am.M(16.0f)) - f) - 0.0f);
-                bocVar2.i = measuredHeight2;
-                View view3 = bocVar2.v;
+                x6a x6aVar = (x6a) obj;
+                upc upcVar2 = x6aVar.r.P;
+                int measuredHeight2 = x6aVar.getMeasuredHeight();
+                upcVar2.h = (int) (((x6aVar.getMeasuredWidth() - bm.M(16.0f)) - f) - 0.0f);
+                upcVar2.i = measuredHeight2;
+                View view3 = upcVar2.v;
                 if (view3 != null) {
                     view3.invalidate();
                     return;
                 }
                 return;
             case 16:
-                jma jmaVar = (jma) obj;
+                tna tnaVar = (tna) obj;
                 float f8 = f / 1000.0f;
-                kua kuaVar = jmaVar.c;
-                kuaVar.setAlpha(f8);
-                a99 a99Var = jmaVar.b;
+                sva svaVar = tnaVar.c;
+                svaVar.setAlpha(f8);
+                ba9 ba9Var = tnaVar.b;
                 float f9 = 1.0f - f8;
-                a99Var.setAlpha(f9);
-                kuaVar.setTranslationX(f9 * (-am.M(10.0f)));
-                a99Var.setTranslationX(f8 * am.M(10.0f));
+                ba9Var.setAlpha(f9);
+                svaVar.setTranslationX(f9 * (-bm.M(10.0f)));
+                ba9Var.setTranslationX(f8 * bm.M(10.0f));
                 return;
             case 17:
-                pfb pfbVar = (pfb) obj;
-                pfbVar.d0 = f;
-                pfbVar.f0 = f2;
+                bhb bhbVar = (bhb) obj;
+                bhbVar.d0 = f;
+                bhbVar.f0 = f2;
                 return;
             case 18:
-                rac racVar = (rac) obj;
-                racVar.L = f;
-                racVar.c();
+                kcc kccVar = (kcc) obj;
+                kccVar.L = f;
+                kccVar.c();
                 return;
             case 19:
-                v1d v1dVar = (v1d) obj;
-                v1dVar.e = f;
-                v1dVar.setScaleX(f);
-                v1dVar.setScaleY(f);
+                p3d p3dVar = (p3d) obj;
+                p3dVar.e = f;
+                p3dVar.setScaleX(f);
+                p3dVar.setScaleY(f);
                 return;
             case 20:
-                p2d p2dVar = (p2d) obj;
-                p2dVar.c0 = f;
-                p2dVar.H0();
+                j4d j4dVar = (j4d) obj;
+                j4dVar.c0 = f;
+                j4dVar.H0();
                 return;
             default:
-                ((o2d) obj).d.setConversionWobble(f);
+                ((i4d) obj).d.setConversionWobble(f);
                 return;
         }
     }

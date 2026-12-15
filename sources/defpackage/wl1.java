@@ -1,12 +1,17 @@
 package defpackage;
-public final class wl1 {
-    public long[] a;
-    public it4 b;
-    public String c;
-    public String d;
-    public int g;
-    public long e = 0;
-    public long f = Long.MAX_VALUE;
-    public int h = -16777216;
-    public int i = -1;
+
+import java.nio.charset.Charset;
+public abstract class wl1 {
+    public static final Charset a;
+
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
+    }
 }

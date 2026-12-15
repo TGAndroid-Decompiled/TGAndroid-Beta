@@ -1,21 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rs3 implements Runnable {
-    public final byte a;
-    public final us3 b;
-    public final TLRPC.Document c;
-    public final ca7 d;
+import java.math.RoundingMode;
+public abstract class rs3 {
+    public static final int[] a;
 
-    public rs3(us3 us3Var, TLRPC.Document document, ca7 ca7Var, byte b) {
-        this.a = b;
-        this.b = us3Var;
-        this.c = document;
-        this.d = ca7Var;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rs3.run():void");
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

@@ -1,79 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wza implements xkc {
-    public final byte a;
-    public final d3b b;
-    public final w08[] c;
-    public final TL_stars.TL_starGiftUnique d;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class wza extends am1 {
+    public long[] l;
+    public long[][] m;
+    public int n;
 
-    public wza(d3b d3bVar, w08[] w08VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = d3bVar;
-        this.c = w08VarArr;
-        this.d = tL_starGiftUnique;
+    public wza(am1 am1Var, long j) {
+        this.d = new ArrayList();
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0;
+        this.j = 0;
+        int binarySearch = Arrays.binarySearch(am1Var.a, j);
+        int i = binarySearch - 4;
+        int i2 = binarySearch + 4;
+        if (i < 0) {
+            i2 += -i;
+            i = 0;
+        }
+        long[] jArr = am1Var.a;
+        if (i2 > jArr.length - 1) {
+            i -= i2 - jArr.length;
+            i2 = jArr.length - 1;
+        }
+        i = i < 0 ? 0 : i;
+        int i3 = (i2 - i) + 1;
+        this.a = new long[i3];
+        this.b = new float[i3];
+        this.d = new ArrayList();
+        for (int i4 = 0; i4 < am1Var.d.size(); i4++) {
+            zl1 zl1Var = new zl1();
+            zl1Var.a = new long[i3];
+            zl1Var.c = ((zl1) am1Var.d.get(i4)).c;
+            zl1Var.d = ((zl1) am1Var.d.get(i4)).d;
+            zl1Var.g = ((zl1) am1Var.d.get(i4)).g;
+            zl1Var.h = ((zl1) am1Var.d.get(i4)).h;
+            zl1Var.i = ((zl1) am1Var.d.get(i4)).i;
+            this.d.add(zl1Var);
+        }
+        int i5 = 0;
+        while (i <= i2) {
+            this.a[i5] = am1Var.a[i];
+            for (int i6 = 0; i6 < this.d.size(); i6++) {
+                ((zl1) this.d.get(i6)).a[i5] = ((zl1) am1Var.d.get(i6)).a[i];
+            }
+            i5++;
+            i++;
+        }
+        this.k = 86400000L;
+        e();
     }
 
     @Override
-    public final void a(Object obj) {
-        Boolean bool;
-        byte b = this.a;
-        w08[] w08VarArr = this.c;
-        d3b d3bVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
-            case 0:
-                w08VarArr[0].dismiss();
-                Context context = d3bVar.getContext();
-                int i = d3bVar.a;
-                long longValue = l.longValue();
-                ewb ewbVar = d3bVar.H0;
-                l61 l61Var = d3bVar.b2;
-                Objects.requireNonNull(l61Var);
-                vn7 vn7Var = new vn7(l61Var, (byte) 6);
-                m41 j = d3bVar.j();
-                nza nzaVar = new nza(d3bVar, (byte) 9);
-                HashMap hashMap = q08.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
-                    updatestargiftonchainprice.amount = longValue;
-                    String j2 = q08.j(tL_starGiftUnique);
-                    if (tL_starGiftUnique.onchain_sale) {
-                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-                    } else {
-                        bool = null;
-                    }
-                    q08.s(context, i, updatestargiftonchainprice, bool, ewbVar, vn7Var, j, new f08(longValue, tL_starGiftUnique, context, i, ewbVar, j2, nzaVar), null);
+    public final void e() {
+        super.e();
+        this.n = 0;
+        int length = this.b.length;
+        int size = this.d.size();
+        int max = Math.max(1, Math.round(length / 140.0f));
+        int i = length / max;
+        this.m = (long[][]) Array.newInstance(Long.TYPE, size, i);
+        long[] jArr = new long[size];
+        for (int i2 = 0; i2 < length; i2++) {
+            for (int i3 = 0; i3 < size; i3++) {
+                long j = ((zl1) this.d.get(i3)).a[i2];
+                if (j > jArr[i3]) {
+                    jArr[i3] = j;
+                }
+            }
+            if (i2 % max == 0) {
+                for (int i4 = 0; i4 < size; i4++) {
+                    this.m[i4][this.n] = jArr[i4];
+                    jArr[i4] = 0;
+                }
+                int i5 = this.n + 1;
+                this.n = i5;
+                if (i5 >= i) {
                     return;
                 }
-                return;
-            default:
-                w08VarArr[0].dismiss();
-                Context context2 = d3bVar.getContext();
-                int i2 = d3bVar.a;
-                long longValue2 = l.longValue();
-                ewb ewbVar2 = d3bVar.H0;
-                l61 l61Var2 = d3bVar.b2;
-                Objects.requireNonNull(l61Var2);
-                vn7 vn7Var2 = new vn7(l61Var2, (byte) 6);
-                m41 j3 = d3bVar.j();
-                nza nzaVar2 = new nza(d3bVar, (byte) 10);
-                HashMap hashMap2 = q08.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
-                    updatestargiftonchainprice2.amount = longValue2;
-                    q08.s(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, ewbVar2, vn7Var2, j3, new f08(tL_starGiftUnique2, longValue2, context2, i2, ewbVar2, q08.j(tL_starGiftUnique2), nzaVar2), null);
-                    return;
-                }
-                return;
+            }
         }
     }
 }

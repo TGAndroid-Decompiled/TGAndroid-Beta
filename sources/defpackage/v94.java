@@ -1,22 +1,24 @@
 package defpackage;
+public final class v94 {
+    public boolean a;
+    public eo8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class v94 extends c4 {
-    public static final Parcelable.Creator<v94> CREATOR = new p41((byte) 17);
-    public final Bundle a;
-
-    public v94(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public v94(eo8 eo8Var) {
+        this.b = eo8Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = i7f.r(parcel, 20293);
-        i7f.b(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z2 | z;
+        this.c += i;
     }
 }

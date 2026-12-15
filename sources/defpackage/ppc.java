@@ -1,36 +1,32 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class ppc {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class ppc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
-                }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                odc.d();
-            }
+    public ppc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                return;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                return;
         }
-        return null;
     }
 }

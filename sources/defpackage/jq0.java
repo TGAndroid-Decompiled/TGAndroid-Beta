@@ -8,8 +8,8 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 public abstract class jq0 extends FrameLayout {
     public ObjectAnimator a;
-    public k89 b;
-    public bv c;
+    public l99 b;
+    public cv c;
     public Paint d;
     public float e;
     public boolean f;
@@ -27,12 +27,12 @@ public abstract class jq0 extends FrameLayout {
     }
 
     public final void b() {
-        bv bvVar = this.c;
+        cv cvVar = this.c;
         rm0 rm0Var = this.r;
         if (rm0Var != null) {
-            rm0Var.setBounds(0, ((int) this.h) - am.M(25.0f), getMeasuredWidth(), am.M(5.0f) + getMeasuredHeight());
-            bvVar.invalidateOutline();
-            bvVar.invalidate();
+            rm0Var.setBounds(0, ((int) this.h) - bm.M(25.0f), getMeasuredWidth(), bm.M(5.0f) + getMeasuredHeight());
+            cvVar.invalidateOutline();
+            cvVar.invalidate();
         }
     }
 
@@ -40,12 +40,12 @@ public abstract class jq0 extends FrameLayout {
         if (!this.f) {
             this.f = true;
             a();
-            bv bvVar = this.c;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(bvVar, FrameLayout.TRANSLATION_Y, bvVar.getTranslationY(), (getMeasuredHeight() - this.h) + am.M(40.0f));
+            cv cvVar = this.c;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), (getMeasuredHeight() - this.h) + bm.M(40.0f));
             this.a = ofFloat;
             ofFloat.addListener(new h0(this, (byte) 25));
             this.a.setDuration(150L);
-            this.a.setInterpolator(r63.f);
+            this.a.setInterpolator(f73.f);
             this.a.start();
             nq0 nq0Var = ((yy1) this).w.m0;
             if (nq0Var != null) {
@@ -58,28 +58,28 @@ public abstract class jq0 extends FrameLayout {
         if (this.f) {
             return;
         }
-        bv bvVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(bvVar, FrameLayout.TRANSLATION_Y, bvVar.getTranslationY(), 0.0f);
+        cv cvVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), 0.0f);
         this.a = ofFloat;
         if (z) {
             ofFloat.setDuration(320L);
             this.a.setInterpolator(new OvershootInterpolator(0.8f));
         } else {
             ofFloat.setDuration(150L);
-            this.a.setInterpolator(r63.f);
+            this.a.setInterpolator(f73.f);
         }
         this.a.start();
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - am.M(24.0f)) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - bm.M(24.0f)) {
             return false;
         }
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    public ye9 getListView() {
+    public ag9 getListView() {
         return this.c;
     }
 
@@ -90,10 +90,10 @@ public abstract class jq0 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        bv bvVar = this.c;
+        cv cvVar = this.c;
         super.onMeasure(i, i2);
         if (this.n && !this.f) {
-            bvVar.setTranslationY(am.M(16.0f) + (bvVar.getMeasuredHeight() - bvVar.getPaddingTop()));
+            cvVar.setTranslationY(bm.M(16.0f) + (cvVar.getMeasuredHeight() - cvVar.getPaddingTop()));
             d(true);
             this.n = false;
         }
@@ -112,10 +112,10 @@ public abstract class jq0 extends FrameLayout {
 
     @Override
     public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        bv bvVar = this.c;
+        cv cvVar = this.c;
         if (!this.f) {
             a();
-            float translationY = bvVar.getTranslationY();
+            float translationY = cvVar.getTranslationY();
             float f = 0.0f;
             if (translationY > 0.0f && i2 > 0) {
                 float f2 = translationY - i2;
@@ -123,7 +123,7 @@ public abstract class jq0 extends FrameLayout {
                 if (f2 >= 0.0f) {
                     f = f2;
                 }
-                bvVar.setTranslationY(f);
+                cvVar.setTranslationY(f);
                 invalidate();
             }
         }
@@ -131,15 +131,15 @@ public abstract class jq0 extends FrameLayout {
 
     @Override
     public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        bv bvVar = this.c;
+        cv cvVar = this.c;
         if (!this.f) {
             a();
             if (i4 != 0) {
-                float translationY = bvVar.getTranslationY() - i4;
+                float translationY = cvVar.getTranslationY() - i4;
                 if (translationY < 0.0f) {
                     translationY = 0.0f;
                 }
-                bvVar.setTranslationY(translationY);
+                cvVar.setTranslationY(translationY);
                 invalidate();
             }
         }
@@ -169,7 +169,7 @@ public abstract class jq0 extends FrameLayout {
         if (z || z) {
             return;
         }
-        if (this.c.getTranslationY() > am.M(16.0f)) {
+        if (this.c.getTranslationY() > bm.M(16.0f)) {
             c();
         } else {
             d(false);
@@ -178,14 +178,14 @@ public abstract class jq0 extends FrameLayout {
 
     public void setBackgroundDrawable(rm0 rm0Var) {
         this.r = rm0Var;
-        rm0Var.s(am.M(22.0f));
-        this.r.r(am.M(5.0f));
-        bv bvVar = this.c;
+        rm0Var.s(bm.M(22.0f));
+        this.r.r(bm.M(5.0f));
+        cv cvVar = this.c;
         lm0 lm0Var = rm0Var.U;
         if (lm0Var == null) {
             lm0Var = new lm0(rm0Var, (byte) 0);
             rm0Var.U = lm0Var;
         }
-        bvVar.setOutlineProvider(lm0Var);
+        cvVar.setOutlineProvider(lm0Var);
     }
 }

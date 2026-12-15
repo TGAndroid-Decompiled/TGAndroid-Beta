@@ -1,43 +1,23 @@
 package defpackage;
-public final class f33 {
-    public String a;
-    public String b;
+public final class f33 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public f33(String str, String str2, byte b) {
-        switch (b) {
-            case 1:
-                f5f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-                this.a = str;
-                this.b = (str2 == null || str2.length() <= 0) ? null : str2;
-                return;
-            case 2:
-                this.a = str;
-                this.b = str2;
-                return;
-            default:
-                this.a = str;
-                this.b = str2;
-                if (str.length() > 0) {
-                    return;
-                }
-                ih6.i("userId should not be empty");
-                throw null;
-        }
+    public f33(int i, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
     }
 
-    public final j89 a() {
-        if (!"first_party".equals(this.b)) {
-            if (this.a != null) {
-                if (this.b != null) {
-                    return new j89(this);
-                }
-                ih6.i("Product type must be provided.");
-                return null;
-            }
-            ih6.i("Product id must be provided.");
-            return null;
-        }
-        ih6.i("Serialized doc id must be provided for first party products.");
-        return null;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f33.run():void");
+    }
+
+    public f33(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

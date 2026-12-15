@@ -1,64 +1,133 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
 import android.os.Build;
-import android.os.Bundle;
-public final class vs2 implements v49 {
+import android.view.View;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedDispatcher;
+import java.lang.reflect.Field;
+public final class vs2 implements s96 {
+    public static byte c = 0;
+    public static Field d;
+    public static Field e;
+    public static Field f;
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public at2 b;
 
-    public vs2(Object obj, Object obj2, byte b) {
+    public vs2(at2 at2Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = at2Var;
     }
 
     @Override
-    public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
+    public final void b(v96 v96Var, l96 l96Var) {
+        View view = null;
+        switch (this.a) {
             case 0:
-                es2 es2Var = (es2) obj;
-                return es2Var.f.d0(new ao2(es2Var, (ws2) obj2));
+                if (l96Var == l96.ON_STOP) {
+                    Window window = this.b.getWindow();
+                    if (window != null) {
+                        view = window.peekDecorView();
+                    }
+                    if (view != null) {
+                        view.cancelPendingInputEvents();
+                        return;
+                    }
+                    return;
+                }
+                return;
             case 1:
-                return new gl5((Context) obj2, (String) obj);
+                if (l96Var == l96.ON_DESTROY) {
+                    this.b.b.c = null;
+                    if (!this.b.isChangingConfigurations()) {
+                        this.b.f().a();
+                    }
+                    ys2 ys2Var = this.b.r;
+                    at2 at2Var = ys2Var.d;
+                    at2Var.getWindow().getDecorView().removeCallbacks(ys2Var);
+                    at2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(ys2Var);
+                    return;
+                }
+                return;
+            case 2:
+                at2 at2Var2 = this.b;
+                if (at2Var2.f == null) {
+                    xs2 xs2Var = (xs2) at2Var2.getLastNonConfigurationInstance();
+                    if (xs2Var != null) {
+                        at2Var2.f = xs2Var.a;
+                    }
+                    if (at2Var2.f == null) {
+                        at2Var2.f = new src();
+                    }
+                }
+                at2Var2.d.b(this);
+                return;
+            case 3:
+                if (l96Var == l96.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
+                    a08 a08Var = this.b.n;
+                    OnBackInvokedDispatcher a = ws2.a((at2) v96Var);
+                    a08Var.getClass();
+                    a.getClass();
+                    a08Var.e = a;
+                    a08Var.b(a08Var.g);
+                    return;
+                }
+                return;
             default:
-                sl4 sl4Var = (sl4) obj2;
-                Context context = (Context) obj;
-                String d = sl4Var.d();
-                d69 d69Var = (d69) sl4Var.d.a(d69.class);
-                ?? obj3 = new Object();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    if (i >= 24) {
-                        context = ui0.d(context);
-                    } else {
-                        context = null;
-                    }
-                }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                if (l96Var == l96.ON_DESTROY) {
+                    if (c == 0) {
+                        try {
+                            c = (byte) 2;
+                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
+                            e = declaredField;
+                            declaredField.setAccessible(true);
+                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
+                            f = declaredField2;
+                            declaredField2.setAccessible(true);
+                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
+                            d = declaredField3;
+                            declaredField3.setAccessible(true);
+                            c = (byte) 1;
+                        } catch (NoSuchFieldException unused) {
                         }
-                    } catch (PackageManager.NameNotFoundException unused) {
                     }
+                    if (c == 1) {
+                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
+                        try {
+                            Object obj = d.get(inputMethodManager);
+                            if (obj != null) {
+                                synchronized (obj) {
+                                    try {
+                                        try {
+                                            View view2 = (View) e.get(inputMethodManager);
+                                            if (view2 != null) {
+                                                if (!view2.isAttachedToWindow()) {
+                                                    try {
+                                                        f.set(inputMethodManager, null);
+                                                        inputMethodManager.isActive();
+                                                    } catch (IllegalAccessException unused2) {
+                                                    }
+                                                }
+                                            }
+                                        } catch (IllegalAccessException unused3) {
+                                        }
+                                    } catch (ClassCastException unused4) {
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (IllegalAccessException unused5) {
+                            return;
+                        }
+                    }
+                    return;
                 }
-                obj3.a = z;
-                return obj3;
+                return;
         }
+    }
+
+    public vs2() {
+        this.a = (byte) 4;
     }
 }

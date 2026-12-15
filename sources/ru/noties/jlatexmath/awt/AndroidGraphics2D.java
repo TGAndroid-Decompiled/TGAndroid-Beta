@@ -155,7 +155,7 @@ public class AndroidGraphics2D implements Graphics2D {
         if (this.canvas == affineTransform.getCanvas()) {
             this.transform = affineTransform.restore();
         } else {
-            xpb.d("Supplied transform has different Canvas attached");
+            irb.b("Supplied transform has different Canvas attached");
         }
     }
 

@@ -1,20 +1,7 @@
 package defpackage;
-
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class onb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-
-    public onb(View view) {
-        this.a = (TextView) view.findViewById(16908308);
-        this.b = (TextView) view.findViewById(16908309);
-        this.c = (ImageView) view.findViewById(16908295);
-        this.d = (ImageView) view.findViewById(16908296);
-        this.e = (ImageView) view.findViewById(2131296422);
-    }
+public final class onb extends n9f {
+    public static final onb b = new n9f();
+    public static final onb c = new n9f();
+    public static final onb d = new n9f();
+    public static final onb e = new n9f();
 }

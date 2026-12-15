@@ -1,23 +1,27 @@
 package defpackage;
-public final class x58 implements Runnable {
-    public final byte a;
-    public final nm2 b;
 
-    public x58(nm2 nm2Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class x58 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final y58 b;
+
+    public x58(y58 y58Var, byte b) {
         this.a = b;
-        this.b = nm2Var;
+        this.b = y58Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nm2 nm2Var = this.b;
+        y58 y58Var = this.b;
         switch (b) {
             case 0:
-                nm2Var.E(1.0f);
+                y58Var.K = null;
+                y58Var.f.f(new e38(this, (byte) 1));
                 return;
             default:
-                nm2Var.E(1.0f);
+                y58Var.f.f(new e38(this, (byte) 2));
                 return;
         }
     }

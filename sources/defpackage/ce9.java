@@ -1,87 +1,70 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseArray;
+import android.os.CountDownTimer;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class ce9 {
-    public final ye9 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ce9 extends CountDownTimer {
+    public final he9 a;
 
-    public ce9(ye9 ye9Var, boolean z) {
-        this.a = ye9Var;
-        this.e = z;
-        ye9Var.setItemsEnterAnimator(this);
+    public ce9(he9 he9Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = he9Var;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
+    @Override
+    public final void onTick(long j) {
+        he9 he9Var = this.a;
+        ag9 ag9Var = he9Var.j1;
+        ArrayList arrayList = he9Var.P1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
         int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
             }
         }
-        arrayList.clear();
-        while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            ye9 ye9Var = this.a;
-            if (i < size) {
-                ye9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-                i++;
-            } else {
-                arrayList3.clear();
-                this.b.clear();
-                ye9Var.invalidate();
-                this.d = true;
-                return;
+        if (!arrayList2.isEmpty()) {
+            for (int i2 = 0; i2 < ag9Var.getChildCount(); i2++) {
+                View childAt = ag9Var.getChildAt(i2);
+                if (childAt instanceof zba) {
+                    zba zbaVar = (zba) childAt;
+                    if (arrayList2.contains(zbaVar.getBoost())) {
+                        sva svaVar = zbaVar.e;
+                        og0 og0Var = zbaVar.d;
+                        int i3 = zbaVar.K.cooldown_until_date;
+                        if (i3 > 0) {
+                            zbaVar.setSubtitle(fi6.a0(null, null, 2131753581, zba.f((i3 * 1000) - System.currentTimeMillis())));
+                            og0Var.setAlpha(0.65f);
+                            svaVar.setAlpha(0.65f);
+                            zbaVar.i(false, 0.3f);
+                        } else {
+                            zbaVar.setSubtitle(fi6.a0(null, null, 2131753648, fi6.D0().n0().format(new Date(zbaVar.K.expires * 1000))));
+                            if (og0Var.getAlpha() < 1.0f) {
+                                og0Var.animate().alpha(1.0f).start();
+                                svaVar.animate().alpha(1.0f).start();
+                                zbaVar.i(true, 1.0f);
+                            } else {
+                                og0Var.setAlpha(1.0f);
+                                svaVar.setAlpha(1.0f);
+                                zbaVar.i(false, 1.0f);
+                            }
+                        }
+                    }
+                }
             }
         }
     }
 
-    public final void b(int i) {
-        Animator ofFloat;
-        ye9 ye9Var = this.a;
-        int childCount = ye9Var.getChildCount();
-        ao4 ao4Var = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = ye9Var.getChildAt(i2);
-            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof ao4)) {
-                ao4Var = childAt;
-            }
-        }
-        kf9 layoutManager = ye9Var.getLayoutManager();
-        if (ao4Var != null && layoutManager != null) {
-            ye9Var.removeView(ao4Var);
-            this.c.add(ao4Var);
-            ye9Var.addView(ao4Var);
-            layoutManager.L(ao4Var);
-            if (this.f) {
-                ofFloat = ObjectAnimator.ofFloat(ao4Var, View.ALPHA, ao4Var.getAlpha(), 0.0f);
-            } else {
-                ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            }
-            ofFloat.addListener(new hj8(this, ao4Var, layoutManager));
-            ofFloat.start();
-            i--;
-        }
-        e52 e52Var = new e52(this, ao4Var, i, (byte) 3);
-        this.h.add(e52Var);
-        ye9Var.getViewTreeObserver().addOnPreDrawListener(e52Var);
+    @Override
+    public final void onFinish() {
     }
 }

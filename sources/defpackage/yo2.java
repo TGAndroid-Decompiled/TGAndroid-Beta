@@ -1,131 +1,166 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class yo2 implements qz2, Serializable {
-    public final qz2 a;
-    public final oz2 b;
+import android.view.View;
+public final class yo2 extends nsc {
+    public final byte a;
+    public final Object b;
 
-    public yo2(oz2 oz2Var, qz2 qz2Var) {
-        qz2Var.getClass();
-        this.a = qz2Var;
-        this.b = oz2Var;
+    public yo2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
+    @Override
+    public final void b(View view, int i, int i2) {
         boolean z;
-        if (this != obj) {
-            if (obj instanceof yo2) {
-                yo2 yo2Var = (yo2) obj;
-                int i = 2;
-                yo2 yo2Var2 = yo2Var;
-                int i2 = 2;
-                while (true) {
-                    qz2 qz2Var = yo2Var2.a;
-                    if (qz2Var instanceof yo2) {
-                        yo2Var2 = (yo2) qz2Var;
-                    } else {
-                        yo2Var2 = null;
-                    }
-                    if (yo2Var2 == null) {
-                        break;
-                    }
-                    i2++;
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                ((gr2) view).getClass();
+                return;
+            case 2:
+                sb3 sb3Var = (sb3) view;
+                sb3Var.h3 = i;
+                sb3Var.o3.clear();
+                if (sb3Var.G1(6) + sb3Var.I1(6) <= 0) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                yo2 yo2Var3 = this;
-                while (true) {
-                    qz2 qz2Var2 = yo2Var3.a;
-                    if (qz2Var2 instanceof yo2) {
-                        yo2Var3 = (yo2) qz2Var2;
-                    } else {
-                        yo2Var3 = null;
+                sb3Var.v3 = z;
+                sb3Var.J1();
+                sb3Var.K1(false);
+                sb3Var.A0(0);
+                return;
+            case 3:
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cj2 cj2Var = (cj2) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return (bp2) cj2Var.b;
                     }
-                    if (yo2Var3 == null) {
-                        break;
-                    }
-                    i++;
+                    return (ep2) cj2Var.d;
                 }
-                if (i2 == i) {
-                    while (true) {
-                        oz2 oz2Var = this.b;
-                        if (!fx5.a(yo2Var.get(oz2Var.getKey()), oz2Var)) {
-                            z = false;
-                            break;
+                return (ap2) cj2Var.c;
+            case 1:
+                ir2 ir2Var = (ir2) obj;
+                if (i == 2) {
+                    return ir2Var.s1;
+                }
+                if (i == 0) {
+                    return ir2Var.q1;
+                }
+                return ir2Var.r1;
+            case 2:
+                vb3 vb3Var = (vb3) obj;
+                sb3 sb3Var = new sb3(vb3Var, vb3Var.getParentActivity());
+                vb3Var.e.add(sb3Var);
+                return sb3Var;
+            case 3:
+                return (View) ((dr7) obj).i1.get(i);
+            default:
+                uc8 uc8Var = (uc8) obj;
+                if (i == 1) {
+                    return uc8Var.h;
+                }
+                if (i == 0) {
+                    return uc8Var.n;
+                }
+                return null;
+        }
+    }
+
+    @Override
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                if (!((ir2) obj).D1) {
+                    return 3;
+                }
+                return 1;
+            case 2:
+                return 4;
+            case 3:
+                return ((dr7) obj).i1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                if (i != 1) {
+                    if (i != 2) {
+                        return fi6.M0(2131747311, null).toUpperCase();
+                    }
+                    return fi6.M0(2131747310, null).toUpperCase();
+                }
+                return fi6.M0(2131747305, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                if (i != 0) {
+                    if (i != 1) {
+                        if (i != 2) {
+                            if (i != 3) {
+                                return "";
+                            }
+                            return fi6.M0(2131748006, null);
                         }
-                        qz2 qz2Var3 = this.a;
-                        if (qz2Var3 instanceof yo2) {
-                            this = (yo2) qz2Var3;
-                        } else {
-                            qz2Var3.getClass();
-                            oz2 oz2Var2 = (oz2) qz2Var3;
-                            z = fx5.a(yo2Var.get(oz2Var2.getKey()), oz2Var2);
-                            break;
-                        }
+                        return fi6.M0(2131748004, null);
                     }
-                    if (z) {
-                        return true;
-                    }
+                    return fi6.M0(2131748007, null);
                 }
-            }
-            return false;
+                return fi6.M0(2131748008, null);
         }
-        return true;
     }
 
     @Override
-    public final Object fold(Object obj, rv4 rv4Var) {
-        return rv4Var.invoke(this.a.fold(obj, rv4Var), this.b);
-    }
-
-    @Override
-    public final oz2 get(pz2 pz2Var) {
-        pz2Var.getClass();
-        while (true) {
-            oz2 oz2Var = this.b.get(pz2Var);
-            if (oz2Var != null) {
-                return oz2Var;
-            }
-            qz2 qz2Var = this.a;
-            if (qz2Var instanceof yo2) {
-                this = (yo2) qz2Var;
-            } else {
-                return qz2Var.get(pz2Var);
-            }
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((ir2) this.b).D1 || i == 2) {
+                    return 2;
+                }
+                if (i == 0) {
+                    return 0;
+                }
+                return 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
         }
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
+    private final void i(View view, int i, int i2) {
     }
 
-    @Override
-    public final qz2 minusKey(pz2 pz2Var) {
-        pz2Var.getClass();
-        oz2 oz2Var = this.b;
-        oz2 oz2Var2 = oz2Var.get(pz2Var);
-        qz2 qz2Var = this.a;
-        if (oz2Var2 != null) {
-            return qz2Var;
-        }
-        qz2 minusKey = qz2Var.minusKey(pz2Var);
-        if (minusKey == qz2Var) {
-            return this;
-        }
-        if (minusKey == e54.a) {
-            return oz2Var;
-        }
-        return new yo2(oz2Var, minusKey);
+    private final void j(View view, int i, int i2) {
     }
 
-    @Override
-    public final qz2 plus(qz2 qz2Var) {
-        qz2Var.getClass();
-        if (qz2Var == e54.a) {
-            return this;
-        }
-        return (qz2) qz2Var.fold(this, new xo2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new xo2((byte) 0))) + ']';
+    private final void k(View view, int i, int i2) {
     }
 }

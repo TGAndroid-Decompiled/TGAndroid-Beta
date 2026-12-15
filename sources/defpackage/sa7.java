@@ -1,87 +1,77 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class sa7 extends mub {
-    public final ya7 w0;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class sa7 {
+    public long a;
+    public boolean b;
+    public boolean c;
+    public xa7 h;
+    public boolean i;
+    public boolean j;
+    public final ra7 m;
+    public boolean n;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final HashMap f = new HashMap();
+    public final ro6 g = new ro6();
+    public int k = -1;
+    public int l = 800;
 
-    public sa7(ya7 ya7Var) {
-        this.w0 = ya7Var;
-        this.g0 = ya7Var.d0.G;
+    public sa7() {
+        ?? obj = new Object();
+        obj.n = 1.0f;
+        this.m = obj;
     }
 
-    @Override
-    public final void H(int i, int i2, ca7 ca7Var) {
-        wv1 wv1Var;
-        ca7 ca7Var2;
-        ya7 ya7Var = this.w0;
-        sa7 sa7Var = ya7Var.e;
-        int i3 = sa7Var.v - sa7Var.u;
-        eb7 eb7Var = ya7Var.d0;
-        if (i3 > li7.s1(eb7Var.x).n4.X1.f()) {
-            ya7Var.f();
-            return;
-        }
-        ga7 ga7Var = eb7Var.d;
-        ga7Var.e = sa7Var.u;
-        ga7Var.f = sa7Var.v;
-        ca7 a = ya7Var.a(ca7Var);
-        if (a != null && ((wv1Var = eb7Var.d.d) == null || wv1Var.m || (ca7Var2 = wv1Var.a) == null || ca7Var2.f1() != a.f1())) {
-            eb7Var.d.d = wv1.b(i, i2, a);
-        }
-        eb7Var.b();
-        eb7Var.a(true);
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa7.a():void");
     }
 
-    @Override
-    public final boolean a() {
-        ca7 a;
-        TLRPC.Message message;
-        ya7 ya7Var = this.w0;
-        if (ya7Var.a == 0 && (a = ya7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
+    public final xa7 b(int i) {
+        ArrayList arrayList = this.d;
+        boolean isEmpty = arrayList.isEmpty();
+        HashMap hashMap = this.f;
+        if (!isEmpty && hashMap.isEmpty()) {
+            a();
         }
-        ga7 ga7Var = ya7Var.d0.d;
-        if (ga7Var != null && ga7Var.s) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        ca7 a;
-        TLRPC.Message message;
-        ya7 ya7Var = this.w0;
-        int i = ya7Var.a;
-        if (i == 0 && !ya7Var.d0.d.i) {
-            if (i != 0 || (a = ya7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || ys9.c(ya7Var.a(null))) {
-                return true;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            xa7 xa7Var = (xa7) arrayList.get(i2);
+            pa7 pa7Var = (pa7) hashMap.get(xa7Var);
+            if (pa7Var != null && (pa7Var.l & i) == i) {
+                return xa7Var;
             }
-            return false;
         }
-        return false;
+        return null;
     }
 
-    @Override
-    public final ewb p() {
-        return this.g0;
+    public final xa7 c() {
+        int i;
+        if (this.n) {
+            i = 10;
+        } else {
+            i = 5;
+        }
+        return b(i);
     }
 
-    @Override
-    public final void v() {
-        super.v();
-        bv bvVar = this.w0.f;
-        if (bvVar != null) {
-            bvVar.invalidate();
+    public final pa7 d(xa7 xa7Var) {
+        if (xa7Var == null) {
+            return null;
         }
+        pa7 pa7Var = (pa7) this.f.get(xa7Var);
+        if (pa7Var == null) {
+            return (pa7) this.g.f(xa7Var.f1());
+        }
+        return pa7Var;
     }
 
-    @Override
-    public final boolean y(ca7 ca7Var) {
-        ya7 ya7Var = this.w0;
-        if (ya7Var.a == 0 && !ya7Var.d0.d.i && w()) {
-            return true;
+    public final float e(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        return false;
+        return this.l / f;
     }
 }

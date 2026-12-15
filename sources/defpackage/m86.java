@@ -1,12 +1,23 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class m86 {
-    public static final f33 b = new f33("LibraryVersion", "", (byte) 1);
-    public static final m86 c = new m86();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class m86 implements View.OnAttachStateChangeListener {
+    public final LaunchActivity a;
 
-    public final java.lang.String a(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m86.a(java.lang.String):java.lang.String");
+    public m86(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
     }
 }

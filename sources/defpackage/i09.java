@@ -1,43 +1,37 @@
 package defpackage;
+public final class i09 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class i09 {
-    public Bitmap a;
-    public Bitmap b;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public boolean o;
-    public float p;
-    public final Paint c = new Paint(2);
-    public final Paint d = new Paint(2);
-    public final RectF e = new RectF();
-    public final Matrix f = new Matrix();
-    public final Matrix g = new Matrix();
-    public final r45 h = new r45();
-    public final float[] i = new float[7];
-    public final int[] j = new int[3];
-    public final RectF q = new RectF();
-    public final tf8 r = new tf8(this, (byte) 6);
+    public i09(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+    }
 
-    public final void a(Canvas canvas, float f) {
-        Bitmap bitmap = this.a;
-        if (bitmap != null && f > 0.0f) {
-            float f2 = (-this.p) / 2.0f;
-            float width = (bitmap.getWidth() - 0.5f) * this.p;
-            float height = (this.a.getHeight() - 0.5f) * this.p;
-            RectF rectF = this.e;
-            rectF.set(f2, f2, width, height);
-            int round = Math.round(Math.min(1.0f, f) * 255.0f);
-            Paint paint = this.c;
-            paint.setAlpha(round);
-            canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
-        }
+    private final void a() {
+        bm.f3(new mla((a1c) this.c, (ug2) this.d, this.b, bqb.c(bm.p, 2131623998, bm.M(120.0f), bm.M(140.0f), -16777216, 1), (byte) 14));
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i09.run():void");
+    }
+
+    public i09(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public i09(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

@@ -1,15 +1,58 @@
 package defpackage;
 
-import com.google.android.gms.cast.MediaError;
-public final class ye1 extends oh9 {
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import androidx.mediarouter.app.MediaRouteButton;
+import java.lang.reflect.Field;
+public abstract class ye1 extends MediaRouteButton {
+    public boolean a;
+
+    public final void a() {
+        boolean b = b();
+        if (this.a != b) {
+            this.a = b;
+            c(b);
+        }
+    }
+
+    public final boolean b() {
+        Field declaredField;
+        try {
+            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
+            declaredField.setAccessible(true);
+        } catch (Exception unused) {
+        }
+        if (((Integer) declaredField.get(this)).intValue() <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public abstract void c(boolean z);
+
     @Override
-    public final void b(MediaError mediaError) {
-        lf4.d("Chromecast Media Error: " + mediaError);
+    public final void dispatchDraw(Canvas canvas) {
+        a();
     }
 
     @Override
-    public final void g() {
-        lf4.b("onStatusUpdated");
-        fp.E();
+    public final void invalidate() {
+        super.invalidate();
+        a();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override
+    public void setBackground(Drawable drawable) {
     }
 }

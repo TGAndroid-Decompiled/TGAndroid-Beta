@@ -1,33 +1,33 @@
 package defpackage;
+public final class px9 implements Runnable {
+    public final byte a;
+    public final cy9 b;
+    public final Exception c;
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_phone;
-public final class px9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final tx9 a;
-
-    public px9(tx9 tx9Var) {
-        this.a = tx9Var;
+    public px9(cy9 cy9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = cy9Var;
+        this.c = exc;
     }
 
     @Override
-    public final void run(long j, int[] iArr) {
-        tx9 tx9Var = this.a;
-        if (tx9Var.P == null) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        cy9 cy9Var = this.b;
+        switch (b) {
+            case 0:
+                cy9Var.h(exc);
+                return;
+            case 1:
+                cy9Var.h(exc);
+                return;
+            case 2:
+                cy9Var.h(exc);
+                return;
+            default:
+                cy9Var.h(exc);
+                return;
         }
-        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
-        getgroupparticipants.call = tx9Var.f;
-        getgroupparticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = ah4.g(iArr[i], i, 1, getgroupparticipants.sources);
-        }
-        ConnectionsManager.getInstance(tx9Var.e).sendRequest(getgroupparticipants, new de7(tx9Var, iArr, j, (byte) 15));
-    }
-
-    @Override
-    public final void run(int i, String str) {
-        this.a.s(i, str);
     }
 }

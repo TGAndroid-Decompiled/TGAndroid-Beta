@@ -1,74 +1,39 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.Inflater;
-public final class pvc implements bnb {
-    public static final w63 e;
-    public final o58 a = new o58();
-    public final o58 b = new o58();
-    public final ovc c;
-    public Inflater d;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pvc implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
+    public final long c;
+    public final HashSet d;
+    public final AtomicInteger e;
+    public final int f;
+    public final String g;
 
-    static {
-        zt5 zt5Var = bu5.b;
-        e = new w63(-9223372036854775807L, -9223372036854775807L, dh9.e);
+    public pvc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
-    public pvc(List list) {
-        String[] split;
-        int i;
-        ovc ovcVar = new ovc();
-        this.c = ovcVar;
-        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
-        String str = nkc.a;
-        for (String str2 : trim.split("\\r?\\n", -1)) {
-            if (str2.startsWith("palette: ")) {
-                String[] split2 = str2.substring(9).split(",", -1);
-                ovcVar.f = new int[split2.length];
-                for (int i2 = 0; i2 < split2.length; i2++) {
-                    int[] iArr = ovcVar.f;
-                    try {
-                        i = Integer.parseInt(split2[i2].trim(), 16);
-                    } catch (RuntimeException e2) {
-                        hod.g("VobsubParser", "Parsing color failed", e2);
-                        i = 0;
-                    }
-                    iArr[i2] = i;
-                }
-            } else if (str2.startsWith("size: ")) {
-                String[] split3 = str2.substring(6).trim().split("x", -1);
-                if (split3.length != 2) {
-                    hod.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
-                } else {
-                    try {
-                        ovcVar.g = Integer.parseInt(split3[0]);
-                        ovcVar.h = Integer.parseInt(split3[1]);
-                        ovcVar.d = true;
-                    } catch (RuntimeException e3) {
-                        hod.g("VobsubParser", "Parsing IDX failed", e3);
-                    }
-                }
-            }
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                return;
+            default:
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                return;
         }
-    }
-
-    @Override
-    public final rmb i(int i, int i2, byte[] bArr) {
-        return gp9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void r(byte[] r26, int r27, int r28, defpackage.anb r29, defpackage.sv2 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pvc.r(byte[], int, int, anb, sv2):void");
-    }
-
-    @Override
-    public final int s() {
-        return 2;
-    }
-
-    @Override
-    public final void reset() {
     }
 }

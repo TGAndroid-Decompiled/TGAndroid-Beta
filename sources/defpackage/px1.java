@@ -17,10 +17,10 @@ public final class px1 implements View.OnLongClickListener {
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 return chatActivityEnterView.j1(view);
             default:
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 az1 az1Var = chatActivityEnterView.F0;
                 if (az1Var != null && az1Var.length() > 0) {
                     return chatActivityEnterView.j1(view);

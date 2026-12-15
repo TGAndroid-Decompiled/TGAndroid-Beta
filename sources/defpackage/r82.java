@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
-public final class r82 extends qp8 {
+public final class r82 extends qq8 {
     public final t82 G;
 
     public r82(t82 t82Var, Context context, int i) {
@@ -12,29 +12,29 @@ public final class r82 extends qp8 {
     }
 
     @Override
-    public final void h(zz zzVar, ActionMode actionMode) {
-        if (zzVar.isFocused() && zzVar.hasSelection()) {
+    public final void h(a00 a00Var, ActionMode actionMode) {
+        if (a00Var.isFocused() && a00Var.hasSelection()) {
             Menu menu = actionMode.getMenu();
             if (menu.findItem(16908321) != null) {
-                hw1.F6(menu, ((hw1) ((v82) this.G.e).d.k1).h, false, true, true, true);
+                gw1.D6(menu, ((gw1) ((v82) this.G.e).d.k1).h, false, true, true, true);
             }
         }
     }
 
     @Override
     public final void j(boolean z) {
-        r63 r63Var = v82.E1;
-        ((v82) this.G.e).p0(this, z);
+        f73 f73Var = v82.E1;
+        ((v82) this.G.e).q0(this, z);
     }
 
     @Override
-    public final void k(qp8 qp8Var) {
-        r63 r63Var = v82.E1;
-        ((v82) this.G.e).q0(qp8Var);
+    public final void k(qq8 qq8Var) {
+        f73 f73Var = v82.E1;
+        ((v82) this.G.e).r0(qq8Var);
     }
 
     @Override
-    public final void l(zz zzVar) {
-        ((v82) this.G.e).d.A0(zzVar, true);
+    public final void l(a00 a00Var) {
+        ((v82) this.G.e).d.A0(a00Var, true);
     }
 }

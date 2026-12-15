@@ -1,45 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class hn7 extends xz5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hn7 extends c4 {
+    public static final Parcelable.Creator<hn7> CREATOR = new n37((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    public hn7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public hn7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
     @Override
-    public final String toString() {
-        return xz5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final hn7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            hn7 hn7Var = (hn7) arrayList.get(i2);
-            if (hn7Var.b == i) {
-                return hn7Var;
-            }
-        }
-        return null;
-    }
-
-    public final in7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            in7 in7Var = (in7) arrayList.get(i2);
-            if (in7Var.b == i) {
-                return in7Var;
-            }
-        }
-        return null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9f.s(parcel, r);
     }
 }

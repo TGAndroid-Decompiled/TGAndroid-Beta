@@ -1,94 +1,116 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class vr4 extends URLSpan {
-    public static final int e = 0;
-    public final String a;
-    public final TLRPC.TL_messageEntityFormattedDate b;
-    public final bvb c;
-    public final boolean d;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Trace;
+import java.util.List;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class vr4 {
+    public static final bp6 a = new bp6(16);
+    public static final ThreadPoolExecutor b;
+    public static final Object c;
+    public static final iva d;
 
-    public vr4(vr4 vr4Var, boolean z) {
-        super(vr4Var.a);
-        this.a = vr4Var.a;
-        this.b = vr4Var.b;
-        this.c = vr4Var.c;
-        this.d = z;
+    static {
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), (ThreadFactory) new Object());
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        b = threadPoolExecutor;
+        c = new Object();
+        d = new iva(0);
     }
 
-    public static CharSequence a(CharSequence charSequence, boolean z) {
-        String str;
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            vr4[] vr4VarArr = (vr4[]) spanned.getSpans(0, spanned.length(), vr4.class);
-            int length = vr4VarArr.length;
-            ?? r4 = 0;
-            int i = 0;
-            while (i < length) {
-                vr4 vr4Var = vr4VarArr[i];
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = vr4Var.b;
-                if (tL_messageEntityFormattedDate.flags != 0 && (vr4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
-                    if (r4 == 0) {
-                        charSequence = new SpannableStringBuilder(spanned);
-                        r4 = charSequence;
-                    }
-                    int spanStart = r4.getSpanStart(vr4Var);
-                    int spanEnd = r4.getSpanEnd(vr4Var);
-                    if (spanStart >= 0 && spanEnd >= spanStart) {
-                        if (z) {
-                            str = jh6.A(vr4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
-                        } else {
-                            str = vr4Var.a;
-                        }
-                        r4.removeSpan(vr4Var);
-                        r4.replace(spanStart, spanEnd, str);
-                        r4.setSpan(new vr4(vr4Var, z), spanStart, str.length() + spanStart, 33);
-                    }
-                }
-                i++;
-                r4 = r4;
+    public static String a(int i, List list) {
+        StringBuilder sb = new StringBuilder();
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            sb.append(((pr4) list.get(i2)).e);
+            sb.append("-");
+            sb.append(i);
+            if (i2 < list.size() - 1) {
+                sb.append(";");
             }
         }
-        return charSequence;
+        return sb.toString();
     }
 
-    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
-        return a(spannableStringBuilder, false);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        bvb bvbVar = this.c;
-        if (bvbVar != null) {
-            bvbVar.a(textPaint);
+    public static ur4 b(String str, Context context, List list, int i) {
+        ur4 ur4Var;
+        int i2;
+        Typeface b2;
+        bp6 bp6Var = a;
+        mcf.a("getFontSync");
+        try {
+            Typeface typeface = (Typeface) bp6Var.a(str);
+            if (typeface != null) {
+                ur4Var = new ur4(typeface);
+            } else {
+                try {
+                    as4 a2 = or4.a(context, list);
+                    List list2 = a2.b;
+                    boolean z = a2.c;
+                    if (z) {
+                        if (z) {
+                            i2 = -2;
+                        }
+                        i2 = -3;
+                    } else {
+                        bs4[] bs4VarArr = (bs4[]) list2.get(0);
+                        if (bs4VarArr != null && bs4VarArr.length != 0) {
+                            int length = bs4VarArr.length;
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 < length) {
+                                    int i4 = bs4VarArr[i3].e;
+                                    if (i4 != 0) {
+                                        if (i4 >= 0) {
+                                            i2 = i4;
+                                        }
+                                    } else {
+                                        i3++;
+                                    }
+                                } else {
+                                    i2 = 0;
+                                    break;
+                                }
+                            }
+                            i2 = -3;
+                        } else {
+                            i2 = 1;
+                        }
+                    }
+                    if (i2 != 0) {
+                        ur4Var = new ur4(i2);
+                    } else {
+                        if (list2.size() > 1 && Build.VERSION.SDK_INT >= 29) {
+                            wcf wcfVar = phc.a;
+                            mcf.a("TypefaceCompat.createFromFontInfoWithFallback");
+                            b2 = phc.a.c(context, list2, i);
+                            Trace.endSection();
+                        } else {
+                            bs4[] bs4VarArr2 = (bs4[]) list2.get(0);
+                            wcf wcfVar2 = phc.a;
+                            mcf.a("TypefaceCompat.createFromFontInfo");
+                            b2 = phc.a.b(context, bs4VarArr2, i);
+                            Trace.endSection();
+                        }
+                        if (b2 != null) {
+                            bp6Var.b(str, b2);
+                            ur4Var = new ur4(b2);
+                        } else {
+                            ur4Var = new ur4(-3);
+                        }
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    ur4Var = new ur4(-1);
+                }
+            }
+            return ur4Var;
+        } finally {
+            Trace.endSection();
         }
-        if (i == color) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-    }
-
-    public vr4(String str, bvb bvbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
-        super(str);
-        this.a = str;
-        this.b = tL_messageEntityFormattedDate;
-        this.c = bvbVar;
-        this.d = false;
-    }
-
-    @Override
-    public final void onClick(View view) {
     }
 }

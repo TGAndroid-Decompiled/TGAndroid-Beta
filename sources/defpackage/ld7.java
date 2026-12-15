@@ -1,91 +1,205 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class ld7 implements Runnable {
-    public final byte a = 1;
-    public final li7 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ld7 extends vy0 {
+    public final rf0 h1;
+    public final boolean i1;
+    public final boolean j1;
+    public final t28 k1;
+    public final EditTextBoldCursor l1;
+    public final gu0 m1;
+    public final o61 n1;
+    public final jo o1;
+    public final ik p1;
+    public final ik q1;
+    public ik r1;
+    public long s1;
+    public int t1;
+    public boolean u1;
+    public final ip2[] v1;
+    public boolean w1;
 
-    public ld7(li7 li7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, vn6 vn6Var, int i, long j2) {
-        this.b = li7Var;
-        this.f = arrayList;
-        this.c = j;
-        this.h = updates_channeldifference;
-        this.n = chat;
-        this.r = vn6Var;
-        this.d = i;
-        this.e = j2;
+    public ld7(android.content.Context r39, int r40, long r41, defpackage.md7 r43, defpackage.gw1 r44, defpackage.rxb r45, int r46, defpackage.qmc r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ld7.<init>(android.content.Context, int, long, md7, gw1, rxb, int, qmc):void");
     }
 
-    @Override
-    public final void run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                li7 li7Var = this.b;
-                boolean[] zArr = (boolean[]) this.f;
-                zk7 zk7Var = (zk7) this.h;
-                long j = this.c;
-                ?? r8 = (Runnable[]) this.n;
-                long j2 = this.e;
-                int i2 = this.d;
-                zh7 zh7Var = (zh7) this.r;
-                if (!zArr[0]) {
-                    am.f3(new kf(li7Var, zArr, zk7Var.P(j), r8, j2, i2, zh7Var, (byte) 3));
-                    return;
+    public static String A0(long j) {
+        if (j <= 0) {
+            return fi6.M0(2131746734, null);
+        }
+        String x = fi6.x(j, true);
+        if (!x.isEmpty()) {
+            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
+        }
+        return x;
+    }
+
+    public final void B0(ik ikVar, boolean z, boolean z2, boolean z3) {
+        int i;
+        boolean z4;
+        boolean z5;
+        float f;
+        ik ikVar2 = this.r1;
+        int i2 = this.t1;
+        this.t1 = 0;
+        if (ikVar != null) {
+            this.r1 = ikVar;
+            i = 0;
+        } else {
+            ikVar = ik.j(0L, jk.a);
+            this.r1 = ikVar;
+            i = this.t1 | 1;
+            this.t1 = i;
+        }
+        if (this.q1.b < ikVar.b) {
+            this.t1 = i | 4;
+        }
+        if (!ikVar.l() && this.p1.b > this.r1.b) {
+            this.t1 |= 2;
+        }
+        if (!z2 && ikVar2.b == this.r1.b) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        if (!z2 && i2 == this.t1) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z5) {
+            t28 t28Var = this.k1;
+            if (this.t1 == 0) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            t28Var.a(f);
+            t28 t28Var2 = this.k1;
+            int i3 = this.t1;
+            if ((i3 & 4) != 0) {
+                t28Var2.setText(fi6.a0(null, null, 2131743974, this.q1.g()));
+            } else if ((i3 & 2) != 0) {
+                t28Var2.setText(fi6.a0(null, null, 2131743973, this.p1.g()));
+            } else {
+                t28Var2.setText(fi6.M0(2131746719, null));
+            }
+        }
+        if (z4 || z5) {
+            o61 o61Var = this.n1;
+            if (!this.j1) {
+                if (!this.r1.l()) {
+                    o61Var.i(g9b.a1(false, fi6.a0(null, null, 2131746723, fi6.E(this.r1.a(), ',')), this.v1), z3, true);
+                } else {
+                    o61Var.i(fi6.M0(2131746724, null), z3, true);
                 }
-                return;
-            default:
-                li7 li7Var2 = this.b;
-                ArrayList arrayList = (ArrayList) this.f;
-                long j3 = this.c;
-                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
-                TLRPC.Chat chat = (TLRPC.Chat) this.n;
-                vn6 vn6Var = (vn6) this.r;
-                int i3 = this.d;
-                long j4 = this.e;
-                if (!arrayList.isEmpty()) {
-                    SparseArray sparseArray = new SparseArray();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        int i4 = i + 1;
-                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
-                        ArrayList arrayList2 = arrayList;
-                        long[] d2 = li7Var2.getMessagesStorage().d2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
-                        if (d2 != null) {
-                            sparseArray.put(tL_updateMessageID.id, d2);
-                        }
-                        i = i4;
-                        arrayList = arrayList2;
-                    }
-                    if (sparseArray.size() != 0) {
-                        am.f3(new af7(li7Var2, sparseArray, (byte) 1));
-                    }
-                }
-                Utilities.d.b(new uf7(li7Var2, updates_channeldifference, j3, chat, vn6Var, i3, j4));
-                return;
+            } else {
+                o61Var.i(fi6.M0(2131746725, null), z3, true);
+            }
+            z0(z3);
+        }
+        if (z4) {
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            mj0.h();
+            sb.append(mj0.f("USD", 2, (long) (this.r1.c() * ij7.s1(this.a).n4.B3.i * 1.0E-5d * 100.0d), false));
+            this.o1.c(sb, z3, true);
+        }
+        if (z && z4) {
+            String b = this.r1.b();
+            this.l1.setText(b);
+            this.l1.setSelection(b.length());
         }
     }
 
-    public ld7(li7 li7Var, boolean[] zArr, zk7 zk7Var, long j, Runnable[] runnableArr, long j2, int i, zh7 zh7Var) {
-        this.b = li7Var;
-        this.f = zArr;
-        this.h = zk7Var;
-        this.c = j;
-        this.n = runnableArr;
-        this.e = j2;
-        this.d = i;
-        this.r = zh7Var;
+    @Override
+    public final boolean R(float f, float f2) {
+        rf0 rf0Var;
+        if (this.u1 && (rf0Var = this.h1) != null && f >= rf0Var.getX() && f <= rf0Var.getX() + rf0Var.getWidth() && f2 >= rf0Var.getY() && f2 <= rf0Var.getY() + rf0Var.getHeight()) {
+            return false;
+        }
+        return super.R(f, f2);
+    }
+
+    @Override
+    public final void a0(float f) {
+        super.a0(f);
+        y0();
+    }
+
+    @Override
+    public final void i0() {
+        this.w1 = true;
+        y0();
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        bm.g3(new z97(this, (byte) 3), 50L);
+    }
+
+    public final void y0() {
+        boolean z;
+        float f;
+        boolean z2 = this.w1;
+        rf0 rf0Var = this.h1;
+        if (z2 && !this.I && rf0Var != null && this.b.getY() > bm.M(32.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.u1 != z) {
+            this.u1 = z;
+            if (rf0Var != null) {
+                rf0Var.setEnabled(z);
+                rf0Var.setClickable(z);
+                ViewPropertyAnimator animate = rf0Var.animate();
+                float f2 = 0.6f;
+                float f3 = 1.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.6f;
+                }
+                ViewPropertyAnimator scaleX = animate.scaleX(f);
+                if (z) {
+                    f2 = 1.0f;
+                }
+                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
+                if (!z) {
+                    f3 = 0.0f;
+                }
+                zs8.t(scaleY, f3, 180L);
+            }
+        }
+    }
+
+    public final void z0(boolean z) {
+        boolean z2;
+        if (this.t1 == 0 && (this.r1.b >= 0 || this.s1 > 0)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        o61 o61Var = this.n1;
+        if (o61Var.e0 != z2) {
+            o61Var.setEnabled(z2);
+            o61Var.setClickable(z2);
+            float f = 0.6f;
+            if (z) {
+                ViewPropertyAnimator animate = o61Var.animate();
+                if (z2) {
+                    f = 1.0f;
+                }
+                zs8.t(animate, f, 180L);
+                return;
+            }
+            if (z2) {
+                f = 1.0f;
+            }
+            o61Var.setAlpha(f);
+        }
     }
 }

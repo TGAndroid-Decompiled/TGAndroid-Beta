@@ -1,42 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-public final class f81 extends i71 {
-    public final g81 f0;
+import android.util.SparseArray;
+public final class f81 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    public f81(g81 g81Var, Context context) {
-        super(context, 11, i71.a0, 0, i71.b0);
-        this.f0 = g81Var;
+    public f81(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final void c(int i, boolean z) {
-        i81 i81Var = (i81) this.f0.f;
-        if (!z) {
-            i81Var.b.t1();
-            return;
+    public final void a(o81 o81Var, int i) {
+        SparseArray sparseArray = this.d;
+        g81 g81Var = (g81) sparseArray.get(i, null);
+        if (g81Var == null) {
+            g81Var = new g81();
+            sparseArray.put(i, g81Var);
         }
-        int i2 = -1;
-        if (i == 8) {
-            i = -1;
-        }
-        int i3 = 0;
-        while (true) {
-            if (i3 < i81Var.g0.size()) {
-                e81 e81Var = (e81) i81Var.g0.get(i3);
-                if (e81Var != null && e81Var.a == 11 && e81Var.f == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            i81Var.b.k1(new se(i2, (byte) 2), 0, true);
-        } else {
-            i81Var.b.t1();
+        long j = o81Var.c;
+        g81Var.a += j;
+        this.c += j;
+        this.b++;
+        g81Var.b.add(o81Var);
+    }
+
+    public final void b(o81 o81Var) {
+        g81 g81Var = (g81) this.d.get(o81Var.d, null);
+        if (g81Var != null && g81Var.b.remove(o81Var)) {
+            long j = g81Var.a;
+            long j2 = o81Var.c;
+            g81Var.a = j - j2;
+            this.c -= j2;
+            this.b--;
         }
     }
 }

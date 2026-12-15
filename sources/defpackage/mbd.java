@@ -1,15 +1,11 @@
 package defpackage;
-public final class mbd extends lbd {
-    @Override
-    public final boolean b() {
-        if ((this.a.getDecorView().getSystemUiVisibility() & 16) != 0) {
-            return true;
-        }
-        return false;
-    }
 
-    @Override
-    public final void d() {
-        i(16);
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface mbd {
+    Bitmap canvas(int i);
+
+    Paint deviceFont(int i);
+
+    Bitmap image(int i);
 }

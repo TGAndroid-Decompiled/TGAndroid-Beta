@@ -1,25 +1,46 @@
 package defpackage;
-public final class zv3 extends ho {
-    public final byte e0;
-    public final hw3 f0;
 
-    public zv3(hw3 hw3Var, byte b) {
-        super(false, false, false);
-        this.e0 = b;
-        this.f0 = hw3Var;
+import java.nio.ByteBuffer;
+public final class zv3 extends f2 {
+    public static final vl4 n;
+    public static final vl4 r;
+
+    static {
+        pb4 pb4Var = new pb4(zv3.class, "ESDescriptorBox.java");
+        pb4Var.e(pb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        pb4Var.e(pb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = pb4Var.e(pb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = pb4Var.e(pb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        hw3 hw3Var = this.f0;
-        switch (b) {
-            case 0:
-                hw3Var.invalidate();
-                return;
-            default:
-                hw3Var.invalidate();
-                return;
+    public final boolean equals(Object obj) {
+        ds1.s(pb4.c(n, this, this, obj));
+        if (this != obj) {
+            if (obj != null && zv3.class == obj.getClass()) {
+                ByteBuffer byteBuffer = this.e;
+                ByteBuffer byteBuffer2 = ((zv3) obj).e;
+                if (byteBuffer != null) {
+                    if (byteBuffer.equals(byteBuffer2)) {
+                        return true;
+                    }
+                    return false;
+                } else if (byteBuffer2 == null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        ds1.s(pb4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

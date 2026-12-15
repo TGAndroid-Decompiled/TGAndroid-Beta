@@ -1,80 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class n6d {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public xn1 l;
-    public final ArrayList m = new ArrayList();
+import android.util.LongSparseArray;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
+public final class n6d extends d6 {
+    public final WallpapersListActivity a;
 
-    public n6d(int i) {
-        this.a = i;
+    public n6d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    public final void a() {
-        xn1 xn1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+    @Override
+    public final void b(int i) {
+        yua yuaVar;
+        yua yuaVar2;
+        WallpapersListActivity wallpapersListActivity = this.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.f0;
+        if (i == -1) {
+            yuaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (yuaVar.M()) {
+                longSparseArray.clear();
+                yuaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+                yuaVar2.L();
+                wallpapersListActivity.J0();
+                return;
             }
-            if (!this.i && (xn1Var = this.l) != null) {
-                xn1Var.run();
+            wallpapersListActivity.finishFragment();
+        } else if (i == 4) {
+            if (wallpapersListActivity.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
+                String G = fi6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = G;
+                deVar.U = fi6.a0("DeleteChatBackgroundsAlert", null, 2131751513, new Object[0]);
+                alertDialog$Builder.j(fi6.M0(2131751557, null), new m6d(this));
+                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                wallpapersListActivity.showDialog(deVar);
+                TextView textView = (TextView) deVar.d(-1);
+                if (textView != null) {
+                    xyb.X(textView, vxb.k7, null);
+                }
             }
+        } else if (i == 3) {
+            nm3 nm3Var = new nm3(go4.j(3, "onlySelect", "dialogsType", true));
+            nm3Var.E2 = new m6d(this);
+            wallpapersListActivity.presentFragment(nm3Var);
         }
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!uma.s0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(uw0 uw0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            p6d.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = uw0Var.getUrl();
-        this.e = uw0Var.getProgress();
-        this.f = uw0Var.b;
-        xn1 xn1Var = this.l;
-        if (xn1Var != null) {
-            xn1Var.run();
-        }
-        this.l = p6d.e(uw0Var, new l6d(this, (byte) 1));
     }
 }

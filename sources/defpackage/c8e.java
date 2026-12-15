@@ -1,17 +1,15 @@
 package defpackage;
-public final class c8e implements fy7 {
-    public static final c8e a = new Object();
+public abstract class c8e {
+    public static final v7e a;
+    public static final v7e b;
 
     static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+        v7e v7eVar = null;
+        try {
+            v7eVar = (v7e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = v7eVar;
+        b = new Object();
     }
 }

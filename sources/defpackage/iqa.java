@@ -1,9 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class iqa extends ca7 {
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class iqa extends ScrollSlidingTextTabStrip {
+    public final nsa r0;
+
+    public iqa(nsa nsaVar, Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        this.r0 = nsaVar;
+    }
+
     @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+    public final int f(int i) {
+        return this.r0.g1(i);
     }
 }

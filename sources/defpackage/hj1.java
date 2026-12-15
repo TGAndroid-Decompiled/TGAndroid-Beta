@@ -1,37 +1,113 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hj1 implements RequestDelegate {
-    public final byte a;
-    public final pj1 b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public final class hj1 implements rxb {
+    public final ij1 a;
 
-    public hj1(pj1 pj1Var, byte b) {
-        this.a = b;
-        this.b = pj1Var;
+    public hj1(ij1 ij1Var) {
+        this.a = ij1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        pj1 pj1Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new i41(pj1Var, tLObject, (byte) 27));
-                return;
-            case 1:
-                am.f3(new i41(pj1Var, tL_error, (byte) 26));
-                return;
-            case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    am.f3(new gj1(pj1Var, (byte) 5));
-                    return;
-                }
-                return;
-            default:
-                am.f3(new xw0(pj1Var, tL_error, tLObject, (byte) 19));
-                return;
+    public final boolean a() {
+        return this.a.K;
+    }
+
+    @Override
+    public final ColorFilter b() {
+        return vxb.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        if (str.equals("paintDivider")) {
+            return this.a.z0;
         }
+        return vxb.U0(str);
+    }
+
+    @Override
+    public final sha d() {
+        return vxb.X;
+    }
+
+    @Override
+    public final boolean e() {
+        return doa.C0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        ij1 ij1Var = this.a;
+        Drawable drawable = ij1Var.y0;
+        Drawable drawable2 = ij1Var.x0;
+        if (str.equals("drawableMsgIn")) {
+            return ij1Var.t0;
+        }
+        if (str.equals("drawableMsgInSelected")) {
+            return ij1Var.u0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return ij1Var.v0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return ij1Var.w0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(i(vxb.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        } else if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(i(vxb.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        } else {
+            rxb rxbVar = ij1Var.r0;
+            if (rxbVar != null) {
+                return rxbVar.getDrawable(str);
+            }
+            return vxb.P0(str);
+        }
+    }
+
+    @Override
+    public final int i(int i) {
+        ij1 ij1Var = this.a;
+        SparseIntArray sparseIntArray = ij1Var.s0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        rxb rxbVar = ij1Var.r0;
+        if (rxbVar != null) {
+            return rxbVar.i(i);
+        }
+        return vxb.v0(null, i, false);
+    }
+
+    @Override
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final rxb h() {
+        return this;
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

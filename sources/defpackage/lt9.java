@@ -1,3 +1,3 @@
 package defpackage;
-public interface lt9 {
+public final class lt9 extends rt9 {
 }

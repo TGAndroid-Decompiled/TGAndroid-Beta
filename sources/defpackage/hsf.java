@@ -1,45 +1,28 @@
 package defpackage;
-public abstract class hsf implements Cloneable {
-    public final isf a;
-    public isf b;
+public final class hsf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final ctd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public hsf(isf isfVar) {
-        this.a = isfVar;
-        if (!isfVar.g()) {
-            this.b = (isf) isfVar.h(4, null);
-        } else {
-            ih6.i("Default instance must be immutable.");
-            throw null;
-        }
-    }
-
-    public final defpackage.isf a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsf.a():isf");
-    }
-
-    public final isf b() {
-        boolean g = this.b.g();
-        isf isfVar = this.b;
-        if (!g) {
-            return isfVar;
-        }
-        isfVar.getClass();
-        duf.c.a(isfVar.getClass()).a(isfVar);
-        isfVar.d();
-        return this.b;
-    }
-
-    public final void c() {
-        if (!this.b.g()) {
-            isf isfVar = (isf) this.a.h(4, null);
-            duf.c.a(isfVar.getClass()).c(isfVar, this.b);
-            this.b = isfVar;
-        }
-    }
-
-    public final Object clone() {
-        hsf hsfVar = (hsf) this.a.h(5, null);
-        hsfVar.b = b();
-        return hsfVar;
+    public hsf(v7f v7fVar) {
+        this.a = v7fVar.a;
+        this.b = v7fVar.b;
+        this.c = v7fVar.c;
+        this.d = v7fVar.d;
+        this.e = (ctd) v7fVar.k;
+        this.f = v7fVar.e;
+        this.g = v7fVar.f;
+        this.h = v7fVar.g;
+        this.i = v7fVar.h;
+        this.j = v7fVar.i;
+        this.k = v7fVar.j;
     }
 }

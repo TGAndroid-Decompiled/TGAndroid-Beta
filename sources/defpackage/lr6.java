@@ -1,25 +1,72 @@
 package defpackage;
-public final class lr6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
 
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j != -1 && j != 0) {
-            pn7 pn7Var = (pn7) this.d;
-            long j2 = j * pn7Var.g;
-            int i2 = this.b;
-            if (i2 != -1 && (i = this.c) != -1) {
-                j2 -= i2 + i;
-            }
-            if (j2 > 0) {
-                return nkc.Z(pn7Var.d, j2 - 1);
-            }
-            return -9223372036854775807L;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+public abstract class lr6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof dr6) {
+            return ((dr6) map).a();
         }
-        return -9223372036854775807L;
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+        }
+        return obj2;
+    }
+
+    public static int b(int i) {
+        if (i < 0) {
+            return i;
+        }
+        if (i < 3) {
+            return i + 1;
+        }
+        if (i < 1073741824) {
+            return (int) ((i / 0.75f) + 1.0f);
+        }
+        return Integer.MAX_VALUE;
+    }
+
+    public static Map c(c68... c68VarArr) {
+        if (c68VarArr.length > 0) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(b(c68VarArr.length));
+            d(linkedHashMap, c68VarArr);
+            return linkedHashMap;
+        }
+        return w54.a;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, c68[] c68VarArr) {
+        for (c68 c68Var : c68VarArr) {
+            linkedHashMap.put(c68Var.a, c68Var.b);
+        }
+    }
+
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size != 0) {
+            int i = 0;
+            if (size != 1) {
+                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+                int size2 = arrayList.size();
+                while (i < size2) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    c68 c68Var = (c68) obj;
+                    linkedHashMap.put(c68Var.a, c68Var.b);
+                }
+                return linkedHashMap;
+            }
+            c68 c68Var2 = (c68) arrayList.get(0);
+            c68Var2.getClass();
+            Map singletonMap = Collections.singletonMap(c68Var2.a, c68Var2.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        return w54.a;
     }
 }

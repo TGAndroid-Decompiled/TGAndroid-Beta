@@ -1,32 +1,22 @@
 package defpackage;
-
-import android.app.Notification;
-import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public abstract class uu7 {
-    public static Notification.MediaStyle a() {
-        return new Notification.MediaStyle();
+public final class uu7 extends mk6 implements ov5 {
+    @Override
+    public final boolean i() {
+        return false;
     }
 
-    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
-        if (iArr != null) {
-            e(mediaStyle, iArr);
-        }
-        if (mediaSessionCompat$Token != null) {
-            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
-        }
-        return mediaStyle;
+    @Override
+    public final boolean isActive() {
+        return true;
     }
 
-    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
-        mediaStyle.setMediaSession(token);
+    @Override
+    public final String toString() {
+        return super.toString();
     }
 
-    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
-        builder.setStyle(mediaStyle);
-    }
-
-    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
-        mediaStyle.setShowActionsInCompactView(iArr);
+    @Override
+    public final uu7 b() {
+        return this;
     }
 }

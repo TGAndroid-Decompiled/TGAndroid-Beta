@@ -1,104 +1,89 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class yqf extends AbstractList implements qsf {
-    public boolean a;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+public final class yqf extends zjf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
-    public yqf(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
             }
+            try {
+                c = unsafe.objectFieldOffset(brf.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(brf.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(brf.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(zqf.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(zqf.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                irb.c(e2);
+            } catch (RuntimeException e3) {
+                throw e3;
+            }
+        } catch (PrivilegedActionException e4) {
+            gfc.h("Could not initialize intrinsics", e4.getCause());
         }
-        return true;
-    }
-
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        t8d.b();
     }
 
     @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public final vqf a(brf brfVar) {
+        vqf vqfVar;
+        vqf vqfVar2 = vqf.d;
+        do {
+            vqfVar = brfVar.b;
+            if (vqfVar2 == vqfVar) {
+                break;
+            }
+        } while (!e(brfVar, vqfVar, vqfVar2));
+        return vqfVar;
     }
 
     @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
+    public final zqf b(brf brfVar) {
+        zqf zqfVar;
+        zqf zqfVar2 = zqf.c;
+        do {
+            zqfVar = brfVar.c;
+            if (zqfVar2 == zqfVar) {
+                break;
+            }
+        } while (!g(brfVar, zqfVar, zqfVar2));
+        return zqfVar;
     }
 
     @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
+    public final void c(zqf zqfVar, zqf zqfVar2) {
+        a.putObject(zqfVar, f, zqfVar2);
     }
 
     @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
+    public final void d(zqf zqfVar, Thread thread) {
+        a.putObject(zqfVar, e, thread);
     }
 
     @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final boolean e(brf brfVar, vqf vqfVar, vqf vqfVar2) {
+        return alf.a(a, brfVar, b, vqfVar, vqfVar2);
+    }
+
+    @Override
+    public final boolean f(brf brfVar, Object obj, Object obj2) {
+        return alf.a(a, brfVar, d, obj, obj2);
+    }
+
+    @Override
+    public final boolean g(brf brfVar, zqf zqfVar, zqf zqfVar2) {
+        return alf.a(a, brfVar, c, zqfVar, zqfVar2);
     }
 }

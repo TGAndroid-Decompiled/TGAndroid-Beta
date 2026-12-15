@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
-public final class r76 implements OnBackInvokedCallback {
-    public final LaunchActivity a;
+public final class r76 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public r76(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public r76(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public final void onBackInvoked() {
-        boolean R1 = am.R1();
-        LaunchActivity launchActivity = this.a;
-        if (R1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.d0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.j1) {
-                    actionBarLayout.F();
-                    return;
-                }
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.D1;
+                launchActivity.v0.invalidate();
                 return;
-            }
-            launchActivity.onBackPressed();
+            default:
+                String str2 = LaunchActivity.D1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
         }
     }
 }

@@ -1,32 +1,28 @@
 package defpackage;
-public final class ac7 implements Runnable {
-    public final byte a;
-    public final bc7 b;
 
-    public ac7(bc7 bc7Var, byte b) {
-        this.a = b;
-        this.b = bc7Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class ac7 extends sva {
+    public final Paint O0;
+    public final rxb P0;
+
+    public ac7(Context context, rxb rxbVar) {
+        super(context);
+        this.P0 = rxbVar;
+        this.O0 = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bc7 bc7Var = this.b;
-        switch (b) {
-            case 0:
-                bc7Var.W = null;
-                if (o21.a) {
-                    lf4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            default:
-                bc7Var.W = null;
-                if (o21.a) {
-                    lf4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int u0 = vxb.u0(vxb.E5, this.P0);
+        Paint paint = this.O0;
+        paint.setColor(u0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - bm.M(8.0f), height, paint);
+        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + bm.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

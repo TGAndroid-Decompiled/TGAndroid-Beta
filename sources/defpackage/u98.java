@@ -1,32 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class u98 implements ka8 {
-    public final p a;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class u98 extends TwoStepVerificationActivity {
+    public final a64 d0;
 
-    public u98(p pVar) {
-        this.a = pVar;
+    public u98(a64 a64Var) {
+        this.d0 = a64Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.I0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override
-    public final void b() {
+    public final void onFragmentDestroy() {
+        a64 a64Var = this.d0;
+        if ((((il4) a64Var.c) != null || ((z75) a64Var.d) != null) && !a64Var.b) {
+            a64Var.f();
+        }
+        super.onFragmentDestroy();
     }
 }

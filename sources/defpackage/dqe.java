@@ -1,17 +1,38 @@
 package defpackage;
-public final class dqe implements fy7 {
-    public static final dqe a = new Object();
+public final class dqe extends buf {
+    private static final dqe zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private dpe zzi;
+    private int zzj;
 
     static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(dqe.class, bufVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new auf(zzb);
+                }
+                return new buf();
+            }
+            return new yvf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", xl5.h, "zzg", "zzh", "zzi", "zzj", bm2.h});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

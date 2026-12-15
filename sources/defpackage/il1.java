@@ -1,50 +1,54 @@
 package defpackage;
-public final class il1 extends kl1 {
-    public static final il1 c = new il1("CharMatcher.any()", (byte) 0);
-    public static final il1 d = new il1("CharMatcher.ascii()", (byte) 1);
-    public static final il1 e = new il1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final il1 f = new il1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
 
-    public il1(String str, byte b) {
-        this.b = b;
-        this.a = str;
-    }
+import java.util.Arrays;
+public final class il1 {
+    public final byte a;
+    public char[] b;
+    public int c;
 
-    @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
         }
     }
 
-    @Override
-    public final ol1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
+    public final void b() {
+        hl1 hl1Var = hl1.c;
+        char[] cArr = this.b;
+        hl1Var.getClass();
+        cArr.getClass();
+        synchronized (hl1Var) {
+            int i = hl1Var.b;
+            if (cArr.length + i < qt.a) {
+                hl1Var.b = i + cArr.length;
+                hl1Var.a.addLast(cArr);
+            }
         }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
     }
 
     public final String toString() {
-        return this.a;
+        switch (this.a) {
+            case 0:
+                return new String(this.b, 0, this.c);
+            default:
+                return new String(this.b, 0, this.c);
+        }
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
+public final class zpe implements cz7 {
+    public static final zpe a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class zpe implements IInterface {
-    public final IBinder a;
-
-    public zpe(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        c4c.y(c4c.q(szd.class, new kyd(1)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

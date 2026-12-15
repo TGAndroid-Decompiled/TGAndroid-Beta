@@ -1,88 +1,71 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class ce3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final zf9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final he3 e;
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class ce3 implements Callable {
+    public final byte a;
+    public final de3 b;
 
-    public ce3(he3 he3Var, zf9 zf9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = he3Var;
-        this.b = zf9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public ce3(de3 de3Var, byte b) {
+        this.a = b;
+        this.b = de3Var;
+    }
+
+    private final Object a() {
+        String byteArrayOutputStream;
+        de3 de3Var = this.b;
+        synchronized (de3Var) {
+            bm5 bm5Var = (bm5) de3Var.a.get();
+            ArrayList b = bm5Var.b();
+            bm5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                fb0 fb0Var = (fb0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", fb0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) fb0Var.b));
+                jSONArray.put(jSONObject);
+            }
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+            try {
+                gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                gZIPOutputStream.close();
+                base64OutputStream.close();
+                byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+            } catch (Throwable th) {
+                try {
+                    gZIPOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+        return byteArrayOutputStream;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final Object call() {
         switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zf9 zf9Var = this.b;
-        he3 he3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
-        switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (he3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                he3Var.Q();
-                he3Var.d(zf9Var);
-                he3Var.A.remove(zf9Var);
-                he3Var.G();
-                return;
+                return a();
             default:
-                viewPropertyAnimator.setListener(null);
-                he3Var.M();
-                he3Var.u(zf9Var);
-                he3Var.y.remove(zf9Var);
-                he3Var.G();
-                return;
+                de3 de3Var = this.b;
+                synchronized (de3Var) {
+                    ((bm5) de3Var.a.get()).i(System.currentTimeMillis(), ((ig3) de3Var.c.get()).a());
+                }
+                return null;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-    }
-
-    public ce3(he3 he3Var, zf9 zf9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = he3Var;
-        this.b = zf9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
     }
 }

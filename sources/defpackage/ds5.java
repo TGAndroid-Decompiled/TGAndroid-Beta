@@ -1,51 +1,354 @@
 package defpackage;
 
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-public final class ds5 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final int c;
-    public final boolean d;
+import java.util.Arrays;
+import java.util.Locale;
+public final class ds5 extends y9f {
+    public static final e95 b = new e95((byte) 3);
+    public static final e95 c = new e95((byte) 4);
+    public final bs5 a;
 
-    public ds5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public ds5(bs5 bs5Var) {
+        this.a = bs5Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                ru7.f(i).k(142, str, Boolean.valueOf(z));
-                return;
-            default:
-                g9d g9dVar = (g9d) j9d.a.get(str);
-                if (g9dVar != null && g9dVar.v != null) {
-                    if (j9d.g.contains(g9dVar)) {
-                        g9dVar.M = i;
-                        g9dVar.v.m(i);
-                        return;
-                    }
-                    g9dVar.M = i;
-                    g9dVar.N = z;
-                    ArrayList arrayList = j9d.f;
-                    arrayList.remove(g9dVar);
-                    arrayList.add(g9dVar);
-                    j9d.o();
-                    return;
+    public static jp d(p68 p68Var, int i, int i2) {
+        int v;
+        String str;
+        byte[] copyOfRange;
+        int A = p68Var.A();
+        Charset s = s(A);
+        int i3 = i - 1;
+        byte[] bArr = new byte[i3];
+        p68Var.k(0, i3, bArr);
+        if (i2 == 2) {
+            str = "image/" + f2e.c(new String(bArr, 0, 3, StandardCharsets.ISO_8859_1));
+            if ("image/jpg".equals(str)) {
+                str = "image/jpeg";
+            }
+            v = 2;
+        } else {
+            v = v(0, bArr);
+            String c2 = f2e.c(new String(bArr, 0, v, StandardCharsets.ISO_8859_1));
+            if (c2.indexOf(47) == -1) {
+                str = "image/".concat(c2);
+            } else {
+                str = c2;
+            }
+        }
+        int i4 = bArr[v + 1] & 255;
+        int i5 = v + 2;
+        int u = u(i5, A, bArr);
+        String str2 = new String(bArr, i5, u - i5, s);
+        int r = r(A) + u;
+        if (i3 <= r) {
+            copyOfRange = gmc.b;
+        } else {
+            copyOfRange = Arrays.copyOfRange(bArr, r, i3);
+        }
+        return new jp(i4, str, str2, copyOfRange);
+    }
+
+    public static el1 e(p68 p68Var, int i, int i2, boolean z, int i3, bs5 bs5Var) {
+        long j;
+        int i4 = p68Var.b;
+        int v = v(i4, p68Var.a);
+        String str = new String(p68Var.a, i4, v - i4, StandardCharsets.ISO_8859_1);
+        p68Var.N(v + 1);
+        int m = p68Var.m();
+        int m2 = p68Var.m();
+        if (m > m2) {
+            return null;
+        }
+        long C = p68Var.C();
+        if (C == 4294967295L) {
+            C = -1;
+        }
+        long C2 = p68Var.C();
+        if (C2 == 4294967295L) {
+            j = -1;
+        } else {
+            j = C2;
+        }
+        ArrayList arrayList = new ArrayList();
+        int i5 = i4 + i;
+        while (p68Var.b < i5) {
+            es5 h = h(i2, p68Var, z, i3, bs5Var);
+            if (h != null) {
+                arrayList.add(h);
+            }
+        }
+        return new el1(str, m, m2, C, j, (es5[]) arrayList.toArray(new es5[0]));
+    }
+
+    public static gl1 f(p68 p68Var, int i, int i2, boolean z, int i3, bs5 bs5Var) {
+        boolean z2;
+        boolean z3;
+        int i4 = p68Var.b;
+        int v = v(i4, p68Var.a);
+        String str = new String(p68Var.a, i4, v - i4, StandardCharsets.ISO_8859_1);
+        p68Var.N(v + 1);
+        int A = p68Var.A();
+        if ((A & 2) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if ((A & 1) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int A2 = p68Var.A();
+        String[] strArr = new String[A2];
+        for (int i5 = 0; i5 < A2; i5++) {
+            int i6 = p68Var.b;
+            int v2 = v(i6, p68Var.a);
+            strArr[i5] = new String(p68Var.a, i6, v2 - i6, StandardCharsets.ISO_8859_1);
+            p68Var.N(v2 + 1);
+        }
+        ArrayList arrayList = new ArrayList();
+        int i7 = i4 + i;
+        while (p68Var.b < i7) {
+            es5 h = h(i2, p68Var, z, i3, bs5Var);
+            if (h != null) {
+                arrayList.add(h);
+            }
+        }
+        return new gl1(str, z2, z3, strArr, (es5[]) arrayList.toArray(new es5[0]));
+    }
+
+    public static pp2 g(int i, p68 p68Var) {
+        if (i < 4) {
+            return null;
+        }
+        int A = p68Var.A();
+        Charset s = s(A);
+        byte[] bArr = new byte[3];
+        p68Var.k(0, 3, bArr);
+        String str = new String(bArr, 0, 3);
+        int i2 = i - 4;
+        byte[] bArr2 = new byte[i2];
+        p68Var.k(0, i2, bArr2);
+        int u = u(0, A, bArr2);
+        String str2 = new String(bArr2, 0, u, s);
+        int r = r(A) + u;
+        return new pp2(str, str2, l(bArr2, r, u(r, A, bArr2), s));
+    }
+
+    public static defpackage.es5 h(int r19, defpackage.p68 r20, boolean r21, int r22, defpackage.bs5 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds5.h(int, p68, boolean, int, bs5):es5");
+    }
+
+    public static cz4 i(int i, p68 p68Var) {
+        byte[] copyOfRange;
+        int A = p68Var.A();
+        Charset s = s(A);
+        int i2 = i - 1;
+        byte[] bArr = new byte[i2];
+        p68Var.k(0, i2, bArr);
+        int v = v(0, bArr);
+        String n = qm7.n(new String(bArr, 0, v, StandardCharsets.ISO_8859_1));
+        int i3 = v + 1;
+        int u = u(i3, A, bArr);
+        String l = l(bArr, i3, u, s);
+        int r = r(A) + u;
+        int u2 = u(r, A, bArr);
+        String l2 = l(bArr, r, u2, s);
+        int r2 = r(A) + u2;
+        if (i2 <= r2) {
+            copyOfRange = gmc.b;
+        } else {
+            copyOfRange = Arrays.copyOfRange(bArr, r2, i2);
+        }
+        return new cz4(n, copyOfRange, l, l2);
+    }
+
+    public static zm7 j(int i, p68 p68Var) {
+        int H = p68Var.H();
+        int D = p68Var.D();
+        int D2 = p68Var.D();
+        int A = p68Var.A();
+        int A2 = p68Var.A();
+        nf1 nf1Var = new nf1();
+        nf1Var.k(p68Var);
+        int i2 = ((i - 10) << 3) / (A + A2);
+        int[] iArr = new int[i2];
+        int[] iArr2 = new int[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            int f = nf1Var.f(A);
+            int f2 = nf1Var.f(A2);
+            iArr[i3] = f;
+            iArr2[i3] = f2;
+        }
+        return new zm7(H, D, D2, iArr, iArr2);
+    }
+
+    public static sv8 k(int i, p68 p68Var) {
+        byte[] copyOfRange;
+        byte[] bArr = new byte[i];
+        p68Var.k(0, i, bArr);
+        int v = v(0, bArr);
+        String str = new String(bArr, 0, v, StandardCharsets.ISO_8859_1);
+        int i2 = v + 1;
+        if (i <= i2) {
+            copyOfRange = gmc.b;
+        } else {
+            copyOfRange = Arrays.copyOfRange(bArr, i2, i);
+        }
+        return new sv8(str, copyOfRange);
+    }
+
+    public static String l(byte[] bArr, int i, int i2, Charset charset) {
+        if (i2 > i && i2 <= bArr.length) {
+            return new String(bArr, i, i2 - i, charset);
+        }
+        return "";
+    }
+
+    public static gvb m(int i, p68 p68Var, String str) {
+        if (i < 1) {
+            return null;
+        }
+        int A = p68Var.A();
+        int i2 = i - 1;
+        byte[] bArr = new byte[i2];
+        p68Var.k(0, i2, bArr);
+        return new gvb(str, null, n(A, 0, bArr));
+    }
+
+    public static fi9 n(int i, int i2, byte[] bArr) {
+        if (i2 >= bArr.length) {
+            return wu5.u("");
+        }
+        tu5 p = wu5.p();
+        int u = u(i2, i, bArr);
+        while (i2 < u) {
+            p.c(new String(bArr, i2, u - i2, s(i)));
+            i2 = r(i) + u;
+            u = u(i2, i, bArr);
+        }
+        fi9 f = p.f();
+        if (f.isEmpty()) {
+            return wu5.u("");
+        }
+        return f;
+    }
+
+    public static gvb o(int i, p68 p68Var) {
+        if (i < 1) {
+            return null;
+        }
+        int A = p68Var.A();
+        int i2 = i - 1;
+        byte[] bArr = new byte[i2];
+        p68Var.k(0, i2, bArr);
+        int u = u(0, A, bArr);
+        return new gvb("TXXX", new String(bArr, 0, u, s(A)), n(A, r(A) + u, bArr));
+    }
+
+    public static qkc p(int i, p68 p68Var, String str) {
+        byte[] bArr = new byte[i];
+        p68Var.k(0, i, bArr);
+        return new qkc(str, null, new String(bArr, 0, v(0, bArr), StandardCharsets.ISO_8859_1));
+    }
+
+    public static qkc q(int i, p68 p68Var) {
+        if (i < 1) {
+            return null;
+        }
+        int A = p68Var.A();
+        int i2 = i - 1;
+        byte[] bArr = new byte[i2];
+        p68Var.k(0, i2, bArr);
+        int u = u(0, A, bArr);
+        String str = new String(bArr, 0, u, s(A));
+        int r = r(A) + u;
+        return new qkc("WXXX", str, l(bArr, r, v(r, bArr), StandardCharsets.ISO_8859_1));
+    }
+
+    public static int r(int i) {
+        if (i != 0 && i != 3) {
+            return 2;
+        }
+        return 1;
+    }
+
+    public static Charset s(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return StandardCharsets.ISO_8859_1;
                 }
-                return;
+                return StandardCharsets.UTF_8;
+            }
+            return StandardCharsets.UTF_16BE;
+        }
+        return StandardCharsets.UTF_16;
+    }
+
+    public static String t(int i, int i2, int i3, int i4, int i5) {
+        if (i == 2) {
+            return String.format(Locale.US, "%c%c%c", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
+        }
+        return String.format(Locale.US, "%c%c%c%c", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+    }
+
+    public static int u(int i, int i2, byte[] bArr) {
+        int v = v(i, bArr);
+        if (i2 != 0 && i2 != 3) {
+            while (v < bArr.length - 1) {
+                if ((v - i) % 2 == 0 && bArr[v + 1] == 0) {
+                    return v;
+                }
+                v = v(v + 1, bArr);
+            }
+            return bArr.length;
+        }
+        return v;
+    }
+
+    public static int v(int i, byte[] bArr) {
+        while (i < bArr.length) {
+            if (bArr[i] == 0) {
+                return i;
+            }
+            i++;
+        }
+        return bArr.length;
+    }
+
+    public static int w(int i, p68 p68Var) {
+        byte[] bArr = p68Var.a;
+        int i2 = p68Var.b;
+        int i3 = i2;
+        while (true) {
+            int i4 = i3 + 1;
+            if (i4 < i2 + i) {
+                if ((bArr[i3] & 255) == 255 && bArr[i4] == 0) {
+                    System.arraycopy(bArr, i3 + 2, bArr, i4, (i - (i3 - i2)) - 2);
+                    i--;
+                }
+                i3 = i4;
+            } else {
+                return i;
+            }
         }
     }
 
-    public ds5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+    public static boolean x(defpackage.p68 r18, int r19, int r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds5.x(p68, int, int, boolean):boolean");
+    }
+
+    @Override
+    public final hm7 b(jm7 jm7Var, ByteBuffer byteBuffer) {
+        return c(byteBuffer.limit(), byteBuffer.array());
+    }
+
+    public final defpackage.hm7 c(int r13, byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds5.c(int, byte[]):hm7");
     }
 }

@@ -1,8 +1,12 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class dqc {
-    public bqc b;
-    public final ArrayList a = new ArrayList();
-    public final cqc c = new Object();
+    public final double a;
+    public final int b;
+    public final int c;
+
+    public dqc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
+    }
 }

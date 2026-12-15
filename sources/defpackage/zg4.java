@@ -1,6 +1,16 @@
 package defpackage;
-public final class zg4 extends vf4 {
-    public final java.lang.Object b(java.lang.Object r6, defpackage.ez2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg4.b(java.lang.Object, ez2):java.lang.Object");
+
+import java.util.LinkedHashSet;
+public final class zg4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final pha a;
+    public final qv4 b;
+    public final ov4 c;
+
+    public zg4(pha phaVar, qv4 qv4Var, ov4 ov4Var) {
+        this.a = phaVar;
+        this.b = qv4Var;
+        this.c = ov4Var;
     }
 }

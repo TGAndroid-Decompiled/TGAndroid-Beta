@@ -1,20 +1,64 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oa8 extends c4 {
-    public static final Parcelable.Creator<oa8> CREATOR = new jid((byte) 15);
-    public int a;
-    public Bundle b;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import org.telegram.ui.p;
+public final class oa8 implements OnCompleteListener, vd, a13 {
+    public final byte a;
+    public final p b;
+
+    public oa8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        int i2 = this.a;
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        i7f.b(parcel, 3, this.b);
-        i7f.s(parcel, r);
+    public final void m(x03 x03Var) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 2:
+                pVar.B0 = x03Var;
+                pVar.f[4].setText(x03Var.a);
+                return;
+            default:
+                pVar.B0 = x03Var;
+                pVar.f[4].setText(x03Var.a);
+                pVar.C0 = x03Var.d;
+                return;
+        }
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.P0(pVar.S0[0]);
+                return;
+            case 2:
+            default:
+                pVar.K0(true);
+                pVar.F0();
+                return;
+            case 3:
+                pVar.H0(true);
+                return;
+        }
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        if (task.isSuccessful()) {
+            FrameLayout frameLayout = this.b.P;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(0);
+                return;
+            }
+            return;
+        }
+        zf4.e("isReadyToPay failed", task.getException());
     }
 }

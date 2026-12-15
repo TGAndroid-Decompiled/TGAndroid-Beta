@@ -1,42 +1,49 @@
 package defpackage;
-public final class lee {
-    public final byte a;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = jde.a(j, bArr);
-                    byte a2 = jde.a(j + 1, bArr);
-                    lee leeVar = aee.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    pb5.h();
-                    return 0;
-                }
-            } else {
-                byte a3 = jde.a(j, bArr);
-                lee leeVar2 = aee.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        lee leeVar3 = aee.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class lee extends AbstractList implements w1e, RandomAccess {
+    public final l1e a;
+
+    public lee(l1e l1eVar) {
+        this.a = l1eVar;
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lee.b(byte[], int, int):boolean");
+    @Override
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        nrd nrdVar = new nrd((byte) 2);
+        nrdVar.b = this.a.iterator();
+        return nrdVar;
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        mee meeVar = new mee((byte) 0);
+        meeVar.b = this.a.listIterator(i);
+        return meeVar;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override
+    public final w1e g() {
+        return this;
     }
 }

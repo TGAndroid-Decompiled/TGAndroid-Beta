@@ -1,13 +1,31 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class hi3 implements Interpolator {
-    public final byte a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class hi3 extends ReplacementSpan {
+    public final int a;
+
+    public hi3(int i) {
+        this.a = i;
+    }
 
     @Override
-    public final float getInterpolation(float f) {
-        byte b = this.a;
-        float f2 = f - 1.0f;
-        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
+        }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

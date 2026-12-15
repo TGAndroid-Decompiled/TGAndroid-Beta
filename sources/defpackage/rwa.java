@@ -1,166 +1,349 @@
 package defpackage;
 
-import android.media.AudioDescriptor;
-import android.media.AudioDeviceInfo;
-import android.media.AudioProfile;
-import android.os.Build;
-import j$.util.Comparator$CC;
-import j$.util.Comparator$EL;
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.TreeSet;
-public abstract class rwa {
-    public static final dh9 a = bu5.u(12);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
+public class rwa extends View {
+    public final io E;
+    private final Path F;
+    private final Path G;
+    private final Path H;
+    private final Path I;
+    private final Path J;
+    public final gn K;
+    public final gn L;
+    public float M;
+    public long N;
+    public float O;
+    public int P;
+    public int Q;
+    public final TextPaint R;
+    public int S;
+    public final byte a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public final gn f;
+    public qmc h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final io y;
 
-    public static bu5 a(AudioDeviceInfo audioDeviceInfo) {
-        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
-        TreeSet treeSet = new TreeSet(Comparator$EL.reversed(Comparator$CC.comparing(new g10((byte) 0))));
-        for (AudioProfile audioProfile : audioProfiles) {
-            if (audioProfile.getEncapsulationType() != 1 && nkc.N(audioProfile.getFormat())) {
-                for (int i : audioProfile.getChannelMasks()) {
-                    treeSet.add(Integer.valueOf(i));
-                }
+    public rwa(Context context, int i) {
+        super(context);
+        this.b = 0.0f;
+        this.c = 1.0f;
+        f73 f73Var = f73.h;
+        this.f = new gn(this, 0L, 320L, f73Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        Paint paint3 = new Paint(1);
+        this.s = paint3;
+        Paint paint4 = new Paint(1);
+        this.w = paint4;
+        Paint paint5 = new Paint(1);
+        this.x = paint5;
+        io ioVar = new io(false, true, true);
+        this.y = ioVar;
+        this.F = new Path();
+        this.G = new Path();
+        this.H = new Path();
+        this.I = new Path();
+        this.J = new Path();
+        this.K = new gn(this, 0L, 350L, f73Var);
+        this.L = new gn(this, 0L, 350L, f73Var);
+        this.R = new TextPaint(1);
+        this.a = i;
+        ioVar.x(bm.o());
+        ioVar.n(0.3f, 40L, f73Var);
+        ioVar.setCallback(this);
+        ioVar.u(-1);
+        Point point = bm.q;
+        ioVar.N = point.x;
+        if (i == 0) {
+            ioVar.w(bm.M(15.0f));
+            this.E = null;
+            paint2.setColor(-1);
+            paint3.setColor(-1);
+            paint4.setColor(-1);
+            paint5.setColor(-1);
+            paint5.setStyle(Paint.Style.STROKE);
+            paint5.setStrokeCap(Paint.Cap.ROUND);
+        } else {
+            ioVar.w(bm.M(14.0f));
+            ioVar.b = 5;
+            io ioVar2 = new io(false, true, true);
+            this.E = ioVar2;
+            ioVar2.N = point.x;
+            ioVar2.w(bm.M(14.0f));
+            ioVar2.x(bm.o());
+            ioVar2.n(0.3f, 40L, f73Var);
+            ioVar2.setCallback(this);
+            ioVar2.u(-1);
+            if (i == 1) {
+                ioVar2.t(fi6.M0(2131750645, null), true, true);
+            } else if (i == 2) {
+                ioVar2.t(fi6.M0(2131750646, null), true, true);
+            } else if (i == 3) {
+                ioVar2.t(fi6.M0(2131742411, null), true, true);
             }
         }
-        return bu5.q(treeSet);
+        ioVar.t("", true, true);
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
     }
 
-    public static bu5 b(AudioDeviceInfo audioDeviceInfo) {
-        int type;
-        bu5 bu5Var;
-        int speakerLayoutChannelMask;
-        boolean a2 = lre.a(audioDeviceInfo.getType());
-        dh9 dh9Var = a;
-        if (!a2) {
-            if (audioDeviceInfo.getType() == 1) {
-                return bu5.u(4);
+    public final void a(float f) {
+        this.e = true;
+        float f2 = this.b;
+        this.d = (f - f2) / (this.c - f2);
+        d(f);
+    }
+
+    public final void b() {
+        this.b = 0.0f;
+        this.c = 0.9f;
+    }
+
+    public final void c(float f) {
+        float f2 = this.b;
+        float f3 = (f - f2) / (this.c - f2);
+        this.d = f3;
+        this.f.e(true, f3);
+        d(f);
+    }
+
+    public final void d(float f) {
+        long j;
+        String str = Math.round(100.0f * f) + "%";
+        io ioVar = this.y;
+        if (!TextUtils.equals(ioVar.i, str)) {
+            ioVar.a();
+            if (this.e) {
+                j = 320;
+            } else {
+                j = 40;
             }
-            int type2 = audioDeviceInfo.getType();
-            int i = Build.VERSION.SDK_INT;
-            if (type2 == 2) {
-                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
-                    return bu5.u(Integer.valueOf(speakerLayoutChannelMask));
-                }
-                hod.f("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
-                return dh9Var;
+            ioVar.n(0.3f, j, f73.h);
+            ioVar.t(str, true, true);
+        }
+        if (this.a == 1) {
+            this.n.setColor(mo4.f(f));
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        boolean z;
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, this.P, this.Q);
+        this.F.rewind();
+        Path path = this.F;
+        float f3 = this.O;
+        path.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.F);
+        boolean z2 = false;
+        if (this.e) {
+            f = this.f.e(false, this.d);
+        } else {
+            f = this.d;
+        }
+        float f4 = f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.P, this.Q, 255, 31);
+        byte b = this.a;
+        io ioVar = this.y;
+        if (b == 0) {
+            ioVar.setBounds(bm.M(42.0f), -bm.M(1.0f), this.P, this.Q - bm.M(1.0f));
+            ioVar.draw(canvas);
+            canvas.drawPath(this.G, this.r);
+            canvas.drawPath(this.H, this.s);
+            float f5 = this.c;
+            float f6 = this.b;
+            float f7 = f5 - f6;
+            if (f7 != 0.0f) {
+                f2 = (f7 * this.d) + f6;
+            } else {
+                f2 = 0.0f;
             }
-            if (i >= 31) {
-                if (audioDeviceInfo.getType() == 10) {
-                    bu5 a3 = a(audioDeviceInfo);
-                    if (!a3.isEmpty()) {
-                        return a3;
+            double d = f2;
+            if (d > 0.25d) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float d2 = this.K.d(z);
+            canvas.save();
+            canvas.translate((1.0f - d2) * (-bm.O(0.33f)), 0.0f);
+            Paint paint = this.w;
+            paint.setAlpha((int) (d2 * 255.0f));
+            canvas.drawPath(this.I, paint);
+            canvas.restore();
+            if (d > 0.5d) {
+                z2 = true;
+            }
+            float d3 = this.L.d(z2);
+            canvas.save();
+            canvas.translate((1.0f - d3) * (-bm.O(0.66f)), 0.0f);
+            Paint paint2 = this.x;
+            paint2.setAlpha((int) (d3 * 255.0f));
+            canvas.drawPath(this.J, paint2);
+            canvas.restore();
+        } else {
+            int c = (this.P - ((int) ioVar.c())) - bm.M(6.0f);
+            int M = this.Q - bm.M(1.0f);
+            io ioVar2 = this.E;
+            ioVar2.setBounds(bm.M(12.33f), -bm.M(1.0f), c, M);
+            ioVar2.draw(canvas);
+            ioVar.setBounds(this.P - bm.M(111.0f), -bm.M(1.0f), this.P - bm.M(11.0f), this.Q - bm.M(1.0f));
+            ioVar.draw(canvas);
+        }
+        canvas.save();
+        canvas.drawRect(0.0f, 0.0f, this.P * f4, this.Q, this.n);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        float i;
+        boolean z = false;
+        if (this.P <= 0) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.N = System.currentTimeMillis();
+            this.e = false;
+        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float f2 = this.c;
+            float f3 = this.b;
+            float f4 = 0.0f;
+            if (f2 - f3 != 0.0f) {
+                f = go4.z(f2, f3, this.d, f3);
+            } else {
+                f = 0.0f;
+            }
+            if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.N < ViewConfiguration.getTapTimeout()) {
+                this.f.e(true, this.d);
+                i = x / this.P;
+                this.d = i;
+                this.e = true;
+            } else {
+                i = Utilities.i(((x - this.M) / this.P) + this.d, 1.0f, 0.0f);
+                this.d = i;
+                this.e = false;
+                z = true;
+            }
+            float f5 = this.c;
+            float f6 = this.b;
+            if (f5 - f6 != 0.0f) {
+                f4 = go4.z(f5, f6, i, f6);
+            }
+            if (z) {
+                if ((f4 <= f6 && f > f4) || (f4 >= f5 && f < f4)) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
                     }
-                    bu5 n = ez.n(audioDeviceInfo.getAudioDescriptors());
-                    if (!n.isEmpty()) {
-                        return n;
-                    }
-                } else {
-                    int type3 = audioDeviceInfo.getType();
-                    if (i >= 31 && type3 == 29) {
-                        bu5 a4 = a(audioDeviceInfo);
-                        if (!a4.isEmpty()) {
-                            return a4;
-                        }
-                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
-                        if (i >= 34) {
-                            if (i >= 34 && audioDescriptors != null) {
-                                ArrayList arrayList = new ArrayList();
-                                for (AudioDescriptor audioDescriptor : audioDescriptors) {
-                                    AudioDescriptor a5 = f10.a(audioDescriptor);
-                                    if (a5.getStandard() == 2) {
-                                        byte[] descriptor = a5.getDescriptor();
-                                        if (descriptor.length != 3) {
-                                            hod.f("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
-                                        } else {
-                                            int i2 = 0;
-                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
-                                                byte b = descriptor[0];
-                                                if ((b & 1) != 0) {
-                                                    i2 = 12;
-                                                }
-                                                if ((b & 2) != 0) {
-                                                    i2 |= 32;
-                                                }
-                                                if ((b & 4) != 0) {
-                                                    i2 |= 16;
-                                                }
-                                                if ((b & 8) != 0) {
-                                                    i2 |= 192;
-                                                }
-                                                if ((b & 16) != 0) {
-                                                    i2 |= 1024;
-                                                }
-                                                if ((b & 32) != 0) {
-                                                    i2 |= 768;
-                                                }
-                                                if ((b & 128) != 0) {
-                                                    i2 |= 201326592;
-                                                }
-                                                byte b2 = descriptor[1];
-                                                if ((b2 & 1) != 0) {
-                                                    i2 |= 81920;
-                                                }
-                                                if ((b2 & 2) != 0) {
-                                                    i2 |= 8192;
-                                                }
-                                                if ((b2 & 4) != 0) {
-                                                    i2 |= 32768;
-                                                }
-                                                if ((b2 & 8) != 0) {
-                                                    i2 |= 6144;
-                                                }
-                                                if ((b2 & 16) != 0) {
-                                                    i2 |= 33554432;
-                                                }
-                                                if ((b2 & 32) != 0) {
-                                                    i2 |= 262144;
-                                                }
-                                                if ((b2 & 64) != 0) {
-                                                    i2 |= 6144;
-                                                }
-                                                if ((b2 & 128) != 0) {
-                                                    i2 |= 3145728;
-                                                }
-                                                byte b3 = descriptor[2];
-                                                if ((b3 & 1) != 0) {
-                                                    i2 |= 655360;
-                                                }
-                                                if ((b3 & 2) != 0) {
-                                                    i2 |= 8388608;
-                                                }
-                                                if ((b3 & 4) != 0) {
-                                                    i2 |= 20971520;
-                                                }
-                                            }
-                                            arrayList.add(Integer.valueOf(i2));
-                                        }
-                                    }
-                                }
-                                List.EL.sort(arrayList, new va((byte) 3));
-                                bu5Var = bu5.q(arrayList);
-                            } else {
-                                zt5 zt5Var = bu5.b;
-                                bu5Var = dh9.e;
-                            }
-                            if (!bu5Var.isEmpty()) {
-                                return bu5Var;
-                            }
-                        }
-                        bu5 n2 = ez.n(audioDescriptors);
-                        if (!n2.isEmpty()) {
-                            return n2;
-                        }
-                    }
+                } else if (Math.floor(f * 5.0f) != Math.floor(5.0f * f4)) {
+                    bm.Z3(this);
                 }
             }
-            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
-                bu5 a6 = a(audioDeviceInfo);
-                if (!a6.isEmpty()) {
-                    return a6;
-                }
+            d(f4);
+            qmc qmcVar = this.h;
+            if (qmcVar != null) {
+                qmcVar.a(Float.valueOf(f4));
             }
         }
-        return dh9Var;
+        this.M = x;
+        return true;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        this.O = bm.M(12.0f);
+        TextPaint textPaint = this.R;
+        textPaint.setTextSize(bm.M(16.0f));
+        this.y.w(bm.M(15.0f));
+        int i3 = this.S;
+        byte b = this.a;
+        if (i3 > 0) {
+            this.P = i3;
+            M = bm.M(48.0f);
+            this.Q = M;
+        } else if (b == 0) {
+            this.P = (int) Math.min(textPaint.measureText(fi6.M0(2131744280, null)) + bm.M(88.0f), View.MeasureSpec.getSize(i));
+            M = bm.M(48.0f);
+            this.Q = M;
+        } else {
+            this.P = bm.M(190.0f);
+            M = bm.M(44.0f);
+            this.Q = M;
+        }
+        setMeasuredDimension(this.P, M);
+        if (b == 0) {
+            float M2 = bm.M(25.0f);
+            float f = this.Q / 2.0f;
+            this.r.setPathEffect(new CornerPathEffect(bm.O(1.33f)));
+            this.G.rewind();
+            this.G.moveTo(M2 - bm.O(8.66f), f - bm.O(2.9f));
+            this.G.lineTo(M2 - bm.O(3.0f), f - bm.O(2.9f));
+            this.G.lineTo(M2 - bm.O(3.0f), bm.O(2.9f) + f);
+            this.G.lineTo(M2 - bm.O(8.66f), bm.O(2.9f) + f);
+            this.G.close();
+            this.s.setPathEffect(new CornerPathEffect(bm.O(2.66f)));
+            this.H.rewind();
+            this.H.moveTo(M2 - bm.O(7.5f), f);
+            this.H.lineTo(M2, f - bm.O(7.33f));
+            this.H.lineTo(M2, bm.O(7.33f) + f);
+            this.H.close();
+            this.I.rewind();
+            RectF rectF = bm.P;
+            rectF.set((M2 - bm.O(0.33f)) - bm.M(4.33f), f - bm.M(4.33f), (M2 - bm.O(0.33f)) + bm.M(4.33f), bm.M(4.33f) + f);
+            this.I.arcTo(rectF, -60.0f, 120.0f);
+            this.I.close();
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = this.x;
+            paint.setStyle(style);
+            paint.setStrokeWidth(bm.M(2.0f));
+            this.J.rewind();
+            rectF.set((M2 - bm.O(0.33f)) - bm.M(8.0f), f - bm.M(8.0f), (M2 - bm.O(0.33f)) + bm.M(8.0f), f + bm.M(8.0f));
+            this.J.arcTo(rectF, -70.0f, 140.0f);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.y && drawable != this.E && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

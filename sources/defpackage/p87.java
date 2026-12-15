@@ -1,204 +1,355 @@
 package defpackage;
 
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class p87 extends gt2 {
-    public static final my6 s;
-    public final bi0[] k;
-    public final ArrayList l;
-    public final j0c[] m;
-    public final ArrayList n;
-    public final hm7 o;
-    public int p;
-    public long[][] q;
-    public wm2 r;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.ActionProvider;
+import android.view.CollapsibleActionView;
+import android.view.ContextMenu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+import java.lang.reflect.Method;
+public final class p87 extends yp implements MenuItem {
+    public final opb c;
+    public Method d;
 
-    static {
-        zx6 zx6Var = new zx6();
-        zx6Var.a = "MergingMediaSource";
-        s = zx6Var.a();
-    }
-
-    public p87(bi0... bi0VarArr) {
-        hm7 hm7Var = new hm7((byte) 17);
-        this.k = bi0VarArr;
-        this.o = hm7Var;
-        this.n = new ArrayList(Arrays.asList(bi0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(bi0VarArr.length);
-        for (int i = 0; i < bi0VarArr.length; i++) {
-            this.l.add(new ArrayList());
-        }
-        this.m = new j0c[bi0VarArr.length];
-        this.q = new long[0];
-        l5e.b(8, "expectedKeys");
-        l5e.b(2, "expectedValuesPerKey");
-        kr2 c = kr2.c(8);
-        ?? obj = new Object();
-        l5e.b(2, "expectedValuesPerKey");
-        new so7(c).h = obj;
-    }
-
-    @Override
-    public final boolean a(my6 my6Var) {
-        bi0[] bi0VarArr = this.k;
-        if (bi0VarArr.length <= 0 || !bi0VarArr[0].a(my6Var)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final ez6 c(b57 b57Var, x27 x27Var, long j) {
-        bi0[] bi0VarArr = this.k;
-        int length = bi0VarArr.length;
-        ez6[] ez6VarArr = new ez6[length];
-        j0c[] j0cVarArr = this.m;
-        int b = j0cVarArr[0].b(b57Var.a);
-        for (int i = 0; i < length; i++) {
-            b57 a = b57Var.a(j0cVarArr[i].l(b));
-            ez6VarArr[i] = bi0VarArr[i].c(a, x27Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new o87(a, ez6VarArr[i]));
-        }
-        return new n87(this.o, this.q[b], ez6VarArr);
-    }
-
-    @Override
-    public final my6 i() {
-        bi0[] bi0VarArr = this.k;
-        if (bi0VarArr.length > 0) {
-            return bi0VarArr[0].i();
-        }
-        return s;
-    }
-
-    @Override
-    public final void k() {
-        wm2 wm2Var = this.r;
-        if (wm2Var == null) {
-            super.k();
-            return;
-        }
-        throw wm2Var;
-    }
-
-    @Override
-    public final void m(bbc bbcVar) {
-        this.j = nkc.q(null);
-        int i = 0;
-        while (true) {
-            bi0[] bi0VarArr = this.k;
-            if (i < bi0VarArr.length) {
-                y(Integer.valueOf(i), bi0VarArr[i]);
-                i++;
-            } else {
-                return;
-            }
+    public p87(Context context, opb opbVar) {
+        super(context);
+        if (opbVar != null) {
+            this.c = opbVar;
+        } else {
+            ei6.j("Wrapped Object can not be null.");
+            throw null;
         }
     }
 
     @Override
-    public final void o(ez6 ez6Var) {
-        ez6 ez6Var2;
-        ez6 ez6Var3;
-        n87 n87Var = (n87) ez6Var;
-        int i = 0;
-        while (true) {
-            bi0[] bi0VarArr = this.k;
-            if (i < bi0VarArr.length) {
-                List list = (List) this.l.get(i);
-                boolean[] zArr = n87Var.b;
-                ez6[] ez6VarArr = n87Var.a;
-                if (zArr[i]) {
-                    ez6Var2 = ((a0c) ez6VarArr[i]).a;
-                } else {
-                    ez6Var2 = ez6VarArr[i];
-                }
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= list.size()) {
-                        break;
-                    } else if (((o87) list.get(i2)).b.equals(ez6Var2)) {
-                        list.remove(i2);
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                bi0 bi0Var = bi0VarArr[i];
-                if (n87Var.b[i]) {
-                    ez6Var3 = ((a0c) ez6VarArr[i]).a;
-                } else {
-                    ez6Var3 = ez6VarArr[i];
-                }
-                bi0Var.o(ez6Var3);
-                i++;
-            } else {
-                return;
-            }
-        }
+    public final boolean collapseActionView() {
+        return this.c.collapseActionView();
     }
 
     @Override
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
+    public final boolean expandActionView() {
+        return this.c.expandActionView();
     }
 
     @Override
-    public final void t(my6 my6Var) {
-        this.k[0].t(my6Var);
-    }
-
-    @Override
-    public final b57 u(Integer num, b57 b57Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((o87) list.get(i)).a.equals(b57Var)) {
-                return ((o87) ((List) arrayList.get(0)).get(i)).a;
-            }
+    public final ActionProvider getActionProvider() {
+        m87 b = this.c.b();
+        if (b instanceof m87) {
+            return b.a;
         }
         return null;
     }
 
     @Override
-    public final void x(Integer num, bi0 bi0Var, j0c j0cVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = j0cVar.h();
-                this.p = i;
-            } else {
-                int h = j0cVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new IOException();
-                    return;
-                }
-                i = i2;
-            }
-            int length = this.q.length;
-            j0c[] j0cVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance(Long.TYPE, i, j0cVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(bi0Var);
-            j0cVarArr[num.intValue()] = j0cVar;
-            if (arrayList.isEmpty()) {
-                n(j0cVarArr[0]);
-            }
+    public final View getActionView() {
+        View actionView = this.c.getActionView();
+        if (actionView instanceof n87) {
+            return (View) ((n87) actionView).a;
         }
+        return actionView;
+    }
+
+    @Override
+    public final int getAlphabeticModifiers() {
+        return this.c.getAlphabeticModifiers();
+    }
+
+    @Override
+    public final char getAlphabeticShortcut() {
+        return this.c.getAlphabeticShortcut();
+    }
+
+    @Override
+    public final CharSequence getContentDescription() {
+        return this.c.getContentDescription();
+    }
+
+    @Override
+    public final int getGroupId() {
+        return this.c.getGroupId();
+    }
+
+    @Override
+    public final Drawable getIcon() {
+        return this.c.getIcon();
+    }
+
+    @Override
+    public final ColorStateList getIconTintList() {
+        return this.c.getIconTintList();
+    }
+
+    @Override
+    public final PorterDuff.Mode getIconTintMode() {
+        return this.c.getIconTintMode();
+    }
+
+    @Override
+    public final Intent getIntent() {
+        return this.c.getIntent();
+    }
+
+    @Override
+    public final int getItemId() {
+        return this.c.getItemId();
+    }
+
+    @Override
+    public final ContextMenu.ContextMenuInfo getMenuInfo() {
+        return this.c.getMenuInfo();
+    }
+
+    @Override
+    public final int getNumericModifiers() {
+        return this.c.getNumericModifiers();
+    }
+
+    @Override
+    public final char getNumericShortcut() {
+        return this.c.getNumericShortcut();
+    }
+
+    @Override
+    public final int getOrder() {
+        return this.c.getOrder();
+    }
+
+    @Override
+    public final SubMenu getSubMenu() {
+        return this.c.getSubMenu();
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.c.getTitle();
+    }
+
+    @Override
+    public final CharSequence getTitleCondensed() {
+        return this.c.getTitleCondensed();
+    }
+
+    @Override
+    public final CharSequence getTooltipText() {
+        return this.c.getTooltipText();
+    }
+
+    @Override
+    public final boolean hasSubMenu() {
+        return this.c.hasSubMenu();
+    }
+
+    @Override
+    public final boolean isActionViewExpanded() {
+        return this.c.isActionViewExpanded();
+    }
+
+    @Override
+    public final boolean isCheckable() {
+        return this.c.isCheckable();
+    }
+
+    @Override
+    public final boolean isChecked() {
+        return this.c.isChecked();
+    }
+
+    @Override
+    public final boolean isEnabled() {
+        return this.c.isEnabled();
+    }
+
+    @Override
+    public final boolean isVisible() {
+        return this.c.isVisible();
+    }
+
+    @Override
+    public final MenuItem setActionProvider(ActionProvider actionProvider) {
+        m87 m87Var = new m87(this, actionProvider);
+        if (actionProvider == null) {
+            m87Var = null;
+        }
+        this.c.a(m87Var);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setActionView(int i) {
+        opb opbVar = this.c;
+        opbVar.setActionView(i);
+        View actionView = opbVar.getActionView();
+        if (actionView instanceof CollapsibleActionView) {
+            opbVar.setActionView(new n87(actionView));
+        }
+        return this;
+    }
+
+    @Override
+    public final MenuItem setAlphabeticShortcut(char c) {
+        this.c.setAlphabeticShortcut(c);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setCheckable(boolean z) {
+        this.c.setCheckable(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setChecked(boolean z) {
+        this.c.setChecked(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setContentDescription(CharSequence charSequence) {
+        this.c.setContentDescription(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setEnabled(boolean z) {
+        this.c.setEnabled(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIcon(Drawable drawable) {
+        this.c.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIconTintList(ColorStateList colorStateList) {
+        this.c.setIconTintList(colorStateList);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
+        this.c.setIconTintMode(mode);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIntent(Intent intent) {
+        this.c.setIntent(intent);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setNumericShortcut(char c) {
+        this.c.setNumericShortcut(c);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
+        o87 o87Var;
+        if (onActionExpandListener != null) {
+            o87Var = new o87(this, onActionExpandListener);
+        } else {
+            o87Var = null;
+        }
+        this.c.setOnActionExpandListener(o87Var);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        lpb lpbVar;
+        if (onMenuItemClickListener != null) {
+            lpbVar = new lpb(this, onMenuItemClickListener);
+        } else {
+            lpbVar = null;
+        }
+        this.c.setOnMenuItemClickListener(lpbVar);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setShortcut(char c, char c2) {
+        this.c.setShortcut(c, c2);
+        return this;
+    }
+
+    @Override
+    public final void setShowAsAction(int i) {
+        this.c.setShowAsAction(i);
+    }
+
+    @Override
+    public final MenuItem setShowAsActionFlags(int i) {
+        this.c.setShowAsActionFlags(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitle(CharSequence charSequence) {
+        this.c.setTitle(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitleCondensed(CharSequence charSequence) {
+        this.c.setTitleCondensed(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTooltipText(CharSequence charSequence) {
+        this.c.setTooltipText(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setVisible(boolean z) {
+        return this.c.setVisible(z);
+    }
+
+    @Override
+    public final MenuItem setAlphabeticShortcut(char c, int i) {
+        this.c.setAlphabeticShortcut(c, i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIcon(int i) {
+        this.c.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setNumericShortcut(char c, int i) {
+        this.c.setNumericShortcut(c, i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
+        this.c.setShortcut(c, c2, i, i2);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitle(int i) {
+        this.c.setTitle(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setActionView(View view) {
+        if (view instanceof CollapsibleActionView) {
+            view = new n87(view);
+        }
+        this.c.setActionView(view);
+        return this;
     }
 }

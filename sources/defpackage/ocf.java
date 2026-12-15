@@ -1,17 +1,28 @@
 package defpackage;
-public final class ocf implements fy7 {
-    public static final ocf a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+import java.util.concurrent.Callable;
+public final class ocf implements Callable {
+    public final byte a;
+    public final ssa b;
+
+    public ocf(ssa ssaVar, byte b) {
+        this.a = b;
+        this.b = ssaVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
         }
-        throw new ClassCastException();
     }
 }

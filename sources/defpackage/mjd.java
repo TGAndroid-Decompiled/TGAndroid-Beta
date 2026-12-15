@@ -1,9 +1,46 @@
 package defpackage;
-public final class mjd {
-    public static final dk6 b = new dk6("DiscoveryManager", null);
-    public final hmd a;
+public final class mjd extends njd {
+    public final transient int r;
+    public final transient int s;
+    public final njd w;
 
-    public mjd(hmd hmdVar) {
-        this.a = hmdVar;
+    public mjd(njd njdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = njdVar;
+        this.r = i;
+        this.s = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        tef.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final njd subList(int i, int i2) {
+        tef.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,32 +1,15 @@
 package defpackage;
-public final class w39 implements Runnable {
-    public final byte a;
-    public final c49 b;
+public final class w39 implements vd {
+    public final b49 a;
+    public final String b;
 
-    public w39(c49 c49Var, byte b) {
-        this.a = b;
-        this.b = c49Var;
+    public w39(b49 b49Var, String str) {
+        this.a = b49Var;
+        this.b = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        c49 c49Var = this.b;
-        switch (b) {
-            case 0:
-                c49Var.e0 = true;
-                return;
-            case 1:
-                c49Var.v();
-                return;
-            default:
-                if (!c49Var.k0) {
-                    dz6 dz6Var = c49Var.J;
-                    dz6Var.getClass();
-                    dz6Var.f(c49Var);
-                    return;
-                }
-                return;
-        }
+    public final void o(de deVar, int i) {
+        this.a.n0(this.b);
     }
 }

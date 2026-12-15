@@ -3,7 +3,7 @@ package defpackage;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
-public final class s2 extends pyd {
+public final class s2 extends h0e {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -27,10 +27,10 @@ public final class s2 extends pyd {
                 f = unsafe.objectFieldOffset(t2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                xpb.f(e2);
+                irb.c(e2);
             }
         } catch (PrivilegedActionException e3) {
-            odc.g("Could not initialize intrinsics", e3.getCause());
+            gfc.h("Could not initialize intrinsics", e3.getCause());
         }
     }
 

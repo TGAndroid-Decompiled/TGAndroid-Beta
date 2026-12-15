@@ -1,211 +1,36 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class qu8 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public cm2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new g40((byte) 4));
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class qu8 extends View implements oxb {
+    public TextPaint a;
+    public int b;
 
-    public qu8(p32 p32Var, p32 p32Var2) {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        st8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(1.5f), st8.d().e());
+        float descent = textPaint.descent();
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
     }
 
-    public static String b(String str) {
-        if (str == null) {
-            return "";
-        }
-        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        char c = 65535;
-        switch (lowerCase.hashCode()) {
-            case 3104:
-                if (lowerCase.equals("c#")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3261:
-                if (lowerCase.equals("fc")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 96515:
-                if (lowerCase.equals("c++")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 101379:
-                if (lowerCase.equals("fif")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 3561037:
-                if (lowerCase.equals("tl-b")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return "csharp";
-            case 1:
-                return "func";
-            case 2:
-                return "cpp";
-            case 3:
-                return "fift";
-            case 4:
-                return "tlb";
-            default:
-                return lowerCase;
-        }
-    }
-
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        cm2 a = p32.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            lf4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    lf4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    lf4.g(e, true);
-                    return false;
-                }
-            }
-            return false;
-        }
-    }
-
-    public final void c(ou8 ou8Var, it4 it4Var) {
-        mu8 mu8Var = new mu8(ou8Var, it4Var);
-        long j = mu8Var.b;
-        if (j <= 8388608) {
-            LinkedHashMap linkedHashMap = this.c;
-            linkedHashMap.put(ou8Var, mu8Var);
-            this.e += j;
-            while (true) {
-                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                    return;
-                }
-                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-                this.e -= ((mu8) entry.getValue()).b;
-                linkedHashMap.remove(entry.getKey());
-            }
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setColor(vxb.v0(null, vxb.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 
     @Override
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (it.hasNext()) {
-                    ArrayList arrayList = (ArrayList) it.next();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((pu8) obj).a = null;
-                    }
-                } else {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new lu8(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-            }
-        }
-    }
-
-    public final pu8 d(String str, String str2, nu8 nu8Var) {
-        if (str != null) {
-            ou8 ou8Var = new ou8(str, b(str2));
-            ?? obj = new Object();
-            obj.a = nu8Var;
-            synchronized (this.a) {
-                if (!this.f) {
-                    ArrayList arrayList = (ArrayList) this.d.get(ou8Var);
-                    if (arrayList != null) {
-                        arrayList.add(obj);
-                        return obj;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    arrayList2.add(obj);
-                    this.d.put(ou8Var, arrayList2);
-                    this.b.execute(new bk8(this, ou8Var, (byte) 11));
-                    return obj;
-                }
-                throw new IllegalStateException("Service is closed");
-            }
-        }
-        throw null;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

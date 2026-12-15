@@ -1,38 +1,39 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-public final class pid implements ss2, OnSuccessListener, OnFailureListener {
-    public final byte a;
+public final class pid implements d65, e65 {
+    public final ap a;
+    public final boolean b;
+    public ygd c;
 
-    public pid(se1 se1Var) {
-        this.a = (byte) 3;
+    public pid(ap apVar, boolean z) {
+        this.a = apVar;
+        this.b = z;
     }
 
     @Override
-    public final Object d0(ao2 ao2Var) {
-        switch (this.a) {
-            case 0:
-                zl7 zl7Var = (zl7) ao2Var.a(zl7.class);
-                return new hm7((byte) 0);
-            default:
-                return new sh9(ao2Var.G(rh9.class));
+    public final void onConnected(Bundle bundle) {
+        z6f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
+
+    @Override
+    public final void onConnectionFailed(mv2 mv2Var) {
+        ap apVar = this.a;
+        boolean z = this.b;
+        z6f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        ygd ygdVar = this.c;
+        ygdVar.a.lock();
+        try {
+            ygdVar.m.h1(mv2Var, apVar, z);
+        } finally {
+            ygdVar.a.unlock();
         }
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        ddf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public pid(byte b) {
-        this.a = b;
+    public final void onConnectionSuspended(int i) {
+        z6f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
     }
 }

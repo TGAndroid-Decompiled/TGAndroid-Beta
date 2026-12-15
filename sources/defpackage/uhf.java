@@ -1,37 +1,22 @@
 package defpackage;
 public abstract class uhf {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
-                return;
+    public static byte[] a(byte[]... bArr) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i >= bArr.length) {
+                break;
             }
+            i2 += bArr[i].length;
+            i++;
         }
-        throw s2f.c();
-    }
-
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (!d(b2) && ((b != -32 || b2 >= -96) && ((b != -19 || b2 < -96) && !d(b3)))) {
-            cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
-            return;
+        byte[] bArr2 = new byte[i2];
+        int i3 = 0;
+        for (byte[] bArr3 : bArr) {
+            int length = bArr3.length;
+            System.arraycopy(bArr3, 0, bArr2, i3, length);
+            i3 += length;
         }
-        throw s2f.c();
-    }
-
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b >= -62 && !d(b2)) {
-            cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
-            return;
-        }
-        throw s2f.c();
-    }
-
-    public static boolean d(byte b) {
-        if (b > -65) {
-            return true;
-        }
-        return false;
+        return bArr2;
     }
 }

@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.view.ContentInfo;
-import android.view.View;
-import j$.util.Objects;
-public abstract class opc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class opc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+
+    public opc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public static fy2 b(View view, fy2 fy2Var) {
-        ContentInfo e = fy2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
+                return;
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
         }
-        if (performReceiveContent == e) {
-            return fy2Var;
-        }
-        return new fy2(new dy2(performReceiveContent));
     }
 }

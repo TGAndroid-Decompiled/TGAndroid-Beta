@@ -1,138 +1,67 @@
 package defpackage;
-
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.InetAddress;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.StringTokenizer;
-import java.util.logging.Level;
 public final class yp7 {
-    public final xp7 a;
-    public final OutputStream b;
-    public final BufferedInputStream c;
-    public int d;
-    public int e;
-    public String f;
-    public int g;
-    public HashMap h;
-    public final HashMap i;
-    public wp7 j;
-    public final String k;
-    public String l;
-    public final cq7 m;
+    public int[] a;
+    public int b;
 
-    public yp7(cq7 cq7Var, xp7 xp7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
-        String str;
-        this.m = cq7Var;
-        this.a = xp7Var;
-        this.c = new BufferedInputStream(inputStream, 8192);
-        this.b = outputStream;
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            str = inetAddress.getHostAddress().toString();
-        } else {
-            str = "127.0.0.1";
-        }
-        this.k = str;
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            inetAddress.getHostName().getClass();
-        }
-        this.i = new HashMap();
-    }
-
-    public static void b(String str, HashMap hashMap) {
-        String trim;
-        String str2;
-        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
-        while (stringTokenizer.hasMoreTokens()) {
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(61);
-            if (indexOf >= 0) {
-                trim = cq7.a(nextToken.substring(0, indexOf)).trim();
-                str2 = cq7.a(nextToken.substring(indexOf + 1));
-            } else {
-                trim = cq7.a(nextToken).trim();
-                str2 = "";
-            }
-            List list = (List) hashMap.get(trim);
-            if (list == null) {
-                list = new ArrayList();
-                hashMap.put(trim, list);
-            }
-            list.add(str2);
-        }
-    }
-
-    public static int d(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 >= i) {
-                return 0;
-            }
-            byte b = bArr[i3];
-            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
-                return i3 + 4;
-            }
-            if (b == 10 && bArr[i4] == 10) {
-                return i3 + 2;
-            }
-            i3 = i4;
-        }
-    }
-
-    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        String a;
-        try {
-            String readLine = bufferedReader.readLine();
-            if (readLine == null) {
-                return;
-            }
-            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
-            if (stringTokenizer.hasMoreTokens()) {
-                hashMap.put("method", stringTokenizer.nextToken());
-                if (stringTokenizer.hasMoreTokens()) {
-                    String nextToken = stringTokenizer.nextToken();
-                    int indexOf = nextToken.indexOf(63);
-                    if (indexOf >= 0) {
-                        b(nextToken.substring(indexOf + 1), hashMap2);
-                        a = cq7.a(nextToken.substring(0, indexOf));
-                    } else {
-                        a = cq7.a(nextToken);
-                    }
-                    if (stringTokenizer.hasMoreTokens()) {
-                        this.l = stringTokenizer.nextToken();
-                    } else {
-                        this.l = "HTTP/1.1";
-                        cq7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
-                    }
-                    String readLine2 = bufferedReader.readLine();
-                    while (readLine2 != null && !readLine2.trim().isEmpty()) {
-                        int indexOf2 = readLine2.indexOf(58);
-                        if (indexOf2 >= 0) {
-                            hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
+    public final boolean equals(Object obj) {
+        if (obj instanceof yp7) {
+            yp7 yp7Var = (yp7) obj;
+            int i = yp7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = yp7Var.a;
+                px5 a = d8f.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 <= i4) {
+                    while (iArr[i3] == iArr2[i3]) {
+                        if (i3 != i4) {
+                            i3++;
+                        } else {
+                            return true;
                         }
-                        readLine2 = bufferedReader.readLine();
                     }
-                    hashMap.put("uri", a);
-                    return;
+                    return false;
                 }
-                throw new bq7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
+                return true;
             }
-            throw new bq7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
-        } catch (IOException e) {
-            String message = e.getMessage();
-            throw new bq7("SERVER INTERNAL ERROR: IOException: " + message, e);
         }
+        return false;
     }
 
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yp7.c():void");
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 < i) {
+                int i3 = iArr[i2];
+                if (i2 == -1) {
+                    sb.append((CharSequence) "...");
+                    break;
+                }
+                if (i2 != 0) {
+                    sb.append((CharSequence) ", ");
+                }
+                sb.append(i3);
+                i2++;
+            } else {
+                sb.append((CharSequence) "]");
+                break;
+            }
+        }
+        return sb.toString();
     }
 }

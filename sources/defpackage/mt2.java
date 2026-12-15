@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class mt2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+public final class mt2 extends kt2 {
+    public int d;
+    public boolean e;
+    public final byte f;
 
-    public mt2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public mt2(byte b) {
+        super((byte) 0);
+        this.f = b;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    @Override
+    public final void H(Canvas canvas, u5d u5dVar) {
+        switch (this.f) {
+            case 0:
+                h(canvas, u5dVar, u5dVar.b(), -16777216);
+                return;
+            default:
+                h(canvas, u5dVar, u5dVar.e(), u5dVar.j);
+                return;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new je2(this, (byte) 16));
     }
 
-    public final int hashCode() {
-        return this.c;
+    public final void h(Canvas canvas, u5d u5dVar, int i, int i2) {
+        f(u5dVar.k, u5dVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((ula) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
+        }
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        }
+        paint.setColor(i);
+        c(canvas, u5dVar);
     }
 }

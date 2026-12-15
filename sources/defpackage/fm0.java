@@ -45,12 +45,12 @@ public final class fm0 implements Runnable {
                     gm0Var.i[i3] = new Canvas(gm0Var.f[i3]);
                     gm0Var.i[i3].scale(i2 / gm0Var.e[i3].getWidth(), i4 / gm0Var.e[i3].getHeight());
                 } catch (Throwable th) {
-                    lf4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
             Bitmap[] bitmapArr2 = gm0Var.f;
             if (i3 == 1) {
-                bitmapArr2[i3].eraseColor(jwb.w0(jwb.d6, gm0Var.y));
+                bitmapArr2[i3].eraseColor(vxb.u0(vxb.X5, gm0Var.y));
             } else {
                 bitmapArr2[i3].eraseColor(0);
             }
@@ -64,6 +64,6 @@ public final class fm0 implements Runnable {
                 return;
             }
         }
-        am.f3(new tz(this, (byte) 13));
+        bm.f3(new uz(this, (byte) 13));
     }
 }

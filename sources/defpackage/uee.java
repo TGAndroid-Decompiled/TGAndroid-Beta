@@ -1,18 +1,17 @@
 package defpackage;
-public enum uee implements o1f {
-    RESULT_UNKNOWN(0),
-    RESULT_SUCCESS(1),
-    RESULT_FAIL(2),
-    RESULT_SKIPPED(3);
-    
-    public final byte a;
+public final class uee implements cz7 {
+    public static final uee a = new Object();
 
-    uee(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + uee.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

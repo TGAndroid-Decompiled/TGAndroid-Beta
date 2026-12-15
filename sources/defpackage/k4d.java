@@ -1,11 +1,15 @@
 package defpackage;
-
-import android.graphics.Bitmap;
 public final class k4d {
-    public Bitmap a;
-    public Bitmap b;
-    public int c;
-    public int d;
-    public int e;
-    public boolean f;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public int k;
+    public float l;
 }

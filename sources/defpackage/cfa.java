@@ -1,19 +1,89 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class cfa implements RequestDelegate {
-    public final TLRPC.TL_stickers_createStickerSet a;
-    public final dfa b;
+import org.telegram.tgnet.tl.TL_stories;
+public final class cfa implements Runnable {
+    public final xda E;
+    public final long F;
+    public final long G;
+    public final long H;
+    public final md7 I;
+    public final boolean J;
+    public final Object K;
+    public final Object L;
+    public final Object M;
+    public final Object N;
+    public final Object O;
+    public final byte a = 1;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final k5 e;
+    public final xa7 f;
+    public final boolean h;
+    public final xa7 n;
+    public final xa7 r;
+    public final boolean s;
+    public final int w;
+    public final TL_stories.StoryItem x;
+    public final vv1 y;
 
-    public cfa(dfa dfaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
-        this.b = dfaVar;
-        this.a = tL_stickers_createStickerSet;
+    public cfa(int i, int i2, long j, long j2, long j3, long j4, k5 k5Var, vv1 vv1Var, xa7 xa7Var, xa7 xa7Var2, xa7 xa7Var3, md7 md7Var, xda xdaVar, qoc qocVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
+        this.K = qocVar;
+        this.b = str;
+        this.c = j;
+        this.d = i;
+        this.e = k5Var;
+        this.L = str2;
+        this.M = photo;
+        this.N = charSequence;
+        this.f = xa7Var;
+        this.h = z;
+        this.n = xa7Var2;
+        this.r = xa7Var3;
+        this.O = arrayList;
+        this.s = z2;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = vv1Var;
+        this.E = xdaVar;
+        this.F = j2;
+        this.G = j3;
+        this.H = j4;
+        this.I = md7Var;
+        this.J = z3;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        am.f3(new ex8(this, tL_error, this.a, tLObject, (byte) 19));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cfa.run():void");
+    }
+
+    public cfa(xa7 xa7Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, k5 k5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, mga mgaVar, long j, xa7 xa7Var2, xa7 xa7Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, vv1 vv1Var, xda xdaVar, boolean z2, long j2, boolean z3, long j3, long j4, md7 md7Var, br8 br8Var) {
+        this.f = xa7Var;
+        this.K = tL_inputPollAnswer;
+        this.e = k5Var;
+        this.L = tL_document;
+        this.b = str;
+        this.M = hashMap;
+        this.N = mgaVar;
+        this.c = j;
+        this.n = xa7Var2;
+        this.r = xa7Var3;
+        this.h = z;
+        this.d = i;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = vv1Var;
+        this.E = xdaVar;
+        this.s = z2;
+        this.F = j2;
+        this.J = z3;
+        this.G = j3;
+        this.H = j4;
+        this.I = md7Var;
+        this.O = br8Var;
     }
 }

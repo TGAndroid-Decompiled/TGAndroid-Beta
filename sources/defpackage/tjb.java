@@ -1,178 +1,156 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import org.telegram.messenger.Utilities;
-public final class tjb extends FrameLayout {
-    public float a;
-    public float b;
-    public final Paint c;
-    public LinearGradient d;
-    public final bkb e;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public abstract class tjb extends View {
+    public static final int a = 0;
 
-    public tjb(bkb bkbVar, Activity activity) {
-        super(activity);
-        this.e = bkbVar;
-        this.c = new Paint(1);
-    }
-
-    public static void a(View view, int i, int i2) {
-        view.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, 1073741824));
-    }
-
-    public final void b(float f) {
-        float f2 = this.a;
-        this.b = f;
-        super.setTranslationY(f2 + f);
-    }
-
-    public final void c() {
-        if (!this.e.K) {
-            setBackground(jwb.b0(am.M(12.0f), -16777216));
-        } else {
-            setBackground(null);
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        bkb bkbVar = this.e;
-        if (view == bkbVar.i0) {
-            if (bkbVar.W) {
-                f = am.m;
+    public static void a(int i, whb whbVar) {
+        pjb pjbVar;
+        if (whbVar != null) {
+            try {
+                String string = ij7.s1(i).a4.getString("story_privacy2", null);
+                if (string == null) {
+                    pjbVar = new pjb();
+                } else {
+                    SerializedData serializedData = new SerializedData(Utilities.v(string));
+                    pjbVar = b(serializedData);
+                    serializedData.cleanup();
+                    if (pjbVar.f.isEmpty() && pjbVar.b.isEmpty()) {
+                        pjbVar = new pjb();
+                    } else {
+                        HashSet hashSet = new HashSet();
+                        hashSet.addAll(pjbVar.c);
+                        for (ArrayList arrayList : pjbVar.d.values()) {
+                            hashSet.addAll(arrayList);
+                        }
+                        if (!hashSet.isEmpty()) {
+                            wl7 a0 = wl7.a0(i);
+                            a0.a.b(new i09(a0, hashSet, i, (byte) 23));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+                pjbVar = new pjb();
+            }
+            whbVar.E0 = pjbVar;
+            whbVar.F0.clear();
+            whbVar.F0.addAll(whbVar.E0.b);
+            if (wkc.h(i).p()) {
+                whbVar.I0 = ij7.s1(i).a4.getInt("story_period", 86400);
             } else {
-                f = 0.0f;
-            }
-            LinearGradient linearGradient = this.d;
-            Paint paint = this.c;
-            if (linearGradient == null) {
-                LinearGradient linearGradient2 = new LinearGradient(0.0f, f, 0.0f, f + am.M(72.0f), new int[]{1073741824, 0}, new float[]{f / (am.M(72.0f) + f), 1.0f}, Shader.TileMode.CLAMP);
-                this.d = linearGradient2;
-                paint.setShader(linearGradient2);
-            }
-            paint.setAlpha(255);
-            RectF rectF = am.P;
-            rectF.set(0.0f, 0.0f, getWidth(), am.M(84.0f) + f);
-            canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), paint);
-        }
-        return drawChild;
-    }
-
-    @Override
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.e.F;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        bkb bkbVar = this.e;
-        if (bkbVar.W) {
-            i5 = bkbVar.a0;
-        } else {
-            i5 = 0;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        bkbVar.i0.layout(0, 0, bkbVar.T, bkbVar.U);
-        bkbVar.i0.setPivotX(bkbVar.T * 0.5f);
-        FrameLayout frameLayout = bkbVar.j0;
-        frameLayout.layout(0, i5, bkbVar.T, frameLayout.getMeasuredHeight() + i5);
-        FrameLayout frameLayout2 = bkbVar.l0;
-        frameLayout2.layout(0, bkbVar.U - frameLayout2.getMeasuredHeight(), bkbVar.T, bkbVar.U);
-        FrameLayout frameLayout3 = bkbVar.n0;
-        int i6 = bkbVar.U;
-        frameLayout3.layout(0, i6, bkbVar.T, frameLayout3.getMeasuredHeight() + i6);
-        bkbVar.m0.layout(0, 0, bkbVar.T, bkbVar.U);
-        ly8 ly8Var = bkbVar.u0;
-        if (ly8Var != null) {
-            ly8Var.layout(0, 0, measuredWidth, measuredHeight);
-        }
-        bkbVar.s.c.layout(0, 0, measuredWidth, measuredHeight);
-        wc1 wc1Var = bkbVar.d1.N;
-        if (wc1Var != null) {
-            wc1Var.layout(0, 0, bkbVar.T, bkbVar.U);
-            bkbVar.d1.y();
-        }
-        ng8 ng8Var = bkbVar.C1;
-        if (ng8Var != null) {
-            ng8Var.layout(0, 0, ng8Var.getMeasuredWidth(), bkbVar.C1.getMeasuredHeight());
-        }
-        fjb fjbVar = bkbVar.w1;
-        if (fjbVar != null) {
-            fjbVar.layout(0, 0, fjbVar.getMeasuredWidth(), bkbVar.w1.getMeasuredHeight());
-        }
-        for (int i7 = 0; i7 < getChildCount(); i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt instanceof qz5) {
-                childAt.layout(0, 0, measuredWidth, measuredHeight);
+                whbVar.I0 = 86400;
             }
         }
-        setPivotX(measuredWidth / 2.0f);
-        setPivotY((-measuredHeight) * 0.2f);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        bkb bkbVar = this.e;
-        a(bkbVar.i0, bkbVar.T, bkbVar.U);
-        bkbVar.h();
-        a(bkbVar.j0, bkbVar.T, am.M(150.0f));
-        a(bkbVar.l0, bkbVar.T, am.M(220.0f));
-        a(bkbVar.n0, bkbVar.T, bkbVar.V);
-        a(bkbVar.m0, bkbVar.T, bkbVar.U);
-        a(bkbVar.s.c, size, size2);
-        ly8 ly8Var = bkbVar.u0;
-        if (ly8Var != null) {
-            a(ly8Var, size, size2);
+    public static pjb b(SerializedData serializedData) {
+        boolean z = true;
+        int readInt32 = serializedData.readInt32(true);
+        if (serializedData.readInt32(true) == 481674261) {
+            int readInt322 = serializedData.readInt32(true);
+            ArrayList arrayList = new ArrayList(readInt322);
+            for (int i = 0; i < readInt322; i++) {
+                arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
+            }
+            if (serializedData.readInt32(true) == 481674261) {
+                int readInt323 = serializedData.readInt32(true);
+                ArrayList arrayList2 = new ArrayList(readInt323);
+                for (int i2 = 0; i2 < readInt323; i2++) {
+                    arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+                }
+                if (serializedData.readInt32(true) == 481674261) {
+                    int readInt324 = serializedData.readInt32(true);
+                    HashMap hashMap = new HashMap();
+                    int i3 = 0;
+                    while (i3 < readInt324) {
+                        long readInt64 = serializedData.readInt64(z);
+                        if (serializedData.readInt32(z) == 481674261) {
+                            int readInt325 = serializedData.readInt32(z);
+                            ArrayList arrayList3 = new ArrayList(readInt325);
+                            int i4 = 0;
+                            while (i4 < readInt325) {
+                                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
+                                i4++;
+                                z = true;
+                            }
+                            hashMap.put(Long.valueOf(readInt64), arrayList3);
+                            i3++;
+                            z = true;
+                        } else {
+                            im4.j("wrong Vector magic in TL_StoryPrivacy (4)");
+                            return null;
+                        }
+                    }
+                    HashSet hashSet = new HashSet();
+                    hashSet.addAll(arrayList2);
+                    for (ArrayList arrayList4 : hashMap.values()) {
+                        hashSet.addAll(arrayList4);
+                    }
+                    pjb pjbVar = new pjb(readInt32, arrayList, 0);
+                    ArrayList arrayList5 = pjbVar.c;
+                    arrayList5.clear();
+                    arrayList5.addAll(arrayList2);
+                    HashMap hashMap2 = pjbVar.d;
+                    hashMap2.clear();
+                    hashMap2.putAll(hashMap);
+                    return pjbVar;
+                }
+                im4.j("wrong Vector magic in TL_StoryPrivacy (3)");
+                return null;
+            }
+            im4.j("wrong Vector magic in TL_StoryPrivacy (2)");
+            return null;
         }
-        wc1 wc1Var = bkbVar.d1.N;
-        if (wc1Var != null) {
-            a(wc1Var, bkbVar.T, bkbVar.U);
+        im4.j("wrong Vector magic in TL_StoryPrivacy");
+        return null;
+    }
+
+    public static void c(SerializedData serializedData, pjb pjbVar) {
+        int i = pjbVar.a;
+        HashMap hashMap = pjbVar.d;
+        ArrayList arrayList = pjbVar.c;
+        serializedData.writeInt32(i);
+        serializedData.writeInt32(481674261);
+        ArrayList arrayList2 = pjbVar.e;
+        serializedData.writeInt32(arrayList2.size());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
         }
-        ng8 ng8Var = bkbVar.C1;
-        if (ng8Var != null) {
-            a(ng8Var, size, size2);
+        serializedData.writeInt32(481674261);
+        serializedData.writeInt32(arrayList.size());
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            serializedData.writeInt64(((Long) obj2).longValue());
         }
-        fjb fjbVar = bkbVar.w1;
-        if (fjbVar != null) {
-            a(fjbVar, size, size2);
-        }
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt instanceof qz5) {
-                a(childAt, size, size2);
+        serializedData.writeInt32(481674261);
+        serializedData.writeInt32(hashMap.size());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            serializedData.writeInt64(((Long) entry.getKey()).longValue());
+            serializedData.writeInt32(481674261);
+            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
+            ArrayList arrayList3 = (ArrayList) entry.getValue();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                serializedData.writeInt64(((Long) obj3).longValue());
             }
         }
-        setMeasuredDimension(size, size2);
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        this.a = f;
-        super.setTranslationY(this.b + f);
-        float i = Utilities.i((f / getMeasuredHeight()) * 4.0f, 1.0f, 0.0f);
-        bkb bkbVar = this.e;
-        bkbVar.L = i;
-        bkbVar.m();
-        bkbVar.n.invalidate();
-        float i2 = 1.0f - (Utilities.i(getTranslationY() / am.M(320.0f), 1.0f, 0.0f) * 0.1f);
-        setScaleX(i2);
-        setScaleY(i2);
     }
 }

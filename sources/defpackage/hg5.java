@@ -1,17 +1,27 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VoIPService;
-public final class hg5 extends FrameLayout {
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class hg5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessage b;
+
+    public hg5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
+    }
+
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && ve2.W(sharedInstance.getChat())) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(2131743038, null)));
-        } else {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(2131742921, null)));
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                return;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                return;
         }
     }
 }

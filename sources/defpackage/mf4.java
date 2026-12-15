@@ -1,6 +1,6 @@
 package defpackage;
-public interface mf4 {
-    void a();
-
-    String b();
+public final class mf4 implements ff4 {
+    @Override
+    public final void a() {
+    }
 }

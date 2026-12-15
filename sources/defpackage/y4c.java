@@ -1,31 +1,33 @@
 package defpackage;
-public enum y4c extends a5c {
+public enum y4c extends t6c {
     public y4c() {
-        super("TagOpen", 7);
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        char i = rl1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (rl1Var.o()) {
-                        k2cVar.d(true);
-                        k2cVar.c = a5c.r;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        char i = ul1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        d4cVar.h(ul1Var.g('-', '<', 0));
                         return;
                     }
-                    k2cVar.m(this);
-                    k2cVar.f('<');
-                    k2cVar.c = a5c.a;
+                    d4cVar.l(this);
+                    d4cVar.c = t6c.a;
                     return;
                 }
-                k2cVar.a(a5c.g0);
+                d4cVar.f(i);
+                d4cVar.a(t6c.V);
                 return;
             }
-            k2cVar.a(a5c.n);
+            d4cVar.f(i);
+            d4cVar.a(t6c.T);
             return;
         }
-        k2cVar.a(a5c.h0);
+        d4cVar.m(this);
+        ul1Var.a();
+        d4cVar.f((char) 65533);
     }
 }

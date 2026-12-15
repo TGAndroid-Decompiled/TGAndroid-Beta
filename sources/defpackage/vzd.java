@@ -1,17 +1,19 @@
 package defpackage;
-public final class vzd implements fy7 {
-    public static final vzd a = new Object();
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class vzd extends g2f {
+    public final TaskCompletionSource b;
+
+    public vzd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(dle dleVar) {
+        taf.a(dleVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

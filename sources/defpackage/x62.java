@@ -36,7 +36,7 @@ public final class x62 extends AnimatorListenerAdapter {
                 chatAttachAlertPhotoLayout.y0 = null;
                 return;
             case 2:
-                chatAttachAlertPhotoLayout.u1.e();
+                chatAttachAlertPhotoLayout.G1.e();
                 chatAttachAlertPhotoLayout.p0 = false;
                 i72 i72Var2 = chatAttachAlertPhotoLayout.e0;
                 if (i72Var2 != null) {
@@ -44,28 +44,28 @@ public final class x62 extends AnimatorListenerAdapter {
                     chatAttachAlertPhotoLayout.e0.invalidate();
                 }
                 if (chatAttachAlertPhotoLayout.n0) {
-                    chatAttachAlertPhotoLayout.d.d3.h0();
+                    chatAttachAlertPhotoLayout.d.d3.M0();
                 }
                 i72 i72Var3 = chatAttachAlertPhotoLayout.e0;
                 if (i72Var3 != null) {
                     i72Var3.setSystemUiVisibility(1028);
                 }
-                y62 y62Var = chatAttachAlertPhotoLayout.Q;
-                if (y62Var != null) {
-                    y62Var.invalidate();
+                x20 x20Var = chatAttachAlertPhotoLayout.Q;
+                if (x20Var != null) {
+                    x20Var.invalidate();
                     return;
                 }
                 return;
             default:
-                ocd ocdVar = chatAttachAlertPhotoLayout.x0;
-                chatAttachAlertPhotoLayout.u1.e();
-                chatAttachAlertPhotoLayout.B1 = false;
+                hed hedVar = chatAttachAlertPhotoLayout.x0;
+                chatAttachAlertPhotoLayout.G1.e();
+                chatAttachAlertPhotoLayout.N1 = false;
                 chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
                 chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
                 chatAttachAlertPhotoLayout.p0 = false;
-                y62 y62Var2 = chatAttachAlertPhotoLayout.Q;
-                if (y62Var2 != null) {
-                    y62Var2.invalidate();
+                x20 x20Var2 = chatAttachAlertPhotoLayout.Q;
+                if (x20Var2 != null) {
+                    x20Var2.invalidate();
                 }
                 i72 i72Var4 = chatAttachAlertPhotoLayout.e0;
                 if (i72Var4 != null) {
@@ -73,17 +73,17 @@ public final class x62 extends AnimatorListenerAdapter {
                     chatAttachAlertPhotoLayout.e0.invalidate();
                 }
                 chatAttachAlertPhotoLayout.n0 = false;
-                jd jdVar = chatAttachAlertPhotoLayout.v0;
-                if (jdVar != null) {
-                    jdVar.setVisibility(8);
+                kd kdVar = chatAttachAlertPhotoLayout.v0;
+                if (kdVar != null) {
+                    kdVar.setVisibility(8);
                 }
-                if (ocdVar != null) {
-                    ocdVar.setVisibility(8);
-                    ocdVar.setTag(null);
+                if (hedVar != null) {
+                    hedVar.setVisibility(8);
+                    hedVar.setTag(null);
                 }
-                y62 y62Var3 = chatAttachAlertPhotoLayout.K;
-                if (y62Var3 != null) {
-                    y62Var3.setVisibility(8);
+                cv cvVar = chatAttachAlertPhotoLayout.K;
+                if (cvVar != null) {
+                    cvVar.setVisibility(8);
                 }
                 i72 i72Var5 = chatAttachAlertPhotoLayout.e0;
                 if (i72Var5 != null) {

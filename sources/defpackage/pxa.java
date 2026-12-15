@@ -1,168 +1,212 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class pxa {
-    public static HashMap n;
-    public final double a;
-    public final double b;
-    public final boolean c;
-    public final dz8 d;
-    public final fw5 e;
-    public oxa f;
-    public final int g;
-    public final int h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public int l = 0;
-    public final nxa m = new nxa(this, (byte) 0);
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import java.util.Arrays;
+public final class pxa implements qxa {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final sxa h;
 
-    public pxa(int i, dz8 dz8Var, int i2, int i3) {
-        double d = 1.0d / ((int) am.r);
-        this.a = d;
-        this.b = d * 4.0d;
-        this.c = i;
-        this.g = i2;
-        this.h = i3;
-        this.d = dz8Var;
-        fw5 fw5Var = new fw5((byte) 2, dz8Var.getContext(), this);
-        this.e = fw5Var;
-        fw5Var.setSurfaceTextureListener(new ix5(this, (byte) 3));
-        fw5Var.setOpaque(false);
-        dz8Var.addView(fw5Var);
+    public pxa(sxa sxaVar) {
+        this.h = sxaVar;
+        int i = sxaVar.h;
+        this.a = new float[i];
+        int i2 = i * sxaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
     }
 
-    public static pxa d(int i, View view, ViewGroup viewGroup) {
-        int min;
-        if (view != null) {
-            HashMap hashMap = n;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                n = hashMap;
-            }
-            pxa pxaVar = (pxa) hashMap.get(Integer.valueOf(i));
-            if (pxaVar == null) {
-                int o = uma.o();
-                if (o != 1) {
-                    if (o != 2) {
-                        Point point = am.q;
-                        min = Math.min(720, (int) (((point.x + point.y) / 2.0f) * 0.7f));
-                    } else {
-                        Point point2 = am.q;
-                        min = Math.min(1280, (int) (((point2.x + point2.y) / 2.0f) * 1.0f));
-                    }
-                } else {
-                    Point point3 = am.q;
-                    min = Math.min(900, (int) (((point3.x + point3.y) / 2.0f) * 0.8f));
-                }
-                if (viewGroup != null) {
-                    HashMap hashMap2 = n;
-                    Integer valueOf = Integer.valueOf(i);
-                    dz8 dz8Var = new dz8(viewGroup.getContext(), (byte) 10);
-                    viewGroup.addView(dz8Var);
-                    pxa pxaVar2 = new pxa(i, dz8Var, min, min);
-                    hashMap2.put(valueOf, pxaVar2);
-                    pxaVar = pxaVar2;
-                } else {
-                    return null;
-                }
-            }
-            pxaVar.a(view);
-            return pxaVar;
-        }
-        return null;
+    @Override
+    public final void a(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        sxa sxaVar = this.h;
+        asFloatBuffer.get(fArr, sxaVar.j * sxaVar.b, i / 4);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
-    public static pxa e(View view) {
-        Activity X = am.X(view.getContext());
-        ViewGroup viewGroup = null;
-        if (X != null) {
-            View rootView = X.findViewById(16908290).getRootView();
-            if (rootView instanceof ViewGroup) {
-                viewGroup = (ViewGroup) rootView;
-            }
-        }
-        return d(0, view, viewGroup);
+    @Override
+    public final void b(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
     }
 
-    public static void f(boolean z) {
-        oxa oxaVar;
-        HashMap hashMap = n;
-        if (hashMap != null) {
-            for (pxa pxaVar : hashMap.values()) {
-                if (!pxaVar.c && (oxaVar = pxaVar.f) != null) {
-                    oxaVar.b = z;
-                }
-            }
+    @Override
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
         }
     }
 
-    public final void a(View view) {
-        if (!this.i) {
-            ArrayList arrayList = this.j;
-            if (!arrayList.contains(view)) {
-                arrayList.add(view);
-                int i = this.l;
-                this.l = i + 1;
-                this.k.put(view, Integer.valueOf(i));
+    @Override
+    public final void d(int i, int i2) {
+        sxa sxaVar = this.h;
+        int i3 = sxaVar.h / i2;
+        int i4 = sxaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
             }
+            this.a[i7] = (float) (d / i5);
         }
     }
 
-    public final void b(View view) {
-        this.j.remove(view);
-        this.k.remove(view);
-        if (!this.i) {
-            nxa nxaVar = this.m;
-            am.r(nxaVar);
-            am.g3(nxaVar, 30L);
-        }
+    @Override
+    public final int e(int i, int i2, int i3) {
+        return s(i, i2, i3, this.b);
     }
 
-    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
-        if (canvas != null && view != null) {
-            canvas.save();
-            Integer num = (Integer) this.k.get(view);
-            if (num == null) {
-                num = 0;
-            }
-            int i3 = this.g;
-            int i4 = this.h;
-            if (i > i3 || i2 > i4) {
-                float max = Math.max(i / i3, i2 / i4);
-                canvas.scale(max, max);
-            }
-            if (num.intValue() % 4 == 1) {
-                canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            if (num.intValue() % 4 == 2) {
-                canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            if (num.intValue() % 4 == 3) {
-                canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            fw5 fw5Var = this.e;
-            if (z) {
-                Bitmap bitmap = fw5Var.getBitmap();
-                if (bitmap != null) {
-                    Paint paint = new Paint(7);
-                    paint.setColor(-1);
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    bitmap.recycle();
-                }
+    @Override
+    public final void f() {
+        this.g = this.e;
+    }
+
+    @Override
+    public final void flush() {
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
+    }
+
+    @Override
+    public final Object g() {
+        return this.b;
+    }
+
+    @Override
+    public final Object h() {
+        return this.c;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.c = r(this.h.k, i, this.c);
+    }
+
+    @Override
+    public final boolean j() {
+        double d = this.e;
+        if (d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            sxa sxaVar = this.h;
+            int i3 = sxaVar.b;
+            if (i2 < i3) {
+                float[] fArr = this.d;
+                int i4 = (i * i3) + i2;
+                float f = fArr[i4];
+                float f2 = fArr[i4 + i3];
+                int i5 = sxaVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (sxaVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                this.c[(sxaVar.k * i3) + i2] = ((((float) (j5 - j4)) * f2) + (((float) j4) * f)) / ((float) j5);
+                i2++;
             } else {
-                fw5Var.setAlpha(f);
-                fw5Var.draw(canvas);
+                return;
             }
-            canvas.restore();
         }
+    }
+
+    @Override
+    public final Object l() {
+        return this.d;
+    }
+
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
+        }
+    }
+
+    @Override
+    public final void n(int i) {
+        this.d = r(this.h.l, i, this.d);
+    }
+
+    @Override
+    public final int o() {
+        return 4;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.b = r(this.h.j, i, this.b);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s(0, i, i2, this.a);
+    }
+
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return fArr;
+        }
+        return Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
+            }
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
+            }
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
+            }
+            i7++;
+            i4 = i9;
+        }
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
     }
 }

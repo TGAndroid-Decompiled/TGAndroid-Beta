@@ -1,50 +1,116 @@
 package defpackage;
-public final class ke3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
 
-    public ke3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class ke3 extends zxe implements Map {
+    public final Map b;
+
+    public ke3(Map map) {
+        this.b = map;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
-                }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
+    @Override
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (obj != null && this.b.containsKey(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        wcc wccVar = new wcc(entrySet().iterator());
+        if (obj == null) {
+            while (wccVar.hasNext()) {
+                if (wccVar.next() == null) {
+                    return true;
                 }
             }
-        } else {
-            j = -9223372036854775807L;
+            return false;
         }
-        if (this.e == j) {
-            return;
+        while (wccVar.hasNext()) {
+            if (obj.equals(wccVar.next())) {
+                return true;
+            }
         }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+        return false;
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return p9f.b(this.b.entrySet(), new je3((byte) 0));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != null && u3f.b(this, obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return p9f.c(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Map map = this.b;
+        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        return p9f.b(this.b.keySet(), new je3((byte) 1));
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.b.values();
     }
 }

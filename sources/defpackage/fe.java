@@ -1,37 +1,51 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.content.DialogInterface;
-public final class fe extends AnimatorListenerAdapter {
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public final class fe implements sz7, dua {
     public final byte a;
-    public final ie b;
+    public final FrameLayout b;
 
-    public fe(ie ieVar, byte b) {
+    public fe(FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = ieVar;
+        this.b = frameLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        ie ieVar = this.b;
+        FrameLayout frameLayout = this.b;
         switch (b) {
-            case 0:
-                DialogInterface.OnShowListener onShowListener = ieVar.q1;
-                if (onShowListener != null) {
-                    onShowListener.onShow(ieVar);
-                    return;
-                }
+            case 1:
+                ag9 ag9Var = (ag9) recyclerView;
+                em0.a(ag9Var, canvas, rectF, ag9Var, frameLayout);
                 return;
             default:
-                ieVar.u().removeView(ieVar.n1);
-                DialogInterface.OnDismissListener onDismissListener = ieVar.r1;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(ieVar);
-                    return;
-                }
+                ag9 ag9Var2 = (ag9) recyclerView;
+                em0.a(ag9Var2, canvas, rectF, ag9Var2, frameLayout);
                 return;
         }
+    }
+
+    @Override
+    public final edd r1(View view, edd eddVar) {
+        Rect rect = new Rect();
+        int i = Build.VERSION.SDK_INT;
+        bdd bddVar = eddVar.a;
+        if (i >= 30) {
+            sw5 f = bddVar.f(527);
+            rect.set(f.a, f.b, f.c, f.d);
+        } else {
+            rect.set(bddVar.i().a, bddVar.i().b, bddVar.i().c, bddVar.i().d);
+        }
+        FrameLayout frameLayout = this.b;
+        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + bm.n);
+        frameLayout.requestLayout();
+        return eddVar;
     }
 }

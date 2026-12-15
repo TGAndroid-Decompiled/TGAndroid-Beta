@@ -1,75 +1,62 @@
 package defpackage;
+public class wy6 {
+    public static final wy6 i = new wy6(new vy6());
+    public static final String j = "0";
+    public static final String k = "1";
+    public static final String l = "2";
+    public static final String m = "3";
+    public static final String n = "4";
+    public static final String o = "5";
+    public static final String p = "6";
+    public static final String q = "7";
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
 
-import android.media.MediaMetadata;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wy6 implements Parcelable {
-    public static final Parcelable.Creator<wy6> CREATOR;
-    public static final ot c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
-
-    static {
-        ?? auaVar = new aua(0);
-        c = auaVar;
-        auaVar.put("android.media.metadata.TITLE", 1);
-        auaVar.put("android.media.metadata.ARTIST", 1);
-        auaVar.put("android.media.metadata.DURATION", 0);
-        auaVar.put("android.media.metadata.ALBUM", 1);
-        auaVar.put("android.media.metadata.AUTHOR", 1);
-        auaVar.put("android.media.metadata.WRITER", 1);
-        auaVar.put("android.media.metadata.COMPOSER", 1);
-        auaVar.put("android.media.metadata.COMPILATION", 1);
-        auaVar.put("android.media.metadata.DATE", 1);
-        auaVar.put("android.media.metadata.YEAR", 0);
-        auaVar.put("android.media.metadata.GENRE", 1);
-        auaVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        auaVar.put("android.media.metadata.NUM_TRACKS", 0);
-        auaVar.put("android.media.metadata.DISC_NUMBER", 0);
-        auaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        auaVar.put("android.media.metadata.ART", 2);
-        auaVar.put("android.media.metadata.ART_URI", 1);
-        auaVar.put("android.media.metadata.ALBUM_ART", 2);
-        auaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        auaVar.put("android.media.metadata.USER_RATING", 3);
-        auaVar.put("android.media.metadata.RATING", 3);
-        auaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        auaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        auaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        auaVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        auaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        auaVar.put("android.media.metadata.MEDIA_ID", 1);
-        auaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        auaVar.put("android.media.metadata.MEDIA_URI", 1);
-        auaVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        auaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new p41((byte) 28);
+    public wy6(vy6 vy6Var) {
+        this.a = gmc.i0(vy6Var.a);
+        this.c = gmc.i0(vy6Var.b);
+        this.b = vy6Var.a;
+        this.d = vy6Var.b;
+        this.e = vy6Var.c;
+        this.f = vy6Var.d;
+        this.g = vy6Var.e;
+        this.h = vy6Var.f;
     }
 
-    public wy6(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = w27.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    public final vy6 a() {
+        ?? obj = new Object();
+        obj.a = this.b;
+        obj.b = this.d;
+        obj.c = this.e;
+        obj.d = this.f;
+        obj.e = this.g;
+        obj.f = this.h;
+        return obj;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wy6)) {
+            return false;
+        }
+        wy6 wy6Var = (wy6) obj;
+        if (this.b == wy6Var.b && this.d == wy6Var.d && this.e == wy6Var.e && this.f == wy6Var.f && this.g == wy6Var.g && this.h == wy6Var.h) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public wy6(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(w27.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+    public final int hashCode() {
+        long j2 = this.b;
+        long j3 = this.d;
+        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
     }
 }

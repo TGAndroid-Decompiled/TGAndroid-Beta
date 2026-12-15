@@ -1,105 +1,155 @@
 package defpackage;
 
+import android.app.PendingIntent;
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.Intent;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-public final class aub extends o64 {
-    public final Paint n;
-    private Path r;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.ui.LaunchActivity;
+public final class aub {
+    public static volatile aub p;
+    public final Context a;
+    public final s37 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final ro6 h = new ro6();
+    public final ro6 i = new ro6();
+    public final ro6 j = new ro6();
+    public final ro6 k = new ro6();
+    public final ro6 l = new ro6();
+    public final ArrayList o = new ArrayList();
 
-    public aub(bub bubVar, Context context) {
-        super(bubVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public aub(Context context) {
+        this.a = context;
+        int i = wkc.t0;
+        this.c = i;
+        this.d = bm.d1(ij7.s1(i).Z3, "auto_lastSelectedDialog", 0L);
+        s37 s37Var = new s37(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = s37Var;
+        f37 f37Var = (f37) s37Var.b;
+        f37Var.a.setFlags(3);
+        s37Var.l0(new ztb(this), null);
+        f37Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        f37Var.a.setExtras(bundle);
+        s37Var.j0(true);
+        ArrayList arrayList = new ArrayList();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        xa7 xa7Var = MediaController.y().v0;
+        if (xa7Var != null) {
+            r3 = MediaController.y().G() ? 2477828L : 2477830L;
+            if (xa7Var.K3()) {
+                r3 |= 48;
+            }
+        }
+        s37Var.o0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        s37Var.r0(doa.J0 ? 1 : 0);
+        ov7.e().a(new dy2(this, (byte) 4), ov7.h4);
     }
 
-    @Override
-    public final int a(float f, float f2) {
-        float M = am.M(19.5f);
-        float M2 = am.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float y = kq1.y(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
-            return 1;
+    public static aub a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (aub.class) {
+                if (p == null) {
+                    p = new aub(musicBrowserService.getApplicationContext());
+                }
+            }
         }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
-            return 2;
-        }
-        return 0;
+        return p;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (doa.r.length() > 0) {
+            if (!doa.w) {
+                if ((doa.x != 0 && (i = doa.A) != 0 && i + doa.x <= elapsedRealtime) || elapsedRealtime + 5 < doa.A) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(String str, rs6 rs6Var) {
+        long j;
+        if (!this.e) {
+            this.o.add(new xtb(str, rs6Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            wl7 a0 = wl7.a0(i);
+            a0.a.b(new i09(this, a0, i, (byte) 26));
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+            if (j == 0 && this.j.f(j) == null) {
+                e(new gza(this, rs6Var, str, (byte) 29), j);
+                return;
+            }
+            ((MediaBrowserService.Result) rs6Var.b).sendResult(d(str));
         }
-        float O = am.O(5.66f);
-        float M = am.M(2.0f) + O + am.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = am.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = am.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - am.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - am.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (am.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + am.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        j = 0;
+        if (j == 0) {
+        }
+        ((MediaBrowserService.Result) rs6Var.b).sendResult(d(str));
+    }
+
+    public final java.util.ArrayList d(java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aub.d(java.lang.String):java.util.ArrayList");
+    }
+
+    public final void e(Runnable runnable, long j) {
+        ro6 ro6Var = this.l;
+        ArrayList arrayList = (ArrayList) ro6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        ro6Var.k(j, arrayList2);
+        int i = this.c;
+        wl7 a0 = wl7.a0(i);
+        a0.a.b(new de7(this, a0, j, i, (byte) 19));
+    }
+
+    public final void f() {
+        int i = doa.O0;
+        int i2 = 2;
+        if (i != 1) {
+            if (i != 2) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+        }
+        this.b.q0(i2);
     }
 }

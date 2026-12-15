@@ -1,58 +1,232 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
-public final class gm8 {
-    public byte a;
-    public Object b;
-    public Object c;
+import android.view.MotionEvent;
+import android.view.View;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public abstract class gm8 extends FrameLayout {
+    public TLRPC.WebPage E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public int J;
+    public float K;
+    public boolean L;
+    public dl8 M;
+    public int a;
+    public PhotoViewer b;
+    public LinearLayout c;
+    public TextView d;
+    public TextView e;
+    public dy3 f;
+    public wb h;
+    public RadialProgressView n;
+    public c8 r;
+    public String s;
+    public ArrayList w;
+    public String x;
+    public boolean y;
 
-    public gm8() {
-        this.b = DesugarCollections.synchronizedMap(new aua(0));
-        this.a = (byte) 0;
+    public final void a(boolean z) {
+        dl8 dl8Var = this.M;
+        boolean z2 = this.H;
+        if (!z) {
+            if (z2) {
+                bm.g3(dl8Var, 500L);
+            }
+        } else if (!z2) {
+            bm.r(dl8Var);
+        }
     }
 
-    public final void a(String str, t86 t86Var) {
-        Map map = (Map) this.b;
-        if (!map.containsKey(str)) {
-            map.put(str, t86Var);
-            if (this.a > 0) {
-                new vg9(Looper.getMainLooper(), (byte) 4).post(new b02(this, t86Var, str, (byte) 4));
+    public final java.lang.String b(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm8.b(int):java.lang.String");
+    }
+
+    public final boolean c() {
+        if (this.y && "inapp".equals(ij7.s1(this.a).n4.R0.f)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.n.getVisibility() != 0) {
+            dn8 a = bf3.c().a();
+            if (a != null) {
+                a.b();
+                bm.g3(new cm8(this, (byte) 0), 300L);
+                return true;
+            }
+            this.h.setVisibility(0);
+            PhotoViewer photoViewer = this.b;
+            if (photoViewer.E != null && photoViewer.g0 != null) {
+                photoViewer.W();
+                photoViewer.W8.i(photoViewer.E, null, true);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.L) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final void e() {
+        if (this.H && this.y) {
+            h("pauseVideo();");
+            this.H = false;
+            a(true);
+        }
+    }
+
+    public final void f() {
+        if (!this.H && this.y) {
+            h("playVideo();");
+            this.H = true;
+            a(false);
+        }
+    }
+
+    public final void g(String str) {
+        String str2;
+        double ceil;
+        int videoDuration = getVideoDuration() / 1000;
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        if (videoDuration > 15) {
+            String[] split = str.split("\\|");
+            String l = o40.l(new StringBuilder(), split[0].split("\\$")[0], "2/");
+            String str3 = split[0].split("\\$N")[1];
+            if (split.length == 3) {
+                str2 = split[2].split("M#")[1];
+            } else if (split.length == 2) {
+                str2 = split[1].split("t#")[1];
+            } else {
+                str2 = split[3].split("M#")[1];
+            }
+            if (videoDuration <= 100) {
+                ceil = Math.ceil(videoDuration / 25.0f);
+            } else if (videoDuration <= 250) {
+                ceil = Math.ceil((videoDuration / 2.0f) / 25.0f);
+            } else if (videoDuration <= 500) {
+                ceil = Math.ceil((videoDuration / 4.0f) / 25.0f);
+            } else if (videoDuration <= 1000) {
+                ceil = Math.ceil((videoDuration / 5.0f) / 25.0f);
+            } else {
+                ceil = Math.ceil((videoDuration / 10.0f) / 25.0f);
+            }
+            int i = (int) ceil;
+            for (int i2 = 0; i2 < i; i2++) {
+                Locale locale = Locale.ROOT;
+                arrayList.add(l + "M" + i2 + str3 + "&sigh=" + str2);
+            }
+        }
+    }
+
+    public float getBufferedPosition() {
+        return this.K;
+    }
+
+    public int getCurrentPosition() {
+        return this.J;
+    }
+
+    public int getEmbedHeight() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_height;
+        }
+        return 0;
+    }
+
+    public int getEmbedWidth() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_width;
+        }
+        return 0;
+    }
+
+    public int getVideoDuration() {
+        return this.I;
+    }
+
+    public WebView getWebView() {
+        return this.f;
+    }
+
+    public final void h(String str) {
+        this.f.evaluateJavascript(str, null);
+    }
+
+    public final void i(long j) {
+        boolean z = this.H;
+        this.J = (int) j;
+        if (z) {
+            e();
+            bm.g3(new hu(this, j, (byte) 25), 100L);
+            return;
+        }
+        h("seekTo(" + Math.round(((float) j) / 1000.0f) + ", true);");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        dy3 dy3Var = this.f;
+        if (dy3Var.getParent() == this) {
+            TLRPC.WebPage webPage = this.E;
+            int i3 = webPage.embed_width;
+            int i4 = 100;
+            if (i3 == 0) {
+                i3 = 100;
+            }
+            int i5 = webPage.embed_height;
+            if (i5 != 0) {
+                i4 = i5;
+            }
+            int size = View.MeasureSpec.getSize(i);
+            int size2 = View.MeasureSpec.getSize(i2);
+            float f = i3;
+            float f2 = i4;
+            float min = Math.min(size / f, size2 / f2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) dy3Var.getLayoutParams();
+            int i6 = (int) (f * min);
+            layoutParams.width = i6;
+            int i7 = (int) (f2 * min);
+            layoutParams.height = i7;
+            layoutParams.topMargin = (size2 - i7) / 2;
+            layoutParams.leftMargin = (size - i6) / 2;
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setPlaybackSpeed(float f) {
+        this.F = f;
+        if (this.n.getVisibility() != 0) {
+            if (this.y) {
+                h("setPlaybackSpeed(" + f + ");");
                 return;
             }
             return;
         }
-        ih6.i(xz6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+        this.G = true;
     }
 
-    public final void b(Bundle bundle) {
-        Bundle bundle2;
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            t86 t86Var = (t86) entry.getValue();
-            if (bundle != null) {
-                bundle2 = bundle.getBundle((String) entry.getKey());
-            } else {
-                bundle2 = null;
-            }
-            t86Var.onCreate(bundle2);
-        }
-    }
-
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((t86) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
-        }
-    }
-
-    public gm8(int i) {
-        this.a = i;
+    public void setTouchDisabled(boolean z) {
+        this.L = z;
     }
 }

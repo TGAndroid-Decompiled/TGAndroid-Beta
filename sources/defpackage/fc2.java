@@ -1,24 +1,68 @@
 package defpackage;
-public final class fc2 implements Runnable {
-    public final byte a;
-    public final gc2 b;
 
-    public fc2(gc2 gc2Var, byte b) {
+import org.telegram.ui.ActionBar.e;
+public final class fc2 implements yyb {
+    public final byte a;
+
+    public fc2(e eVar, byte b) {
         this.a = b;
-        this.b = gc2Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(float f) {
         byte b = this.a;
-        gc2 gc2Var = this.b;
-        switch (b) {
-            case 0:
-                gc2Var.y.d.Q = false;
-                return;
-            default:
-                gc2Var.y.d.Q = false;
-                return;
-        }
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.a;
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
     }
 }

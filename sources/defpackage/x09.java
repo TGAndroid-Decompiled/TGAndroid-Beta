@@ -1,90 +1,124 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class x09 implements kqc {
-    public final e19 a;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class x09 extends View implements d29 {
+    public final float[] E;
+    public boolean F;
+    public float G;
+    public float H;
+    public float[] I;
+    public long J;
+    public float K;
+    public int L;
+    public float M;
+    public int N;
+    public float O;
+    public int P;
+    public final ProfileActivity Q;
+    public final int a;
+    public final Rect b;
+    public final Rect c;
+    public final RectF d;
+    public final GradientDrawable e;
+    public final GradientDrawable f;
+    public final ValueAnimator h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final GradientDrawable[] x;
+    public final boolean[] y;
 
-    public x09(e19 e19Var) {
-        this.a = e19Var;
+    public x09(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x09.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        e19 e19Var = this.a;
-        int i2 = e19Var.p1;
-        int i3 = 0;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
+    public final void a() {
+        Arrays.fill(this.y, false);
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void b(boolean z) {
+        this.y[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void c() {
+        RectF rectF = ProfileActivity.s7;
+        this.Q.p4(false);
+    }
+
+    @Override
+    public final void d() {
+        invalidate();
+    }
+
+    public final void e(boolean z, float f) {
+        int i = (int) (255.0f * f);
+        this.e.setAlpha(i);
+        this.f.setAlpha(i);
+        this.r.setAlpha((int) (66.0f * f));
+        this.s.setAlpha((int) (85.0f * f));
+        this.w.setAlpha(i);
+        this.H = f;
+        if (!z) {
+            this.G = f;
         }
-        if (i != i2) {
-            e19Var.p1 = i;
-        }
-        th7 th7Var = e19Var.T0;
-        if (th7Var != null) {
-            d19 d19Var = e19Var.E0;
-            if (d19Var != null) {
-                i3 = d19Var.j();
+        invalidate();
+    }
+
+    public final void f(boolean z, float f) {
+        if (z != this.F) {
+            this.F = z;
+            ValueAnimator valueAnimator = this.h;
+            valueAnimator.cancel();
+            float f2 = this.G;
+            float[] fArr = this.n;
+            float V1 = bm.V1(f2, fArr);
+            float f3 = 1.0f;
+            if (z) {
+                valueAnimator.setDuration(((1.0f - V1) * 250.0f) / f);
+            } else {
+                valueAnimator.setDuration((250.0f * V1) / f);
             }
-            th7Var.b(i - i3, z);
+            fArr[0] = V1;
+            if (!z) {
+                f3 = 0.0f;
+            }
+            fArr[1] = f3;
+            valueAnimator.start();
         }
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        vs5 vs5Var;
-        e19 e19Var = this.a;
-        e19Var.B(f, i);
-        if (i2 == 0) {
-            int k = e19Var.E0.k(i);
-            if (e19Var.j1) {
-                k--;
-            }
-            e19Var.getCurrentItemView();
-            int childCount = e19Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = e19Var.getChildAt(i3);
-                if (childAt instanceof lf0) {
-                    d19 d19Var = e19Var.E0;
-                    int k2 = d19Var.k(d19Var.d.indexOf(childAt));
-                    if (e19Var.j1) {
-                        k2--;
-                    }
-                    ImageReceiver imageReceiver = ((lf0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < e19Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            vs5 vs5Var2 = (vs5) e19Var.X0.get(k2);
-                            if (vs5Var2 != null) {
-                                gf4 H = gf4.H(e19Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vs5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    gf4.K.b(new g04(H, tL_fileLocationToBeDeprecated, (byte) 20));
-                                }
-                            }
-                        } else if (z) {
-                            en m = imageReceiver.m();
-                            if (m != null && (vs5Var = (vs5) e19Var.X0.get(k2)) != null) {
-                                m.y(vs5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
-                }
-            }
-        }
+    public final void onDraw(android.graphics.Canvas r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x09.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void c(int i) {
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
+        Rect rect = this.b;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.c;
+        rect2.set(0, (int) (i2 - (bm.M(72.0f) * 0.5f)), i, i2);
+        this.e.setBounds(0, rect.bottom, i, bm.M(16.0f) + currentActionBarHeight);
+        RectF rectF = ProfileActivity.s7;
+        this.f.setBounds(0, ((i2 - this.Q.e2()) - bm.M(72.0f)) - bm.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.x;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

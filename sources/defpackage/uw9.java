@@ -1,11 +1,15 @@
 package defpackage;
-public enum uw9 {
-    P480(480),
-    P360(360);
-    
-    public final short a;
 
-    uw9(int i) {
-        this.a = i;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+public final class uw9 {
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
+
+    public uw9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

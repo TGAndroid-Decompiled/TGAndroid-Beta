@@ -1,3 +1,3 @@
 package defpackage;
-public interface xc {
+public abstract class xc {
 }

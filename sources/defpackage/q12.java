@@ -27,7 +27,7 @@ public final class q12 extends AnimatorListenerAdapter {
                     M = 0;
                 } else {
                     b32Var.B2.setVisibility(8);
-                    M = am.M(36.0f);
+                    M = bm.M(36.0f);
                 }
                 for (int i = 0; i < b32Var.G1.size(); i++) {
                     ((w32) b32Var.G1.valueAt(i)).setMeasureOffsetY(M);
@@ -56,7 +56,7 @@ public final class q12 extends AnimatorListenerAdapter {
                 if (this.b) {
                     b32Var.I2.setAlpha(0.0f);
                     b32Var.I2.setVisibility(0);
-                    int M = am.M(36.0f);
+                    int M = bm.M(36.0f);
                     for (int i = 0; i < b32Var.G1.size(); i++) {
                         ((w32) b32Var.G1.valueAt(i)).setMeasureOffsetY(M);
                     }

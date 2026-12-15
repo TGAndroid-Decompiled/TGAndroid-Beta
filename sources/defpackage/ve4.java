@@ -1,77 +1,49 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.Utilities;
 public final class ve4 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final ArrayList c;
+    public final byte a;
+    public final ef4 b;
+    public final ff4 c;
 
-    public ve4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public ve4(ef4 ef4Var, ff4 ff4Var, byte b) {
+        this.a = b;
+        this.b = ef4Var;
+        this.c = ff4Var;
     }
 
     @Override
     public final void run() {
         switch (this.a) {
             case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            lf4.g(e, true);
-                        }
-                        try {
-                            File cacheDir = a.b.getCacheDir();
-                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            lf4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            lf4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File parentFile = file.getParentFile();
-                        File file4 = new File(parentFile, "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        lf4.g(e4, true);
-                    }
+                ef4 ef4Var = this.b;
+                ff4 ff4Var = this.c;
+                ArrayList arrayList = ef4Var.m;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ef4Var.m = arrayList;
                 }
-                if (i == 2) {
-                    us5.z().f();
+                if (ff4Var != null && !arrayList.contains(ff4Var)) {
+                    ef4Var.m.add(ff4Var);
+                }
+                if (!ef4Var.m.isEmpty()) {
+                    Utilities.d.a(ef4Var.f1);
+                }
+                if (ff4Var != null && ef4Var.Y != 1 && ef4Var.Y != 0) {
+                    ff4Var.a();
                     return;
                 }
                 return;
             default:
-                int i3 = this.b;
-                li7.s1(i3).k4(this.c, true);
+                ef4 ef4Var2 = this.b;
+                ff4 ff4Var2 = this.c;
+                if (ef4Var2.m != null) {
+                    zf4.d("FileLoadOperation " + ef4Var2.r + " removing stream listener " + ff4Var2);
+                    ef4Var2.m.remove(ff4Var2);
+                    return;
+                }
                 return;
         }
-    }
-
-    public ve4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
     }
 }

@@ -1,3 +1,9 @@
 package defpackage;
-public final class gif extends hsf {
+public abstract class gif {
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
+    }
 }

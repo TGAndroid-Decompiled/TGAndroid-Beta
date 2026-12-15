@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.webkit.GeolocationPermissions;
-public final class lw0 implements tv2 {
+public final class lw0 implements fw2 {
     public final byte a;
     public final rw0 b;
     public final GeolocationPermissions.Callback c;

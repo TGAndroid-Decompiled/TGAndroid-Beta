@@ -16,22 +16,22 @@ public final class d {
     }
 
     public final void a(Canvas canvas) {
-        fs1 fs1Var;
+        es1 es1Var;
         ChatActivityEnterView chatActivityEnterView = this.a;
         Drawable backgroundImage = chatActivityEnterView.b2.getBackgroundImage();
         if (backgroundImage != null) {
             backgroundImage.draw(canvas);
         }
-        hw1 hw1Var = chatActivityEnterView.E3;
-        if (hw1Var != null) {
-            fs1Var = hw1Var.A0;
+        gw1 gw1Var = chatActivityEnterView.E3;
+        if (gw1Var != null) {
+            es1Var = gw1Var.A0;
         } else {
-            fs1Var = null;
+            es1Var = null;
         }
-        if (fs1Var != null && fs1Var.getWidth() > 0) {
+        if (es1Var != null && es1Var.getWidth() > 0) {
             canvas.save();
-            canvas.translate(fs1Var.getX(), fs1Var.getY());
-            fs1Var.draw(canvas);
+            canvas.translate(es1Var.getX(), es1Var.getY());
+            es1Var.draw(canvas);
             canvas.restore();
         }
     }
@@ -44,10 +44,10 @@ public final class d {
         if (by1Var != null) {
             by1Var.invalidate();
         }
-        chatActivityEnterView.x2(chatActivityEnterView.k7);
-        kp3 kp3Var = chatActivityEnterView.j1;
+        chatActivityEnterView.x2(chatActivityEnterView.i7);
+        xp3 xp3Var = chatActivityEnterView.j1;
         boolean z2 = true;
-        if (kp3Var != null && kp3Var.q()) {
+        if (xp3Var != null && xp3Var.q()) {
             z = true;
         } else {
             z = false;
@@ -64,12 +64,12 @@ public final class d {
         }
         chatActivityEnterView.j2(z2);
         chatActivityEnterView.v6 = z;
-        hw1 hw1Var = chatActivityEnterView.E3;
-        if (hw1Var != null) {
-            hw1Var.gd();
-            jnb jnbVar = hw1Var.s1;
-            if (jnbVar != null) {
-                jnbVar.e();
+        gw1 gw1Var = chatActivityEnterView.E3;
+        if (gw1Var != null) {
+            gw1Var.ed();
+            uob uobVar = gw1Var.s1;
+            if (uobVar != null) {
+                uobVar.e();
             }
         }
     }
@@ -78,8 +78,8 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         by1 by1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = jwb.Ll;
-        int i3 = ChatActivityEnterView.W7;
+        int i2 = vxb.Fl;
+        int i3 = ChatActivityEnterView.U7;
         int I0 = chatActivityEnterView.I0(i2);
         if (f <= 0.004f) {
             if (chatActivityEnterView.B1 != 0) {
@@ -89,7 +89,7 @@ public final class d {
             }
             return;
         }
-        int f2 = vo2.f(Math.min(1.0f, f), I0, i | (-16777216)) & (-117901064);
+        int f2 = hp2.f(Math.min(1.0f, f), I0, i | (-16777216)) & (-117901064);
         if (f2 == chatActivityEnterView.B1) {
             return;
         }
@@ -136,9 +136,9 @@ public final class d {
             chatActivityEnterView.c2(z);
         }
         chatActivityEnterView.v2();
-        xwb xwbVar = chatActivityEnterView.e2;
-        if (xwbVar != null) {
-            xwbVar.invalidate();
+        jyb jybVar = chatActivityEnterView.e2;
+        if (jybVar != null) {
+            jybVar.invalidate();
         }
         dy1 dy1Var = chatActivityEnterView.g2;
         if (dy1Var != null) {

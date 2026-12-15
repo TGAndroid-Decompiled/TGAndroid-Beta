@@ -1,212 +1,164 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.util.ArrayList;
-public abstract class ot3 implements nu7 {
-    public static pd M;
-    public final dr3 E;
-    public boolean F;
-    public boolean H;
-    public boolean J;
-    public int K;
-    public final int L;
-    public boolean a;
-    public Bitmap b;
-    public Canvas c;
-    public Bitmap d;
-    public Canvas e;
-    public boolean f;
-    public int n;
-    public boolean r;
-    public int w;
-    public int x;
-    public int y;
-    public byte h = 1;
-    public final Paint s = new Paint(1);
-    public final nt3 G = new nt3(this, (byte) 0);
-    public final nt3 I = new nt3(this, (byte) 1);
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class ot3 {
+    public final RenderNode a = iw1.k();
+    public final RenderNode[] b;
+    public final RenderNode[] c;
+    public final boolean d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public long i;
+    public final qt3 j;
 
-    public ot3() {
-        int i = 0;
-        pd pdVar = M;
-        if (pdVar == null) {
-            pdVar = new pd((byte) 7);
-            M = pdVar;
+    public ot3(qt3 qt3Var, String str, int i, boolean z) {
+        this.j = qt3Var;
+        int i2 = i + 1;
+        this.b = new RenderNode[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            RenderNode[] renderNodeArr = this.b;
+            iw1.l();
+            renderNodeArr[i3] = iw1.d(str + "_down_" + i);
         }
-        int i2 = pdVar.b + 1;
-        pdVar.b = i2;
-        if (i2 > 1) {
-            pdVar.b = 0;
+        if (i <= 0 && !z) {
+            this.c = this.b;
         } else {
-            i = i2;
-        }
-        dr3[] dr3VarArr = (dr3[]) pdVar.c;
-        dr3 dr3Var = dr3VarArr[i];
-        if (dr3Var == null) {
-            dr3Var = new dr3("draw_background_queue_" + pdVar.b, true);
-            dr3VarArr[i] = dr3Var;
-        }
-        this.E = dr3Var;
-        this.L = M.b;
-    }
-
-    public void a(Canvas canvas, long j, int i, int i2, float f) {
-        if (this.F) {
-            boolean z = o21.a;
-            return;
-        }
-        this.x = i2;
-        this.y = i;
-        if (this.H) {
-            this.H = false;
-            Bitmap bitmap = this.d;
-            Canvas canvas2 = this.e;
-            this.d = this.b;
-            this.e = this.c;
-            this.b = bitmap;
-            this.c = canvas2;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null || this.J) {
-            this.J = false;
-            if (bitmap2 != null) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(this.d);
-                am.A2(arrayList);
-                this.d = null;
+            this.c = new RenderNode[i2];
+            for (int i4 = 0; i4 < i2; i4++) {
+                this.c[i4] = iw1.k();
             }
-            int i3 = this.x + 0;
-            Bitmap bitmap3 = this.d;
-            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
-                this.d.eraseColor(0);
-            } else {
-                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
-                this.e = new Canvas(this.d);
+        }
+        this.d = this.c == this.b;
+        this.f = (byte) 1;
+        this.e = (byte) 1;
+    }
+
+    public final void a(RenderNode renderNode) {
+        boolean z;
+        RenderNode[] renderNodeArr;
+        boolean z2;
+        int i;
+        int width = renderNode.getWidth();
+        int height = renderNode.getHeight();
+        float f = width;
+        qt3 qt3Var = this.j;
+        int round = Math.round((qt3Var.d * f) / this.e);
+        float f2 = height;
+        byte b = qt3Var.d;
+        int round2 = Math.round((b * f2) / this.f);
+        float f3 = round;
+        float f4 = f3 / f;
+        float f5 = round2;
+        float f6 = f5 / f2;
+        float f7 = b;
+        float f8 = (f * f7) / f3;
+        float f9 = (f2 * f7) / f5;
+        long r = my6.r(my6.r(my6.r(my6.r(my6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        if (this.a.hasDisplayList() && this.b[0].hasDisplayList()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        int i2 = 0;
+        while (true) {
+            int length = this.b.length;
+            z2 = this.d;
+            if (i2 >= length) {
+                break;
             }
-            this.e.save();
-            this.e.translate(0.0f, 0);
-            d(this.e, f);
-            this.e.restore();
+            z |= !renderNodeArr[i2].hasDisplayList();
+            if (!z2) {
+                z |= !this.c[i2].hasDisplayList();
+            }
+            i2++;
         }
-        if (!this.f && !this.r) {
-            this.f = true;
-            i(j);
-            this.K = this.w;
-            this.E.postRunnable(this.G);
-        }
-        Bitmap bitmap4 = this.d;
-        if (bitmap4 != null) {
-            Paint paint = this.s;
-            paint.setAlpha((int) (f * 255.0f));
-            canvas.save();
-            canvas.translate(0.0f, -0);
-            b(canvas, bitmap4, paint);
-            canvas.restore();
-        }
-    }
-
-    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-    }
-
-    public abstract void c(Canvas canvas);
-
-    public abstract void d(Canvas canvas, float f);
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        if (i == ru7.l1) {
-            Integer num = (Integer) objArr[0];
-            if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || uma.o() < 2) {
-                    int intValue = this.n | num.intValue();
-                    this.n = intValue;
-                    if (intValue != 0 && !this.r) {
-                        this.r = true;
+        if (this.i != r || z) {
+            this.i = r;
+            int i3 = 0;
+            this.a.setPosition(0, 0, width, height);
+            this.a.beginRecording(width, height).drawRenderNode(renderNode);
+            this.a.endRecording();
+            this.b[0].setPosition(0, 0, round, round2);
+            RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
+            beginRecording.scale(f4, f6);
+            beginRecording.drawRenderNode(this.a);
+            this.b[0].endRecording();
+            int i4 = 0;
+            while (true) {
+                RenderNode[] renderNodeArr2 = this.b;
+                if (i4 < renderNodeArr2.length) {
+                    renderNodeArr2[i4].setPosition(i3, i3, round, round2);
+                    RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
+                    if (i4 > 0) {
+                        beginRecording2.drawRenderNode(this.b[i3]);
+                    } else {
+                        beginRecording2.scale(f4, f6);
+                        beginRecording2.drawRenderNode(this.a);
                     }
+                    this.b[i4].endRecording();
+                    if (z2) {
+                        this.b[i4].setScaleX(f8);
+                        this.b[i4].setScaleY(f9);
+                        this.b[i4].setPivotX(0.0f);
+                        this.b[i4].setPivotY(0.0f);
+                        i = 0;
+                    } else {
+                        i = 0;
+                        this.c[i4].setPosition(0, 0, width, height);
+                        RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
+                        beginRecording3.scale(f8, f9);
+                        beginRecording3.drawRenderNode(this.b[i4]);
+                        this.c[i4].endRecording();
+                    }
+                    i4++;
+                    i3 = i;
+                } else {
+                    return;
                 }
             }
-        } else if (i == ru7.m1) {
-            Integer num2 = (Integer) objArr[0];
-            if (this.h < num2.intValue() && (i3 = this.n) != 0) {
-                int i4 = i3 & (~num2.intValue());
-                this.n = i4;
-                if (i4 == 0 && this.r) {
-                    this.r = false;
-                }
+        }
+    }
+
+    public final void b(float f, float f2) {
+        float f3;
+        RenderNode[] renderNodeArr;
+        byte b = this.e;
+        float f4 = 0.0f;
+        if (b >= 2) {
+            f3 = (this.g + f) % b;
+        } else {
+            f3 = 0.0f;
+        }
+        this.g = f3;
+        byte b2 = this.f;
+        if (b2 >= 2) {
+            f4 = (this.h + f2) % b2;
+        }
+        this.h = f4;
+        if (this.j.b) {
+            this.a.setTranslationX(f3);
+            this.a.setTranslationY(this.h);
+            for (RenderNode renderNode : this.c) {
+                renderNode.setTranslationX(-this.g);
+                renderNode.setTranslationY(-this.h);
             }
         }
     }
 
-    public final void e() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        this.F = false;
-        int i = ru7.e().p & (~this.h);
-        this.n = i;
-        if (i == 0 && this.r) {
-            this.r = false;
-        }
-        ru7.e().b(this, ru7.l1);
-        ru7.e().b(this, ru7.m1);
+    public final void c(float f) {
+        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(qt3.a(f, this.e), qt3.a(f, this.f), Shader.TileMode.CLAMP));
     }
 
-    public final void f() {
-        if (!this.a) {
-            return;
-        }
-        if (!this.f) {
-            j();
-        }
-        this.a = false;
-        ru7.e().n(this, ru7.l1);
-        ru7.e().n(this, ru7.m1);
+    public final void d(float f, RenderEffect renderEffect) {
+        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(qt3.a(f, this.e), qt3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
     }
 
-    public abstract void g();
-
-    public abstract void i(long j);
-
-    public final void j() {
-        ArrayList arrayList = new ArrayList();
-        Bitmap bitmap = this.d;
-        if (bitmap != null) {
-            arrayList.add(bitmap);
-        }
-        Bitmap bitmap2 = this.b;
-        if (bitmap2 != null) {
-            arrayList.add(bitmap2);
-        }
-        this.d = null;
-        this.b = null;
-        this.c = null;
-        this.e = null;
-        am.A2(arrayList);
-    }
-
-    public final void k() {
-        this.J = true;
-        this.w++;
-        if (this.d != null) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(this.d);
-            this.d = null;
-            am.A2(arrayList);
-        }
-    }
-
-    public final void l(int i) {
-        this.h = (byte) 7;
-        if (this.a) {
-            this.n = ru7.e().p & (~this.h);
-        }
-    }
-
-    public final void h() {
+    public final void e(RenderEffect renderEffect) {
+        this.b[1].setRenderEffect(renderEffect);
     }
 }

@@ -1,75 +1,101 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
-public final class m14 implements TextWatcher {
-    public final EditText a;
-    public l14 b;
-    public boolean c = true;
+import android.media.VolumeProvider;
+import android.os.Build;
+public final class m14 {
+    public byte a;
+    public int b;
+    public int c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    public m14(EditText editText) {
-        this.a = editText;
+    public m14(jp3 jp3Var, int i, int i2, int i3, String str) {
+        this.f = jp3Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = str;
     }
 
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            rz3 a = rz3.a();
-            if (editableText == null) {
-                length = 0;
+    public final int a(int i) {
+        nm7 nm7Var = (nm7) ((nm7) this.e).a.get(i);
+        int i2 = 1;
+        int i3 = 2;
+        if (this.a != 2) {
+            if (nm7Var == null) {
+                c();
             } else {
-                a.getClass();
-                length = editableText.length();
+                this.a = (byte) 2;
+                this.e = nm7Var;
+                this.c = 1;
+                i2 = i3;
             }
-            a.e(0, length, editableText);
-            if (selectionStart >= 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionStart, selectionEnd);
-                } else {
-                    Selection.setSelection(editableText, selectionStart);
-                }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionEnd);
-            }
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (!editText.isInEditMode() && this.c && rz3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
-            int b = rz3.a().b();
-            if (b != 0) {
-                if (b != 1) {
-                    if (b != 3) {
-                        return;
+        } else {
+            if (nm7Var != null) {
+                this.e = nm7Var;
+                this.c++;
+            } else if (i == 65038) {
+                c();
+            } else if (i != 65039) {
+                nm7 nm7Var2 = (nm7) this.e;
+                if (nm7Var2.b != null) {
+                    i3 = 3;
+                    if (this.c == 1) {
+                        if (d()) {
+                            this.f = (nm7) this.e;
+                            c();
+                        } else {
+                            c();
+                        }
+                    } else {
+                        this.f = nm7Var2;
+                        c();
                     }
                 } else {
-                    rz3.a().e(i, i3 + i, (Spannable) charSequence);
-                    return;
+                    c();
                 }
             }
-            rz3 a = rz3.a();
-            l14 l14Var = this.b;
-            if (l14Var == null) {
-                l14Var = new l14(editText);
-                this.b = l14Var;
-            }
-            a.f(l14Var);
+            i2 = i3;
         }
+        this.b = i;
+        return i2;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
+    public final VolumeProvider b() {
+        m14 m14Var;
+        if (((VolumeProvider) this.e) == null) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                m14Var = this;
+                m14Var.e = new kyc(m14Var, this.a, this.b, this.c, (String) this.d);
+            } else {
+                m14Var = this;
+                m14Var.e = new lyc(m14Var, m14Var.a, m14Var.b, m14Var.c);
+            }
+        } else {
+            m14Var = this;
+        }
+        return (VolumeProvider) m14Var.e;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void c() {
+        this.a = (byte) 1;
+        this.e = (nm7) this.d;
+        this.c = 0;
+    }
+
+    public final boolean d() {
+        km7 b = ((nm7) this.e).b.b();
+        int a = b.a(6);
+        if ((a != 0 && b.b.get(a + b.a) != 0) || this.b == 65039) {
+            return true;
+        }
+        return false;
+    }
+
+    public m14(nm7 nm7Var) {
+        this.a = (byte) 1;
+        this.d = nm7Var;
+        this.e = nm7Var;
     }
 }

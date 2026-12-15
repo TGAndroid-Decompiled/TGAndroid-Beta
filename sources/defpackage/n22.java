@@ -4,7 +4,7 @@ import android.text.Editable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class n22 implements tg8 {
+public final class n22 implements uh8 {
     public boolean a;
     public final HashMap b;
     public final ArrayList c;
@@ -22,7 +22,7 @@ public final class n22 implements tg8 {
     }
 
     @Override
-    public final void q(int i, boolean z, boolean z2) {
+    public final void l(int i, boolean z, boolean z2) {
         String str;
         if (!z) {
             HashMap hashMap = this.b;
@@ -36,34 +36,34 @@ public final class n22 implements tg8 {
                         Object obj = hashMap.get(arrayList2.get(i2));
                         ?? obj2 = new Object();
                         arrayList.add(obj2);
-                        zt6 zt6Var = (zt6) obj;
-                        String str2 = zt6Var.h;
+                        uu6 uu6Var = (uu6) obj;
+                        String str2 = uu6Var.h;
                         if (str2 != null) {
                             obj2.c = str2;
                         } else {
-                            obj2.l = zt6Var;
+                            obj2.l = uu6Var;
                         }
-                        obj2.e = zt6Var.c;
-                        obj2.k = zt6Var.s;
-                        CharSequence charSequence = zt6Var.I;
+                        obj2.e = uu6Var.c;
+                        obj2.k = uu6Var.s;
+                        CharSequence charSequence = uu6Var.I;
                         if (charSequence != null) {
                             str = charSequence.toString();
                         } else {
                             str = null;
                         }
                         obj2.d = str;
-                        obj2.i = zt6Var.n;
-                        obj2.j = zt6Var.r;
-                        obj2.h = zt6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = zt6Var.N;
-                        if (botInlineResult != null && zt6Var.H) {
+                        obj2.i = uu6Var.n;
+                        obj2.j = uu6Var.r;
+                        obj2.h = uu6Var.x;
+                        TLRPC.BotInlineResult botInlineResult = uu6Var.N;
+                        if (botInlineResult != null && uu6Var.H) {
                             obj2.m = botInlineResult;
-                            obj2.n = zt6Var.O;
+                            obj2.n = uu6Var.O;
                         }
                         System.currentTimeMillis();
                         i2++;
                     } else {
-                        ((hw1) this.d.k1).w6(i, arrayList, z2);
+                        ((gw1) this.d.k1).u6(i, arrayList, z2);
                         return;
                     }
                 }
@@ -72,14 +72,14 @@ public final class n22 implements tg8 {
     }
 
     @Override
-    public final void g() {
+    public final void h() {
     }
 
     @Override
-    public final void k(Editable editable) {
+    public final void i(Editable editable) {
     }
 
     @Override
-    public final void p() {
+    public final void j() {
     }
 }

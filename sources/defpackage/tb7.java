@@ -1,45 +1,145 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class tb7 extends ey3 {
-    public final int[] O;
-    public final dc7 P;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class tb7 extends Drawable {
+    public final byte a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    public tb7(dc7 dc7Var, sb7 sb7Var, int i) {
-        super(i, sb7Var);
-        this.P = dc7Var;
-        this.O = new int[2];
+    public tb7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = new Paint(1);
+                Paint paint = new Paint(1);
+                this.d = paint;
+                this.e = new Matrix();
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void b(int i, int i2) {
+        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
     @Override
-    public final void g(dy3 dy3Var) {
-        dc7 dc7Var = this.P;
-        zb7 zb7Var = dc7Var.K;
-        if (dy3Var != null) {
-            if (dc7Var.l0 != null) {
-                dy3Var.c = true;
-                float f = (ey3.f() * am.p) / 1.3f;
-                float f2 = f / 3.0f;
-                dy3Var.d = f2;
-                dy3Var.e = f2;
-                dy3Var.a = Utilities.i(dc7Var.l0.right - (0.75f * f), am.q.x - f, 0.0f);
-                dy3Var.b = dc7Var.l0.bottom - (f / 2.0f);
+    public final void draw(Canvas canvas) {
+        ab9 ab9Var;
+        switch (this.a) {
+            case 0:
+                ab9 ab9Var2 = (ab9) this.d;
+                ab9 ab9Var3 = (ab9) this.c;
+                Rect rect = bm.Q;
+                rect.set(getBounds().centerX() - bm.M(12.0f), getBounds().centerY() - bm.M(12.0f), bm.M(12.0f) + getBounds().centerX(), bm.M(12.0f) + getBounds().centerY());
+                if (((ab9) this.e).w()) {
+                    ab9 ab9Var4 = (ab9) this.e;
+                    boolean z = this.b;
+                    if (z) {
+                        ab9Var = ab9Var3;
+                    } else {
+                        ab9Var = ab9Var2;
+                    }
+                    if (ab9Var4 != ab9Var) {
+                        if (z) {
+                            ab9Var2 = ab9Var3;
+                        }
+                        this.e = ab9Var2;
+                        ab9Var2.I(ab9Var2.e[0] - 1);
+                    }
+                }
+                ((ab9) this.e).setBounds(rect);
+                ((ab9) this.e).draw(canvas);
                 return;
-            }
-            td2 td2Var = dc7Var.Q;
-            if (td2Var != null && td2Var.isAttachedToWindow() && dc7Var.Q.getMessageObject() != null && dc7Var.Q.getMessageObject().f1() == dc7Var.R) {
-                td2 td2Var2 = dc7Var.Q;
-                int[] iArr = this.O;
-                td2Var2.getLocationOnScreen(iArr);
-                dy3Var.c = true;
-                float f3 = (ey3.f() * am.p) / 1.3f;
-                float f4 = f3 / 3.0f;
-                dy3Var.d = f4;
-                dy3Var.e = f4;
-                float f5 = f3 / 2.0f;
-                dy3Var.a = Utilities.i(((zb7Var.getScaleX() * dc7Var.Q.getTimeX()) + iArr[0]) - f5, am.q.x - f3, 0.0f);
-                dy3Var.b = ((zb7Var.getScaleY() * dc7Var.Q.getTimeY()) + iArr[1]) - f5;
-            }
+            default:
+                Paint paint = (Paint) this.d;
+                float M = bm.M(10.0f);
+                RectF rectF = bm.P;
+                rectF.set(getBounds());
+                Matrix matrix = (Matrix) this.e;
+                matrix.reset();
+                matrix.postTranslate(rectF.left, rectF.top);
+                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
+                if (this.b) {
+                    float M2 = bm.M(1.0f);
+                    paint.setStrokeWidth(M2);
+                    matrix.reset();
+                    matrix.postTranslate(rectF.left, rectF.top);
+                    float f = M2 / 2.0f;
+                    rectF.inset(f, f);
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                    return;
+                }
+                return;
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return bm.M(24.0f);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return bm.M(24.0f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((ab9) this.c).setAlpha(i);
+                ((ab9) this.d).setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((ab9) this.c).setColorFilter(colorFilter);
+                ((ab9) this.d).setColorFilter(colorFilter);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

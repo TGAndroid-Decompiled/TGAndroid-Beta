@@ -1,35 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class id0 {
-    public final hd0 a = new hd0(this, (byte) 0);
-    public final ru7 b = ru7.f(djc.t0);
-    public final TLObject c;
-    public final int d;
-    public final int e;
-    public kd0 f;
-    public boolean g;
+import android.content.Intent;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class id0 implements kv7 {
+    public final byte a;
+    public final Object b;
 
-    public id0(int i, int i2, TLObject tLObject) {
-        this.c = tLObject;
-        this.d = i;
-        this.e = i2;
+    public id0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public void a() {
-        li7.s1(djc.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
-    }
-
-    public void b(Object... objArr) {
-        boolean z;
-        TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
-        if (chatFull != null && chatFull.id == ((TLRPC.Chat) this.c).id && (z = this.g)) {
-            if (z) {
-                this.g = false;
-                this.b.n(this.a, this.e);
-            }
-            this.f.accept(chatFull);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                jd0 jd0Var = (jd0) obj;
+                if (jd0Var.g && i == jd0Var.e) {
+                    jd0Var.b(objArr);
+                    return;
+                }
+                return;
+            case 1:
+                vl6 vl6Var = (vl6) obj;
+                int intValue = ((Integer) objArr[0]).intValue();
+                ((Integer) objArr[1]).getClass();
+                Intent intent = (Intent) objArr[2];
+                ov7.e().n(this, 311);
+                if (intValue == 200) {
+                    try {
+                        vl6Var.G = (GoogleSignInAccount) xye.b(intent).getResult(bp.class);
+                        vl6Var.h(null);
+                        return;
+                    } catch (bp e) {
+                        zf4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                ym6 ym6Var = (ym6) obj;
+                int intValue2 = ((Integer) objArr[0]).intValue();
+                ((Integer) objArr[1]).getClass();
+                Intent intent2 = (Intent) objArr[2];
+                ov7.e().n(this, 311);
+                if (intValue2 == 200) {
+                    try {
+                        ym6Var.E = (GoogleSignInAccount) xye.b(intent2).getResult(bp.class);
+                        ym6Var.h(null);
+                        return;
+                    } catch (bp e2) {
+                        zf4.g(e2, true);
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

@@ -1,20 +1,55 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class ty8 extends qta {
-    public final ProfileActivity Q0;
+public final class ty8 implements q7, i80 {
+    public final ProfileActivity a;
 
-    public ty8(ProfileActivity profileActivity, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.Q0 = profileActivity;
+    public ty8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void q(int i, float f, float f2, ab4 ab4Var) {
-        super.q(i, f, f2, ab4Var);
+    public final void B() {
         RectF rectF = ProfileActivity.s7;
-        this.Q0.d4();
+        g3a.d(new cr8(this.a, (byte) 5));
+    }
+
+    @Override
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override
+    public final void u(int i, int i2) {
+        int i3;
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
+        }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        if (userFull != null) {
+            i3 = userFull.ttl_period;
+        } else {
+            i3 = profileActivity.v2.ttl_period;
+        }
+        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new f80());
+        dismiss();
+    }
+
+    @Override
+    public final void m() {
     }
 }

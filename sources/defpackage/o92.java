@@ -19,28 +19,28 @@ public final class o92 implements x42 {
             intent.setType("*/*");
             this.b.d.k1.startActivityForResult(intent, 21);
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
     @Override
     public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
         String str2;
-        cq9 cq9Var = this.b.K;
+        gr9 gr9Var = this.b.K;
         if (!arrayList.isEmpty()) {
-            cq9Var.e2((String) arrayList.get(0));
+            gr9Var.e2((String) arrayList.get(0));
         } else if (!arrayList3.isEmpty()) {
-            ca7 ca7Var = (ca7) arrayList3.get(0);
-            cq9Var.getClass();
-            if (ca7Var != null && ca7Var.F0() != null) {
-                TLRPC.Document F0 = ca7Var.F0();
-                TLRPC.Message message = ca7Var.k;
+            xa7 xa7Var = (xa7) arrayList3.get(0);
+            gr9Var.getClass();
+            if (xa7Var != null && xa7Var.F0() != null) {
+                TLRPC.Document F0 = xa7Var.F0();
+                TLRPC.Message message = xa7Var.k;
                 if (message != null) {
                     str2 = message.attachPath;
                 } else {
                     str2 = null;
                 }
-                cq9Var.f2(F0, str2);
+                gr9Var.f2(F0, str2);
             }
         }
         this.a.W(true);

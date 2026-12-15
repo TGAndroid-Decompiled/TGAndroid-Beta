@@ -1,112 +1,100 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.HashMap;
-import org.json.JSONObject;
-public final class af3 implements xld {
-    public final String a;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+public final class af3 {
+    public static final fi9 q;
+    public final z1c a;
+    public final x1c b;
+    public final lg0 c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final long m;
+    public final av5 n;
+    public final ConcurrentHashMap o;
+    public long p;
 
-    public af3(String str) {
-        this.a = str;
+    static {
+        uu5 uu5Var = wu5.b;
+        Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
+        r5f.a(6, objArr);
+        q = wu5.o(6, objArr);
     }
 
-    public static void a(wo3 wo3Var, uja ujaVar) {
-        String str = ujaVar.a;
-        if (str != null) {
-            wo3Var.A("X-CRASHLYTICS-GOOGLE-APP-ID", str);
-        }
-        wo3Var.A("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
-        wo3Var.A("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
-        wo3Var.A("Accept", "application/json");
-        wo3Var.A("X-CRASHLYTICS-DEVICE-MODEL", ujaVar.b);
-        String str2 = ujaVar.c;
-        if (str2 != null) {
-            wo3Var.A("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
-        }
-        String str3 = ujaVar.d;
-        if (str3 != null) {
-            wo3Var.A("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
-        }
-        String str4 = ujaVar.e.c().a;
-        if (str4 != null) {
-            wo3Var.A("X-CRASHLYTICS-INSTALLATION-ID", str4);
-        }
+    public af3(lg0 lg0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
+        a(i5, 0, "bufferForPlaybackMs", "0");
+        a(i6, 0, "bufferForPlaybackForLocalPlaybackMs", "0");
+        a(i7, 0, "bufferForPlaybackAfterRebufferMs", "0");
+        a(i8, 0, "bufferForPlaybackAfterRebufferForLocalPlaybackMs", "0");
+        a(i, i5, "minBufferMs", "bufferForPlaybackMs");
+        a(i2, i6, "minBufferForLocalPlaybackMs", "bufferForPlaybackForLocalPlaybackMs");
+        a(i, i7, "minBufferMs", "bufferForPlaybackAfterRebufferMs");
+        a(i2, i8, "minBufferForLocalPlaybackMs", "bufferForPlaybackAfterRebufferForLocalPlaybackMs");
+        a(i3, i, "maxBufferMs", "minBufferMs");
+        a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
+        a(0, 0, "backBufferDurationMs", "0");
+        this.a = new z1c();
+        this.b = new x1c();
+        this.c = lg0Var;
+        this.d = gmc.T(i);
+        this.e = gmc.T(i2);
+        this.f = gmc.T(i3);
+        this.g = gmc.T(i4);
+        this.h = gmc.T(i5);
+        this.i = gmc.T(i6);
+        this.j = gmc.T(i7);
+        this.k = gmc.T(i8);
+        this.l = z;
+        this.m = gmc.T(0L);
+        this.o = new ConcurrentHashMap();
+        this.n = av5.b(map);
+        this.p = -1L;
     }
 
-    public static HashMap b(uja ujaVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put("build_version", ujaVar.h);
-        hashMap.put("display_version", ujaVar.g);
-        hashMap.put("source", Integer.toString(ujaVar.i));
-        String str = ujaVar.f;
-        if (!TextUtils.isEmpty(str)) {
-            hashMap.put("instance", str);
-        }
-        return hashMap;
-    }
-
-    public final JSONObject c(bo5 bo5Var) {
-        int i = bo5Var.b;
-        rje rjeVar = rje.b;
-        rjeVar.k("Settings response code was: " + i);
-        String str = this.a;
-        if (i != 200 && i != 201 && i != 202 && i != 203) {
-            String str2 = "Settings request failed; (status: " + i + ") from " + str;
-            if (rjeVar.f(6)) {
-                Log.e("FirebaseCrashlytics", str2, null);
-            }
-            return null;
-        }
-        String str3 = bo5Var.c;
-        try {
-            return new JSONObject(str3);
-        } catch (Exception e) {
-            rjeVar.l("Failed to parse settings JSON from ".concat(str), e);
-            rjeVar.l("Settings response " + str3, null);
-            return null;
-        }
-    }
-
-    @Override
-    public final Object zzp() {
-        Object obj;
+    public static void a(int i, int i2, String str, String str2) {
         boolean z;
-        String str = this.a;
-        ContentResolver contentResolver = wjd.g.getContentResolver();
-        Uri uri = evf.a;
-        synchronized (evf.class) {
-            evf.c(contentResolver);
-            obj = evf.k;
-        }
-        HashMap hashMap = evf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) evf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
+        if (i >= i2) {
+            z = true;
         } else {
-            String b = evf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (evf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!evf.d.matcher(b).matches()) {
-                    Log.w("Gservices", j10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
-                }
-                evf.e(obj, hashMap, str, bool);
-                z = z2;
-            }
-            bool = bool2;
-            evf.e(obj, hashMap, str, bool);
-            z = z2;
+            z = false;
         }
-        return Boolean.valueOf(z);
+        a7f.i(z, "%s cannot be less than %s", str, str2);
     }
 
-    public af3(String str, rrf rrfVar) {
-        this.a = str;
+    public final int b(zo8 zo8Var) {
+        int i;
+        ze3 ze3Var = (ze3) this.o.get(zo8Var);
+        ze3Var.getClass();
+        synchronized (ze3Var) {
+            i = ze3Var.d;
+        }
+        return i << 16;
+    }
+
+    public final boolean c(defpackage.vg6 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.af3.c(vg6):boolean");
+    }
+
+    public final void d() {
+        boolean isEmpty = this.o.isEmpty();
+        lg0 lg0Var = this.c;
+        int i = 0;
+        if (isEmpty) {
+            synchronized (lg0Var) {
+                lg0Var.C(0);
+            }
+            return;
+        }
+        for (ze3 ze3Var : this.o.values()) {
+            i += ze3Var.c;
+        }
+        lg0Var.C(i);
     }
 }

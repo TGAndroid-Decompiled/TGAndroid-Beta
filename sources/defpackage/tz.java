@@ -1,201 +1,131 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Collections;
-public final class tz implements Runnable {
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class tz implements jmc {
     public final byte a;
-    public final Object b;
+    public final long b;
+    public final Object c;
 
-    public tz(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public tz(ij7 ij7Var, long j, yq0 yq0Var) {
+        this.a = (byte) 4;
+        this.c = ij7Var;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
+        boolean z;
         int i;
-        String str;
         byte b = this.a;
-        int i2 = -1;
-        Object obj = this.b;
+        long j = this.b;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                d00 d00Var = (d00) obj;
-                d00Var.Y1.setTranslationX(d00Var.X1.getAnimatedWidth() + am.M(28.0f));
+                e00 e00Var = (e00) obj3;
+                Boolean bool = (Boolean) obj;
+                String str = (String) obj2;
+                FrameLayout frameLayout = e00Var.b2;
+                e00Var.R1.setLoading(false);
+                e00Var.q2 = false;
+                if (bool != null) {
+                    if (j > 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    a41 a41Var = new a41(e00Var.getContext(), e00Var.H0);
+                    a41Var.a.setImageResource(2131231122);
+                    if (z) {
+                        i = 2131750258;
+                    } else {
+                        i = 2131750257;
+                    }
+                    String M0 = fi6.M0(i, null);
+                    TextView textView = a41Var.b;
+                    textView.setText(M0);
+                    textView.setSingleLine(true);
+                    textView.setTextSize(1, 15.0f);
+                    textView.setMaxLines(1);
+                    textView.setTypeface(bm.o());
+                    String a0 = fi6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
+                    TextView textView2 = a41Var.c;
+                    textView2.setText(a0);
+                    textView2.setSingleLine(false);
+                    textView2.setMaxLines(5);
+                    e00Var.X0();
+                    e41.f(frameLayout, a41Var, 2750).j();
+                    a7b.v(e00Var.a, false).n(null, false, true);
+                }
+                if (str != null) {
+                    e00Var.X0();
+                    new m41(frameLayout, e00Var.H0).Q(2131624012, 36, fi6.a0(null, null, 2131743436, str)).j();
+                    return;
+                }
                 return;
             case 1:
-                ((v00) obj).onBackPressed();
-                return;
-            case 2:
-                hl4 hl4Var = (hl4) obj;
-                ((Context) hl4Var.b).unregisterReceiver((y00) hl4Var.c);
-                return;
-            case 3:
-                y00 y00Var = (y00) obj;
-                if (y00Var.c.a) {
-                    y00Var.a.a.v1(3, false);
-                    return;
-                }
-                return;
-            case 4:
-                ((d10) obj).o();
-                return;
-            case 5:
-                ((o30) obj).n.n1.setVisibility(8);
-                return;
-            case 6:
-                wd6 wd6Var = (wd6) obj;
-                wd6Var.getClass();
-                if (Thread.currentThread() == wd6Var.a) {
-                    wd6Var.e(-1, new f10((byte) 3));
-                    return;
-                }
-                return;
-            case 7:
-                ((h80) ((i80) obj).d).v();
-                return;
-            case 8:
-                ld0 ld0Var = (ld0) obj;
-                if (!ld0Var.x) {
-                    ld0Var.x = true;
-                    a2a.d(new c(ld0Var, (byte) 13));
-                    return;
-                }
-                return;
-            case 9:
-                le0 le0Var = (le0) obj;
-                le0Var.b.h3.O(true);
-                le0Var.a0(true);
-                return;
-            case 10:
-                qf0 qf0Var = (qf0) obj;
-                new j7b(qf0Var.getContext(), qf0Var.b).show();
-                return;
-            case 11:
-                try {
-                    ((Bitmap) obj).recycle();
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 12:
-                gm0 gm0Var = (gm0) obj;
-                gm0Var.o = true;
-                gm0Var.d.invalidate();
-                return;
-            case 13:
-                fm0 fm0Var = (fm0) obj;
-                if (!fm0Var.a) {
-                    gm0 gm0Var2 = fm0Var.d;
-                    Bitmap[] bitmapArr = gm0Var2.g;
-                    Canvas[] canvasArr = gm0Var2.h;
-                    gm0Var2.g = gm0Var2.f;
-                    gm0Var2.h = gm0Var2.i;
-                    gm0Var2.f = bitmapArr;
-                    gm0Var2.i = canvasArr;
-                    gm0Var2.k = false;
-                    k91 k91Var = gm0Var2.d;
-                    if (k91Var != null) {
-                        k91Var.invalidate();
+                e eVar = (e) obj3;
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    if (TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
+                        rr2.d(2, -j, eVar);
+                        return;
+                    } else {
+                        m41.b0(eVar).g0(tL_error, false);
                         return;
                     }
-                    return;
                 }
+                rr2.d(1, -j, eVar);
                 return;
-            case 14:
-                cn0 cn0Var = ((hn0) obj).t;
-                if (cn0Var != null) {
-                    cn0Var.d();
-                    return;
-                }
-                return;
-            case 15:
-                cn0 cn0Var2 = (cn0) obj;
-                cn0Var2.o = (Bitmap) cn0Var2.n.c;
-                cn0Var2.d();
-                return;
-            case 16:
-                mn0 mn0Var = (mn0) obj;
-                int i3 = 0;
-                while (true) {
-                    if (i3 < mn0Var.a.getChildCount()) {
-                        View childAt = mn0Var.a.getChildAt(i3);
-                        mn0Var.a.getClass();
-                        i2 = RecyclerView.S(childAt);
-                        if (i2 < 0) {
-                            i3++;
-                        } else {
-                            i = childAt.getTop();
-                        }
-                    } else {
-                        i = 0;
+            case 2:
+                c05 c05Var = (c05) obj3;
+                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                LongSparseArray longSparseArray = c05Var.e;
+                if (tL_StarGiftAuctionState != null) {
+                    c05Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
+                    c05Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
+                    Boolean bool3 = Boolean.FALSE;
+                    long j2 = this.b;
+                    if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
+                        longSparseArray.put(j2, Boolean.TRUE);
+                        c05Var.j(j2, new oec(c05Var, j2, tL_StarGiftAuctionState, (byte) 3));
+                        return;
                     }
-                }
-                mn0Var.a.h3.O(true);
-                ya yaVar = mn0Var.a;
-                if (i2 >= 0) {
-                    yaVar.g3.g1(i2, i);
-                    return;
-                } else {
-                    yaVar.g3.g1(0, 0);
-                    return;
-                }
-            case 17:
-                fb fbVar = ((mn0) ((ln0) obj).c).f;
-                if (fbVar != null) {
-                    fbVar.d();
+                    c05Var.f(j2, tL_StarGiftAuctionState);
                     return;
                 }
                 return;
-            case 18:
-                ((cp0) obj).a(null);
-                return;
-            case 19:
-                ((fp0) obj).a(null);
-                return;
-            case 20:
-                ((t75) obj).a(Collections.EMPTY_LIST);
-                return;
-            case 21:
-                ((rq0) obj).invalidateSelf();
-                return;
-            case 22:
-                ((sq0) obj).invalidateSelf();
-                return;
-            case 23:
-                ((uq0) obj).d();
-                return;
-            case 24:
-                hr0 hr0Var = (hr0) obj;
-                am.r(hr0Var.b0);
-                hr0Var.N = false;
-                hr0Var.invalidate();
-                return;
-            case 25:
-                ((gr0) obj).invalidateSelf();
-                return;
-            case 26:
-                ps0 ps0Var = (ps0) obj;
-                zna znaVar = ps0Var.a0;
-                zdb zdbVar = ps0Var.a;
-                if (zdbVar == null) {
-                    str = "";
-                } else {
-                    str = zdbVar.E;
+            case 3:
+                LaunchActivity launchActivity = (LaunchActivity) obj3;
+                Long l = (Long) obj2;
+                String str2 = LaunchActivity.D1;
+                if ("paid".equals((String) obj) && l.longValue() != 0) {
+                    bm.f3(new bh2(launchActivity, l, this.b, (byte) 26));
+                    return;
                 }
-                znaVar.a(str);
                 return;
-            case 27:
-                ((at0) obj).e();
-                return;
-            case 28:
             default:
-                ((bt0) obj).c();
+                ij7 ij7Var = (ij7) obj3;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (((TLRPC.Bool) obj) != null) {
+                    ij7Var.e3(0, j, true);
+                    return;
+                }
                 return;
         }
+    }
+
+    public tz(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

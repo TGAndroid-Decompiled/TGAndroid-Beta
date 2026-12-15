@@ -1,14 +1,21 @@
 package defpackage;
-public final class qfd {
-    public final rl7 a;
-    public final int b;
-    public final long c;
-    public final int d;
 
-    public qfd(rl7 rl7Var, int i, long j, int i2) {
-        this.a = rl7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qfd extends c4 {
+    public static final Parcelable.Creator<qfd> CREATOR = new n37((byte) 25);
+    public final String a;
+
+    public qfd(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

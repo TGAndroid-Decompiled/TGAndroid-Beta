@@ -1,34 +1,21 @@
 package defpackage;
-public enum t3c extends a5c {
+public final class t3c extends t06 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
     public t3c() {
-        super("AfterAttributeValue_quoted", 40);
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        l3c l3cVar = a5c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                v2c v2cVar = a5c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        k2cVar.m(this);
-                        rl1Var.q();
-                        k2cVar.c = l3cVar;
-                        return;
-                    }
-                    k2cVar.l(this);
-                    k2cVar.c = v2cVar;
-                    return;
-                }
-                k2cVar.k();
-                k2cVar.c = v2cVar;
-                return;
-            }
-            k2cVar.c = a5c.f0;
-            return;
-        }
-        k2cVar.c = l3cVar;
+    public final t06 s() {
+        t06.t(this.e);
+        t06.t(this.f);
+        t06.t(this.g);
+        return this;
     }
 }

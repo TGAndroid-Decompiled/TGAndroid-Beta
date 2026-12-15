@@ -1,8 +1,12 @@
 package defpackage;
-public class hs6 extends xb3 {
-    public final int a;
-
-    public hs6(java.lang.IllegalStateException r3, defpackage.is6 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hs6.<init>(java.lang.IllegalStateException, is6):void");
-    }
+public final class hs6 {
+    public long a;
+    public long b;
+    public long c;
+    public boolean d;
+    public long e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
 }

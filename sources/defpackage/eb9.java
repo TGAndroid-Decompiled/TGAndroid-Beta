@@ -1,23 +1,22 @@
 package defpackage;
+public enum eb9 implements ek {
+    RS256(-257),
+    RS384(-258),
+    RS512(-259),
+    LEGACY_RS1(-262),
+    PS256(-37),
+    PS384(-38),
+    PS512(-39),
+    RS1(-65535);
+    
+    public final int a;
 
-import android.content.Context;
-import android.view.View;
-public final class eb9 extends ye9 {
-    public final mb9 g3;
-
-    public eb9(mb9 mb9Var, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.g3 = mb9Var;
+    eb9(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        mb9 mb9Var = this.g3;
-        x87 x87Var = mb9Var.K;
-        if (x87Var != null) {
-            x87Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
-        }
-        super.onMeasure(i, i2);
-        mb9Var.f();
+    public final int a() {
+        return this.a;
     }
 }

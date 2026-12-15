@@ -1,104 +1,106 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
-public final class hu9 extends z2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
+public final class hu9 extends rn9 implements oxb, xvb {
+    public final rxb n;
+    public final vo9 r;
+    public fu9 s;
+    public final ArrayList w;
+    public boolean x;
 
-    public hu9(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i >= 0) {
-            if (i <= objArr.length) {
-                this.b = objArr.length;
-                this.d = i;
-                return;
+    public hu9(Context context, rxb rxbVar) {
+        super(context);
+        this.w = new ArrayList();
+        this.n = rxbVar;
+        f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
+        vo9 vo9Var = new vo9(context, rxbVar);
+        this.r = vo9Var;
+        vo9Var.setPadding(bm.M(2.0f), bm.M(1.0f), bm.M(2.0f), bm.M(1.0f));
+        vo9Var.setAllowNewlines(false);
+        vo9Var.setInputType(147457);
+        vo9Var.setGravity(8388659);
+        vo9Var.setTextSize(1, Math.max(8, doa.S0 - 2));
+        vo9Var.setTypeface(bm.q1("fonts/rmedium.ttf"));
+        vo9Var.setTextColorKey(vxb.xi);
+        vo9Var.setAccentHint(true);
+        vo9Var.setHint(fi6.M0(2131754005, null));
+        vo9Var.setListener(new fv8(this, (byte) 9));
+        vo9Var.setDelegate(new qn9(this, (byte) 7));
+        addView(vo9Var, x2f.e(-1, -2, 51));
+        updateColors();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.xi));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        yvb yvbVar;
+        fu9 fu9Var = this.s;
+        if (fu9Var != null) {
+            yvbVar = ((nq9) fu9Var).a.getTextSelectionHelper();
+        } else {
+            yvbVar = null;
+        }
+        if (yvbVar != null) {
+            ArrayList arrayList = this.w;
+            arrayList.clear();
+            j(arrayList);
+            for (int i = 0; i < arrayList.size(); i++) {
+                iwb iwbVar = (iwb) arrayList.get(i);
+                canvas.save();
+                canvas.translate(iwbVar.getX(), iwbVar.getY());
+                yvbVar.Y(canvas, this, i);
+                canvas.restore();
             }
-            StringBuilder m = gp9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            m.append(objArr.length);
-            throw new IllegalArgumentException(m.toString().toString());
         }
-        sma.i(gp9.k(i, "ring buffer filled size should not be negative but it is "));
-        throw null;
+        super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i >= 0 && i < i2) {
-            return this.a[(this.c + i) % this.b];
-        }
-        fu3.g(j10.h(i, i2, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int h() {
-        return this.d;
-    }
-
-    public final void i() {
-        if (20 <= this.d) {
-            int i = this.c;
-            int i2 = this.b;
-            int i3 = (i + 20) % i2;
-            Object[] objArr = this.a;
-            if (i > i3) {
-                Arrays.fill(objArr, i, i2, (Object) null);
-                Arrays.fill(objArr, 0, i3, (Object) null);
+    public final void g() {
+        wl0 wl0Var;
+        fu9 fu9Var = this.s;
+        if (fu9Var != null && (wl0Var = this.a) != null) {
+            long j = wl0Var.t;
+            TL_iv.RichText f = ev9.f(this.r.getText());
+            HashMap hashMap = ((nq9) fu9Var).a.v3;
+            if (f != null && !(f instanceof TL_iv.textEmpty)) {
+                hashMap.put(Long.valueOf(j), f);
             } else {
-                Arrays.fill(objArr, i, i3, (Object) null);
+                hashMap.remove(Long.valueOf(j));
             }
-            this.c = i3;
-            this.d -= 20;
+        }
+    }
+
+    public wl0 getRow() {
+        return this.a;
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        vo9 vo9Var = this.r;
+        Layout layout = vo9Var.getLayout();
+        if (layout == null) {
             return;
         }
-        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        arrayList.add(new eu9(layout, vo9Var.getPaddingLeft() + vo9Var.getLeft(), vo9Var.getPaddingTop() + vo9Var.getTop(), (byte) 0));
     }
 
     @Override
-    public final Iterator iterator() {
-        return new gu9(this);
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(new Object[h()]);
+    public final void updateColors() {
+        vo9 vo9Var = this.r;
+        vo9Var.updateColors();
+        int i = vxb.xi;
+        rxb rxbVar = this.n;
+        vo9Var.setTextColor(vxb.u0(i, rxbVar));
+        vo9Var.setHintTextColor(vxb.p1(0.5f, vxb.u0(i, rxbVar)));
     }
 }

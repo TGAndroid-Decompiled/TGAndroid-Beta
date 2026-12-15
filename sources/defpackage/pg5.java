@@ -1,436 +1,442 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.TextureView;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class pg5 implements am8 {
-    public static pg5 e;
-    public dm8 a;
-    public mg5 b;
-    public float c;
-    public String d;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public final class pg5 extends iwc {
+    public float h0;
+    public final ze2 i0;
+    public final uh5 j0;
+    public final TextPaint k0;
+    public final StaticLayout l0;
+    public final TextPaint m0;
+    public final String n0;
+    public final float o0;
+    public final StaticLayout p0;
+    public final sf5 q0;
+    public final String r0;
+    public final float s0;
+    public final tg5 t0;
 
-    public static ArrayList a(long j, te2 te2Var) {
-        tc5 tc5Var;
-        ArrayList arrayList = te2Var.f;
-        ArrayList arrayList2 = new ArrayList();
-        xe5 xe5Var = xe5.o5;
-        ue2 ue2Var = null;
-        if (xe5Var != null && (tc5Var = xe5Var.P3) != null && tc5Var.b) {
-            ue2Var = tc5Var.e;
-        }
-        if (ue2Var != null && c(te2Var, ue2Var, j)) {
-            arrayList2.add(ue2Var);
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            ue2 ue2Var2 = (ue2) arrayList.get(i);
-            if (ue2Var2 != ue2Var && c(te2Var, ue2Var2, j)) {
-                arrayList2.add(ue2Var2);
-            }
-        }
-        return arrayList2;
-    }
-
-    public static boolean c(te2 te2Var, ue2 ue2Var, long j) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
-        String str;
-        if (ue2Var != te2Var.z && (groupCallParticipant = ue2Var.a) != null && !groupCallParticipant.self) {
-            long C1 = ca7.C1(groupCallParticipant.peer);
-            if (C1 != j && te2Var.d.f(C1) != null) {
-                boolean z = ue2Var.b;
-                TLRPC.GroupCallParticipant groupCallParticipant2 = ue2Var.a;
-                if (z) {
-                    tL_groupCallParticipantVideo = groupCallParticipant2.presentation;
-                } else {
-                    tL_groupCallParticipantVideo = groupCallParticipant2.video;
-                }
-                if (tL_groupCallParticipantVideo != null) {
-                    if (z) {
-                        str = groupCallParticipant2.presentationEndpoint;
-                    } else {
-                        str = groupCallParticipant2.videoEndpoint;
-                    }
-                    if (str != null) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static void d() {
-        dm8 dm8Var;
-        ?? r4;
-        pg5 pg5Var = e;
-        if (pg5Var != null && (dm8Var = pg5Var.a) != null && dm8Var.f()) {
-            fg5 fg5Var = fg5.f0;
-            dm8 dm8Var2 = e.a;
-            boolean z = false;
-            if (fg5Var != null) {
-                r4 = 1;
-            } else {
-                r4 = 0;
-            }
-            if (fg5Var != null && fg5Var.r) {
-                z = true;
-            }
-            byte b = dm8Var2.c;
-            if (b != 3) {
-                dm8Var2.g = r4;
-                dm8Var2.h = z;
-                if (b == 2) {
-                    dm8Var2.d = r4;
-                } else {
-                    dm8Var2.c = r4;
-                }
-                dm8Var2.b.d();
-            }
-        }
-    }
-
-    public static void g() {
-        float f;
-        String str;
-        yy9.m();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        te2 te2Var = null;
-        if (sharedInstance != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp()) {
-            pg5 pg5Var = e;
-            pg5 pg5Var2 = pg5Var;
-            if (pg5Var == null) {
-                ?? obj = new Object();
-                obj.c = 1.0f;
-                e = obj;
-                pg5Var2 = obj;
-            }
-            dm8 dm8Var = pg5Var2.a;
-            if (dm8Var == null || !dm8Var.f()) {
-                e.a = ne3.b().h(e);
-                d();
-            }
-            pg5 pg5Var3 = e;
-            if (pg5Var3.b == null) {
-                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                VoIPService sharedInstance3 = VoIPService.getSharedInstance();
-                if (sharedInstance3 != null) {
-                    te2Var = sharedInstance3.groupCall;
-                }
-                if (sharedInstance2 != null && te2Var != null) {
-                    ArrayList a = a(sharedInstance2.getSelfId(), te2Var);
-                    int max = Math.max(1, a.size());
-                    float[] fArr = new float[max];
-                    float[] fArr2 = new float[max];
-                    Arrays.fill(fArr2, 1.0f);
-                    StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < a.size(); i++) {
-                        ue2 ue2Var = (ue2) a.get(i);
-                        float f2 = ue2Var.c;
-                        if (f2 <= 0.0f) {
-                            f2 = 0.0f;
-                        }
-                        fArr[i] = f2;
-                        boolean z = ue2Var.b;
-                        if (z) {
-                            f = 2.0f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        fArr2[i] = f;
-                        TLRPC.GroupCallParticipant groupCallParticipant = ue2Var.a;
-                        if (z) {
-                            str = groupCallParticipant.presentationEndpoint;
-                        } else {
-                            str = groupCallParticipant.videoEndpoint;
-                        }
-                        sb.append(str);
-                        sb.append(':');
-                        sb.append(Math.round(fArr[i] * 100.0f));
-                        sb.append(';');
-                    }
-                    String sb2 = sb.toString();
-                    if (!sb2.equals(pg5Var3.d)) {
-                        pg5Var3.d = sb2;
-                        pg5Var3.c = e3f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
-                    }
-                }
-            }
-            e.a.e();
-            return;
-        }
-        pg5 pg5Var4 = e;
-        if (pg5Var4 != null) {
-            e = null;
-            dm8 dm8Var2 = pg5Var4.a;
-            if (dm8Var2 != null) {
-                pg5Var4.a = null;
-                dm8Var2.h();
-            }
-        }
+    public pg5(tg5 tg5Var, Context context, ze2 ze2Var, uh5 uh5Var, TextPaint textPaint, StaticLayout staticLayout, TextPaint textPaint2, String str, float f, StaticLayout staticLayout2, sf5 sf5Var, String str2, float f2) {
+        super(context, false, false, true, true);
+        this.t0 = tg5Var;
+        this.i0 = ze2Var;
+        this.j0 = uh5Var;
+        this.k0 = textPaint;
+        this.l0 = staticLayout;
+        this.m0 = textPaint2;
+        this.n0 = str;
+        this.o0 = f;
+        this.p0 = staticLayout2;
+        this.q0 = sf5Var;
+        this.r0 = str2;
+        this.s0 = f2;
     }
 
     @Override
-    public final void B0(int i, ArrayList arrayList) {
-        va1.a(i, arrayList, true);
-    }
-
-    @Override
-    public final boolean G() {
-        return true;
-    }
-
-    @Override
-    public final boolean H(boolean z, float f, t6a t6aVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean H0() {
-        return true;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean K0() {
-        return true;
-    }
-
-    @Override
-    public final void L(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final void L0(int i) {
-        va1.b(i, true);
-        am.g3(new po3((byte) 16), 300L);
-    }
-
-    @Override
-    public final View M(LaunchActivity launchActivity) {
-        return new mg5(this, launchActivity);
-    }
-
-    @Override
-    public final void N(View view) {
-        ((mg5) view).h();
-        if (this.b == view) {
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final View R() {
-        return null;
-    }
-
-    @Override
-    public final boolean S() {
-        if (xe5.o5 != null && xe5.p5) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int U() {
-        return 0;
-    }
-
-    @Override
-    public final int X() {
-        float f;
-        mg5 mg5Var = this.b;
-        if (mg5Var != null) {
-            f = mg5Var.n;
-        } else {
-            f = this.c;
-        }
-        return Math.round(f * 1000.0f);
-    }
-
-    @Override
-    public final boolean a0() {
-        te2 te2Var;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-        if (sharedInstance2 != null) {
-            te2Var = sharedInstance2.groupCall;
-        } else {
-            te2Var = null;
-        }
-        if (sharedInstance != null && te2Var != null && !sharedInstance.isHangingUp() && !te2Var.k()) {
-            TLRPC.GroupCall groupCall = te2Var.b;
-            if (groupCall == null || !groupCall.rtmp_stream) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean b0() {
-        return false;
-    }
-
-    @Override
-    public final un8 e0() {
-        return null;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean j0() {
-        return true;
-    }
-
-    @Override
-    public final long k() {
-        return 0L;
-    }
-
-    @Override
-    public final void l(View view) {
-        va1.a = false;
-        ((mg5) view).h();
-        mg5 mg5Var = this.b;
-        if (mg5Var == view) {
-            this.c = mg5Var.n;
-            this.b = null;
-        }
-        xe5 xe5Var = xe5.o5;
-        if (xe5Var != null) {
-            if (xe5Var.getWindow() != null) {
-                xe5Var.getWindow().getDecorView().setVisibility(0);
-            }
-            xe5Var.i1();
-        }
-        fg5.k(view.getContext());
-    }
-
-    @Override
-    public final void l0() {
-        this.a = null;
-        xe5 xe5Var = xe5.o5;
-        if (xe5Var != null && xe5Var.getWindow() != null) {
-            xe5Var.getWindow().getDecorView().setVisibility(0);
-        }
-        am.f3(new po3((byte) 16));
-    }
-
-    @Override
-    public final int p() {
-        return 10;
-    }
-
-    @Override
-    public final void s(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final void s0(View view) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        boolean z = false;
-        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
-            z = true;
-        }
-        va1.a = z;
-        this.b = (mg5) view;
-        xe5 xe5Var = xe5.o5;
-        if (xe5Var != null) {
-            xe5Var.h1();
-            if (xe5Var.getWindow() != null) {
-                xe5Var.getWindow().getDecorView().setVisibility(4);
-            }
-        }
-        mg5 mg5Var = this.b;
-        if (!mg5Var.w) {
-            mg5Var.w = true;
-            mg5Var.x = SystemClock.elapsedRealtime();
-            VoIPService.getSharedInstance();
-            mg5Var.H = va1.c();
-            mg5Var.f.a();
-            mg5Var.i(true);
-            am.g3(mg5Var.J, 250L);
-        }
-        fg5.k(view.getContext());
-    }
-
-    @Override
-    public final int v0() {
-        return 1000;
-    }
-
-    @Override
-    public final float x0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void Q(View view) {
-    }
-
-    @Override
-    public final void T(em8 em8Var) {
-    }
-
-    @Override
-    public final void W() {
-    }
-
-    @Override
-    public final void Y(float f) {
+    public final void a() {
+        super.a();
+        this.h0 = this.t0.w0;
     }
 
     @Override
     public final void b() {
+        int i;
+        af2 af2Var;
+        invalidate();
+        tg5 tg5Var = this.t0;
+        boolean z = tg5Var.s0;
+        hwc hwcVar = this.d;
+        if (!z && hwcVar.getAlpha() != 1.0f) {
+            hwcVar.animate().setDuration(300L).alpha(1.0f);
+        }
+        TextureView textureView = this.e;
+        if (textureView != null && textureView.getAlpha() != 1.0f) {
+            textureView.animate().setDuration(300L).alpha(1.0f);
+        }
+        ImageView imageView = tg5Var.x0;
+        if (imageView != null && imageView.getParent() != null) {
+            int i2 = (tg5Var.x0.getAlpha() > 1.0f ? 1 : (tg5Var.x0.getAlpha() == 1.0f ? 0 : -1));
+            ImageView imageView2 = tg5Var.x0;
+            if (i2 == 0) {
+                imageView2.animate().alpha(0.0f).setDuration(300L).setListener(new nx4(this, (byte) 7)).start();
+            } else if (imageView2.getParent() != null) {
+                tg5Var.a.removeView(tg5Var.x0);
+            }
+        }
+        int i3 = hwcVar.f;
+        if (i3 != 0 && (i = hwcVar.e) != 0 && (af2Var = tg5Var.x) != null) {
+            af2Var.a(i, i3, this.i0);
+        }
     }
 
     @Override
-    public final void e(long j) {
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        int i;
+        float f3;
+        float f4;
+        int f5;
+        float f6;
+        float f7;
+        float f8;
+        int i2;
+        float f9;
+        float f10;
+        float f11;
+        float f12;
+        float f13;
+        tg5 tg5Var = this.t0;
+        x63 x63Var = tg5Var.u0;
+        Drawable drawable = tg5Var.v0;
+        pg5 pg5Var = tg5Var.a;
+        ImageReceiver imageReceiver = tg5Var.l0;
+        ny0 ny0Var = tg5Var.O;
+        hwc hwcVar = this.d;
+        boolean z = hwcVar.c.P;
+        TextPaint textPaint = this.k0;
+        ze2 ze2Var = this.i0;
+        uh5 uh5Var = this.j0;
+        if (z && ((hwcVar.getAlpha() == 1.0f || this.e.getAlpha() == 1.0f) && !tg5Var.s0)) {
+            f = 255.0f;
+        } else {
+            float f14 = tg5Var.k0;
+            if (f14 != 1.0f) {
+                float f15 = f14 + 0.10666667f;
+                tg5Var.k0 = f15;
+                if (f15 > 1.0f) {
+                    tg5Var.k0 = 1.0f;
+                } else {
+                    invalidate();
+                }
+            }
+            if (tg5Var.q0 != null) {
+                canvas.save();
+                float f16 = this.a0;
+                canvas.scale(f16, f16, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+                if (tg5Var.r0 == null) {
+                    Paint paint = new Paint(1);
+                    tg5Var.r0 = paint;
+                    paint.setFilterBitmap(true);
+                }
+                f = 255.0f;
+                canvas.drawBitmap(tg5Var.q0, (getMeasuredWidth() - tg5Var.q0.getWidth()) / 2.0f, (getMeasuredHeight() - tg5Var.q0.getHeight()) / 2.0f, tg5Var.r0);
+                canvas.restore();
+                f2 = 0.0f;
+            } else {
+                f = 255.0f;
+                f2 = 0.0f;
+                imageReceiver.i0(this.P, this.O, getMeasuredWidth() - (this.P * 2.0f), getMeasuredHeight() - (this.O * 2.0f));
+                imageReceiver.setAlpha(tg5Var.k0);
+                imageReceiver.h(canvas, null);
+            }
+            af2 af2Var = tg5Var.x;
+            if (af2Var == ze2Var.z) {
+                if (tg5Var.b || !uh5Var.b) {
+                    float M = bm.M(48.0f);
+                    textPaint.setAlpha(255);
+                    canvas.save();
+                    canvas.translate((M / 2.0f) + (((getMeasuredWidth() - M) / 2.0f) - (bm.M(400.0f) / 2.0f)), ((getMeasuredHeight() / 2) - M) + M + bm.M(10.0f));
+                    this.l0.draw(canvas);
+                    canvas.restore();
+                }
+                if (ny0Var.getVisibility() != 4) {
+                    ny0Var.setVisibility(4);
+                }
+            } else if (af2Var.b && af2Var.a.self) {
+                if (ny0Var.getVisibility() != 0) {
+                    ny0Var.setVisibility(0);
+                    ny0Var.setScaleX(1.0f);
+                    ny0Var.setScaleY(1.0f);
+                }
+                if (tg5Var.y0) {
+                    f3 = f2;
+                } else {
+                    f3 = uh5Var.c;
+                }
+                int M2 = bm.M(33.0f);
+                if (!tg5Var.r && !tg5Var.b) {
+                    float f17 = M2;
+                    float M3 = bm.M(10.0f);
+                    float f18 = 1.0f - uh5Var.c;
+                    f4 = 400.0f;
+                    if (!tg5Var.h && !tg5Var.f) {
+                        f10 = f2;
+                    } else {
+                        f10 = uh5Var.n;
+                    }
+                    f5 = (int) ((Math.max(f18, f10) * M3) + f17);
+                } else {
+                    f4 = 400.0f;
+                    f5 = (int) zu2.f(bm.M(39.0f), uh5Var.c, bm.M(10.0f), M2);
+                }
+                int measuredWidth = (getMeasuredWidth() - f5) / 2;
+                boolean z2 = tg5Var.h;
+                if (!z2 && !tg5Var.f) {
+                    f6 = f2;
+                } else {
+                    f6 = uh5Var.n;
+                }
+                if (tg5Var.b) {
+                    f7 = f3;
+                } else {
+                    if (tg5Var.r) {
+                        f3 = uh5Var.c;
+                    } else {
+                        f3 = f6;
+                    }
+                    if (!z2 && !tg5Var.f) {
+                        f7 = uh5Var.c;
+                    } else {
+                        f7 = uh5Var.n;
+                    }
+                }
+                float measuredHeight = ((getMeasuredHeight() - f5) / 2) - bm.M(28.0f);
+                float f19 = f3;
+                float M4 = bm.M(17.0f);
+                float M5 = bm.M(74.0f);
+                if (!tg5Var.b && !tg5Var.r) {
+                    f8 = f2;
+                } else {
+                    f8 = uh5Var.c;
+                }
+                int M6 = (int) ((bm.M(17.0f) * f7) + (measuredHeight - (((f8 * M5) + M4) * f19)));
+                int i3 = M6 + f5;
+                drawable.setBounds(measuredWidth, M6, measuredWidth + f5, i3);
+                drawable.draw(canvas);
+                float f20 = uh5Var.c;
+                if (f20 <= f2 && f6 <= f2) {
+                    ny0Var.setAlpha(f2);
+                    i2 = i3;
+                } else {
+                    float max = Math.max(f20, f6) * f19;
+                    TextPaint textPaint2 = this.m0;
+                    textPaint2.setAlpha((int) (max * f));
+                    if (!tg5Var.r && !tg5Var.b) {
+                        ny0Var.setAlpha(0.0f);
+                    } else {
+                        ny0Var.setAlpha((1.0f - f6) * max);
+                    }
+                    i2 = i3;
+                    canvas.drawText(this.n0, (f5 / 2.0f) + (measuredWidth - (this.o0 / 2.0f)), bm.M(32.0f) + i3, textPaint2);
+                }
+                ny0Var.setTranslationY(((bm.M(72.0f) + i2) + tg5Var.p0) - this.O);
+                ny0Var.setTranslationX(((getMeasuredWidth() - ny0Var.getMeasuredWidth()) / 2.0f) - this.P);
+                if (uh5Var.c < 1.0f && f6 < 1.0f) {
+                    textPaint.setAlpha((int) ((1.0d - Math.max(f9, f6)) * 255.0d));
+                    canvas.save();
+                    canvas.translate((f5 / 2.0f) + (measuredWidth - (bm.M(f4) / 2.0f)), bm.M(10.0f) + i2);
+                    this.p0.draw(canvas);
+                    canvas.restore();
+                }
+            } else {
+                if (ny0Var.getVisibility() != 4) {
+                    ny0Var.setVisibility(4);
+                }
+                tf1 tf1Var = this.q0.f4;
+                Paint paint2 = tf1Var.c;
+                Matrix matrix = tf1Var.i;
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = tf1Var.h;
+                if (j != 0) {
+                    long j2 = currentTimeMillis - j;
+                    if (j2 > 10) {
+                        float f21 = (((float) j2) / 500.0f) + tf1Var.g;
+                        tf1Var.g = f21;
+                        if (f21 > 4.0f) {
+                            tf1Var.g = 0.0f;
+                            dl8 dl8Var = tf1Var.p;
+                            if (dl8Var != null) {
+                                dl8Var.run();
+                            }
+                        }
+                        tf1Var.h = currentTimeMillis;
+                    }
+                } else {
+                    tf1Var.h = currentTimeMillis;
+                }
+                float f22 = tf1Var.g;
+                if (f22 <= 1.0f) {
+                    int i4 = tf1Var.f;
+                    matrix.setTranslate((((i4 + (i << 1)) * f22) - tf1Var.e) - tg5Var.getX(), 0.0f);
+                    tf1Var.b.setLocalMatrix(matrix);
+                    tf1Var.d.setLocalMatrix(matrix);
+                    RectF rectF = bm.P;
+                    rectF.set(pg5Var.P, pg5Var.O, pg5Var.getMeasuredWidth() - pg5Var.P, pg5Var.getMeasuredHeight() - pg5Var.O);
+                    canvas.drawRect(rectF, tf1Var.a);
+                    if (tf1Var.k) {
+                        if (tf1Var.l) {
+                            rectF.inset(paint2.getStrokeWidth() / 2.0f, paint2.getStrokeWidth() / 2.0f);
+                        }
+                        float f23 = pg5Var.b;
+                        canvas.drawRoundRect(rectF, f23, f23, paint2);
+                    }
+                }
+            }
+            invalidate();
+        }
+        ImageView imageView = tg5Var.x0;
+        if (imageView != null && imageView.getParent() != null) {
+            tg5Var.x0.setScaleX(pg5Var.d.getScaleX());
+            tg5Var.x0.setScaleY(pg5Var.d.getScaleY());
+        }
+        super.dispatchDraw(canvas);
+        float measuredHeight2 = (getMeasuredHeight() - this.O) - bm.M(80.0f);
+        if (tg5Var.x != ze2Var.z) {
+            canvas.save();
+            if ((tg5Var.b || tg5Var.r) && !sf5.q5 && !sf5.r5) {
+                measuredHeight2 = a37.z(1.0f, uh5Var.a0, bm.M(90.0f) * uh5Var.c, measuredHeight2);
+            }
+            f11 = 0.0f;
+            canvas.translate(0.0f, measuredHeight2);
+            canvas.drawPaint(tg5Var.E);
+            canvas.restore();
+        } else {
+            f11 = 0.0f;
+        }
+        boolean z3 = tg5Var.s0;
+        float f24 = tg5Var.t0;
+        if (!z3) {
+            if (f24 != f11) {
+                if (f24 != f11) {
+                    float f25 = f24 - 0.064f;
+                    tg5Var.t0 = f25;
+                    if (f25 < f11) {
+                        tg5Var.t0 = f11;
+                    } else {
+                        invalidate();
+                    }
+                }
+                f12 = 1.0f;
+            } else {
+                return;
+            }
+        } else {
+            f12 = 1.0f;
+            if (f24 != 1.0f) {
+                float f26 = f24 + 0.064f;
+                tg5Var.t0 = f26;
+                if (f26 > 1.0f) {
+                    tg5Var.t0 = 1.0f;
+                } else {
+                    invalidate();
+                }
+            }
+        }
+        float f27 = tg5Var.t0;
+        if (this.c0 != null) {
+            float f28 = this.h0;
+            float f29 = this.e0;
+            f13 = (tg5Var.w0 * f29) + ((f12 - f29) * f28);
+        } else {
+            f13 = tg5Var.w0;
+        }
+        float f30 = f27 * f13;
+        if (f30 > 0.0f) {
+            float M7 = bm.M(48.0f);
+            float measuredWidth2 = (getMeasuredWidth() - M7) / 2.0f;
+            float measuredHeight3 = (getMeasuredHeight() - M7) / 2.0f;
+            if (tg5Var.x == ze2Var.z) {
+                measuredHeight3 -= M7 / 2.5f;
+            }
+            RectF rectF2 = bm.P;
+            float f31 = measuredHeight3 + M7;
+            rectF2.set((int) measuredWidth2, (int) measuredHeight3, (int) (measuredWidth2 + M7), (int) f31);
+            if (f30 != 1.0f) {
+                canvas.saveLayerAlpha(rectF2, (int) (f30 * f), 31);
+            } else {
+                canvas.save();
+            }
+            x63Var.setBounds((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
+            x63Var.draw(canvas);
+            canvas.restore();
+            float f32 = f30 * uh5Var.c;
+            if (f32 > 0.0f && tg5Var.x != ze2Var.z) {
+                textPaint.setAlpha((int) (f32 * f));
+                canvas.drawText(this.r0, (M7 / 2.0f) + (measuredWidth2 - (this.s0 / 2.0f)), f31 + bm.M(16.0f), textPaint);
+            }
+        }
     }
 
     @Override
-    public final void i() {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        tg5 tg5Var = this.t0;
+        if (tg5Var.j0 && view == tg5Var.a.d) {
+            canvas.save();
+            float f = tg5Var.e0;
+            canvas.scale(f, f, tg5Var.f0, tg5Var.g0);
+            canvas.translate(tg5Var.h0, tg5Var.i0);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void t0() {
+    public final void e() {
+        super.e();
+        tg5 tg5Var = this.t0;
+        pg5 pg5Var = tg5Var.a;
+        ImageView imageView = tg5Var.x0;
+        if (imageView != null && imageView.getParent() != null) {
+            tg5Var.x0.getLayoutParams().width = pg5Var.d.getMeasuredWidth();
+            tg5Var.x0.getLayoutParams().height = pg5Var.d.getMeasuredHeight();
+        }
     }
 
     @Override
-    public final void E0(Canvas canvas, int i, int i2) {
+    public final void invalidate() {
+        super.invalidate();
+        tg5 tg5Var = this.t0;
+        tg5Var.Q = true;
+        tg5Var.invalidate();
+        tg5Var.Q = false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        af2 af2Var;
+        tg5 tg5Var = this.t0;
+        pg5 pg5Var = tg5Var.a;
+        boolean z2 = tg5Var.w;
+        hwc hwcVar = this.d;
+        if (z2 && tg5Var.R && hwcVar.f != 0 && hwcVar.e != 0) {
+            if (tg5Var.h) {
+                pg5Var.b0 = (byte) 1;
+            } else if (tg5Var.b) {
+                pg5Var.b0 = (byte) 1;
+            } else if (this.j0.b) {
+                pg5Var.b0 = (byte) 0;
+            } else if (tg5Var.x.b) {
+                pg5Var.b0 = (byte) 1;
+            } else {
+                pg5Var.b0 = (byte) 2;
+            }
+            tg5Var.R = false;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        int i6 = hwcVar.f;
+        if (i6 != 0 && (i5 = hwcVar.e) != 0 && (af2Var = tg5Var.x) != null) {
+            af2Var.a(i5, i6, this.i0);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        this.t0.requestLayout();
+        super.requestLayout();
     }
 }

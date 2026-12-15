@@ -1,79 +1,136 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class ef2 extends FrameLayout implements bwb {
-    public final ewb a;
-    public final ImageView b;
-    public final kua c;
-    public final kua d;
-    public final kua e;
-    public final df2 f;
-    public boolean h;
-    public boolean n;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+public final class ef2 extends lm1 {
+    public final RectF A0;
+    public StaticLayout y0;
+    public int z0;
 
-    public ef2(Context context, ewb ewbVar) {
-        super(context);
-        this.a = ewbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, b1f.e(52, 46, 51));
-        kua kuaVar = new kua(context);
-        this.c = kuaVar;
-        kuaVar.setTextSize(14);
-        kuaVar.setTypeface(am.o());
-        addView(kuaVar, b1f.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
-        kua kuaVar2 = new kua(context);
-        this.d = kuaVar2;
-        kuaVar2.setTextSize(14);
-        ru7.i(kuaVar2);
-        addView(kuaVar2, b1f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
-        kua kuaVar3 = new kua(context);
-        this.e = kuaVar3;
-        kuaVar3.setTextSize(14);
-        kuaVar3.l(jh6.M0(2131743844, null), false);
-        kuaVar3.setAlpha(0.0f);
-        addView(kuaVar3, b1f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
-        df2 df2Var = new df2(this, context, new qxa());
-        this.f = df2Var;
-        df2Var.setRoundRadius(am.M(6.0f));
-        addView(df2Var, b1f.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
-        updateColors();
+    public ef2(rxb rxbVar, Context context, boolean z) {
+        super(rxbVar, context, z);
+        this.A0 = new RectF();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.lf));
-        hashSet.add(Integer.valueOf(jwb.nf));
-        hashSet.add(Integer.valueOf(jwb.Ml));
-        hashSet.add(Integer.valueOf(jwb.Xc));
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!this.n) {
-            return false;
+    public static CharSequence j0(CharSequence charSequence, TextPaint textPaint) {
+        if (charSequence instanceof Spannable) {
+            Spannable spannable = (Spannable) charSequence;
+            for (ly3 ly3Var : (ly3[]) spannable.getSpans(0, spannable.length(), ly3.class)) {
+                spannable.removeSpan(ly3Var);
+            }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return oy3.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
     }
 
     @Override
-    public final void updateColors() {
-        int i = jwb.lf;
-        ewb ewbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(jwb.w0(i, ewbVar), PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(jwb.w0(jwb.nf, ewbVar));
-        int i2 = jwb.Ml;
-        int w0 = jwb.w0(i2, ewbVar);
-        kua kuaVar = this.d;
-        kuaVar.setTextColor(w0);
-        kuaVar.setLinkTextColor(jwb.w0(jwb.Xc, ewbVar));
-        this.e.setTextColor(jwb.w0(i2, ewbVar));
+    public final StaticLayout G(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.y0 = null;
+        this.z0 = 0;
+        if (!this.f0) {
+            return super.G(i, textPaint, charSequence);
+        }
+        CharSequence j0 = j0(charSequence, textPaint);
+        StaticLayout staticLayout = new StaticLayout(oy3.n(bm.V2(fi6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.y0 = staticLayout;
+        this.z0 = bm.M(12.0f) + staticLayout.getHeight();
+        return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override
+    public final void I(Canvas canvas) {
+        if (this.y0 == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate((getLayoutWidth() - this.y0.getWidth()) / 2, getTextY() - this.z0);
+        this.y0.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final RectF Q(int i) {
+        if (this.y0 == null) {
+            return null;
+        }
+        float measuredWidth = getMeasuredWidth() / 2;
+        float textWidth = (getTextWidth() / 2.0f) + measuredWidth + bm.M(17.0f);
+        int textHeight = getTextHeight() + i + this.z0;
+        RectF rectF = this.A0;
+        rectF.set((measuredWidth - (getTextWidth() / 2.0f)) - bm.M(17.0f), i, textWidth, bm.M(28.0f) + textHeight);
+        return rectF;
+    }
+
+    @Override
+    public final int T(int i) {
+        float f;
+        if (this.f0) {
+            if (this.I) {
+                f = 28.0f;
+            } else {
+                f = 82.0f;
+            }
+            return Math.min(i - bm.M(f), bm.M(272.0f));
+        }
+        return i;
+    }
+
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override
+    public int getCardExtraHeight() {
+        if (this.y0 != null) {
+            return bm.M(24.0f) + this.z0;
+        }
+        return 0;
+    }
+
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public pa7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public bc2 getItemType() {
+        return bc2.L;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public TextPaint getTextLayoutPaint() {
+        if (this.f0) {
+            return (TextPaint) U("paintChatActionText3");
+        }
+        return super.getTextLayoutPaint();
+    }
+
+    @Override
+    public int getTextTopOffset() {
+        if (this.y0 != null) {
+            return bm.M(11.0f) + this.z0;
+        }
+        return 0;
     }
 }

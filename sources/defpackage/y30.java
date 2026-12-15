@@ -28,34 +28,34 @@ public final class y30 implements DialogInterface.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zw9 zw9Var = (zw9) obj;
-                s64 s64Var = qqd.a;
+                fy9 fy9Var = (fy9) obj;
+                h74 h74Var = isd.a;
                 if (i == 0) {
                     m40Var = m40.a;
                 } else {
                     m40Var = m40.b;
                 }
-                s64Var.b(m40Var);
-                ((z30) zw9Var.c).g(1);
+                h74Var.b(m40Var);
+                ((z30) fy9Var.c).g(1);
                 return;
             case 1:
-                am3 am3Var = (am3) obj;
+                nm3 nm3Var = (nm3) obj;
                 if (i == 0) {
-                    zk7 messagesStorage = am3Var.getMessagesStorage();
-                    messagesStorage.a.b(new qi7(messagesStorage, 1, (byte) 3));
+                    wl7 messagesStorage = nm3Var.getMessagesStorage();
+                    messagesStorage.a.b(new nj7(messagesStorage, 1, (byte) 3));
                     return;
-                } else if (i != 1 || am3Var.f0 == null) {
+                } else if (i != 1 || nm3Var.f0 == null) {
                     return;
                 } else {
                     while (true) {
-                        zl3[] zl3VarArr = am3Var.f0;
-                        if (i2 < zl3VarArr.length) {
-                            zl3 zl3Var = zl3VarArr[i2];
-                            if (zl3Var.s == 0 && zl3Var.getVisibility() == 0) {
-                                xh3 n3 = am3.n3(am3Var.f0[i2]);
-                                wl3 wl3Var = am3Var.f0[i2].a;
-                                int i3 = wl3.D3;
-                                wl3Var.J1(true, n3);
+                        mm3[] mm3VarArr = nm3Var.f0;
+                        if (i2 < mm3VarArr.length) {
+                            mm3 mm3Var = mm3VarArr[i2];
+                            if (mm3Var.s == 0 && mm3Var.getVisibility() == 0) {
+                                ji3 n3 = nm3.n3(nm3Var.f0[i2]);
+                                jm3 jm3Var = nm3Var.f0[i2].a;
+                                int i3 = jm3.D3;
+                                jm3Var.J1(true, n3);
                             }
                             i2++;
                         } else {
@@ -65,11 +65,11 @@ public final class y30 implements DialogInterface.OnClickListener {
                 }
                 break;
             case 2:
-                mn6 mn6Var = (mn6) obj;
+                ho6 ho6Var = (ho6) obj;
                 if (i == 0) {
                     o21.a = !o21.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
-                    m41 b0 = m41.b0(mn6Var.h0);
+                    m41 b0 = m41.b0(ho6Var.h0);
                     if (o21.a) {
                         str = "Logs enabled.";
                     } else {
@@ -77,28 +77,28 @@ public final class y30 implements DialogInterface.OnClickListener {
                     }
                     b0.Q(2131623982, 36, str).j();
                     if (o21.a) {
-                        zr8.q(a.s, new StringBuilder("app start time = "));
+                        zs8.r(a.s, new StringBuilder("app start time = "));
                         try {
-                            lf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            zf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             return;
                         } catch (Exception e) {
-                            lf4.g(e, true);
+                            zf4.g(e, true);
                             return;
                         }
                     }
                     return;
                 }
-                ProfileActivity.x3(mn6Var.h0.getParentActivity(), false);
+                ProfileActivity.x3(ho6Var.h0.getParentActivity(), false);
                 return;
             case 3:
-                m88 m88Var = (m88) obj;
+                o98 o98Var = (o98) obj;
                 if (i == 0) {
-                    m88Var.x = "male";
-                    m88Var.Z[4].setText(jh6.M0(2131747166, null));
+                    o98Var.x = "male";
+                    o98Var.Z[4].setText(fi6.M0(2131747150, null));
                     return;
                 } else if (i == 1) {
-                    m88Var.x = "female";
-                    m88Var.Z[4].setText(jh6.M0(2131747227, null));
+                    o98Var.x = "female";
+                    o98Var.Z[4].setText(fi6.M0(2131747211, null));
                     return;
                 } else {
                     return;
@@ -107,14 +107,14 @@ public final class y30 implements DialogInterface.OnClickListener {
                 ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
                 return;
             default:
-                ao2 ao2Var = (ao2) obj;
-                o4d o4dVar = (o4d) ao2Var.e;
-                Activity activity = (Activity) ao2Var.c;
+                mo2 mo2Var = (mo2) obj;
+                h6d h6dVar = (h6d) mo2Var.e;
+                Activity activity = (Activity) mo2Var.c;
                 try {
                     if (i == 0) {
                         try {
                             Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = am.r0(null, false);
+                            File r0 = bm.r0(null, false);
                             if (r0 != null) {
                                 if (Build.VERSION.SDK_INT >= 24) {
                                     a.d();
@@ -124,28 +124,28 @@ public final class y30 implements DialogInterface.OnClickListener {
                                 } else {
                                     intent.putExtra("output", Uri.fromFile(r0));
                                 }
-                                ao2Var.b = r0.getAbsolutePath();
+                                mo2Var.b = r0.getAbsolutePath();
                             }
                             activity.startActivityForResult(intent, 10);
                             return;
                         } catch (Exception e2) {
-                            lf4.g(e2, true);
+                            zf4.g(e2, true);
                             return;
                         }
                     } else if (i == 1) {
-                        ao2Var.C();
+                        mo2Var.C();
                         return;
                     } else if (i == 2) {
-                        o4dVar.a();
+                        h6dVar.a();
                         return;
                     } else if (i == 3) {
-                        o4dVar.b(null, null, false);
+                        h6dVar.b(null, null, false);
                         return;
                     } else {
                         return;
                     }
                 } catch (Exception e3) {
-                    lf4.g(e3, true);
+                    zf4.g(e3, true);
                     return;
                 }
         }

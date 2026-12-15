@@ -42,7 +42,7 @@ public abstract class b2 extends ii0 implements zz0 {
     }
 
     @Override
-    public final ux2 getParent() {
+    public final gy2 getParent() {
         return this.d;
     }
 
@@ -64,7 +64,7 @@ public abstract class b2 extends ii0 implements zz0 {
     }
 
     @Override
-    public final void setParent(ux2 ux2Var) {
-        this.d = (ii0) ux2Var;
+    public final void setParent(gy2 gy2Var) {
+        this.d = (ii0) gy2Var;
     }
 }

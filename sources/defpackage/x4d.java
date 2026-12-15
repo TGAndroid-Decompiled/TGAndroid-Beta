@@ -1,16 +1,17 @@
 package defpackage;
+public final class x4d implements qmc {
+    public final z4d a;
+    public final boolean b;
+    public final long c;
 
-import java.io.File;
-public final class x4d {
-    public String a;
-    public int b;
-    public int c;
-    public File d;
-    public final File e;
+    public x4d(z4d z4dVar, boolean z, long j) {
+        this.a = z4dVar;
+        this.b = z;
+        this.c = j;
+    }
 
-    public x4d(File file, File file2, String str) {
-        this.a = str;
-        this.d = file;
-        this.e = file2;
+    @Override
+    public final void a(Object obj) {
+        this.a.k0(this.c, (String) obj, this.b);
     }
 }

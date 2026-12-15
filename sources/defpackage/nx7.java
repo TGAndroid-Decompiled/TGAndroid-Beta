@@ -1,64 +1,52 @@
 package defpackage;
 
-import android.view.ViewConfiguration;
+import android.view.View;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 public final class nx7 implements Runnable {
-    public byte a;
-    public byte b;
-    public final ox7 c;
+    public final byte a;
+    public final NotificationsCustomSettingsActivity b;
+    public final zx7 c;
+    public final View d;
 
-    public nx7(ox7 ox7Var) {
-        this.c = ox7Var;
-    }
-
-    public final void a() {
-        this.b = (byte) 0;
-        this.a = (byte) 0;
-        ox7 ox7Var = this.c;
-        ox7Var.removeCallbacks(this);
-        if (ox7Var.p0) {
-            ox7Var.p0 = false;
-            ox7Var.invalidate(0, ox7Var.o0, ox7Var.getRight(), ox7Var.getBottom());
-        }
-        ox7Var.q0 = false;
+    public nx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, zx7 zx7Var, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = zx7Var;
+        this.d = view;
     }
 
     @Override
     public final void run() {
-        byte b = this.b;
-        ox7 ox7Var = this.c;
-        if (b != 1) {
-            if (b == 2) {
-                byte b2 = this.a;
-                if (b2 != 1) {
-                    if (b2 == 2) {
-                        if (!ox7Var.q0) {
-                            ox7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                        }
-                        ox7Var.q0 = !ox7Var.q0;
-                        ox7Var.invalidate(0, 0, ox7Var.getRight(), ox7Var.n0);
-                        return;
-                    }
-                    return;
-                }
-                if (!ox7Var.p0) {
-                    ox7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                ox7Var.p0 = !ox7Var.p0;
-                ox7Var.invalidate(0, ox7Var.o0, ox7Var.getRight(), ox7Var.getBottom());
+        byte b = this.a;
+        View view = this.d;
+        zx7 zx7Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                notificationsCustomSettingsActivity.q0(zx7Var, view, false);
                 return;
-            }
-            return;
-        }
-        byte b3 = this.a;
-        if (b3 != 1) {
-            if (b3 != 2) {
+            case 1:
+                notificationsCustomSettingsActivity.g0(zx7Var, view);
                 return;
-            }
-            ox7Var.q0 = true;
-            ox7Var.invalidate(0, 0, ox7Var.getRight(), ox7Var.n0);
-            return;
+            case 2:
+                notificationsCustomSettingsActivity.m0(zx7Var, view);
+                return;
+            case 3:
+                notificationsCustomSettingsActivity.n0(zx7Var, view);
+                return;
+            case 4:
+                notificationsCustomSettingsActivity.g0(zx7Var, view);
+                return;
+            default:
+                notificationsCustomSettingsActivity.q0(zx7Var, view, true);
+                return;
         }
-        ox7Var.p0 = true;
-        ox7Var.invalidate(0, ox7Var.o0, ox7Var.getRight(), ox7Var.getBottom());
+    }
+
+    public nx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, zx7 zx7Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = zx7Var;
+        this.d = view;
     }
 }

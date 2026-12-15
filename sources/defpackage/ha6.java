@@ -1,173 +1,135 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class ha6 extends xg0 {
-    @Override
-    public final ga6 h(wl1 wl1Var) {
-        return new ga6(wl1Var, true, null);
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ha6 implements View.OnClickListener {
+    public final byte a;
+    public final za6 b;
+
+    public ha6(za6 za6Var, byte b) {
+        this.a = b;
+        this.b = za6Var;
     }
 
     @Override
-    public final void k(android.graphics.Canvas r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ha6.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        int i2;
-        float f2;
-        ArrayList arrayList2;
-        int i3;
-        float f3;
-        float f4;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        xl1 xl1Var = this.i0;
-        if (xl1Var != null) {
-            float[] fArr = xl1Var.b;
-            if (fArr.length < 2) {
-                f = 1.0f;
-            } else {
-                f = fArr[1] * this.D0;
-            }
-            int i4 = 0;
-            while (i4 < size) {
-                ga6 ga6Var = (ga6) arrayList3.get(i4);
-                boolean z2 = ga6Var.n;
-                Paint paint = ga6Var.b;
-                float[] fArr2 = ga6Var.l;
-                float f5 = 0.0f;
-                if (!z2 && ga6Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
+    public final void onClick(View view) {
+        long j;
+        byte b = this.a;
+        za6 za6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g(za6Var.W0());
+                za6Var.dismiss();
+                return;
+            case 1:
+                na6 na6Var = za6Var.v2;
+                if (na6Var.r) {
+                    na6Var.h.performClick();
+                    return;
                 } else {
-                    ga6Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = ga6Var.a.a;
-                    ga6Var.f.reset();
-                    int i5 = 0;
-                    int i6 = 0;
-                    while (true) {
-                        z = xg0.B1;
-                        if (i5 >= length) {
-                            break;
-                        }
-                        int i7 = i4;
-                        long j = jArr[i5];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i3 = size;
-                            f2 = f5;
-                        } else {
-                            f2 = f5;
-                            xl1 xl1Var2 = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = xl1Var2.b[i5] * this.D0;
-                            if (xg0.C1) {
-                                f4 = this.k0;
-                                f3 = this.l0;
-                                i3 = size;
-                            } else {
-                                i3 = size;
-                                float f7 = (float) xl1Var2.e;
-                                f3 = (float) xl1Var2.f;
-                                f4 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
-                            if (z) {
-                                if (i6 == 0) {
-                                    float f9 = f / 2.0f;
-                                    fArr2[i6] = f6 - f9;
-                                    fArr2[i6 + 1] = f8;
-                                    float f10 = f6 + f9;
-                                    fArr2[i6 + 2] = f10;
-                                    fArr2[i6 + 3] = f8;
-                                    int i8 = i6 + 5;
-                                    fArr2[i6 + 4] = f10;
-                                    i6 += 6;
-                                    fArr2[i8] = f8;
-                                } else if (i5 == length - 1) {
-                                    float f11 = f / 2.0f;
-                                    float f12 = f6 - f11;
-                                    fArr2[i6] = f12;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f12;
-                                    fArr2[i6 + 3] = f8;
-                                    float f13 = f6 + f11;
-                                    fArr2[i6 + 4] = f13;
-                                    fArr2[i6 + 5] = f8;
-                                    fArr2[i6 + 6] = f13;
-                                    fArr2[i6 + 7] = f8;
-                                    int i9 = i6 + 9;
-                                    fArr2[i6 + 8] = f13;
-                                    i6 += 10;
-                                    fArr2[i9] = f2;
-                                } else {
-                                    float f14 = f / 2.0f;
-                                    float f15 = f6 - f14;
-                                    fArr2[i6] = f15;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f15;
-                                    fArr2[i6 + 3] = f8;
-                                    float f16 = f6 + f14;
-                                    fArr2[i6 + 4] = f16;
-                                    fArr2[i6 + 5] = f8;
-                                    int i10 = i6 + 7;
-                                    fArr2[i6 + 6] = f16;
-                                    i6 += 8;
-                                    fArr2[i10] = f8;
-                                }
-                            } else {
-                                Path path = ga6Var.e;
-                                float f17 = f6 - (f / 2.0f);
-                                if (i5 == 0) {
-                                    path.moveTo(f17, f8);
-                                } else {
-                                    path.lineTo(f17, f8);
-                                }
-                                ga6Var.e.lineTo((f / 2.0f) + f6, f8);
-                            }
-                        }
-                        i5++;
-                        i4 = i7;
-                        f5 = f2;
-                        arrayList3 = arrayList2;
-                        size = i3;
+                    na6Var.w.performClick();
+                    return;
+                }
+            case 2:
+                na6 na6Var2 = za6Var.v2;
+                if (na6Var2.r) {
+                    na6Var2.h.performClick();
+                    return;
+                } else {
+                    na6Var2.w.performClick();
+                    return;
+                }
+            default:
+                za6 za6Var2 = this.b;
+                int i = za6Var2.Y1;
+                HashSet hashSet = za6Var2.p2;
+                if (za6Var2.a2) {
+                    e eVar = za6Var2.B2;
+                    if (eVar != 0) {
+                        ?? obj = new Object();
+                        obj.a = true;
+                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), obj);
+                    } else {
+                        return;
                     }
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    ga6Var.j = i6;
-                    if (ga6Var.n || ga6Var.o != f18) {
-                        paint.setAlpha((int) (ga6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr2, 0, ga6Var.j, paint);
-                        } else {
-                            canvas.drawPath(ga6Var.e, paint);
+                } else if (i == 19 || i == 32 || za6Var2.e1()) {
+                    ii1 ii1Var = za6Var2.T1;
+                    if (ii1Var.a) {
+                        za6Var2.v2.w.callOnClick();
+                        ii1 ii1Var2 = za6Var2.T1;
+                        if (ii1Var2.d && ii1Var2.l) {
+                            ja6 ja6Var = new ja6(za6Var2, (byte) 1);
+                            if (ii1Var2.e) {
+                                j = 300;
+                            } else {
+                                j = 0;
+                            }
+                            bm.g3(ja6Var, j);
+                            return;
                         }
+                        return;
+                    } else if (ii1Var.d && xo0.k() && !za6Var2.T1.m) {
+                        ho0.i(za6Var2.R1, za6Var2);
+                        return;
+                    } else {
+                        za6Var2.dismiss();
+                        return;
                     }
                 }
-                i4 = i2 + 1;
-                arrayList3 = arrayList;
-                size = i;
-            }
+                if (i != 11 && i != 34) {
+                    if (!hashSet.isEmpty()) {
+                        if (i == 2) {
+                            ArrayList arrayList = new ArrayList();
+                            Iterator it = hashSet.iterator();
+                            while (it.hasNext()) {
+                                za6Var2.Z1.add((TLRPC.Chat) it.next());
+                            }
+                            za6Var2.j1(arrayList);
+                            return;
+                        } else if (i == 5) {
+                            TLRPC.User X1 = ij7.s1(za6Var2.a).X1(Long.valueOf(wkc.h(za6Var2.a).e()));
+                            ArrayList arrayList2 = new ArrayList();
+                            Iterator it2 = hashSet.iterator();
+                            while (it2.hasNext()) {
+                                arrayList2.add((TLRPC.Chat) it2.next());
+                            }
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, za6Var2.H0, za6Var2.getContext());
+                            String G = fi6.G(arrayList2.size(), "LeaveCommunities", new Object[0]);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = G;
+                            if (arrayList2.size() == 1) {
+                                deVar.U = bm.V2(fi6.a0("ChannelLeaveAlertWithName", null, 2131752355, ((TLRPC.Chat) arrayList2.get(0)).title));
+                            } else {
+                                deVar.U = bm.V2(fi6.a0("ChatsLeaveAlert", null, 2131752135, new Object[0]));
+                            }
+                            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                            alertDialog$Builder.j(fi6.M0(2131742918, null), new ww2(za6Var2, arrayList2, X1, false, (byte) 15));
+                            deVar.show();
+                            TextView textView = (TextView) deVar.d(-1);
+                            if (textView != null) {
+                                xyb.X(textView, vxb.k7, za6Var2.H0);
+                                return;
+                            }
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                } else if (hashSet.isEmpty()) {
+                    za6Var2.dismiss();
+                    return;
+                } else {
+                    za6Var2.k1(null);
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
     }
 }

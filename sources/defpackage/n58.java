@@ -1,17 +1,46 @@
 package defpackage;
 
-import android.app.ActivityManager;
-import android.os.Build;
-public abstract class n58 {
-    public static final boolean a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class n58 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final e61 W;
+    public boolean a0;
 
-    static {
-        ClassLoader classLoader;
-        char[] cArr = o58.d;
-        boolean z = true;
-        if (!m0e.a("robolectric", Build.FINGERPRINT) && (((classLoader = o58.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
-            z = false;
+    public n58(o58 o58Var, Context context) {
+        super(context, o58Var.h1);
+        this.W = new e61(this);
+        this.a0 = true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
+        if (i < 0) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
         }
-        a = z;
+        super.dispatchDraw(canvas);
+        if (i < 0) {
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        e61 e61Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            e61Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            e61Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

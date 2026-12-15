@@ -1,142 +1,74 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class bv2 {
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public static final String q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public final y47 a;
-    public final aha b;
-    public final qn8 c;
-    public final qn8 d;
-    public final Bundle e;
-    public final Bundle f;
-    public final bo8 g;
-    public final bu5 h;
-    public final bu5 i;
-    public final MediaSession.Token j;
-    public final dh9 k;
+import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.tgnet.TLRPC;
+public final class bv2 extends ou2 {
+    public final Set d;
+    public final int e;
+    public volatile Set f;
 
-    static {
-        String str = nkc.a;
-        l = "0";
-        m = "1";
-        n = "2";
-        o = "9";
-        p = "e";
-        q = "d";
-        r = "3";
-        s = "4";
-        t = "5";
-        u = "6";
-        v = "b";
-        w = "7";
-        x = "8";
-        y = "c";
+    public bv2(String str, Set set, int i) {
+        super(str);
+        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
+        this.d = unmodifiableSet;
+        this.e = i;
+        this.f = unmodifiableSet;
     }
 
-    public bv2(y47 y47Var, bu5 bu5Var, bu5 bu5Var2, dh9 dh9Var, aha ahaVar, qn8 qn8Var, qn8 qn8Var2, Bundle bundle, Bundle bundle2, bo8 bo8Var, MediaSession.Token token) {
-        this.a = y47Var;
-        this.h = bu5Var;
-        this.i = bu5Var2;
-        this.k = dh9Var;
-        this.b = ahaVar;
-        this.c = qn8Var;
-        this.d = qn8Var2;
-        this.e = bundle;
-        this.f = bundle2;
-        this.g = bo8Var;
-        this.j = token;
-    }
-
-    public final Bundle a(int i) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(l, 1011001300);
-        bundle.putBinder(m, this.a);
-        bundle.putParcelable(n, null);
-        bu5 bu5Var = this.h;
-        boolean isEmpty = bu5Var.isEmpty();
-        String str = o;
-        if (!isEmpty) {
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(bu5Var.size());
-            int size = bu5Var.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = bu5Var.get(i2);
-                i2++;
-                arrayList.add(((bp2) obj).j(i));
-            }
-            bundle.putParcelableArrayList(str, arrayList);
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        String str;
+        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
+            return false;
         }
-        bu5 bu5Var2 = this.i;
-        if (!bu5Var2.isEmpty()) {
-            if (i >= 7) {
-                ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(bu5Var2.size());
-                int size2 = bu5Var2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj2 = bu5Var2.get(i3);
-                    i3++;
-                    arrayList2.add(((bp2) obj2).j(i));
-                }
-                bundle.putParcelableArrayList(p, arrayList2);
+        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
+        HashSet hashSet = new HashSet();
+        int size = tL_jsonArray.value.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
+            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
+                hashSet.add(str);
+            }
+        }
+        if (hashSet.equals(this.f)) {
+            return false;
+        }
+        this.f = DesugarCollections.unmodifiableSet(hashSet);
+        editor.putStringSet(e(), new HashSet(hashSet));
+        return true;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2 && !this.f.equals(this.d)) {
+            this.f = this.d;
+            editor.remove(e());
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        Set unmodifiableSet;
+        try {
+            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
+            if (stringSet == null) {
+                unmodifiableSet = this.d;
             } else {
-                dh9 f = bp2.f(bu5Var2);
-                ArrayList<? extends Parcelable> arrayList3 = new ArrayList<>(f.d);
-                zt5 listIterator = f.listIterator(0);
-                while (listIterator.hasNext()) {
-                    arrayList3.add(((bp2) listIterator.next()).j(i));
-                }
-                bundle.putParcelableArrayList(str, arrayList3);
+                unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(stringSet));
             }
+            this.f = unmodifiableSet;
+        } catch (ClassCastException e) {
+            zf4.g(e, true);
+            this.f = this.d;
         }
-        dh9 dh9Var = this.k;
-        if (!dh9Var.isEmpty()) {
-            ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>(dh9Var.d);
-            zt5 listIterator2 = dh9Var.listIterator(0);
-            while (listIterator2.hasNext()) {
-                arrayList4.add(((bp2) listIterator2.next()).j(i));
-            }
-            bundle.putParcelableArrayList(q, arrayList4);
-        }
-        aha ahaVar = this.b;
-        ahaVar.getClass();
-        Bundle bundle2 = new Bundle();
-        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        bic n2 = ahaVar.a.n();
-        while (n2.hasNext()) {
-            arrayList5.add(((zga) n2.next()).a());
-        }
-        bundle2.putParcelableArrayList(aha.c, arrayList5);
-        bundle.putBundle(r, bundle2);
-        String str2 = s;
-        qn8 qn8Var = this.c;
-        bundle.putBundle(str2, qn8Var.b());
-        String str3 = t;
-        qn8 qn8Var2 = this.d;
-        bundle.putBundle(str3, qn8Var2.b());
-        bundle.putBundle(u, this.e);
-        bundle.putBundle(v, this.f);
-        bundle.putBundle(w, this.g.e(q2f.a(qn8Var, qn8Var2), false, false).f(i));
-        bundle.putInt(x, 10);
-        MediaSession.Token token = this.j;
-        if (token != null) {
-            bundle.putParcelable(y, token);
-        }
-        return bundle;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

@@ -1,24 +1,46 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ow5 extends c4 {
-    public static final Parcelable.Creator<ow5> CREATOR = new qdf((byte) 8);
-    public String a;
-    public String b;
-    public int c;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
+public final class ow5 implements pw5 {
+    public final InputContentInfo a;
+
+    public ow5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
-        }
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        i7f.s(parcel, r);
+    public final Uri e() {
+        return this.a.getContentUri();
+    }
+
+    @Override
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override
+    public final void h() {
+        this.a.requestPermission();
+    }
+
+    @Override
+    public final Uri i() {
+        return this.a.getLinkUri();
+    }
+
+    @Override
+    public final Object l() {
+        return this.a;
+    }
+
+    @Override
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public ow5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

@@ -1,7 +1,9 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface n0e extends Future {
-    void c(Runnable runnable, Executor executor);
+public abstract class n0e {
+    public static final byte a(char c) {
+        if (c < '~') {
+            return jl1.b[c];
+        }
+        return (byte) 0;
+    }
 }

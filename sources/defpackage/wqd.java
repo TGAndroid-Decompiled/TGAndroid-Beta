@@ -1,14 +1,12 @@
 package defpackage;
-public abstract class wqd {
-    public static final Object a = new Object();
 
-    public static final Object a(owa owaVar, int i) {
-        Object obj;
-        owaVar.getClass();
-        int a2 = ys3.a(owaVar.c, i, owaVar.a);
-        if (a2 >= 0 && (obj = owaVar.b[a2]) != a) {
-            return obj;
-        }
+import java.util.concurrent.Callable;
+public final class wqd implements Callable {
+    public static final wqd a = new Object();
+
+    @Override
+    public final Object call() {
+        s33 s33Var = bn7.e;
         return null;
     }
 }

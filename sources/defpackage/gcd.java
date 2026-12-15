@@ -1,75 +1,48 @@
 package defpackage;
-public abstract class gcd extends gt2 {
-    public final bi0 k;
 
-    public gcd(bi0 bi0Var) {
-        this.k = bi0Var;
-    }
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+public final class gcd extends dtc {
+    public final byte a;
+    public final icd b;
 
-    public void A(j0c j0cVar) {
-        n(new yn6(j0cVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(my6 my6Var) {
-        return this.k.a(my6Var);
+    public gcd(icd icdVar, byte b) {
+        this.a = b;
+        this.b = icdVar;
     }
 
     @Override
-    public j0c h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final my6 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(bbc bbcVar) {
-        this.j = nkc.q(null);
-        B();
-    }
-
-    @Override
-    public void t(my6 my6Var) {
-        this.k.t(my6Var);
-    }
-
-    @Override
-    public final b57 u(Integer num, b57 b57Var) {
-        Void r1 = (Void) num;
-        return z(b57Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, bi0 bi0Var, j0c j0cVar) {
-        Void r1 = (Void) num;
-        A(j0cVar);
-    }
-
-    public b57 z(b57 b57Var) {
-        return b57Var;
+    public final void c() {
+        View view;
+        byte b = this.a;
+        icd icdVar = this.b;
+        switch (b) {
+            case 0:
+                if (icdVar.o && (view = icdVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    icdVar.d.setTranslationY(0.0f);
+                }
+                icdVar.d.setVisibility(8);
+                icdVar.d.setTransitioning(false);
+                icdVar.s = null;
+                vj2 vj2Var = icdVar.k;
+                if (vj2Var != null) {
+                    vj2Var.A(icdVar.j);
+                    icdVar.j = null;
+                    icdVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = icdVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = jrc.a;
+                    zqc.c(actionBarOverlayLayout);
+                    return;
+                }
+                return;
+            default:
+                icdVar.s = null;
+                icdVar.d.requestLayout();
+                return;
+        }
     }
 }

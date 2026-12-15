@@ -1,44 +1,22 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class ig4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final ca7 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+import java.io.FileInputStream;
+public final class ig4 extends rz2 {
+    public Object a;
+    public FileInputStream b;
+    public Object c;
+    public final jg4 d;
+    public int e;
 
-    public ig4(int i, ca7 ca7Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = ca7Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? gf4.s(null, document) : str;
-        a();
+    public ig4(jg4 jg4Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = jg4Var;
     }
 
-    public final void a() {
-        boolean z;
-        boolean z2 = false;
-        String str = this.c;
-        if (str != null) {
-            z = kq1.u(str);
-        } else {
-            z = false;
-        }
-        int i = this.a;
-        if (!z) {
-            gf4.H(i);
-            z = gf4.K(this.b).exists();
-        }
-        this.f = z;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && gf4.H(i).U(str2)) {
-            z2 = true;
-        }
-        this.g = z2;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return jg4.a(this.d, this);
     }
 }

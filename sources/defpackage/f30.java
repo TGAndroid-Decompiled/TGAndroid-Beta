@@ -6,7 +6,7 @@ import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
 public final class f30 extends FrameLayout {
-    public final lf0[] a;
+    public final mf0[] a;
     public boolean b;
     public AnimatorSet c;
     public long d;
@@ -15,15 +15,15 @@ public final class f30 extends FrameLayout {
     public f30(p30 p30Var, Activity activity) {
         super(activity);
         this.e = p30Var;
-        this.a = new lf0[2];
+        this.a = new mf0[2];
         for (int i = 0; i < 2; i++) {
-            this.a[i] = new lf0(activity);
-            this.a[i].getImageReceiver().h1 = new ph(this, i, (byte) 1);
-            this.a[i].setRoundRadius(am.M(4.0f));
+            this.a[i] = new mf0(activity);
+            this.a[i].getImageReceiver().h1 = new qh(this, i, (byte) 1);
+            this.a[i].setRoundRadius(bm.M(4.0f));
             if (i == 1) {
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], b1f.c(-1.0f, -1));
+            addView(this.a[i], x2f.c(-1.0f, -1));
         }
     }
 

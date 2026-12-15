@@ -1,17 +1,9 @@
 package defpackage;
-public final class ose implements fy7 {
-    public static final ose a = new Object();
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import java.io.File;
+public abstract class ose {
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

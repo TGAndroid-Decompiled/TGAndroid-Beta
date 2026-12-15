@@ -1,3 +1,14 @@
 package defpackage;
-public final class h0f extends tcd {
+
+import java.io.Closeable;
+import java.io.IOException;
+public abstract class h0f {
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
+        }
+    }
 }

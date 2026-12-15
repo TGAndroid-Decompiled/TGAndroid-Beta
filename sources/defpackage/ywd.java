@@ -1,22 +1,17 @@
 package defpackage;
-public final class ywd {
-    public static final ywd c;
-    public static final ywd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class ywd implements cz7 {
+    public static final ywd a = new Object();
 
     static {
-        if (qxd.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new ywd(false, null);
-        c = new ywd(true, null);
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
     }
 
-    public ywd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

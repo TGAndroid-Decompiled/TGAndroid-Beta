@@ -1,26 +1,17 @@
 package defpackage;
-public enum z4c extends a5c {
+public enum z4c extends t6c {
     public z4c() {
-        super("EndTagOpen", 8);
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        boolean j = rl1Var.j();
-        v2c v2cVar = a5c.a;
-        if (j) {
-            k2cVar.l(this);
-            k2cVar.h("</");
-            k2cVar.c = v2cVar;
-        } else if (rl1Var.o()) {
-            k2cVar.d(false);
-            k2cVar.c = a5c.r;
-        } else if (rl1Var.m('>')) {
-            k2cVar.m(this);
-            k2cVar.a(v2cVar);
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        int[] c = d4cVar.c(null, false);
+        if (c == null) {
+            d4cVar.f('&');
         } else {
-            k2cVar.m(this);
-            k2cVar.a(a5c.g0);
+            d4cVar.h(new String(c, 0, c.length));
         }
+        d4cVar.c = t6c.a;
     }
 }

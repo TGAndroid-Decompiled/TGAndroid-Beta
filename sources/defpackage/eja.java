@@ -1,16 +1,20 @@
 package defpackage;
+public interface eja {
+    void C(xha xhaVar, String str);
 
-import android.content.Context;
-public final class eja extends e09 {
-    public final mja H;
+    void D(xha xhaVar, String str);
 
-    public eja(mja mjaVar, mja mjaVar2, Context context) {
-        super(mjaVar2, context);
-        this.H = mjaVar;
-    }
+    void f(xha xhaVar, int i);
 
-    @Override
-    public final void f() {
-        this.H.c.h3.O(true);
-    }
+    void j(xha xhaVar);
+
+    void l(xha xhaVar, int i);
+
+    void r(xha xhaVar);
+
+    void u(xha xhaVar, boolean z);
+
+    void w(xha xhaVar, int i);
+
+    void y(xha xhaVar, int i);
 }

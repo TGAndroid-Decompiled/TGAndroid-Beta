@@ -1,23 +1,18 @@
 package defpackage;
-public final class zpa implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public zpa(o5b o5bVar, boolean[] zArr, qkc qkcVar) {
-        this.a = (byte) 21;
-        this.b = zArr;
-        this.c = qkcVar;
+import android.content.Context;
+import org.telegram.ui.Components.ClippingImageView;
+public final class zpa extends ClippingImageView {
+    public final qpa S;
+
+    public zpa(Context context, qpa qpaVar) {
+        super(context);
+        this.S = qpaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zpa.run():void");
-    }
-
-    public zpa(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

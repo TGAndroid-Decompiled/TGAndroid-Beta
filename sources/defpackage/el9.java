@@ -1,42 +1,23 @@
 package defpackage;
+public final class el9 implements kv7 {
+    public final ov7 a;
+    public final int b;
+    public final boolean c;
+    public final qmc d;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class el9 {
-    private volatile AtomicReferenceArray<Object> array;
-
-    public el9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    public el9(ov7 ov7Var, int i, boolean z, qmc qmcVar) {
+        this.a = ov7Var;
+        this.b = i;
+        this.c = z;
+        this.d = qmcVar;
     }
 
-    public final int a() {
-        return this.array.length();
-    }
-
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        this.a.n(this, ov7.I3);
+        em9 f0 = em9.f0(this.b, this.c);
+        if (f0 != null) {
+            this.d.a(f0);
         }
-        return null;
-    }
-
-    public final void c(int i, vz2 vz2Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, vz2Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, vz2Var);
-        this.array = atomicReferenceArray2;
     }
 }

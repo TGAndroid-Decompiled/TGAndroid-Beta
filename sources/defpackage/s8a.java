@@ -1,25 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-public final class s8a extends abb {
-    public final v7a I3;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLRPC;
+public final class s8a implements qmc {
+    public final byte a;
+    public final LinkedHashSet b;
+    public final Runnable c;
 
-    public s8a(v7a v7aVar, Context context, int i, ewb ewbVar) {
-        super(i, ewbVar, context);
-        this.I3 = v7aVar;
+    public s8a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = linkedHashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final boolean I1() {
-        if (!ae6.e(16388) && this.I3.G.a0 != 4) {
-            return false;
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        LinkedHashSet linkedHashSet = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null) {
+                    linkedHashSet.addAll(arrayList);
+                }
+                runnable.run();
+                return;
+            default:
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
+                }
+                runnable.run();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void O1(int i) {
-        super.O1(i);
-        this.I3.d(false);
     }
 }

@@ -20,19 +20,19 @@ public final class lt0 implements DialogInterface.OnCancelListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((pk7) obj).run();
+                ((ml7) obj).run();
                 return;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
                 return;
             case 2:
-                hw1 hw1Var = (hw1) obj;
-                hw1Var.v9 = true;
-                hw1Var.t9 = 0;
-                hw1Var.sc = 0;
-                hw1Var.b5 = 0;
-                hw1Var.Q7();
-                hw1Var.rc(false);
+                gw1 gw1Var = (gw1) obj;
+                gw1Var.v9 = true;
+                gw1Var.t9 = 0;
+                gw1Var.rc = 0;
+                gw1Var.b5 = 0;
+                gw1Var.M7();
+                gw1Var.oc(false);
                 return;
             case 3:
                 ((b32) obj).D0();
@@ -44,37 +44,37 @@ public final class lt0 implements DialogInterface.OnCancelListener {
                 ((v82) obj).d.D0();
                 return;
             case 6:
-                cb2 cb2Var = (cb2) obj;
-                cb2Var.N0 = false;
-                cb2Var.b = null;
-                cb2Var.O0 = false;
+                fb2 fb2Var = (fb2) obj;
+                fb2Var.N0 = false;
+                fb2Var.b = null;
+                fb2Var.O0 = false;
                 return;
             case 7:
-                ((kc2) obj).n = null;
+                ((pc2) obj).n = null;
                 return;
             case 8:
-                er2 er2Var = (er2) obj;
-                ConnectionsManager.getInstance(er2Var.d).cancelRequest(er2Var.r, true);
-                er2Var.q = null;
-                er2Var.r = 0;
+                qr2 qr2Var = (qr2) obj;
+                ConnectionsManager.getInstance(qr2Var.d).cancelRequest(qr2Var.r, true);
+                qr2Var.q = null;
+                qr2Var.r = 0;
                 return;
             case 9:
-                ((i63) obj).J = false;
+                ((w63) obj).J = false;
                 return;
             case 10:
-                ((b95) obj).c("AUTH_CANCELED");
+                ((s95) obj).c("AUTH_CANCELED");
                 return;
             case 11:
-                ((wb6) obj).b();
+                ((sc6) obj).b();
                 return;
             case 12:
                 ((CancellationTokenSource) obj).cancel();
                 return;
             case 13:
-                ((rt6) obj).f = true;
+                ((mu6) obj).f = true;
                 return;
             default:
-                ((xvc) obj).run();
+                ((qxc) obj).run();
                 return;
         }
     }

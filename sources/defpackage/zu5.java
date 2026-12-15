@@ -1,33 +1,25 @@
 package defpackage;
-public final class zu5 extends bu5 {
-    public final ku5 c;
+public final class zu5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public zu5(ku5 ku5Var) {
-        this.c = ku5Var;
+    public zu5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Object get(int i) {
-        ku5 ku5Var = this.c;
-        switch (ku5Var.d) {
-            case 0:
-                cy7 cy7Var = ((jh9) ku5Var.e).e;
-                g5f.j(i, cy7Var.c);
-                return new by7(cy7Var, i);
-            default:
-                cy7 cy7Var2 = ((jh9) ku5Var.e).e;
-                g5f.j(i, cy7Var2.c);
-                return cy7Var2.a[i];
-        }
-    }
-
-    @Override
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override
-    public final int size() {
-        return this.c.size();
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

@@ -1,14 +1,20 @@
 package defpackage;
 
-import java.math.RoundingMode;
+import android.content.Context;
 public abstract class f3f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = nkc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
-        }
-        return -2147483647;
+    public static qs2 a(String str, String str2) {
+        jb0 jb0Var = new jb0(str, str2);
+        ps2 b = qs2.b(jb0.class);
+        b.e = true;
+        b.f = new os2(jb0Var, (byte) 1);
+        return b.b();
+    }
+
+    public static qs2 b(String str, tu3 tu3Var) {
+        ps2 b = qs2.b(jb0.class);
+        b.e = true;
+        b.a(lh3.b(Context.class));
+        b.f = new s64(str, tu3Var, (byte) 17);
+        return b.b();
     }
 }

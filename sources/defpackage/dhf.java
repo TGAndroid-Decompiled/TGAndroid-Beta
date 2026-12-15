@@ -1,36 +1,57 @@
 package defpackage;
-public final class dhf extends isf {
-    private static final dhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(dhf.class, isfVar);
-    }
-
-    @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+public abstract class dhf {
+    public static String a(msd msdVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(msdVar.size());
+        for (int i = 0; i < msdVar.size(); i++) {
+            int j = msdVar.j(i);
+            if (j != 34) {
+                if (j != 39) {
+                    if (j != 92) {
+                        switch (j) {
+                            case 7:
+                                str = "\\a";
+                                break;
+                            case 8:
+                                str = "\\b";
+                                break;
+                            case 9:
+                                str = "\\t";
+                                break;
+                            case 10:
+                                str = "\\n";
+                                break;
+                            case 11:
+                                str = "\\v";
+                                break;
+                            case 12:
+                                str = "\\f";
+                                break;
+                            case 13:
+                                str = "\\r";
+                                break;
+                            default:
+                                if (j < 32 || j > 126) {
+                                    sb.append('\\');
+                                    sb.append((char) (((j >>> 6) & 3) + 48));
+                                    sb.append((char) (((j >>> 3) & 7) + 48));
+                                    j = (j & 7) + 48;
+                                }
+                                sb.append((char) j);
+                                continue;
+                                break;
                         }
-                        return zzb;
+                    } else {
+                        str = "\\\\";
                     }
-                    return new hsf(zzb);
+                } else {
+                    str = "\\'";
                 }
-                return new isf();
+            } else {
+                str = "\\\"";
             }
-            return new fuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", pl2.s, "zzh"});
+            sb.append(str);
         }
-        return (byte) 1;
+        return sb.toString();
     }
 }

@@ -1,21 +1,31 @@
 package defpackage;
+public final class ik9 implements Runnable {
+    public final byte a;
+    public final kk9 b;
 
-import android.content.Context;
-import android.view.View;
-public final class ik9 extends fgc {
-    public static final int b = 0;
-
-    static {
-        fgc.h(new fgc());
+    public ik9(kk9 kk9Var, byte b) {
+        this.a = b;
+        this.b = kk9Var;
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ((jk9) view).set(ggcVar.m);
-    }
-
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new jk9(context, ewbVar);
+    public final void run() {
+        byte b = this.a;
+        kk9 kk9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = kk9Var.a;
+                lk9 lk9Var = kk9Var.w;
+                if (i == 0) {
+                    lk9Var.dismiss();
+                    return;
+                } else {
+                    lk9Var.onBackPressed();
+                    return;
+                }
+            default:
+                bm.H3(kk9Var.n.d);
+                return;
+        }
     }
 }

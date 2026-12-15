@@ -1,17 +1,10 @@
 package defpackage;
-public final class nwd implements fy7 {
-    public static final nwd a = new Object();
+public final class nwd {
+    public final s8e a;
+    public final m84 b;
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public nwd(s8e s8eVar, m84 m84Var) {
+        this.a = s8eVar;
+        this.b = m84Var;
     }
 }

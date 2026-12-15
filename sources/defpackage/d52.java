@@ -19,15 +19,15 @@ public final class d52 extends AnimatorListenerAdapter {
                 ((g52) e52Var.d).V.e();
                 return;
             default:
-                ao4 ao4Var = e52Var.b;
-                ao4Var.setAlpha(1.0f);
-                kf9.w0(ao4Var);
-                ((g52) e52Var.d).Y.K.removeView(ao4Var);
+                oo4 oo4Var = e52Var.b;
+                oo4Var.setAlpha(1.0f);
+                mg9.w0(oo4Var);
+                ((g52) e52Var.d).Y.K.removeView(oo4Var);
                 return;
         }
     }
 
-    public d52(e52 e52Var, kf9 kf9Var) {
+    public d52(e52 e52Var, mg9 mg9Var) {
         this.b = e52Var;
     }
 }

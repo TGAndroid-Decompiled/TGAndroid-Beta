@@ -1,34 +1,83 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class kvd extends vsd {
-    public final rvd c;
+import java.util.ListIterator;
+public final class kvd extends ujc implements ListIterator {
+    public final int b;
+    public int c;
+    public final exd d;
 
-    public kvd(rvd rvdVar) {
-        this.c = rvdVar;
+    public kvd(exd exdVar, int i) {
+        super((byte) 10);
+        int size = exdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = exdVar;
+            return;
+        }
+        tu3.g(agf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object get(int i) {
-        rvd rvdVar = this.c;
-        bef.a(i, rvdVar.e);
-        Object[] objArr = rvdVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean l() {
-        return true;
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int size() {
-        return this.c.e;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        e95.p();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        e95.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

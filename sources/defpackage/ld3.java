@@ -1,138 +1,209 @@
 package defpackage;
 
+import android.content.Context;
 import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
 import java.util.Map;
-public final class ld3 implements oa4 {
-    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    public static final w27 f = new w27(new kc3((byte) 12));
-    public static final w27 h = new w27(new kc3((byte) 13));
-    public dh9 a;
-    public rrf b = new rrf((byte) 17);
-    public boolean c;
-    public boolean d;
+public final class ld3 implements ca3 {
+    public final Context a;
+    public final ArrayList b;
+    public final ca3 c;
+    public te4 d;
+    public iy e;
+    public jy2 f;
+    public ca3 h;
+    public iic n;
+    public v93 r;
+    public wb9 s;
+    public ca3 w;
 
-    public final void a(int i, ArrayList arrayList) {
-        switch (i) {
-            case 0:
-                arrayList.add(new f4());
+    public ld3(Context context, ca3 ca3Var) {
+        this.a = context.getApplicationContext();
+        ca3Var.getClass();
+        this.c = ca3Var;
+        this.b = new ArrayList();
+    }
+
+    public static void c(ca3 ca3Var, ucc uccVar) {
+        if (ca3Var != null) {
+            ca3Var.addTransferListener(uccVar);
+        }
+    }
+
+    public final void a(ca3 ca3Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ca3Var.addTransferListener((ucc) arrayList.get(i));
+                i++;
+            } else {
                 return;
-            case 1:
-                arrayList.add(new h4());
-                return;
-            case 2:
-                arrayList.add(new nb(1));
-                return;
-            case 3:
-                arrayList.add(new jk(1));
-                return;
-            case 4:
-                la4 A = f.A(0);
-                if (A != null) {
-                    arrayList.add(A);
-                    return;
-                } else {
-                    arrayList.add(new ln4());
-                    return;
-                }
-            case 5:
-                arrayList.add(new oq4());
-                return;
-            case 6:
-                arrayList.add(new rr6(this.b, 0));
-                return;
-            case 7:
-                arrayList.add(new dn7(1));
-                return;
-            case 8:
-                rrf rrfVar = this.b;
-                int g = 512 | pu4.g(3);
-                zt5 zt5Var = bu5.b;
-                arrayList.add(new pu4(rrfVar, g, null, dh9.e, null));
-                arrayList.add(new ln7(this.b, 160));
-                return;
-            case 9:
-                arrayList.add(new Object());
-                return;
-            case 10:
-                arrayList.add(new s59());
-                return;
-            case 11:
-                if (this.a == null) {
-                    zt5 zt5Var2 = bu5.b;
-                    this.a = dh9.e;
-                }
-                arrayList.add(new rec(1, 0, this.b, new d1c(0L), new pd(0, this.a, (byte) 6)));
-                return;
-            case 12:
-                ?? obj = new Object();
-                obj.c = (byte) 0;
-                obj.d = -1L;
-                obj.f = -1;
-                obj.g = -1L;
-                arrayList.add(obj);
-                return;
-            case 13:
-            default:
-                return;
-            case 14:
-                arrayList.add(new jl5(this.c ? 1 : 0, (byte) 1));
-                return;
-            case 15:
-                la4 A2 = h.A(new Object[0]);
-                if (A2 != null) {
-                    arrayList.add(A2);
-                    return;
-                }
-                return;
-            case 16:
-                arrayList.add(new ae0(0, this.b));
-                return;
-            case 17:
-                arrayList.add(new in0((byte) 1));
-                return;
-            case 18:
-                arrayList.add(new de0((byte) 1));
-                return;
-            case 19:
-                arrayList.add(new in0((byte) 0));
-                return;
-            case 20:
-                arrayList.add(new jl5(this.d ? 1 : 0, (byte) 0));
-                return;
-            case 21:
-                arrayList.add(new de0((byte) 0));
-                return;
+            }
         }
     }
 
     @Override
-    public final synchronized la4[] g(Uri uri, Map map) {
-        ArrayList arrayList;
-        String str;
-        int[] iArr = e;
-        arrayList = new ArrayList(21);
-        List list = (List) map.get("Content-Type");
-        if (list != null && !list.isEmpty()) {
-            str = (String) list.get(0);
-        } else {
-            str = null;
-        }
-        int a = hue.a(str);
-        if (a != -1) {
-            a(a, arrayList);
-        }
-        int b = hue.b(uri);
-        if (b != -1 && b != a) {
-            a(b, arrayList);
-        }
-        for (int i = 0; i < 21; i++) {
-            int i2 = iArr[i];
-            if (i2 != a && i2 != b) {
-                a(i2, arrayList);
+    public final void addTransferListener(ucc uccVar) {
+        uccVar.getClass();
+        this.c.addTransferListener(uccVar);
+        this.b.add(uccVar);
+        c(this.d, uccVar);
+        c(this.e, uccVar);
+        c(this.f, uccVar);
+        c(this.h, uccVar);
+        c(this.n, uccVar);
+        c(this.r, uccVar);
+        c(this.s, uccVar);
+    }
+
+    @Override
+    public final void close() {
+        ca3 ca3Var = this.w;
+        if (ca3Var != null) {
+            try {
+                ca3Var.close();
+            } finally {
+                this.w = null;
             }
         }
-        return (la4[]) arrayList.toArray(new la4[0]);
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        ca3 ca3Var = this.w;
+        if (ca3Var == null) {
+            return Collections.EMPTY_MAP;
+        }
+        return ca3Var.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        ca3 ca3Var = this.w;
+        if (ca3Var == null) {
+            return null;
+        }
+        return ca3Var.getUri();
+    }
+
+    @Override
+    public final long open(ia3 ia3Var) {
+        boolean z;
+        ca3 ca3Var;
+        if (this.w == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7f.p(z);
+        Uri uri = ia3Var.a;
+        String scheme = uri.getScheme();
+        String str = gmc.a;
+        String scheme2 = uri.getScheme();
+        boolean isEmpty = TextUtils.isEmpty(scheme2);
+        Context context = this.a;
+        if (!isEmpty && !Objects.equals(scheme2, "file")) {
+            if ("asset".equals(scheme)) {
+                if (this.e == null) {
+                    iy iyVar = new iy(context);
+                    this.e = iyVar;
+                    a(iyVar);
+                }
+                ca3Var = this.e;
+                this.w = ca3Var;
+            } else if ("content".equals(scheme)) {
+                if (this.f == null) {
+                    jy2 jy2Var = new jy2(context);
+                    this.f = jy2Var;
+                    a(jy2Var);
+                }
+                ca3Var = this.f;
+                this.w = ca3Var;
+            } else {
+                boolean equals = "rtmp".equals(scheme);
+                ca3 ca3Var2 = this.c;
+                if (equals) {
+                    ca3Var = this.h;
+                    if (ca3Var == null) {
+                        try {
+                            ca3 ca3Var3 = (ca3) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+                            this.h = ca3Var3;
+                            a(ca3Var3);
+                        } catch (ClassNotFoundException unused) {
+                            zpd.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        } catch (Exception e) {
+                            gfc.h("Error instantiating RTMP extension", e);
+                            return 0L;
+                        }
+                        ca3 ca3Var4 = this.h;
+                        if (ca3Var4 == null) {
+                            this.h = ca3Var2;
+                        } else {
+                            ca3Var2 = ca3Var4;
+                        }
+                        ca3Var = ca3Var2;
+                    }
+                    this.w = ca3Var;
+                } else if ("udp".equals(scheme)) {
+                    if (this.n == null) {
+                        iic iicVar = new iic();
+                        this.n = iicVar;
+                        a(iicVar);
+                    }
+                    ca3Var = this.n;
+                    this.w = ca3Var;
+                } else if ("data".equals(scheme)) {
+                    if (this.r == null) {
+                        ?? ah0Var = new ah0(false);
+                        this.r = ah0Var;
+                        a(ah0Var);
+                    }
+                    ca3Var = this.r;
+                    this.w = ca3Var;
+                } else if (!"rawresource".equals(scheme) && !"android.resource".equals(scheme)) {
+                    this.w = ca3Var2;
+                    ca3Var = ca3Var2;
+                } else {
+                    if (this.s == null) {
+                        wb9 wb9Var = new wb9(context);
+                        this.s = wb9Var;
+                        a(wb9Var);
+                    }
+                    ca3Var = this.s;
+                    this.w = ca3Var;
+                }
+            }
+        } else {
+            String path = uri.getPath();
+            if (path != null && path.startsWith("/android_asset/")) {
+                if (this.e == null) {
+                    iy iyVar2 = new iy(context);
+                    this.e = iyVar2;
+                    a(iyVar2);
+                }
+                ca3Var = this.e;
+                this.w = ca3Var;
+            } else {
+                if (this.d == null) {
+                    ?? ah0Var2 = new ah0(false);
+                    this.d = ah0Var2;
+                    a(ah0Var2);
+                }
+                ca3Var = this.d;
+                this.w = ca3Var;
+            }
+        }
+        return ca3Var.open(ia3Var);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        ca3 ca3Var = this.w;
+        ca3Var.getClass();
+        return ca3Var.read(bArr, i, i2);
     }
 }

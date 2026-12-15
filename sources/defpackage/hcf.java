@@ -1,31 +1,10 @@
 package defpackage;
+public final class hcf {
+    public final qcf a;
+    public final pud b;
 
-import android.content.Context;
-public final class hcf implements dbf {
-    public final z76 a;
-    public final u9f b;
-
-    public hcf(Context context, u9f u9fVar) {
-        this.b = u9fVar;
-        z61 z61Var = z61.e;
-        pdc.b(context);
-        mdc c = pdc.a().c(z61Var);
-        if (z61.d.contains(new x54("json"))) {
-            new z76(new xbf(c, (byte) 0));
-        }
-        this.a = new z76(new xbf(c, (byte) 1));
-    }
-
-    @Override
-    public final void a(ny nyVar) {
-        xa0 xa0Var;
-        this.b.getClass();
-        ndc ndcVar = (ndc) this.a.get();
-        if (nyVar.b) {
-            xa0Var = xa0.a(nyVar.k());
-        } else {
-            xa0Var = new xa0(null, nyVar.k(), ju8.b, null);
-        }
-        ndcVar.a(xa0Var, new xpb((byte) 27));
+    public hcf(bza bzaVar) {
+        this.a = (qcf) bzaVar.b;
+        this.b = (pud) bzaVar.c;
     }
 }

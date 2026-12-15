@@ -1,100 +1,95 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
-public abstract class p2f {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        int i;
-        if (!z) {
-            i = 2130968755;
-        } else {
-            i = 2130968615;
-        }
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, i));
-        if (g(contextThemeWrapper, 2130968876) != 0) {
-            return new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper));
-        }
-        return contextThemeWrapper;
+import java.io.IOException;
+public abstract class p2f implements Cloneable {
+    public final t2f a;
+    public t2f b;
+    public boolean c = false;
+
+    public p2f(t2f t2fVar) {
+        this.a = t2fVar;
+        this.b = (t2f) t2fVar.d(4);
     }
 
-    public static int b(Context context) {
-        if (vo2.g(-1, f(context, 2130968731)) >= 3.0d) {
-            return -1;
-        }
-        return -570425344;
+    public static void b(t2f t2fVar, t2f t2fVar2) {
+        lbf lbfVar = lbf.c;
+        lbfVar.getClass();
+        lbfVar.a(t2fVar.getClass()).d(t2fVar, t2fVar2);
     }
 
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(16842803, typedValue, true)) {
-            return typedValue.getFloat();
+    public final void a(t2f t2fVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        return 0.5f;
+        b(this.b, t2fVar);
     }
 
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = b0e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(2131099765));
+    public final void c(byte[] bArr, int i, xze xzeVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        obtainStyledAttributes.recycle();
-        return a;
+        try {
+            lbf lbfVar = lbf.c;
+            t2f t2fVar = this.b;
+            lbfVar.getClass();
+            dcf a = lbfVar.a(t2fVar.getClass());
+            t2f t2fVar2 = this.b;
+            ?? obj = new Object();
+            xzeVar.getClass();
+            a.c(t2fVar2, bArr, 0, i, obj);
+        } catch (l4f e) {
+            throw e;
+        } catch (IOException e2) {
+            gfc.h("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw l4f.a();
+        }
     }
 
-    public static int e(Context context) {
-        if (h(context)) {
-            if (b(context) == -570425344) {
-                return 2131755314;
+    public final Object clone() {
+        p2f p2fVar = (p2f) this.a.d(5);
+        p2fVar.a(e());
+        return p2fVar;
+    }
+
+    public final void d() {
+        t2f t2fVar = (t2f) this.b.d(4);
+        b(t2fVar, this.b);
+        this.b = t2fVar;
+    }
+
+    public final t2f e() {
+        boolean z = this.c;
+        t2f t2fVar = this.b;
+        if (z) {
+            return t2fVar;
+        }
+        lbf lbfVar = lbf.c;
+        lbfVar.getClass();
+        lbfVar.a(t2fVar.getClass()).b(t2fVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final t2f f() {
+        t2f e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                lbf lbfVar = lbf.c;
+                lbfVar.getClass();
+                z = lbfVar.a(e.getClass()).a(e);
+                e.d(2);
             }
-            return 2131755315;
-        } else if (b(context) == -570425344) {
-            return 2131755316;
-        } else {
-            return 2131755313;
         }
-    }
-
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        if (typedValue.resourceId != 0) {
-            return context.getResources().getColor(typedValue.resourceId);
+        if (z) {
+            return e;
         }
-        return typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
-        }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(2130968817, typedValue, true) && typedValue.data != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        int i;
-        if (!progressBar.isIndeterminate()) {
-            return;
-        }
-        if (h(context)) {
-            i = 2131099757;
-        } else {
-            i = 2131099756;
-        }
-        progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(i), PorterDuff.Mode.SRC_IN);
+        throw new RuntimeException("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

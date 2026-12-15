@@ -1,1620 +1,1181 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraCharacteristics;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CameraManager;
-import android.hardware.camera2.CaptureRequest;
-import android.hardware.camera2.params.StreamConfigurationMap;
-import android.os.Build;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.SystemClock;
-import android.util.Range;
-import android.util.Size;
-import android.view.Display;
-import android.view.Surface;
-import j$.util.Objects;
-import java.io.IOException;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.concurrent.CountDownLatch;
-public final class cv9 {
-    public CameraCaptureSession A;
-    public long A0;
-    public CaptureRequest.Builder B;
-    public long B0;
-    public CaptureRequest.Builder C;
-    public long C0;
-    public pv9 D;
-    public int D0;
-    public volatile pw9 E;
-    public long E0;
-    public pw9 F;
-    public long F0;
-    public pw9 G;
-    public long G0;
-    public qw9 H;
-    public long H0;
-    public rw9 I;
-    public long I0;
-    public Range J;
-    public long J0;
-    public jq K;
-    public long K0;
-    public long L;
-    public long L0;
-    public volatile float M;
-    public long M0;
-    public long N0;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.CheckBoxBase;
+public final class cv9 extends FrameLayout implements oxb, xvb {
+    public zu9 E;
+    public boolean F;
+    public boolean G;
+    public wp9 H;
+    public String I;
+    public int J;
+    public wj9 K;
+    public Drawable L;
+    public wf4 M;
+    public final RectF N;
     public boolean O;
-    public double O0;
-    public boolean P;
-    public long P0;
-    public int Q;
-    public long Q0;
+    public int P;
+    public tl Q;
     public int R;
-    public long R0;
     public int S;
-    public long S0;
-    public int T;
-    public long T0;
-    public volatile boolean U;
-    public long U0;
-    public boolean V;
-    public long V0;
+    public boolean T;
+    public Drawable U;
+    public int V;
     public boolean W;
-    public long W0;
-    public volatile boolean X;
-    public long X0;
-    public volatile boolean Y;
-    public long Y0;
-    public volatile boolean Z;
-    public long Z0;
-    public final Context a;
-    public boolean a0;
-    public long a1;
-    public final CameraManager b;
-    public boolean b0;
-    public long b1;
-    public final fw5 c;
-    public boolean c0;
-    public long c1;
-    public final uw9 d;
-    public volatile boolean d0;
-    public double d1;
-    public final short e;
-    public boolean e0;
-    public long e1;
-    public final int f;
-    public boolean f0;
-    public long f1;
-    public final qw9 g;
-    public boolean g0;
-    public long g1;
-    public final rw9 h;
-    public byte h0;
-    public long h1;
-    public final boolean i;
-    public av9 i0;
-    public long i1;
-    public final gv9 j;
-    public av9 j0;
-    public long j1;
-    public final uj9 k;
-    public boolean k0;
-    public long k1;
-    public boolean l0;
-    public final yl1 l1;
-    public HandlerThread m;
-    public boolean m0;
-    public final su9 m1;
-    public Handler n;
-    public boolean n0;
-    public final su9 n1;
-    public String o;
-    public boolean o0;
-    public final su9 o1;
-    public CameraCharacteristics p;
-    public boolean p0;
-    public final ix5 p1;
-    public volatile Size q;
-    public CameraDevice q0;
-    public final wu9 q1;
-    public volatile int r;
-    public av9 r0;
-    public final wu9 r1;
-    public Surface s;
-    public pw9 s0;
-    public final xu9 s1;
-    public Surface t;
-    public final xu9 t1;
-    public Surface u;
-    public final yu9 u1;
-    public lv9 v;
-    public volatile boolean v0;
-    public fv9 w;
-    public bv9 w0;
-    public fv9 x;
-    public bv9 x0;
-    public CameraDevice y;
-    public int y0;
-    public CameraCaptureSession z;
-    public HandlerThread z0;
-    public final Rect l = new Rect();
-    public float N = 1.0f;
-    public final ArrayList t0 = new ArrayList();
-    public final ArrayList u0 = new ArrayList();
-    public int v1 = 1;
+    public final rxb a;
+    public final Paint a0;
+    public final LinearLayout b;
+    public final View c;
+    public final w8 d;
+    public final lz8 e;
+    public final vo9 f;
+    public final vo9 h;
+    public boolean n;
+    public final ArrayList r;
+    public LinearLayout s;
+    public TextView w;
+    public ImageView x;
+    public wl0 y;
 
-    public cv9(Context context, fw5 fw5Var, uw9 uw9Var, int i, qw9 qw9Var, rw9 rw9Var, boolean z, gv9 gv9Var, uj9 uj9Var) {
-        yl1 yl1Var = new yl1(this, (byte) 10);
-        this.l1 = yl1Var;
-        this.m1 = new su9(this, (byte) 7);
-        this.n1 = new su9(this, (byte) 8);
-        this.o1 = new su9(this, (byte) 9);
-        this.p1 = new ix5(this, (byte) 2);
-        this.q1 = new wu9(this, (byte) 0);
-        this.r1 = new wu9(this, (byte) 1);
-        this.s1 = new xu9(this, (byte) 0);
-        this.t1 = new xu9(this, (byte) 1);
-        this.u1 = new yu9(this);
-        this.a = context.getApplicationContext();
-        this.b = (CameraManager) context.getSystemService("camera");
-        this.c = fw5Var;
-        this.d = uw9Var;
-        this.e = uw9Var.a;
-        this.f = i;
-        this.g = qw9Var;
-        this.h = rw9Var;
-        this.i = z;
-        this.j = gv9Var;
-        this.k = uj9Var;
-        fw5Var.addOnLayoutChangeListener(yl1Var);
-    }
+    public cv9(Context context, rxb rxbVar) {
+        super(context);
+        this.r = new ArrayList();
+        this.N = new RectF();
+        this.R = -1;
+        this.S = -1;
+        this.a0 = new Paint(1);
+        this.a = rxbVar;
+        setPadding(bm.M(16.0f), bm.M(5.0f), bm.M(16.0f), bm.M(4.66f));
+        setClipToPadding(false);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        View view = new View(context);
+        this.c = view;
+        linearLayout.addView(view, new LinearLayout.LayoutParams(0, -2));
+        w8 w8Var = new w8(this, context);
+        this.d = w8Var;
+        w8Var.setGravity(8388627);
+        w8Var.setPaddingRelative(bm.M(6.0f), 0, 0, 0);
+        w8Var.setSingleLine(true);
+        w8Var.setIncludeFontPadding(false);
+        w8Var.setTextSize(1, 16.0f);
+        linearLayout.addView(w8Var, x2f.o(18, -2));
+        lz8 lz8Var = new lz8(context, rxbVar);
+        this.e = lz8Var;
+        lz8Var.setVisibility(8);
+        lz8Var.setOnClickListener(new uu9(this, (byte) 0));
+        linearLayout.addView(lz8Var, x2f.o(18, -2));
+        vo9 vo9Var = new vo9(context, rxbVar);
+        this.f = vo9Var;
+        vo9Var.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        vo9Var.setListener(new xu9(this));
+        vo9Var.setDelegate(new tw3(this) {
+            public final cv9 b;
 
-    public static Range B(Range[] rangeArr, int i) {
-        Range range = null;
-        if (rangeArr == null) {
-            return null;
-        }
-        boolean equalsIgnoreCase = "samsung".equalsIgnoreCase(Build.MANUFACTURER);
-        int i2 = i / 2;
-        Range range2 = null;
-        Range range3 = null;
-        for (Range range4 : rangeArr) {
-            if (range4.contains((Range) Integer.valueOf(i))) {
-                if (((Integer) range4.getUpper()).intValue() == i && ((Integer) range4.getLower()).intValue() >= i2 && (range3 == null || ((Integer) range4.getLower()).intValue() < ((Integer) range3.getLower()).intValue())) {
-                    range3 = range4;
-                }
-                if (i <= 30 && ((Integer) range4.getUpper()).intValue() == i && ((Integer) range4.getLower()).intValue() < i2 && (range2 == null || ((Integer) range4.getLower()).intValue() > ((Integer) range2.getLower()).intValue())) {
-                    range2 = range4;
-                }
-                if (range == null || ((Integer) range4.getLower()).intValue() > ((Integer) range.getLower()).intValue() || (((Integer) range4.getLower()).equals(range.getLower()) && ((Integer) range4.getUpper()).intValue() < ((Integer) range.getUpper()).intValue())) {
-                    range = range4;
-                }
+            {
+                this.b = this;
             }
-        }
-        if (equalsIgnoreCase && range != null) {
-            return range;
-        }
-        if (range3 != null) {
-            return range3;
-        }
-        if (range2 != null) {
-            return range2;
-        }
-        return range;
-    }
 
-    public static boolean D(CameraCharacteristics cameraCharacteristics) {
-        Integer num;
-        if (cameraCharacteristics == null || (num = (Integer) cameraCharacteristics.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE)) == null || num.intValue() != 1) {
-            return false;
-        }
-        return true;
-    }
-
-    public static float S(CameraCharacteristics cameraCharacteristics) {
-        Rect rect = (Rect) cameraCharacteristics.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE);
-        if (rect != null && rect.width() > 0 && rect.height() > 0) {
-            return Math.max(rect.width(), rect.height()) / Math.min(rect.width(), rect.height());
-        }
-        return 1.3333334f;
-    }
-
-    public static float V(double d, long j, long j2) {
-        if (j2 == 0) {
-            return 0.0f;
-        }
-        double d2 = j2;
-        double d3 = j / d2;
-        return (float) (Math.sqrt(Math.max(0.0d, (d / d2) - (d3 * d3))) / 1000000.0d);
-    }
-
-    public static long c(Size size) {
-        return size.getWidth() * size.getHeight();
-    }
-
-    public static float d(long j, long j2) {
-        if (j2 == 0) {
-            return 0.0f;
-        }
-        return (((float) j) / ((float) j2)) / 1000000.0f;
-    }
-
-    public static String e(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            return "UNKNOWN";
-                        }
-                        return "CAMERA_SERVICE";
-                    }
-                    return "CAMERA_DEVICE";
-                }
-                return "CAMERA_DISABLED";
-            }
-            return "MAX_CAMERAS_IN_USE";
-        }
-        return "CAMERA_IN_USE";
-    }
-
-    public static jq h(Size[] sizeArr, float f, uw9 uw9Var, qw9 qw9Var) {
-        short s;
-        jq i;
-        qw9 qw9Var2;
-        jq i2;
-        qw9 qw9Var3 = qw9.c;
-        if (qw9Var == qw9Var3) {
-            s = uw9Var.a;
-        } else {
-            s = 720;
-            uw9 uw9Var2 = uw9.P480;
-            qw9 qw9Var4 = qw9.a;
-            if (uw9Var == uw9Var2) {
-                if (qw9Var == qw9Var4) {
-                    s = 960;
-                }
-            } else if (qw9Var != qw9Var4) {
-                s = 540;
-            }
-        }
-        jq i3 = i(sizeArr, f, s, qw9Var);
-        if (i3 != null) {
-            return i3;
-        }
-        if (uw9Var == uw9.P360 && qw9Var == (qw9Var2 = qw9.b) && (i2 = i(sizeArr, f, 480, qw9Var2)) != null) {
-            return i2;
-        }
-        short s2 = uw9Var.a;
-        if (qw9Var != qw9Var3 && (i = i(sizeArr, f, s2, qw9Var3)) != null) {
-            return i;
-        }
-        short s3 = uw9Var.a;
-        Size size = null;
-        for (Size size2 : sizeArr) {
-            if (Math.min(size2.getWidth(), size2.getHeight()) <= 1088 && Math.max(size2.getWidth(), size2.getHeight()) <= 1920 && Math.min(size2.getWidth(), size2.getHeight()) >= s3 && (size == null || c(size2) < c(size))) {
-                size = size2;
-            }
-        }
-        if (size == null) {
-            for (Size size3 : sizeArr) {
-                if (Math.min(size3.getWidth(), size3.getHeight()) <= 1088 && Math.max(size3.getWidth(), size3.getHeight()) <= 1920 && (size == null || Math.min(size3.getWidth(), size3.getHeight()) > Math.min(size.getWidth(), size.getHeight()) || (Math.min(size3.getWidth(), size3.getHeight()) == Math.min(size.getWidth(), size.getHeight()) && c(size3) < c(size)))) {
-                    size = size3;
-                }
-            }
-            if (size == null) {
-                xpb.d("Camera has no output at or below the bandwidth cap");
-                return null;
-            }
-        }
-        return new jq(size, qw9Var3, Math.min(Math.min(size.getWidth(), size.getHeight()), 1088), (byte) 13);
-    }
-
-    public static jq i(Size[] sizeArr, float f, int i, qw9 qw9Var) {
-        int i2;
-        jq jqVar = null;
-        float f2 = 0.0f;
-        for (Size size : sizeArr) {
-            int y = xz6.y(i, 15, 100, i);
-            int min = Math.min(1920, i << 1);
-            int min2 = Math.min(size.getWidth(), size.getHeight());
-            int max = Math.max(size.getWidth(), size.getHeight());
-            if (min2 >= i && min2 <= y && max <= min) {
-                float min3 = (Math.min(1.0f, f / (Math.max(size.getWidth(), size.getHeight()) / Math.min(size.getWidth(), size.getHeight()))) * i) / Math.min(size.getWidth(), size.getHeight());
-                if (jqVar == null || min3 > f2 || (i2 == 0 && c(size) < c((Size) jqVar.c))) {
-                    jqVar = new jq(size, qw9Var, i, (byte) 13);
-                    f2 = min3;
-                }
-            }
-        }
-        return jqVar;
-    }
-
-    public static boolean p(int[] iArr, int i) {
-        if (iArr != null) {
-            for (int i2 : iArr) {
-                if (i2 == i) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static long y(long j) {
-        if (j == 0) {
-            return -1L;
-        }
-        return (SystemClock.elapsedRealtimeNanos() - j) / 1000000;
-    }
-
-    public final void A(String str, Exception exc) {
-        Range[] rangeArr;
-        String str2;
-        boolean z;
-        fv9 fv9Var = this.w;
-        if (fv9Var != null) {
-            synchronized (fv9Var) {
-                z = fv9Var.E;
-            }
-            if (z) {
-                N(new IllegalStateException("Unable to apply 30 fps fallback after recording started: ".concat(str), exc));
-                return;
-            }
-        }
-        if (this.c0) {
-            if (exc == null) {
-                exc = new IllegalStateException("30 fps fallback session failed");
-            }
-            N(exc);
-            return;
-        }
-        this.c0 = true;
-        this.g0 = true;
-        l();
-        jq jqVar = this.K;
-        if (jqVar == null) {
-            N(new IllegalStateException("Regular camera fallback is unavailable", exc));
-            return;
-        }
-        this.I = rw9.FPS_30;
-        CameraCharacteristics cameraCharacteristics = this.p;
-        if (cameraCharacteristics == null) {
-            rangeArr = null;
-        } else {
-            rangeArr = (Range[]) cameraCharacteristics.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
-        }
-        this.J = B(rangeArr, 30);
-        this.q = (Size) jqVar.c;
-        this.r = jqVar.b;
-        this.H = (qw9) jqVar.d;
-        this.i0 = null;
-        this.j0 = null;
-        w("frame-rate fallback changed stream configuration", exc, 1);
-        lv9 lv9Var = this.v;
-        if (lv9Var != null) {
-            lv9Var.l();
-            this.v = null;
-        }
-        fv9 fv9Var2 = this.w;
-        if (fv9Var2 != null) {
-            fv9Var2.u();
-            this.w = null;
-        }
-        this.t = null;
-        try {
-            t();
-            O();
-            gv9 gv9Var = this.j;
-            StringBuilder l = j10.l("60 fps fallback: reason=", str);
-            if (exc == null) {
-                str2 = "";
-            } else {
-                str2 = ", error=" + exc;
-            }
-            l.append(str2);
-            l.append(", recording=");
-            l.append(this.q);
-            l.append(", crop=");
-            l.append(this.r);
-            l.append(", fpsRange=");
-            l.append(this.J);
-            gv9Var.b(l.toString());
-            Handler handler = this.n;
-            if (this.U && handler != null) {
-                handler.post(new su9(this, (byte) 2));
-            }
-        } catch (Exception e) {
-            N(e);
-        }
-    }
-
-    public final void C(CameraDevice cameraDevice, String str, IllegalStateException illegalStateException) {
-        String str2;
-        boolean z;
-        int i = 1;
-        if (cameraDevice == this.y) {
-            l();
-            this.y = null;
-            m(cameraDevice, 1);
-            if (illegalStateException == null) {
-                illegalStateException = new IllegalStateException("Active camera ".concat(str));
-            }
-            M(illegalStateException);
-            return;
-        }
-        if (cameraDevice == this.q0) {
-            this.q0 = null;
-        }
-        if (!this.m0) {
-            m(cameraDevice, 1);
-            return;
-        }
-        gv9 gv9Var = this.j;
-        StringBuilder l = j10.l("camera dual-active fallback: reason=standby device ", str);
-        if (illegalStateException == null) {
-            str2 = "";
-        } else {
-            str2 = ", error=" + illegalStateException;
-        }
-        l.append(str2);
-        gv9Var.b(l.toString());
-        boolean z2 = false;
-        this.m0 = false;
-        this.k0 = false;
-        this.l0 = true;
-        this.r0 = null;
-        n();
-        if (this.U && this.y != null && this.z == null && !this.V) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.V && this.s0 != null) {
-            z2 = true;
-        }
-        if (z) {
-            i = 3;
-        } else if (z2) {
-            i = 4;
-        }
-        m(cameraDevice, i);
-    }
-
-    public final boolean E(String str, String str2) {
-        if (Build.VERSION.SDK_INT < 30) {
-            return false;
-        }
-        for (Set<String> set : this.b.getConcurrentCameraIds()) {
-            if (set.contains(str) && set.contains(str2)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean F() {
-        CameraCharacteristics cameraCharacteristics;
-        if (this.F == pw9.b && (cameraCharacteristics = this.p) != null && Boolean.TRUE.equals(cameraCharacteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE))) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void G(CameraDevice cameraDevice) {
-        String str;
-        this.t0.remove(cameraDevice);
-        this.u0.remove(cameraDevice);
-        if (cameraDevice == this.y) {
-            this.y = null;
-        }
-        if (cameraDevice == this.q0) {
-            this.q0 = null;
-        }
-        gv9 gv9Var = this.j;
-        StringBuilder sb = new StringBuilder("camera device closed: id=");
-        sb.append(cameraDevice.getId());
-        sb.append(", owned=");
-        sb.append(this.t0.size());
-        sb.append(", closing=");
-        sb.append(this.u0.size());
-        sb.append(", afterClose=");
-        int i = this.v1;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            str = "null";
-                        } else {
-                            str = "APPLY_REQUEST";
-                        }
-                    } else {
-                        str = "CONTINUE_SWITCH";
-                    }
-                } else {
-                    str = "RETRY_SESSION";
-                }
-            } else {
-                str = "REOPEN";
-            }
-        } else {
-            str = "NONE";
-        }
-        sb.append(str);
-        sb.append(", closeElapsedMs=");
-        sb.append(y(this.B0));
-        gv9Var.b(sb.toString());
-        if (this.u0.isEmpty()) {
-            int i2 = this.v1;
-            this.v1 = 1;
-            if (this.U && !this.Y && i2 != 1) {
-                int F = zr8.F(i2);
-                if (F != 1) {
-                    if (F != 2) {
-                        if (F != 3) {
-                            if (F == 4) {
-                                a();
+            @Override
+            public final void e() {
+                byte b = r2;
+                cv9 cv9Var = this.b;
+                switch (b) {
+                    case 0:
+                        if (!cv9Var.T && cv9Var.y != null) {
+                            cv9Var.K();
+                            cv9.b(cv9Var.y.b, cv9Var.f.getText());
+                            zu9 zu9Var = cv9Var.E;
+                            if (zu9Var != null) {
+                                ((qq9) zu9Var).a.d4();
                                 return;
                             }
                             return;
                         }
-                        this.j.b("continuing pending switch after DUAL_ACTIVE fallback");
-                        q();
                         return;
-                    } else if (this.y != null && this.z == null) {
-                        this.j.b("retrying capture session after standby camera closed");
-                        r();
+                    default:
+                        if (cv9Var.y != null) {
+                            cv9Var.v();
+                            zu9 zu9Var2 = cv9Var.E;
+                            if (zu9Var2 != null) {
+                                ((qq9) zu9Var2).a.d4();
+                                return;
+                            }
+                            return;
+                        }
                         return;
+                }
+            }
+        });
+        vo9Var.setOnFocusChangeListener(new cu0(this, (byte) 17));
+        linearLayout.addView(vo9Var, x2f.l(1.0f, 0, -2));
+        addView(linearLayout, x2f.e(-1, -2, 51));
+        vo9 vo9Var2 = new vo9(context, rxbVar);
+        this.h = vo9Var2;
+        vo9Var2.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(1.0f));
+        vo9Var2.setAllowNewlines(false);
+        vo9Var2.setInputType(147457);
+        vo9Var2.setListener(new yu9(this));
+        vo9Var2.setDelegate(new tw3(this) {
+            public final cv9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void e() {
+                byte b = r2;
+                cv9 cv9Var = this.b;
+                switch (b) {
+                    case 0:
+                        if (!cv9Var.T && cv9Var.y != null) {
+                            cv9Var.K();
+                            cv9.b(cv9Var.y.b, cv9Var.f.getText());
+                            zu9 zu9Var = cv9Var.E;
+                            if (zu9Var != null) {
+                                ((qq9) zu9Var).a.d4();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    default:
+                        if (cv9Var.y != null) {
+                            cv9Var.v();
+                            zu9 zu9Var2 = cv9Var.E;
+                            if (zu9Var2 != null) {
+                                ((qq9) zu9Var2).a.d4();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        vo9Var2.setVisibility(8);
+        addView(vo9Var2, x2f.e(-1, -2, 51));
+        I();
+    }
+
+    public static String E(String str) {
+        if (str != null && !str.isEmpty()) {
+            if (str.charAt(0) == '/') {
+                for (int i = 0; i < str.length(); i++) {
+                    char charAt = str.charAt(i);
+                    if (charAt == ' ' || charAt == '\n' || charAt == '\t') {
+                        return null;
+                    }
+                }
+                return str;
+            }
+        }
+        return null;
+    }
+
+    public static void b(TL_iv.PageBlock pageBlock, CharSequence charSequence) {
+        pageBlock.text = ev9.f(charSequence);
+    }
+
+    public static void c(TL_iv.PageBlock pageBlock, String str) {
+        TL_iv.textPlain textplain = new TL_iv.textPlain();
+        textplain.text = str;
+        pageBlock.text = textplain;
+    }
+
+    public static void g(TL_iv.PageBlock pageBlock) {
+        if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+            TL_iv.pageBlockBlockquote pageblockblockquote = (TL_iv.pageBlockBlockquote) pageBlock;
+            if (pageblockblockquote.caption == null) {
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+            }
+        } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+            TL_iv.pageBlockPullquote pageblockpullquote = (TL_iv.pageBlockPullquote) pageBlock;
+            if (pageblockpullquote.caption == null) {
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+            }
+        }
+    }
+
+    private String getHint() {
+        int i;
+        wl0 wl0Var = this.y;
+        if (wl0Var != null) {
+            TL_iv.PageBlock pageBlock = wl0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockHeading1) {
+                if (wl0Var.p) {
+                    i = 2131753999;
+                } else {
+                    i = 2131754015;
+                }
+                return fi6.M0(i, null);
+            } else if (pageBlock instanceof TL_iv.pageBlockHeading2) {
+                return fi6.M0(2131754014, null);
+            } else {
+                if (pageBlock instanceof TL_iv.pageBlockHeading3) {
+                    return fi6.M0(2131754013, null);
+                }
+                if (pageBlock instanceof TL_iv.pageBlockHeading4) {
+                    return fi6.M0(2131754012, null);
+                }
+                if (pageBlock instanceof TL_iv.pageBlockHeading5) {
+                    return fi6.M0(2131754011, null);
+                }
+                if (pageBlock instanceof TL_iv.pageBlockHeading6) {
+                    return fi6.M0(2131754010, null);
+                }
+                if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
+                    return fi6.M0(2131754004, null);
+                }
+                if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                    return fi6.M0(2131754001, null);
+                }
+                if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                    return fi6.M0(2131754001, null);
+                }
+                if (wl0Var.q) {
+                    return fi6.M0(2131754000, null);
+                }
+            }
+        }
+        return null;
+    }
+
+    public static TL_iv.RichText h(TL_iv.PageBlock pageBlock) {
+        if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+            return ((TL_iv.pageBlockBlockquote) pageBlock).caption;
+        }
+        if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+            return ((TL_iv.pageBlockPullquote) pageBlock).caption;
+        }
+        return null;
+    }
+
+    public static boolean k(vo9 vo9Var, int i, int i2, int i3, int i4) {
+        if (vo9Var.length() != 0 || i3 < i || i3 > vo9Var.getWidth() + i || i4 < i2 || i4 > vo9Var.getHeight() + i2) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean n(TL_iv.PageBlock pageBlock) {
+        if (!(pageBlock instanceof TL_iv.pageBlockBlockquote) && !(pageBlock instanceof TL_iv.pageBlockPullquote)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int p(String str) {
+        if (str == null) {
+            return 0;
+        }
+        String lowerCase = str.trim().toLowerCase();
+        if (!lowerCase.equals("/img") && !lowerCase.equals("/pic") && !lowerCase.equals("/image") && !lowerCase.equals("/picture") && !lowerCase.equals("/photo")) {
+            if (!lowerCase.equals("/vid") && !lowerCase.equals("/video")) {
+                if (!lowerCase.equals("/audio") && !lowerCase.equals("/music")) {
+                    if (!lowerCase.equals("/map") && !lowerCase.equals("/location") && !lowerCase.equals("/loc")) {
+                        if (!lowerCase.equals("/latex") && !lowerCase.equals("/equation") && !lowerCase.equals("/math")) {
+                            if (!lowerCase.equals("/toggle") && !lowerCase.equals("/details")) {
+                                if (!lowerCase.equals("/button")) {
+                                    return 0;
+                                }
+                                return 7;
+                            }
+                            return 6;
+                        }
+                        return 3;
+                    }
+                    return 2;
+                }
+                return 1;
+            }
+            return 5;
+        }
+        return 4;
+    }
+
+    public static bv9 q(wl0 wl0Var, String str) {
+        int i;
+        int i2;
+        char charAt;
+        char charAt2;
+        if (str != null && wl0Var != null) {
+            String trim = str.trim();
+            int i3 = 2;
+            if (trim.length() == 3 && (((charAt2 = trim.charAt(0)) == '-' || charAt2 == '*' || charAt2 == '_') && trim.charAt(1) == charAt2 && trim.charAt(2) == charAt2)) {
+                return new bv9(new TL_iv.pageBlockDivider(), 0, 0);
+            }
+            String lowerCase = trim.toLowerCase();
+            if (lowerCase.length() == 3 && lowerCase.charAt(0) == '/' && lowerCase.charAt(1) == 'h' && (charAt = lowerCase.charAt(2)) >= '1' && charAt <= '6') {
+                return new bv9(u(charAt - '0'), wl0Var.c, wl0Var.d);
+            }
+            if (!lowerCase.equals("/code") && !lowerCase.equals("/pre") && !lowerCase.equals("/preformatted")) {
+                if (lowerCase.equals("/footer")) {
+                    return new bv9(new TL_iv.pageBlockFooter(), 0, 0);
+                }
+                if (!lowerCase.equals("/quote") && !lowerCase.equals("/blockquote")) {
+                    if (lowerCase.equals("/pullquote")) {
+                        TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                        pageblockpullquote.caption = new TL_iv.textEmpty();
+                        return new bv9(pageblockpullquote, 0, 0);
+                    } else if (lowerCase.equals("/table") || lowerCase.startsWith("/table ")) {
+                        if (lowerCase.length() > 7) {
+                            String trim2 = lowerCase.substring(7).trim();
+                            int indexOf = trim2.indexOf(120);
+                            if (indexOf < 0) {
+                                indexOf = trim2.indexOf(88);
+                            }
+                            if (indexOf > 0) {
+                                try {
+                                    i2 = Math.max(1, Math.min(20, Integer.parseInt(trim2.substring(0, indexOf).trim())));
+                                    try {
+                                        i3 = Math.max(1, Math.min(20, Integer.parseInt(trim2.substring(indexOf + 1).trim())));
+                                    } catch (NumberFormatException unused) {
+                                    }
+                                } catch (NumberFormatException unused2) {
+                                    i2 = 2;
+                                }
+                                i = i3;
+                                i3 = i2;
+                                return new bv9(t(i3, i), 0, 0);
+                            }
+                        }
+                        i = 2;
+                        return new bv9(t(i3, i), 0, 0);
                     } else {
+                        return null;
+                    }
+                }
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                return new bv9(pageblockblockquote, 0, 0);
+            }
+            return new bv9(new TL_iv.pageBlockPreformatted(), 0, 0);
+        }
+        return null;
+    }
+
+    public static bv9 r(wl0 wl0Var, String str) {
+        int length;
+        boolean z;
+        char charAt;
+        if (wl0Var != null && str != null && (length = str.length()) >= 2) {
+            int i = length - 1;
+            if (str.charAt(i) == ' ') {
+                TL_iv.PageBlock pageBlock = wl0Var.b;
+                boolean z2 = pageBlock instanceof TL_iv.pageBlockParagraph;
+                if (!(pageBlock instanceof TL_iv.pageBlockHeading1) && !(pageBlock instanceof TL_iv.pageBlockHeading2) && !(pageBlock instanceof TL_iv.pageBlockHeading3) && !(pageBlock instanceof TL_iv.pageBlockHeading4) && !(pageBlock instanceof TL_iv.pageBlockHeading5) && !(pageBlock instanceof TL_iv.pageBlockHeading6)) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (str.charAt(0) == '#' && (z2 || z)) {
+                    int i2 = 0;
+                    for (int i3 = 0; i3 < i; i3++) {
+                        if (str.charAt(i3) == '#') {
+                            i2++;
+                        } else {
+                            return null;
+                        }
+                    }
+                    if (i2 >= 1 && i2 <= 6) {
+                        return new bv9(u(i2), wl0Var.c, wl0Var.d);
+                    }
+                    return null;
+                } else if (z2) {
+                    if (wl0Var.c == 0 && length == 2) {
+                        char charAt2 = str.charAt(0);
+                        if (charAt2 != '-' && charAt2 != '*' && charAt2 != '+') {
+                            if (charAt2 == '|') {
+                                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                                pageblockblockquote.caption = new TL_iv.textEmpty();
+                                return new bv9(pageblockblockquote, 0, 0);
+                            }
+                        } else {
+                            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+                            c(pageblockparagraph, "");
+                            return new bv9(pageblockparagraph, 1, 0);
+                        }
+                    }
+                    if (wl0Var.c == 0 && length == 3 && str.charAt(0) == '[' && str.charAt(1) == ']') {
+                        return s(false);
+                    }
+                    if (wl0Var.c == 0 && length == 4 && str.charAt(0) == '[' && str.charAt(2) == ']') {
+                        char charAt3 = str.charAt(1);
+                        if (charAt3 == ' ') {
+                            return s(false);
+                        }
+                        if (charAt3 == 'x' || charAt3 == 'X') {
+                            return s(true);
+                        }
+                    }
+                    if (wl0Var.c == 0 && length == 3 && Character.isDigit(str.charAt(0)) && ((charAt = str.charAt(1)) == '.' || charAt == ')')) {
+                        TL_iv.pageBlockParagraph pageblockparagraph2 = new TL_iv.pageBlockParagraph();
+                        c(pageblockparagraph2, "");
+                        return new bv9(pageblockparagraph2, 1, 1);
+                    } else if (wl0Var.c == 0 && length == 4) {
+                        char charAt4 = str.charAt(0);
+                        if ((charAt4 == '-' || charAt4 == '*' || charAt4 == '_') && str.charAt(1) == charAt4 && str.charAt(2) == charAt4) {
+                            return new bv9(new TL_iv.pageBlockDivider(), 0, 0);
+                        }
+                        if (charAt4 == '`' && str.charAt(1) == '`' && str.charAt(2) == '`') {
+                            return new bv9(new TL_iv.pageBlockPreformatted(), 0, 0);
+                        }
+                        return null;
+                    } else {
+                        return null;
+                    }
+                } else {
+                    return null;
+                }
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static bv9 s(boolean z) {
+        TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+        c(pageblockparagraph, "");
+        return new bv9(pageblockparagraph, 1, 0, true, z);
+    }
+
+    public static TL_iv.pageBlockTable t(int i, int i2) {
+        TL_iv.pageBlockTable pageblocktable = new TL_iv.pageBlockTable();
+        pageblocktable.bordered = true;
+        pageblocktable.striped = false;
+        pageblocktable.title = new TL_iv.textEmpty();
+        pageblocktable.rows = new ArrayList<>();
+        for (int i3 = 0; i3 < i; i3++) {
+            TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
+            pagetablerow.cells = new ArrayList<>();
+            for (int i4 = 0; i4 < i2; i4++) {
+                pagetablerow.cells.add(wsb.f());
+            }
+            pageblocktable.rows.add(pagetablerow);
+        }
+        return pageblocktable;
+    }
+
+    public static TL_iv.PageBlock u(int i) {
+        switch (i) {
+            case 1:
+                return new TL_iv.pageBlockHeading1();
+            case 2:
+                return new TL_iv.pageBlockHeading2();
+            case 3:
+                return new TL_iv.pageBlockHeading3();
+            case 4:
+                return new TL_iv.pageBlockHeading4();
+            case 5:
+                return new TL_iv.pageBlockHeading5();
+            case 6:
+                return new TL_iv.pageBlockHeading6();
+            default:
+                return null;
+        }
+    }
+
+    public static boolean x(vo9 vo9Var, int i, int i2, int i3, int i4) {
+        int lineForVertical;
+        Layout layout = vo9Var.getLayout();
+        if (layout != null && vo9Var.length() != 0) {
+            int paddingLeft = i3 - (vo9Var.getPaddingLeft() + i);
+            int paddingTop = i4 - (vo9Var.getPaddingTop() + i2);
+            if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
+                int M = bm.M(24.0f);
+                int max = Math.max(0, (vo9Var.getWidth() - vo9Var.getPaddingLeft()) - vo9Var.getPaddingRight());
+                float f = M;
+                float max2 = Math.max(0.0f, layout.getLineLeft(lineForVertical) - f);
+                float min = Math.min(max, layout.getLineRight(lineForVertical) + f);
+                float f2 = paddingLeft;
+                if (f2 >= max2 && f2 <= min) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static String y(TL_iv.PageBlock pageBlock) {
+        if (pageBlock == null) {
+            return null;
+        }
+        return ev9.l(pageBlock.text);
+    }
+
+    public static SpannableStringBuilder z(TL_iv.PageBlock pageBlock) {
+        if (pageBlock == null) {
+            return null;
+        }
+        return ev9.r(pageBlock.text, pageBlock, true);
+    }
+
+    public final void A() {
+        this.f.P();
+    }
+
+    public final void B() {
+        Runnable runnable = this.H;
+        if (runnable != null) {
+            removeCallbacks(runnable);
+            this.H = null;
+        }
+        wl0 wl0Var = this.y;
+        if (wl0Var != null) {
+            TL_iv.PageBlock pageBlock = wl0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
+                wp9 wp9Var = new wp9(this, (byte) 1);
+                this.H = wp9Var;
+                postDelayed(wp9Var, 100L);
+                return;
+            }
+        }
+        this.J++;
+        Editable text = this.f.getText();
+        if (text != null) {
+            for (qm2 qm2Var : (qm2[]) text.getSpans(0, text.length(), qm2.class)) {
+                text.removeSpan(qm2Var);
+            }
+        }
+        this.I = null;
+    }
+
+    public final void C(co9 co9Var) {
+        if (this.E != null && this.y != null && co9Var != null) {
+            List<String> list = co9Var.c;
+            if (!list.isEmpty()) {
+                for (String str : list) {
+                    int p = p(str);
+                    if (p != 0) {
+                        ((qq9) this.E).c(this.y, p);
+                        return;
+                    }
+                    bv9 q = q(this.y, str);
+                    if (q == null) {
+                        q = r(this.y, go4.o(str, " "));
+                        continue;
+                    }
+                    if (q != null) {
+                        ((qq9) this.E).d(this.y, q.a, q.b, q.c, q.d, q.e);
                         return;
                     }
                 }
-                this.V = false;
-                H();
             }
+        }
+    }
+
+    public final void D(Editable editable) {
+        bn[] bnVarArr;
+        wl0 wl0Var = this.y;
+        if (wl0Var != null && gr9.F3(wl0Var.b) && zs8.B(editable)) {
+            vo9 vo9Var = this.f;
+            Paint.FontMetricsInt fontMetricsInt = vo9Var.getPaint().getFontMetricsInt();
+            int max = Math.max(1, Math.round((vo9Var.getTextSize() * 0.85f) / 1.2f));
+            for (ly3 ly3Var : (ly3[]) editable.getSpans(0, editable.length(), ly3.class)) {
+                ly3Var.b = 0.85f;
+            }
+            for (bn bnVar : (bn[]) editable.getSpans(0, editable.length(), bn.class)) {
+                bnVar.replaceFontMetrics(fontMetricsInt);
+                bnVar.setSize(max);
+            }
+        }
+    }
+
+    public final void F() {
+        zu9 zu9Var;
+        int i;
+        int i2;
+        wl0 wl0Var = this.y;
+        if (wl0Var != null && wl0Var.c > 0 && (zu9Var = this.E) != null) {
+            int b = ((qq9) zu9Var).b(wl0Var);
+            int a = ((qq9) this.E).a(this.y);
+            wl0 wl0Var2 = this.y;
+            if (wl0Var2.n) {
+                if (wl0Var2.l <= 0) {
+                    b = 0;
+                } else {
+                    b = bm.M(((i2 - 1) << 4) + 10);
+                }
+            }
+            wl0 wl0Var3 = this.y;
+            if (wl0Var3.o) {
+                if (wl0Var3.m <= 0) {
+                    a = 0;
+                } else {
+                    a = bm.M(((i - 1) << 4) + 10);
+                }
+            }
+            if (b != getPaddingTop() || a != getPaddingBottom()) {
+                setPadding(getPaddingLeft(), b, getPaddingRight(), a);
+            }
+        }
+    }
+
+    public final void G() {
+        wl0 wl0Var = this.y;
+        vo9 vo9Var = this.f;
+        vo9 vo9Var2 = this.h;
+        if (wl0Var != null && n(wl0Var.b) && (vo9Var.length() > 0 || vo9Var2.length() > 0)) {
+            if (vo9Var2.getVisibility() != 0) {
+                vo9Var2.setVisibility(0);
+                requestLayout();
+            }
+        } else if (vo9Var2.getVisibility() != 8) {
+            if (vo9Var2.isFocused()) {
+                vo9Var.requestFocus();
+            }
+            vo9Var2.setVisibility(8);
+            requestLayout();
         }
     }
 
     public final void H() {
-        if (this.U && this.w0 == null && this.y == null) {
-            if (sd.b(this.a, "android.permission.CAMERA") != 0) {
-                N(new SecurityException("Camera permission is not granted"));
-            } else if (sd.b(this.a, "android.permission.RECORD_AUDIO") != 0) {
-                N(new SecurityException("Audio recording permission is not granted"));
+        int i;
+        Layout layout;
+        int lineStart;
+        vo9 vo9Var = this.f;
+        if (vo9Var.getText() != null) {
+            Editable text = vo9Var.getText();
+            int i2 = -1;
+            if (m() && ((TL_iv.pageBlockBlockquote) this.y.b).collapsed && (layout = vo9Var.getLayout()) != null && layout.getLineCount() > 3 && (lineStart = layout.getLineStart(3)) < (i = text.length())) {
+                i2 = lineStart;
             } else {
-                try {
-                    this.C0 = SystemClock.elapsedRealtimeNanos();
-                    R(this.E);
-                    long y = y(this.C0);
-                    if (this.y == null && this.w == null) {
-                        K();
-                    }
-                    SurfaceTexture surfaceTexture = this.c.getSurfaceTexture();
-                    if (surfaceTexture != null) {
-                        fw5 fw5Var = this.c;
-                        int max = Math.max(1, Math.min(720, Math.min(fw5Var.getWidth(), fw5Var.getHeight())));
-                        surfaceTexture.setDefaultBufferSize(max, max);
-                        if (this.s == null) {
-                            this.s = new Surface(surfaceTexture);
-                        }
-                        if (this.w == null) {
-                            u();
-                        } else {
-                            lv9 lv9Var = this.v;
-                            if (lv9Var != null) {
-                                lv9Var.n(this.q, this.r, D(this.p));
-                                Surface surface = null;
-                                if (!this.m0 && this.p0) {
-                                    this.p0 = false;
-                                    lv9 lv9Var2 = this.v;
-                                    Handler handler = lv9Var2.u;
-                                    if (lv9Var2.r0 && handler != null) {
-                                        handler.post(new jx6((Object) lv9Var2, false, (Object) null, (byte) 20));
-                                    }
-                                }
-                                lv9 lv9Var3 = this.v;
-                                Surface surface2 = lv9Var3.w;
-                                if (surface2 != null) {
-                                    this.t = surface2;
-                                    if (this.m0 && (!lv9Var3.f || (surface = lv9Var3.y) == null)) {
-                                        throw new IllegalStateException("Secondary GL camera surface is unavailable");
-                                    }
-                                    this.u = surface;
-                                } else {
-                                    throw new IllegalStateException("GL processor is not started");
-                                }
-                            }
-                        }
-                        J();
-                        this.F0 = SystemClock.elapsedRealtimeNanos();
-                        gv9 gv9Var = this.j;
-                        gv9Var.b("camera open requested: id=" + this.o + ", recording=" + this.q + ", crop=" + this.r + ", selectionElapsedMs=" + y + ", dualActive=" + this.m0);
-                        I(this.o, false);
-                    }
-                } catch (Exception e) {
-                    N(e);
+                i = -1;
+            }
+            if (i2 == this.R && i == this.S) {
+                return;
+            }
+            this.T = true;
+            try {
+                tl tlVar = this.Q;
+                if (tlVar != null) {
+                    text.removeSpan(tlVar);
                 }
+                if (i2 >= 0) {
+                    tl tlVar2 = this.Q;
+                    if (tlVar2 == null) {
+                        tlVar2 = new tl(this, (byte) 2);
+                        this.Q = tlVar2;
+                    }
+                    text.setSpan(tlVar2, i2, i, 33);
+                }
+                this.T = false;
+                this.R = i2;
+                this.S = i;
+            } catch (Throwable th) {
+                this.T = false;
+                throw th;
             }
         }
     }
 
-    public final void I(String str, boolean z) {
-        wu9 wu9Var;
-        if (z) {
-            wu9Var = this.r1;
-        } else {
-            wu9Var = this.q1;
+    public final void I() {
+        this.f.updateColors();
+        vo9 vo9Var = this.h;
+        if (vo9Var != null) {
+            vo9Var.updateColors();
         }
-        bv9 bv9Var = new bv9(this, wu9Var, z);
-        if (z) {
-            this.x0 = bv9Var;
-        } else {
-            this.w0 = bv9Var;
-        }
-        try {
-            this.b.openCamera(str, bv9Var, this.n);
-        } catch (CameraAccessException | RuntimeException e) {
-            bv9Var.c();
-            if (z) {
-                if (this.x0 == bv9Var) {
-                    this.x0 = null;
-                }
-            } else if (this.w0 == bv9Var) {
-                this.w0 = null;
+        int i = vxb.A6;
+        rxb rxbVar = this.a;
+        this.d.setTextColor(vxb.u0(i, rxbVar));
+        if (this.L != null) {
+            int u0 = vxb.u0(vxb.xi, rxbVar);
+            Drawable drawable = this.L;
+            if (drawable != this.U || u0 != this.V) {
+                this.U = drawable;
+                this.V = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }
-            throw e;
+        }
+        wj9 wj9Var = this.K;
+        if (wj9Var != null) {
+            s8f.a(wj9Var, rxbVar);
         }
     }
 
-    public final void J() {
-        pw9 pw9Var;
-        av9 av9Var;
-        if (this.m0 && !this.l0 && this.x0 == null && this.q0 == null) {
-            pw9 pw9Var2 = this.G;
-            pw9 pw9Var3 = pw9.a;
-            if (pw9Var2 == pw9Var3) {
-                pw9Var = pw9.b;
-            } else {
-                pw9Var = pw9Var3;
+    public final void J(TL_iv.PageBlock pageBlock, boolean z) {
+        float f;
+        boolean z2 = pageBlock instanceof TL_iv.pageBlockPreformatted;
+        LinearLayout linearLayout = this.s;
+        if (!z2) {
+            if (linearLayout != null) {
+                linearLayout.setVisibility(8);
+                return;
             }
-            if (pw9Var == pw9Var3) {
-                av9Var = this.i0;
-            } else {
-                av9Var = this.j0;
-            }
-            if (av9Var != null) {
-                try {
-                    String str = av9Var.a;
-                    this.r0 = av9Var;
-                    this.A0 = SystemClock.elapsedRealtimeNanos();
-                    gv9 gv9Var = this.j;
-                    gv9Var.b("warm camera open requested: id=" + str + ", facing=" + av9Var.b);
-                    I(str, true);
-                } catch (Exception e) {
-                    w("standby open request failed", e, 1);
+            return;
+        }
+        if (linearLayout != null && z) {
+            bm.E2(linearLayout);
+            this.s = null;
+        }
+        if (this.s == null) {
+            LinearLayout linearLayout2 = new LinearLayout(getContext());
+            this.s = linearLayout2;
+            linearLayout2.setOrientation(0);
+            LinearLayout linearLayout3 = this.s;
+            int i = vxb.c6;
+            xyb.R(linearLayout3, vxb.V(vxb.u0(i, this.a), bm.M(3.0f), bm.M(3.0f)), null, xyb.M(i), this.a);
+            this.s.setPadding(bm.M(6.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+            addView(this.s, x2f.d(-2, -2.0f, 53, 0.0f, -15.0f, -5.0f, 0.0f));
+            TextView textView = new TextView(getContext());
+            this.w = textView;
+            textView.setTextSize(1, 12.0f);
+            this.w.setGravity(17);
+            this.s.addView(this.w, x2f.t(-2, -2, 16, 0, 0, 0, 0));
+            ImageView imageView = new ImageView(getContext());
+            this.x = imageView;
+            imageView.setImageResource(2131230876);
+            this.s.addView(this.x, x2f.s(16, 16, 16, 0.0f, 0.66f, 0.0f, 0.0f));
+            qv8 qv8Var = xm2.a;
+            synchronized (qv8Var.a) {
+                if (!qv8Var.f) {
+                    qv8Var.b.execute(new lv8(qv8Var, (byte) 1));
                 }
             }
+            this.s.setOnClickListener(new uu9(this, (byte) 1));
+            this.s.setOnLongClickListener(new Object());
         }
+        String str = ((TL_iv.pageBlockPreformatted) pageBlock).language;
+        int i2 = vxb.A6;
+        int u0 = vxb.u0(i2, this.a);
+        float f2 = 0.75f;
+        if (TextUtils.isEmpty(str)) {
+            f = 0.5f;
+        } else {
+            f = 0.75f;
+        }
+        vxb.p1(f, u0);
+        if (TextUtils.isEmpty(str)) {
+            f2 = 0.5f;
+        }
+        tyb K = xyb.K(f2, i2);
+        ImageView imageView2 = this.x;
+        rxb rxbVar = this.a;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        int i3 = K.a;
+        float f3 = K.d;
+        int P = xyb.P(i3, -1, 2, f3, rxbVar);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
+        imageView2.setColorFilter(porterDuffColorFilter);
+        xyb.N(imageView2, 5, i3, -1, 2, f3, rxbVar, P, porterDuffColorFilter).h = mode;
+        xyb.Y(this.w, K, this.a);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        TextView textView2 = this.w;
+        if (isEmpty) {
+            textView2.setText(fi6.M0(2131754002, null));
+        } else {
+            textView2.setText(ua7.b(str));
+        }
+        this.s.setVisibility(0);
     }
 
     public final void K() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv9.K():void");
-    }
-
-    public final void L() {
-        this.v0 = true;
-        this.U = false;
-        this.c.setSurfaceTextureListener(null);
-        this.c.removeOnLayoutChangeListener(this.l1);
-        Handler handler = this.n;
-        HandlerThread handlerThread = this.m;
-        this.n = null;
-        this.m = null;
-        if (handler != null && handlerThread != null) {
-            handler.post(new yi9(this, handlerThread, (byte) 24));
-        }
-    }
-
-    public final void M(IllegalStateException illegalStateException) {
-        boolean z;
-        fv9 fv9Var = this.w;
-        if (fv9Var != null) {
-            synchronized (fv9Var) {
-                z = fv9Var.E;
-            }
-            if (z) {
-                this.j.a("camera lost while recording", illegalStateException);
-                uj9 uj9Var = this.k;
-                ((ww9) uj9Var.b).i.post(new lw9(uj9Var, illegalStateException, (byte) 1));
-                return;
+        Typeface typeface;
+        wl0 wl0Var = this.y;
+        boolean z = false;
+        if (wl0Var != null && wl0Var.d > 0) {
+            vo9 vo9Var = this.f;
+            if (vo9Var.length() > 0 && (vo9Var.c(0, 1) & 1) != 0) {
+                z = true;
             }
         }
-        N(illegalStateException);
-    }
-
-    public final void N(Exception exc) {
-        this.j.a("camera error", exc);
-        uj9 uj9Var = this.k;
-        ((ww9) uj9Var.b).i.post(new lw9(uj9Var, exc, (byte) 0));
-    }
-
-    public final void O() {
-        this.X0 = 0L;
-        this.Y0 = 0L;
-        this.Z0 = 0L;
-        this.a1 = 0L;
-        this.b1 = 0L;
-        this.c1 = 0L;
-        this.d1 = 0.0d;
-        this.e1 = 0L;
-        this.f1 = 0L;
-        this.g1 = 0L;
-        this.h1 = 0L;
-        this.i1 = 0L;
-        this.j1 = 0L;
-        this.k1 = 0L;
-    }
-
-    public final void P() {
-        this.I0 = 0L;
-        this.J0 = 0L;
-        this.K0 = 0L;
-        this.L0 = 0L;
-        this.M0 = 0L;
-        this.N0 = 0L;
-        this.O0 = 0.0d;
-        this.P0 = 0L;
-        this.Q0 = 0L;
-        this.R0 = 0L;
-        this.S0 = 0L;
-        this.T0 = 0L;
-        this.U0 = 0L;
-        this.V0 = 0L;
-        this.W0 = 0L;
-    }
-
-    public final op9 Q(String str, CameraCharacteristics cameraCharacteristics, StreamConfigurationMap streamConfigurationMap, Size[] sizeArr, jq jqVar) {
-        String str2;
-        Range[] rangeArr = (Range[]) cameraCharacteristics.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
-        gv9 gv9Var = this.j;
-        rw9 rw9Var = this.h;
-        rw9 rw9Var2 = rw9.FPS_30;
-        if (rw9Var != rw9Var2 && !this.g0) {
-            byte b = rw9Var.a;
-            Range B = B(rangeArr, b);
-            if (B != null) {
-                ArrayList arrayList = new ArrayList(sizeArr.length);
-                int length = sizeArr.length;
-                int i = 0;
-                while (i < length) {
-                    Size size = sizeArr[i];
-                    int i2 = i;
-                    long outputMinFrameDuration = streamConfigurationMap.getOutputMinFrameDuration(SurfaceTexture.class, size);
-                    if (outputMinFrameDuration <= 0 || outputMinFrameDuration <= 1000000000 / b) {
-                        arrayList.add(size);
-                    }
-                    i = i2 + 1;
-                }
-                Size[] sizeArr2 = (Size[]) arrayList.toArray(new Size[0]);
-                try {
-                    jq h = h(sizeArr2, S(cameraCharacteristics), this.d, this.g);
-                    gv9Var.b("fps selection: id=" + str + ", requested=" + ((int) b) + ", mode=REGULAR, range=" + B + ", compatibleSizes=" + Arrays.toString(sizeArr2));
-                    return new op9(rw9.FPS_60, B, h, false, (byte) 1);
-                } catch (RuntimeException unused) {
-                    gv9Var.b("fps selection: id=" + str + ", regular " + ((int) b) + " fps rejected: no compatible output pair, compatibleSizes=" + Arrays.toString(sizeArr2));
-                }
-            } else {
-                gv9Var.b("fps selection: id=" + str + ", regular " + ((int) b) + " fps rejected: advertisedRanges=" + Arrays.toString(rangeArr));
-            }
-            Range B2 = B(rangeArr, 30);
-            gv9Var.b("fps selection: id=" + str + ", requested=" + ((int) b) + ", fallback=30, range=" + B2);
-            return new op9(rw9Var2, B2, jqVar, false, (byte) 1);
-        }
-        Range B3 = B(rangeArr, 30);
-        StringBuilder p = zr8.p("fps selection: id=", str, ", requested=");
-        p.append((int) rw9Var.a);
-        p.append(", mode=REGULAR, range=");
-        p.append(B3);
-        if (this.g0) {
-            str2 = ", reason=session-wide fallback";
+        if (z) {
+            typeface = bm.o();
         } else {
-            str2 = "";
+            typeface = null;
         }
-        p.append(str2);
-        gv9Var.b(p.toString());
-        return new op9(rw9Var2, B3, jqVar, false, (byte) 1);
-    }
-
-    public final void R(defpackage.pw9 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv9.R(pw9):void");
-    }
-
-    public final void T(boolean z) {
-        Handler handler = this.n;
-        if (this.U && handler != null) {
-            handler.post(new cb8((byte) 7, this, z));
+        this.d.setTypeface(typeface);
+        wl0 wl0Var2 = this.y;
+        if (wl0Var2 != null && wl0Var2.d > 0) {
+            a(wl0Var2);
         }
     }
 
-    public final boolean U(float f) {
-        this.M = Math.max(0.0f, Math.min(1.0f, f));
-        Handler handler = this.n;
-        if (this.U && handler != null) {
-            handler.removeCallbacks(this.o1);
-            handler.post(this.o1);
-            return true;
-        }
-        return false;
-    }
-
-    public final void W() {
-        fv9 fv9Var;
-        boolean z;
-        if (this.U && this.z != null && (fv9Var = this.w) != null) {
-            synchronized (fv9Var) {
-                z = fv9Var.E;
-            }
-            if (!z) {
-                try {
-                    fv9 fv9Var2 = this.w;
-                    this.x = fv9Var2;
-                    Handler handler = this.n;
-                    if (handler != null) {
-                        handler.removeCallbacks(this.m1);
-                        handler.postDelayed(this.m1, 3000L);
-                    }
-                    fv9Var2.t(new vu9(this, fv9Var2, (byte) 0), new vu9(this, fv9Var2, (byte) 1));
-                    gv9 gv9Var = this.j;
-                    gv9Var.b("first camera frame received; audio startup requested: segmentElapsedMs=" + y(this.E0));
-                } catch (RuntimeException e) {
-                    f();
-                    N(e);
-                }
-            }
-        }
-    }
-
-    public final void X(pv9 pv9Var, long j, pw9 pw9Var) {
-        if (this.v0) {
-            this.j.b("camera segment start ignored: controller released");
+    public final void a(wl0 wl0Var) {
+        int i;
+        int e;
+        int i2;
+        wl0 wl0Var2;
+        int i3;
+        String k;
+        int i4 = wl0Var.c;
+        lz8 lz8Var = this.e;
+        w8 w8Var = this.d;
+        View view = this.c;
+        if (i4 <= 0) {
+            view.setVisibility(8);
+            w8Var.setVisibility(8);
+            lz8Var.setVisibility(8);
             return;
         }
-        if (this.m == null) {
-            HandlerThread handlerThread = new HandlerThread("RoundVideoCamera2");
-            this.m = handlerThread;
-            handlerThread.start();
-            this.n = new Handler(this.m.getLooper());
-        }
-        this.D = pv9Var;
-        this.L = j;
-        this.E = pw9Var;
-        this.U = true;
-        this.Y = false;
-        this.c0 = false;
-        this.d0 = false;
-        this.e0 = false;
-        this.x = null;
-        this.Z = true;
-        this.E0 = SystemClock.elapsedRealtimeNanos();
-        P();
-        O();
-        gv9 gv9Var = this.j;
-        gv9Var.b("camera segment start: facing=" + pw9Var + ", timelineOffsetUs=" + j + ", textureAvailable=" + this.c.isAvailable());
-        this.c.setSurfaceTextureListener(this.p1);
-        Handler handler = this.n;
-        if (this.U && handler != null && this.c.isAvailable()) {
-            handler.post(new su9(this, (byte) 1));
-        }
-    }
-
-    public final boolean Y() {
-        Handler handler = this.n;
-        if (!this.U || this.Y || handler == null) {
-            return false;
-        }
-        this.Y = true;
-        this.Z = false;
-        this.j.b("camera segment stop requested");
-        handler.post(new su9(this, (byte) 0));
-        return true;
-    }
-
-    public final boolean Z(pw9 pw9Var) {
-        int i;
-        cv9 cv9Var;
-        StreamConfigurationMap streamConfigurationMap;
-        Size[] outputSizes;
-        if (pw9Var == pw9.a) {
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        layoutParams.width = bm.M(24.0f) * (i4 - 1);
+        view.setLayoutParams(layoutParams);
+        if (i4 > 1) {
             i = 0;
         } else {
-            i = 1;
+            i = 8;
         }
-        CameraManager cameraManager = this.b;
-        String[] cameraIdList = cameraManager.getCameraIdList();
-        int length = cameraIdList.length;
-        int i2 = 0;
-        while (i2 < length) {
-            String str = cameraIdList[i2];
-            CameraCharacteristics cameraCharacteristics = cameraManager.getCameraCharacteristics(str);
-            Integer num = (Integer) cameraCharacteristics.get(CameraCharacteristics.LENS_FACING);
-            if (num != null && num.intValue() == i && (streamConfigurationMap = (StreamConfigurationMap) cameraCharacteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)) != null && (outputSizes = streamConfigurationMap.getOutputSizes(SurfaceTexture.class)) != null && outputSizes.length != 0) {
-                try {
-                    cv9Var = this;
-                    try {
-                    } catch (RuntimeException unused) {
-                        continue;
-                    }
-                } catch (RuntimeException unused2) {
-                }
-                if (((rw9) cv9Var.Q(str, cameraCharacteristics, streamConfigurationMap, outputSizes, h(outputSizes, S(cameraCharacteristics), this.d, this.g)).b) == rw9.FPS_60) {
-                    return true;
-                }
-                i2++;
-                this = cv9Var;
-            }
-            cv9Var = this;
-            i2++;
-            this = cv9Var;
-        }
-        return false;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv9.a():void");
-    }
-
-    public final void a0(pw9 pw9Var) {
-        if (this.U && !this.V && pw9Var != this.F) {
-            this.V = true;
-            this.W = true;
-            this.O = false;
-            this.P = false;
-            this.M = 0.0f;
-            uj9 uj9Var = this.k;
-            ((ww9) uj9Var.b).i.post(new yi9(uj9Var, pw9Var, (byte) 28));
-            this.H0 = SystemClock.elapsedRealtimeNanos();
-            gv9 gv9Var = this.j;
-            gv9Var.b("camera device switch started: from=" + this.F + ", to=" + pw9Var);
-            if (!b0(pw9Var)) {
-                if (this.m0) {
-                    this.s0 = pw9Var;
-                    this.j.b("camera switch path: waiting for DUAL_ACTIVE standby session");
-                    return;
-                }
-                lv9 lv9Var = this.v;
-                if (lv9Var != null) {
-                    pw9 pw9Var2 = this.F;
-                    Handler handler = lv9Var.u;
-                    if (lv9Var.r0 && handler != null) {
-                        handler.post(new ex8(lv9Var, pw9Var2, pw9Var, handler, (byte) 12));
-                    }
-                }
-                q();
-            }
-        }
-    }
-
-    public final void b(av9 av9Var) {
-        this.o = av9Var.a;
-        this.G = av9Var.b;
-        this.p = av9Var.c;
-        this.q = av9Var.d;
-        this.r = av9Var.e;
-        this.H = av9Var.f;
-        this.I = av9Var.g;
-        this.J = av9Var.h;
-        this.K = av9Var.i;
-        this.N = av9Var.j;
-        this.c0 = false;
-        O();
-    }
-
-    public final boolean b0(pw9 pw9Var) {
-        CameraDevice cameraDevice;
-        CameraDevice cameraDevice2;
-        CameraCaptureSession cameraCaptureSession;
-        CameraCaptureSession cameraCaptureSession2;
-        av9 av9Var;
-        av9 av9Var2;
-        cv9 cv9Var;
-        Exception exc;
-        CaptureRequest.Builder v;
-        if (!this.m0 || !this.n0 || !this.o0 || (cameraDevice = this.y) == null || (cameraDevice2 = this.q0) == null || (cameraCaptureSession = this.z) == null || (cameraCaptureSession2 = this.A) == null || (av9Var = this.r0) == null || av9Var.b != pw9Var || this.v == null) {
-            return false;
-        }
-        this.y = cameraDevice2;
-        this.q0 = cameraDevice;
-        this.z = cameraCaptureSession2;
-        this.A = cameraCaptureSession;
-        CaptureRequest.Builder builder = this.B;
-        this.B = this.C;
-        this.C = builder;
-        Surface surface = this.t;
-        this.t = this.u;
-        this.u = surface;
-        if (this.F == pw9.a) {
-            av9Var2 = this.i0;
-        } else {
-            av9Var2 = this.j0;
-        }
-        this.r0 = av9Var2;
-        b(av9Var);
-        this.F = pw9Var;
-        try {
-            try {
-                v = v(this.y, this.t, av9Var, true, false);
-            } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
-                e = e;
-                cv9Var = this;
-            }
-        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e2) {
-            e = e2;
-            cv9Var = this;
-        }
-        try {
-            this.B = v;
-            this.z.setRepeatingRequest(v.build(), this.u1, this.n);
-            av9 av9Var3 = this.r0;
-            if (av9Var3 != null) {
-                try {
-                    CaptureRequest.Builder v2 = v(this.q0, this.u, av9Var3, false, false);
-                    this.C = v2;
-                    this.A.setRepeatingRequest(v2.build(), this.u1, this.n);
-                } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e3) {
-                    exc = e3;
-                    cv9Var = this;
-                    cv9Var.z("role switch request failed", exc, false);
-                    return true;
-                }
-            }
-            boolean z = !this.p0;
-            this.p0 = z;
-            long j = this.H0;
-            lv9 lv9Var = this.v;
-            tu9 tu9Var = new tu9(this, pw9Var, j, (byte) 0);
-            Handler handler = lv9Var.u;
-            if (lv9Var.r0 && handler != null) {
-                handler.post(new jx6(lv9Var, z, tu9Var, (byte) 20));
-            }
-            this.n0 = true;
-            this.o0 = true;
-            this.W = false;
-            this.V = false;
-            this.X = false;
-            O();
-            this.j.b("camera switch path: DUAL_ACTIVE, activeId=" + this.y.getId() + ", standbyId=" + this.q0.getId() + ", input=" + (this.p0 ? 1 : 0) + ", elapsedMs=" + y(this.H0));
-            this.c.post(new su9(this, (byte) 4));
-            uj9 uj9Var = this.k;
-            ((ww9) uj9Var.b).i.post(new jx6((Object) uj9Var, (Object) new zu9(this.F, this.H, this.I, this.q, this.N, F()), true, (byte) 21));
-            return true;
-        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e4) {
-            e = e4;
-            cv9Var = this;
-            exc = e;
-            cv9Var.z("role switch request failed", exc, false);
-            return true;
-        }
-    }
-
-    public final void c0() {
-        if (this.Z) {
-            this.c.setTransform(new Matrix());
-            if (x() != this.D0) {
-                su9 su9Var = new su9(this, (byte) 3);
-                Handler handler = this.n;
-                if (handler != null) {
-                    handler.post(su9Var);
-                }
-            }
-        }
-    }
-
-    public final void f() {
-        Handler handler = this.n;
-        if (handler != null) {
-            handler.removeCallbacks(this.m1);
-        }
-        this.x = null;
-    }
-
-    public final av9 g() {
-        return new av9(this.o, this.G, this.p, this.q, this.r, this.H, this.I, this.J, this.K, this.N);
-    }
-
-    public final void j(String str, Exception exc) {
-        String str2;
-        this.l0 = true;
-        int i = 0;
-        this.k0 = false;
-        this.m0 = false;
-        this.s0 = null;
-        l();
-        n();
-        this.y = null;
-        this.q0 = null;
-        this.r0 = null;
-        this.w0 = null;
-        this.x0 = null;
-        gv9 gv9Var = this.j;
-        StringBuilder p = zr8.p("camera recovery: reason=", str, ", target=");
-        p.append(this.E);
-        p.append(", devices=");
-        p.append(this.t0.size());
-        p.append(", switchElapsedMs=");
-        p.append(y(this.H0));
-        if (exc == null) {
-            str2 = "";
-        } else {
-            str2 = ", error=" + exc;
-        }
-        p.append(str2);
-        gv9Var.b(p.toString());
-        if (this.t0.isEmpty()) {
-            this.V = false;
-            if (this.U && !this.Y) {
-                H();
-                return;
-            }
+        view.setVisibility(i);
+        if (wl0Var.e) {
+            w8Var.setVisibility(8);
+            lz8Var.setVisibility(0);
+            ((CheckBoxBase) lz8Var.b).f(-1, wl0Var.f, false);
             return;
         }
-        this.B0 = SystemClock.elapsedRealtimeNanos();
-        ArrayList arrayList = new ArrayList(this.t0);
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            m((CameraDevice) obj, 2);
-        }
-    }
-
-    public final void k() {
-        f();
-        Handler handler = this.n;
-        if (handler != null) {
-            handler.removeCallbacks(this.n1);
-        }
-        this.V = false;
-        this.v1 = 1;
-        this.w0 = null;
-        this.x0 = null;
-        this.Z = false;
-        this.W = false;
-        this.X = false;
-        this.B = null;
-        this.P = false;
-        this.s0 = null;
-        l();
-        n();
-        this.y = null;
-        this.q0 = null;
-        this.r0 = null;
-        if (!this.t0.isEmpty()) {
-            this.B0 = SystemClock.elapsedRealtimeNanos();
-            this.j.b("closing camera devices: count=" + this.t0.size());
-            ArrayList arrayList = new ArrayList(this.t0);
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                m((CameraDevice) obj, 1);
-            }
-        }
-        lv9 lv9Var = this.v;
-        if (lv9Var != null) {
-            lv9Var.l();
-            this.v = null;
-        }
-        Surface surface = this.s;
-        if (surface != null) {
-            surface.release();
-            this.s = null;
-        }
-        this.t = null;
-        this.u = null;
-        this.m0 = false;
-        this.n0 = false;
-        this.o0 = false;
-        this.p0 = false;
-    }
-
-    public final void l() {
-        CameraCaptureSession cameraCaptureSession = this.z;
-        if (cameraCaptureSession != null) {
-            cameraCaptureSession.close();
-            this.z = null;
-        }
-        this.B = null;
-    }
-
-    public final void m(CameraDevice cameraDevice, int i) {
-        ArrayList arrayList = this.u0;
-        if (!arrayList.contains(cameraDevice)) {
-            arrayList.add(cameraDevice);
-        }
-        if (i != 1) {
-            this.v1 = i;
-        }
-        cameraDevice.close();
-    }
-
-    public final void n() {
-        CameraCaptureSession cameraCaptureSession = this.A;
-        if (cameraCaptureSession != null) {
-            cameraCaptureSession.close();
-            this.A = null;
-        }
-        this.C = null;
-        this.o0 = false;
-    }
-
-    public final void o() {
-        pw9 pw9Var = this.s0;
-        if (pw9Var != null && this.m0 && this.n0 && this.o0) {
-            this.s0 = null;
-            if (!b0(pw9Var)) {
-                this.V = false;
-                a0(pw9Var);
-            }
-        }
-    }
-
-    public final void q() {
-        String str;
-        this.s0 = null;
-        if (this.k0) {
-            str = ", reason=standby session not ready";
+        lz8Var.setVisibility(8);
+        w8Var.setVisibility(0);
+        LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) w8Var.getLayoutParams();
+        if (wl0Var.d == 0) {
+            e = bm.M(18.0f);
         } else {
-            str = ", reason=concurrent pair unavailable";
-        }
-        this.j.b("camera switch path: sequential".concat(str));
-        l();
-        CameraDevice cameraDevice = this.y;
-        if (cameraDevice != null) {
-            this.y = null;
-            this.B0 = SystemClock.elapsedRealtimeNanos();
-            m(cameraDevice, 2);
-        } else if (this.w0 != null) {
-        } else {
-            this.V = false;
-            H();
-        }
-    }
-
-    public final void r() {
-        CameraDevice cameraDevice = this.y;
-        if (cameraDevice != null && this.s != null && this.t != null) {
-            try {
-                this.G0 = SystemClock.elapsedRealtimeNanos();
-                gv9 gv9Var = this.j;
-                gv9Var.b("capture session requested: recording=" + this.q + ", fpsRange=" + this.J);
-                cameraDevice.createCaptureSession(Arrays.asList(this.t), this.t1, this.n);
-            } catch (CameraAccessException | IllegalArgumentException e) {
-                if (this.I == rw9.FPS_60) {
-                    A("60 fps session creation rejected", e);
-                } else {
-                    N(e);
-                }
-            }
-        }
-    }
-
-    public final void s() {
-        CameraDevice cameraDevice = this.y;
-        CameraDevice cameraDevice2 = this.q0;
-        if (this.m0 && cameraDevice != null && cameraDevice2 != null && this.t != null && this.u != null && this.z == null && this.A == null) {
-            this.n0 = false;
-            this.o0 = false;
-            try {
-                this.G0 = SystemClock.elapsedRealtimeNanos();
-                gv9 gv9Var = this.j;
-                gv9Var.b("dual capture sessions requested: activeId=" + cameraDevice.getId() + ", standbyId=" + cameraDevice2.getId() + ", input=" + this.q + ", fpsRange=" + this.J);
-                cameraDevice.createCaptureSession(Arrays.asList(this.t), this.t1, this.n);
-                cameraDevice2.createCaptureSession(Arrays.asList(this.u), this.s1, this.n);
-            } catch (CameraAccessException | IllegalArgumentException e) {
-                z("session request failed", e, false);
-            }
-        }
-    }
-
-    public final void t() {
-        Surface surface;
-        pw9 pw9Var;
-        av9 av9Var;
-        Surface surface2;
-        String str;
-        boolean z;
-        pv9 pv9Var = this.D;
-        long j = this.L;
-        short s = this.e;
-        int i = this.f;
-        byte b = this.h0;
-        if (b <= 0) {
-            b = this.I.a;
-        }
-        gv9 gv9Var = this.j;
-        uj9 uj9Var = this.k;
-        Objects.requireNonNull(uj9Var);
-        uu9 uu9Var = new uu9(uj9Var, (byte) 0);
-        uj9 uj9Var2 = this.k;
-        Objects.requireNonNull(uj9Var2);
-        fv9 fv9Var = new fv9(pv9Var, j, s, i, b, gv9Var, uu9Var, new uu9(uj9Var2, (byte) 1));
-        this.w = fv9Var;
-        synchronized (fv9Var) {
-            if (fv9Var.D) {
-                surface = fv9Var.q;
-            } else {
-                fv9Var.q();
-                long nanoTime = System.nanoTime();
-                try {
-                    fv9Var.b();
-                    fv9Var.a();
-                    fv9Var.n.start();
-                    fv9Var.D = true;
-                    fv9Var.f.b("codecs prepared: video=" + fv9Var.n.getName() + ", audio=" + fv9Var.o.getName() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-                    surface = fv9Var.q;
-                } catch (IOException | RuntimeException e) {
-                    fv9Var.n();
-                    throw e;
-                }
-            }
-        }
-        Surface surface3 = surface;
-        Size size = this.q;
-        Surface surface4 = this.s;
-        boolean z2 = this.m0;
-        short s2 = this.e;
-        int i2 = this.r;
-        boolean D = D(this.p);
-        boolean z3 = this.i;
-        gv9 gv9Var2 = this.j;
-        fv9 fv9Var2 = this.w;
-        uj9 uj9Var3 = this.k;
-        Objects.requireNonNull(uj9Var3);
-        lv9 lv9Var = new lv9(size, surface3, surface4, z2, s2, i2, D, z3, gv9Var2, fv9Var2, new uu9(uj9Var3, (byte) 2));
-        this.v = lv9Var;
-        lv9Var.u0 = new su9(this, (byte) 5);
-        int x = x();
-        this.D0 = x;
-        lv9 lv9Var2 = this.v;
-        lv9Var2.s0 = x;
-        Handler handler = lv9Var2.u;
-        if (lv9Var2.r0 && handler != null) {
-            handler.post(new jh7(lv9Var2, x, (byte) 19));
-        }
-        lv9 lv9Var3 = this.v;
-        if (!lv9Var3.r0) {
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            HandlerThread handlerThread = new HandlerThread("RoundVideoGlProcessor");
-            lv9Var3.t = handlerThread;
-            handlerThread.start();
-            lv9Var3.q0 = System.nanoTime();
-            gv9 gv9Var3 = lv9Var3.i;
-            StringBuilder sb = new StringBuilder("GL processor start requested: input=");
-            sb.append(lv9Var3.a);
-            sb.append(", crop=");
-            sb.append(lv9Var3.j);
-            sb.append(", output=");
-            sb.append((int) lv9Var3.g);
-            sb.append("x");
-            sb.append((int) lv9Var3.g);
-            sb.append(", filter=");
-            if (lv9Var3.j == lv9Var3.g) {
-                str = "NEAREST";
-            } else {
-                str = "LINEAR";
-            }
-            sb.append(str);
-            sb.append(", composition=");
-            sb.append(lv9Var3.h);
-            sb.append(", dualInput=");
-            sb.append(lv9Var3.f);
-            sb.append(", glPreview=");
-            if (lv9Var3.e != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            sb.append(z);
-            gv9Var3.b(sb.toString());
-            Handler handler2 = new Handler(lv9Var3.t.getLooper());
-            lv9Var3.u = handler2;
-            handler2.post(new yi9(lv9Var3, countDownLatch, (byte) 26));
-            try {
-                countDownLatch.await();
-                if (lv9Var3.x0 != null) {
-                    RuntimeException runtimeException = lv9Var3.x0;
-                    lv9Var3.x0 = null;
-                    lv9Var3.l();
-                    throw runtimeException;
-                }
-            } catch (InterruptedException e2) {
-                Thread.currentThread().interrupt();
-                lv9Var3.l();
-                fu3.e("GL initialization was interrupted", e2);
-                return;
-            }
-        }
-        this.t = lv9Var3.w;
-        if (this.m0) {
-            pw9 pw9Var2 = this.G;
-            pw9 pw9Var3 = pw9.a;
-            if (pw9Var2 == pw9Var3) {
-                pw9Var = pw9.b;
-            } else {
-                pw9Var = pw9Var3;
-            }
-            if (pw9Var == pw9Var3) {
-                av9Var = this.i0;
-            } else {
-                av9Var = this.j0;
-            }
-            if (av9Var != null) {
-                lv9 lv9Var4 = this.v;
-                Size size2 = av9Var.d;
-                int i3 = av9Var.e;
-                boolean D2 = D(av9Var.c);
-                Handler handler3 = lv9Var4.u;
-                if (lv9Var4.r0 && lv9Var4.f && handler3 != null) {
-                    CountDownLatch countDownLatch2 = new CountDownLatch(1);
-                    RuntimeException[] runtimeExceptionArr = new RuntimeException[1];
-                    handler3.post(new jv9(lv9Var4, size2, i3, D2, runtimeExceptionArr, countDownLatch2, (byte) 0));
-                    try {
-                        countDownLatch2.await();
-                        RuntimeException runtimeException2 = runtimeExceptionArr[0];
-                        if (runtimeException2 != null) {
-                            throw runtimeException2;
+            zu9 zu9Var = this.E;
+            if (zu9Var != null) {
+                TextPaint paint = w8Var.getPaint();
+                ArrayList arrayList = ((qq9) zu9Var).a.u3;
+                int indexOf = arrayList.indexOf(wl0Var);
+                if (indexOf >= 0 && (i2 = wl0Var.c) > 0 && wl0Var.d > 0) {
+                    int i5 = indexOf;
+                    while (i5 > 0) {
+                        wl0 wl0Var3 = (wl0) arrayList.get(i5 - 1);
+                        int i6 = wl0Var3.c;
+                        if (i6 < i2 || (i6 == i2 && wl0Var3.d <= 0)) {
+                            break;
                         }
-                    } catch (InterruptedException e3) {
-                        Thread.currentThread().interrupt();
-                        fu3.e("Secondary input update was interrupted", e3);
-                        return;
+                        i5--;
                     }
-                }
-                lv9 lv9Var5 = this.v;
-                if (lv9Var5.f && (surface2 = lv9Var5.y) != null) {
-                    this.u = surface2;
-                    return;
+                    int i7 = indexOf + 1;
+                    while (i7 < arrayList.size() && (i3 = (wl0Var2 = (wl0) arrayList.get(i7)).c) >= i2 && (i3 != i2 || wl0Var2.d > 0)) {
+                        i7++;
+                    }
+                    Paint paint2 = new Paint(paint);
+                    paint2.setTypeface(bm.o());
+                    float f = 0.0f;
+                    while (i5 < i7) {
+                        wl0 wl0Var4 = (wl0) arrayList.get(i5);
+                        if (wl0Var4.c == i2 && wl0Var4.d > 0) {
+                            f = Math.max(f, paint2.measureText(wl0Var4.d + "."));
+                        }
+                        i5++;
+                    }
+                    e = a37.e(10.0f, (int) Math.ceil(f), bm.M(28.0f));
                 } else {
-                    xpb.d("Secondary GL camera surface is unavailable");
-                    return;
+                    e = a37.e(10.0f, (int) Math.ceil(paint.measureText(ms9.k(new StringBuilder(), wl0Var.d, "."))), bm.M(28.0f));
                 }
+            } else {
+                int M = bm.M(28.0f);
+                TextPaint paint3 = w8Var.getPaint();
+                e = a37.e(10.0f, (int) Math.ceil(paint3.measureText(wl0Var.d + ".")), M);
             }
-            xpb.d("Secondary camera selection is unavailable");
-            return;
         }
-        this.u = null;
-    }
-
-    public final void u() {
-        try {
-            t();
-        } catch (IOException | RuntimeException e) {
-            if (this.m0) {
-                this.j.b("camera dual-active fallback: reason=GL pipeline initialization failed, error=" + e);
-                lv9 lv9Var = this.v;
-                if (lv9Var != null) {
-                    lv9Var.l();
-                    this.v = null;
-                }
-                fv9 fv9Var = this.w;
-                if (fv9Var != null) {
-                    fv9Var.u();
-                    this.w = null;
-                }
-                this.t = null;
-                this.u = null;
-                this.m0 = false;
-                this.k0 = false;
-                this.l0 = true;
-                t();
-                return;
-            }
-            throw e;
+        if (layoutParams2.width != e) {
+            layoutParams2.width = e;
+            w8Var.setLayoutParams(layoutParams2);
         }
-    }
-
-    public final android.hardware.camera2.CaptureRequest.Builder v(android.hardware.camera2.CameraDevice r7, android.view.Surface r8, defpackage.av9 r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv9.v(android.hardware.camera2.CameraDevice, android.view.Surface, av9, boolean, boolean):android.hardware.camera2.CaptureRequest$Builder");
-    }
-
-    public final void w(String str, Exception exc, int i) {
-        String str2;
-        this.l0 = true;
-        this.k0 = false;
-        this.m0 = false;
-        StringBuilder l = j10.l("camera dual-active disabled: reason=", str);
-        if (exc == null) {
-            str2 = "";
+        if (wl0Var.d == 0) {
+            k = "";
         } else {
-            str2 = ", error=" + exc;
+            k = ms9.k(new StringBuilder(), wl0Var.d, ".");
         }
-        l.append(str2);
-        this.j.b(l.toString());
-        n();
-        CameraDevice cameraDevice = this.q0;
-        this.q0 = null;
-        this.r0 = null;
-        this.x0 = null;
-        if (cameraDevice != null && cameraDevice != this.y) {
-            m(cameraDevice, i);
-        } else if (i == 5) {
-            a();
-        }
+        w8Var.setText(k);
     }
 
-    public final int x() {
-        Display display = this.c.getDisplay();
-        if (display != null) {
-            int rotation = display.getRotation();
-            if (rotation != 1) {
-                if (rotation != 2) {
-                    if (rotation != 3) {
-                        return 0;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.xi));
+    }
+
+    public final void d(defpackage.wl0 r27, defpackage.zu9 r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv9.d(wl0, zu9, boolean):void");
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv9.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (i() && this.M != null) {
+            boolean contains = this.N.contains(motionEvent.getX(), motionEvent.getY());
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
+                        if (actionMasked == 3 && this.O) {
+                            this.O = false;
+                            this.M.d(false);
+                            return true;
+                        }
+                    } else if (this.O) {
+                        this.M.d(contains);
+                        return true;
                     }
-                    return 270;
+                } else if (this.O) {
+                    this.O = false;
+                    this.M.d(false);
+                    if (contains && m()) {
+                        TL_iv.pageBlockBlockquote pageblockblockquote = (TL_iv.pageBlockBlockquote) this.y.b;
+                        pageblockblockquote.collapsed = !pageblockblockquote.collapsed;
+                        H();
+                        invalidate();
+                        zu9 zu9Var = this.E;
+                        if (zu9Var != null) {
+                            gr9 gr9Var = ((qq9) zu9Var).a;
+                            tp9 tp9Var = gr9Var.S3;
+                            if (tp9Var != null) {
+                                tp9Var.g();
+                            }
+                            gr9Var.q3.onContentChanged();
+                        }
+                    }
+                    return true;
                 }
-                return 180;
+            } else if (contains) {
+                this.O = true;
+                this.M.d(true);
+                return true;
             }
-            return 90;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final int e(int i, int i2) {
+        Layout layout;
+        wf4 wf4Var;
+        int M;
+        boolean z;
+        if (i()) {
+            vo9 vo9Var = this.h;
+            if (vo9Var.getVisibility() == 0 && (layout = vo9Var.getLayout()) != null && layout.getLineCount() > 0) {
+                if (this.M == null) {
+                    this.M = new wf4(this);
+                }
+                boolean z2 = true;
+                int lineCount = layout.getLineCount() - 1;
+                int measuredHeight = this.b.getMeasuredHeight() + getPaddingTop();
+                float lineRight = layout.getLineRight(lineCount) + vo9Var.getPaddingLeft() + getPaddingLeft();
+                float lineTop = layout.getLineTop(lineCount) + vo9Var.getPaddingTop() + measuredHeight;
+                float lineBottom = layout.getLineBottom(lineCount) + vo9Var.getPaddingTop() + measuredHeight;
+                int M2 = bm.M(3.333f);
+                this.M.getClass();
+                float x = a37.x(16.0f, i, M2) - ((bm.M(23.66f) + wf4Var.a) + (bm.M(3.333f) << 1));
+                this.M.getClass();
+                int i3 = i2 - M2;
+                float M3 = i3 - bm.M(17.66f);
+                float f = i3;
+                if (lineRight > x) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (lineBottom <= M3 || lineTop >= f) {
+                    z2 = false;
+                }
+                if (z && z2) {
+                    return (int) Math.ceil(Math.max(0.0f, (((lineBottom + bm.M(4.0f)) + M) + M2) - i2));
+                }
+            }
         }
         return 0;
     }
 
-    public final void z(String str, Exception exc, boolean z) {
-        String str2;
-        if (this.m0) {
-            StringBuilder sb = new StringBuilder("camera dual-active fallback: reason=");
-            sb.append(str);
-            sb.append(", keepActive=");
-            sb.append(z);
-            if (exc == null) {
-                str2 = "";
-            } else {
-                str2 = ", error=" + exc;
+    public final void f() {
+        wl0 wl0Var = this.y;
+        if (wl0Var != null) {
+            g(wl0Var.b);
+        }
+        vo9 vo9Var = this.h;
+        if (vo9Var.getVisibility() != 0) {
+            vo9Var.setVisibility(0);
+            requestLayout();
+        }
+        vo9Var.P();
+        vo9Var.setSelection(vo9Var.length());
+    }
+
+    public vo9 getAuthorEditText() {
+        return this.h;
+    }
+
+    public vo9 getEditText() {
+        return this.f;
+    }
+
+    public wl0 getRow() {
+        return this.y;
+    }
+
+    public fq4 getStyleDelegate() {
+        return this.f;
+    }
+
+    public final boolean i() {
+        Layout layout;
+        if (!m() || (layout = this.f.getLayout()) == null || layout.getLineCount() <= 3) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        Layout layout;
+        vo9 vo9Var = this.f;
+        Layout layout2 = vo9Var.getLayout();
+        if (layout2 != null) {
+            LinearLayout linearLayout = this.b;
+            arrayList.add(new eu9(layout2, vo9Var.getPaddingLeft() + vo9Var.getLeft() + linearLayout.getLeft(), vo9Var.getPaddingTop() + vo9Var.getTop() + linearLayout.getTop(), (byte) 1));
+        }
+        vo9 vo9Var2 = this.h;
+        if (vo9Var2.getVisibility() == 0 && (layout = vo9Var2.getLayout()) != null) {
+            arrayList.add(new eu9(layout, vo9Var2.getPaddingLeft() + vo9Var2.getLeft(), vo9Var2.getPaddingTop() + vo9Var2.getTop(), (byte) 2));
+        }
+    }
+
+    public final boolean l() {
+        if (this.h.getVisibility() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean m() {
+        wl0 wl0Var = this.y;
+        if (wl0Var != null && (wl0Var.b instanceof TL_iv.pageBlockBlockquote)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void o(boolean z) {
+        zu9 zu9Var;
+        this.f.setHint(getHint());
+        if (!z && (zu9Var = this.E) != null) {
+            ((qq9) zu9Var).a.q3.b(this, null);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        H();
+        vo9 vo9Var = this.h;
+        if (vo9Var.getVisibility() == 8) {
+            super.onLayout(z, i, i2, i3, i4);
+            return;
+        }
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        LinearLayout linearLayout = this.b;
+        linearLayout.layout(paddingLeft, paddingTop, linearLayout.getMeasuredWidth() + paddingLeft, linearLayout.getMeasuredHeight() + paddingTop);
+        int measuredHeight = linearLayout.getMeasuredHeight() + paddingTop;
+        vo9Var.layout(paddingLeft, measuredHeight, vo9Var.getMeasuredWidth() + paddingLeft, vo9Var.getMeasuredHeight() + measuredHeight);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        F();
+        int size = View.MeasureSpec.getSize(i);
+        vo9 vo9Var = this.h;
+        if (vo9Var.getVisibility() == 8) {
+            this.P = 0;
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+            return;
+        }
+        int max = Math.max(0, (size - getPaddingLeft()) - getPaddingRight());
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max, 1073741824);
+        LinearLayout linearLayout = this.b;
+        linearLayout.measure(makeMeasureSpec, 0);
+        vo9Var.measure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), 0);
+        int measuredHeight = linearLayout.getMeasuredHeight() + getPaddingTop();
+        int paddingBottom = getPaddingBottom() + vo9Var.getMeasuredHeight() + measuredHeight;
+        int e = e(size, paddingBottom);
+        this.P = e;
+        setMeasuredDimension(size, paddingBottom + e);
+    }
+
+    public void setLocked(boolean z) {
+        this.f.setLocked(z);
+        this.h.setLocked(z);
+    }
+
+    public void setShowCommandBackground(boolean z) {
+        if (this.W == z) {
+            return;
+        }
+        this.W = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            I();
+            if (getBackground() instanceof mp9) {
+                ((mp9) getBackground()).a(vxb.u0(vxb.X5, this.a));
+                invalidate();
             }
-            sb.append(str2);
-            this.j.b(sb.toString());
-            boolean z2 = false;
-            this.m0 = false;
-            this.k0 = false;
-            int i = 1;
-            this.l0 = true;
-            this.n0 = false;
-            this.o0 = false;
-            if (z && this.z != null) {
-                n();
-                CameraDevice cameraDevice = this.q0;
-                this.q0 = null;
-                this.r0 = null;
-                if (this.V && this.s0 != null) {
-                    z2 = true;
-                }
-                if (cameraDevice != null) {
-                    if (z2) {
-                        i = 4;
-                    }
-                    m(cameraDevice, i);
-                    return;
-                } else if (z2) {
-                    q();
-                    return;
-                } else {
-                    return;
-                }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    public final void v() {
+        wl0 wl0Var = this.y;
+        if (wl0Var != null && n(wl0Var.b)) {
+            TL_iv.PageBlock pageBlock = this.y.b;
+            TL_iv.RichText f = ev9.f(this.h.getText());
+            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                ((TL_iv.pageBlockBlockquote) pageBlock).caption = f;
+            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                ((TL_iv.pageBlockPullquote) pageBlock).caption = f;
             }
-            j("DUAL_ACTIVE ".concat(str), exc);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            wf4 wf4Var = this.M;
+            if (wf4Var != null) {
+                if (drawable != ((io) wf4Var.e) && drawable != ((na9) wf4Var.f)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final void w() {
+        wl0 wl0Var = this.y;
+        if (wl0Var != null) {
+            b(wl0Var.b, this.f.getText());
         }
     }
 }

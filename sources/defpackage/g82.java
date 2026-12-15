@@ -1,34 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stars;
-public final class g82 implements xkc {
+public final class g82 implements qmc {
     public final byte a;
-    public final xkc b;
+    public final qmc b;
 
-    public g82(xkc xkcVar, byte b) {
+    public g82(qmc qmcVar, byte b) {
         this.a = b;
-        this.b = xkcVar;
+        this.b = qmcVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        xkc xkcVar = this.b;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                xkcVar.a(new vo8((String) obj));
+                qmcVar.a(new vp8((String) obj));
                 return;
             case 1:
-                u3d u3dVar = (u3d) obj;
-                if (u3dVar != null) {
-                    xkcVar.a(u3dVar);
+                n5d n5dVar = (n5d) obj;
+                if (n5dVar != null) {
+                    qmcVar.a(n5dVar);
                     return;
                 }
                 return;
             case 2:
                 String str = (String) obj;
-                la5.m("disconnect session", str);
-                xkcVar.a(str);
+                cb5.m("disconnect session", str);
+                qmcVar.a(str);
                 return;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -36,13 +36,13 @@ public final class g82 implements xkc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                xkcVar.a(Boolean.valueOf(z));
+                qmcVar.a(Boolean.valueOf(z));
                 return;
             case 4:
-                xkcVar.a((TL_stars.StarGift) obj);
+                qmcVar.a((TL_stars.StarGift) obj);
                 return;
             default:
-                xkcVar.a((Boolean) obj);
+                qmcVar.a((Boolean) obj);
                 return;
         }
     }

@@ -13,7 +13,7 @@ public final class x30 {
     }
 
     public final void a(String str, Throwable th) {
-        this.c.r("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+        this.c.n("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
     }
 
     public final void b(String str) {

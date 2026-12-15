@@ -1,88 +1,41 @@
 package defpackage;
 
-import java.util.Map;
-public final class nz implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public oz c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum nz implements Parcelable {
+    NONE("none"),
+    INDIRECT("indirect"),
+    DIRECT("direct");
+    
+    public static final Parcelable.Creator<nz> CREATOR = new tod((byte) 10);
+    public final String a;
 
-    public final Object clone() {
-        try {
-            return (nz) super.clone();
-        } catch (CloneNotSupportedException e) {
-            xpb.f(e);
-            return null;
+    nz(String str) {
+        this.a = str;
+    }
+
+    public static nz a(String str) {
+        nz[] values;
+        for (nz nzVar : values()) {
+            if (str.equals(nzVar.a)) {
+                return nzVar;
+            }
         }
+        throw new Exception(go4.x("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && nz.class == obj.getClass()) {
-            nz nzVar = (nz) obj;
-            String str = this.a;
-            String str2 = nzVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = nzVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final Object getKey() {
+    public final String toString() {
         return this.a;
     }
 
     @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        String str = this.a;
-        int i2 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        oz ozVar = this.c;
-        String str3 = this.a;
-        int h = ozVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = ozVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = ozVar.h(str3);
-        if (h2 != -1) {
-            ozVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

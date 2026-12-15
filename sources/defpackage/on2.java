@@ -1,129 +1,121 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.View;
-import android.widget.TextView;
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class on2 extends fgc {
-    public static final int b = 0;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class on2 extends fg9 {
+    public final byte c;
+    public final Context d;
+    public final Object e;
+    public final KeyEvent.Callback f;
 
-    static {
-        fgc.h(new fgc());
+    public on2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        boolean z2;
-        float f;
-        pn2 pn2Var = (pn2) view;
-        boolean z3 = false;
-        if (ggcVar.v == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return mn2.a().size();
+            default:
+                return ((yc7) this.f).N.size();
         }
-        pn2Var.setGrid(z2);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ggcVar.H;
-        TextView textView = pn2Var.d;
-        TextView textView2 = pn2Var.c;
-        lf0 lf0Var = pn2Var.b;
-        vs5 vs5Var = null;
-        if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(jh6.M0(2131742746, null));
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
-            int indexOf = nftitem.name.indexOf(35);
-            if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new CharacterStyle(), indexOf, spannableStringBuilder.length(), 33);
-            }
-            textView2.setText(spannableStringBuilder);
-        }
-        String b2 = pn2.b(nftitem, "Model");
-        String b3 = pn2.b(nftitem, "Backdrop");
-        if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
-            textView.setText(jh6.V(null, null, 2131742744, b2, b3));
-        } else {
-            textView.setText(nftitem.description);
-        }
-        vs5 c = pn2.c(nftitem, !pn2Var.f);
-        int w0 = jwb.w0(jwb.y6, pn2Var.a);
-        Drawable mutate = pn2Var.getContext().getResources().getDrawable(2131232871).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        if (pn2Var.f) {
-            f = 11.0f;
-        } else {
-            f = 8.0f;
-        }
-        ShapeDrawable b0 = jwb.b0(am.M(f), jwb.r1(0.1f, w0));
-        zo2 zo2Var = new zo2(b0, mutate);
-        pn2Var.h = mutate;
-        pn2Var.n = b0;
-        pn2Var.r = w0;
-        if (c != null) {
-            if (pn2Var.f) {
-                if (nftitem.image_small != null && nftitem.image != null) {
-                    vs5Var = pn2.c(nftitem, true);
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        byte b = this.c;
+        boolean z = true;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
+        switch (b) {
+            case 0:
+                pn2 pn2Var = (pn2) bh9Var.a;
+                mn2 mn2Var = (mn2) mn2.a().get(i);
+                if (i != pn2Var.s) {
+                    z = false;
                 }
-                lf0Var.a.Z(c, "160_160", vs5Var, "100_100", zo2Var, 0L, null, nftitem, 0);
-                lf0Var.f();
-            } else {
-                lf0Var.n(c, "46_46", zo2Var, nftitem);
-            }
-        } else {
-            lf0Var.setImageDrawable(zo2Var);
-        }
-        if (z && !pn2Var.f) {
-            z3 = true;
-        }
-        pn2Var.e = z3;
-        pn2Var.updateColors();
-        pn2Var.invalidate();
-    }
-
-    @Override
-    public final boolean c(ggc ggcVar, ggc ggcVar2) {
-        if (e(ggcVar, ggcVar2)) {
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ggcVar.H;
-            TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) ggcVar2.H;
-            if (nftitem != nftitem2) {
-                if (nftitem == null || nftitem2 == null || !Objects.equals(nftitem.name, nftitem2.name) || !Objects.equals(nftitem.image, nftitem2.image) || !Objects.equals(nftitem.image_small, nftitem2.image_small) || !Objects.equals(nftitem.description, nftitem2.description) || !Objects.equals(nftitem.attributes, nftitem2.attributes) || !Objects.equals(nftitem.extra, nftitem2.extra)) {
-                    return false;
+                pn2Var.setDrawable(new nn2(mn2Var, false));
+                pn2Var.b(mn2Var.equals(((qn2) callback).b), z);
+                pn2Var.s = i;
+                return;
+            default:
+                yc7 yc7Var = (yc7) callback;
+                ArrayList arrayList = yc7Var.N;
+                xa7 xa7Var = (xa7) arrayList.get((b() - 1) - i);
+                yd2 yd2Var = (yd2) bh9Var.a;
+                sa7 j = yc7Var.j(xa7Var);
+                if (j == null) {
+                    z = false;
                 }
-                return true;
-            }
-            return true;
+                yd2Var.setInvalidatesParent(z);
+                yd2Var.A3(xa7Var, j, false, false, false, false);
+                if (!yc7Var.P.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !xa7Var.r5()) {
+                    yc7Var.Q = yd2Var;
+                    Point point = bm.q;
+                    yd2Var.C3(point.x, point.y);
+                    yc7Var.R = xa7Var.f1();
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
     @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new pn2(context, ewbVar);
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                o3c o3cVar = new o3c((Activity) context);
+                o3cVar.setLayoutParams(new ng9(bm.M(46.0f), bm.M(56.0f)));
+                o3cVar.setBackground(vxb.c0(553648127, 1, -1));
+                return new bh9(o3cVar);
+            default:
+                yc7 yc7Var = (yc7) this.f;
+                xc7 xc7Var = new xc7(yc7Var, context, yc7Var.c, (rxb) this.e);
+                xc7Var.setDelegate(new xl5((byte) 22));
+                return new bh9(xc7Var);
+        }
     }
 
     @Override
-    public final boolean e(ggc ggcVar, ggc ggcVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ggcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) ggcVar2.H;
-        if (nftitem != null && nftitem2 != null) {
-            return TextUtils.equals(nftitem.address, nftitem2.address);
+    public final void y(bh9 bh9Var) {
+        switch (this.c) {
+            case 0:
+                pn2 pn2Var = (pn2) bh9Var.a;
+                ((mo4) this.e).a(pn2Var);
+                int i = pn2Var.s;
+                if (i >= 0 && i < mn2.a().size()) {
+                    mn2 mn2Var = (mn2) mn2.a().get(pn2Var.s);
+                    pn2Var.setDrawable(new nn2(mn2Var, false));
+                    pn2Var.b(mn2Var.equals(((qn2) this.f).b), false);
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        if (nftitem == nftitem2) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final boolean f() {
-        return true;
+    public final void z(bh9 bh9Var) {
+        switch (this.c) {
+            case 0:
+                ((mo4) this.e).d.remove((pn2) bh9Var.a);
+                return;
+            default:
+                return;
+        }
     }
 }

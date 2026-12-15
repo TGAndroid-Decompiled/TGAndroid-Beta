@@ -1,108 +1,19 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-public final class hga implements gga, h91 {
-    public final gga a;
-    public final String b;
-    public final Set c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hga implements RequestDelegate {
+    public final TLRPC.TL_stickers_createStickerSet a;
+    public final iga b;
 
-    public hga(gga ggaVar) {
-        Set set;
-        ggaVar.getClass();
-        this.a = ggaVar;
-        this.b = ggaVar.a() + '?';
-        if (ggaVar instanceof h91) {
-            set = ((h91) ggaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(ggaVar.f());
-            int f = ggaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(ggaVar.g(i));
-            }
-            set = hashSet;
-        }
-        this.c = set;
+    public hga(iga igaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = igaVar;
+        this.a = tL_stickers_createStickerSet;
     }
 
     @Override
-    public final String a() {
-        return this.b;
-    }
-
-    @Override
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override
-    public final s7f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hga)) {
-            return false;
-        }
-        if (fx5.a(this.a, ((hga) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override
-    public final gga i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new cy8(this, tL_error, this.a, tLObject));
     }
 }

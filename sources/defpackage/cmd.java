@@ -1,54 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class cmd extends ild {
-    public final transient vkd r;
-    public final transient Object[] s;
-    public final transient int w;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class cmd extends c4 {
+    public static final Parcelable.Creator<cmd> CREATOR = new dkd((byte) 18);
+    public final String a;
 
-    public cmd(vkd vkdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = vkdVar;
-        this.s = objArr;
-        this.w = i;
+    public cmd(String str) {
+        z6f.h(str);
+        this.a = str;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof cmd)) {
+            return false;
         }
-        return false;
+        return this.a.equals(((cmd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final Iterator iterator() {
-        hkd hkdVar = this.n;
-        if (hkdVar == null) {
-            hkdVar = new yld(this);
-            this.n = hkdVar;
-        }
-        return hkdVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        hkd hkdVar = this.n;
-        if (hkdVar == null) {
-            hkdVar = new yld(this);
-            this.n = hkdVar;
-        }
-        return hkdVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

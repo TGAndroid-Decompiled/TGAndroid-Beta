@@ -1,28 +1,17 @@
 package defpackage;
-public final class o6f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final gvf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class o6f implements cz7 {
+    public static final o6f a = new Object();
 
-    public o6f(c6f c6fVar) {
-        this.a = c6fVar.a;
-        this.b = c6fVar.b;
-        this.c = c6fVar.c;
-        this.d = c6fVar.d;
-        this.e = (gvf) c6fVar.k;
-        this.f = c6fVar.e;
-        this.g = c6fVar.f;
-        this.h = c6fVar.g;
-        this.i = c6fVar.h;
-        this.j = c6fVar.i;
-        this.k = c6fVar.j;
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

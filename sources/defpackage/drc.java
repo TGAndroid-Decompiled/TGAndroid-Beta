@@ -1,7 +1,12 @@
 package defpackage;
 
-import android.graphics.RectF;
 import android.view.View;
-public interface drc {
-    void a(View view, RectF rectF);
+public abstract class drc {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
+    }
+
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
+    }
 }

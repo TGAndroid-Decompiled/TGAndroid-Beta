@@ -1,120 +1,129 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
-public abstract class t2f {
-    public static boolean a() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+public abstract class t2f extends wse {
+    private static Map<Object, t2f> zzd = new ConcurrentHashMap();
+    protected wef zzb;
+    private int zzc;
+
+    public t2f() {
+        this.zza = 0;
+        this.zzb = wef.f;
+        this.zzc = -1;
+    }
+
+    public static Object e(Method method, t2f t2fVar, Object... objArr) {
         try {
-            sl4.c();
-            sl4 c = sl4.c();
-            c.a();
-            Context context = c.a;
-            SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
-            if (sharedPreferences.contains("export_to_big_query")) {
-                return sharedPreferences.getBoolean("export_to_big_query", false);
+            return method.invoke(t2fVar, objArr);
+        } catch (IllegalAccessException e) {
+            gfc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (!(cause instanceof RuntimeException)) {
+                if (!(cause instanceof Error)) {
+                    gfc.h("Unexpected exception thrown by generated accessor method.", cause);
+                    return null;
+                }
+                throw ((Error) cause);
             }
+            throw ((RuntimeException) cause);
+        }
+    }
+
+    public static t2f f(Class cls) {
+        t2f t2fVar = zzd.get(cls);
+        if (t2fVar == null) {
             try {
-                PackageManager packageManager = context.getPackageManager();
-                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
-                    return applicationInfo.metaData.getBoolean("delivery_metrics_exported_to_big_query_enabled", false);
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                t2fVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                tu3.f("Class initialization cannot fail.", e);
+                return null;
             }
-            return false;
-        } catch (IllegalStateException unused2) {
-            Log.i("FirebaseMessaging", "FirebaseApp has not being initialized. Device might be in direct boot mode. Skip exporting delivery metrics to Big Query");
-            return false;
         }
+        if (t2fVar == null) {
+            try {
+                t2f t2fVar2 = (t2f) ((t2f) pff.a.allocateInstance(cls)).d(6);
+                if (t2fVar2 != null) {
+                    zzd.put(cls, t2fVar2);
+                    return t2fVar2;
+                }
+                irb.a();
+                return null;
+            } catch (InstantiationException e2) {
+                gja.l(e2);
+                return null;
+            }
+        }
+        return t2fVar;
     }
 
-    public static void b(android.content.Intent r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t2f.b(android.content.Intent):void");
+    public static void g(Class cls, t2f t2fVar) {
+        zzd.put(cls, t2fVar);
     }
 
-    public static void c(String str, Bundle bundle) {
-        String str2;
-        try {
-            sl4.c();
-            if (bundle == null) {
-                bundle = new Bundle();
-            }
-            Bundle bundle2 = new Bundle();
-            String string = bundle.getString("google.c.a.c_id");
-            if (string != null) {
-                bundle2.putString("_nmid", string);
-            }
-            String string2 = bundle.getString("google.c.a.c_l");
-            if (string2 != null) {
-                bundle2.putString("_nmn", string2);
-            }
-            String string3 = bundle.getString("google.c.a.m_l");
-            if (!TextUtils.isEmpty(string3)) {
-                bundle2.putString("label", string3);
-            }
-            String string4 = bundle.getString("google.c.a.m_c");
-            if (!TextUtils.isEmpty(string4)) {
-                bundle2.putString("message_channel", string4);
-            }
-            String string5 = bundle.getString("from");
-            String str3 = null;
-            if (string5 == null || !string5.startsWith("/topics/")) {
-                string5 = null;
-            }
-            if (string5 != null) {
-                bundle2.putString("_nt", string5);
-            }
-            String string6 = bundle.getString("google.c.a.ts");
-            if (string6 != null) {
-                try {
-                    bundle2.putInt("_nmt", Integer.parseInt(string6));
-                } catch (NumberFormatException e) {
-                    Log.w("FirebaseMessaging", "Error while parsing timestamp in GCM event", e);
-                }
-            }
-            if (bundle.containsKey("google.c.a.udt")) {
-                str3 = bundle.getString("google.c.a.udt");
-            }
-            if (str3 != null) {
-                try {
-                    bundle2.putInt("_ndt", Integer.parseInt(str3));
-                } catch (NumberFormatException e2) {
-                    Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
-                }
-            }
-            if (vy6.f(bundle)) {
-                str2 = "display";
-            } else {
-                str2 = "data";
-            }
-            if ("_nr".equals(str) || "_nf".equals(str)) {
-                bundle2.putString("_nmc", str2);
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
-            }
-            if (sl4.c().b(kk.class) == null) {
-                Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
-            } else {
-                odc.d();
-            }
-        } catch (IllegalStateException unused) {
-            Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");
+    public static f4f i() {
+        return c3f.d;
+    }
+
+    @Override
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public static boolean d(Intent intent) {
-        Bundle extras;
-        if (intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction()) || (extras = intent.getExtras()) == null) {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        return "1".equals(extras.getString("google.c.a.e"));
+        lbf lbfVar = lbf.c;
+        lbfVar.getClass();
+        return lbfVar.a(getClass()).f(this, (t2f) obj);
+    }
+
+    public final int h() {
+        int i = this.zzc;
+        if (i == -1) {
+            lbf lbfVar = lbf.c;
+            lbfVar.getClass();
+            int zzb = lbfVar.a(getClass()).zzb(this);
+            this.zzc = zzb;
+            return zzb;
+        }
+        return i;
+    }
+
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        lbf lbfVar = lbf.c;
+        lbfVar.getClass();
+        int g = lbfVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        yzd.c(this, sb, 0);
+        return sb.toString();
     }
 }

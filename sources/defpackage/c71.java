@@ -1,68 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
 import java.util.Arrays;
-public final class c71 implements Parcelable {
-    public static final Parcelable.Creator<c71> CREATOR = new qdf((byte) 15);
-    public final dk a;
+import java.util.HashSet;
+import java.util.Set;
+public final class c71 {
+    public static final String c;
+    public static final Set d;
+    public static final c71 e;
+    public static final c71 f;
+    public final String a;
+    public final String b;
 
-    public c71(dk dkVar) {
-        this.a = dkVar;
+    static {
+        String a = daf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = daf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = daf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new l64("proto"), new l64("json"))));
+        e = new c71(a, null);
+        f = new c71(a2, a3);
     }
 
-    public static c71 a(int i) {
-        gv3[] values;
-        da9 da9Var;
-        if (i == -262) {
-            da9Var = da9.RS1;
-        } else {
-            da9[] values2 = da9.values();
-            int length = values2.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    da9 da9Var2 = values2[i2];
-                    if (da9Var2.a == i) {
-                        da9Var = da9Var2;
-                        break;
+    public c71(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public static c71 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        String str2 = null;
+        if (str.startsWith("1$")) {
+            String[] split = str.substring(2).split("\\Q\\\\E", 2);
+            if (split.length == 2) {
+                String str3 = split[0];
+                if (!str3.isEmpty()) {
+                    String str4 = split[1];
+                    if (!str4.isEmpty()) {
+                        str2 = str4;
                     }
-                    i2++;
-                } else {
-                    for (gv3 gv3Var : gv3.values()) {
-                        if (gv3Var.a == i) {
-                            da9Var = gv3Var;
-                        }
-                    }
-                    throw new Exception(ah4.n(i, "Algorithm with COSE value ", " not supported"));
+                    return new c71(str3, str2);
                 }
+                ei6.j("Missing endpoint in CCTDestination extras");
+                return null;
             }
+            ei6.j("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
         }
-        return new c71(da9Var);
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof c71) && this.a.a() == ((c71) obj).a.a()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return ah4.y("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+        ei6.j("Version marker missing from extras");
+        return null;
     }
 }

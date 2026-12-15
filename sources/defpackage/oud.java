@@ -1,18 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class oud {
-    public static final int a = 0;
+public final class oud implements cz7 {
+    public static final oud a = new Object();
 
     static {
-        oud.class.getClassLoader();
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        throw new ClassCastException();
     }
 }

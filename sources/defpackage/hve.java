@@ -1,10 +1,17 @@
 package defpackage;
-public final class hve extends scd {
-    public final ope b;
+public final class hve implements cz7 {
+    public static final hve a = new Object();
 
-    public hve(ope opeVar) {
-        super((byte) 5, false);
-        this.b = opeVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

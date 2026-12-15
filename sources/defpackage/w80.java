@@ -1,21 +1,55 @@
 package defpackage;
-public final class w80 implements fy7 {
-    public static final w80 a = new Object();
-    public static final be4 b = be4.c("rolloutId");
-    public static final be4 c = be4.c("parameterKey");
-    public static final be4 d = be4.c("parameterValue");
-    public static final be4 e = be4.c("variantId");
-    public static final be4 f = be4.c("templateVersion");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        nu9 nu9Var = (nu9) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((sb0) nu9Var).b);
-        sb0 sb0Var = (sb0) nu9Var;
-        gy7Var.a(c, sb0Var.c);
-        gy7Var.a(d, sb0Var.d);
-        gy7Var.a(e, sb0Var.e);
-        gy7Var.g(f, sb0Var.f);
+import android.app.Activity;
+import android.app.Fragment;
+import android.app.FragmentTransaction;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+public abstract class w80 {
+    public static final long a = SystemClock.elapsedRealtime();
+    public static final int b = 0;
+
+    public static void a(Task task, Activity activity) {
+        ?? obj = new Object();
+        int incrementAndGet = lwd.f.incrementAndGet();
+        obj.a = incrementAndGet;
+        lwd.e.put(incrementAndGet, obj);
+        lwd.d.postDelayed(obj, 600000L);
+        task.addOnCompleteListener(obj);
+        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
+        int i = obj.a;
+        Bundle bundle = new Bundle();
+        bundle.putInt("resolveCallId", i);
+        bundle.putInt("requestCode", 991);
+        bundle.putLong("initializationElapsedRealtime", a);
+        Fragment fragment = new Fragment();
+        fragment.setArguments(bundle);
+        int i2 = obj.a;
+        StringBuilder sb = new StringBuilder(58);
+        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
+        sb.append(i2);
+        beginTransaction.add(fragment, sb.toString()).commit();
+    }
+
+    public static void b(Activity activity, int i, int i2, Intent intent) {
+        PendingIntent createPendingResult = activity.createPendingResult(i, intent, 1073741824);
+        if (createPendingResult == null) {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
+                return;
+            }
+            return;
+        }
+        try {
+            createPendingResult.send(i2);
+        } catch (PendingIntent.CanceledException e) {
+            if (Log.isLoggable("AutoResolveHelper", 6)) {
+                Log.e("AutoResolveHelper", "Exception sending pending result", e);
+            }
+        }
     }
 }

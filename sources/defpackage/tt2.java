@@ -1,40 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tt2 implements Runnable {
-    public final byte a;
-    public final ConferenceCall b;
-    public final long c;
-    public final TLObject d;
-    public final TLRPC.TL_error e;
+import java.util.List;
+public final class tt2 implements fha {
+    public final fha a;
+    public final wu5 b;
 
-    public tt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public tt2(fha fhaVar, List list) {
+        this.a = fhaVar;
+        this.b = wu5.q(list);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                return;
-            case 1:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                return;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                return;
-        }
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final long g() {
+        return this.a.g();
+    }
+
+    @Override
+    public final boolean u(nh6 nh6Var) {
+        return this.a.u(nh6Var);
+    }
+
+    @Override
+    public final long v() {
+        return this.a.v();
+    }
+
+    @Override
+    public final void w(long j) {
+        this.a.w(j);
     }
 }

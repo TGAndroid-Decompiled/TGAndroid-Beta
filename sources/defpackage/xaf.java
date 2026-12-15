@@ -1,37 +1,57 @@
 package defpackage;
-
-import java.util.Map;
 public abstract class xaf {
-    public static zec a(zec zecVar, String[] strArr, Map map) {
-        int i = 0;
-        if (zecVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (zec) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                zec zecVar2 = new zec();
-                int length = strArr.length;
-                while (i < length) {
-                    zecVar2.a((zec) map.get(strArr[i]));
-                    i++;
+    public static String a(z61 z61Var) {
+        StringBuilder sb = new StringBuilder(z61Var.size());
+        for (int i = 0; i < z61Var.size(); i++) {
+            byte h = z61Var.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
                 }
-                return zecVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                zecVar.a((zec) map.get(strArr[0]));
-                return zecVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    zecVar.a((zec) map.get(strArr[i]));
-                    i++;
-                }
+            } else {
+                sb.append("\\\"");
             }
         }
-        return zecVar;
+        return sb.toString();
     }
 }

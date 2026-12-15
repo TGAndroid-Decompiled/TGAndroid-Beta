@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class fl0 extends bc3 {
+public final class fl0 extends pc3 {
     public Bitmap a;
     public final hl0 b;
 

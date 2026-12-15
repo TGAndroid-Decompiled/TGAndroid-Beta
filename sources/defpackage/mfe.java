@@ -1,64 +1,37 @@
 package defpackage;
-public final class mfe extends a1f {
-    private static final mfe zzi;
-    private static volatile q9f zzj;
-    private int zzc;
-    private tee zzd;
-    private hfe zze;
-    private dfe zzf;
-    private int zzg;
-    private boolean zzh;
+
+import java.io.PrintStream;
+public abstract class mfe {
+    public static final ihf a;
 
     static {
-        ?? a1fVar = new a1f();
-        zzi = a1fVar;
-        a1f.g(mfe.class, a1fVar);
-    }
-
-    public static lfe k() {
-        return (lfe) ((w0f) zzi.d(5));
-    }
-
-    @Override
-    public final Object d(int i) {
-        q9f q9fVar;
-        switch (age.a[i - 1]) {
-            case 1:
-                return new a1f();
-            case 2:
-                return new w0f(zzi);
-            case 3:
-                return new faf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
-            case 4:
-                return zzi;
-            case 5:
-                q9f q9fVar2 = zzj;
-                if (q9fVar2 == null) {
-                    synchronized (mfe.class) {
-                        q9f q9fVar3 = zzj;
-                        q9fVar = q9fVar3;
-                        if (q9fVar3 == null) {
-                            ?? obj = new Object();
-                            zzj = obj;
-                            q9fVar = obj;
-                        }
-                    }
-                    return q9fVar;
-                }
-                return q9fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                t8d.b();
-                break;
+        ihf gfeVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            if (num != null && num.intValue() >= 19) {
+                gfeVar = new gfe((byte) 1);
+            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
+                gfeVar = new cge();
+            } else {
+                gfeVar = new gfe((byte) 0);
+            }
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = gfe.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + 133);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            gfeVar = new gfe((byte) 0);
         }
-        return null;
-    }
-
-    public final void j(dfe dfeVar) {
-        this.zzf = dfeVar;
-        this.zzc |= 4;
+        a = gfeVar;
     }
 }

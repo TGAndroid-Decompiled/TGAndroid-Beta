@@ -1,6 +1,6 @@
 package defpackage;
-public abstract class bte {
-    public abstract void a(Throwable th);
-
-    public abstract void b(k7d k7dVar);
+public final class bte extends RuntimeException {
+    public bte() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    }
 }

@@ -12,8 +12,8 @@ public final class e42 {
     }
 
     public static e42 a(Object obj) {
-        if (obj instanceof mx2) {
-            return new e42(2, ((mx2) obj).a);
+        if (obj instanceof yx2) {
+            return new e42(2, ((yx2) obj).a);
         }
         if (obj instanceof TLRPC.User) {
             return new e42(1, ((TLRPC.User) obj).id);
@@ -36,6 +36,6 @@ public final class e42 {
     }
 
     public final int hashCode() {
-        return Objects.hash(zr8.b(this.a), Long.valueOf(this.b));
+        return Objects.hash(zs8.b(this.a), Long.valueOf(this.b));
     }
 }

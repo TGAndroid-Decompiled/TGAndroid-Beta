@@ -1,36 +1,23 @@
 package defpackage;
+public final class bw9 {
+    public final byte a;
+    public final o89 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-public final class bw9 extends CameraView {
-    private final Path a;
-    public final cw9 b;
-
-    public bw9(cw9 cw9Var, Context context) {
-        super(context, true, false);
-        this.b = cw9Var;
-        this.a = new Path();
+    public bw9(o89 o89Var, byte b) {
+        this.a = b;
+        this.b = o89Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        ((hd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public final void a(Exception exc) {
+        byte b = this.a;
+        o89 o89Var = this.b;
+        switch (b) {
+            case 0:
+                ((cy9) o89Var.b).i.post(new sx9(o89Var, exc, (byte) 0));
+                return;
+            default:
+                ((cy9) o89Var.b).i.post(new sx9(o89Var, exc, (byte) 1));
+                return;
+        }
     }
 }

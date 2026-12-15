@@ -1,39 +1,33 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
 public final class v40 implements Runnable {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+    public final vj2 b;
+    public final xl5 c;
 
-    public v40(Object obj, long j, long j2, Object obj2, byte b) {
+    public v40(vj2 vj2Var, xl5 xl5Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
-        this.e = obj2;
+        this.b = vj2Var;
+        this.c = xl5Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v40.run():void");
-    }
-
-    public v40(Object obj, long j, TLObject tLObject, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = tLObject;
-        this.c = j2;
-    }
-
-    public v40(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = j2;
+        byte b = this.a;
+        xl5 xl5Var = this.c;
+        vj2 vj2Var = this.b;
+        switch (b) {
+            case 0:
+                String str = gmc.a;
+                zc3 zc3Var = ((j94) ((x40) vj2Var.c)).a.s;
+                ok U = zc3Var.U();
+                zc3Var.V(U, 1032, new yc3(U, xl5Var, (byte) 7));
+                return;
+            default:
+                String str2 = gmc.a;
+                zc3 zc3Var2 = ((j94) ((x40) vj2Var.c)).a.s;
+                ok U2 = zc3Var2.U();
+                zc3Var2.V(U2, 1031, new vc3(U2, xl5Var, (byte) 20));
+                return;
+        }
     }
 }

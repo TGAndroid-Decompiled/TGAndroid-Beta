@@ -1,34 +1,42 @@
 package defpackage;
-public final class ma0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+public final class ma0 extends h23 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public final na0 a() {
-        if (this.g != 31) {
-            StringBuilder sb = new StringBuilder();
-            if ((this.g & 1) == 0) {
-                sb.append(" batteryVelocity");
-            }
-            if ((this.g & 2) == 0) {
-                sb.append(" proximityOn");
-            }
-            if ((this.g & 4) == 0) {
-                sb.append(" orientation");
-            }
-            if ((this.g & 8) == 0) {
-                sb.append(" ramUsed");
-            }
-            if ((this.g & 16) == 0) {
-                sb.append(" diskUsed");
-            }
-            xpb.d(ku2.n("Missing required properties:", sb));
-            return null;
+    public ma0(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return new na0(this.a, this.b, this.c, this.d, this.e, this.f);
+        if (obj instanceof h23) {
+            ma0 ma0Var = (ma0) ((h23) obj);
+            if (this.a.equals(ma0Var.a) && this.b == ma0Var.b && this.c == ma0Var.c && this.d == ma0Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode ^ i;
+    }
+
+    public final String toString() {
+        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
     }
 }

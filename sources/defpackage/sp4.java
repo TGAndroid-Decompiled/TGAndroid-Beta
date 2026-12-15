@@ -1,8 +1,9 @@
 package defpackage;
-public interface sp4 {
-    void a(int i, int i2, int i3);
 
-    void b(int i, int i2, int i3);
-
-    int c(int i, int i2);
+import android.view.MenuItem;
+public final class sp4 implements MenuItem.OnMenuItemClickListener {
+    @Override
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        return false;
+    }
 }

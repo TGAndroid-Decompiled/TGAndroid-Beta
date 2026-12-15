@@ -1,29 +1,16 @@
 package defpackage;
 
-import android.view.View;
-public final class s05 implements View.OnClickListener {
-    public final byte a;
-    public final w05 b;
-    public final Runnable c;
-
-    public s05(w05 w05Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = w05Var;
-        this.c = runnable;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        w05 w05Var = this.b;
-        switch (b) {
-            case 0:
-                w05Var.c(runnable);
-                return;
-            default:
-                w05Var.c(runnable);
-                return;
-        }
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class s05 {
+    public long a;
+    public String b;
+    public TLRPC.Document d;
+    public TL_stars.starGiftAttributeBackdrop e;
+    public String f;
+    public Integer g;
+    public int i;
+    public boolean j;
+    public int c = -1;
+    public double h = -1.0d;
 }

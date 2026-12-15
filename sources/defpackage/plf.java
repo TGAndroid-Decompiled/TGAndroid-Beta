@@ -1,41 +1,57 @@
 package defpackage;
-public final class plf extends isf {
-    private static final plf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
-
-    static {
-        plf plfVar = new plf();
-        zzb = plfVar;
-        isf.e(plf.class, plfVar);
-    }
-
-    @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            byte b = 1;
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            if (isfVar == null) {
-                                b = 0;
-                            }
-                            this.zzh = b;
-                            return null;
+public abstract class plf {
+    public static String a(dtf dtfVar) {
+        StringBuilder sb = new StringBuilder(dtfVar.j());
+        for (int i = 0; i < dtfVar.j(); i++) {
+            byte h = dtfVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
                         }
-                        return zzb;
+                    } else {
+                        sb.append("\\\\");
                     }
-                    return new hsf(zzb);
+                } else {
+                    sb.append("\\'");
                 }
-                return new plf();
+            } else {
+                sb.append("\\\"");
             }
-            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", cl5.s, "zzf", "zzg", psf.F});
         }
-        return Byte.valueOf(this.zzh);
+        return sb.toString();
     }
 }

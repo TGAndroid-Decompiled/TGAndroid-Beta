@@ -1,22 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class xi1 extends qb8 {
-    public final yi1 H;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class xi1 extends zf9 {
+    public final Activity c;
+    public final rxb d;
+    public final int e;
+    public final zi1 f;
 
-    public xi1(yi1 yi1Var, Context context, int i, long j, ewb ewbVar) {
-        super(i, j, ewbVar, context);
-        this.H = yi1Var;
+    public xi1(zi1 zi1Var, Activity activity, rxb rxbVar, int i) {
+        this.f = zi1Var;
+        this.c = activity;
+        this.d = rxbVar;
+        this.e = i;
     }
 
     @Override
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        yi1 yi1Var = this.H;
-        TextView textView = yi1Var.d;
-        if (textView != null) {
-            textView.setTextColor(yi1Var.b.h.getTextColor());
+    public final boolean D(bh9 bh9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        yi7 yi7Var = ij7.s1(this.e).H3;
+        if (yi7Var == null) {
+            return 0;
         }
+        return yi7Var.c.size();
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        boolean z;
+        yi1 yi1Var = (yi1) bh9Var.a;
+        xyb.h(vxb.X5, this.d, yi1Var);
+        if (i == this.f.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yi1Var.s = z;
+        yi1Var.w.f(z, true);
+        yi1Var.invalidate();
+        yi7 yi7Var = ij7.s1(this.e).H3;
+        if (yi7Var != null) {
+            ArrayList arrayList = yi7Var.c;
+            if (i >= 0 && i < arrayList.size()) {
+                yi1Var.a((xi7) arrayList.get(i));
+            }
+        }
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        return new bh9(new yi1(this.f, this.c));
     }
 }

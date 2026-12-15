@@ -1,19 +1,27 @@
 package defpackage;
-public final class zc6 {
-    public static zw5 a(long j, Object obj) {
-        int i;
-        zw5 zw5Var = (zw5) jic.h(j, obj);
-        if (!((t3) zw5Var).a) {
-            int size = zw5Var.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            p49 j2 = ((p49) zw5Var).j(i);
-            jic.o(j, obj, j2);
-            return j2;
+public final class zc6 implements Runnable {
+    public final byte a;
+    public final ad6 b;
+    public final ed6 c;
+
+    public zc6(ad6 ad6Var, ed6 ed6Var, byte b) {
+        this.a = b;
+        this.b = ad6Var;
+        this.c = ed6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ed6 ed6Var = this.c;
+        ad6 ad6Var = this.b;
+        switch (b) {
+            case 0:
+                ad6Var.l(ed6Var, false);
+                return;
+            default:
+                ad6Var.l(ed6Var, false);
+                return;
         }
-        return zw5Var;
     }
 }

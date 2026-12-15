@@ -1,28 +1,23 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class pwc extends AnimatorListenerAdapter {
-    public final qwc a;
+import org.webrtc.RendererCommon;
+public abstract class pwc {
+    public static final int[] a;
 
-    public pwc(qwc qwcVar) {
-        this.a = qwcVar;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        qwc qwcVar = this.a;
-        qwcVar.e = qwcVar.c;
-        qwcVar.f = qwcVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        qwcVar.c = am.M(12.0f) + secureRandom.nextInt(am.M(16.0f));
-        qwcVar.d = am.M(12.0f) + secureRandom.nextInt(am.M(16.0f));
-        ValueAnimator valueAnimator = qwcVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
     }
 }

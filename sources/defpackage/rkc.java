@@ -1,4 +1,12 @@
 package defpackage;
-public interface rkc {
-    Object g(Integer num, Object obj);
+
+import android.graphics.Canvas;
+public final class rkc extends pm {
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, bm.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
+    }
 }

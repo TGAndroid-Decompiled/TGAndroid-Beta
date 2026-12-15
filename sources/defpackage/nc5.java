@@ -1,24 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class nc5 extends TextView {
-    public final RectF a;
-    public final xe5 b;
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class nc5 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final sf5 b;
 
-    public nc5(xe5 xe5Var, Context context) {
-        super(context);
-        this.b = xe5Var;
-        this.a = new RectF();
+    public nc5(sf5 sf5Var, byte b) {
+        this.a = b;
+        this.b = sf5Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        sf5 sf5Var = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (sf5Var.n2 && (S instanceof gw1)) {
+                    ((gw1) S).fa(true, true);
+                    return;
+                }
+                return;
+            case 1:
+                sf5Var.dismiss();
+                return;
+            case 2:
+                sf5Var.g2 = null;
+                return;
+            default:
+                sf5Var.u3 = null;
+                return;
+        }
     }
 }

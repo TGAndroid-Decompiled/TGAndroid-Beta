@@ -1,20 +1,18 @@
 package defpackage;
-public final class ma3 extends ez2 {
-    public va3 a;
-    public int b;
-    public Object c;
-    public final va3 d;
-    public int e;
+public final class ma3 {
+    public final eq7 a;
+    public final ih9 b;
+    public final lh9 c;
+    public final jb3 d;
 
-    public ma3(va3 va3Var, ez2 ez2Var) {
-        super(ez2Var);
-        this.d = va3Var;
+    public ma3(eq7 eq7Var, ih9 ih9Var, lh9 lh9Var, jb3 jb3Var) {
+        this.a = eq7Var;
+        this.b = ih9Var;
+        this.c = lh9Var;
+        this.d = jb3Var;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.f(this);
+    public final java.lang.Object a(defpackage.t93 r9, defpackage.rz2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma3.a(t93, rz2):java.lang.Object");
     }
 }

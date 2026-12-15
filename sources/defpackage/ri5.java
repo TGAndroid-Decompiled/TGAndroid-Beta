@@ -1,156 +1,103 @@
 package defpackage;
 
-import android.graphics.Path;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class ri5 implements ss3 {
-    public final boolean E;
-    public boolean F;
-    public TLRPC.MessageExtendedMedia G;
-    public String H;
-    public final RadialProgress2 I;
-    public int J;
-    public final int K;
-    public final int L;
-    public int M;
-    public ysb N;
-    public boolean O;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public final td2 e;
-    public final ImageReceiver f;
-    public boolean h;
-    public final int n;
-    public final int r;
-    public final float[] s = new float[8];
-    public final Path w = new Path();
-    public String x;
-    public final boolean y;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UsersSelectActivity;
+public final class ri5 implements View.OnKeyListener {
+    public final byte a;
+    public boolean b;
+    public final e c;
 
-    public ri5(td2 td2Var, ca7 ca7Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
-        int i3;
-        boolean z2;
-        this.J = 4;
-        this.L = 0;
-        this.M = 0;
-        this.e = td2Var;
-        this.y = z;
-        this.E = false;
-        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
-            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
-            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && ca7.K4(messageMedia.document)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            i3 = (int) Math.max(1L, Math.round(ca7.H0(messageMedia.document)));
-            this.L = i3;
-        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
-            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
-            if ((tL_messageExtendedMediaPreview.flags & 4) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            i3 = tL_messageExtendedMediaPreview.video_duration;
-            this.L = i3;
-        } else {
-            i3 = 0;
-            z2 = false;
-        }
-        if (z2) {
-            this.M = i3;
-            this.N = new ysb(am.h0(i3, true, false), 12.0f, null);
-        }
-        ImageReceiver imageReceiver = new ImageReceiver(td2Var);
-        this.f = imageReceiver;
-        imageReceiver.p1 = null;
-        this.n = i;
-        this.r = i2;
-        this.K = us3.q(td2Var.c6).k();
-        c(messageExtendedMedia, ca7Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(td2Var, td2Var.getResourcesProvider());
-        this.I = radialProgress2;
-        int a = a();
-        this.J = a;
-        radialProgress2.setIcon(a, false, false);
-    }
-
-    public final int a() {
-        if (this.E && !this.F) {
-            return 0;
-        }
-        return 4;
-    }
-
-    public final void b(int i) {
-        if (i != this.J) {
-            this.J = i;
-            this.I.setIcon(i, true, true);
-        }
-    }
-
-    public final void c(org.telegram.tgnet.TLRPC.MessageExtendedMedia r14, defpackage.ca7 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ri5.c(org.telegram.tgnet.TLRPC$MessageExtendedMedia, ca7):void");
+    public ri5(e eVar, byte b) {
+        this.a = b;
+        this.c = eVar;
     }
 
     @Override
-    public final int getObserverTag() {
-        return this.K;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        e eVar = this.c;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                zi5 zi5Var = (zi5) eVar;
+                if (i == 67) {
+                    if (keyEvent.getAction() == 0) {
+                        if (zi5Var.f.r.length() != 0) {
+                            z = false;
+                        }
+                        this.b = z;
+                    } else if (keyEvent.getAction() == 1 && this.b && !zi5Var.b0.isEmpty()) {
+                        zi5Var.h.c((gj5) o40.h(1, zi5Var.b0));
+                        zi5Var.y0();
+                        zi5Var.n0();
+                        return true;
+                    }
+                }
+                return false;
+            default:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
+                ArrayList arrayList = usersSelectActivity.Q;
+                if (i == 67) {
+                    if (keyEvent.getAction() == 0) {
+                        if (usersSelectActivity.c.length() != 0) {
+                            z = false;
+                        }
+                        this.b = z;
+                    } else if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
+                        gj5 gj5Var = (gj5) o40.h(1, arrayList);
+                        usersSelectActivity.b.b(gj5Var);
+                        if (usersSelectActivity.y == 2) {
+                            if (gj5Var.getUid() == -9223372036854775800L) {
+                                usersSelectActivity.L &= -2;
+                            } else if (gj5Var.getUid() == -9223372036854775799L) {
+                                usersSelectActivity.L &= -3;
+                            } else if (gj5Var.getUid() == Long.MIN_VALUE) {
+                                usersSelectActivity.L &= -5;
+                            } else if (gj5Var.getUid() == -9223372036854775807L) {
+                                usersSelectActivity.L &= -9;
+                            }
+                        } else if (gj5Var.getUid() == Long.MIN_VALUE) {
+                            int i2 = usersSelectActivity.L;
+                            int i3 = ij7.w5;
+                            usersSelectActivity.L = i2 & (-2);
+                        } else if (gj5Var.getUid() == -9223372036854775807L) {
+                            int i4 = usersSelectActivity.L;
+                            int i5 = ij7.w5;
+                            usersSelectActivity.L = i4 & (-3);
+                        } else if (gj5Var.getUid() == -9223372036854775806L) {
+                            int i6 = usersSelectActivity.L;
+                            int i7 = ij7.w5;
+                            usersSelectActivity.L = i6 & (-5);
+                        } else if (gj5Var.getUid() == -9223372036854775805L) {
+                            int i8 = usersSelectActivity.L;
+                            int i9 = ij7.w5;
+                            usersSelectActivity.L = i8 & (-9);
+                        } else if (gj5Var.getUid() == -9223372036854775804L) {
+                            int i10 = usersSelectActivity.L;
+                            int i11 = ij7.w5;
+                            usersSelectActivity.L = i10 & (-17);
+                        } else if (gj5Var.getUid() == -9223372036854775803L) {
+                            int i12 = usersSelectActivity.L;
+                            int i13 = ij7.w5;
+                            usersSelectActivity.L = i12 & (-33);
+                        } else if (gj5Var.getUid() == -9223372036854775802L) {
+                            int i14 = usersSelectActivity.L;
+                            int i15 = ij7.w5;
+                            usersSelectActivity.L = i14 & (-65);
+                        } else if (gj5Var.getUid() == -9223372036854775801L) {
+                            int i16 = usersSelectActivity.L;
+                            int i17 = ij7.w5;
+                            usersSelectActivity.L = i16 & (-129);
+                        }
+                        usersSelectActivity.e0();
+                        usersSelectActivity.b0();
+                        return true;
+                    }
+                }
+                return false;
         }
-        this.G.downloadProgress = min;
-        this.I.o(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void m(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.G.uploadProgress = min;
-        this.I.o(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else if (this.y) {
-            a = 6;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void O(String str) {
     }
 }

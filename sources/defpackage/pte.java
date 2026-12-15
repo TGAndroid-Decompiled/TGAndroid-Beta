@@ -1,97 +1,34 @@
 package defpackage;
 public abstract class pte {
-    public static final int a = 0;
+    public static final Class a;
+    public static final boolean b;
 
     static {
-        if (ate.e && ate.d) {
-            int i = t5e.a;
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
-    }
-
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    pb5.h();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
         } else {
-            return -1;
+            z = false;
         }
+        b = z;
     }
 
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pte.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new kte(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
-        }
-        if (i2 >= length) {
-            return i2;
-        }
-        vuf.b(i2 + 4294967296L);
-        return 0;
-    }
-
-    public static boolean d(int r6, int r7, byte[] r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pte.d(int, int, byte[]):boolean");
+        return false;
     }
 }

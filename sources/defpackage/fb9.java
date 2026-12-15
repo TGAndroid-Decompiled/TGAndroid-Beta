@@ -1,75 +1,233 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-public final class fb9 extends df9 {
-    public final int c;
-    public final Context d;
-    public final ewb e;
-    public final boolean f;
-    public final mb9 h;
+import android.view.animation.DecelerateInterpolator;
+public final class fb9 {
+    public static DecelerateInterpolator y;
+    public final View i;
+    public boolean k;
+    public boolean l;
+    public Drawable m;
+    public Drawable n;
+    public final Paint p;
+    public boolean s;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
+    public float j = 1.0f;
+    public int o = -1;
+    public int q = bm.M(4.0f);
+    public Paint r = null;
+    public float t = 3000.0f;
+    private final Path u = new Path();
+    public final Matrix v = new Matrix();
+    public final PathMeasure w = new PathMeasure();
+    private final Path x = new Path();
 
-    public fb9(mb9 mb9Var, int i, Context context, ewb ewbVar, boolean z) {
-        this.h = mb9Var;
-        this.c = i;
-        this.d = context;
-        this.e = ewbVar;
-        this.f = z;
-    }
-
-    @Override
-    public final int b() {
-        int i;
-        mb9 mb9Var = this.h;
-        int size = mb9Var.n.size();
-        if (!mb9Var.I.isEmpty() && !li7.s1(this.c).N3()) {
-            i = 1;
-        } else {
-            i = 0;
+    public fb9(View view) {
+        if (y == null) {
+            y = new DecelerateInterpolator();
         }
-        return size + i;
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeWidth(bm.M(3.0f));
+        Paint paint2 = new Paint(1);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        new Paint(1);
+        this.i = view;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i < this.h.n.size()) {
-            return 0;
+    public final void a(Canvas canvas) {
+        Paint paint;
+        Drawable drawable = this.n;
+        RectF rectF = this.g;
+        if (drawable != null) {
+            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
+            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.n.draw(canvas);
         }
-        return 1;
-    }
-
-    @Override
-    public final void t(zf9 zf9Var, int i) {
-        if (zf9Var.f == 0) {
-            ((bb9) zf9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
-        }
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        FrameLayout bb9Var;
-        if (i != 0) {
-            mb9 mb9Var = this.h;
-            x87 x87Var = mb9Var.K;
-            if (x87Var != null) {
-                if (x87Var.getParent() != null) {
-                    ((ViewGroup) mb9Var.K.getParent()).removeView(mb9Var.K);
-                }
+        Drawable drawable2 = this.m;
+        if (drawable2 != null) {
+            if (this.n != null) {
+                drawable2.setAlpha((int) go4.y(1.0f, this.j, 255.0f, 1.0f));
             } else {
-                mb9Var.e();
+                drawable2.setAlpha(255);
             }
-            Context context = this.d;
-            bb9Var = new FrameLayout(context);
-            View view = new View(context);
-            hxb.i(view, hxb.K(0.06f, jwb.E8), this.e);
-            bb9Var.addView(view, b1f.c(8.0f, -1));
-            bb9Var.addView(mb9Var.K, b1f.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
-        } else {
-            bb9Var = new bb9(0, this.c, this.e, this.d, true, this.f);
+            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.m.draw(canvas);
         }
-        return new zf9(bb9Var);
+        if (!this.k && !this.l) {
+            g(false);
+            return;
+        }
+        Paint paint2 = this.r;
+        if (paint2 != null) {
+            paint = paint2;
+        } else {
+            int i = this.o;
+            Paint paint3 = this.p;
+            paint3.setColor(i);
+            if (this.l) {
+                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
+            } else {
+                paint3.setAlpha(255);
+            }
+            paint = paint3;
+        }
+        float f = rectF.left;
+        float f2 = this.q;
+        RectF rectF2 = this.h;
+        rectF2.set(f + f2, rectF.top + f2, rectF.right - f2, rectF.bottom - f2);
+        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
+        g(true);
+    }
+
+    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        if (this.s) {
+            float height = rectF.height() * 0.32f;
+            if (Math.abs(f2) == 360.0f) {
+                canvas.drawRoundRect(rectF, height, height, paint);
+                return;
+            }
+            float f3 = ((((int) f) / 90) * 90) + 90;
+            float f4 = (-199.0f) + f3;
+            float f5 = ((f + f2) - f4) / 360.0f;
+            this.u.rewind();
+            this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
+            Matrix matrix = this.v;
+            matrix.reset();
+            matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
+            this.u.transform(matrix);
+            Path path = this.u;
+            PathMeasure pathMeasure = this.w;
+            pathMeasure.setPath(path, false);
+            float length = pathMeasure.getLength();
+            this.x.reset();
+            pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
+            this.x.rLineTo(0.0f, 0.0f);
+            canvas.drawPath(this.x, paint);
+            if (f5 > 1.0f) {
+                b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
+                return;
+            }
+            return;
+        }
+        canvas.drawArc(rectF, f, f2, false, paint);
+    }
+
+    public final void c() {
+        int M = bm.M(2.0f);
+        RectF rectF = this.g;
+        int i = ((int) rectF.left) - M;
+        int i2 = ((int) rectF.top) - M;
+        int i3 = M << 1;
+        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
+    }
+
+    public final void d(Drawable drawable, boolean z, boolean z2) {
+        Drawable drawable2;
+        this.a = System.currentTimeMillis();
+        if (z2 && (drawable2 = this.m) != drawable) {
+            this.n = drawable2;
+            this.l = this.k;
+            this.j = 1.0f;
+            e(z2, 1.0f);
+        } else {
+            this.n = null;
+            this.l = false;
+        }
+        this.k = z;
+        this.m = drawable;
+        if (!z2) {
+            this.i.invalidate();
+        } else {
+            c();
+        }
+    }
+
+    public final void e(boolean z, float f) {
+        if (f != 1.0f && this.j != 0.0f && this.n != null) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        if (!z) {
+            this.f = f;
+            this.d = f;
+        } else {
+            float f2 = this.f;
+            if (f2 > f) {
+                this.f = f;
+                f2 = f;
+            }
+            this.d = f2;
+        }
+        this.c = f;
+        this.e = 0L;
+        c();
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.g.set(i, i2, i3, i4);
+    }
+
+    public final void g(boolean z) {
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (z) {
+            if (this.f != 1.0f) {
+                this.b = (((float) (360 * j)) / this.t) + this.b;
+                float f = this.c;
+                float f2 = this.d;
+                float f3 = f - f2;
+                if (f3 > 0.0f) {
+                    long j2 = this.e + j;
+                    this.e = j2;
+                    if (j2 >= 300) {
+                        this.f = f;
+                        this.d = f;
+                        this.e = 0L;
+                    } else {
+                        this.f = (y.getInterpolation(((float) j2) / 300.0f) * f3) + f2;
+                    }
+                }
+                c();
+            }
+            if (this.f >= 1.0f && this.n != null) {
+                float f4 = this.j - (((float) j) / 200.0f);
+                this.j = f4;
+                if (f4 <= 0.0f) {
+                    this.j = 0.0f;
+                    this.n = null;
+                }
+                c();
+            }
+        } else if (this.n != null) {
+            float f5 = this.j - (((float) j) / 200.0f);
+            this.j = f5;
+            if (f5 <= 0.0f) {
+                this.j = 0.0f;
+                this.n = null;
+            }
+            c();
+        }
     }
 }

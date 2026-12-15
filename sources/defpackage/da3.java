@@ -1,125 +1,146 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Set;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public final class da3 extends hob implements rv4 {
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
+import org.webrtc.EglBase;
+import org.webrtc.EglThread;
+public final class da3 implements Callable {
     public final byte a;
-    public Object b;
+    public final Object b;
     public final Object c;
 
-    public da3(Object obj, dz2 dz2Var, byte b) {
-        super(2, dz2Var);
-        this.a = b;
-        this.c = obj;
+    public da3(byte[] bArr, int[] iArr) {
+        this.a = (byte) 2;
+        this.c = bArr;
+        this.b = iArr;
     }
 
     @Override
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
+    public final Object call() {
+        EglBase.EglConnection lambda$create$0;
+        String str;
+        ServiceInfo serviceInfo;
+        String str2;
+        String str3;
+        int i;
+        ComponentName startService;
+        int i2 = -1;
+        int i3 = 0;
+        switch (this.a) {
             case 0:
-                da3 da3Var = new da3((o8b) obj2, dz2Var, (byte) 0);
-                da3Var.b = obj;
-                return da3Var;
+                byte[] bArr = (byte[]) this.c;
+                return fz.h(bArr.length, ((ea3) this.b).c, bArr);
             case 1:
-                da3 da3Var2 = new da3((fs2) obj2, dz2Var, (byte) 1);
-                da3Var2.b = obj;
-                return da3Var2;
-            case 2:
-                da3 da3Var3 = new da3((dv4) obj2, dz2Var, (byte) 2);
-                da3Var3.b = obj;
-                return da3Var3;
-            default:
-                da3 da3Var4 = new da3((Set) obj2, dz2Var, (byte) 3);
-                da3Var4.b = obj;
-                return da3Var4;
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        mhc mhcVar = mhc.a;
-        switch (b) {
-            case 0:
-                return ((da3) create((o8b) obj, (dz2) obj2)).invokeSuspend(mhcVar);
-            case 1:
-                ((da3) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhcVar);
-                return mhcVar;
-            case 2:
-                ((da3) create((ep7) obj, (dz2) obj2)).invokeSuspend(mhcVar);
-                return mhcVar;
-            default:
-                return ((da3) create((ep7) obj, (dz2) obj2)).invokeSuspend(mhcVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        mhc mhcVar = mhc.a;
-        boolean z = false;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                w6f.b(obj);
-                o8b o8bVar = (o8b) this.b;
-                if ((o8bVar instanceof r83) && o8bVar.a <= ((o8b) obj2).a) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                w6f.b(obj);
-                qz2 c = ((yz2) this.b).c();
-                fs2 fs2Var = (fs2) obj2;
+                ea3 ea3Var = (ea3) this.b;
+                Uri uri = (Uri) this.c;
+                ca3 createDataSource = ea3Var.b.createDataSource();
+                int i4 = ea3Var.c;
                 try {
-                    pzb pzbVar = new pzb();
-                    pzbVar.f = nze.c(nze.b(c), true, pzbVar);
-                    while (true) {
-                        Unsafe unsafe = ay.a;
-                        long j = pzb.h;
-                        int intVolatile = unsafe.getIntVolatile(pzbVar, j);
-                        if (intVolatile != 0) {
-                            if (intVolatile != 2 && intVolatile != 3) {
-                                pzb.n(intVolatile);
-                                throw null;
-                            }
-                        } else if (unsafe.compareAndSwapInt(pzbVar, j, intVolatile, 0)) {
+                    ia3 ia3Var = new ia3(0L, uri);
+                    ld3 ld3Var = (ld3) createDataSource;
+                    ld3Var.open(ia3Var);
+                    byte[] bArr2 = new byte[1024];
+                    int i5 = 0;
+                    while (i3 != -1) {
+                        if (i5 == bArr2.length) {
+                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
+                        }
+                        i3 = ld3Var.read(bArr2, i5, bArr2.length - i5);
+                        if (i3 != -1) {
+                            i5 += i3;
                         }
                     }
-                    fs2Var.invoke();
-                    pzbVar.m();
-                    return mhcVar;
-                } catch (InterruptedException e) {
-                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
+                    Bitmap h = fz.h(copyOf.length, i4, copyOf);
+                    ld3Var.close();
+                    return h;
+                } catch (Throwable th) {
+                    ((ld3) createDataSource).close();
+                    throw th;
                 }
             case 2:
-                w6f.b(obj);
-                ((dv4) obj2).invoke((ep7) this.b);
-                return mhcVar;
+                return DictationLid.e((byte[]) this.c, (int[]) this.b);
+            case 3:
+                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
+                return lambda$create$0;
             default:
-                w6f.b(obj);
-                Set<qr8> keySet = ((ep7) this.b).a().keySet();
-                ArrayList arrayList = new ArrayList(un2.c(keySet, 10));
-                for (qr8 qr8Var : keySet) {
-                    arrayList.add(qr8Var.a);
+                Context context = (Context) this.b;
+                Intent intent = (Intent) this.c;
+                wha E = wha.E();
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Starting service");
                 }
-                Set<String> set = (Set) obj2;
-                if (set != ora.a) {
-                    if (!set.isEmpty()) {
-                        for (String str : set) {
-                            if (!arrayList.contains(str)) {
-                                z = true;
+                ((ArrayDeque) E.e).offer(intent);
+                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
+                intent2.setPackage(context.getPackageName());
+                synchronized (E) {
+                    str = (String) E.b;
+                    if (str == null) {
+                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
+                        str = null;
+                        if (resolveService != null && (serviceInfo = resolveService.serviceInfo) != null) {
+                            if (context.getPackageName().equals(serviceInfo.packageName) && (str2 = serviceInfo.name) != null) {
+                                if (str2.startsWith(".")) {
+                                    str3 = context.getPackageName() + serviceInfo.name;
+                                    E.b = str3;
+                                } else {
+                                    str3 = serviceInfo.name;
+                                    E.b = str3;
+                                }
+                                str = str3;
+                            } else {
+                                Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
                             }
+                        } else {
+                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
                         }
                     }
-                } else {
-                    z = true;
                 }
-                return Boolean.valueOf(z);
+                if (str != null) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
+                    }
+                    intent2.setClassName(context.getPackageName(), str);
+                }
+                try {
+                    if (E.K(context)) {
+                        startService = xsd.d(context, intent2);
+                    } else {
+                        startService = context.startService(intent2);
+                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
+                    }
+                    if (startService == null) {
+                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
+                        i2 = 404;
+                    }
+                } catch (IllegalStateException e) {
+                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
+                    i = 402;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                } catch (SecurityException e2) {
+                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
+                    i = 401;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                }
+                return Integer.valueOf(i2);
         }
+    }
+
+    public da3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

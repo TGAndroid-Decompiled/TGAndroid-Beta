@@ -1,316 +1,160 @@
 package defpackage;
 
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
 import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class l67 implements y57 {
-    public final boolean a;
-    public boolean b;
-    public final e g;
-    public final FrameLayout h;
-    public final b67 i;
-    public final long j;
-    public final int k;
-    public final boolean l;
-    public FrameLayout m;
-    public gbb n;
-    public gbb o;
-    public ye9 p;
-    public ao4 q;
-    public TLRPC.TL_chatInviteImporter r;
-    public k67 s;
-    public String t;
-    public c67 u;
-    public int v;
-    public boolean w;
-    public boolean y;
-    public boolean z;
-    public final ArrayList c = new ArrayList();
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList e = new ArrayList();
-    public final e67 f = new e67(this);
-    public boolean x = true;
-    public boolean A = true;
-    public boolean B = true;
-    public final c67 C = new c67(this, (byte) 0);
-    public final pq2 D = new pq2(this, (byte) 25);
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.TreeSet;
+public final class l67 {
+    public final Context a;
+    public final String b;
 
-    public l67(e eVar, FrameLayout frameLayout, long j, boolean z) {
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = j;
-        int currentAccount = eVar.getCurrentAccount();
-        this.k = currentAccount;
-        this.a = ve2.U(currentAccount, j);
-        this.l = z;
-        this.i = b67.a(currentAccount);
-    }
-
-    public static void k(View view, boolean z, boolean z2) {
-        boolean z3;
-        float f;
-        if (view != null) {
-            int i = 0;
-            if (view.getVisibility() == 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            if (z == z3 && f == view.getAlpha()) {
-                return;
-            }
-            if (z2) {
-                if (z) {
-                    view.setAlpha(0.0f);
-                }
-                view.setVisibility(0);
-                view.animate().alpha(f).setDuration(150L).start();
-                return;
-            }
-            if (!z) {
-                i = 4;
-            }
-            view.setVisibility(i);
-        }
-    }
-
-    public final gbb a() {
-        int i;
-        int i2;
-        if (this.n == null) {
-            e eVar = this.g;
-            gbb gbbVar = new gbb(eVar.getParentActivity(), null, 16, eVar.getResourceProvider());
-            this.n = gbbVar;
-            boolean z = this.a;
-            if (z) {
-                i = 2131747808;
-            } else {
-                i = 2131747857;
-            }
-            gbbVar.d.setText(jh6.M0(i, null));
-            hc6 hc6Var = this.n.e;
-            if (z) {
-                i2 = 2131747807;
-            } else {
-                i2 = 2131747856;
-            }
-            hc6Var.setText(jh6.M0(i2, null));
-            this.n.setAnimateLayoutChange(true);
-            this.n.setVisibility(8);
-        }
-        return this.n;
-    }
-
-    public final ao4 b() {
-        if (this.q == null) {
-            e eVar = this.g;
-            ao4 ao4Var = new ao4(eVar.getParentActivity(), eVar.getResourceProvider());
-            this.q = ao4Var;
-            ao4Var.setAlpha(0.0f);
-            if (this.B) {
-                hxb.h(jwb.d6, eVar.getResourceProvider(), this.q);
-            }
-            this.q.e(jwb.d6, jwb.a7, -1);
-            this.q.setViewType(15);
-            this.q.setMemberRequestButton(this.a);
-        }
-        return this.q;
-    }
-
-    public final gbb c() {
-        if (this.o == null) {
-            e eVar = this.g;
-            gbb gbbVar = new gbb(eVar.getParentActivity(), null, 1, eVar.getResourceProvider());
-            this.o = gbbVar;
-            if (this.B) {
-                hxb.h(jwb.d6, eVar.getResourceProvider(), gbbVar);
-            }
-            this.o.d.setText(jh6.M0(2131747829, null));
-            this.o.e.setText(jh6.M0(2131745463, null));
-            this.o.setAnimateLayoutChange(true);
-            this.o.setVisibility(8);
-        }
-        return this.o;
-    }
-
-    public final void d(TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z) {
-        TLRPC.User user = (TLRPC.User) this.d.get(tL_chatInviteImporter.user_id);
-        if (user == null) {
-            return;
-        }
-        TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = new TLRPC.TL_messages_hideChatJoinRequest();
-        tL_messages_hideChatJoinRequest.approved = z;
-        int i = this.k;
-        tL_messages_hideChatJoinRequest.peer = li7.s1(i).j1(-this.j);
-        tL_messages_hideChatJoinRequest.user_id = li7.s1(i).q1(user);
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_hideChatJoinRequest, new ei2(this, tL_chatInviteImporter, z, user, tL_messages_hideChatJoinRequest));
-    }
-
-    public final void e() {
-        boolean z = true;
-        if (this.A) {
-            TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) this.i.a.get(this.j);
-            if (tL_messages_chatInviteImporters != null) {
-                this.z = true;
-                g(tL_messages_chatInviteImporters, null, true, true);
-                z = false;
-            }
-        }
-        am.f3(new cjc((byte) 27, this, z));
-    }
-
-    public void f(String str, boolean z, boolean z2) {
-        boolean z3;
-        int i;
-        int i2;
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ArrayList arrayList = this.e;
-        if (isEmpty) {
-            if (arrayList.isEmpty() && !z) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            gbb gbbVar = this.n;
-            if (gbbVar != null) {
-                if (z3) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                gbbVar.setVisibility(i2);
-            }
-            gbb gbbVar2 = this.o;
-            if (gbbVar2 != null) {
-                gbbVar2.setVisibility(4);
-            }
+    public l67(Context context) {
+        String str;
+        if (Build.VERSION.SDK_INT > 28) {
+            str = "date_modified";
         } else {
-            if (this.c.isEmpty() && !z) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            gbb gbbVar3 = this.n;
-            if (gbbVar3 != null) {
-                gbbVar3.setVisibility(4);
-            }
-            gbb gbbVar4 = this.o;
-            if (gbbVar4 != null) {
-                if (z3) {
-                    i = 4;
-                } else {
-                    i = 0;
-                }
-                gbbVar4.setVisibility(i);
-            }
+            str = "datetaken";
         }
-        k(this.p, z3, true);
-        if (arrayList.isEmpty()) {
-            gbb gbbVar5 = this.n;
-            if (gbbVar5 != null) {
-                gbbVar5.setVisibility(0);
-            }
-            gbb gbbVar6 = this.o;
-            if (gbbVar6 != null) {
-                gbbVar6.setVisibility(4);
-            }
-            k(this.q, false, false);
-            if (this.y && this.l) {
-                this.g.getActionBar().x().h(true);
-            }
-        }
+        this.b = str;
+        this.a = context;
     }
 
-    public final void g(org.telegram.tgnet.TLRPC.TL_messages_chatInviteImporters r19, java.lang.String r20, boolean r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l67.g(org.telegram.tgnet.TLRPC$TL_messages_chatInviteImporters, java.lang.String, boolean, boolean):void");
-    }
-
-    public final void h(View view) {
+    public final long[] a(Uri uri, boolean z) {
         long j;
-        if (view instanceof z57) {
-            if (this.y) {
-                am.w1(this.g.getParentActivity().getCurrentFocus());
-            }
-            jn6 jn6Var = new jn6(this, (z57) view, (byte) 21);
-            if (this.y) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            am.g3(jn6Var, j);
-        }
-    }
-
-    public final void i(boolean z) {
-        int i;
-        ye9 ye9Var = this.p;
-        if (ye9Var != null && (i = !this.f.c.B ? 1 : 0) >= 0 && i < ye9Var.getChildCount()) {
-            this.p.getChildAt(i).setEnabled(z);
-        }
-    }
-
-    public final void j(String str) {
-        if (this.u != null) {
-            Utilities.g.a(this.u);
-            this.u = null;
-        }
-        int i = 0;
-        if (this.v != 0) {
-            ConnectionsManager.getInstance(this.k).cancelRequest(this.v, false);
-            this.v = 0;
-        }
-        this.t = str;
-        if (this.z && this.e.isEmpty()) {
-            k(this.q, false, false);
-            return;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        e67 e67Var = this.f;
-        if (isEmpty) {
-            e67Var.E(this.e);
-            k(this.p, true, true);
-            k(this.q, false, false);
-            gbb gbbVar = this.o;
-            if (gbbVar != null) {
-                gbbVar.setVisibility(4);
-            }
-            if (str == null && this.l) {
-                t7 i2 = this.g.getActionBar().x().i(0);
-                if (this.e.isEmpty()) {
-                    i = 8;
+        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
+        try {
+            if (query != null) {
+                int count = query.getCount();
+                long[] jArr = new long[count];
+                int i = 0;
+                while (query.moveToNext() && i < count) {
+                    int i2 = i + 1;
+                    int i3 = query.getInt(0);
+                    if (z) {
+                        j = 4294967296L;
+                    } else {
+                        j = 0;
+                    }
+                    jArr[i] = j | (i3 & 4294967295L);
+                    i = i2;
                 }
-                i2.setVisibility(i);
+                if (i != count) {
+                    jArr = Arrays.copyOf(jArr, i);
+                }
+                query.close();
+                return jArr;
             }
-        } else {
-            e67Var.E(Collections.EMPTY_LIST);
-            k(this.p, false, false);
-            k(this.q, true, true);
-            cr3 cr3Var = Utilities.g;
-            c67 c67Var = new c67(this, (byte) 2);
-            this.u = c67Var;
-            cr3Var.c(c67Var, 300L);
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
         }
-        if (str != null) {
-            gbb gbbVar2 = this.n;
-            if (gbbVar2 != null) {
-                gbbVar2.setVisibility(4);
+    }
+
+    public final jp3 b(String str, String[] strArr) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
+        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
+        return new jp3((ix4[]) arrayList.toArray(new ix4[0]), (ix4[]) arrayList2.toArray(new ix4[0]), hashMap, (byte) 5);
+    }
+
+    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String str2 = this.b;
+        int i5 = 8;
+        int i6 = 7;
+        int i7 = 6;
+        int i8 = 4;
+        int i9 = 2;
+        int i10 = 5;
+        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
+        try {
+            if (query != null) {
+                arrayList.ensureCapacity(arrayList.size() + query.getCount());
+                while (query.moveToNext()) {
+                    String string = query.getString(3);
+                    if (!TextUtils.isEmpty(string)) {
+                        int i11 = query.getInt(1);
+                        if (!hashMap.containsKey(Integer.valueOf(i11))) {
+                            i = i9;
+                            hashMap.put(Integer.valueOf(i11), query.getString(i));
+                        } else {
+                            i = i9;
+                        }
+                        int i12 = query.getInt(0);
+                        int i13 = i8;
+                        long j = query.getLong(i13);
+                        if (z) {
+                            i3 = 0;
+                            i2 = i10;
+                        } else {
+                            i2 = i10;
+                            i3 = query.getInt(i2);
+                        }
+                        if (z) {
+                            i4 = (int) (query.getLong(i2) / 1000);
+                        } else {
+                            i4 = 0;
+                        }
+                        int i14 = i7;
+                        int i15 = i6;
+                        int i16 = i5;
+                        arrayList.add(new ix4(i12, i11, i3, i4, query.getInt(i14), query.getInt(i15), j, query.getLong(i16), string, z));
+                        i8 = i13;
+                        i9 = i;
+                        i10 = i2;
+                        i7 = i14;
+                        i6 = i15;
+                        i5 = i16;
+                    }
+                }
+                query.close();
+                return;
             }
-            gbb gbbVar3 = this.o;
-            if (gbbVar3 != null) {
-                gbbVar3.setVisibility(4);
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
             }
+            throw th;
         }
+    }
+
+    public final je4 d() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            Context context = this.a;
+            TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
+            if (treeSet.size() != 1) {
+                return null;
+            }
+            String str = (String) treeSet.iterator().next();
+            long generation = MediaStore.getGeneration(context, str);
+            ?? obj = new Object();
+            obj.a = str + ":" + MediaStore.getVersion(context, str);
+            obj.b = generation;
+            return obj;
+        }
+        return null;
     }
 }

@@ -1,17 +1,32 @@
 package defpackage;
-public final class l9e implements fy7 {
-    public static final l9e a = new Object();
+public final class l9e extends gae {
+    public final int d;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+    public l9e(int i, byte[] bArr) {
+        super(bArr);
+        gae.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final byte h(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(ms9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
     }
 }

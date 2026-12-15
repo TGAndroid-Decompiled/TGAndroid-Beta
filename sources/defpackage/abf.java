@@ -1,53 +1,27 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import android.content.Context;
+import android.widget.TextView;
 public abstract class abf {
-    public static jq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        jq jqVar;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i2 = typedValue.type;
-            if (i2 >= 28 && i2 <= 31) {
-                return new jq((Object) null, (Object) null, typedValue.data, (byte) 3);
-            }
-            try {
-                jqVar = jq.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                jqVar = null;
-            }
-            if (jqVar != null) {
-                return jqVar;
-            }
+    public static dd6 a(Context context, float f, int i, boolean z, rxb rxbVar) {
+        int i2 = vxb.Rc;
+        dd6 dd6Var = new dd6(context, null);
+        dd6Var.setTextSize(1, f);
+        xyb.X(dd6Var, i, rxbVar);
+        xyb.G(dd6Var, i2, rxbVar);
+        if (z) {
+            dd6Var.setTypeface(bm.o());
         }
-        return new jq((Object) null, (Object) null, 0, (byte) 3);
+        return dd6Var;
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
+    public static TextView b(Context context, float f, int i, boolean z, rxb rxbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        xyb.X(textView, i, rxbVar);
+        if (z) {
+            textView.setTypeface(bm.o());
         }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        if (theme == null) {
-            return resources.obtainAttributes(attributeSet, iArr);
-        }
-        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+        return textView;
     }
 }

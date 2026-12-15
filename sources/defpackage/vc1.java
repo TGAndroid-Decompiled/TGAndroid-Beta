@@ -1,107 +1,148 @@
 package defpackage;
 
 import android.animation.ObjectAnimator;
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class vc1 implements TextWatcher {
-    public int a;
-    public boolean b;
-    public final ad1 c;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.widget.FrameLayout;
+public final class vc1 implements Runnable {
+    public final byte a;
+    public final dd1 b;
 
-    public vc1(ad1 ad1Var) {
-        this.c = ad1Var;
+    public vc1(dd1 dd1Var, byte b) {
+        this.a = b;
+        this.b = dd1Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
+    public final void run() {
+        float f;
         int i;
-        boolean z;
-        ad1 ad1Var = this.c;
-        sc1 sc1Var = ad1Var.d0;
-        io ioVar = ad1Var.w;
-        ad1Var.x = Character.codePointCount(editable, 0, editable.length());
-        int captionLimit = ad1Var.getCaptionLimit();
-        int i2 = ad1Var.x;
-        if (i2 + 25 > captionLimit) {
-            str = String.valueOf(captionLimit - i2);
-        } else {
-            str = null;
-        }
-        ioVar.a();
-        ioVar.setText(str);
-        if (ad1Var.x >= captionLimit) {
-            i = -1280137;
-        } else {
-            i = -1;
-        }
-        ioVar.setTextColor(i);
-        if (ad1Var.x > captionLimit && !djc.h(ad1Var.V).p() && ad1Var.x < ad1Var.getCaptionPremiumLimit() && ad1Var.x > this.a && (ad1Var.e() || li7.s1(ad1Var.V).N3())) {
-            int i3 = -ad1Var.O;
-            ad1Var.O = i3;
-            am.D3(i3, ioVar, null);
-            gy0.APP_ERROR.a();
-        }
-        int i4 = ad1Var.x;
-        this.a = i4;
-        if (i4 > captionLimit) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.b) {
-            ad1Var.q(z);
-        }
-        this.b = z;
-        if (!ad1Var.W) {
-            am.r(sc1Var);
-            am.g3(sc1Var, 1500L);
-        }
-        ad1Var.W = false;
-        am.f3(new ct0(this, (byte) 21));
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ad1 ad1Var = this.c;
-        ObjectAnimator objectAnimator = ad1Var.g0;
-        if (objectAnimator != null && objectAnimator.isRunning()) {
-            return;
-        }
-        ad1Var.b0 = ad1Var.f.getEditText().getScrollY();
-        ad1Var.a0 = true;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ad1 ad1Var = this.c;
-        uc1 uc1Var = ad1Var.f;
-        if (!uc1Var.getEditText().h) {
-            if (ad1Var.N == null) {
-                wc1 wc1Var = new wc1(ad1Var, ad1Var.getContext(), ad1Var.y, LaunchActivity.Q(), new e83(), (byte) 0);
-                ad1Var.N = wc1Var;
-                ad1Var.U = new gn0(ad1Var.P, wc1Var, 0, false);
-                ad1Var.N.p(new no6(ad1Var));
-                tm0 tm0Var = ad1Var.h0;
-                if (tm0Var != null) {
-                    wc1 wc1Var2 = ad1Var.N;
-                    rm0 c = tm0Var.c(wc1Var2, null, false);
-                    c.q(o2e.i(ad1Var.a));
-                    wc1Var2.setBackgroundDrawable(c);
+        int i2;
+        byte b = this.a;
+        dd1 dd1Var = this.b;
+        switch (b) {
+            case 0:
+                dd1Var.t();
+                return;
+            default:
+                boolean z = dd1Var.m0;
+                FrameLayout frameLayout = dd1Var.K;
+                ad1 ad1Var = dd1Var.r;
+                xc1 xc1Var = dd1Var.f;
+                if (dd1Var.p0 != z) {
+                    dd1Var.p0 = z;
+                    ValueAnimator valueAnimator = dd1Var.q0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        dd1Var.q0 = null;
+                    }
+                    qmc qmcVar = dd1Var.k0;
+                    if (qmcVar != null) {
+                        qmcVar.a(Boolean.valueOf(z));
+                    }
+                    dd1Var.d(z);
+                    if (z) {
+                        zc1 zc1Var = dd1Var.N;
+                        if (zc1Var != null) {
+                            zc1Var.setVisibility(0);
+                        }
+                        ad1Var.setVisibility(0);
+                    } else {
+                        xc1Var.getEditText().scrollBy(0, -xc1Var.getEditText().getScrollY());
+                    }
+                    float f2 = dd1Var.o0;
+                    if (z) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                    dd1Var.q0 = ofFloat;
+                    ofFloat.addUpdateListener(new g0(dd1Var, (byte) 26));
+                    if (!z) {
+                        xc1Var.getEditText().setAllowDrawCursor(false);
+                    }
+                    dd1Var.q0.addListener(new a8((byte) 11, dd1Var, z));
+                    ValueAnimator valueAnimator2 = dd1Var.q0;
+                    if (z) {
+                        valueAnimator2.setInterpolator(kb.w);
+                        dd1Var.q0.setDuration(250L);
+                    } else {
+                        valueAnimator2.setInterpolator(new sb4((byte) 1));
+                        dd1Var.q0.setDuration(420L);
+                    }
+                    dd1Var.q0.start();
+                    vw3 editText = xc1Var.getEditText();
+                    if (editText != null && editText.getLayout() != null) {
+                        ObjectAnimator objectAnimator = dd1Var.g0;
+                        if (objectAnimator != null) {
+                            objectAnimator.cancel();
+                        }
+                        int scrollY = editText.getScrollY();
+                        if (z) {
+                            i = xc1Var.a.length();
+                        } else {
+                            i = 0;
+                        }
+                        xc1Var.setSelection(i);
+                        xc1Var.getEditText().setForceCursorEnd(false);
+                        int lineTop = editText.getLayout().getLineTop(editText.getLineCount());
+                        int height = (editText.getHeight() - editText.getPaddingTop()) - editText.getPaddingBottom();
+                        if (z) {
+                            i2 = lineTop - height;
+                        } else {
+                            i2 = 0;
+                        }
+                        ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, i2);
+                        dd1Var.g0 = ofInt;
+                        ofInt.setDuration(360L);
+                        dd1Var.g0.setInterpolator(f73.h);
+                        dd1Var.g0.start();
+                    }
+                    xc1Var.setSuggestionsEnabled(z);
+                    if (!z) {
+                        xc1Var.getEditText().j(false, true);
+                        return;
+                    } else if (doa.o() >= 1 && !we6.f()) {
+                        Bitmap bitmap = dd1Var.r0;
+                        if (bitmap == null) {
+                            bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);
+                            dd1Var.r0 = bitmap;
+                        }
+                        dd1Var.y0 = true;
+                        dd1Var.i(bitmap);
+                        dd1Var.y0 = false;
+                        Bitmap bitmap2 = dd1Var.r0;
+                        if (bitmap2 != null && !bitmap2.isRecycled()) {
+                            Bitmap bitmap3 = dd1Var.r0;
+                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                            dd1Var.s0 = new BitmapShader(bitmap3, tileMode, tileMode);
+                            Matrix matrix = dd1Var.t0;
+                            if (matrix == null) {
+                                dd1Var.t0 = new Matrix();
+                            } else {
+                                matrix.reset();
+                            }
+                            dd1Var.s0.setLocalMatrix(dd1Var.t0);
+                            if (dd1Var.u0 == null) {
+                                Paint paint = new Paint(3);
+                                dd1Var.u0 = paint;
+                                paint.setColor(-1);
+                            }
+                            dd1Var.u0.setShader(dd1Var.s0);
+                            return;
+                        }
+                        dd1Var.r0 = null;
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                ad1Var.b.addView(ad1Var.N, b1f.e(-1, -1, 83));
-                ad1Var.w();
-            }
-            if (ad1Var.N.getAdapter() != null) {
-                y67 adapter = ad1Var.N.getAdapter();
-                li7.s1(ad1Var.V).X1(Long.valueOf(ad1Var.y));
-                TLRPC.Chat M0 = li7.s1(ad1Var.V).M0(Long.valueOf(-ad1Var.y));
-                adapter.getClass();
-                adapter.m0 = M0;
-                ad1Var.N.getAdapter().U(charSequence, uc1Var.getEditText().getSelectionStart(), null, false, false);
-            }
+                return;
         }
     }
 }

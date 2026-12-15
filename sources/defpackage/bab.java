@@ -1,5 +1,8 @@
 package defpackage;
-public final class bab {
-    public int a;
-    public boolean b;
+public abstract class bab {
+    public final int a;
+
+    public bab(int i) {
+        this.a = i;
+    }
 }

@@ -1,8 +1,17 @@
 package defpackage;
-public interface twd {
-    public static final int D = 0;
+public final class twd implements cz7 {
+    public static final twd a = new Object();
 
     static {
-        gwd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", qxe.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", qxe.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", qxe.ALTERNATIVE_BILLING_ACTION}, null);
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

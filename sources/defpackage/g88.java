@@ -1,57 +1,78 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g88 implements TextWatcher {
-    public final int a;
-    public final i88 b;
+public final class g88 implements vd, a13 {
+    public final byte a;
+    public final o98 b;
 
-    public g88(i88 i88Var, int i) {
-        this.b = i88Var;
-        this.a = i;
+    public g88(o98 o98Var, byte b) {
+        this.a = b;
+        this.b = o98Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        i88 i88Var = this.b;
-        if (!i88Var.I && (length = editable.length()) >= 1) {
-            int i = this.a;
-            if (length > 1) {
-                String obj = editable.toString();
-                i88Var.I = true;
-                for (int i2 = 0; i2 < Math.min(i88Var.P - i, length); i2++) {
-                    if (i2 == 0) {
-                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+    public final void m(x03 x03Var) {
+        String str;
+        byte b = this.a;
+        o98 o98Var = this.b;
+        switch (b) {
+            case 2:
+                o98Var.Z[5].setText(x03Var.a);
+                o98Var.s = x03Var.d;
+                return;
+            default:
+                o98Var.Z[0].setText(x03Var.a);
+                if (o98Var.V0.indexOf(x03Var.a) != -1) {
+                    o98Var.a1 = true;
+                    String str2 = (String) o98Var.W0.get(x03Var.a);
+                    o98Var.Z[1].setText(str2);
+                    String str3 = (String) o98Var.Y0.get(str2);
+                    EditTextBoldCursor editTextBoldCursor = o98Var.Z[2];
+                    if (str3 != null) {
+                        str = str3.replace('X', (char) 8211);
                     } else {
-                        i88Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                        str = null;
                     }
+                    editTextBoldCursor.setHintText(str);
+                    o98Var.a1 = false;
                 }
-                i88Var.I = false;
-            }
-            if (i != i88Var.P - 1) {
-                int i3 = i + 1;
-                EditTextBoldCursor editTextBoldCursor = i88Var.d[i3];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                i88Var.d[i3].requestFocus();
-            }
-            int i4 = i88Var.P;
-            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-                code = i88Var.getCode();
-                if (code.length() == i88Var.P) {
-                    i88Var.h(null);
-                }
-            }
+                bm.g3(new d88(o98Var, (byte) 3), 300L);
+                o98Var.Z[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor2 = o98Var.Z[2];
+                editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
+                return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        o98 o98Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    o98Var.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 1:
+                o98Var.finishFragment();
+                return;
+            case 2:
+            case 3:
+            default:
+                o98Var.r1();
+                return;
+            case 4:
+                o98Var.s1();
+                return;
+        }
     }
 }

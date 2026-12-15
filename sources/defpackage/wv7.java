@@ -1,81 +1,75 @@
 package defpackage;
 
-import android.app.AppOpsManager;
 import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
-public final class wv7 {
-    public static String d;
-    public static vv7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
+import java.util.ArrayList;
+public final class wv7 extends kw7 {
+    public final byte e;
+    public Object f;
 
-    public wv7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
-    }
-
-    public static wv7 c(Context context) {
-        return new wv7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return ui0.a(this.b);
+    public wv7(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                return;
+            default:
+                return;
         }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
-            return true;
-        }
-        return false;
     }
 
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
-    }
-
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
-            sv7 sv7Var = new sv7(this.a.getPackageName(), i, str, notification);
-            synchronized (f) {
-                vv7 vv7Var = g;
-                if (vv7Var == null) {
-                    vv7Var = new vv7(this.a.getApplicationContext());
-                    g = vv7Var;
+    @Override
+    public final void b(z41 z41Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    return;
                 }
-                vv7Var.b.obtainMessage(0, sv7Var).sendToTarget();
-            }
-            this.b.cancel(str, i);
-            return;
+                return;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                return;
         }
-        this.b.notify(str, i, notification);
+    }
+
+    @Override
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
+        }
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(bw7.c(str));
+        }
+    }
+
+    public final void e(String str) {
+        this.f = bw7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = bw7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = bw7.c(str);
+        this.d = true;
     }
 }

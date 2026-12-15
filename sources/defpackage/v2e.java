@@ -1,17 +1,16 @@
 package defpackage;
-public final class v2e implements fy7 {
-    public static final v2e a = new Object();
+public final class v2e extends ked {
+    public rh0 b;
+    public final int c;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)));
+    public v2e(rh0 rh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = rh0Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2e.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

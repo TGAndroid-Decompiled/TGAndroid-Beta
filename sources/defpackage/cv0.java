@@ -6,7 +6,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class cv0 implements ud {
+public final class cv0 implements vd {
     public final byte a = 1;
     public final long b;
     public final int c;
@@ -14,16 +14,16 @@ public final class cv0 implements ud {
     public final Object e;
     public final Object f;
 
-    public cv0(long j, zza zzaVar, int i, long j2, c66 c66Var) {
+    public cv0(long j, qmc qmcVar, int i, long j2, g18 g18Var) {
         this.b = j;
-        this.e = zzaVar;
+        this.e = qmcVar;
         this.c = i;
         this.d = j2;
-        this.f = c66Var;
+        this.f = g18Var;
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
+    public final void o(de deVar, int i) {
         byte b = this.a;
         Object obj = this.f;
         Object obj2 = this.e;
@@ -37,41 +37,41 @@ public final class cv0 implements ud {
                     setcustomverification.enabled = false;
                     setcustomverification.flags |= 1;
                     int i2 = this.c;
-                    setcustomverification.bot = li7.s1(i2).o1(this.b);
-                    setcustomverification.peer = li7.s1(i2).j1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new jm(zArr, zu0Var, (byte) 7));
+                    setcustomverification.bot = ij7.s1(i2).o1(this.b);
+                    setcustomverification.peer = ij7.s1(i2).j1(this.d);
+                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new km(zArr, zu0Var, (byte) 7));
                     return;
                 }
                 return;
             default:
-                final zza zzaVar = (zza) obj2;
-                final c66 c66Var = (c66) obj;
+                final qmc qmcVar = (qmc) obj2;
+                final g18 g18Var = (g18) obj;
                 final e S = LaunchActivity.S();
                 if (S != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    jfc jfcVar = new jfc() {
+                    chc chcVar = new chc() {
                         @Override
                         public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            zza zzaVar2 = zzaVar;
+                            qmc qmcVar2 = qmcVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            f00 f00Var = new f00(zzaVar2, i4, j3, eVar, c66Var, (byte) 4);
+                            g00 g00Var = new g00(qmcVar2, i4, j3, eVar, g18Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = c75.a;
+                            boolean[] zArr2 = s75.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            c75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, f00Var);
+                            s75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
                         }
                     };
                     twoStepVerificationActivity.Z = (byte) 1;
-                    twoStepVerificationActivity.b0 = jfcVar;
-                    twoStepVerificationActivity.y0(new s65(S, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.b0 = chcVar;
+                    twoStepVerificationActivity.y0(new i75(S, twoStepVerificationActivity, (byte) 1));
                     return;
                 }
                 return;

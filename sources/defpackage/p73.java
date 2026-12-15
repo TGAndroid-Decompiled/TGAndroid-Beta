@@ -1,62 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class p73 extends ImageView {
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
+public final class p73 extends DataSetObserver {
     public final byte a;
-    public Object b;
-    public final Object c;
+    public final Object b;
 
-    public p73(Object obj, Context context, Object obj2, byte b) {
-        super(context);
+    public p73(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                FrameLayout frameLayout = (FrameLayout) this.b;
-                int min = Math.min(View.MeasureSpec.getSize(i), am.M(360.0f));
-                mr5 mr5Var = (mr5) this.c;
-                if (mr5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(am.M(120.0f), ((((mr5Var.a.getHeight() - mr5Var.a.getPaddingTop()) - mr5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - am.M(16.0f)));
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                r73 r73Var = (r73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (r73Var.n || r73Var.f)) {
-                    r73Var.n = false;
-                    r73Var.f = false;
-                    removeCallbacks(r73Var.r);
-                    removeCallbacks(r73Var.h);
+                apb apbVar = (apb) obj;
+                apbVar.a = true;
+                apbVar.notifyDataSetChanged();
+                return;
+            case 1:
+                ge6 ge6Var = (ge6) obj;
+                if (ge6Var.P.isShowing()) {
+                    ge6Var.f();
+                    return;
                 }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((dd3) this.b).b).onTouchEvent(motionEvent);
+                return;
+            case 2:
+                y09 y09Var = (y09) obj;
+                ProfileActivity profileActivity = y09Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
+                }
+                y09Var.a(false);
+                y09Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (profileActivity.T0.y()) {
+                        bm.g3(new dl8(y09Var, (byte) 24), 500L);
+                        return;
+                    } else {
+                        y09Var.c();
+                        return;
+                    }
+                }
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
+                ((fsc) obj).f();
+                return;
         }
     }
 
-    public p73(ec9 ec9Var, Context context) {
-        super(context);
-        this.a = (byte) 2;
-        this.c = ec9Var;
+    @Override
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                apb apbVar = (apb) obj;
+                apbVar.a = false;
+                apbVar.notifyDataSetInvalidated();
+                return;
+            case 1:
+                ((ge6) obj).dismiss();
+                return;
+            case 2:
+            default:
+                super.onInvalidated();
+                return;
+            case 3:
+                ((fsc) obj).f();
+                return;
+        }
     }
 }

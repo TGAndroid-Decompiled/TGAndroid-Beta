@@ -1,19 +1,14 @@
 package defpackage;
-public final class aaf {
-    public static final dk6 k = new dk6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final fkd a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
+public final class aaf implements cz7 {
+    public static final aaf a = new Object();
+    public static final pe4 b = new pe4("errorCode", o40.o(c4c.p(nxd.class, new ivd(1))));
+    public static final pe4 c = new pe4("subjectSegmenterOptions", o40.o(c4c.p(nxd.class, new ivd(2))));
 
-    public aaf(fkd fkdVar) {
-        this.a = fkdVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        dqf dqfVar = (dqf) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, dqfVar.a);
+        dz7Var.a(c, dqfVar.b);
     }
 }

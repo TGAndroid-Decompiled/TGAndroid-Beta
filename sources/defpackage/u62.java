@@ -1,5 +1,5 @@
 package defpackage;
-public final class u62 implements xkc {
+public final class u62 implements qmc {
     public final byte a;
     public final boolean b;
     public final Object c;

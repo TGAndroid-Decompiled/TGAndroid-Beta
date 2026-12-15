@@ -1,43 +1,167 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class wa implements ud, vkc {
-    public final hb a;
+import java.io.File;
+import java.util.Comparator;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.Size;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+public final class wa implements Comparator {
+    public final byte a;
 
-    public wa(hb hbVar) {
-        this.a = hbVar;
+    public wa(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        tt ttVar;
-        ggc ggcVar = (ggc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        boolean I = ggcVar.I(za.class);
-        hb hbVar = this.a;
-        if (I) {
-            String charSequence = ggcVar.m.toString();
-            qd qdVar = hbVar.M;
-            if (qdVar != null) {
-                qdVar.a(charSequence);
-            }
-        } else if (ggcVar.I(db.class) && (ttVar = hbVar.O) != null) {
-            try {
-                ttVar.a(hb.a((ca7) ggcVar.I));
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int lambda$initCamera$0;
+        int i3;
+        int i4;
+        switch (this.a) {
+            case 0:
+                return (int) (((hb) obj2).c - ((hb) obj).c);
+            case 1:
+                return (int) (((hb) obj2).c - ((hb) obj).c);
+            case 2:
+                yl ylVar = (yl) obj;
+                yl ylVar2 = (yl) obj2;
+                int i5 = ylVar.b;
+                int i6 = ylVar2.b;
+                if (i5 >= i6) {
+                    if (i5 > i6 || (i = ylVar.c) < (i2 = ylVar2.c)) {
+                        return 1;
+                    }
+                    if (i <= i2) {
+                        return 0;
+                    }
+                }
+                return -1;
+            case 3:
+                return Integer.bitCount(((Integer) obj2).intValue()) - Integer.bitCount(((Integer) obj).intValue());
+            case 4:
+                int i7 = (((b80) obj2).e > ((b80) obj).e ? 1 : (((b80) obj2).e == ((b80) obj).e ? 0 : -1));
+                if (i7 > 0) {
+                    return -1;
+                }
+                if (i7 >= 0) {
+                    return 0;
+                }
+                return 1;
+            case 5:
+                return ((ne0) obj2).b - ((ne0) obj).b;
+            case 6:
+                return ((ne0) obj2).b - ((ne0) obj).b;
+            case 7:
+                return Integer.compare(((fs4) obj2).k, ((fs4) obj).k);
+            case 8:
+                gi0 gi0Var = (gi0) obj;
+                gi0 gi0Var2 = (gi0) obj2;
+                int compare = Integer.compare(gi0Var.c, gi0Var2.c);
+                if (compare == 0) {
+                    return gi0Var.b.compareTo(gi0Var2.b);
+                }
+                return compare;
+            case 9:
+                return ((String) obj).compareTo((String) obj2);
+            case 10:
+                return Integer.compare(((d11) obj2).b, ((d11) obj).b);
+            case 11:
+                return Long.compare(((k71) obj).c, ((k71) obj2).c);
+            case 12:
+                int i8 = (((f81) obj2).c > ((f81) obj).c ? 1 : (((f81) obj2).c == ((f81) obj).c ? 0 : -1));
+                if (i8 > 0) {
+                    return 1;
+                }
+                if (i8 >= 0) {
+                    return 0;
+                }
+                return -1;
+            case 13:
+                return Long.compare(((h81) obj2).g, ((h81) obj).g);
+            case 14:
+                int i9 = (((o81) obj2).c > ((o81) obj).c ? 1 : (((o81) obj2).c == ((o81) obj).c ? 0 : -1));
+                if (i9 > 0) {
+                    return 1;
+                }
+                if (i9 >= 0) {
+                    return 0;
+                }
+                return -1;
+            case 15:
+                return Integer.compare(((xa1) obj2).b, ((xa1) obj).b);
+            case 16:
+                return Integer.compare(((xa1) obj).c, ((xa1) obj2).c);
+            case 17:
+                lambda$initCamera$0 = CameraController.lambda$initCamera$0((Size) obj, (Size) obj2);
+                return lambda$initCamera$0;
+            case 18:
+                return Integer.compare(((lf1) obj2).b, ((lf1) obj).b);
+            case 19:
+                return ((Integer) obj2).compareTo((Integer) obj);
+            case 20:
+                return ((xa7) obj).f1() - ((xa7) obj2).f1();
+            case 21:
+                return ((xa7) obj2).f1() - ((xa7) obj).f1();
+            case 22:
+                return ((xa7) obj2).f1() - ((xa7) obj).f1();
+            case 23:
+                return ((bh9) obj2).a.getTop() - ((bh9) obj).a.getTop();
+            case 24:
+                xd2 xd2Var = (xd2) obj;
+                xd2 xd2Var2 = (xd2) obj2;
+                float f = xd2Var.e;
+                float f2 = xd2Var2.e;
+                if (f <= f2) {
+                    if (f < f2 || (i3 = xd2Var.d) > (i4 = xd2Var2.d)) {
+                        return 1;
+                    }
+                    if (i3 >= i4) {
+                        return 0;
+                    }
+                }
+                return -1;
+            case 25:
+                return bm.A(((TL_update.TL_updateGroupCallParticipants) obj).version, ((TL_update.TL_updateGroupCallParticipants) obj2).version);
+            case 26:
+                TLObject tLObject = (TLObject) obj;
+                TLObject tLObject2 = (TLObject) obj2;
+                int l0 = ji2.l0(tLObject);
+                int l02 = ji2.l0(tLObject2);
+                if (l0 > l02) {
+                    return 1;
+                }
+                if (l0 < l02) {
+                    return -1;
+                }
+                if (!(tLObject instanceof TLRPC.ChannelParticipant) || !(tLObject2 instanceof TLRPC.ChannelParticipant)) {
+                    return 0;
+                }
+                return (int) (xa7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - xa7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
+            case 27:
+                int l03 = ji2.l0((TLObject) obj);
+                int l04 = ji2.l0((TLObject) obj2);
+                if (l03 > l04) {
+                    return 1;
+                }
+                if (l03 >= l04) {
+                    return 0;
+                }
+                return -1;
+            case 28:
+                int i10 = (((TLRPC.TL_contact) obj).user_id > ((TLRPC.TL_contact) obj2).user_id ? 1 : (((TLRPC.TL_contact) obj).user_id == ((TLRPC.TL_contact) obj2).user_id ? 0 : -1));
+                if (i10 > 0) {
+                    return 1;
+                }
+                if (i10 >= 0) {
+                    return 0;
+                }
+                return -1;
+            default:
+                return Long.compare(((File) obj2).lastModified(), ((File) obj).lastModified());
         }
-    }
-
-    @Override
-    public final void p(ce ceVar, int i) {
-        hb hbVar = this.a;
-        hbVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
-        hbVar.x.h3.O(true);
     }
 }

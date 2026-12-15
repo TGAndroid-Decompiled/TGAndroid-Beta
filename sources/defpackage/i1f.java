@@ -1,34 +1,25 @@
 package defpackage;
-public final class i1f extends rfe {
-    private static final i1f zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        i1f i1fVar = new i1f();
-        zzb = i1fVar;
-        rfe.k(i1f.class, i1fVar);
+public abstract class i1f {
+    public static final void a(d03 d03Var) {
+        p16 p16Var = (p16) d03Var.get(xl5.c);
+        if (p16Var != null && !p16Var.isActive()) {
+            throw p16Var.getCancellationException();
+        }
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new tde(zzb);
-                }
-                return new i1f();
-            }
-            return new ioe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", n4e.h, "zzf"});
+    public static final p16 b(d03 d03Var) {
+        p16 p16Var = (p16) d03Var.get(xl5.c);
+        if (p16Var != null) {
+            return p16Var;
         }
-        return (byte) 1;
+        e95.j(d03Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final bs3 c(p16 p16Var, boolean z, t16 t16Var) {
+        if (p16Var instanceof d26) {
+            return ((d26) p16Var).z(z, t16Var);
+        }
+        return p16Var.invokeOnCompletion(t16Var.k(), z, new pw4(1, t16Var, t16.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

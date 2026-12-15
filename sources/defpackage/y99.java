@@ -1,181 +1,106 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
-public class y99 extends z99 {
-    public volatile RLottieNative V0;
-    public boolean W0;
-    public boolean X0;
-    public volatile boolean Y0;
-    public boolean Z0;
-    public final int a1;
-    public int b1;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y99 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public y99(String str, int i, int i2) {
-        super(i, i2);
-        String str2;
-        this.a1 = -1;
-        this.K = (byte) 1;
-        if ("🎲".equals(str)) {
-            str2 = am.y2(null, 2131623999);
-            this.a1 = 60;
-        } else if ("🎯".equals(str)) {
-            str2 = am.y2(null, 2131623996);
-        } else {
-            str2 = null;
-        }
-        getPaint().setFlags(2);
-        if (TextUtils.isEmpty(str2)) {
-            return;
-        }
-        this.n0 = RLottieNative.b(str2, this.e, null, null);
+    public y99(ljb ljbVar, TLRPC.Chat chat, wl7 wl7Var, long j) {
+        this.a = (byte) 14;
+        this.d = ljbVar;
+        this.e = chat;
+        this.b = wl7Var;
+        this.c = j;
     }
 
-    @Override
-    public void d() {
-        byte b = this.K;
-        if (b == 1) {
-            int i = this.b0 + 1;
-            int i2 = this.a1;
-            if (i2 == -1) {
-                i2 = this.e[0];
+    private final void a() {
+        s8c s8cVar = (s8c) this.d;
+        TLObject tLObject = (TLObject) this.b;
+        aac aacVar = (aac) this.e;
+        s8cVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        Object obj = null;
+        Object obj2 = null;
+        int i = 0;
+        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
+            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
+            ro6 ro6Var = new ro6();
+            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
+                ro6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
             }
-            if (i < i2) {
-                this.b0 = i;
-                return;
-            }
-            this.b0 = 0;
-            this.O = false;
-            if (this.V0 != null) {
-                this.K = (byte) 2;
-            }
-            if (this.E) {
-                this.y = null;
-                this.E = false;
-            }
-        } else if (b == 2) {
-            int i3 = this.b0 + 1;
-            if (i3 < this.b1) {
-                this.b0 = i3;
-                return;
-            }
-            this.O = true;
-            this.N++;
-        }
-    }
-
-    @Override
-    public int e() {
-        if (this.m0) {
-            return 3;
-        }
-        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null && this.n0 != null) {
-                z(true);
-            }
-        }
-        if (this.n0 == null && this.V0 == null && this.C0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        if (this.l0) {
-            E();
-        }
-    }
-
-    @Override
-    public final boolean s() {
-        return this.Z0;
-    }
-
-    @Override
-    public final boolean v() {
-        return false;
-    }
-
-    @Override
-    public int x(Bitmap bitmap, boolean z) {
-        RLottieNative rLottieNative;
-        byte b = this.K;
-        if (b == 1) {
-            rLottieNative = this.n0;
-        } else if (b == 2) {
-            rLottieNative = this.V0;
-            if (this.Y0) {
-                this.b0 = this.b1 - 1;
-            }
-        } else {
-            rLottieNative = this.n0;
-        }
-        if (rLottieNative.c(this.b0, bitmap, z) < 0) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (!this.Z0 && !this.W0) {
-            if (this.Q == null && !this.y0) {
-                z(z);
-                ol0 ol0Var = this.C0;
-                if (ol0Var != null) {
-                    RandomAccessFile randomAccessFile = ol0Var.s;
-                    if (randomAccessFile != null) {
-                        try {
-                            randomAccessFile.close();
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                        ol0Var.s = null;
-                    }
-                    ol0Var.r = true;
-                    this.C0 = null;
+            s8cVar.getMessagesController().k4(tL_messages_forumTopics.users, false);
+            s8cVar.getMessagesController().d4(tL_messages_forumTopics.chats, false);
+            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
+            long j = this.c;
+            s8cVar.u(j, arrayList2, ro6Var, false, 2, -1);
+            s8cVar.getMessagesStorage().F1(s8cVar.getConnectionsManager().getCurrentTime(), -j, (List) s8cVar.a.f(j), true);
+            s8cVar.getMessagesStorage().m1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
+            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
+                i3++;
+                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
+                TLRPC.TL_forumTopic f = s8cVar.f(j, tL_forumTopic2.id);
+                if (f != null) {
+                    tL_forumTopic2 = f;
                 }
-                A();
-                return;
+                arrayList.add(tL_forumTopic2);
             }
-            this.W = true;
-            return;
+            int i4 = tL_messages_forumTopics.count;
+            if (!tL_messages_forumTopics.topics.isEmpty()) {
+                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) o40.h(1, tL_messages_forumTopics.topics);
+                TLRPC.Message message = (TLRPC.Message) ro6Var.f(tL_forumTopic3.top_message);
+                ?? obj3 = new Object();
+                if (tL_messages_forumTopics.order_by_create_date) {
+                    i = tL_forumTopic3.date;
+                } else if (message != null) {
+                    i = message.date;
+                }
+                obj3.a = i;
+                obj3.b = tL_forumTopic3.top_message;
+                obj3.c = tL_forumTopic3.id;
+                obj2 = obj3;
+            }
+            i = i4;
+            obj = obj2;
         }
-        this.X0 = true;
+        aacVar.a(arrayList, obj, Integer.valueOf(i));
     }
 
     @Override
-    public final void z(boolean z) {
-        RLottieNative rLottieNative = this.n0;
-        RLottieNative rLottieNative2 = this.V0;
-        this.n0 = null;
-        this.V0 = null;
-        if (rLottieNative == null && rLottieNative2 == null) {
-            return;
-        }
-        iz8 iz8Var = new iz8(rLottieNative, rLottieNative2, (byte) 24);
-        if (z) {
-            er3.a(iz8Var);
-        } else {
-            Utilities.e.b(iz8Var);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.run():void");
+    }
+
+    public y99(Object obj, long j, TLObject tLObject, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = tLObject;
+        this.e = obj2;
+    }
+
+    public y99(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = j;
+        this.e = obj3;
+    }
+
+    public y99(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.e = obj3;
+        this.c = j;
     }
 }

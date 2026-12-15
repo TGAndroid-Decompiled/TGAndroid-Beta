@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-public abstract class q17 {
-    public static void a(MediaRoute2Info.Builder builder, l07 l07Var) {
-        if (l07Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(l07Var.a());
-        }
-    }
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class q17 extends bh9 {
+    public j27 A;
+    public final v17 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
-
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
-
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
+    public q17(v17 v17Var, View view) {
+        super(view);
+        this.B = v17Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296522);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296524);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296523);
+        x17 x17Var = v17Var.x;
+        this.z = j4f.c(x17Var.E);
+        j4f.i(x17Var.E, progressBar);
     }
 }

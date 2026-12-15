@@ -1,199 +1,120 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public final class ex9 extends p64 {
-    public float A0;
-    private final Path B0;
-    public boolean C0;
-    public boolean D0;
-    public final fn E0;
-    public final int s0;
-    public boolean t0;
-    public final fn u0;
-    public final wua v0;
-    public final TextureView w0;
-    public final Bitmap x0;
-    public final Rect y0;
-    public final Rect z0;
+import android.graphics.drawable.Drawable;
+public final class ex9 extends Drawable {
+    public long a;
+    public boolean b;
+    public Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public int g;
+    public int h;
+    public int i;
+    public yd2 j;
+    public float k;
+    public int l;
+    public int m;
+    public rxb n;
 
-    public ex9(Context context, PointF pointF, wua wuaVar, String str) {
-        super(context, pointF);
-        this.s0 = -1;
-        this.t0 = false;
-        Rect rect = new Rect();
-        this.y0 = rect;
-        this.z0 = new Rect();
-        this.A0 = 1.0f;
-        this.B0 = new Path();
-        this.C0 = true;
-        this.D0 = true;
-        r63 r63Var = r63.h;
-        this.E0 = new fn(this, 0L, 350L, r63Var);
-        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = wuaVar;
-        Bitmap decodeFile = BitmapFactory.decodeFile(str);
-        this.x0 = decodeFile;
-        if (decodeFile != null) {
-            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
-            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+    public final void a() {
+        if (this.b) {
+            return;
         }
-        TextureView textureView = new TextureView(context);
-        this.w0 = textureView;
-        addView(textureView, b1f.c(-1.0f, -1));
-        this.u0 = new fn(this, 0L, 500L, r63Var);
-        k();
-        setWillNotDraw(false);
+        this.a = System.currentTimeMillis();
+        this.b = true;
+        this.j.invalidate();
+    }
+
+    public final void b() {
+        if (!this.b) {
+            return;
+        }
+        this.b = false;
     }
 
     @Override
-    public final o64 a() {
-        return new pb9(this, getContext());
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        Rect rect;
-        Bitmap bitmap;
-        boolean drawChild;
-        if (!this.C0) {
-            return false;
+    public final void draw(Canvas canvas) {
+        Paint paint = this.c;
+        paint.setColor(hp2.f(this.k, vxb.u0(vxb.Tc, this.n), this.l));
+        int i = this.m;
+        if (i != 255) {
+            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
         }
-        if (view == this.w0) {
-            canvas.save();
-            float d = this.u0.d(this.t0);
-            canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-            canvas.skew(0.0f, ah4.z(1.0f, d, 4.0f * d, 0.25f));
-            float d2 = this.E0.d(this.D0);
-            float width = (view.getWidth() / 2.0f) + view.getX();
-            float height = (view.getHeight() / 2.0f) + view.getY();
-            float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
-            int i = (d2 > 1.0f ? 1 : (d2 == 1.0f ? 0 : -1));
-            Rect rect2 = this.y0;
-            Rect rect3 = this.z0;
-            Bitmap bitmap2 = this.x0;
-            if (i < 0) {
-                bitmap = bitmap2;
-                rect = rect3;
-                canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
-                this.B0.rewind();
-                this.B0.addCircle(width, height, min, Path.Direction.CW);
-                canvas.clipPath(this.B0);
-                if (bitmap != null) {
-                    rect.set(0, 0, view.getWidth(), view.getHeight());
-                    canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-                }
-                super.drawChild(canvas, view, j);
-                canvas.restore();
-            } else {
-                rect = rect3;
-                bitmap = bitmap2;
+        int i2 = getBounds().left;
+        int i3 = getBounds().top;
+        int i4 = 0;
+        while (i4 < 3) {
+            Canvas canvas2 = canvas;
+            canvas2.drawRect(bm.M(2.0f) + i2, bm.M((this.d * 7.0f) + 2.0f) + i3, bm.M(4.0f) + i2, bm.M(10.0f) + i3, paint);
+            canvas2.drawRect(bm.M(5.0f) + i2, bm.M((this.e * 7.0f) + 2.0f) + i3, bm.M(7.0f) + i2, bm.M(10.0f) + i3, paint);
+            canvas2.drawRect(bm.M(8.0f) + i2, bm.M((this.f * 7.0f) + 2.0f) + i3, bm.M(10.0f) + i2, bm.M(10.0f) + i3, paint);
+            i4++;
+            canvas = canvas2;
+        }
+        if (this.b) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
             }
-            canvas.save();
-            this.B0.rewind();
-            this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
-            canvas.clipPath(this.B0);
-            if (bitmap != null) {
-                rect.set(0, 0, view.getWidth(), view.getHeight());
-                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+            float f = (float) j;
+            float f2 = ((f / 300.0f) * this.g) + this.d;
+            this.d = f2;
+            if (f2 > 1.0f) {
+                this.g = -1;
+                this.d = 1.0f;
+            } else if (f2 < 0.0f) {
+                this.g = 1;
+                this.d = 0.0f;
             }
-            if ((getParent() instanceof i64) && ((i64) getParent()).a) {
-                drawChild = true;
-            } else {
-                drawChild = super.drawChild(canvas, view, j);
+            float f3 = ((f / 310.0f) * this.h) + this.e;
+            this.e = f3;
+            if (f3 > 1.0f) {
+                this.h = -1;
+                this.e = 1.0f;
+            } else if (f3 < 0.0f) {
+                this.h = 1;
+                this.e = 0.0f;
             }
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public int getAnchor() {
-        return this.s0;
-    }
-
-    public wua getBaseSize() {
-        return this.v0;
-    }
-
-    @Override
-    public vd9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (am.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (am.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = gp9.e(M, 2.0f, getPositionX(), scaleX);
-        return new vd9(e, gp9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override
-    public final void k() {
-        wua wuaVar = this.v0;
-        setX(getPositionX() - (wuaVar.a / 2.0f));
-        setY(getPositionY() - (wuaVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
-            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
-            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
+            float f4 = ((f / 320.0f) * this.i) + this.f;
+            this.f = f4;
+            if (f4 > 1.0f) {
+                this.i = -1;
+                this.f = 1.0f;
+            } else if (f4 < 0.0f) {
+                this.i = 1;
+                this.f = 0.0f;
+            }
+            this.j.invalidate();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        wua wuaVar = this.v0;
-        int i5 = (int) wuaVar.a;
-        int i6 = (int) wuaVar.b;
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            float f = this.A0;
-            if (f >= 1.0f) {
-                i3 = (int) (f * i6);
-            } else {
-                i3 = i5;
-            }
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-            float f2 = this.A0;
-            if (f2 >= 1.0f) {
-                i4 = i6;
-            } else {
-                i4 = (int) (i5 / f2);
-            }
-            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
-        }
-        setMeasuredDimension(i5, i6);
+    public final int getIntrinsicHeight() {
+        return bm.M(12.0f);
     }
 
-    public void setDraw(boolean z) {
-        if (this.C0 != z) {
-            this.C0 = z;
-            invalidate();
-        }
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(12.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.m = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,286 +1,218 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
 import android.widget.LinearLayout;
-import java.util.concurrent.CountDownLatch;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ud8 extends h9 {
-    public boolean c;
-    public final e83 d;
-    public final ukb e;
-    public final boolean f;
-    public final boolean h;
-    public final boolean n;
-    public final Context r;
-    public final xd8 s;
-    public final boolean[] w;
-    public final zd8 x;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
+public final class ud8 extends ChatActivityEnterView {
+    public ValueAnimator V7;
+    public int W7;
+    public int X7;
+    public int Y7;
+    public final bf8 Z7;
 
-    public ud8(zd8 zd8Var, Context context, e83 e83Var, e83 e83Var2, ukb ukbVar, boolean z, boolean z2, boolean z3, Context context2, xd8 xd8Var, boolean[] zArr) {
-        super(context, e83Var, true);
-        this.x = zd8Var;
-        this.d = e83Var2;
-        this.e = ukbVar;
-        this.f = z;
-        this.h = z2;
-        this.n = z3;
-        this.r = context2;
-        this.s = xd8Var;
-        this.w = zArr;
+    public ud8(bf8 bf8Var, Activity activity, bf8 bf8Var2, yv0 yv0Var) {
+        super(activity, bf8Var2, null, true, yv0Var);
+        this.Z7 = bf8Var;
     }
 
     @Override
-    public final void j(org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud8.j(org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout):void");
+    public final void B2(int i, boolean z) {
+        super.B2(i, z);
+        U2();
     }
 
     @Override
-    public final void k() {
-        if (!this.c && !this.w[0]) {
-            am.f3(new kd8(this, (byte) 3));
+    public final boolean D1() {
+        long messageMinPrice;
+        int i;
+        int i2;
+        if (this.p2.getAlpha() < 0.5f) {
+            n1();
+            return false;
         }
-        zd8 zd8Var = this.x;
-        zd8Var.T0 = null;
-        zd8Var.S0 = null;
+        bf8 bf8Var = this.Z7;
+        if (bf8Var.p1.f) {
+            long j = bf8Var.l3;
+            messageMinPrice = bf8Var.getMessageMinPrice();
+            long max = Math.max(j, messageMinPrice);
+            TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+            CharSequence j0 = xa7.j0(textWithEntities, false, false, new TextPaint());
+            int length = j0.length();
+            int[] iArr = ij7.s1(bf8Var.d2).W3;
+            if (iArr != null && iArr.length > 2) {
+                i = iArr[2];
+            } else {
+                i = 400;
+            }
+            if (length > i) {
+                NumberTextView numberTextView = this.c0;
+                if (numberTextView != null) {
+                    bm.D3(3.5f, numberTextView, null);
+                    try {
+                        this.c0.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                return false;
+            }
+            if (!bf8Var.p0(true)) {
+                if (j0 instanceof Spannable) {
+                    Spannable spannable = (Spannable) j0;
+                    i2 = ((bn[]) spannable.getSpans(0, j0.length(), bn.class)).length + ((ly3[]) spannable.getSpans(0, j0.length(), ly3.class)).length;
+                } else {
+                    i2 = 0;
+                }
+                int i3 = (int) max;
+                if (i2 > lm5.b(bf8Var.d2, i3, 2) || j0.length() > lm5.b(bf8Var.d2, i3, 1)) {
+                    bf8Var.B0();
+                    return false;
+                }
+            }
+            bf8Var.m0.n(textWithEntities, max);
+            this.F0.setText("");
+            bm.w1(this);
+            bf8Var.l3 = 0L;
+            bf8Var.b0(true);
+            Q(true);
+            return true;
+        }
+        return super.D1();
     }
 
-    public final void r(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z) {
-        yd8 yd8Var;
-        boolean z2 = this.f;
-        zd8 zd8Var = this.x;
-        if (z2 && ((yd8Var = zd8Var.o1) == null || yd8Var.b == null)) {
-            Context context = zd8Var.getContext();
-            xq8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            final it4 it4Var = new it4(this, actionBarPopupWindow$ActionBarPopupWindowLayout, false, (byte) 16);
-            x27 x27Var = new x27((byte) 22);
-            c8[] c8VarArr = new c8[5];
-            x27Var.d = c8VarArr;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, context);
-            x27Var.b = actionBarPopupWindow$ActionBarPopupWindowLayout2;
-            actionBarPopupWindow$ActionBarPopupWindowLayout2.setFitItems(true);
-            c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232067, jh6.M0(2131753742, null), false, null);
-            c.setOnClickListener(new f80(swipeBack, (byte) 3));
-            c.d(-328966, -328966);
-            c.setSelectorColor(268435455);
-            View b6Var = new b6(context, (byte) 8);
-            b6Var.setMinimumWidth(am.M(196.0f));
-            b6Var.setBackgroundColor(-15198184);
-            actionBarPopupWindow$ActionBarPopupWindowLayout2.addView(b6Var);
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) b6Var.getLayoutParams();
-            if (jh6.a0) {
-                layoutParams.gravity = 5;
-            }
-            layoutParams.width = -1;
-            layoutParams.height = am.M(8.0f);
-            b6Var.setLayoutParams(layoutParams);
-            x7 x7Var = new x7(context, null);
-            x27Var.c = x7Var;
-            x7Var.setMinimumWidth(am.M(196.0f));
-            x7Var.setDrawShadow(false);
-            x7Var.setBackgroundColor(-14540254);
-            x7Var.setTextColor(-1);
-            x7Var.setOnValueChange(new ia2(it4Var, (byte) 6));
-            actionBarPopupWindow$ActionBarPopupWindowLayout2.a(x7Var, b1f.o(-1, 44));
-            View b6Var2 = new b6(context, (byte) 9);
-            b6Var2.setMinimumWidth(am.M(196.0f));
-            b6Var2.setBackgroundColor(-15198184);
-            actionBarPopupWindow$ActionBarPopupWindowLayout2.addView(b6Var2);
-            LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) b6Var2.getLayoutParams();
-            if (jh6.a0) {
-                layoutParams2.gravity = 5;
-            }
-            layoutParams2.width = -1;
-            layoutParams2.height = am.M(8.0f);
-            b6Var2.setLayoutParams(layoutParams2);
-            c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232379, jh6.M0(2131744839, null), false, null);
-            c2.d(-328966, -328966);
-            c2.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    it4 it4Var2 = it4Var;
-                    switch (b) {
-                        case 0:
-                            it4Var2.H(true, true, 0.2f);
-                            return;
-                        case 1:
-                            it4Var2.H(true, true, 0.5f);
-                            return;
-                        case 2:
-                            it4Var2.H(true, true, 1.0f);
-                            return;
-                        case 3:
-                            it4Var2.H(true, true, 1.5f);
-                            return;
-                        default:
-                            it4Var2.H(true, true, 2.0f);
-                            return;
-                    }
-                }
-            });
-            c2.setSelectorColor(268435455);
-            c8VarArr[0] = c2;
-            c8 c3 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232383, jh6.M0(2131744842, null), false, null);
-            c3.d(-328966, -328966);
-            c3.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    it4 it4Var2 = it4Var;
-                    switch (b) {
-                        case 0:
-                            it4Var2.H(true, true, 0.2f);
-                            return;
-                        case 1:
-                            it4Var2.H(true, true, 0.5f);
-                            return;
-                        case 2:
-                            it4Var2.H(true, true, 1.0f);
-                            return;
-                        case 3:
-                            it4Var2.H(true, true, 1.5f);
-                            return;
-                        default:
-                            it4Var2.H(true, true, 2.0f);
-                            return;
-                    }
-                }
-            });
-            c3.setSelectorColor(268435455);
-            c8VarArr[1] = c3;
-            c8 c4 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232382, jh6.M0(2131744843, null), false, null);
-            c4.d(-328966, -328966);
-            c4.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    it4 it4Var2 = it4Var;
-                    switch (b) {
-                        case 0:
-                            it4Var2.H(true, true, 0.2f);
-                            return;
-                        case 1:
-                            it4Var2.H(true, true, 0.5f);
-                            return;
-                        case 2:
-                            it4Var2.H(true, true, 1.0f);
-                            return;
-                        case 3:
-                            it4Var2.H(true, true, 1.5f);
-                            return;
-                        default:
-                            it4Var2.H(true, true, 2.0f);
-                            return;
-                    }
-                }
-            });
-            c4.setSelectorColor(268435455);
-            c8VarArr[2] = c4;
-            c8 c5 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232380, jh6.M0(2131744846, null), false, null);
-            c5.d(-328966, -328966);
-            c5.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    it4 it4Var2 = it4Var;
-                    switch (b) {
-                        case 0:
-                            it4Var2.H(true, true, 0.2f);
-                            return;
-                        case 1:
-                            it4Var2.H(true, true, 0.5f);
-                            return;
-                        case 2:
-                            it4Var2.H(true, true, 1.0f);
-                            return;
-                        case 3:
-                            it4Var2.H(true, true, 1.5f);
-                            return;
-                        default:
-                            it4Var2.H(true, true, 2.0f);
-                            return;
-                    }
-                }
-            });
-            c5.setSelectorColor(268435455);
-            c8VarArr[3] = c5;
-            c8 c6 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232384, jh6.M0(2131744840, null), false, null);
-            c6.d(-328966, -328966);
-            c6.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    it4 it4Var2 = it4Var;
-                    switch (b) {
-                        case 0:
-                            it4Var2.H(true, true, 0.2f);
-                            return;
-                        case 1:
-                            it4Var2.H(true, true, 0.5f);
-                            return;
-                        case 2:
-                            it4Var2.H(true, true, 1.0f);
-                            return;
-                        case 3:
-                            it4Var2.H(true, true, 1.5f);
-                            return;
-                        default:
-                            it4Var2.H(true, true, 2.0f);
-                            return;
-                    }
-                }
-            });
-            c6.setSelectorColor(268435455);
-            c8VarArr[4] = c6;
-            zd8Var.c3 = x27Var;
-            x27Var.C0(true, ukb.B1);
-            Context context2 = zd8Var.getContext();
-            e83 e83Var = this.d;
-            c8 c8Var = new c8(0, e83Var, context2, false, false);
-            zd8Var.d3 = c8Var;
-            c8Var.k(jh6.M0(2131744847, null), 2131232378, null);
-            zd8Var.a1(true);
-            zd8Var.d3.setMinimumWidth(am.M(196.0f));
-            zd8Var.d3.setRightIcon(2131232069);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(zd8Var.d3);
-            LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) zd8Var.d3.getLayoutParams();
-            if (jh6.a0) {
-                layoutParams3.gravity = 5;
-            }
-            layoutParams3.width = -1;
-            layoutParams3.height = am.M(48.0f);
-            zd8Var.d3.setLayoutParams(layoutParams3);
-            int b = actionBarPopupWindow$ActionBarPopupWindowLayout.b((ActionBarPopupWindow$ActionBarPopupWindowLayout) zd8Var.c3.b);
-            c8 c8Var2 = zd8Var.d3;
-            c8Var2.Q = new od8(actionBarPopupWindow$ActionBarPopupWindowLayout, b, (byte) 0);
-            c8Var2.setOnClickListener(new pd8(this, (byte) 2));
-            actionBarPopupWindow$ActionBarPopupWindowLayout.c = true;
-            if (z) {
-                l8 l8Var = new l8(jwb.H8, e83Var, zd8Var.getContext());
-                l8Var.setTag(2131296439, 1);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, b1f.o(-1, 8));
-                return;
-            }
-            return;
-        }
-        zd8Var.c3 = null;
-        zd8Var.d3 = null;
+    @Override
+    public final void E0(Menu menu) {
+        gw1.D6(menu, null, false, !this.Z7.p1.f, true, true);
     }
 
-    public final void s(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, TL_stories.StoryItem storyItem) {
-        TLRPC.Chat M0;
-        zd8 zd8Var = this.x;
-        if (zd8Var.d1 && storyItem != null && !(storyItem.media instanceof TLRPC.TL_messageMediaVideoStream) && (M0 = li7.s1(zd8Var.c2).M0(Long.valueOf(-zd8Var.b1))) != null) {
-            TLRPC.ChatFull N0 = li7.s1(zd8Var.c2).N0(M0.id);
-            if (N0 == null) {
-                N0 = zk7.a0(zd8Var.c2).F0(M0.id, true, new CountDownLatch(1), false, false, 0);
-            }
-            if (N0 != null && N0.can_view_stats) {
-                t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232388, jh6.M0(2131743113, null), false, this.d).setOnClickListener(new vg(this, storyItem, this.e, M0, (byte) 14));
-            }
+    @Override
+    public final boolean E1(boolean z, int i, int i2, long j, boolean z2) {
+        bf8 bf8Var = this.Z7;
+        if (ij7.s1(bf8Var.d2).x2()) {
+            i5.b(bf8Var.d2);
+            return false;
         }
+        return super.E1(z, i, i2, j, z2);
+    }
+
+    @Override
+    public final void F2(boolean z) {
+        boolean z2;
+        bf8 bf8Var = this.Z7;
+        if (!bf8Var.g1 && !bf8Var.h1) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        G2(z2, z);
+    }
+
+    @Override
+    public final void R1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.Z7.H1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.R1(f, f2, f3, z);
+    }
+
+    public final void U2() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud8.U2():void");
+    }
+
+    @Override
+    public final void X0() {
+        U2();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        TextView textView;
+        TextView textView2;
+        if (!isEnabled()) {
+            RectF rectF = bm.P;
+            float width = getWidth();
+            bf8 bf8Var = this.Z7;
+            if (bf8Var.J1 != null) {
+                f = this.E * 1.5f;
+            } else {
+                f = 0.0f;
+            }
+            rectF.set(0.0f, 0.0f, width + f, getHeight());
+            boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                if (contains && (textView2 = bf8Var.J1) != null) {
+                    textView2.setPressed(true);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                TextView textView3 = bf8Var.J1;
+                if (textView3 != null) {
+                    if (contains && textView3.isPressed()) {
+                        bf8Var.S0();
+                    }
+                    bf8Var.J1.setPressed(false);
+                }
+            } else if (motionEvent.getAction() == 3 && (textView = bf8Var.J1) != null) {
+                textView.setPressed(false);
+            }
+            TextView textView4 = bf8Var.J1;
+            if (textView4 == null || !textView4.isPressed()) {
+                return false;
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean f2(Runnable runnable) {
+        this.Z7.X(runnable);
+        return true;
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        bf8 bf8Var = this.Z7;
+        if (bf8Var.C1 != null) {
+            this.c4 = true;
+            this.X7 = this.F0.getMeasuredHeight();
+            this.Y7 = this.F0.getScrollY();
+            invalidate();
+            bf8Var.invalidate();
+            this.W7 = bf8Var.C1.getBackgroundTop();
+        }
+    }
+
+    @Override
+    public final int getMessagesCount() {
+        if (this.Z7.p1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
+    }
+
+    @Override
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        bf8 bf8Var = this.Z7;
+        if (bf8Var.p1.f) {
+            messageMinPrice = bf8Var.getMessageMinPrice();
+            return Math.max(messageMinPrice, bf8Var.l3);
+        }
+        return super.getStarsPrice();
+    }
+
+    @Override
+    public final boolean v() {
+        return this.Z7.p0(true);
     }
 }

@@ -1,14 +1,43 @@
 package defpackage;
-public interface ii9 {
-    boolean A();
+public final class ii9 extends iv5 {
+    public final transient av5 d;
+    public final transient ji9 e;
 
-    void K();
+    public ii9(av5 av5Var, ji9 ji9Var) {
+        this.d = av5Var;
+        this.e = ji9Var;
+    }
 
-    void L();
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.d.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
 
-    void t();
+    @Override
+    public final wu5 h() {
+        return this.e;
+    }
 
-    void u();
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
+    }
 
-    void v();
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final ujc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.d.size();
+    }
 }

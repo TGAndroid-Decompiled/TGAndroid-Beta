@@ -1,21 +1,13 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class v75 extends PasscodeActivity {
-    public final boolean[] X;
-    public final xkc Y;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class v75 {
+    public final c a;
+    public final TL_wallet.walletTransaction b;
 
-    public v75(boolean[] zArr, xkc xkcVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = xkcVar;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.X[0]) {
-            this.Y.a("PASSCODE_FAILED");
-        }
+    public v75(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

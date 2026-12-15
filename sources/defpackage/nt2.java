@@ -1,67 +1,41 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
-public abstract class nt2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+public final class nt2 extends kt2 {
+    public final ula d;
+    public final ula e;
 
-    public static lt2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            mt2 mt2Var = new mt2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            mt2 mt2Var2 = new mt2(num2.intValue(), 1);
-            ?? wx3Var = new wx3();
-            wx3Var.c = mt2Var;
-            wx3Var.d = mt2Var2;
-            return wx3Var;
-        }
-        return null;
+    public nt2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new ula(tileMode);
+        this.e = new ula(tileMode);
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
+    @Override
+    public final void H(Canvas canvas, u5d u5dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(u5dVar.k, u5dVar);
+        Bitmap bitmap = u5dVar.h;
+        ula ulaVar = this.d;
+        boolean c = f | ulaVar.c(bitmap);
+        Bitmap d = u5dVar.d();
+        ula ulaVar2 = this.e;
+        boolean c2 = c | ulaVar2.c(d);
+        BitmapShader bitmapShader = ulaVar.d;
+        Matrix matrix = u5dVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        ulaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ulaVar.d, new ComposeShader(ulaVar2.d, ((ula) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
-                    }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
-                            }
-                            return null;
-                        }
-                        return null;
-                    }
-                    return null;
-                }
-            }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
-        }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
+        c(canvas, u5dVar);
     }
 }

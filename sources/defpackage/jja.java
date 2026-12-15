@@ -1,104 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class jja extends LinearLayout implements bwb {
-    public final ewb a;
-    public final za7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+import android.os.Bundle;
+import android.os.SystemClock;
+public final class jja {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final via d;
 
-    public jja(Context context, ewb ewbVar) {
-        super(context);
-        this.n = true;
-        this.a = ewbVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        za7 za7Var = new za7((byte) 1);
-        this.b = za7Var;
-        frameLayout.setBackground(za7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, b1f.e(24, 24, 17));
-        LinearLayout j = gp9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = zr8.m(j, textView, b1f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = zr8.m(j, m, b1f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (jh6.a0) {
-            addView(m2, b1f.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(j, b1f.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, b1f.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, b1f.t(28, 28, 19, 18, 0, 0, 0));
-            addView(j, b1f.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, b1f.t(-2, -2, 16, 0, 0, 20, 0));
-        }
-        updateColors();
+    static {
+        String str = gmc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.y6));
-        hashSet.add(Integer.valueOf(jwb.n6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.r) {
-            f = 60.0f;
-        } else {
-            f = 50.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(am.M(f), 1073741824));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i;
-        if (!TextUtils.isEmpty(charSequence)) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
-    }
-
-    @Override
-    public final void updateColors() {
-        boolean z;
-        int i = jwb.G6;
-        ewb ewbVar = this.a;
-        this.e.setTextColor(jwb.w0(i, ewbVar));
-        this.f.setTextColor(jwb.w0(jwb.y6, ewbVar));
-        this.h.setTextColor(jwb.w0(jwb.n6, ewbVar));
-        if (this.n && (ewbVar == null ? jwb.I.o() : ewbVar.b())) {
-            z = true;
-        } else {
+    public jja(int i, Bundle bundle, long j, via viaVar) {
+        boolean z = true;
+        if (viaVar != null && i >= 0 && i != 1) {
             z = false;
         }
-        this.b.b = z;
+        a7f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (viaVar == null && i < 0) {
+            viaVar = new via(i);
+        }
+        this.d = viaVar;
+    }
+
+    public static jja a(Bundle bundle) {
+        via viaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = gmc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(via.d, 1000);
+            String string = bundle2.getString(via.e, "");
+            Bundle o2 = gmc.o(bundle2.getBundle(via.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            viaVar = new via(string, i2, o2);
+        } else if (i != 0) {
+            viaVar = new via(i);
+        } else {
+            viaVar = null;
+        }
+        via viaVar2 = viaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new jja(i, o, j, viaVar2);
+    }
+
+    public jja(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

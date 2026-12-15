@@ -23,12 +23,12 @@ public final class m22 extends d6 {
                     }
                     return;
                 }
-                p22Var2.J(i);
+                p22Var2.K(i);
                 return;
             default:
-                qta qtaVar = b32Var.h2;
+                yua yuaVar = b32Var.h2;
                 if (i == -100) {
-                    qtaVar.T(b32Var.l2, b32Var.q2);
+                    yuaVar.T(b32Var.l2, b32Var.q2);
                     return;
                 } else if (i == -101) {
                     b32Var.s2.callOnClick();
@@ -41,10 +41,10 @@ public final class m22 extends d6 {
                     }
                     return;
                 } else if (i == -103) {
-                    qtaVar.T(b32Var.o2, b32Var.w2);
+                    yuaVar.T(b32Var.o2, b32Var.w2);
                     return;
                 } else if (i != -1 && (p22Var = b32Var.j4) != null) {
-                    p22Var.J(i);
+                    p22Var.K(i);
                     return;
                 } else {
                     b32Var.g2.getActionBarMenuOnItemClick().b(i);

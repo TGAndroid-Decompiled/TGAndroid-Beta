@@ -2,161 +2,29 @@ package defpackage;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.util.SparseArray;
-public final class lt2 extends wx3 {
-    public static final Paint i = new Paint(2);
-    public static final Rect j = new Rect();
-    public mt2 c;
-    public mt2 d;
-    public fn e;
-    public fn f;
-    public mt2 g;
-    public mt2 h;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+public final class lt2 extends kt2 {
+    public final ula d;
 
-    public static void c(Canvas canvas, mt2 mt2Var, Rect rect, float f) {
-        Paint paint;
-        int i2;
-        Bitmap bitmap = (Bitmap) mt2.e.get(mt2Var.c);
-        if (bitmap != null) {
-            if (mt2Var.d) {
-                paint = nt2.b;
-            } else {
-                paint = i;
-            }
-            int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-            if (i3 < 0) {
-                i2 = paint.getAlpha();
-                paint.setAlpha((int) (i2 * f));
-            } else {
-                i2 = 255;
-            }
-            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
-            if (i3 < 0) {
-                paint.setAlpha(i2);
-            }
-        }
+    public lt2() {
+        super((byte) 0);
+        this.d = new ula(Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final boolean a() {
-        mt2 mt2Var = this.c;
-        SparseArray sparseArray = mt2.e;
-        if (sparseArray.indexOfKey(mt2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0) {
-            return true;
+    public final void H(Canvas canvas, u5d u5dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(u5dVar.c(), u5dVar);
+        Bitmap a = u5dVar.a();
+        ula ulaVar = this.d;
+        boolean c = f | ulaVar.c(a);
+        ulaVar.d.setLocalMatrix(u5dVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ulaVar.d, ((ula) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-        return false;
-    }
-
-    @Override
-    public final void b() {
-        if (!a()) {
-            this.c.a();
-            this.d.a();
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if (!a()) {
-            b();
-            Paint paint = ay3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z = this.a;
-            if (z) {
-                i2 = ay3.c;
-            } else {
-                i2 = ay3.b;
-            }
-            bounds = j;
-            bounds.left = centerX - (i2 / 2);
-            if (z) {
-                i3 = ay3.c;
-            } else {
-                i3 = ay3.b;
-            }
-            bounds.right = (i3 / 2) + centerX;
-            if (z) {
-                i4 = ay3.c;
-            } else {
-                i4 = ay3.b;
-            }
-            bounds.top = centerY - (i4 / 2);
-            if (z) {
-                i5 = ay3.c;
-            } else {
-                i5 = ay3.b;
-            }
-            bounds.bottom = (i5 / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        Rect rect = bounds;
-        if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
-            if (this.g != null) {
-                fn fnVar = this.e;
-                if (fnVar == null) {
-                    fn fnVar2 = new fn(0.0f, new je2(this, (byte) 15), 0L, 320L, r63.g);
-                    this.e = fnVar2;
-                    fnVar = fnVar2;
-                }
-                float e = fnVar.e(false, 1.0f);
-                c(canvas, this.g, rect, Math.min(1.0f, e * 1.5f));
-                c(canvas, this.c, rect, 1.0f - e);
-                if (e >= 1.0f) {
-                    this.c = this.g;
-                    this.g = null;
-                }
-            } else {
-                c(canvas, this.c, rect, 1.0f);
-            }
-            if (this.h != null) {
-                fn fnVar3 = this.f;
-                if (fnVar3 == null) {
-                    fn fnVar4 = new fn(0.0f, new je2(this, (byte) 15), 0L, 320L, r63.g);
-                    this.f = fnVar4;
-                    fnVar3 = fnVar4;
-                }
-                float e2 = fnVar3.e(false, 1.0f);
-                c(canvas, this.h, rect, Math.min(1.0f, 1.5f * e2));
-                c(canvas, this.d, rect, 1.0f - e2);
-                if (e2 >= 1.0f) {
-                    this.d = this.h;
-                    this.h = null;
-                    return;
-                }
-                return;
-            }
-            c(canvas, this.d, rect, 1.0f);
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i2) {
-        i.setAlpha(i2);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        c(canvas, u5dVar);
     }
 }

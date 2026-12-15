@@ -1,23 +1,24 @@
 package defpackage;
 
-import java.util.List;
-public final class jn4 extends fi0 {
-    @Override
-    public final int d() {
-        return 0;
-    }
+import j$.util.DesugarCollections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class jn4 {
+    public static final jn4 a = new Object();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
+    public static hn4 a(lja ljaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(ljaVar);
+        if (obj != null) {
+            return (hn4) obj;
+        }
+        im4.h(ljaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
         return null;
     }
 
-    @Override
-    public final void b(long j, long j2, long j3, List list, bs6[] bs6VarArr) {
+    public final java.lang.Object b(defpackage.qz2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jn4.b(qz2):java.lang.Object");
     }
 }

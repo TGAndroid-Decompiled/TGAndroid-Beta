@@ -1,39 +1,17 @@
 package defpackage;
+public final class xzd implements cz7 {
+    public static final xzd a = new Object();
 
-import java.io.Serializable;
-public final class xzd extends azd implements Serializable {
-    public final azd a;
-
-    public xzd(azd azdVar) {
-        this.a = azdVar;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final azd a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        if (obj instanceof xzd) {
-            return this.a.equals(((xzd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

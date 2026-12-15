@@ -1,24 +1,58 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class ls4 {
-    public final os4 a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class ls4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public ls4(os4 os4Var) {
-        this.a = os4Var;
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    public final void a() {
-        Bundle bundle;
-        os4 os4Var = this.a;
-        os4Var.h0.f();
-        kqd.b(os4Var);
-        Bundle bundle2 = os4Var.b;
-        if (bundle2 != null) {
-            bundle = bundle2.getBundle("registryState");
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
         } else {
-            bundle = null;
+            drawable.setBounds((int) ms9.w(bounds.width(), 2.0f, f, bounds.centerX()), (int) ms9.w(bounds.height(), 2.0f, f, bounds.centerY()), (int) o40.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) o40.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
-        os4Var.h0.g(bundle);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

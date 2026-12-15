@@ -1,19 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vf0 extends c4 {
-    public static final Parcelable.Creator<vf0> CREATOR = new jid((byte) 0);
-    public int a;
-    public String[] b;
+import android.graphics.Paint;
+public final class vf0 extends cb6 {
+    public final rxb q;
+    public final Paint r;
+    public int s;
+
+    public vf0(zl1 zl1Var, rxb rxbVar) {
+        super(zl1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = rxbVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        int i2 = this.a;
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        i7f.m(parcel, 3, this.b);
-        i7f.s(parcel, r);
+    public final void a() {
+        super.a();
+        this.s = hp2.f(0.3f, vxb.u0(vxb.X5, this.q), this.m);
     }
 }

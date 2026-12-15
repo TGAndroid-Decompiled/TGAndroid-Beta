@@ -1,6 +1,8 @@
 package defpackage;
-public interface f87 {
-    boolean K(m77 m77Var);
 
-    void e(m77 m77Var, boolean z);
+import android.view.MenuItem;
+public interface f87 {
+    boolean C(h87 h87Var, MenuItem menuItem);
+
+    void R1(h87 h87Var);
 }

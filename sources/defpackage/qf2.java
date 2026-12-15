@@ -1,92 +1,82 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class qf2 extends LinearLayout {
-    public ec9 a;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public FrameLayout c;
-    public int d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class qf2 implements Runnable {
+    public final byte a;
+    public final xf2 b;
 
-    public final void a() {
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY(this.h + this.n + this.r);
-        }
-    }
-
-    public final void b() {
-        float f = (1.0f - this.f) * this.e;
-        this.b.setTranslationX(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationX(f);
-        }
+    public qf2(xf2 xf2Var, byte b) {
+        this.a = b;
+        this.b = xf2Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf2.onMeasure(int, int):void");
-    }
-
-    public void setExpandSize(float f) {
-        this.b.setTranslationY(f);
-        this.n = f;
-        a();
-    }
-
-    public void setMaxHeight(int i) {
-        this.d = i;
-    }
-
-    public void setPopupAlpha(float f) {
-        this.b.setAlpha(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-        }
-    }
-
-    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new l92(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            xq8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            swipeBack.y.add(new pf2(this, (byte) 0));
-        }
-    }
-
-    public void setReactionsLayout(ec9 ec9Var) {
-        this.a = ec9Var;
-        if (ec9Var != null) {
-            ec9Var.setChatScrimView(this);
-        }
-    }
-
-    public void setReactionsTransitionProgress(float f) {
-        this.b.setReactionsTransitionProgress(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-            float f2 = (f * 0.5f) + 0.5f;
-            FrameLayout frameLayout2 = this.c;
-            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
-            this.c.setPivotY(0.0f);
-            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
-            a();
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
+    public final void run() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        byte b = this.a;
+        xf2 xf2Var = this.b;
+        int i = 1;
+        switch (b) {
+            case 0:
+                TLRPC.User user = xf2Var.w;
+                uf2 uf2Var = xf2Var.Y0;
+                if (uf2Var != null) {
+                    if (xf2Var.L) {
+                        tL_chatAdminRights = xf2Var.N;
+                    } else {
+                        tL_chatAdminRights = null;
+                    }
+                    uf2Var.b(0, tL_chatAdminRights, null, xf2Var.T);
+                }
+                Bundle j = zu2.j("scrollToTopOnResume", true);
+                j.putLong("chat_id", xf2Var.x.id);
+                if (!xf2Var.getMessagesController().C(j, xf2Var, null, null)) {
+                    xf2Var.r0(false);
+                    return;
+                }
+                gw1 gw1Var = new gw1(j);
+                xf2Var.presentFragment(gw1Var, true);
+                if (m41.a(gw1Var)) {
+                    if (xf2Var.a1) {
+                        if (xf2Var.L) {
+                            String str = user.first_name;
+                            l31 l31Var = new l31(gw1Var.getParentActivity(), gw1Var.Ga);
+                            l31Var.h(2131624050, "Shield");
+                            ms9.q("UserAddedAsAdminHint", null, 2131743326, new Object[]{str}, l31Var.b);
+                            e41.g(gw1Var, l31Var, 1500).j();
+                            return;
+                        }
+                        return;
+                    } else if (!xf2Var.M && xf2Var.L) {
+                        m41.C(user.first_name, gw1Var).j();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                xf2Var.p0(false);
+                return;
+            default:
+                if (xf2Var.r) {
+                    long j2 = xf2Var.n;
+                    de[] deVarArr = {new de(3, null, xf2Var.getParentActivity())};
+                    xf2Var.getMessagesController().r5(xf2Var.s, j2, true, false, true, new gj0(deVarArr, (byte) 4), new gj0(deVarArr, (byte) 5));
+                    deVarArr[0].r(300L);
+                }
+                uf2 uf2Var2 = xf2Var.Y0;
+                if (uf2Var2 != null) {
+                    TLRPC.TL_chatAdminRights tL_chatAdminRights2 = xf2Var.N;
+                    if (!tL_chatAdminRights2.change_info && !tL_chatAdminRights2.post_messages && !tL_chatAdminRights2.manage_direct_messages && !tL_chatAdminRights2.manage_welcome_messages && !tL_chatAdminRights2.edit_messages && !tL_chatAdminRights2.delete_messages && !tL_chatAdminRights2.ban_users && !tL_chatAdminRights2.invite_users && ((!xf2Var.H || !tL_chatAdminRights2.manage_topics) && !tL_chatAdminRights2.pin_messages && !tL_chatAdminRights2.manage_ranks && !tL_chatAdminRights2.add_admins && !tL_chatAdminRights2.anonymous && !tL_chatAdminRights2.manage_call && ((!xf2Var.F || (!tL_chatAdminRights2.post_stories && !tL_chatAdminRights2.edit_stories && !tL_chatAdminRights2.delete_stories)) && !tL_chatAdminRights2.other))) {
+                        i = 0;
+                    }
+                    uf2Var2.b(i, tL_chatAdminRights2, xf2Var.P, xf2Var.T);
+                    xf2Var.finishFragment();
+                    return;
+                }
+                return;
         }
     }
 }

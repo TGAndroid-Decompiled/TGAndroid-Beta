@@ -1,42 +1,17 @@
 package defpackage;
+public final class eze implements cz7 {
+    public static final eze a = new Object();
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
-public abstract class eze {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        if (it.hasNext()) {
-            return it.next();
-        }
-        return str;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (iterable instanceof List) {
-            List list = (List) iterable;
-            if (!list.isEmpty()) {
-                return kq1.o(1, list);
-            }
-            pb5.n();
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        Iterator it = iterable.iterator();
-        do {
-            next = it.next();
-        } while (it.hasNext());
-        return next;
-    }
-
-    public static void c(List list, gr8 gr8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (gr8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+        throw new ClassCastException();
     }
 }

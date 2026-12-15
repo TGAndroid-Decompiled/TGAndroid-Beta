@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class cbd extends bbd {
-    public xv5 n;
+import java.util.ArrayList;
+public final class cbd {
+    public final ArrayList a = new ArrayList();
 
-    public cbd(kbd kbdVar, WindowInsets windowInsets) {
-        super(kbdVar, windowInsets);
-        this.n = null;
-    }
-
-    @Override
-    public kbd b() {
-        return kbd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override
-    public kbd c() {
-        return kbd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override
-    public final xv5 i() {
-        xv5 xv5Var = this.n;
-        if (xv5Var == null) {
-            WindowInsets windowInsets = this.c;
-            xv5 b = xv5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                return false;
+            } else {
+                this.a.remove(i3);
+            }
         }
-        return xv5Var;
-    }
-
-    @Override
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override
-    public void s(xv5 xv5Var) {
-        this.n = xv5Var;
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

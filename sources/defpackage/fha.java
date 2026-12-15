@@ -1,6 +1,12 @@
 package defpackage;
-public final class fha {
-    public final v26 serializer() {
-        return eha.a;
-    }
+public interface fha {
+    boolean d();
+
+    long g();
+
+    boolean u(nh6 nh6Var);
+
+    long v();
+
+    void w(long j);
 }

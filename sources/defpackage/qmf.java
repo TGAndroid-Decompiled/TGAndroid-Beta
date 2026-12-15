@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class qmf {
+public final class qmf extends led implements hqf {
 }

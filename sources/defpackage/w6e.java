@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class w6e {
-    public static final w6e b;
-    public static final w6e c;
-    public final CancellationException a;
+public final class w6e implements cz7 {
+    public static final w6e a = new Object();
 
     static {
-        if (mif.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new w6e(null);
-        b = new w6e(null);
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
-    public w6e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

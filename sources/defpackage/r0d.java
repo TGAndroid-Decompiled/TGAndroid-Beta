@@ -1,36 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class r0d implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final qkc c;
-    public final TL_wallet.walletTransaction d;
-    public final String e;
+import android.content.Context;
+import android.view.View;
+public final class r0d extends yhc {
+    public static final int b = 0;
 
-    public r0d(WalletEngine2 walletEngine2, qkc qkcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = qkcVar;
-        this.d = wallettransaction;
-        this.e = str;
+    static {
+        yhc.h(new yhc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        qkc qkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(qkcVar, wallettransaction, str);
-                return;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(qkcVar, wallettransaction, str);
-                return;
-        }
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        ((s0d) view).a(zhcVar.k, zhcVar.m, zhcVar.n);
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new s0d(context, rxbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class j62 implements tv2 {
+public final class j62 implements fw2 {
     public final byte a;
 
     public j62(byte b) {
@@ -19,30 +19,30 @@ public final class j62 implements tv2 {
         switch (this.a) {
             case 0:
                 View view = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof of8) {
-                    of8 of8Var = (of8) view;
-                    if (of8Var.getPhotoEntry() != null && of8Var.getPhotoEntry().M) {
+                boolean z4 = ChatAttachAlertPhotoLayout.W1;
+                if (view instanceof qg8) {
+                    qg8 qg8Var = (qg8) view;
+                    if (qg8Var.getPhotoEntry() != null && qg8Var.getPhotoEntry().M) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    of8Var.d(z, Float.valueOf(250.0f));
-                    if (of8Var.getPhotoEntry() != null && of8Var.getPhotoEntry().c()) {
+                    qg8Var.f(z, Float.valueOf(250.0f));
+                    if (qg8Var.getPhotoEntry() != null && qg8Var.getPhotoEntry().c()) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    of8Var.setHighQuality(z2);
-                    if (of8Var.getPhotoEntry() != null) {
-                        j = of8Var.getPhotoEntry().N;
+                    qg8Var.setHighQuality(z2);
+                    if (qg8Var.getPhotoEntry() != null) {
+                        j = qg8Var.getPhotoEntry().N;
                     } else {
                         j = 0;
                     }
-                    if (ChatAttachAlertPhotoLayout.L1.size() <= 1) {
+                    if (ChatAttachAlertPhotoLayout.Y1.size() <= 1) {
                         z3 = false;
                     }
-                    of8Var.g(j, z3);
+                    qg8Var.i(j, z3);
                     return;
                 }
                 return;
@@ -51,15 +51,15 @@ public final class j62 implements tv2 {
                 return;
             case 2:
                 View view2 = (View) obj;
-                if (view2 instanceof c4a) {
-                    ((c4a) view2).a(false, true);
+                if (view2 instanceof h5a) {
+                    ((h5a) view2).a(false, true);
                     return;
                 }
                 return;
             default:
                 View view3 = (View) obj;
-                if (view3 instanceof c4a) {
-                    ((c4a) view3).a(false, true);
+                if (view3 instanceof h5a) {
+                    ((h5a) view3).a(false, true);
                     return;
                 }
                 return;

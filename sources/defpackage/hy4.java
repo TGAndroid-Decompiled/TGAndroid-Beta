@@ -1,55 +1,54 @@
 package defpackage;
-public abstract class hy4 implements Cloneable {
-    public final jy4 a;
-    public jy4 b;
 
-    public hy4(jy4 jy4Var) {
-        this.a = jy4Var;
-        if (!jy4Var.g()) {
-            this.b = jy4Var.i();
+import java.util.Arrays;
+public final class hy4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final ix4 d;
+    public ix4[] e;
+    public int f;
+    public int g = -1;
+
+    public hy4(int i, int i2, String str, ix4 ix4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = ix4Var;
+        this.e = new ix4[Math.max(1, i3)];
+    }
+
+    public final void a(ix4 ix4Var) {
+        if (ix4Var.c && this.g < 0) {
+            this.g = this.f;
+        }
+        int i = this.f;
+        ix4[] ix4VarArr = this.e;
+        if (i == ix4VarArr.length) {
+            ix4VarArr = (ix4[]) Arrays.copyOf(ix4VarArr, i << 1);
+            this.e = ix4VarArr;
+        }
+        int i2 = this.f;
+        this.f = i2 + 1;
+        ix4VarArr[i2] = ix4Var;
+    }
+
+    public final fx4 b(boolean z) {
+        ix4[] ix4VarArr;
+        int i;
+        int i2;
+        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
+            ix4[] ix4VarArr2 = this.e;
+            ix4VarArr = jy4.e(ix4VarArr2, i, ix4VarArr2, i, i2);
         } else {
-            ih6.i("Default instance must be immutable.");
-            throw null;
+            int i3 = this.f;
+            ix4[] ix4VarArr3 = this.e;
+            if (i3 == ix4VarArr3.length) {
+                ix4VarArr = ix4VarArr3;
+            } else {
+                ix4VarArr = (ix4[]) Arrays.copyOf(ix4VarArr3, i3);
+            }
         }
-    }
-
-    public final jy4 a() {
-        jy4 b = b();
-        b.getClass();
-        if (jy4.f(b, true)) {
-            return b;
-        }
-        throw new lhc();
-    }
-
-    public final jy4 b() {
-        boolean g = this.b.g();
-        jy4 jy4Var = this.b;
-        if (!g) {
-            return jy4Var;
-        }
-        jy4Var.getClass();
-        o49 o49Var = o49.c;
-        o49Var.getClass();
-        o49Var.a(jy4Var.getClass()).c(jy4Var);
-        jy4Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (!this.b.g()) {
-            jy4 i = this.a.i();
-            jy4 jy4Var = this.b;
-            o49 o49Var = o49.c;
-            o49Var.getClass();
-            o49Var.a(i.getClass()).b(i, jy4Var);
-            this.b = i;
-        }
-    }
-
-    public final Object clone() {
-        hy4 hy4Var = (hy4) this.a.c(5);
-        hy4Var.b = b();
-        return hy4Var;
+        return new fx4(this.a, this.b, this.c, this.d, ix4VarArr);
     }
 }

@@ -1,185 +1,60 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class dc8 implements NativeLifecycleLock.NativePointerRunnable, ud, xx4, rkc, dva, OnCompleteListener, zf3, wkc, ny4, Vector.TLDeserializer, yw9 {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class dc8 extends ag9 {
+    public final boolean g3;
+    public final nc8 h3;
 
-    public dc8(byte b) {
-        this.a = b;
-    }
-
-    public static void i() {
-        throw new IllegalArgumentException();
-    }
-
-    public static void l(Object obj, Object obj2, String str) {
-        throw new RuntimeException(str + obj + obj2);
+    public dc8(nc8 nc8Var, Context context, rxb rxbVar, int i) {
+        super(context, rxbVar);
+        this.h3 = nc8Var;
+        this.g3 = i;
     }
 
     @Override
-    public final void a(int i) {
-        uw9 uw9Var;
-        switch (this.a) {
-            case 28:
-                if (i == 0) {
-                    uw9Var = uw9.P480;
-                } else {
-                    uw9Var = uw9.P360;
-                }
-                qqd.b.b(uw9Var);
+    public final Integer c1(int i) {
+        nc8 nc8Var = this.h3;
+        if ((i >= nc8Var.c0 && i < nc8Var.d0) || (i >= nc8Var.e0 && i < nc8Var.f0)) {
+            return 0;
+        }
+        return super.c1(i);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        nc8 nc8Var = this.h3;
+        tc8 tc8Var = nc8Var.F;
+        if (nc8Var.H && tc8Var != null && nc8Var.G != null) {
+            int save = canvas.save();
+            canvas.translate(tc8Var.getLeft() + nc8Var.G.getLeft(), nc8Var.G.getTop());
+            tc8Var.draw(canvas);
+            canvas.restoreToCount(save);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        r6b r6bVar;
+        super.onLayout(z, i, i2, i3, i4);
+        nc8 nc8Var = this.h3;
+        nc8Var.h();
+        if (nc8Var.L != null) {
+            if (nc8Var.K != null && nc8Var.b()) {
+                nc8Var.K.q(false);
                 return;
-            default:
-                qqd.c.b(qw9.values()[i]);
-                return;
-        }
-    }
-
-    @Override
-    public final void c(Object obj, vx4 vx4Var, int[] iArr) {
-        ArrayList arrayList;
-        hf8 hf8Var = (hf8) obj;
-        dq dqVar = hf8Var.e;
-        if (!dqVar.q(vx4Var, new df8(hf8Var, (byte) 1)) && hf8Var.d != null) {
-            return;
-        }
-        byte b = hf8Var.E;
-        if (b != 1 && b != 2 && b != 10 && hf8Var.F) {
-            arrayList = (ArrayList) dqVar.d;
-        } else {
-            arrayList = (ArrayList) dqVar.e;
-        }
-        hf8Var.d = arrayList;
-        FrameLayout frameLayout = hf8Var.w;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(8);
-        }
-        ye9 ye9Var = hf8Var.r;
-        if (ye9Var != null && ye9Var.getEmptyView() == null) {
-            hf8Var.r.setEmptyView(hf8Var.x);
-        }
-        t82 t82Var = hf8Var.s;
-        if (t82Var != null) {
-            t82Var.f();
-        }
-        hf8Var.h = false;
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void e(v49 v49Var) {
-        v49Var.get().getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final Object g(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        if (num.intValue() == 0) {
-            return t7b.c1(false, jh6.H(',', "Stars", num2.intValue()), 0.66f, null);
-        }
-        return jh6.E(num2.intValue(), ',');
-    }
-
-    @Override
-    public final Boolean h(ggc ggcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final Object j(Object obj) {
-        Integer num = (Integer) obj;
-        int i = al9.b2;
-        return 0;
-    }
-
-    @Override
-    public final void k(int i) {
-        uma.W0 = i;
-        uma.x();
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        uma.i = SystemClock.elapsedRealtime();
-        if (!task.isSuccessful()) {
-            if (o21.a) {
-                lf4.b("Failed to get regid");
             }
-            uma.g = "__FIREBASE_FAILED__";
-            PushListenerController.sendRegistrationToServer(2, null);
             return;
         }
-        String str = (String) task.getResult();
-        if (!TextUtils.isEmpty(str)) {
-            PushListenerController.sendRegistrationToServer(2, str);
+        uc8 uc8Var = nc8Var.q0;
+        if (this.g3) {
+            r6bVar = uc8Var.c;
+        } else {
+            r6bVar = uc8Var.b;
         }
-    }
-
-    @Override
-    public final void p(ce ceVar, int i) {
-        switch (this.a) {
-            case 1:
-                ceVar.dismiss();
-                return;
-            case 2:
-                ceVar.dismiss();
-                return;
-            case 3:
-            case 7:
-            case 8:
-            default:
-                ceVar.dismiss();
-                return;
-            case 4:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return;
-            case 5:
-                ceVar.dismiss();
-                return;
-            case 6:
-                ceVar.dismiss();
-                return;
-            case 9:
-                RectF rectF = ProfileActivity.s7;
-                ceVar.dismiss();
-                return;
-            case 10:
-                ceVar.dismiss();
-                return;
+        if (r6bVar != null && nc8Var.b()) {
+            r6bVar.a();
         }
-    }
-
-    @Override
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    public dc8(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void n() {
     }
 }

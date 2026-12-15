@@ -17,7 +17,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointerCallable, ne9, yh7, pz9, bpb {
+public final class yt0 implements chc, mg3, vd, NativeLifecycleLock.NativePointerCallable, pf9, vi7, v0a, mqb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -32,7 +32,7 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
 
     @Override
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        am.f3(new du0((zy8) this.c, this.b, tL_chatAdminRights, str, z, (am3) this.d));
+        bm.f3(new du0((a09) this.c, this.b, tL_chatAdminRights, str, z, (nm3) this.d));
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
         boolean z;
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((xj6) this.d).a;
+        byte b = ((tk6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             if (rawQuery.getCount() > 0) {
@@ -58,20 +58,12 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
                 sQLiteDatabase.insert("log_event_dropped", null, contentValues);
                 return null;
             }
-            sQLiteDatabase.execSQL(zr8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+            sQLiteDatabase.execSQL(zs8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
             return null;
         } catch (Throwable th) {
             rawQuery.close();
             throw th;
         }
-    }
-
-    @Override
-    public final void c(float f, float f2, int i, View view) {
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        Context context = (Context) this.d;
-        RectF rectF = ProfileActivity.s7;
-        profileActivity.J2(context, this.b, view, i, f, f2);
     }
 
     @Override
@@ -82,8 +74,16 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void e(v49 v49Var) {
-        ((e13) v49Var.get()).d((String) this.c, this.b, (wb0) this.d);
+    public final void d(x59 x59Var) {
+        ((q13) x59Var.get()).d((String) this.c, this.b, (xb0) this.d);
+    }
+
+    @Override
+    public final void g(float f, float f2, int i, View view) {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        Context context = (Context) this.d;
+        RectF rectF = ProfileActivity.s7;
+        profileActivity.J2(context, this.b, view, i, f, f2);
     }
 
     @Override
@@ -92,22 +92,17 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final Object j() {
-        jb0 jb0Var = (jb0) this.c;
-        rz9 rz9Var = (rz9) jb0Var.c;
-        long d = ((nl2) jb0Var.g).d() + this.b;
-        rz9Var.getClass();
-        rz9Var.c(new m12(d, (bc0) this.d));
+    public final Object m() {
+        kb0 kb0Var = (kb0) this.c;
+        x0a x0aVar = (x0a) kb0Var.c;
+        long c = ((zl2) kb0Var.g).c() + this.b;
+        x0aVar.getClass();
+        x0aVar.c(new m12(c, (cc0) this.d));
         return null;
     }
 
     @Override
-    public final boolean o0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void p(ce ceVar, int i) {
+    public final void o(de deVar, int i) {
         byte b = this.a;
         int i2 = 0;
         long j = this.b;
@@ -115,55 +110,60 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
         Object obj2 = this.c;
         switch (b) {
             case 2:
-                e43 e43Var = (e43) obj2;
-                l61 l61Var = (l61) obj;
-                if (!l61Var.R) {
-                    l61Var.setLoading(true);
+                r43 r43Var = (r43) obj2;
+                o61 o61Var = (o61) obj;
+                if (!o61Var.R) {
+                    o61Var.setLoading(true);
                     TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-                    getgroupcallstreamrtmpurl.peer = li7.s1(e43Var.a).j1(j);
+                    getgroupcallstreamrtmpurl.peer = ij7.s1(r43Var.a).j1(j);
                     getgroupcallstreamrtmpurl.revoke = true;
-                    ConnectionsManager.getInstance(e43Var.a).sendRequest(getgroupcallstreamrtmpurl, new c43(e43Var, l61Var, (byte) 0));
+                    ConnectionsManager.getInstance(r43Var.a).sendRequest(getgroupcallstreamrtmpurl, new p43(r43Var, o61Var, (byte) 0));
                     return;
                 }
                 return;
             case 3:
                 e eVar = (e) obj2;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                hp1 hp1Var = new hp1(eVar, this.b, twoStepVerificationActivity, (zt0) obj, (byte) 3);
+                fp1 fp1Var = new fp1(eVar, this.b, twoStepVerificationActivity, (zt0) obj, (byte) 3);
                 twoStepVerificationActivity.Z = (byte) 1;
-                twoStepVerificationActivity.b0 = hp1Var;
-                twoStepVerificationActivity.y0(new s65(eVar, twoStepVerificationActivity, (byte) 0));
+                twoStepVerificationActivity.b0 = fp1Var;
+                twoStepVerificationActivity.y0(new i75(eVar, twoStepVerificationActivity, (byte) 0));
                 return;
             case 4:
-                xe5 xe5Var = (xe5) obj2;
-                e eVar2 = (e) xe5Var.X1.N().getFragmentStack().get(xe5Var.X1.N().getFragmentStack().size() - 1);
-                li7.s1(xe5Var.j1.a).k(xe5Var.U0(), (TLRPC.User) obj, null, eVar2, false, new gu(xe5Var, j, (byte) 16), null);
+                sf5 sf5Var = (sf5) obj2;
+                e eVar2 = (e) sf5Var.X1.N().getFragmentStack().get(sf5Var.X1.N().getFragmentStack().size() - 1);
+                ij7.s1(sf5Var.j1.a).k(sf5Var.U0(), (TLRPC.User) obj, null, eVar2, false, new hu(sf5Var, j, (byte) 16), null);
                 return;
             case 9:
-                d3b d3bVar = (d3b) obj2;
-                u11 h = ceVar.h(-1, true, true);
+                p4b p4bVar = (p4b) obj2;
+                u11 h = deVar.h(-1, true, true);
                 h.d();
                 TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
                 deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(d3bVar.a).sendRequest(deletestargift, new de7(d3bVar, h, this.b, (byte) 16));
+                ConnectionsManager.getInstance(p4bVar.a).sendRequest(deletestargift, new af7(p4bVar, h, this.b, (byte) 16));
                 return;
             default:
-                zhb zhbVar = (zhb) obj2;
+                ljb ljbVar = (ljb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                zhbVar.d.put(Long.valueOf(j), arrayList);
+                ljbVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    zhbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    ljbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                zhbVar.j(true);
-                zhbVar.f(true);
-                zhbVar.g(true);
-                ceVar.dismiss();
-                zhbVar.y.M = true;
+                ljbVar.j(true);
+                ljbVar.f(true);
+                ljbVar.g(true);
+                deVar.dismiss();
+                ljbVar.y.M = true;
                 return;
         }
+    }
+
+    @Override
+    public final boolean z(View view) {
+        return false;
     }
 
     public yt0(Object obj, Object obj2, long j, byte b) {
@@ -174,6 +174,6 @@ public final class yt0 implements jfc, zf3, ud, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void O(View view, float f, float f2) {
+    public final void l(View view, float f, float f2) {
     }
 }

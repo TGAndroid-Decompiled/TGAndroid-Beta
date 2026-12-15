@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class cj1 implements ResultCallback {
-    public final int a;
-    public final dj1 b;
+public final class cj1 implements qmc {
+    public final byte a;
+    public final gj1 b;
 
-    public cj1(dj1 dj1Var, int i) {
-        this.b = dj1Var;
-        this.a = i;
+    public cj1(gj1 gj1Var, byte b) {
+        this.a = b;
+        this.b = gj1Var;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        ru7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+    public final void a(Object obj) {
+        TLRPC.WallPaper wallPaper;
+        byte b = this.a;
+        gj1 gj1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof a1c) {
+                    view.setBackgroundColor(vxb.u0(vxb.c5, gj1Var.b));
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof a1c) {
+                    a1c a1cVar = (a1c) view;
+                    if (a1cVar.H.a.b) {
+                        wallPaper = null;
+                    } else {
+                        wallPaper = gj1Var.w;
+                    }
+                    a1cVar.setFallbackWallpaper(wallPaper);
+                    return;
+                }
+                return;
+        }
     }
 }

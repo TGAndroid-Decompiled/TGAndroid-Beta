@@ -1,31 +1,35 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.List;
 public abstract class m4f {
-    public static final w4f a = new Object();
-    public static final k5f b = new Object();
-
-    public abstract void a(a1f a1fVar, a1f a1fVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) xdf.l(obj, j);
-        if (list instanceof r4f) {
-            unmodifiableList = ((r4f) list).zze();
-        } else if (!w4f.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof l9f) && (list instanceof x2f)) {
-                x2f x2fVar = (x2f) list;
-                if (x2fVar.zza()) {
-                    x2fVar.zzb();
-                    return;
+    public static qo8 a(qo8 qo8Var, qo8 qo8Var2) {
+        if (qo8Var != null) {
+            fo4 fo4Var = qo8Var.a;
+            if (qo8Var2 != null) {
+                po8 po8Var = new po8();
+                for (int i = 0; i < fo4Var.a.size(); i++) {
+                    if (qo8Var2.a(fo4Var.a(i))) {
+                        po8Var.a.b(fo4Var.a(i));
+                    }
                 }
-                return;
+                return po8Var.b();
             }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
         }
-        xdf.d(j, obj, unmodifiableList);
+        return qo8.b;
+    }
+
+    public static void b(uo8 uo8Var, y27 y27Var) {
+        int i = y27Var.b;
+        long j = y27Var.c;
+        wu5 wu5Var = y27Var.a;
+        if (i == -1) {
+            if (uo8Var.m0(20)) {
+                uo8Var.N0(wu5Var);
+            } else if (!wu5Var.isEmpty()) {
+                uo8Var.D0((hz6) wu5Var.get(0));
+            }
+        } else if (uo8Var.m0(20)) {
+            uo8Var.T(wu5Var, y27Var.b, j);
+        } else if (!wu5Var.isEmpty()) {
+            uo8Var.r((hz6) wu5Var.get(0), j);
+        }
     }
 }

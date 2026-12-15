@@ -1,5 +1,5 @@
 package defpackage;
-public final class dk0 implements iy7 {
+public final class dk0 implements fz7 {
     public final byte a;
     public final lk0 b;
 
@@ -9,7 +9,7 @@ public final class dk0 implements iy7 {
     }
 
     @Override
-    public final void W(Object obj) {
+    public final void A2(Object obj) {
         byte b = this.a;
         String str = null;
         lk0 lk0Var = this.b;
@@ -19,12 +19,12 @@ public final class dk0 implements iy7 {
                 if (qk0Var != null) {
                     lk0Var.W(qk0Var);
                     wk0 wk0Var = lk0Var.m0;
-                    dp7 dp7Var = wk0Var.p;
-                    if (dp7Var == null) {
-                        dp7Var = new dp7();
-                        wk0Var.p = dp7Var;
+                    zp7 zp7Var = wk0Var.p;
+                    if (zp7Var == null) {
+                        zp7Var = new zp7();
+                        wk0Var.p = zp7Var;
                     }
-                    wk0.f(dp7Var, null);
+                    wk0.f(zp7Var, null);
                     return;
                 }
                 return;

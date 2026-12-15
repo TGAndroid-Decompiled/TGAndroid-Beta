@@ -1,163 +1,168 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-public abstract class bkd extends scd {
-    public final byte b;
+import java.util.HashMap;
+public final class bkd extends ked {
+    public final byte b = 2;
+    public final Object c;
 
-    public bkd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                return;
-            default:
-                return;
-        }
+    public bkd(ul4 ul4Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = ul4Var;
     }
-
-    public abstract void T(us usVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(qid qidVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        rsd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    public abstract void c0(cjd cjdVar);
 
     @Override
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        switch (this.b) {
+        byte b = this.b;
+        skd skdVar = null;
+        ile ileVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
             case 0:
                 if (i != 1) {
                     return false;
                 }
-                ztd.b(parcel);
-                U((Bundle) ztd.a(parcel, Bundle.CREATOR));
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                    if (queryLocalInterface instanceof skd) {
+                        skdVar = (skd) queryLocalInterface;
+                    } else {
+                        skdVar = new led(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+                    }
+                }
+                zvd.a(parcel);
+                tr6 tr6Var = new tr6(skdVar);
+                HashMap hashMap = ((q65) ((x55) obj).b).b;
+                if (((p65) hashMap.get(tr6Var)) == null) {
+                    hashMap.put(tr6Var, new p65(tr6Var));
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(1);
+                return true;
+            case 1:
+                ul4 ul4Var = (ul4) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return false;
+                    }
+                    ((vj2) ul4Var.b).p();
+                } else {
+                    ((vj2) ul4Var.b).p();
+                }
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder2 = parcel.readStrongBinder();
+                if (readStrongBinder2 != null) {
+                    IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                    if (queryLocalInterface2 instanceof ile) {
+                        ileVar = (ile) queryLocalInterface2;
+                    } else {
+                        ileVar = new led(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                }
+                zvd.a(parcel);
+                s65 s65Var = (s65) obj;
+                vt4 vt4Var = new vt4(ileVar);
+                mo2 mo2Var = s65Var.a;
+                ?? r6 = s65Var.b;
+                ?? obj2 = new Object();
+                obj2.b = new HashMap();
+                obj2.c = new HashMap();
+                obj2.a = vt4Var;
+                r6.accept(obj2);
+                mo2Var.n((j7a) mo2Var.b);
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                if (i != 1) {
+                    return false;
+                }
+                hr5 T = ez7.T(parcel.readStrongBinder());
+                zvd.a(parcel);
+                ((c62) ((x55) obj).b).accept((Location) ez7.U(T));
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                if (i != 1) {
+                    return false;
+                }
+                ((w52) ((x55) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            case 5:
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                zvd.a(parcel);
+                iq5 iq5Var = (iq5) ((x55) obj).b;
+                if (readInt != 2) {
+                    i2 = 3;
+                    if (readInt != 3) {
+                        i2 = 1;
+                    }
+                }
+                iq5Var.c(i2);
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                if (i != 1) {
+                    return false;
+                }
+                ((ui6) ((x55) obj).b).run();
+                parcel2.writeNoException();
                 return true;
             default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        ztd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        us usVar = (us) ztd.a(parcel, us.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        if (parcel.readInt() != 0) {
-                            z = true;
-                        }
-                        ztd.b(parcel);
-                        T(usVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        ztd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = ztd.a;
-                        parcel.readInt();
-                        ztd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        ztd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        ztd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        ztd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        ztd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        ztd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        ztd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        ztd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        ztd.b(parcel);
-                        Y((qid) ztd.a(parcel, qid.CREATOR));
-                        break;
-                    case 13:
-                        ztd.b(parcel);
-                        c0((cjd) ztd.a(parcel, cjd.CREATOR));
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        ztd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        ztd.b(parcel);
-                        h0(readInt8);
-                        break;
-                    default:
-                        return false;
+                if (i != 1) {
+                    return false;
                 }
+                ((w52) ((x55) obj).b).run();
+                parcel2.writeNoException();
                 return true;
         }
     }
 
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        rsd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    public bkd(x55 x55Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = x55Var;
     }
 
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
+    public bkd(x55 x55Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = x55Var;
     }
 
-    public void h0(int i) {
+    public bkd(x55 x55Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = x55Var;
+    }
+
+    public bkd(x55 x55Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = x55Var;
+    }
+
+    public bkd(x55 x55Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = x55Var;
+    }
+
+    public bkd(x55 x55Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = x55Var;
+    }
+
+    public bkd(s65 s65Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = s65Var;
     }
 }

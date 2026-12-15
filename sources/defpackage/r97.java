@@ -1,22 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class r97 extends TLRPC.TL_messageMediaStory {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class r97 extends CharacterStyle {
+    public final byte a;
+
+    public r97(s97 s97Var) {
+        this.a = (byte) 0;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147809);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setTypeface(bm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(vxb.v0(null, vxb.h6, false));
+                textPaint.setAlpha(alpha);
+                return;
+            case 1:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(vxb.N2.getColor());
+                return;
+            case 2:
+                textPaint.setColor(vxb.i2.linkColor);
+                return;
+            case 3:
+                return;
+            default:
+                textPaint.setAlpha(128);
+                return;
+        }
+    }
+
+    public r97(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

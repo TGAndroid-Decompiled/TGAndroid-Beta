@@ -1,20 +1,30 @@
 package defpackage;
+public final class h53 implements Runnable {
+    public final byte a;
+    public final i53 b;
+    public final mz4 c;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class h53 extends w43 {
-    public final Context e;
-    public n43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final w33 i;
+    public h53(i53 i53Var, mz4 mz4Var, byte b) {
+        this.a = b;
+        this.b = i53Var;
+        this.c = mz4Var;
+    }
 
-    public h53(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new w33(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        mz4 mz4Var = this.c;
+        i53 i53Var = this.b;
+        switch (b) {
+            case 0:
+                i53Var.e().M(mz4Var);
+                return;
+            case 1:
+                i53Var.e().M(mz4Var);
+                return;
+            default:
+                i53Var.e().M(mz4Var);
+                return;
+        }
     }
 }

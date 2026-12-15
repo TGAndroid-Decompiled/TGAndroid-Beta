@@ -1,17 +1,54 @@
 package defpackage;
-public final class ktd implements fy7 {
-    public static final ktd a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+import java.util.Map;
+public final class ktd extends fqd {
+    public final transient pmd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public ktd(pmd pmdVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = pmdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        kpd kpdVar = this.f;
+        if (kpdVar == null) {
+            kpdVar = new ftd(this);
+            this.f = kpdVar;
+        }
+        return kpdVar.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        kpd kpdVar = this.f;
+        if (kpdVar == null) {
+            kpdVar = new ftd(this);
+            this.f = kpdVar;
+        }
+        return kpdVar.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

@@ -1,46 +1,113 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-public final class de9 extends Drawable {
-    public int a = 255;
-    public final View b;
-    public final vkc c;
-    public final RectF d;
-    public final float e;
-    public final float f;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class de9 extends zf9 {
+    public final he9 c;
 
-    public de9(View view, vkc vkcVar, RectF rectF, float f, float f2) {
-        this.b = view;
-        this.c = vkcVar;
-        this.d = rectF;
-        this.e = f;
-        this.f = f2;
+    public de9(he9 he9Var) {
+        this.c = he9Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        this.c.i(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
-        canvas.restore();
+    public final boolean D(bh9 bh9Var) {
+        if (bh9Var.f == 3) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final int b() {
+        return this.c.P1.size() + 3;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a = i;
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            return 3;
+        }
+        return 0;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void t(bh9 bh9Var, int i) {
+        String str;
+        int i2 = bh9Var.f;
+        View view = bh9Var.a;
+        he9 he9Var = this.c;
+        if (i2 == 3) {
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) he9Var.P1.get(i - 3);
+            zba zbaVar = (zba) view;
+            zbaVar.setBoost(tL_myBoost);
+            zbaVar.c(he9Var.O1.contains(tL_myBoost), false);
+        } else if (i2 == 2) {
+            tl5 tl5Var = (tl5) view;
+            tl5Var.setTextSize(15.0f);
+            tl5Var.setPadding(0, 0, 0, bm.M(2.0f));
+            tl5Var.setText(fi6.M0(2131753282, null));
+        } else if (i2 == 0) {
+            ge9 ge9Var = (ge9) view;
+            he9Var.S1 = ge9Var;
+            TLRPC.Chat chat = he9Var.Q1;
+            dd6 dd6Var = ge9Var.e;
+            try {
+                int b = xo0.b();
+                if (chat == null) {
+                    str = "";
+                } else {
+                    str = chat.title;
+                }
+                SpannableStringBuilder V2 = bm.V2(fi6.G(b, "BoostingReassignBoostTextPluralWithLink", str, "%3$s"));
+                SpannableStringBuilder Q2 = bm.Q2(fi6.M0(2131753307, "BoostingReassignBoostTextLink"), vxb.Rc, 2, new iy0(he9Var, (byte) 4), null);
+                int indexOf = TextUtils.indexOf(V2, "%3$s");
+                V2.replace(indexOf, indexOf + 4, (CharSequence) Q2);
+                dd6Var.setText(V2, TextView.BufferType.EDITABLE);
+                dd6Var.post(new gi7(ge9Var, indexOf, (byte) 17));
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = viewGroup.getContext();
+        he9 he9Var = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        view = new View(context);
+                    } else {
+                        view = new zba(context, true, false, he9Var.H0, true);
+                    }
+                } else {
+                    view = new tl5(context, 22);
+                }
+            } else {
+                int i2 = vxb.U6;
+                view = new wla(context, vxb.v0(null, i2, false), 0);
+                xyb.h(i2, null, view);
+            }
+        } else {
+            ge9 ge9Var = new ge9(context);
+            ge9Var.a(he9Var.O1, he9Var.Q1);
+            view = ge9Var;
+        }
+        return a37.h(view, view, -1, -2);
     }
 }

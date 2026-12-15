@@ -1,56 +1,104 @@
 package defpackage;
-public final class fa0 extends p13 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public final String d;
 
-    public fa0(String str, String str2, long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
+import java.util.List;
+public final class fa0 extends g23 {
+    public final List a;
+    public final ha0 b;
+    public final s13 c;
+    public final x13 d;
+    public final ia0 e;
+    public final List f;
+
+    public fa0(List list, ha0 ha0Var, s13 s13Var, x13 x13Var, ia0 ia0Var, List list2) {
+        this.a = list;
+        this.b = ha0Var;
+        this.c = s13Var;
+        this.d = x13Var;
+        this.e = ia0Var;
+        this.f = list2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof p13) {
-            fa0 fa0Var = (fa0) ((p13) obj);
-            if (this.a == fa0Var.a && this.b == fa0Var.b && this.c.equals(fa0Var.c)) {
-                String str = fa0Var.d;
-                String str2 = this.d;
-                if (str2 != null ? str2.equals(str) : str == null) {
+        if (obj != this) {
+            if (obj instanceof g23) {
+                g23 g23Var = (g23) obj;
+                List list = this.a;
+                if (list == null) {
+                    if (((fa0) g23Var).a != null) {
+                        return false;
+                    }
+                } else if (!list.equals(((fa0) g23Var).a)) {
+                    return false;
+                }
+                ha0 ha0Var = this.b;
+                if (ha0Var == null) {
+                    if (((fa0) g23Var).b != null) {
+                        return false;
+                    }
+                } else if (!ha0Var.equals(((fa0) g23Var).b)) {
+                    return false;
+                }
+                s13 s13Var = this.c;
+                if (s13Var == null) {
+                    if (((fa0) g23Var).c != null) {
+                        return false;
+                    }
+                } else if (!s13Var.equals(((fa0) g23Var).c)) {
+                    return false;
+                }
+                x13 x13Var = this.d;
+                if (x13Var == null) {
+                    if (((fa0) g23Var).d != null) {
+                        return false;
+                    }
+                } else if (!x13Var.equals(((fa0) g23Var).d)) {
+                    return false;
+                }
+                fa0 fa0Var = (fa0) g23Var;
+                if (this.e.equals(fa0Var.e) && this.f.equals(fa0Var.f)) {
                     return true;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         int hashCode;
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        String str = this.d;
-        if (str == null) {
+        int hashCode2;
+        int hashCode3;
+        int i = 0;
+        List list = this.a;
+        if (list == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = list.hashCode();
         }
-        return hashCode2 ^ hashCode;
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        ha0 ha0Var = this.b;
+        if (ha0Var == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = ha0Var.hashCode();
+        }
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        s13 s13Var = this.c;
+        if (s13Var == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = s13Var.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        x13 x13Var = this.d;
+        if (x13Var != null) {
+            i = x13Var.hashCode();
+        }
+        return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
-        sb.append(this.a);
-        sb.append(", size=");
-        sb.append(this.b);
-        sb.append(", name=");
-        sb.append(this.c);
-        sb.append(", uuid=");
-        return j10.k(sb, this.d, "}");
+        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
     }
 }

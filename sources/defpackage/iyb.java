@@ -1,48 +1,36 @@
 package defpackage;
 
-import android.graphics.Point;
-public final class iyb extends p1e {
-    public final byte a;
-    public final nu7 b;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
+public final class iyb extends l01 implements oxb {
+    public int e;
+    public final f0 f;
 
-    public iyb(nu7 nu7Var, byte b) {
-        this.a = b;
-        this.b = nu7Var;
+    public iyb(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((vsc) this.b).w.invalidate();
-                return;
-            default:
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.Ej));
     }
 
     @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = am.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void updateColors() {
+        k01 k01Var = this.d;
+        if (k01Var != null) {
+            try {
+                int v0 = vxb.v0(null, vxb.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    k01Var.setOuterColor(v0);
+                    k01Var.invalidate();
                 }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((zyb) this.b).z0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
         }
     }
 }

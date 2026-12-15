@@ -32,7 +32,7 @@ public final class pv0 implements Runnable {
                         zw0.t(i, uw0Var, ww0Var, "phone_requested", jSONObject);
                         return;
                     } catch (Exception e) {
-                        lf4.g(e, true);
+                        zf4.g(e, true);
                         return;
                     }
                 }
@@ -44,7 +44,7 @@ public final class pv0 implements Runnable {
                     zw0.t(i, uw0Var, ww0Var, "write_access_requested", jSONObject2);
                     return;
                 } catch (Exception e2) {
-                    lf4.g(e2, true);
+                    zf4.g(e2, true);
                     return;
                 }
         }

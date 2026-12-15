@@ -36,38 +36,38 @@ public final class yz1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.z4.e();
                 e02 e02Var = chatActivityEnterView.O3;
                 if (e02Var != null) {
-                    e02Var.m(0.0f);
+                    e02Var.j(0.0f);
                 }
                 chatActivityEnterView.requestLayout();
                 return;
             case 1:
-                q34 q34Var = (q34) frameLayout;
-                fs8 fs8Var = q34Var.r;
+                e44 e44Var = (e44) frameLayout;
+                ft8 ft8Var = e44Var.r;
                 if (b2 == 1) {
                     i = 0;
                 } else {
                     i = 8;
                 }
-                fs8Var.setVisibility(i);
-                TextView textView = q34Var.h;
+                ft8Var.setVisibility(i);
+                TextView textView = e44Var.h;
                 if (b2 == 2) {
                     i2 = 0;
                 } else {
                     i2 = 8;
                 }
                 textView.setVisibility(i2);
-                TextView textView2 = q34Var.n;
+                TextView textView2 = e44Var.n;
                 if (b2 != 3) {
                     i3 = 8;
                 }
                 textView2.setVisibility(i3);
                 return;
             default:
-                mh5 mh5Var = (mh5) frameLayout;
-                if (!mh5Var.c()) {
-                    mh5Var.b(b2);
+                hi5 hi5Var = (hi5) frameLayout;
+                if (!hi5Var.c()) {
+                    hi5Var.b(b2);
                 }
-                mh5Var.e0 = null;
+                hi5Var.e0 = null;
                 return;
         }
     }
@@ -76,10 +76,10 @@ public final class yz1 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 1:
-                q34 q34Var = (q34) this.c;
-                q34Var.r.setVisibility(0);
-                q34Var.h.setVisibility(0);
-                q34Var.n.setVisibility(0);
+                e44 e44Var = (e44) this.c;
+                e44Var.r.setVisibility(0);
+                e44Var.h.setVisibility(0);
+                e44Var.n.setVisibility(0);
                 return;
             default:
                 super.onAnimationStart(animator);

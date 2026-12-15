@@ -1,63 +1,55 @@
 package defpackage;
+public final class aw2 extends zv2 implements z7a {
+    public final long i;
+    public final long j;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class aw2 implements Runnable {
-    public final byte a = 0;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-
-    public aw2(gw2 gw2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = gw2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public aw2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
-            case 0:
-                ((gw2) obj5).h0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                return;
-            default:
-                rx6 rx6Var = (rx6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        rx6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
-                    return;
-                }
-                return;
-        }
+    public final long a() {
+        return this.j;
     }
 
-    public aw2(rx6 rx6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = rx6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
+    @Override
+    public final long b() {
+        return this.b;
+    }
+
+    @Override
+    public final long c(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override
+    public final t7a f(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                w7a w7aVar = new w7a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new t7a(w7aVar, w7aVar);
+            }
+        }
+        return super.f(j);
+    }
+
+    @Override
+    public final int g() {
+        return this.e;
+    }
+
+    @Override
+    public final long h() {
+        long j = this.i;
+        if (j != -9223372036854775807L) {
+            return j;
+        }
+        return this.f;
     }
 }

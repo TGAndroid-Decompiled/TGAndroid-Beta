@@ -1,63 +1,54 @@
 package defpackage;
-public final class yn6 extends fs4 {
-    public final byte f;
+public final class yn6 implements Runnable {
+    public final byte a;
+    public final ho6 b;
 
-    public yn6(j0c j0cVar, byte b) {
-        super(j0cVar);
-        this.f = b;
+    public yn6(ho6 ho6Var, byte b) {
+        this.a = b;
+        this.b = ho6Var;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
+    public final void run() {
+        byte b = this.a;
+        ho6 ho6Var = this.b;
+        switch (b) {
             case 0:
-                j0c j0cVar = this.e;
-                int e = j0cVar.e(i, i2, z);
-                if (e == -1) {
-                    return j0cVar.a(z);
+                fo6 fo6Var = ho6Var.a;
+                io6 io6Var = ho6Var.h0;
+                fo6 fo6Var2 = ho6Var.b;
+                if (fo6Var2 != null) {
+                    if (io6Var.d0) {
+                        fo6Var.clearFocus();
+                        fo6Var2.clearFocus();
+                    } else if (fo6Var.length() != 0) {
+                        fo6Var2.requestFocus();
+                        if (!ho6Var.U) {
+                            fo6Var2.setSelection(fo6Var2.length());
+                        }
+                        io6Var.O1(fo6Var2);
+                    } else {
+                        fo6Var.requestFocus();
+                        io6Var.O1(fo6Var);
+                    }
                 }
-                return e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override
-    public final g0c f(int i, g0c g0cVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, g0cVar, z);
-                g0cVar.f = true;
-                return g0cVar;
-            default:
-                return super.f(i, g0cVar, z);
-        }
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                j0c j0cVar = this.e;
-                int k = j0cVar.k(i, i2, z);
-                if (k == -1) {
-                    return j0cVar.c(z);
+                if (io6Var.G == 0) {
+                    ho6Var.s();
+                    return;
                 }
-                return k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override
-    public final i0c m(int i, i0c i0cVar, long j) {
-        switch (this.f) {
+                return;
             case 1:
-                super.m(i, i0cVar, j);
-                i0cVar.j = true;
-                return i0cVar;
+                ho6Var.postDelayed(new yn6(ho6Var, (byte) 2), 200L);
+                return;
+            case 2:
+                ho6Var.h(null);
+                return;
+            case 3:
+                ho6Var.t(true);
+                return;
             default:
-                return super.m(i, i0cVar, j);
+                ho6Var.h0.O1(ho6Var.b);
+                return;
         }
     }
 }

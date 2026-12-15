@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class xo5 extends scd implements yo5 {
-    public static final int b = 0;
+
+import java.util.regex.Pattern;
+public abstract class xo5 {
+    public static final Pattern a = Pattern.compile("bytes (\\d+)-(\\d+)/(?:\\d+|\\*)");
+    public static final Pattern b = Pattern.compile("bytes (?:(?:\\d+-\\d+)|\\*)/(\\d+)");
 }

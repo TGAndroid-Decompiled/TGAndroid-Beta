@@ -1,29 +1,31 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public final class g9c extends pf9 {
+public final class g9c implements Runnable {
     public final byte a;
-    public final r9c b;
+    public final h9c b;
 
-    public g9c(r9c r9cVar, byte b) {
+    public g9c(h9c h9cVar, byte b) {
         this.a = b;
-        this.b = r9cVar;
+        this.b = h9cVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void run() {
         byte b = this.a;
-        r9c r9cVar = this.b;
+        h9c h9cVar = this.b;
         switch (b) {
             case 0:
-                if (r9cVar.i()) {
-                    r9cVar.j();
+                h9cVar.F = null;
+                if (h9cVar.G != -1) {
+                    h9cVar.H.getNotificationCenter().j(h9cVar.G);
+                    h9cVar.G = -1;
                     return;
                 }
                 return;
             default:
-                if (r9cVar.i()) {
-                    r9cVar.j();
+                h9cVar.F = null;
+                if (h9cVar.G != -1) {
+                    h9cVar.H.getNotificationCenter().j(h9cVar.G);
+                    h9cVar.G = -1;
                     return;
                 }
                 return;

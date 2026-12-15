@@ -1,26 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class myb extends gma {
-    public final oyb Q2;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class myb extends fvb {
+    public int E;
+    public float F;
+    public ValueAnimator G;
+    public Layout x;
+    public float y;
 
-    public myb(oyb oybVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = oybVar;
+    public final void d(String str, boolean z) {
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (z && getHeight() > 0 && getTextView().getLayout() != null && !TextUtils.equals(str, getText())) {
+            this.x = getTextView().getLayout();
+            this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
+            this.E = getHeight();
+            this.F = 0.0f;
+            setText(str);
+            getTextView().setAlpha(0.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.setDuration(420L);
+            this.G.setInterpolator(kd7.M);
+            this.G.addUpdateListener(new mjb(this, (byte) 3));
+            this.G.addListener(new ecb(this, (byte) 10));
+            this.G.start();
+            return;
+        }
+        this.x = null;
+        this.E = -1;
+        this.F = 1.0f;
+        getTextView().setAlpha(1.0f);
+        setText(str);
     }
 
     @Override
-    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Layout layout = this.x;
+        if (layout != null && this.F < 1.0f) {
+            TextPaint paint = layout.getPaint();
+            int alpha = paint.getAlpha();
+            paint.setAlpha((int) ((1.0f - this.F) * alpha));
+            canvas.save();
+            canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
+            this.x.draw(canvas);
+            canvas.restore();
+            paint.setAlpha(alpha);
         }
-        int m = vn6Var.m();
-        zyb zybVar = this.Q2.a;
-        if (m == 1) {
-            zybVar.n0.m(((TLRPC.Dialog) vn6Var.n(0)).id, Integer.valueOf(i), 61);
-        } else {
-            zybVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(vn6Var.m()), null, null);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.E >= 0) {
+            setMeasuredDimension(getMeasuredWidth(), Math.round(bm.X1(this.F, this.E, getMeasuredHeight())));
         }
     }
 }

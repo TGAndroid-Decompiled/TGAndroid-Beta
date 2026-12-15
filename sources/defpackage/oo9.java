@@ -1,385 +1,509 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewParent;
-import java.util.ArrayDeque;
+import androidx.recyclerview.widget.RecyclerView;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.SerializedData;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class oo9 {
-    public final fu8 a;
-    public boolean e;
-    public boolean f;
-    public final ArrayDeque b = new ArrayDeque();
-    public final ArrayDeque c = new ArrayDeque();
-    public final b59 g = new b59(this, (byte) 21);
-    public no9 d = b();
+import org.telegram.ui.Components.RadialProgress2;
+public final class oo9 extends rn9 implements oxb, xvb, bo9, gt3 {
+    public final RadialProgress2 E;
+    public final ImageReceiver F;
+    public final ao9 G;
+    public final int H;
+    public final int I;
+    public final int J;
+    public int K;
+    public int L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public byte Q;
+    public StaticLayout R;
+    public StaticLayout S;
+    public br9 T;
+    public xa7 U;
+    public TLRPC.Document V;
+    public int W;
+    public boolean a0;
+    public int b0;
+    public final int n;
+    public final rxb r;
+    public final Paint s;
+    public final Paint w;
+    public final TextPaint x;
+    public final TextPaint y;
 
-    public oo9(fu8 fu8Var) {
-        this.a = fu8Var;
+    public oo9(int i, rxb rxbVar, Context context) {
+        super(context);
+        this.s = new Paint(1);
+        this.w = new Paint(1);
+        this.x = new TextPaint(1);
+        this.y = new TextPaint(1);
+        int M = bm.M(10.0f);
+        this.I = M;
+        int M2 = bm.M(44.0f);
+        this.J = M2;
+        this.K = bm.M(16.0f);
+        this.L = bm.M(16.0f);
+        this.W = -1;
+        this.b0 = xyb.b;
+        this.n = i;
+        this.r = rxbVar;
+        setWillNotDraw(false);
+        setMinimumHeight(bm.M(66.0f));
+        this.H = it3.q(i).k();
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, rxbVar);
+        this.E = radialProgress2;
+        radialProgress2.setCircleRadius(bm.M(24.0f));
+        int i2 = this.K;
+        radialProgress2.o(i2, M, i2 + M2, M2 + M);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.F = imageReceiver;
+        imageReceiver.A1 = true;
+        imageReceiver.q0(bm.M(6.0f));
+        ao9 ao9Var = new ao9(context, rxbVar, new uz8(this, (byte) 6));
+        this.G = ao9Var;
+        addView(ao9Var.a, x2f.e(-2, -2, 51));
+        updateColors();
     }
 
-    public static void e(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            if (pageBlock.text == null) {
-                pageBlock.text = new TL_iv.textEmpty();
-            }
-            if (pageBlock.caption == null) {
-                TL_iv.PageCaption pageCaption = new TL_iv.PageCaption();
-                pageCaption.text = new TL_iv.textEmpty();
-                pageCaption.credit = new TL_iv.textEmpty();
-                pageBlock.caption = pageCaption;
-            }
-            int i = 0;
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                TL_iv.pageBlockBlockquote pageblockblockquote = (TL_iv.pageBlockBlockquote) pageBlock;
-                if (pageblockblockquote.caption == null) {
-                    pageblockblockquote.caption = new TL_iv.textEmpty();
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
-                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
-                ArrayList<TL_iv.PageBlock> arrayList = pageblockblockquoteblocks.blocks;
-                if (arrayList == null) {
-                    arrayList = new ArrayList<>();
-                    pageblockblockquoteblocks.blocks = arrayList;
-                }
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    TL_iv.PageBlock pageBlock2 = arrayList.get(i2);
-                    i2++;
-                    e(pageBlock2);
-                }
-                if (pageblockblockquoteblocks.caption == null) {
-                    pageblockblockquoteblocks.caption = new TL_iv.textEmpty();
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                TL_iv.pageBlockPullquote pageblockpullquote = (TL_iv.pageBlockPullquote) pageBlock;
-                if (pageblockpullquote.caption == null) {
-                    pageblockpullquote.caption = new TL_iv.textEmpty();
-                }
-            }
-            if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
-                TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) pageBlock;
-                if (pageblockpreformatted.language == null) {
-                    pageblockpreformatted.language = "";
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockMath) {
-                TL_iv.pageBlockMath pageblockmath = (TL_iv.pageBlockMath) pageBlock;
-                if (pageblockmath.source == null) {
-                    pageblockmath.source = "";
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockMap) {
-                TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) pageBlock;
-                if (pageblockmap.geo == null) {
-                    pageblockmap.geo = new TLRPC.TL_geoPointEmpty();
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
-                if (pageblocktable.title == null) {
-                    pageblocktable.title = new TL_iv.textEmpty();
-                }
-                ArrayList<TL_iv.pageTableRow> arrayList2 = pageblocktable.rows;
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList<>();
-                    pageblocktable.rows = arrayList2;
-                }
-                int size2 = arrayList2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    TL_iv.pageTableRow pagetablerow = arrayList2.get(i3);
-                    i3++;
-                    TL_iv.pageTableRow pagetablerow2 = pagetablerow;
-                    if (pagetablerow2 != null) {
-                        ArrayList<TL_iv.pageTableCell> arrayList3 = pagetablerow2.cells;
-                        if (arrayList3 == null) {
-                            arrayList3 = new ArrayList<>();
-                            pagetablerow2.cells = arrayList3;
-                        }
-                        int size3 = arrayList3.size();
-                        int i4 = 0;
-                        while (i4 < size3) {
-                            TL_iv.pageTableCell pagetablecell = arrayList3.get(i4);
-                            i4++;
-                            TL_iv.pageTableCell pagetablecell2 = pagetablecell;
-                            if (pagetablecell2 != null && pagetablecell2.text == null) {
-                                pagetablecell2.text = new TL_iv.textEmpty();
-                            }
-                        }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                ArrayList<TL_keyboard.PageButton> arrayList4 = pageblockbuttonrow.buttons;
-                if (arrayList4 == null) {
-                    arrayList4 = new ArrayList<>();
-                    pageblockbuttonrow.buttons = arrayList4;
-                }
-                int size4 = arrayList4.size();
-                while (i < size4) {
-                    TL_keyboard.PageButton pageButton = arrayList4.get(i);
-                    i++;
-                    TL_keyboard.PageButton pageButton2 = pageButton;
-                    if (pageButton2 != null && pageButton2.text == null) {
-                        pageButton2.text = new TL_iv.textEmpty();
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
-                TL_iv.pageBlockCollage pageblockcollage = (TL_iv.pageBlockCollage) pageBlock;
-                ArrayList<TL_iv.PageBlock> arrayList5 = pageblockcollage.items;
-                if (arrayList5 == null) {
-                    arrayList5 = new ArrayList<>();
-                    pageblockcollage.items = arrayList5;
-                }
-                int size5 = arrayList5.size();
-                while (i < size5) {
-                    TL_iv.PageBlock pageBlock3 = arrayList5.get(i);
-                    i++;
-                    e(pageBlock3);
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                TL_iv.pageBlockSlideshow pageblockslideshow = (TL_iv.pageBlockSlideshow) pageBlock;
-                ArrayList<TL_iv.PageBlock> arrayList6 = pageblockslideshow.items;
-                if (arrayList6 == null) {
-                    arrayList6 = new ArrayList<>();
-                    pageblockslideshow.items = arrayList6;
-                }
-                int size6 = arrayList6.size();
-                while (i < size6) {
-                    TL_iv.PageBlock pageBlock4 = arrayList6.get(i);
-                    i++;
-                    e(pageBlock4);
-                }
-            }
-        }
+    @Override
+    public final void C(boolean z) {
+        n(true);
     }
 
-    public final void a(defpackage.no9 r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oo9.a(no9):void");
+    @Override
+    public final void O(String str) {
+        this.E.n(true, 1.0f);
+        n(true);
     }
 
-    public final no9 b() {
-        lo9 lo9Var;
-        wm9 wm9Var;
+    @Override
+    public final boolean a(int i, int i2) {
+        return this.G.f(i, i2);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.fg));
+    }
+
+    @Override
+    public final void b() {
+        this.G.i();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.G.c(canvas);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
         int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        mo9[] mo9VarArr;
-        fu8 fu8Var = this.a;
-        ArrayList arrayList3 = ((cq9) fu8Var.b).u3;
-        HashMap hashMap = new HashMap();
-        no9 no9Var = this.d;
-        if (no9Var != null) {
-            for (mo9 mo9Var : no9Var.a) {
-                hashMap.put(Long.valueOf(mo9Var.a), mo9Var);
+        int i2 = this.b0;
+        int i3 = xyb.b;
+        if (i2 != i3) {
+            this.b0 = i3;
+            try {
+                RadialProgress2 radialProgress2 = this.E;
+                rxb rxbVar = this.r;
+                if (radialProgress2 != null && (i = this.W) >= 0) {
+                    radialProgress2.d = vxb.u0(i, rxbVar);
+                }
+                if (this.a0 && (getBackground() instanceof mp9)) {
+                    ((mp9) getBackground()).a(vxb.u0(vxb.X5, rxbVar));
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
         }
-        mo9[] mo9VarArr2 = new mo9[arrayList3.size()];
-        int i2 = 0;
-        while (i2 < arrayList3.size()) {
-            wl0 wl0Var = (wl0) arrayList3.get(i2);
-            TL_iv.PageBlock pageBlock = wl0Var.b;
-            ArrayList arrayList4 = wl0Var.k;
-            e(pageBlock);
-            SerializedData serializedData = new SerializedData(pageBlock.getObjectSize());
-            pageBlock.serializeToStream(serializedData);
-            byte[] byteArray = serializedData.toByteArray();
-            serializedData.cleanup();
-            mo9 mo9Var2 = (mo9) hashMap.get(Long.valueOf(wl0Var.a));
-            if (mo9Var2 != null && mo9Var2.c == wl0Var.c && mo9Var2.d == wl0Var.d && mo9Var2.e == wl0Var.e && mo9Var2.f == wl0Var.f && mo9Var2.g == wl0Var.i && mo9Var2.h == wl0Var.g) {
-                ArrayList arrayList5 = mo9Var2.i;
-                ArrayList arrayList6 = wl0Var.h;
-                if (arrayList5 != arrayList6) {
-                    if (arrayList5 != null && arrayList6 != null && arrayList5.size() == arrayList6.size()) {
-                        for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                            if (arrayList5.get(i3) != arrayList6.get(i3)) {
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (mo9Var2.j.equals(arrayList4) && Arrays.equals(mo9Var2.b, byteArray)) {
-                    mo9VarArr2[i2] = mo9Var2;
-                    arrayList = arrayList3;
-                    i2++;
-                    arrayList3 = arrayList;
-                }
-            }
-            long j = wl0Var.a;
-            int i4 = wl0Var.c;
-            int i5 = wl0Var.d;
-            boolean z = wl0Var.e;
-            boolean z2 = wl0Var.f;
-            boolean z3 = wl0Var.i;
-            arrayList = arrayList3;
-            w57 w57Var = wl0Var.g;
-            if (wl0Var.h != null) {
-                arrayList2 = new ArrayList(wl0Var.h);
+        super.draw(canvas);
+    }
+
+    @Override
+    public final void e(int i) {
+        int i2;
+        int M = bm.M(16.0f);
+        if (this.N) {
+            i = 0;
+        }
+        int i3 = M + i;
+        this.L = i3;
+        if (this.M) {
+            i3 += bm.M(21.0f);
+        }
+        this.K = i3;
+        if (this.M) {
+            i2 = bm.M(31.0f);
+        } else {
+            i2 = this.I;
+        }
+        int i4 = this.K;
+        int i5 = this.J;
+        this.E.o(i4, i2, i4 + i5, i5 + i2);
+        requestLayout();
+    }
+
+    public final void g(TLRPC.Document document) {
+        String str;
+        File file;
+        String str2;
+        boolean z;
+        boolean z2;
+        int i;
+        int i2;
+        xa7 xa7Var;
+        String str3;
+        r67 r67Var;
+        wl0 wl0Var = this.a;
+        qt5 qt5Var = null;
+        if (wl0Var != null && (r67Var = wl0Var.g) != null) {
+            str = r67Var.e;
+        } else {
+            str = null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            file = null;
+        } else {
+            file = new File(str);
+        }
+        if (document != null && (str3 = document.mime_type) != null) {
+            str2 = str3.toLowerCase();
+        } else {
+            str2 = "";
+        }
+        if (k() && file != null && file.exists() && (str2.startsWith("image/") || str2.equals("video/mp4"))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        boolean Y2 = xa7.Y2(document);
+        if (!z && !Y2) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        this.M = z2;
+        int M = bm.M(16.0f);
+        if (this.N) {
+            i = 0;
+        } else {
+            i = this.c;
+        }
+        int i3 = M + i;
+        this.L = i3;
+        if (this.M) {
+            i3 += bm.M(21.0f);
+        }
+        this.K = i3;
+        if (this.M) {
+            i2 = bm.M(31.0f);
+        } else {
+            i2 = this.I;
+        }
+        int i4 = this.K;
+        int i5 = this.J;
+        this.E.o(i4, i2, i4 + i5, i5 + i2);
+        ImageReceiver imageReceiver = this.F;
+        if (z) {
+            imageReceiver.i0(this.L, bm.M(10.0f), bm.M(86.0f), bm.M(86.0f));
+            imageReceiver.d0(qt5.g(str), "86_86", null, null, document, 1);
+        } else if (Y2) {
+            TLRPC.PhotoSize x = uf4.x(document.thumbs, 320, false, null, true);
+            br9 br9Var = this.T;
+            if (br9Var == null) {
+                xa7Var = null;
             } else {
-                arrayList2 = null;
+                xa7Var = br9Var.a.r3;
             }
-            mo9VarArr2[i2] = new mo9(j, byteArray, i4, i5, z, z2, z3, w57Var, arrayList2, new ArrayList(arrayList4));
-            i2++;
-            arrayList3 = arrayList;
+            imageReceiver.i0(this.L, bm.M(10.0f), bm.M(86.0f), bm.M(86.0f));
+            if (x != null) {
+                qt5Var = qt5.c(x, document);
+            }
+            qt5 qt5Var2 = qt5Var;
+            BitmapDrawable i6 = pt5.i(document.thumbs);
+            if (xa7Var == null) {
+                xa7Var = this.U;
+            }
+            imageReceiver.d0(qt5Var2, "86_86", i6, null, xa7Var, 1);
+        } else {
+            imageReceiver.f();
         }
-        View findFocus = ((cq9) fu8Var.b).findFocus();
-        if (findFocus instanceof pn9) {
-            pn9 pn9Var = (pn9) findFocus;
-            int selectionStart = pn9Var.getSelectionStart();
-            int selectionEnd = pn9Var.getSelectionEnd();
-            kt9 X2 = cq9.X2(pn9Var);
-            if (X2 != null && X2.getRow() != null) {
-                if (pn9Var == X2.getTitleEditText()) {
-                    lo9Var = new lo9(0, selectionStart, selectionEnd, X2.getRow().a);
-                } else {
-                    nt9 q = X2.q(pn9Var);
-                    if (q != null) {
-                        i = X2.l(q.b);
+    }
+
+    @Override
+    public vo9 getCaptionEditText() {
+        return this.G.a;
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.H;
+    }
+
+    @Override
+    public wl0 getRow() {
+        return this.a;
+    }
+
+    public final TLRPC.Document h() {
+        r67 r67Var;
+        wl0 wl0Var = this.a;
+        if (wl0Var != null && (r67Var = wl0Var.g) != null) {
+            return r67Var.h;
+        }
+        return null;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        float min;
+        if (j2 <= 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
+        }
+        this.E.n(true, min);
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        this.G.e(arrayList);
+    }
+
+    public final boolean k() {
+        r67 r67Var;
+        wl0 wl0Var = this.a;
+        if (wl0Var != null && (r67Var = wl0Var.g) != null && r67Var.a()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void l() {
+        int i;
+        float f;
+        int i2;
+        int i3;
+        r67 r67Var;
+        TLRPC.Document h = h();
+        if (h == null) {
+            return;
+        }
+        if (this.M) {
+            i = this.L;
+            f = 97.0f;
+        } else {
+            i = this.K;
+            f = 54.0f;
+        }
+        int M = bm.M(f) + i;
+        int M2 = bm.M(40.0f);
+        if (getMeasuredWidth() > 0) {
+            i2 = getMeasuredWidth();
+        } else {
+            i2 = bm.q.x;
+        }
+        int M3 = (i2 - M) - bm.M(16.0f);
+        if (this.N) {
+            i3 = this.c;
+        } else {
+            i3 = 0;
+        }
+        int max = Math.max(M2, M3 - i3);
+        TextPaint textPaint = this.x;
+        textPaint.setTextSize(bm.M(15.0f));
+        textPaint.setTypeface(bm.o());
+        TextPaint textPaint2 = this.y;
+        textPaint2.setTextSize(bm.M(13.0f));
+        String C = uf4.C(h);
+        if (TextUtils.isEmpty(C) && (r67Var = this.a.g) != null && !TextUtils.isEmpty(r67Var.e)) {
+            C = new File(this.a.g.e).getName();
+        }
+        if (C == null) {
+            C = "";
+        }
+        CharSequence ellipsize = TextUtils.ellipsize(C, textPaint, max, TextUtils.TruncateAt.END);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.R = new StaticLayout(ellipsize, textPaint, max, alignment, 1.0f, 0.0f, false);
+        long j = h.size;
+        if (j <= 0) {
+            r67 r67Var2 = this.a.g;
+            if (r67Var2 != null && !TextUtils.isEmpty(r67Var2.e)) {
+                j = new File(this.a.g.e).length();
+            } else {
+                j = 0;
+            }
+        }
+        this.S = new StaticLayout(bm.j0(j, false, false), textPaint2, max, alignment, 1.0f, 0.0f, false);
+    }
+
+    public final void n(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oo9.n(boolean):void");
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O = true;
+        this.E.l(this);
+        this.F.I();
+        n(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.O = false;
+        this.F.K();
+        it3.q(this.n).v(this);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        int height;
+        yvb textSelectionHelper;
+        int i2;
+        float f2;
+        if (h() != null) {
+            boolean z = this.M;
+            rxb rxbVar = this.r;
+            if (z && !this.F.h(canvas, null)) {
+                int u0 = vxb.u0(vxb.re, rxbVar);
+                Paint paint = this.w;
+                paint.setColor(u0);
+                canvas.drawRoundRect(this.L, bm.M(10.0f), bm.M(86.0f) + this.L, bm.M(96.0f), bm.M(6.0f), bm.M(6.0f), paint);
+            }
+            this.E.draw(canvas);
+            if (this.M) {
+                i = this.L;
+                f = 97.0f;
+            } else {
+                i = this.K;
+                f = 54.0f;
+            }
+            int M = bm.M(f) + i;
+            this.x.setColor(vxb.u0(vxb.oe, rxbVar));
+            int M2 = bm.M(12.0f);
+            if (this.R != null) {
+                canvas.save();
+                canvas.translate(M, M2);
+                this.R.draw(canvas);
+                canvas.restore();
+            }
+            this.y.setColor(vxb.u0(vxb.Yd, rxbVar));
+            StaticLayout staticLayout = this.R;
+            int i3 = 0;
+            if (staticLayout == null) {
+                height = 0;
+            } else {
+                height = staticLayout.getHeight();
+            }
+            int M3 = bm.M(2.0f) + M2 + height;
+            if (this.S != null) {
+                canvas.save();
+                canvas.translate(M, M3);
+                this.S.draw(canvas);
+                canvas.restore();
+            }
+            if (this.T != null && (getParent() instanceof RecyclerView) && (textSelectionHelper = this.T.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                ((RecyclerView) getParent()).getClass();
+                int T = RecyclerView.T(this);
+                if (T > textSelectionHelper.p0 && T <= textSelectionHelper.s0) {
+                    if (this.N) {
+                        i2 = 0;
                     } else {
-                        i = -1;
+                        i2 = this.c;
                     }
-                    lo9Var = new lo9(i, selectionStart, selectionEnd, X2.getRow().a);
-                }
-            } else {
-                if (pn9Var instanceof wm9) {
-                    wm9Var = (wm9) pn9Var;
-                } else {
-                    ViewParent parent = pn9Var.getParent();
-                    while (true) {
-                        if (parent != null) {
-                            if (parent instanceof wm9) {
-                                wm9Var = (wm9) parent;
-                                break;
-                            }
-                            parent = parent.getParent();
-                        } else {
-                            wm9Var = null;
-                            break;
-                        }
+                    float M4 = bm.M(8.0f) + i2;
+                    float M5 = bm.M(2.0f);
+                    int width = getWidth();
+                    if (this.N) {
+                        i3 = this.c;
                     }
-                }
-                if (wm9Var != null && wm9Var.getRow() != null) {
-                    lo9Var = new lo9(-1, selectionStart, selectionEnd, wm9Var.getRow().a);
-                } else {
-                    while (pn9Var != 0 && !(pn9Var instanceof xt9)) {
-                        ViewParent parent2 = pn9Var.getParent();
-                        if (parent2 instanceof View) {
-                            pn9Var = (View) parent2;
-                        } else {
-                            pn9Var = 0;
-                        }
+                    float M6 = (width - i3) - bm.M(8.0f);
+                    if (this.M) {
+                        f2 = 104.0f;
+                    } else {
+                        f2 = 64.0f;
                     }
-                    if (pn9Var instanceof xt9) {
-                        xt9 xt9Var = (xt9) pn9Var;
-                        if (xt9Var.getRow() != null) {
-                            lo9Var = new lo9(-1, selectionStart, selectionEnd, xt9Var.getRow().a);
-                        }
-                    }
+                    canvas.drawRoundRect(M4, M5, M6, bm.M(f2), bm.M(8.0f), bm.M(8.0f), this.s);
                 }
             }
-            return new no9(mo9VarArr2, lo9Var);
-        }
-        lo9Var = lo9.e;
-        return new no9(mo9VarArr2, lo9Var);
-    }
-
-    public final void c() {
-        am.r(this.g);
-        if (this.e && !this.f) {
-            no9 b = b();
-            this.e = false;
-            no9 no9Var = this.d;
-            if (no9Var != null) {
-                mo9[] mo9VarArr = no9Var.a;
-                mo9[] mo9VarArr2 = b.a;
-                if (mo9VarArr.length == mo9VarArr2.length) {
-                    for (int i = 0; i < mo9VarArr.length; i++) {
-                        if (mo9VarArr[i] == mo9VarArr2[i]) {
-                        }
-                    }
-                    return;
-                }
-            }
-            no9 no9Var2 = this.d;
-            ArrayDeque arrayDeque = this.b;
-            arrayDeque.addLast(no9Var2);
-            while (arrayDeque.size() > 150) {
-                arrayDeque.removeFirst();
-            }
-            this.c.clear();
-            this.d = b;
-            ((cq9) this.a.b).q3.L();
         }
     }
 
-    public final void d() {
-        am.r(this.g);
-        c();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float f;
+        boolean z2 = this.N;
+        int i5 = this.c;
+        int i6 = 0;
+        if (!z2) {
+            i6 = i5;
+            i5 = 0;
+        }
+        int i7 = i3 - i;
+        if (this.M) {
+            f = 106.0f;
+        } else {
+            f = 66.0f;
+        }
+        this.G.g(i6, i5, i7, bm.M(f));
+        l();
     }
 
-    public final void f(int i, int i2) {
-        if (!this.f) {
-            if (i <= 16 && i2 <= 16) {
-                return;
-            }
-            d();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int size = View.MeasureSpec.getSize(i);
+        boolean z = this.N;
+        int i3 = this.c;
+        int i4 = 0;
+        if (!z) {
+            i4 = i3;
+            i3 = 0;
+        }
+        int h = this.G.h(i4, i3, size);
+        if (this.M) {
+            f = 106.0f;
+        } else {
+            f = 66.0f;
+        }
+        setMeasuredDimension(size, bm.M(f) + h);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oo9.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void updateColors() {
+        this.s.setColor(vxb.u0(vxb.fg, this.r));
+        ao9 ao9Var = this.G;
+        if (ao9Var != null) {
+            ao9Var.a();
         }
     }
 
-    public final void g() {
-        if (this.f) {
-            return;
-        }
-        this.e = true;
-        b59 b59Var = this.g;
-        am.r(b59Var);
-        am.g3(b59Var, 800L);
-        ((cq9) this.a.b).q3.L();
-    }
-
-    public final void h() {
-        if (this.f) {
-            return;
-        }
-        am.r(this.g);
-        this.e = true;
-        c();
-    }
-
-    public final void i() {
-        d();
-        ArrayDeque arrayDeque = this.c;
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        this.b.addLast(this.d);
-        no9 no9Var = (no9) arrayDeque.removeLast();
-        this.d = no9Var;
-        a(no9Var);
-    }
-
-    public final void j() {
-        am.r(this.g);
-        this.b.clear();
-        this.c.clear();
-        this.d = b();
-        this.e = false;
-        ((cq9) this.a.b).q3.L();
-    }
-
-    public final void k() {
-        d();
-        ArrayDeque arrayDeque = this.b;
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        this.c.addLast(this.d);
-        no9 no9Var = (no9) arrayDeque.removeLast();
-        this.d = no9Var;
-        a(no9Var);
+    @Override
+    public final void m(long j, long j2) {
     }
 }

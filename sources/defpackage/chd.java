@@ -1,47 +1,34 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class chd extends h55 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import java.util.Arrays;
+public final class chd {
+    public final hp a;
+    public final vb4 b;
+
+    public chd(hp hpVar, vb4 vb4Var) {
+        this.a = hpVar;
+        this.b = vb4Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof chd) {
+            chd chdVar = (chd) obj;
+            if (x5f.a(this.a, chdVar.a) && x5f.a(this.b, chdVar.b)) {
+                return true;
+            }
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        if (queryLocalInterface instanceof fgd) {
-            return (fgd) queryLocalInterface;
-        }
-        return new tcd(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+        return false;
     }
 
-    @Override
-    public final hb4[] f() {
-        return srd.b;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final String toString() {
+        vt4 vt4Var = new vt4(this);
+        vt4Var.e(this.a, "key");
+        vt4Var.e(this.b, "feature");
+        return vt4Var.toString();
     }
 }

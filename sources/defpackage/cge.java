@@ -1,17 +1,30 @@
 package defpackage;
-public final class cge implements fy7 {
-    public static final cge a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class cge extends ihf {
+    public final jgc a = new jgc((byte) 15);
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        jgc jgcVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) jgcVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) jgcVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw new ClassCastException();
+        List<Throwable> list = (List) concurrentHashMap.get(new rfe(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

@@ -1,35 +1,18 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public final class cia {
-    public static final String b;
-    public static final String c;
-    public final dia a;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class cia implements View.OnClickListener {
+    public final TLRPC.TL_authorization a;
+    public final hia b;
 
-    static {
-        ny6.a("media3.session");
-        String str = nkc.a;
-        b = "0";
-        c = "1";
+    public cia(hia hiaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = hiaVar;
+        this.a = tL_authorization;
     }
 
-    public cia(int i, String str, y47 y47Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new dia(i, str, y47Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof cia)) {
-            return false;
-        }
-        return this.a.equals(((cia) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override
+    public final void onClick(View view) {
+        this.b.y0(this.a.ip);
     }
 }

@@ -1,24 +1,44 @@
 package defpackage;
-public final class e2c extends f2c {
-    @Override
-    public final f2c B() {
-        super.s();
-        this.m = new oz();
-        return this;
-    }
+public interface e2c {
+    void B(boolean z, float f);
 
-    @Override
-    public final xz5 s() {
-        B();
-        return this;
-    }
+    void F(float f);
 
-    @Override
-    public final String toString() {
-        oz ozVar = this.m;
-        if (ozVar != null && ozVar.a > 0) {
-            return "<" + z() + " " + this.m.toString() + ">";
-        }
-        return "<" + z() + ">";
-    }
+    void G(boolean z);
+
+    void I(float f, int i);
+
+    void L(float f);
+
+    void P(long j);
+
+    void Q(boolean z);
+
+    void R(float f, int i);
+
+    void U(float f);
+
+    void X(float f);
+
+    void Z(float f, int i);
+
+    void a0(float f);
+
+    void b0();
+
+    void c(int i);
+
+    void e0(float f);
+
+    void f0(int i, long j);
+
+    void j(float f);
+
+    void k0(long j);
+
+    void n(float f);
+
+    void p(long j, boolean z);
+
+    void y();
 }

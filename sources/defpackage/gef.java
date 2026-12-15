@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class gef {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                t8d.i(gp9.k(i2, "at index "));
-                return;
-            }
+public final class gef implements cz7 {
+    public static final gef a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

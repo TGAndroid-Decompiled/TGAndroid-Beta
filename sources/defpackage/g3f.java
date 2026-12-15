@@ -1,18 +1,17 @@
 package defpackage;
-public final class g3f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class g3f implements cz7 {
+    public static final g3f a = new Object();
 
-    public g3f(u2f u2fVar) {
-        this.a = u2fVar.a;
-        this.b = u2fVar.b;
-        this.c = u2fVar.c;
-        this.d = u2fVar.d;
-        this.e = u2fVar.e;
-        this.f = u2fVar.f;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

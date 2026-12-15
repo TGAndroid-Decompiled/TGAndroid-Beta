@@ -1,32 +1,24 @@
 package defpackage;
-public final class jn7 implements q6a {
-    public final long a;
-    public final kn7[] b;
-    public final int c;
 
-    public jn7(long j, kn7[] kn7VarArr, int i) {
-        this.a = j;
-        this.b = kn7VarArr;
-        this.c = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jn7 extends c4 {
+    public static final Parcelable.Creator<jn7> CREATOR = new igd((byte) 5);
+    public final int a;
+    public final boolean b;
+
+    public jn7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final defpackage.p6a f(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jn7.f(long):p6a");
-    }
-
-    @Override
-    public final long h() {
-        return this.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

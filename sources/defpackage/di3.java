@@ -1,90 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class di3 extends rg0 {
-    public boolean E;
-    public int F;
-    public boolean G;
-    public int H;
-    public TLRPC.RecentMeUrl e;
-    public ImageReceiver f;
-    public zc0 h;
-    public int n;
-    public StaticLayout r;
-    public int s;
-    public int w;
-    public int x;
-    public StaticLayout y;
+import android.view.animation.Interpolator;
+public final class di3 implements Interpolator {
+    public final byte a;
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.I();
+    public di3(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.G) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), jwb.t0);
-        } else {
-            canvas2 = canvas;
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
+                }
+                float f2 = f - 0.33f;
+                if (f2 < 0.33f) {
+                    return ms9.w(f2, 0.34f, 0.15f, 0.1f);
+                }
+                return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+            case 1:
+                return f * f * f * f * f;
+            case 2:
+            case 3:
+            default:
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
-        if (this.r != null) {
-            canvas2.save();
-            canvas2.translate(this.n, am.M(13.0f));
-            this.r.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.y != null) {
-            canvas2.save();
-            canvas2.translate(this.x, this.w);
-            try {
-                this.y.draw(canvas2);
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-            canvas2.restore();
-        }
-        if (this.E) {
-            rg0.s(this.s, am.M(16.5f), jwb.e1);
-            rg0.s(this.s, am.M(16.5f), jwb.i1);
-            jwb.e1.draw(canvas2);
-            jwb.i1.draw(canvas2);
-        }
-        this.f.h(canvas2, null);
-    }
-
-    @Override
-    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.di3.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(72.0f));
-    }
-
-    public void setDialogSelected(boolean z) {
-        if (this.G != z) {
-            invalidate();
-        }
-        this.G = z;
-    }
-
-    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
-        this.e = recentMeUrl;
-        requestLayout();
     }
 }

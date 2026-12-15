@@ -1,3 +1,13 @@
 package defpackage;
-public final class o5f extends tcd implements fve {
+
+import java.io.DataInputStream;
+public abstract class o5f {
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
+        }
+        return fArr;
+    }
 }

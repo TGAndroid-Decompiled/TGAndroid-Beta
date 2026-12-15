@@ -1,55 +1,96 @@
 package defpackage;
+public final class zc7 implements z2a {
+    public final xy4 a;
+    public final sjc b;
+    public final sa4 c;
 
-import java.util.ArrayList;
-public final class zc7 implements Runnable {
-    public final byte a;
-    public final li7 b;
-    public final ArrayList c;
-
-    public zc7(li7 li7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = li7Var;
-        this.c = arrayList;
+    public zc7(sjc sjcVar, sa4 sa4Var, xy4 xy4Var) {
+        this.b = sjcVar;
+        sa4Var.getClass();
+        this.c = sa4Var;
+        this.a = xy4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        li7 li7Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new zc7(li7Var, arrayList, (byte) 2));
-                return;
-            case 1:
-                am.f3(new zc7(li7Var, arrayList, (byte) 4));
-                return;
-            case 2:
-                li7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 3:
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    li7Var.getNotificationCenter().k(82, arrayList.get(i));
-                }
-                return;
-            case 4:
-                li7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 5:
-                break;
-            case 6:
-                li7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 7:
-                am.f3(new zc7(li7Var, arrayList, (byte) 8));
-                return;
-            default:
-                li7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
+    public final xy4 a() {
+        xy4 xy4Var = this.a;
+        if (zs8.B(xy4Var)) {
+            return xy4Var.i();
         }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            li7Var.o4(li7Var.j1(-((Long) arrayList.get(i2)).longValue()), 0L);
+        return ((vy4) xy4Var.c(5)).b();
+    }
+
+    @Override
+    public final void b(Object obj, Object obj2) {
+        c3a.k(this.b, obj, obj2);
+    }
+
+    @Override
+    public final void c(Object obj) {
+        this.b.getClass();
+        rjc rjcVar = ((xy4) obj).unknownFields;
+        if (rjcVar.e) {
+            rjcVar.e = false;
         }
+        this.c.getClass();
+        zu2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final boolean d(Object obj) {
+        this.c.getClass();
+        zu2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final boolean e(xy4 xy4Var, xy4 xy4Var2) {
+        this.b.getClass();
+        if (!xy4Var.unknownFields.equals(xy4Var2.unknownFields)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int f(xy4 xy4Var) {
+        this.b.getClass();
+        return xy4Var.unknownFields.hashCode();
+    }
+
+    @Override
+    public final int g(xy4 xy4Var) {
+        this.b.getClass();
+        rjc rjcVar = xy4Var.unknownFields;
+        int i = rjcVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < rjcVar.a; i3++) {
+            int h = jn2.h(rjcVar.b[i3] >>> 3) + jn2.g(2);
+            int g = jn2.g(3);
+            int size = ((z61) rjcVar.c[i3]).size();
+            i2 += jn2.h(size) + size + g + h + (jn2.g(1) << 1);
+        }
+        rjcVar.d = i2;
+        return i2;
+    }
+
+    @Override
+    public final void h(Object obj, lg0 lg0Var, ra4 ra4Var) {
+        this.b.getClass();
+        sjc.a(obj);
+        this.c.getClass();
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final void i(Object obj, ui9 ui9Var) {
+        this.c.getClass();
+        zu2.t(obj);
+        throw null;
     }
 }

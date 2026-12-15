@@ -1,46 +1,44 @@
 package defpackage;
-public final class zk9 implements nu7 {
-    public final int a;
-    public final f5b b;
-    public final sk9 c;
-    public xk9 d;
-    public boolean e;
 
-    public zk9(int i, long j) {
-        this.a = i;
-        f5b f5bVar = new f5b(i, 0L, false);
-        this.b = f5bVar;
-        f5bVar.p = j;
-        sk9 sk9Var = new sk9(i, j, new vn7(this, (byte) 27));
-        sk9Var.x = true;
-        this.c = sk9Var;
-    }
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+public abstract class zk9 {
+    public static final long[] a;
 
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        ru7.f(this.a).b(this, ru7.J3);
-        this.b.a();
-        this.c.p(false);
-        this.e = true;
-    }
-
-    public final void b() {
-        if (!this.e) {
-            return;
-        }
-        ru7.f(this.a).n(this, ru7.J3);
-        this.b.f();
-        this.c.i();
-        this.e = false;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        xk9 xk9Var;
-        if (i == ru7.J3 && objArr[1] == this.b && (xk9Var = this.d) != null) {
-            xk9Var.run();
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
+                    }
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
+                }
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            gfc.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (o21.a) {
+                zf4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
         }
     }
 }

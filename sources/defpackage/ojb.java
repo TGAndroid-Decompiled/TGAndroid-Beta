@@ -1,108 +1,186 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.os.Build;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.Arrays;
-public final class ojb extends FrameLayout {
-    public final Rect a;
-    public final Rect b;
-    public RenderNode c;
-    public final bkb d;
+import android.view.View;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import java.util.HashSet;
+public abstract class ojb extends ScrollView implements oxb {
+    public final gn E;
+    public final LinearGradient F;
+    public final Paint G;
+    public final Matrix H;
+    public boolean I;
+    public int J;
+    public float K;
+    public int L;
+    public boolean M;
+    public final rxb a;
+    public final n7 b;
+    public final int c;
+    public final vba d;
+    public final ArrayList e;
+    public gj5 f;
+    public final cjb h;
+    public boolean n;
+    public qmc r;
+    public final gn s;
+    public final LinearGradient w;
+    public final Paint x;
+    public final Matrix y;
 
-    public ojb(bkb bkbVar, Activity activity) {
-        super(activity);
-        this.d = bkbVar;
-        this.a = new Rect();
-        this.b = new Rect();
+    public ojb(Context context, rxb rxbVar, cjb cjbVar) {
+        super(context);
+        int i;
+        this.e = new ArrayList();
+        f73 f73Var = f73.h;
+        this.s = new gn(this, 0L, 300L, f73Var);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
+        this.w = linearGradient;
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.y = new Matrix();
+        this.E = new gn(this, 0L, 300L, f73Var);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
+        this.F = linearGradient2;
+        Paint paint2 = new Paint(1);
+        this.G = paint2;
+        this.H = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = rxbVar;
+        this.h = cjbVar;
+        setVerticalScrollBarEnabled(false);
+        bm.x3(this, vxb.v0(null, vxb.X5, false));
+        vba vbaVar = new vba(this, context);
+        this.d = vbaVar;
+        addView(vbaVar, x2f.c(-2.0f, -1));
+        n7 n7Var = new n7((byte) 8, context, this);
+        this.b = n7Var;
+        if (Build.VERSION.SDK_INT >= 25) {
+            n7Var.setRevealOnFocusHint(false);
+        }
+        n7Var.setTextSize(1, 16.0f);
+        xyb.l(n7Var, 34, vxb.Gi, rxbVar);
+        xyb.X(n7Var, vxb.A6, rxbVar);
+        int i2 = vxb.Hi;
+        xyb.l(n7Var, 30, i2, rxbVar);
+        xyb.l(n7Var, 36, i2, rxbVar);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setInputType(n7Var.getInputType() | 176);
+        n7Var.setSingleLine(true);
+        n7Var.setBackgroundDrawable(null);
+        n7Var.setVerticalScrollBarEnabled(false);
+        n7Var.setHorizontalScrollBarEnabled(false);
+        n7Var.setTextIsSelectable(false);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setImeOptions(268435462);
+        if (fi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        n7Var.setGravity(i | 16);
+        vbaVar.addView(n7Var);
+        n7Var.setHintText(fi6.M0(2131745476, null));
+        this.c = (int) n7Var.getPaint().measureText(fi6.M0(2131745476, null));
+        n7Var.addTextChangedListener(new nm6(this, (byte) 17));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        RecordingCanvas recordingCanvas;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 31 && canvas.isHardwareAccelerated() && !am.n0) {
-            RenderNode renderNode = this.c;
-            if (renderNode == null) {
-                renderNode = new RenderNode("StoryRecorder.PreviewView");
-                this.c = renderNode;
-            }
-            renderNode.setPosition(0, 0, getWidth(), getHeight());
-            recordingCanvas = this.c.beginRecording();
-            z = true;
-        } else {
-            z = false;
-            recordingCanvas = canvas;
-        }
-        super.dispatchDraw(recordingCanvas);
-        if (z && i >= 31) {
-            this.c.endRecording();
-            cn0 cn0Var = this.d.s0;
-            if (cn0Var != null) {
-                cn0Var.g(this, this.c);
-            }
-            canvas.drawRenderNode(this.c);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.d.F;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i5 = i3 - i;
-            int i6 = i4 - i2;
-            int M = am.M(40.0f);
-            Rect rect = this.a;
-            rect.set(0, i6 - am.M(120.0f), M, i6);
-            Rect rect2 = this.b;
-            rect2.set(i5 - am.M(40.0f), i6 - am.M(120.0f), i5, i6);
-            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
-        }
+        int scrollY;
+        float scrollY2 = getScrollY();
+        canvas.saveLayerAlpha(0.0f, scrollY2, getWidth(), getHeight() + scrollY, 255, 31);
+        super.dispatchDraw(canvas);
+        canvas.save();
+        float d = this.s.d(canScrollVertically(-1));
+        Matrix matrix = this.y;
+        matrix.reset();
+        matrix.postTranslate(0.0f, scrollY2);
+        this.w.setLocalMatrix(matrix);
+        Paint paint = this.x;
+        paint.setAlpha((int) (d * 255.0f));
+        canvas.drawRect(0.0f, scrollY2, getWidth(), bm.M(8.0f) + scrollY, paint);
+        float d2 = this.E.d(canScrollVertically(1));
+        Matrix matrix2 = this.H;
+        matrix2.reset();
+        matrix2.postTranslate(0.0f, (getHeight() + scrollY) - bm.M(8.0f));
+        this.F.setLocalMatrix(matrix2);
+        Paint paint2 = this.G;
+        paint2.setAlpha((int) (d2 * 255.0f));
+        canvas.drawRect(0.0f, (getHeight() + scrollY) - bm.M(8.0f), getWidth(), getHeight() + scrollY, paint2);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        bkb bkbVar = this.d;
-        fg8 fg8Var = bkbVar.G1;
-        if (fg8Var != null) {
-            vd9 vd9Var = fg8Var.e;
-            vd9Var.a = 0.0f;
-            vd9Var.b = 0.0f;
-            vd9Var.c = fg8Var.getMeasuredWidth();
-            vd9Var.d = bkbVar.G1.getMeasuredHeight();
-        }
-        dg8 dg8Var = bkbVar.F1;
-        if (dg8Var != null) {
-            wua wuaVar = dg8Var.d;
-            wuaVar.a = dg8Var.getMeasuredWidth();
-            wuaVar.b = bkbVar.F1.getMeasuredHeight();
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(150.0f), Integer.MIN_VALUE));
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xjb xjbVar = this.d.w2;
-        if (xjbVar != null) {
-            xjbVar.h(motionEvent);
-            return true;
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.I) {
+            this.I = false;
+            return false;
         }
-        return super.onTouchEvent(motionEvent);
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = ms9.v(20.0f, this.J, rect.top);
+        rect.bottom = ms9.v(50.0f, this.J, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    public void setContainerHeight(float f) {
+        this.K = f;
+        vba vbaVar = this.d;
+        if (vbaVar != null) {
+            vbaVar.requestLayout();
+        }
+    }
+
+    public void setOnSearchTextChange(qmc qmcVar) {
+        this.r = qmcVar;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.n = true;
+        this.b.setText(charSequence);
+        this.n = false;
+    }
+
+    @Override
+    public final void updateColors() {
+        rxb rxbVar = this.a;
+        n7 n7Var = this.b;
+        if (n7Var != null) {
+            try {
+                n7Var.setHintColor(vxb.u0(vxb.Gi, rxbVar));
+                int i = vxb.Hi;
+                n7Var.setCursorColor(vxb.u0(i, rxbVar));
+                n7Var.setHandlesColor(vxb.u0(i, rxbVar));
+            } catch (Exception e) {
+                zf4.g(e, true);
+                return;
+            }
+        }
+        bm.x3(this, vxb.v0(null, vxb.X5, false));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

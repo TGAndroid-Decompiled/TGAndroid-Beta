@@ -1,41 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class ev2 implements Runnable {
-    public final byte a;
-    public final ConnectionsManager b;
-    public final int c;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class ev2 extends so6 {
+    public final TimeUnit j;
 
-    public ev2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+    public ev2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
+        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
+        this.j = timeUnit;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.u(connectionsManager, i);
-                return;
-            case 1:
-                ConnectionsManager.A(connectionsManager, i);
-                return;
-            case 2:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            default:
-                connectionsManager.cancelRequest(i, true);
-                return;
-        }
+    public final long g(TimeUnit timeUnit) {
+        return timeUnit.convert(f(), this.j);
+    }
+
+    public final String toString() {
+        return this.a + "=" + f() + " " + this.j;
     }
 }

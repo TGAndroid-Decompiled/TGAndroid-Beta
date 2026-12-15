@@ -1,13 +1,90 @@
 package defpackage;
-public final class g74 {
-    public final v49 a;
 
-    public g74(v49 v49Var) {
-        v49Var.getClass();
-        this.a = v49Var;
+import java.io.Serializable;
+public final class g74 extends z2 implements f74, Serializable {
+    public final Enum[] a;
+
+    public g74(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
     }
 
-    public final void a(mha mhaVar) {
-        ((mdc) ((ldc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new x54("json"), new fu3(this, (byte) 11)).a(xa0.a(mhaVar), new xpb((byte) 27));
+    @Override
+    public final boolean contains(Object obj) {
+        Enum r2;
+        if (obj instanceof Enum) {
+            Enum r3 = (Enum) obj;
+            int ordinal = r3.ordinal();
+            Enum[] enumArr = this.a;
+            enumArr.getClass();
+            if (ordinal >= 0 && ordinal < enumArr.length) {
+                r2 = enumArr[ordinal];
+            } else {
+                r2 = null;
+            }
+            if (r2 == r3) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
+        }
+        tu3.g(o40.i(i, length, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override
+    public final int h() {
+        return this.a.length;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
     }
 }

@@ -1,8 +1,16 @@
 package defpackage;
-public final class b0c {
-    public static final b0c a = new Object();
 
-    public static xzb a() {
-        return new xzb(System.currentTimeMillis());
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class b0c extends p7 {
+    @Override
+    public final void h() {
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

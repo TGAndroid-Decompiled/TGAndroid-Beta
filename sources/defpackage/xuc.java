@@ -1,26 +1,35 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class xuc {
-    public float a;
-    public float b;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class xuc extends n26 {
+    public final TLRPC.User i1;
+    public final TLRPC.Chat j1;
+    public final String k1;
+    public final TLRPC.InputPeer l1;
+    public final boolean m1;
+    public final boolean n1;
+    public final Activity o1;
+    public final e p1;
+    public final k5 q1;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = wuc.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                dc8.i();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
+    public xuc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = activity;
+        this.p1 = eVar;
+        this.q1 = k5Var;
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xuc.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final void y0() {
+        zuc.b(this.i1, this.j1, this.k1, this.l1, true, this.m1, this.n1, false, this.o1, this.p1, this.q1, false, false, false);
     }
 }

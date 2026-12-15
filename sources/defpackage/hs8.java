@@ -1,28 +1,52 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class hs8 extends pf9 {
-    public final byte a;
-    public final os8 b;
+import java.io.Serializable;
+import java.util.List;
+public final class hs8 implements gs8, Serializable {
+    public final List a;
 
-    public hs8(os8 os8Var, byte b) {
-        this.a = b;
-        this.b = os8Var;
+    public hs8(List list) {
+        this.a = list;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        os8 os8Var = this.b;
-        switch (b) {
-            case 0:
-                os8Var.b.invalidate();
-                os8Var.y0();
-                return;
-            default:
-                os8Var.b.invalidate();
-                os8Var.y0();
-                return;
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i < list.size()) {
+                if (!((gs8) list.get(i)).apply(obj)) {
+                    return false;
+                }
+                i++;
+            } else {
+                return true;
+            }
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hs8) {
+            return this.a.equals(((hs8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

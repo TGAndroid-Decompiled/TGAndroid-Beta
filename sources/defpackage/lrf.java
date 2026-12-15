@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class lrf {
+
+import java.io.Closeable;
+import java.util.HashMap;
+public abstract class lrf implements Closeable {
+    public static final HashMap a = new HashMap();
 }

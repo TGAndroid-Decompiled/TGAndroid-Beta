@@ -1,52 +1,72 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public final class dc2 extends LinearLayout implements nu7 {
-    public lf0 a;
-    public tg6 b;
-    public int c;
+import android.content.DialogInterface;
+public final class dc2 implements Runnable {
+    public final byte a;
+    public final pc2 b;
+    public final de[] c;
+    public final int d;
 
-    public final void a() {
-        boolean z;
-        lf0 lf0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = rx6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = rx6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            lf0Var.o(vs5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-            return;
-        }
-        rx6 d0 = rx6.d0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d0.e1("tg_placeholders_android", false, z);
-        lf0Var.setImageDrawable(this.b);
+    public dc2(pc2 pc2Var, de[] deVarArr, int i, byte b) {
+        this.a = b;
+        this.b = pc2Var;
+        this.c = deVarArr;
+        this.d = i;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        de[] deVarArr = this.c;
+        final pc2 pc2Var = this.b;
+        switch (b) {
+            case 0:
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            pc2 pc2Var2 = pc2Var;
+                            switch (b2) {
+                                case 0:
+                                    pc2Var2.d0(i2);
+                                    return;
+                                default:
+                                    pc2Var2.b0(i2);
+                                    return;
+                            }
+                        }
+                    });
+                    pc2Var.showDialog(deVarArr[0]);
+                    return;
+                }
+                return;
+            default:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            pc2 pc2Var2 = pc2Var;
+                            switch (b2) {
+                                case 0:
+                                    pc2Var2.d0(i2);
+                                    return;
+                                default:
+                                    pc2Var2.b0(i2);
+                                    return;
+                            }
+                        }
+                    });
+                    pc2Var.showDialog(deVarArr[0]);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        ru7.f(this.c).b(this, ru7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ru7.f(this.c).n(this, ru7.A0);
     }
 }

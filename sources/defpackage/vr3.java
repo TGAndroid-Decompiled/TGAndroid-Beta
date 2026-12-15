@@ -1,220 +1,88 @@
 package defpackage;
+public final class vr3 extends xr3 implements n03, qz2 {
+    public static final long n = cy.a.objectFieldOffset(vr3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile Object _reusableCancellableContinuation$volatile;
+    public final g03 d;
+    public final rz2 e;
+    public Object f;
+    public final Object h;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-public final class vr3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(tl0.class, al5.class, xd4.class, qn5.class, svb.class, uc6.class, wu5.class));
-    public static final Map q;
-    public String a;
-    public boolean d;
-    public boolean h;
-    public final ArrayList i;
-    public final gv5 j;
-    public final ArrayList k;
-    public final sr3 l;
-    public final ArrayList n;
-    public final LinkedHashSet o;
-    public int b = 0;
-    public int c = 0;
-    public int e = 0;
-    public int f = 0;
-    public int g = 0;
-    public final LinkedHashMap m = new LinkedHashMap();
-
-    static {
-        HashMap hashMap = new HashMap();
-        hashMap.put(tl0.class, new ul0((byte) 0));
-        hashMap.put(al5.class, new ul0((byte) 2));
-        hashMap.put(xd4.class, new ul0((byte) 1));
-        hashMap.put(qn5.class, new ul0((byte) 3));
-        hashMap.put(svb.class, new ul0((byte) 8));
-        hashMap.put(uc6.class, new ul0((byte) 6));
-        hashMap.put(wu5.class, new ul0((byte) 4));
-        q = DesugarCollections.unmodifiableMap(hashMap);
+    public vr3(g03 g03Var, rz2 rz2Var) {
+        super(-1);
+        this.d = g03Var;
+        this.e = rz2Var;
+        this.f = ohc.a;
+        this.h = usd.b(rz2Var.getContext());
     }
 
-    public vr3(ArrayList arrayList, gv5 gv5Var, ArrayList arrayList2) {
-        ArrayList arrayList3 = new ArrayList();
-        this.n = arrayList3;
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        this.o = linkedHashSet;
-        this.i = arrayList;
-        this.j = gv5Var;
-        this.k = arrayList2;
-        sr3 sr3Var = new sr3((byte) 0);
-        this.l = sr3Var;
-        arrayList3.add(sr3Var);
-        linkedHashSet.add(sr3Var);
+    @Override
+    public final n03 getCallerFrame() {
+        return this.e;
     }
 
-    public final void a(y1 y1Var) {
-        while (!h().b(y1Var.e())) {
-            e(h());
-        }
-        h().e().b(y1Var.e());
-        this.n.add(y1Var);
-        this.o.add(y1Var);
+    @Override
+    public final d03 getContext() {
+        return this.e.getContext();
     }
 
-    public final void b(l58 l58Var) {
-        bc6 bc6Var = l58Var.b;
-        bc6Var.a();
-        ArrayList arrayList = bc6Var.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ac6 ac6Var = (ac6) obj;
-            k58 k58Var = l58Var.a;
-            ac6Var.g();
-            uo6 uo6Var = (uo6) k58Var.e;
-            ac6Var.e = uo6Var;
-            if (uo6Var != null) {
-                uo6Var.f = ac6Var;
-            }
-            ac6Var.f = k58Var;
-            k58Var.e = ac6Var;
-            uo6 uo6Var2 = (uo6) k58Var.b;
-            ac6Var.b = uo6Var2;
-            if (((uo6) ac6Var.e) == null) {
-                uo6Var2.c = ac6Var;
-            }
-            String str = ac6Var.g;
-            LinkedHashMap linkedHashMap = this.m;
-            if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, ac6Var);
-            }
-        }
+    @Override
+    public final Object i() {
+        Object obj = this.f;
+        this.f = ohc.a;
+        return obj;
     }
 
-    public final void c() {
-        CharSequence subSequence;
-        if (this.d) {
-            String str = this.a;
-            CharSequence subSequence2 = str.subSequence(this.b + 1, str.length());
-            int i = 4 - (this.c % 4);
-            StringBuilder sb = new StringBuilder(subSequence2.length() + i);
-            for (int i2 = 0; i2 < i; i2++) {
-                sb.append(' ');
-            }
-            sb.append(subSequence2);
-            subSequence = sb.toString();
+    @Override
+    public final void resumeWith(Object obj) {
+        Object js2Var;
+        Throwable a = zm9.a(obj);
+        if (a == null) {
+            js2Var = obj;
         } else {
-            String str2 = this.a;
-            subSequence = str2.subSequence(this.b, str2.length());
+            js2Var = new js2(a, false);
         }
-        h().a(subSequence);
-    }
-
-    public final void d() {
-        char charAt = this.a.charAt(this.b);
-        int i = this.b + 1;
-        if (charAt == '\t') {
-            this.b = i;
-            int i2 = this.c;
-            this.c = (4 - (i2 % 4)) + i2;
+        rz2 rz2Var = this.e;
+        d03 context = rz2Var.getContext();
+        g03 g03Var = this.d;
+        if (g03Var.d(context)) {
+            this.f = js2Var;
+            this.c = 0;
+            g03Var.c(rz2Var.getContext(), this);
             return;
         }
-        this.b = i;
-        this.c++;
-    }
-
-    public final void e(y1 y1Var) {
-        if (h() == y1Var) {
-            ah4.v(1, this.n);
-        }
-        if (y1Var instanceof l58) {
-            b((l58) y1Var);
-        }
-        y1Var.d();
-    }
-
-    public final void f(ArrayList arrayList) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            e((y1) arrayList.get(size));
-        }
-    }
-
-    public final void g() {
-        int i = this.b;
-        int i2 = this.c;
-        this.h = true;
-        int length = this.a.length();
-        while (true) {
-            if (i >= length) {
-                break;
+        v74 a2 = d1c.a();
+        if (a2.c >= 4294967296L) {
+            this.f = js2Var;
+            this.c = 0;
+            kt ktVar = a2.e;
+            if (ktVar == null) {
+                ktVar = new kt();
+                a2.e = ktVar;
             }
-            char charAt = this.a.charAt(i);
-            if (charAt != '\t') {
-                if (charAt != ' ') {
-                    this.h = false;
-                    break;
-                } else {
-                    i++;
-                    i2++;
-                }
-            } else {
-                i++;
-                i2 += 4 - (i2 % 4);
-            }
-        }
-        this.e = i;
-        this.f = i2;
-        this.g = i2 - this.c;
-    }
-
-    public final y1 h() {
-        return (y1) j10.g(1, this.n);
-    }
-
-    public final void i(java.lang.String r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr3.i(java.lang.String):void");
-    }
-
-    public final void j(int i) {
-        int i2;
-        int i3 = this.f;
-        if (i >= i3) {
-            this.b = this.e;
-            this.c = i3;
-        }
-        int length = this.a.length();
-        while (true) {
-            i2 = this.c;
-            if (i2 >= i || this.b == length) {
-                break;
-            }
-            d();
-        }
-        if (i2 > i) {
-            this.b--;
-            this.c = i;
-            this.d = true;
+            ktVar.addLast(this);
             return;
         }
-        this.d = false;
+        a2.g(true);
+        try {
+            d03 context2 = rz2Var.getContext();
+            Object c = usd.c(context2, this.h);
+            rz2Var.resumeWith(obj);
+            usd.a(context2, c);
+            do {
+            } while (a2.i());
+        } finally {
+            try {
+            } finally {
+            }
+        }
     }
 
-    public final void k(int i) {
-        int i2 = this.e;
-        if (i >= i2) {
-            this.b = i2;
-            this.c = this.f;
-        }
-        int length = this.a.length();
-        while (true) {
-            int i3 = this.b;
-            if (i3 >= i || i3 == length) {
-                break;
-            }
-            d();
-        }
-        this.d = false;
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + gc3.d(this.e) + ']';
+    }
+
+    @Override
+    public final qz2 d() {
+        return this;
     }
 }

@@ -1,14 +1,77 @@
 package defpackage;
-public abstract class nrd {
-    public static final hb4 a;
-    public static final hb4[] b;
 
-    static {
-        hb4 hb4Var = new hb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        hb4 hb4Var2 = new hb4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        hb4 hb4Var3 = new hb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        hb4 hb4Var4 = new hb4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = hb4Var4;
-        b = new hb4[]{hb4Var, hb4Var2, hb4Var3, hb4Var4, new hb4("fpnv_test_sessions", -1, 1L, true), new hb4("fpnv_verify_phone_number", -1, 1L, true)};
+import java.util.Iterator;
+import java.util.Map;
+public final class nrd implements Iterator {
+    public final byte a;
+    public Iterator b;
+
+    public nrd(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                return;
+            default:
+                it.getClass();
+                this.b = it;
+                return;
+        }
+    }
+
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            case 2:
+                return this.b.hasNext();
+            case 3:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
+        }
+    }
+
+    @Override
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 1:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 2:
+                return (String) this.b.next();
+            case 3:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
+    }
+
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public nrd(kwf kwfVar) {
+        this.a = (byte) 4;
+        this.b = kwfVar.a.iterator();
     }
 }

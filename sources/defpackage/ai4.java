@@ -1,28 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ai4 implements RequestDelegate {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ai4 implements vd {
     public final byte a;
-    public final yi4 b;
+    public final EditTextBoldCursor b;
 
-    public ai4(yi4 yi4Var, byte b) {
+    public ai4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = yi4Var;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        yi4 yi4Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                am.f3(new ci4(yi4Var, tLObject, (byte) 0));
+                bm.w1(editTextBoldCursor);
+                return;
+            case 1:
+                bm.w1(editTextBoldCursor);
+                return;
+            case 2:
+                bm.w1(editTextBoldCursor);
+                return;
+            case 3:
+                bm.w1(editTextBoldCursor);
+                return;
+            case 4:
+                bm.w1(editTextBoldCursor);
                 return;
             default:
-                yi4Var.getClass();
-                am.f3(new d13(yi4Var, tL_error, tLObject, (byte) 28));
+                bm.w1(editTextBoldCursor);
                 return;
         }
     }

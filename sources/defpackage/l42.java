@@ -15,9 +15,9 @@ public final class l42 implements Runnable {
         switch (b) {
             case 0:
                 if (n42Var.f != null) {
-                    n42Var.w = gwb.k(new StringBuilder("+"), n42Var.f.phone, qe8.g());
+                    n42Var.w = c4c.k(new StringBuilder("+"), n42Var.f.phone, sf8.g());
                     n42Var.s = n42Var.f;
-                    am.f3(new l42(n42Var, (byte) 1));
+                    bm.f3(new l42(n42Var, (byte) 1));
                     return;
                 }
                 return;

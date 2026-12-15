@@ -1,19 +1,28 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class uz2 {
-    public static final Collection a;
+import androidx.car.app.messaging.model.ConversationItem;
+import androidx.car.app.model.CarIcon;
+import androidx.car.app.model.CarText;
+import java.util.ArrayList;
+import java.util.List;
+public final class uz2 {
+    public final String a;
+    public final CarText b;
+    public final of8 c;
+    public final CarIcon d;
+    public final boolean e;
+    public List f;
+    public final tz2 g;
+    public final ArrayList h;
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new xk()).iterator();
-            it.getClass();
-            a = cga.a(new pv2(new dga(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public uz2(ConversationItem conversationItem) {
+        this.a = conversationItem.getId();
+        this.b = conversationItem.getTitle();
+        this.c = conversationItem.getSelf();
+        this.d = conversationItem.getIcon();
+        this.e = conversationItem.isGroupConversation();
+        this.g = conversationItem.getConversationCallbackDelegate();
+        this.f = conversationItem.getMessages();
+        this.h = new ArrayList(conversationItem.getActions());
     }
 }

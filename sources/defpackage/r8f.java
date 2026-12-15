@@ -1,18 +1,17 @@
 package defpackage;
+public final class r8f implements cz7 {
+    public static final r8f a = new Object();
 
-import java.util.concurrent.Executor;
-public abstract class r8f {
-    public static a1e a(mmb mmbVar) {
-        wud wudVar = (wud) zl7.c().a(wud.class);
-        fsf b = nsf.b();
-        ?? em7Var = new em7((i0f) wudVar.a.c(mmbVar), (Executor) wudVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = jif.TYPE_THIN;
-        sxa sxaVar = new sxa((byte) 21, false);
-        sxaVar.c = mmbVar.a();
-        sxaVar.b = ajf.NO_ERROR;
-        obj.d = new lof(sxaVar);
-        gwb.c(1, new ne1(b, new ny((qg4) obj, 1), djf.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return em7Var;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

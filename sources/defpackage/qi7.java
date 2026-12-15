@@ -1,147 +1,272 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class qi7 implements Runnable {
-    public final byte a;
-    public final zk7 b;
-    public final int c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qi7 {
+    public final long a;
+    public boolean e;
+    public final ij7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public qi7(zk7 zk7Var, int i, byte b) {
-        this.a = b;
-        this.b = zk7Var;
-        this.c = i;
+    public qi7(ij7 ij7Var, long j) {
+        this.h = ij7Var;
+        this.a = j;
     }
 
-    @Override
-    public final void run() {
-        SQLiteCursor queryFinalized;
-        byte b = this.a;
-        int i = this.c;
-        zk7 zk7Var = this.b;
-        switch (b) {
-            case 0:
-                zk7Var.getDownloadController().t(i);
-                return;
-            case 1:
-                zk7Var.m(i);
-                return;
-            case 2:
-                try {
-                    SQLiteDatabase sQLiteDatabase = zk7Var.b;
-                    sQLiteDatabase.executeFast("DELETE FROM shortcut_widget WHERE id = " + i).stepThis().dispose();
-                    return;
-                } catch (Exception e) {
-                    zk7Var.p(e, true);
+    public final void a(final int i, final int i2) {
+        if (!this.e && i2 > 0 && i >= 0) {
+            if (i2 != this.g || i != this.f) {
+                this.e = true;
+                this.f = i;
+                this.g = i2;
+                long j = this.a;
+                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                ij7 ij7Var = this.h;
+                if (i3 >= 0) {
+                    TLRPC.User X1 = ij7Var.X1(Long.valueOf(j));
+                    if (X1 == null) {
+                        this.e = false;
+                        return;
+                    }
+                    TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
+                    tL_photos_getUserPhotos.offset = i;
+                    tL_photos_getUserPhotos.limit = i2;
+                    tL_photos_getUserPhotos.max_id = 0L;
+                    tL_photos_getUserPhotos.user_id = ij7Var.q1(X1);
+                    ij7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) {
+                        public final qi7 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            switch (r4) {
+                                case 0:
+                                    if (tL_error == null) {
+                                        TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                        qi7 qi7Var = this.b;
+                                        qi7Var.h.getMessagesStorage().p1(photos_photos.users, null, true, true);
+                                        bm.f3(new ir1(qi7Var, photos_photos, i, i2, (byte) 8));
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (tL_error == null) {
+                                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                        qi7 qi7Var2 = this.b;
+                                        qi7Var2.h.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
+                                        bm.f3(new ir1(qi7Var2, messages_messages, i, i2, (byte) 9));
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
                     return;
                 }
-            case 3:
-                zk7 zk7Var2 = this.b;
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        ArrayList arrayList = new ArrayList();
-                        ArrayList arrayList2 = new ArrayList();
-                        ArrayList arrayList3 = new ArrayList();
-                        vn6 vn6Var = new vn6();
-                        SQLiteDatabase sQLiteDatabase2 = zk7Var2.b;
-                        if (i >= 0) {
-                            queryFinalized = sQLiteDatabase2.queryFinalized(String.format(Locale.US, "SELECT did, last_mid, unread_count, date FROM dialogs WHERE unread_count > 0 AND folder_id = %1$d", Integer.valueOf(i)), new Object[0]);
-                        } else {
-                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT did, last_mid, unread_count, date FROM dialogs WHERE unread_count > 0", new Object[0]);
-                        }
-                        while (queryFinalized.next()) {
-                            try {
-                                long longValue = queryFinalized.longValue(0);
-                                if (!fi3.C(longValue)) {
-                                    ?? obj = new Object();
-                                    obj.a = queryFinalized.intValue(1);
-                                    obj.c = queryFinalized.intValue(2);
-                                    obj.b = queryFinalized.intValue(3);
-                                    vn6Var.k(longValue, obj);
-                                    if (!fi3.B(longValue)) {
-                                        if (fi3.y(longValue)) {
-                                            long j = -longValue;
-                                            if (!arrayList2.contains(Long.valueOf(j))) {
-                                                arrayList2.add(Long.valueOf(j));
-                                            }
-                                        } else if (!arrayList.contains(Long.valueOf(longValue))) {
-                                            arrayList.add(Long.valueOf(longValue));
-                                        }
-                                    } else {
-                                        int i2 = (int) (longValue & 4294967295L);
-                                        if (!arrayList3.contains(Integer.valueOf(i2))) {
-                                            arrayList3.add(Integer.valueOf(i2));
-                                        }
-                                    }
-                                }
-                            } catch (Exception e2) {
-                                e = e2;
-                                sQLiteCursor = queryFinalized;
-                                zk7Var2.p(e, true);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
+                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+                tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+                tL_messages_search.add_offset = i;
+                tL_messages_search.limit = i2;
+                tL_messages_search.offset_id = 0;
+                tL_messages_search.q = "";
+                tL_messages_search.peer = ij7Var.j1(j);
+                ij7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) {
+                    public final qi7 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        switch (r4) {
+                            case 0:
+                                if (tL_error == null) {
+                                    TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                    qi7 qi7Var = this.b;
+                                    qi7Var.h.getMessagesStorage().p1(photos_photos.users, null, true, true);
+                                    bm.f3(new ir1(qi7Var, photos_photos, i, i2, (byte) 8));
                                     return;
                                 }
                                 return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
+                            default:
+                                if (tL_error == null) {
+                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                    qi7 qi7Var2 = this.b;
+                                    qi7Var2.h.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
+                                    bm.f3(new ir1(qi7Var2, messages_messages, i, i2, (byte) 9));
+                                    return;
                                 }
-                                throw th;
+                                return;
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i >= 0 && i < arrayList.size()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (arrayList.get(i3) == null) {
+                    if (z) {
+                        while (arrayList.get(i) != null) {
+                            i++;
+                            if (i >= arrayList.size()) {
+                                i = 0;
                             }
                         }
-                        queryFinalized.dispose();
-                        ArrayList arrayList4 = new ArrayList();
-                        ArrayList arrayList5 = new ArrayList();
-                        ArrayList arrayList6 = new ArrayList();
-                        if (!arrayList3.isEmpty()) {
-                            zk7Var2.V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
+                        while (i2 <= 80) {
+                            int i4 = i + i2;
+                            if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                                break;
+                            }
+                            i2++;
                         }
-                        if (!arrayList.isEmpty()) {
-                            zk7Var2.m0(arrayList, arrayList4, false);
+                        if (i2 > 0) {
+                            a(i, i2);
+                            return;
                         }
-                        if (!arrayList2.isEmpty()) {
-                            zk7Var2.R(TextUtils.join(",", arrayList2), arrayList5);
-                        }
-                        am.f3(new v15(zk7Var2, arrayList4, arrayList5, arrayList6, vn6Var, (byte) 26));
-                        return;
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                }
-            case 4:
-                li7 messagesController = zk7Var.getMessagesController();
-                djc userConfig = messagesController.getUserConfig();
-                int i3 = this.c;
-                if (userConfig.g(i3)[0] == 2147483647L) {
-                    if (i3 == 1) {
-                        messagesController.j0 = false;
-                        messagesController.B();
                         return;
                     }
-                    messagesController.u4(i3);
+                    while (arrayList.get(i) != null) {
+                        i--;
+                        if (i < 0) {
+                            i = arrayList.size() - 1;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i5 = i - i2;
+                        if (i5 < 0 || arrayList.get(i5) != null) {
+                            break;
+                        }
+                        i2++;
+                    }
+                    if (i2 > 0) {
+                        a(i - i2, i2);
+                        return;
+                    }
                     return;
                 }
-                messagesController.d3(i3, 0, 10, false, new nd7(messagesController, i3, (byte) 3));
-                return;
-            default:
-                try {
-                    SQLiteDatabase sQLiteDatabase3 = zk7Var.b;
-                    sQLiteDatabase3.executeFast("DELETE FROM business_replies WHERE topic_id = " + i).stepThis().dispose();
-                    sQLiteDatabase3.executeFast("DELETE FROM quick_replies_messages WHERE topic_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Exception e4) {
-                    lf4.g(e4, true);
-                    return;
-                }
+            }
         }
+    }
+
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(ov7.h3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z;
+        TLRPC.Photo photo;
+        boolean z2 = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        if (max == arrayList.size() && i + i2 <= arrayList.size()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                if (i6 >= 0 && i6 < photos_photos.photos.size()) {
+                    photo = photos_photos.photos.get(i6);
+                } else {
+                    photo = null;
+                }
+                arrayList.add(photo);
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(ov7.h3, this);
+        if (!z2 && i == 0 && i2 < arrayList.size() && arrayList.size() - i2 > 80) {
+            a(arrayList.size() - 80, 80);
+        }
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(ov7.h3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.b(new oi7(this, (byte) 1));
     }
 }

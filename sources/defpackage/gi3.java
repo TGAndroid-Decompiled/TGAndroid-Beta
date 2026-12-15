@@ -1,40 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class gi3 implements ul3, qw2 {
-    public final ki3 a;
+import org.telegram.messenger.Utilities;
+public final class gi3 {
+    public long a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
+    public int f;
+    public Integer g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public float l;
+    public boolean m;
+    public int n;
+    public boolean o = false;
+    public long p;
+    public final ji3 q;
 
-    public gi3(ki3 ki3Var) {
-        this.a = ki3Var;
+    public gi3(ji3 ji3Var) {
+        this.q = ji3Var;
     }
 
-    @Override
-    public final boolean F() {
-        return false;
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gi3.a():boolean");
     }
 
-    @Override
-    public final void b(TLRPC.User user) {
-        this.a.r0(user);
-    }
-
-    @Override
-    public final boolean t(am3 am3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z7c z7cVar) {
-        if (!arrayList.isEmpty()) {
-            long j = ((yk7) arrayList.get(0)).a;
-            if (fi3.D(j)) {
-                ki3 ki3Var = this.a;
-                ki3Var.r0(ki3Var.getMessagesController().X1(Long.valueOf(j)));
-                return true;
+    public final void b() {
+        boolean z = this.o;
+        ji3 ji3Var = this.q;
+        if (!z) {
+            Integer num = this.g;
+            if (num != null && ji3Var.f3 != null) {
+                float f = this.l;
+                if (f != 1.0f) {
+                    this.l = f + 0.08f;
+                    ji3Var.invalidate();
+                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
+                    return;
+                }
             }
-            return true;
+            if (num == null) {
+                float f2 = this.l;
+                if (f2 != 0.0f) {
+                    this.l = f2 - 0.08f;
+                    ji3Var.invalidate();
+                }
+            }
+            this.l = Utilities.i(this.l, 1.0f, 0.0f);
+            return;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean u(am3 am3Var) {
-        return false;
+        if (System.currentTimeMillis() - this.p > 100) {
+            this.o = false;
+        }
+        ji3Var.invalidate();
     }
 }

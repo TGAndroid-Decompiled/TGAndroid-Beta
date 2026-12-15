@@ -1,22 +1,16 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class pwd extends nvd {
-    public final vwd r;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class pwd implements i8e, IInterface {
+    public final IBinder a;
 
-    public pwd(vwd vwdVar) {
-        super((byte) 4);
-        this.r = vwdVar;
+    public pwd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final Object get(int i) {
-        dxd dxdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(dxdVar.c.x.get(i), dxdVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -1,105 +1,180 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.math.BigDecimal;
 import java.math.RoundingMode;
-public final class c5d implements b5d {
-    public final na4 a;
-    public final dac b;
-    public final uv9 c;
-    public final sr4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public abstract class c5d {
+    public static DecimalFormat a;
+    public static DecimalFormat b;
 
-    public c5d(na4 na4Var, dac dacVar, uv9 uv9Var, String str, int i) {
-        int i2;
-        this.a = na4Var;
-        this.b = dacVar;
-        this.c = uv9Var;
-        int i3 = uv9Var.a;
-        int i4 = uv9Var.b;
-        int i5 = (uv9Var.d * i3) / 8;
-        int i6 = uv9Var.c;
-        if (i6 == i5) {
-            int i7 = i4 * i5;
-            int i8 = i7 << 3;
-            int max = Math.max(i5, i7 / 10);
-            this.e = max;
-            rr4 rr4Var = new rr4();
-            rr4Var.r = tl7.n("audio/wav");
-            rr4Var.s = tl7.n(str);
-            rr4Var.i = i8;
-            rr4Var.j = i8;
-            rr4Var.t = max;
-            rr4Var.M = i3;
-            int i9 = uv9Var.e;
-            if (i9 == 0) {
-                i2 = -1;
-            } else {
-                i2 = i9 << 2;
-            }
-            rr4Var.N = i2;
-            rr4Var.O = i4;
-            rr4Var.P = i;
-            this.d = new sr4(rr4Var);
-            return;
-        }
-        throw r58.a("Expected block size: " + i5 + "; got: " + i6, null);
+    public static FrameLayout a(Context context, int i, String str, String str2, rxb rxbVar) {
+        FrameLayout frameLayout = new FrameLayout(context);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(i);
+        int i2 = vxb.A6;
+        xyb.s(imageView, i2, rxbVar, PorterDuff.Mode.SRC_IN);
+        frameLayout.addView(imageView, x2f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        frameLayout.addView(linearLayout, x2f.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        zs8.w(textView, 1, 15.0f);
+        xyb.X(textView, i2, rxbVar);
+        textView.setText(str);
+        TextView m = zs8.m(linearLayout, textView, x2f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        m.setTextSize(1, 14.0f);
+        xyb.X(m, vxb.s6, rxbVar);
+        m.setText(str2);
+        linearLayout.addView(m, x2f.o(-1, -2));
+        return frameLayout;
     }
 
-    @Override
-    public final boolean a(kd3 kd3Var, long j) {
+    public static String b(double d) {
+        if (a == null) {
+            DecimalFormat decimalFormat = new DecimalFormat("0.#", new DecimalFormatSymbols(Locale.US));
+            a = decimalFormat;
+            decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
+        }
+        return a.format(Math.max(0.0d, d) * 100.0d) + "%";
+    }
+
+    public static SpannableStringBuilder c(long j) {
+        if (j >= 1000000000) {
+            return c.p("Grams", fi6.E(BigDecimal.valueOf(j, 9).setScale(0, RoundingMode.HALF_UP).longValue(), ','), 2131749228);
+        }
+        return c.w(j, false);
+    }
+
+    public static String d(long j) {
+        if (b == null) {
+            DecimalFormat decimalFormat = new DecimalFormat("#,##0.##", new DecimalFormatSymbols(Locale.US));
+            b = decimalFormat;
+            decimalFormat.setRoundingMode(RoundingMode.DOWN);
+        }
+        return b.format(BigDecimal.valueOf(j, 9));
+    }
+
+    public static String e(long j, boolean z) {
+        String s;
+        long abs = Math.abs(j);
+        if (abs >= 10000000) {
+            s = d(abs);
+        } else {
+            s = c.s(abs, false);
+        }
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i < 0) {
+            return o40.j("−", s);
+        }
+        if (z && i > 0) {
+            return o40.j("+", s);
+        }
+        return s;
+    }
+
+    public static SpannableStringBuilder f(String str, boolean z) {
         int i;
-        int i2;
-        int i3;
-        long j2 = j;
-        while (true) {
-            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
-                break;
-            }
-            int f = this.b.f(kd3Var, (int) Math.min(i3 - i2, j2), true);
-            if (f == -1) {
-                j2 = 0;
-            } else {
-                this.g += f;
-                j2 -= f;
-            }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ");
+        if (z) {
+            i = 2131231964;
+        } else {
+            i = 2131232854;
         }
-        uv9 uv9Var = this.c;
-        int i4 = uv9Var.c;
-        int i5 = this.g / i4;
-        if (i5 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = uv9Var.b;
-            String str = nkc.a;
-            int i6 = i5 * i4;
-            int i7 = this.g - i6;
-            this.b.a(j3 + nkc.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
-            this.h += i5;
-            this.g = i7;
-        }
-        if (i <= 0) {
-            return true;
-        }
-        return false;
+        ip2 ip2Var = new ip2(i, 2);
+        ip2Var.d = z;
+        ip2Var.c(bm.M(16.0f));
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) str);
+        return spannableStringBuilder;
     }
 
-    @Override
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
+    public static ImageView g(Context context, int i) {
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231130);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(vxb.I(bm.M(i), -11154873, -14175180));
+        return imageView;
     }
 
-    @Override
-    public final void c(int i, long j) {
-        f5d f5dVar = new f5d(this.c, 1, i, j);
-        this.a.Q0(f5dVar);
-        sr4 sr4Var = this.d;
-        dac dacVar = this.b;
-        dacVar.g(sr4Var);
-        dacVar.d(f5dVar.e);
+    public static LinearLayout h(int i, rxb rxbVar, Context context) {
+        LinearLayout i2 = ms9.i(context, 1);
+        i2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+        i2.addView(new f2d(110, context, false), x2f.t(110, 110, 1, 0, 16, 0, 8));
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        zu2.r(textView, 1, 24.0f);
+        zs8.y(textView, vxb.A6, rxbVar, null, i);
+        i2.addView(textView, x2f.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
+        return i2;
+    }
+
+    public static void i(Context context, int i, rxb rxbVar, Runnable runnable) {
+        double d;
+        CharSequence g2;
+        vy0 g = ms9.g(1, rxbVar, context, false);
+        TL_wallet.walletStakingInfo b2 = j95.c(i).b();
+        if (b2 != null) {
+            d = b2.apr;
+        } else {
+            d = 0.0d;
+        }
+        String b3 = b(d);
+        LinearLayout h = h(2131742488, rxbVar, context);
+        h.addView(a(context, 2131232508, fi6.M0(2131742513, null), fi6.a0(null, null, 2131742512, b3), rxbVar), x2f.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
+        h.addView(a(context, 2131231832, fi6.M0(2131742511, null), fi6.M0(2131742510, null), rxbVar), x2f.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
+        o61 i2 = c4c.i(24, rxbVar, context, true);
+        if (runnable != null) {
+            g2 = fi6.M0(2131742514, null);
+        } else {
+            g2 = p4b.g2(fi6.M0(2131743446, null));
+        }
+        i2.i(g2, false, true);
+        i2.setOnClickListener(new zo9(g, runnable, (byte) 2));
+        h.addView(i2, x2f.t(-1, 48, 55, 8, 24, 8, 12));
+        g.N = h;
+        g.show();
+    }
+
+    public static SpannableStringBuilder j(int i, SpannableStringBuilder spannableStringBuilder, long j, boolean z, rxb rxbVar) {
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+        CharSequence q = c.D(i).q(Math.abs(j), z);
+        if (!TextUtils.isEmpty(q)) {
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) " ≈").append(q);
+            spannableStringBuilder2.setSpan(new cs4(vxb.t6, rxbVar), length, spannableStringBuilder2.length(), 33);
+        }
+        return spannableStringBuilder2;
+    }
+
+    public static SpannableStringBuilder k(int i, String str, boolean z) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("S");
+        ip2 ip2Var = new ip2(2, new b5d(i, z));
+        ip2Var.d = false;
+        ip2Var.c(bm.M(18.0f));
+        ip2Var.F = bm.M(23.67f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) str);
+        return spannableStringBuilder;
+    }
+
+    public static long l(double d, long j) {
+        if (j <= 0 || d <= 0.0d || Double.isInfinite(d)) {
+            return 0L;
+        }
+        return BigDecimal.valueOf(j).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.HALF_UP).longValue();
     }
 }

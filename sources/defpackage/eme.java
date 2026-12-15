@@ -1,19 +1,17 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.Comparator;
-public abstract class eme {
-    public static final Comparator a;
+public final class eme implements cz7 {
+    public static final eme a = new Object();
 
     static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(eme.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = zle.a;
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        a = comparator;
+        throw new ClassCastException();
     }
 }

@@ -1,102 +1,128 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.ui.PrivacyControlActivity;
-public final class cv8 extends xre {
-    public int a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final PrivacyControlActivity d;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class cv8 extends FrameLayout {
+    public final int a;
+    public int b;
+    public final p91 c;
+    public final FrameLayout d;
+    public final bhb e;
+    public boolean f;
+    public boolean h;
 
-    public cv8(PrivacyControlActivity privacyControlActivity) {
-        this.d = privacyControlActivity;
+    public cv8(Activity activity, int i, s83 s83Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = wkc.h(i).f();
+        p91 p91Var = new p91(this, getContext());
+        this.c = p91Var;
+        ye8 ye8Var = new ye8(getContext(), null);
+        vc0 vc0Var = ye8Var.a;
+        vc0Var.getAvatarDrawable().q(f);
+        vc0Var.g(f, vc0Var.getAvatarDrawable());
+        String r = klc.r(f);
+        og0 og0Var = ye8Var.b;
+        og0Var.l(oy3.m(r, og0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        ye8Var.b(fi6.M0(2131745637, null), false);
+        p91Var.addView(ye8Var, x2f.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231275).mutate());
+        imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        p91Var.addView(imageView, x2f.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(p91Var, x2f.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        bhb bhbVar = new bhb(getContext(), s83Var);
+        this.e = bhbVar;
+        bhbVar.s0 = true;
+        bhbVar.setTranslationY(bm.M(8.0f));
+        frameLayout.addView(bhbVar, x2f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(2131232373);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, x2f.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(vxb.Y(bm.M(22.0f), hp2.o(-16777216, 122)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(fi6.M0(2131745895, null));
+        frameLayout2.addView(textView, x2f.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(2131231501);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, x2f.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, x2f.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, x2f.c(-1.0f, -1));
+        p91Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        float f;
+        if (z) {
+            if (this.f != z2) {
+                this.f = z2;
+                view = this.c;
+            } else {
+                return;
+            }
+        } else if (this.h != z2) {
+            this.h = z2;
+            view = this.d;
+        } else {
+            return;
+        }
+        view.clearAnimation();
+        ViewPropertyAnimator animate = view.animate();
+        float f2 = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 0.5f;
+            } else {
+                f = 0.2f;
+            }
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            ViewPropertyAnimator animate2 = frameLayout.animate();
+            if (!z2) {
+                f2 = 1.0f;
+            }
+            animate2.alpha(f2).start();
         }
     }
 
-    @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(bn.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        int i3 = this.b.get(i, -1);
-        if (i3 == this.c.get(i2, -1) && i3 >= 0) {
-            return true;
-        }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
     @Override
-    public final int c() {
-        return this.d.t0;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        sparseIntArray.clear();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        f(1, privacyControlActivity.O, sparseIntArray);
-        f(2, privacyControlActivity.P, sparseIntArray);
-        i = privacyControlActivity.everybodyRow;
-        f(3, i, sparseIntArray);
-        f(4, privacyControlActivity.Q, sparseIntArray);
-        i2 = privacyControlActivity.nobodyRow;
-        f(5, i2, sparseIntArray);
-        f(6, privacyControlActivity.i0, sparseIntArray);
-        f(7, privacyControlActivity.R, sparseIntArray);
-        f(8, privacyControlActivity.T, sparseIntArray);
-        f(9, privacyControlActivity.U, sparseIntArray);
-        f(10, privacyControlActivity.V, sparseIntArray);
-        f(11, privacyControlActivity.W, sparseIntArray);
-        f(12, privacyControlActivity.X, sparseIntArray);
-        f(13, privacyControlActivity.Y, sparseIntArray);
-        f(14, privacyControlActivity.Z, sparseIntArray);
-        f(15, privacyControlActivity.a0, sparseIntArray);
-        i3 = privacyControlActivity.photoForRestRow;
-        f(16, i3, sparseIntArray);
-        i4 = privacyControlActivity.currentPhotoForRestRow;
-        f(17, i4, sparseIntArray);
-        f(18, privacyControlActivity.b0, sparseIntArray);
-        f(19, privacyControlActivity.c0, sparseIntArray);
-        f(20, privacyControlActivity.d0, sparseIntArray);
-        f(21, privacyControlActivity.e0, sparseIntArray);
-        i5 = privacyControlActivity.readRow;
-        f(22, i5, sparseIntArray);
-        f(23, privacyControlActivity.f0, sparseIntArray);
-        f(24, privacyControlActivity.g0, sparseIntArray);
-        f(25, privacyControlActivity.h0, sparseIntArray);
-        f(26, privacyControlActivity.j0, sparseIntArray);
-        i6 = privacyControlActivity.priceRow;
-        f(27, i6, sparseIntArray);
-        f(28, privacyControlActivity.l0, sparseIntArray);
-        i7 = privacyControlActivity.showGiftIconRow;
-        f(29, i7, sparseIntArray);
-        f(30, privacyControlActivity.m0, sparseIntArray);
-        i8 = privacyControlActivity.giftTypesHeaderRow;
-        f(31, i8, sparseIntArray);
-        f(32, privacyControlActivity.o0, sparseIntArray);
-        f(33, privacyControlActivity.n0, sparseIntArray);
-        f(34, privacyControlActivity.p0, sparseIntArray);
-        f(35, privacyControlActivity.q0, sparseIntArray);
-        f(36, privacyControlActivity.r0, sparseIntArray);
-        f(37, privacyControlActivity.s0, sparseIntArray);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

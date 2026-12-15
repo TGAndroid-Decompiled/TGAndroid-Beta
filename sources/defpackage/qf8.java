@@ -1,182 +1,220 @@
 package defpackage;
+public final class qf8 implements ngc {
+    public final zx3 a;
+    public final nf1 b = new nf1(10, new byte[10]);
+    public byte c = 0;
+    public int d;
+    public u2c e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
-import android.widget.FrameLayout;
-public final class qf8 extends FrameLayout {
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public final rf8 I;
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public float f;
-    public float h;
-    public byte n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public int y;
-
-    public qf8(rf8 rf8Var, Context context) {
-        super(context);
-        this.I = rf8Var;
-        this.a = null;
-        this.b = null;
-        this.c = null;
-        this.d = 600.0f;
-        this.e = 600.0f;
-        this.f = -1.0f;
-        this.h = -1.0f;
-        this.n = (byte) 0;
-        this.r = 0.0f;
-        this.s = 0.0f;
-        Paint paint = new Paint();
-        this.a = paint;
-        paint.setColor(1073412858);
-        this.a.setStrokeWidth(am.M(2.0f));
-        this.a.setStyle(Paint.Style.STROKE);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setColor(-1);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(-939524096);
-        setBackgroundColor(-13421773);
-        setOnTouchListener(new c7(this, (byte) 13));
+    public qf8(zx3 zx3Var) {
+        this.a = zx3Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
+    public final void a(int i, p68 p68Var) {
         int i2;
-        rf8 rf8Var = this.I;
-        BitmapDrawable bitmapDrawable = rf8Var.b;
-        if (bitmapDrawable != null) {
-            try {
-                int i3 = this.y;
-                int i4 = this.E;
-                bitmapDrawable.setBounds(i3, i4, this.w + i3, this.x + i4);
-                rf8Var.b.draw(canvas);
-            } catch (Throwable th) {
-                lf4.g(th, true);
-            }
-        }
-        canvas.drawRect(this.y, this.E, i + this.w, this.h, this.c);
-        float f = this.h;
-        canvas.drawRect(this.y, f, this.f, f + this.e, this.c);
-        float f2 = this.h;
-        canvas.drawRect(this.f + this.d, f2, this.y + this.w, f2 + this.e, this.c);
-        canvas.drawRect(this.y, this.h + this.e, i2 + this.w, this.E + this.x, this.c);
-        float f3 = this.f;
-        float f4 = this.h;
-        canvas.drawRect(f3, f4, f3 + this.d, f4 + this.e, this.a);
-        int M = am.M(1.0f);
-        float f5 = M;
-        float f6 = this.f + f5;
-        float f7 = M * 3;
-        canvas.drawRect(f6, this.h + f5, f6 + am.M(20.0f), this.h + f7, this.b);
-        float f8 = this.f;
-        float f9 = this.h + f5;
-        canvas.drawRect(f8 + f5, f9, f8 + f7, f9 + am.M(20.0f), this.b);
-        float M2 = ((this.f + this.d) - f5) - am.M(20.0f);
-        float f10 = this.h;
-        canvas.drawRect(M2, f10 + f5, (this.f + this.d) - f5, f10 + f7, this.b);
-        float f11 = this.f + this.d;
-        float f12 = this.h + f5;
-        canvas.drawRect(f11 - f7, f12, f11 - f5, f12 + am.M(20.0f), this.b);
-        canvas.drawRect(this.f + f5, ((this.h + this.e) - f5) - am.M(20.0f), this.f + f7, (this.h + this.e) - f5, this.b);
-        float f13 = this.f + f5;
-        canvas.drawRect(f13, (this.h + this.e) - f7, f13 + am.M(20.0f), (this.h + this.e) - f5, this.b);
-        float M3 = ((this.f + this.d) - f5) - am.M(20.0f);
-        float f14 = this.h + this.e;
-        canvas.drawRect(M3, f14 - f7, (this.f + this.d) - f5, f14 - f5, this.b);
-        canvas.drawRect((this.f + this.d) - f7, ((this.h + this.e) - f5) - am.M(20.0f), (this.f + this.d) - f5, (this.h + this.e) - f5, this.b);
-        for (int i5 = 1; i5 < 3; i5++) {
-            float f15 = this.f;
-            float f16 = i5;
-            float f17 = (this.d / 3.0f) * f16;
-            float f18 = this.h;
-            canvas.drawRect(f17 + f15, f18 + f5, f15 + f5 + f17, (f18 + this.e) - f5, this.b);
-            float f19 = this.f;
-            float B = j10.B(this.e, 3.0f, f16, this.h);
-            canvas.drawRect(f19 + f5, B, (f19 - f5) + this.d, B + f5, this.b);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        rf8 rf8Var;
-        Bitmap bitmap;
-        float f;
-        int i5;
-        int i6;
-        super.onLayout(z, i, i2, i3, i4);
-        this.F = (i3 - i) - am.M(28.0f);
-        int M = (i4 - i2) - am.M(28.0f);
-        this.G = M;
-        if (this.F != 0 && M != 0 && (bitmap = (rf8Var = this.I).a) != null) {
-            float f2 = this.f - this.y;
-            float f3 = this.w;
-            float f4 = f2 / f3;
-            float f5 = this.h - this.E;
-            float f6 = this.x;
-            float f7 = f5 / f6;
-            float f8 = this.d / f3;
-            float f9 = this.e / f6;
-            float width = bitmap.getWidth();
-            float height = rf8Var.a.getHeight();
-            int i7 = this.F;
-            float f10 = i7 / width;
-            int i8 = this.G;
-            if (f10 > i8 / height) {
-                this.x = i8;
-                this.w = (int) Math.ceil(width * f);
-            } else {
-                this.w = i7;
-                this.x = (int) Math.ceil(height * f10);
-            }
-            this.y = am.M(14.0f) + ((this.F - this.w) / 2);
-            int M2 = am.M(14.0f) + ((this.G - this.x) / 2);
-            this.E = M2;
-            if (this.f == -1.0f && this.h == -1.0f) {
-                if (this.H) {
-                    this.h = M2;
-                    this.f = this.y;
-                    this.d = this.w;
-                    this.e = this.x;
-                } else {
-                    if (this.w > this.x) {
-                        this.h = M2;
-                        this.f = am.M(14.0f) + ((this.F - i6) / 2);
-                        float f11 = this.x;
-                        this.d = f11;
-                        this.e = f11;
+        byte b;
+        byte b2;
+        int i3;
+        long j;
+        this.e.getClass();
+        int i4 = i & 1;
+        int i5 = -1;
+        byte b3 = 2;
+        int i6 = 0;
+        byte b4 = 3;
+        zx3 zx3Var = this.a;
+        if (i4 != 0) {
+            byte b5 = this.c;
+            if (b5 != 0 && b5 != 1) {
+                if (b5 != 2) {
+                    if (b5 == 3) {
+                        if (this.j != -1) {
+                            zpd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                        }
+                        zx3Var.e();
                     } else {
-                        this.f = this.y;
-                        this.h = am.M(14.0f) + ((this.G - i5) / 2);
-                        float f12 = this.w;
-                        this.d = f12;
-                        this.e = f12;
+                        irb.a();
+                        return;
+                    }
+                } else {
+                    zpd.f("PesReader", "Unexpected start indicator reading extended header");
+                }
+            }
+            if (p68Var.c == 0) {
+                zx3Var.f();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
+        }
+        int i7 = i;
+        while (p68Var.a() > 0) {
+            byte b6 = this.c;
+            if (b6 != 0) {
+                nf1 nf1Var = this.b;
+                if (b6 != 1) {
+                    if (b6 != b3) {
+                        if (b6 == b4) {
+                            int a = p68Var.a();
+                            int i8 = this.j;
+                            if (i8 == i5) {
+                                i3 = i6;
+                            } else {
+                                i3 = a - i8;
+                            }
+                            if (i3 > 0) {
+                                a -= i3;
+                                p68Var.M(p68Var.b + a);
+                            }
+                            zx3Var.b(p68Var);
+                            int i9 = this.j;
+                            if (i9 != i5) {
+                                int i10 = i9 - a;
+                                this.j = i10;
+                                if (i10 == 0) {
+                                    zx3Var.e();
+                                    this.c = (byte) 1;
+                                    this.d = i6;
+                                }
+                            }
+                            i2 = i6;
+                            b = b4;
+                        } else {
+                            irb.a();
+                            return;
+                        }
+                    } else {
+                        if (b(p68Var, nf1Var.b, Math.min(10, this.i)) && b(p68Var, null, this.i)) {
+                            nf1Var.l(i6);
+                            int i11 = 4;
+                            if (this.f) {
+                                nf1Var.n(4);
+                                nf1Var.n(1);
+                                nf1Var.n(1);
+                                long f = (nf1Var.f(b4) << 30) | (nf1Var.f(15) << 15) | nf1Var.f(15);
+                                nf1Var.n(1);
+                                if (!this.h && this.g) {
+                                    nf1Var.n(4);
+                                    nf1Var.n(1);
+                                    nf1Var.n(1);
+                                    nf1Var.n(1);
+                                    this.e.b((nf1Var.f(b4) << 30) | (nf1Var.f(15) << 15) | nf1Var.f(15));
+                                    this.h = true;
+                                }
+                                j = this.e.b(f);
+                            } else {
+                                j = -9223372036854775807L;
+                            }
+                            if (!this.k) {
+                                i11 = 0;
+                            }
+                            i7 |= i11;
+                            zx3Var.g(i7, j);
+                            this.c = (byte) 3;
+                            this.d = 0;
+                            b4 = 3;
+                            i5 = -1;
+                            b3 = 2;
+                            i6 = 0;
+                        } else {
+                            b = b4;
+                            i2 = i6;
+                        }
+                    }
+                } else {
+                    b = b4;
+                    if (b(p68Var, nf1Var.b, 9)) {
+                        if (e()) {
+                            b2 = 2;
+                        } else {
+                            b2 = 0;
+                        }
+                        this.c = b2;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
                     }
                 }
             } else {
-                float f13 = this.w;
-                this.f = (f4 * f13) + this.y;
-                float f14 = this.x;
-                this.h = (f7 * f14) + M2;
-                this.d = f8 * f13;
-                this.e = f9 * f14;
+                i2 = i6;
+                b = b4;
+                p68Var.O(p68Var.a());
             }
-            invalidate();
+            b4 = b;
+            i6 = i2;
+            i5 = -1;
+            b3 = 2;
         }
+    }
+
+    public final boolean b(p68 p68Var, byte[] bArr, int i) {
+        int min = Math.min(p68Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
+        }
+        if (bArr == null) {
+            p68Var.O(min);
+        } else {
+            p68Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        if (i2 == i) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c(u2c u2cVar, bb4 bb4Var, mgc mgcVar) {
+        this.e = u2cVar;
+        this.a.h(bb4Var, mgcVar);
+    }
+
+    @Override
+    public final void d() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.d();
+    }
+
+    public final boolean e() {
+        nf1 nf1Var = this.b;
+        nf1Var.l(0);
+        int f = nf1Var.f(24);
+        if (f != 1) {
+            zs8.q(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
+            return false;
+        }
+        nf1Var.n(8);
+        int f2 = nf1Var.f(16);
+        nf1Var.n(5);
+        this.k = nf1Var.e();
+        nf1Var.n(2);
+        this.f = nf1Var.e();
+        this.g = nf1Var.e();
+        nf1Var.n(6);
+        int f3 = nf1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
+        }
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            zpd.f("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
+        }
+        return true;
     }
 }

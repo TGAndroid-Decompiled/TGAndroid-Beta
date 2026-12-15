@@ -1,35 +1,90 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-public final class ha4 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int[] c;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.WeakHashMap;
+public final class ha4 extends ui9 {
+    public final ia4 e;
 
-    public ha4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    public ha4(ia4 ia4Var) {
+        super((byte) 3);
+        this.e = ia4Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
-            default:
-                String str = LaunchActivity.D1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
+    public final v4 H(int i) {
+        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
+    }
+
+    @Override
+    public final v4 N(int i) {
+        int i2;
+        ia4 ia4Var = this.e;
+        if (i == 2) {
+            i2 = ia4Var.k;
+        } else {
+            i2 = ia4Var.l;
         }
+        if (i2 == Integer.MIN_VALUE) {
+            return null;
+        }
+        return H(i2);
+    }
+
+    @Override
+    public final boolean Q(int i, int i2, Bundle bundle) {
+        int i3;
+        int i4;
+        ia4 ia4Var = this.e;
+        View view = ia4Var.i;
+        if (i != -1) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 64) {
+                        if (i2 != 128) {
+                            return ia4Var.k(i, i2);
+                        }
+                        if (ia4Var.k != i) {
+                            return false;
+                        }
+                        ia4Var.k = Integer.MIN_VALUE;
+                        view.invalidate();
+                        ia4Var.m(i, 65536);
+                        return true;
+                    }
+                    AccessibilityManager accessibilityManager = ia4Var.h;
+                    if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = ia4Var.k) != i) {
+                        if (i4 != Integer.MIN_VALUE) {
+                            ia4Var.k = Integer.MIN_VALUE;
+                            view.invalidate();
+                            ia4Var.m(i4, 65536);
+                        }
+                        ia4Var.k = i;
+                        view.invalidate();
+                        ia4Var.m(i, 32768);
+                        return true;
+                    }
+                } else if (ia4Var.l != i) {
+                    return false;
+                } else {
+                    ia4Var.l = Integer.MIN_VALUE;
+                    ia4Var.m(i, 8);
+                    return true;
+                }
+            } else if ((view.isFocused() || view.requestFocus()) && (i3 = ia4Var.l) != i) {
+                if (i3 != Integer.MIN_VALUE) {
+                    ia4Var.l = Integer.MIN_VALUE;
+                    ia4Var.m(i3, 8);
+                }
+                ia4Var.l = i;
+                ia4Var.m(i, 8);
+                return true;
+            }
+            return false;
+        }
+        WeakHashMap weakHashMap = jrc.a;
+        return view.performAccessibilityAction(i2, bundle);
     }
 }

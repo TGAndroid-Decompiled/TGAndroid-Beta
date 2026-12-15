@@ -1,42 +1,81 @@
 package defpackage;
 
 import android.app.Activity;
+import android.app.Application;
 import android.os.Build;
-import android.text.TextUtils;
-import java.util.Arrays;
-import java.util.HashSet;
-public abstract class p9 extends sd {
-    public static void w(Activity activity, String[] strArr, int i) {
-        String[] strArr2;
-        HashSet hashSet = new HashSet();
-        for (int i2 = 0; i2 < strArr.length; i2++) {
-            if (!TextUtils.isEmpty(strArr[i2])) {
-                if (Build.VERSION.SDK_INT < 33 && TextUtils.equals(strArr[i2], "android.permission.POST_NOTIFICATIONS")) {
-                    hashSet.add(Integer.valueOf(i2));
+import android.os.Handler;
+import java.lang.reflect.Method;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class p9 implements Runnable {
+    public final byte a;
+    public final Activity b;
+
+    public p9(Activity activity, byte b) {
+        this.a = b;
+        this.b = activity;
+    }
+
+    @Override
+    public final void run() {
+        Object obj;
+        boolean z;
+        byte b = this.a;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    Handler handler = s9.g;
+                    Method method = s9.f;
+                    int i = Build.VERSION.SDK_INT;
+                    if (i >= 28) {
+                        activity.recreate();
+                        return;
+                    }
+                    if (((i != 26 && i != 27) || method != null) && (s9.e != null || s9.d != null)) {
+                        try {
+                            Object obj2 = s9.c.get(activity);
+                            if (obj2 != null && (obj = s9.b.get(activity)) != null) {
+                                Application application = activity.getApplication();
+                                r9 r9Var = new r9(activity);
+                                application.registerActivityLifecycleCallbacks(r9Var);
+                                handler.post(new b1e(r9Var, obj2, (byte) 1));
+                                if (i != 26 && i != 27) {
+                                    z = false;
+                                } else {
+                                    z = true;
+                                }
+                                if (z) {
+                                    Boolean bool = Boolean.FALSE;
+                                    method.invoke(obj, obj2, null, null, 0, bool, null, null, bool, bool);
+                                } else {
+                                    activity.recreate();
+                                }
+                                handler.post(new tw4(application, r9Var, (byte) 2));
+                                return;
+                            }
+                        } catch (Throwable unused) {
+                        }
+                    }
+                    activity.recreate();
+                    return;
                 }
-            } else {
-                ih6.i(j10.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
                 return;
-            }
-        }
-        int size = hashSet.size();
-        if (size > 0) {
-            strArr2 = new String[strArr.length - size];
-        } else {
-            strArr2 = strArr;
-        }
-        if (size > 0) {
-            if (size == strArr.length) {
+            case 1:
+                int i2 = ChatActivityEnterView.U7;
+                bm.N3(activity);
                 return;
-            }
-            int i3 = 0;
-            for (int i4 = 0; i4 < strArr.length; i4++) {
-                if (!hashSet.contains(Integer.valueOf(i4))) {
-                    strArr2[i3] = strArr[i4];
-                    i3++;
-                }
-            }
+            case 2:
+                v11.u(activity, "https://promote.telegram.org/guidelines");
+                return;
+            case 3:
+                v11.u(activity, "https://promote.telegram.org/guidelines");
+                return;
+            case 4:
+                v11.u(activity, "https://promote.telegram.org/guidelines");
+                return;
+            default:
+                v11.u(activity, fi6.M0(2131744526, null));
+                return;
         }
-        activity.requestPermissions(strArr, i);
     }
 }

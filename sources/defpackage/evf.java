@@ -1,76 +1,32 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
+import j$.util.DesugarCollections;
+import java.util.List;
 public abstract class evf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+    public static final avf a = new Object();
+    public static final cvf b = new Object();
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (evf.class) {
-            if (hashMap.containsKey(str)) {
-                Object obj2 = hashMap.get(str);
-                if (obj2 != null) {
-                    obj = obj2;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) mwf.g(obj, j);
+        if (list instanceof yuf) {
+            unmodifiableList = ((yuf) list).zzd();
+        } else if (!avf.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof vvf) && (list instanceof juf)) {
+                rsf rsfVar = (rsf) ((juf) list);
+                boolean z = rsfVar.a;
+                if (z && z) {
+                    rsfVar.a = false;
+                    return;
                 }
-                return obj;
+                return;
             }
-            return null;
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
+        mwf.i(obj, j, unmodifiableList);
     }
 
-    public static java.lang.String b(android.content.ContentResolver r14, java.lang.String r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.evf.b(android.content.ContentResolver, java.lang.String):java.lang.String");
-    }
-
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new ze1(null, (byte) 1));
-        } else if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
-        }
-    }
-
-    public static void d(Object obj, String str, String str2) {
-        synchronized (evf.class) {
-            if (obj == k) {
-                f.put(str, str2);
-            }
-        }
-    }
-
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (evf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
-            }
-        }
-    }
+    public abstract void b(long j, Object obj, Object obj2);
 }

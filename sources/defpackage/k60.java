@@ -3,61 +3,66 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
-public final class k60 extends l60 {
-    public static final Parcelable.Creator<k60> CREATOR = new eve((byte) 25);
-    public final z64 a;
-    public final String b;
-    public final int c;
+public final class k60 extends m60 {
+    public static final Parcelable.Creator<k60> CREATOR = new xwe((byte) 18);
+    public final wpe a;
+    public final wpe b;
+    public final wpe c;
+    public final String[] d;
 
-    public k60(int i, int i2, String str) {
-        try {
-            this.a = z64.a(i);
-            this.b = str;
-            this.c = i2;
-        } catch (y64 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public k60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
+        z6f.h(bArr);
+        wpe o = wpe.o(bArr.length, bArr);
+        z6f.h(bArr2);
+        wpe o2 = wpe.o(bArr2.length, bArr2);
+        z6f.h(bArr3);
+        wpe o3 = wpe.o(bArr3.length, bArr3);
+        this.a = o;
+        this.b = o2;
+        this.c = o3;
+        z6f.h(strArr);
+        this.d = strArr;
+    }
+
+    public final org.json.JSONObject b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k60.b():org.json.JSONObject");
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof k60)) {
+        if (obj instanceof k60) {
+            k60 k60Var = (k60) obj;
+            if (x5f.a(this.a, k60Var.a) && x5f.a(this.b, k60Var.b) && x5f.a(this.c, k60Var.c)) {
+                return true;
+            }
             return false;
         }
-        k60 k60Var = (k60) obj;
-        if (!d4f.a(this.a, k60Var.a) || !d4f.a(this.b, k60Var.b) || !d4f.a(Integer.valueOf(this.c), Integer.valueOf(k60Var.c))) {
-            return false;
-        }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c)});
+        return Arrays.hashCode(new Object[]{Integer.valueOf(Arrays.hashCode(new Object[]{this.a})), Integer.valueOf(Arrays.hashCode(new Object[]{this.b})), Integer.valueOf(Arrays.hashCode(new Object[]{this.c}))});
     }
 
     public final String toString() {
-        op9 op9Var = new op9(getClass().getSimpleName(), (byte) 27);
-        String valueOf = String.valueOf((int) this.a.a);
-        op9 op9Var2 = new op9((byte) 26, false);
-        ((op9) op9Var.d).d = op9Var2;
-        op9Var.d = op9Var2;
-        op9Var2.c = valueOf;
-        op9Var2.b = "errorCode";
-        String str = this.b;
-        if (str != null) {
-            op9Var.B(str, "errorMessage");
-        }
-        return op9Var.toString();
+        ym9 ym9Var = new ym9(getClass().getSimpleName(), (byte) 28);
+        bme bmeVar = sme.d;
+        byte[] p = this.a.p();
+        ym9Var.B(bmeVar.c(p.length, p), "keyHandle");
+        byte[] p2 = this.b.p();
+        ym9Var.B(bmeVar.c(p2.length, p2), "clientDataJSON");
+        byte[] p3 = this.c.p();
+        ym9Var.B(bmeVar.c(p3.length, p3), "attestationObject");
+        ym9Var.B(Arrays.toString(this.d), "transports");
+        return ym9Var.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        byte b = this.a.a;
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(b);
-        i7f.l(parcel, 3, this.b);
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        i7f.s(parcel, r);
+        int r = c9f.r(parcel, 20293);
+        c9f.c(parcel, 2, this.a.p());
+        c9f.c(parcel, 3, this.b.p());
+        c9f.c(parcel, 4, this.c.p());
+        c9f.m(parcel, 5, this.d);
+        c9f.s(parcel, r);
     }
 }

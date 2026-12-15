@@ -1,28 +1,66 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class f63 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final i63 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
+public final class f63 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final g63 s;
 
-    public f63(i63 i63Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.e = i63Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
+    public f63(g63 g63Var, Context context) {
+        super(context);
+        this.s = g63Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
+    }
+
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = bm.m;
+        } else {
+            f = 0.0f;
+        }
+        return ((getHeight() - f) - this.s.f.E) - bm.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - bm.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f63.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f63.b(android.graphics.Canvas, boolean):void");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        i63 i63Var = this.e;
-        i63Var.G = false;
-        if (!this.a) {
-            i63Var.d(this.b, this.c, this.d, true);
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
         }
+        b(canvas, false);
     }
 }

@@ -1,33 +1,29 @@
 package defpackage;
-public final class z3a extends xre {
-    public final d4a a;
 
-    public z3a(d4a d4aVar) {
-        this.a = d4aVar;
+import j$.util.Objects;
+public final class z3a {
+    public static final z3a b;
+    public final iv5 a;
+
+    static {
+        uz8 uz8Var = new uz8((byte) 10);
+        uz8Var.b = iv5.p(2, 1, 5);
+        b = new z3a(uz8Var);
     }
 
-    @Override
-    public final boolean a(int i, int i2) {
-        d4a d4aVar = this.a;
-        return ((a4a) d4aVar.n.get(i)).equals(d4aVar.r.get(i2));
+    public z3a(uz8 uz8Var) {
+        this.a = (iv5) uz8Var.b;
     }
 
-    @Override
-    public final boolean b(int i, int i2) {
-        d4a d4aVar = this.a;
-        if (((a4a) d4aVar.n.get(i)).a.h == ((a4a) d4aVar.r.get(i2)).a.h) {
+    public final boolean equals(Object obj) {
+        if ((obj instanceof z3a) && this.a.equals(((z3a) obj).a)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.a.n.size();
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

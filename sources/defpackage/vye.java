@@ -1,20 +1,17 @@
 package defpackage;
+public final class vye implements cz7 {
+    public static final vye a = new Object();
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public abstract class vye {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, sv5 sv5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new qv5(inputConnection, sv5Var);
-            }
-            if (ex3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new rv5(inputConnection, sv5Var);
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        t8d.i("editorInfo must be non-null");
-        return null;
+        throw new ClassCastException();
     }
 }

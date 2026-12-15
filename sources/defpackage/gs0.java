@@ -1,5 +1,5 @@
 package defpackage;
-public final class gs0 extends xp {
+public final class gs0 extends yp {
     public final byte c;
     public final ps0 d;
 

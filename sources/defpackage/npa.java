@@ -1,167 +1,65 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class npa extends xz5 {
-    public hoa e;
-    public final era f;
+import android.content.Context;
+import android.widget.ImageView;
+public final class npa extends gra {
+    public final nsa Q;
 
-    public npa(era eraVar) {
-        this.f = eraVar;
+    public npa(nsa nsaVar, Context context) {
+        super(context);
+        this.Q = nsaVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, zf9 zf9Var) {
-        super.a(recyclerView, zf9Var);
-        zf9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, zf9 zf9Var) {
-        bra braVar;
-        df9 adapter = recyclerView.getAdapter();
-        hoa hoaVar = null;
-        if (adapter instanceof bra) {
-            braVar = (bra) adapter;
-        } else {
-            braVar = null;
-        }
-        if (l() && braVar != null && braVar.M(zf9Var.b())) {
-            ypa ypaVar = this.f.n0[0];
-            if (ypaVar != null) {
-                hoaVar = ypaVar.h;
+    public final void setTranslationX(float f) {
+        gra graVar;
+        int i;
+        float translationX = getTranslationX();
+        super.setTranslationX(f);
+        nsa nsaVar = this.Q;
+        gra[] graVarArr = nsaVar.n0;
+        if (graVarArr[0] == this) {
+            float f2 = translationX - f;
+            j45 j45Var = nsaVar.m2;
+            if (j45Var != null) {
+                float f3 = nsaVar.n2 + f2;
+                nsaVar.n2 = f3;
+                int i2 = (int) f3;
+                if (i2 != 0) {
+                    nsaVar.n2 = f3 - i2;
+                    j45Var.h(i2, 0);
+                }
             }
-            this.e = hoaVar;
-            if (hoaVar != null) {
-                hoaVar.setItemAnimator(ypaVar.d);
-            }
-            return xz5.m(15, 0);
         }
-        return xz5.m(0, 0);
-    }
-
-    @Override
-    public final boolean l() {
-        era eraVar = this.f;
-        if (!eraVar.F1) {
-            doa doaVar = eraVar.c0;
-            if (doaVar == null || !doaVar.f) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2) {
-        bra braVar;
-        feb febVar;
-        ArrayList arrayList;
-        df9 adapter = recyclerView.getAdapter();
-        if (adapter instanceof bra) {
-            braVar = (bra) adapter;
-        } else {
-            braVar = null;
-        }
-        if (braVar == null || !braVar.M(zf9Var.b()) || !braVar.M(zf9Var2.b())) {
-            return false;
-        }
-        int b = zf9Var.b();
-        int b2 = zf9Var2.b();
-        ArrayList arrayList2 = braVar.E;
-        if (!braVar.h && (febVar = braVar.s) != null && b >= 0 && b < febVar.i.size() && b2 >= 0 && b2 < braVar.s.i.size()) {
-            if (!(braVar.s instanceof zdb) && braVar.n <= 0) {
-                arrayList = new ArrayList(braVar.s.g);
+        if (nsaVar.j1 && (graVar = graVarArr[0]) == this) {
+            float abs = Math.abs(graVar.getTranslationX()) / graVarArr[0].getMeasuredWidth();
+            nsaVar.k1(abs, graVarArr[1].F);
+            if (nsaVar.s()) {
+                byte b = nsaVar.A0;
+                if (b == 2) {
+                    nsaVar.r0 = 1.0f - abs;
+                } else if (b == 1) {
+                    nsaVar.r0 = abs;
+                }
+                nsaVar.P1(abs);
+                float W = nsaVar.W(abs);
+                nsaVar.s0 = W;
+                ImageView imageView = nsaVar.u0;
+                if (W != 0.0f && nsaVar.s() && !nsaVar.n0()) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                imageView.setVisibility(i);
             } else {
-                arrayList = new ArrayList();
-                for (int i = 0; i < braVar.s.i.size(); i++) {
-                    arrayList.add(Integer.valueOf(((ca7) braVar.s.i.get(i)).f1()));
-                }
+                nsaVar.r0 = 0.0f;
             }
-            if (!braVar.F) {
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-                braVar.F = true;
-            }
-            ca7 ca7Var = (ca7) braVar.s.i.get(b);
-            ca7 ca7Var2 = (ca7) braVar.s.i.get(b2);
-            arrayList.remove(Integer.valueOf(ca7Var.f1()));
-            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(ca7Var.f1()));
-            braVar.s.C(arrayList, false);
-            braVar.j(b, b2);
+            nsaVar.L1(false);
         }
-        return true;
-    }
-
-    @Override
-    public final void q(zf9 zf9Var, int i) {
-        feb febVar;
-        ArrayList arrayList;
-        boolean z;
-        hoa hoaVar = this.e;
-        if (hoaVar != null && zf9Var != null) {
-            hoaVar.i1(false);
+        nsaVar.D();
+        qm3 qm3Var = nsaVar.S0;
+        if (qm3Var != null) {
+            qm3Var.setTranslationY(nsaVar.Q1);
         }
-        hoa hoaVar2 = this.e;
-        if (i == 0) {
-            if (hoaVar2 != null && (hoaVar2.getAdapter() instanceof bra)) {
-                bra braVar = (bra) this.e.getAdapter();
-                ArrayList arrayList2 = braVar.E;
-                if (!braVar.h && (febVar = braVar.s) != null && braVar.F) {
-                    if (braVar.y) {
-                        braVar.F = false;
-                    } else {
-                        if (!(febVar instanceof zdb) && braVar.n <= 0) {
-                            arrayList = febVar.g;
-                        } else {
-                            arrayList = new ArrayList();
-                            for (int i2 = 0; i2 < braVar.s.i.size(); i2++) {
-                                arrayList.add(Integer.valueOf(((ca7) braVar.s.i.get(i2)).f1()));
-                            }
-                        }
-                        if (arrayList2.size() != arrayList.size()) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (!z) {
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= arrayList2.size()) {
-                                    break;
-                                } else if (arrayList2.get(i3) != arrayList.get(i3)) {
-                                    z = true;
-                                    break;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        if (z) {
-                            braVar.s.C(arrayList, true);
-                        }
-                        braVar.F = false;
-                    }
-                }
-            }
-            hoa hoaVar3 = this.e;
-            if (hoaVar3 != null) {
-                hoaVar3.setItemAnimator(null);
-                return;
-            }
-            return;
-        }
-        if (hoaVar2 != null) {
-            hoaVar2.N0(false);
-        }
-        if (zf9Var != null) {
-            zf9Var.a.setPressed(true);
-        }
-    }
-
-    @Override
-    public final void r(zf9 zf9Var) {
     }
 }

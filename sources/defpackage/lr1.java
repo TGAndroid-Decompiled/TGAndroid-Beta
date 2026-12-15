@@ -1,28 +1,64 @@
 package defpackage;
+public final class lr1 extends u11 {
+    public final byte d;
+    public final int e;
+    public final yd2 f;
+    public final gw1 g;
 
-import org.telegram.ui.ActionBar.e;
-public final class lr1 implements nu7 {
-    public final int a;
-    public final ou6 b;
-    public final hw1 c;
-    public final hw1 d;
-
-    public lr1(hw1 hw1Var, int i, ou6 ou6Var, hw1 hw1Var2) {
-        this.d = hw1Var;
-        this.a = i;
-        this.b = ou6Var;
-        this.c = hw1Var2;
+    public lr1(gw1 gw1Var, int i, yd2 yd2Var, byte b) {
+        this.d = b;
+        this.g = gw1Var;
+        this.e = i;
+        this.f = yd2Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = ru7.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            am.g3(new kr1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            ru7.f(i3).n(this, i4);
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    bm.g3(new be(this, this.e, (byte) 17), 240L);
+                    return;
+                }
+                return;
+            case 1:
+                if (!z) {
+                    bm.g3(new be(this, this.e, (byte) 19), 240L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    bm.g3(new be(this, this.e, (byte) 20), 240L);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void d() {
+        byte b = this.d;
+        yd2 yd2Var = this.f;
+        int i = this.e;
+        gw1 gw1Var = this.g;
+        switch (b) {
+            case 0:
+                gw1Var.xc = i;
+                gw1Var.yc = 6;
+                yd2Var.invalidate();
+                return;
+            case 1:
+                gw1Var.xc = i;
+                gw1Var.yc = 5;
+                gw1Var.Ac = null;
+                yd2Var.invalidate();
+                return;
+            default:
+                gw1Var.xc = i;
+                gw1Var.yc = 7;
+                yd2Var.invalidate();
+                return;
         }
     }
 }

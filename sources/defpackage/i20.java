@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class i20 implements xkc {
+public final class i20 implements qmc {
     public final byte a;
     public final p30 b;
 
@@ -21,8 +21,8 @@ public final class i20 implements xkc {
         p30 p30Var = this.b;
         switch (b) {
             case 0:
-                ca7 ca7Var = (ca7) obj;
-                if (ca7Var != null && p30Var.l2 != null && (F0 = ca7Var.F0()) != null) {
+                xa7 xa7Var = (xa7) obj;
+                if (xa7Var != null && p30Var.l2 != null && (F0 = xa7Var.F0()) != null) {
                     if (F0.id != 0) {
                         TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
                         TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
@@ -30,10 +30,10 @@ public final class i20 implements xkc {
                         tL_inputDocument.id = F0.id;
                         tL_inputDocument.access_hash = F0.access_hash;
                         tL_inputDocument.file_reference = F0.file_reference;
-                        gi7 gi7Var = p30Var.l2;
-                        if (gi7Var != null) {
-                            gi7Var.c.add(0, gi7Var.d(F0));
-                            gi7Var.e();
+                        dj7 dj7Var = p30Var.l2;
+                        if (dj7Var != null) {
+                            dj7Var.c.add(0, dj7Var.d(F0));
+                            dj7Var.e();
                         }
                         p30Var.m2.clear();
                         p30Var.m2.addAll(p30Var.l2.c);
@@ -41,11 +41,11 @@ public final class i20 implements xkc {
                         ConnectionsManager.getInstance(p30Var.a).sendRequest(tL_account_saveMusic, null);
                         return;
                     }
-                    ce ceVar = new ce(3, null, p30Var.getContext());
-                    ceVar.r(180L);
-                    File file = new File(ca7Var.k.attachPath);
+                    de deVar = new de(3, null, p30Var.getContext());
+                    deVar.r(180L);
+                    File file = new File(xa7Var.k.attachPath);
                     if (file.exists()) {
-                        gf4.H(p30Var.a).h0(new qd(p30Var, ceVar, F0, (byte) 5), file.getAbsolutePath());
+                        uf4.H(p30Var.a).h0(new rd(p30Var, deVar, F0, (byte) 5), file.getAbsolutePath());
                         return;
                     }
                     return;
@@ -53,8 +53,8 @@ public final class i20 implements xkc {
                 return;
             default:
                 Uri uri = (Uri) obj;
-                ewb ewbVar = p30Var.H0;
-                new m41((FrameLayout) p30Var.b, ewbVar).o(l41.G, ewbVar).j();
+                rxb rxbVar = p30Var.H0;
+                new m41((FrameLayout) p30Var.b, rxbVar).o(l41.G, rxbVar).j();
                 return;
         }
     }

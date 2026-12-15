@@ -1,352 +1,131 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class ap2 {
-    public int a;
-    public final int b;
-    public final boolean c;
-    public Object d;
-    public final Cloneable e;
-    public Serializable f;
-    public Object g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class ap2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final fp2 n;
 
-    public ap2(xre xreVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
-        uq3 uq3Var;
-        int i;
-        int i2;
-        int i3;
-        this.d = arrayList;
-        this.e = iArr;
-        this.f = iArr2;
-        Arrays.fill(iArr, 0);
-        Arrays.fill(iArr2, 0);
-        this.g = xreVar;
-        int d = xreVar.d();
-        this.a = d;
-        int c = xreVar.c();
-        this.b = c;
-        this.c = z;
-        if (arrayList.isEmpty()) {
-            uq3Var = null;
-        } else {
-            uq3Var = (uq3) arrayList.get(0);
-        }
-        if (uq3Var == null || uq3Var.a != 0 || uq3Var.b != 0) {
-            ?? obj = new Object();
-            obj.a = 0;
-            obj.b = 0;
-            obj.d = false;
-            obj.c = 0;
-            obj.e = false;
-            arrayList.add(0, obj);
-        }
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            uq3 uq3Var2 = (uq3) arrayList.get(size);
-            int i4 = uq3Var2.a;
-            int i5 = uq3Var2.c;
-            int i6 = i4 + i5;
-            int i7 = uq3Var2.b + i5;
-            if (this.c) {
-                while (d > i6) {
-                    if (iArr[d - 1] == 0) {
-                        d(d, c, size, false);
-                    }
-                    d--;
-                }
-                while (c > i7) {
-                    if (iArr2[c - 1] == 0) {
-                        d(d, c, size, true);
-                    }
-                    c--;
-                }
-            }
-            int i8 = 0;
-            while (true) {
-                int i9 = uq3Var2.c;
-                i = uq3Var2.a;
-                i2 = uq3Var2.b;
-                if (i8 < i9) {
-                    int i10 = i + i8;
-                    int i11 = i2 + i8;
-                    if (((xre) this.g).a(i10, i11)) {
-                        i3 = 1;
-                    } else {
-                        i3 = 2;
-                    }
-                    iArr[i10] = (i11 << 5) | i3;
-                    iArr2[i11] = (i10 << 5) | i3;
-                    i8++;
-                }
-            }
-            size--;
-            d = i;
-            c = i2;
-        }
+    public ap2(fp2 fp2Var, Context context) {
+        super(context);
+        this.n = fp2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+        this.f = context.getDrawable(2131231606);
     }
 
-    public static sq3 e(int i, ArrayList arrayList, boolean z) {
-        int i2;
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            sq3 sq3Var = (sq3) arrayList.get(size);
-            if (sq3Var.a == i && sq3Var.c == z) {
-                arrayList.remove(size);
-                while (size < arrayList.size()) {
-                    sq3 sq3Var2 = (sq3) arrayList.get(size);
-                    int i3 = sq3Var2.b;
-                    if (z) {
-                        i2 = 1;
-                    } else {
-                        i2 = -1;
-                    }
-                    sq3Var2.b = i3 + i2;
-                    size++;
-                }
-                return sq3Var;
-            }
-            size--;
-        }
-        return null;
-    }
-
-    public final bp2 a() {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (((zga) this.d) == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.a == -1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z != z2) {
-            z3 = true;
-        }
-        g5f.o("Exactly one of sessionCommand and playerCommand should be set", z3);
-        if (((xt5) this.f) == null) {
-            int i2 = this.a;
-            if (i2 != 1) {
-                if (i2 != 11 && i2 != 7) {
-                    i = 6;
-                    if (i2 != 6) {
-                        if (i2 == 12 || i2 == 9 || i2 == 8) {
-                            i = 3;
-                        }
-                    }
-                }
-                i = 2;
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        float f3 = 1.0f;
+        if (f2 > 0.22f) {
+            if (f2 >= 0.78f) {
+                f = (f2 - 0.78f) / 0.22000003f;
             } else {
-                i = 1;
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                fp2 fp2Var = this.n;
+                fp2Var.l1 = HSVToColor;
+                fp2Var.z0(HSVToColor, 0);
+                invalidate();
             }
-            this.f = new xt5(new int[]{i}, 1);
-        }
-        return new bp2((zga) this.d, this.a, this.b, (Bundle) this.e, this.c, (xt5) this.f, this.g);
-    }
-
-    public final void b(nd6 nd6Var) {
-        li0 li0Var;
-        int i;
-        int[] iArr = (int[]) this.e;
-        ArrayList arrayList = (ArrayList) this.d;
-        xre xreVar = (xre) this.g;
-        if (nd6Var instanceof li0) {
-            li0Var = (li0) nd6Var;
         } else {
-            li0Var = new li0(nd6Var);
+            f = 1.0f - (f2 / 0.22f);
         }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = this.a;
-        int size = arrayList.size() - 1;
-        int i3 = this.b;
-        while (size >= 0) {
-            uq3 uq3Var = (uq3) arrayList.get(size);
-            int i4 = uq3Var.c;
-            int i5 = uq3Var.a + i4;
-            int i6 = uq3Var.b + i4;
-            boolean z = this.c;
-            int[] iArr2 = iArr;
-            if (i5 < i2) {
-                int i7 = i2 - i5;
-                if (!z) {
-                    li0Var.e0(i5, i7);
-                } else {
-                    int i8 = i7 - 1;
-                    while (i8 >= 0) {
-                        int i9 = i5 + i8;
-                        int i10 = iArr2[i9];
-                        ArrayList arrayList3 = arrayList;
-                        int i11 = i10 & 31;
-                        xre xreVar2 = xreVar;
-                        if (i11 != 0) {
-                            if (i11 != 4 && i11 != 8) {
-                                if (i11 == 16) {
-                                    arrayList2.add(new sq3(i9, i9, true));
-                                    i = i8;
-                                } else {
-                                    odc.h(gp9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
-                                    return;
-                                }
-                            } else {
-                                int i12 = i10 >> 5;
-                                i = i8;
-                                sq3 e = e(i12, arrayList2, false);
-                                li0Var.p(i9, e.b - 1);
-                                if (i11 == 4) {
-                                    xreVar2.getClass();
-                                    li0Var.J0(e.b - 1, 1);
-                                }
-                            }
-                        } else {
-                            i = i8;
-                            boolean z2 = true;
-                            li0Var.e0(i9, 1);
-                            int size2 = arrayList2.size();
-                            int i13 = 0;
-                            while (i13 < size2) {
-                                Object obj = arrayList2.get(i13);
-                                i13++;
-                                sq3 sq3Var = (sq3) obj;
-                                sq3Var.b--;
-                                z2 = true;
-                            }
-                        }
-                        i8 = i - 1;
-                        arrayList = arrayList3;
-                        xreVar = xreVar2;
-                    }
-                }
-            }
-            ArrayList arrayList4 = arrayList;
-            xre xreVar3 = xreVar;
-            if (i6 < i3) {
-                int i14 = i3 - i6;
-                if (!z) {
-                    li0Var.I(i5, i14);
-                } else {
-                    for (int i15 = i14 - 1; i15 >= 0; i15--) {
-                        int i16 = i6 + i15;
-                        int i17 = ((int[]) this.f)[i16];
-                        int i18 = i17 & 31;
-                        if (i18 != 0) {
-                            if (i18 != 4 && i18 != 8) {
-                                if (i18 == 16) {
-                                    arrayList2.add(new sq3(i16, i5, false));
-                                } else {
-                                    odc.h(gp9.m(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
-                                    return;
-                                }
-                            } else {
-                                li0Var.p(e(i17 >> 5, arrayList2, true).b, i5);
-                                if (i18 == 4) {
-                                    xreVar3.getClass();
-                                    li0Var.J0(i5, 1);
-                                }
-                            }
-                        } else {
-                            boolean z3 = true;
-                            li0Var.I(i5, 1);
-                            int size3 = arrayList2.size();
-                            int i19 = 0;
-                            while (i19 < size3) {
-                                Object obj2 = arrayList2.get(i19);
-                                i19++;
-                                ((sq3) obj2).b++;
-                                z3 = true;
-                            }
-                        }
-                    }
-                }
-            }
-            while (true) {
-                i4--;
-                i2 = uq3Var.a;
-                if (i4 >= 0) {
-                    int i20 = i2 + i4;
-                    if ((iArr2[i20] & 31) == 2) {
-                        xreVar3.getClass();
-                        li0Var.J0(i20, 1);
-                    }
-                }
-            }
-            i3 = uq3Var.b;
-            size--;
-            iArr = iArr2;
-            arrayList = arrayList4;
-            xreVar = xreVar3;
+        fArr[1] = bm.U1(1.0f, 0.0f, f);
+        float f4 = this.d;
+        if (f4 > 0.22f) {
+            f3 = bm.U1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
         }
-        li0Var.a();
+        fArr[2] = f3;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        fp2 fp2Var2 = this.n;
+        fp2Var2.l1 = HSVToColor2;
+        fp2Var2.z0(HSVToColor2, 0);
+        invalidate();
     }
 
-    public final void c(df9 df9Var) {
-        b(new xhd(df9Var));
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = bm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
+        float M = bm.M(13.0f);
+        Paint paint = this.c;
+        float M2 = bm.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = c4f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = c4f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = bm.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        float f3 = rect.bottom;
+        drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        o38.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), hp2.o(this.n.l1, 255), canvas);
     }
 
-    public final void d(int i, int i2, int i3, boolean z) {
-        int i4;
-        int i5;
-        int[] iArr = (int[]) this.e;
-        int[] iArr2 = (int[]) this.f;
-        xre xreVar = (xre) this.g;
-        if (z) {
-            i2--;
-            i5 = i;
-            i4 = i2;
-        } else {
-            i4 = i - 1;
-            i5 = i4;
-        }
-        while (i3 >= 0) {
-            uq3 uq3Var = (uq3) ((ArrayList) this.d).get(i3);
-            int i6 = uq3Var.a;
-            int i7 = uq3Var.c;
-            int i8 = i6 + i7;
-            int i9 = uq3Var.b + i7;
-            int i10 = 4;
-            if (z) {
-                for (int i11 = i5 - 1; i11 >= i8; i11--) {
-                    if (xreVar.b(i11, i4)) {
-                        if (xreVar.a(i11, i4)) {
-                            i10 = 8;
-                        }
-                        iArr2[i4] = (i11 << 5) | 16;
-                        iArr[i11] = (i4 << 5) | i10;
-                        return;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
                     }
+                } else {
+                    a(motionEvent);
                 }
-                continue;
             } else {
-                for (int i12 = i2 - 1; i12 >= i9; i12--) {
-                    if (xreVar.b(i4, i12)) {
-                        if (xreVar.a(i4, i12)) {
-                            i10 = 8;
-                        }
-                        int i13 = i - 1;
-                        iArr[i13] = (i12 << 5) | 16;
-                        iArr2[i12] = (i13 << 5) | i10;
-                        return;
-                    }
-                }
-                continue;
+                getParent().requestDisallowInterceptTouchEvent(false);
+                a(motionEvent);
             }
-            i5 = uq3Var.a;
-            i2 = uq3Var.b;
-            i3--;
+        } else {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
         }
-    }
-
-    public ap2() {
-        this.b = 0;
-        this.e = Bundle.EMPTY;
-        this.a = -1;
-        this.c = true;
+        return true;
     }
 }

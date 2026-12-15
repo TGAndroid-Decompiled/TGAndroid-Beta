@@ -1,15 +1,34 @@
 package defpackage;
-public class xr2 {
-    public static final long b = ay.a.objectFieldOffset(xr2.class.getDeclaredField("_handled$volatile"));
-    private volatile int _handled$volatile;
-    public final Throwable a;
 
-    public xr2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
+import java.io.Serializable;
+public final class xr2 extends n28 implements Serializable {
+    public final v23 a;
+
+    public xr2(v23 v23Var) {
+        this.a = v23Var;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof xr2) && this.a == ((xr2) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
+        return this.a.toString();
     }
 }

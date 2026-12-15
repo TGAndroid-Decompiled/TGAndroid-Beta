@@ -1,46 +1,17 @@
 package defpackage;
+public final class wie implements cz7 {
+    public static final wie a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wie extends c4 {
-    public static final Parcelable.Creator<wie> CREATOR = new fce((byte) 5);
-    public final int a;
-    public final String b;
-    public final byte[] c;
-    public final String d;
-
-    public wie(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = bArr;
-        this.d = str2;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        String obj = valueOf.toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return j10.k(sb, obj, "]");
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.l(parcel, 3, this.b);
-        i7f.c(parcel, 4, this.c);
-        i7f.l(parcel, 5, this.d);
-        i7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

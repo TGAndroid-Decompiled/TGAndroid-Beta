@@ -1,24 +1,38 @@
 package defpackage;
-public enum w3f implements oxd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
-
-    w3f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+public abstract class w3f {
+    public static int a(cl0 cl0Var, boolean z) {
+        byte b;
+        int i = cl0Var.b;
+        int i2 = cl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
+        }
+        byte[][] bArr = (byte[][]) cl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
+        }
+        return i3;
     }
 }

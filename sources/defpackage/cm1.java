@@ -1,6 +1,151 @@
 package defpackage;
-public interface cm1 {
-    void a(float f, float f2, boolean z);
 
-    void invalidate();
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+public class cm1 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public final Drawable h;
+    public final int n;
+    public final rxb r;
+
+    public cm1(Context context, rxb rxbVar) {
+        super(context);
+        this.e = true;
+        new SimpleDateFormat("d MMM yyyy");
+        this.r = rxbVar;
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(14.0f);
+        textPaint.setTypeface(bm.o());
+        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
+        this.n = measureText;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zu2.r(textView, 1, 15.0f);
+        addView(textView, x2f.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 15.0f);
+        textView2.setTypeface(Typeface.DEFAULT_BOLD);
+        textView2.setGravity(8388627);
+        addView(textView2, x2f.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.b = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTypeface(bm.o());
+        textView3.setGravity(8388629);
+        addView(textView3, x2f.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView4 = new TextView(context);
+        this.c = textView4;
+        textView4.setTextSize(1, 13.0f);
+        textView4.setTypeface(bm.o());
+        textView4.setGravity(8388629);
+        addView(textView4, x2f.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView4.setVisibility(8);
+        textView2.setVisibility(8);
+        textView2.setText(fi6.M0(2131742244, null));
+        Drawable drawable = getContext().getDrawable(2131232450);
+        this.h = drawable;
+        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView2.setCompoundDrawablePadding(bm.M(4.0f));
+        textView2.setPadding(bm.M(8.0f), bm.M(4.0f), bm.M(8.0f), bm.M(4.0f));
+        textView2.setBackground(vxb.G0(bm.M(3.0f), vxb.u0(vxb.Ai, rxbVar)));
+        textView4.addOnLayoutChangeListener(new bm1(this, (byte) 0));
+        a();
+    }
+
+    public final void a() {
+        int i = vxb.d5;
+        TextView textView = this.a;
+        rxb rxbVar = this.r;
+        xyb.X(textView, i, rxbVar);
+        xyb.X(this.b, i, rxbVar);
+        xyb.X(this.c, i, rxbVar);
+        int i2 = vxb.Oj;
+        xyb.X(this.d, i2, rxbVar);
+        xyb.x(this, this.h, i2, rxbVar, PorterDuff.Mode.SRC_IN);
+    }
+
+    public final void b(long j, long j2) {
+        String format;
+        boolean z = this.e;
+        TextView textView = this.b;
+        if (!z) {
+            textView.setVisibility(8);
+            this.c.setVisibility(8);
+            return;
+        }
+        if (this.f) {
+            j2 += 604800000;
+        }
+        if (j2 - j >= 86400000) {
+            format = fi6.D0().B0().format(new Date(j)) + " — " + fi6.D0().B0().format(new Date(j2));
+        } else {
+            format = fi6.D0().B0().format(new Date(j));
+        }
+        textView.setText(format);
+        textView.setVisibility(0);
+    }
+
+    public final void c(boolean z) {
+        this.e = z;
+        TextView textView = this.a;
+        if (!z) {
+            this.c.setVisibility(8);
+            this.b.setVisibility(8);
+            textView.setLayoutParams(x2f.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+            textView.requestLayout();
+            return;
+        }
+        textView.setLayoutParams(x2f.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+    }
+
+    public final void d(long j, boolean z) {
+        b(j, j);
+        TextView textView = this.d;
+        textView.setVisibility(0);
+        TextView textView2 = this.a;
+        if (z) {
+            textView.setAlpha(0.0f);
+            textView.setScaleX(0.3f);
+            textView.setScaleY(0.3f);
+            textView.setPivotX(0.0f);
+            textView.setPivotY(bm.M(40.0f));
+            textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
+            textView2.setAlpha(1.0f);
+            textView2.setTranslationX(0.0f);
+            textView2.setTranslationY(0.0f);
+            textView2.setScaleX(1.0f);
+            textView2.setScaleY(1.0f);
+            textView2.setPivotX(0.0f);
+            textView2.setPivotY(0.0f);
+            textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
+            return;
+        }
+        textView.setAlpha(1.0f);
+        textView.setTranslationX(0.0f);
+        textView.setTranslationY(0.0f);
+        textView.setScaleX(1.0f);
+        textView.setScaleY(1.0f);
+        textView2.setAlpha(0.0f);
+    }
+
+    public void setTitle(String str) {
+        this.a.setText(str);
+    }
+
+    public void setUseWeekInterval(boolean z) {
+        this.f = z;
+    }
 }

@@ -1,97 +1,86 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class e69 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final g69 b;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class e69 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public final Paint c;
+    public final RectF d;
+    public int e;
+    public long f;
+    public float g;
+    public boolean h;
+    public boolean i;
 
-    public e69(g69 g69Var, byte b) {
-        this.a = b;
-        this.b = g69Var;
+    public e69(Context context) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RectF();
+        this.e = 0;
+        this.a = o40.e(context, 2131232533);
+        this.b = o40.e(context, 2131232532);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.f = SystemClock.elapsedRealtime();
+    }
+
+    public final void a(Drawable drawable) {
+        Rect bounds = getBounds();
+        drawable.setBounds(ds1.A(2, bounds.centerX(), drawable), ds1.z(2, bounds.centerY(), drawable), ds1.x(2, bounds.centerX(), drawable), ds1.m(2, bounds.centerY(), drawable));
+    }
+
+    public final void b(boolean z, boolean z2, boolean z3) {
+        float f;
+        this.i = z;
+        this.h = z2;
+        this.f = SystemClock.elapsedRealtime();
+        if (!z3) {
+            if (this.h) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.g = f;
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        g69 g69Var = this.b;
-        switch (b) {
-            case 0:
-                g69Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xh3 xh3Var = g69Var.H;
-                if (xh3Var != null) {
-                    xh3Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                g69Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xh3 xh3Var2 = g69Var.H;
-                if (xh3Var2 != null) {
-                    xh3Var2.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                g69Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xh3 xh3Var3 = g69Var.H;
-                if (xh3Var3 != null) {
-                    xh3Var3.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                g69Var.getClass();
-                g69Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                xh3 xh3Var4 = g69Var.H;
-                if (xh3Var4 != null) {
-                    xh3Var4.invalidate();
-                    return;
-                }
-                return;
-            case 4:
-                g69Var.getClass();
-                g69Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g69Var.F = true;
-                xh3 xh3Var5 = g69Var.H;
-                if (xh3Var5 != null) {
-                    xh3Var5.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                g69Var.getClass();
-                g69Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g69Var.F = false;
-                xh3 xh3Var6 = g69Var.H;
-                if (xh3Var6 != null) {
-                    xh3Var6.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                g69Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xh3 xh3Var7 = g69Var.H;
-                if (xh3Var7 != null) {
-                    xh3Var7.invalidate();
-                }
-                bn0 bn0Var = g69Var.I;
-                if (bn0Var != null) {
-                    bn0Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                g69Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xh3 xh3Var8 = g69Var.H;
-                if (xh3Var8 != null) {
-                    xh3Var8.invalidate();
-                }
-                bn0 bn0Var2 = g69Var.I;
-                if (bn0Var2 != null) {
-                    bn0Var2.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e69.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public interface al1 extends il7 {
+public class al1 {
+    public String toString() {
+        return "Failed";
+    }
 }

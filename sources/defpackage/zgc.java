@@ -1,139 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_update;
-public final class zgc {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final vgc f = new vgc(this, (byte) 0);
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class zgc implements Runnable {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    public zgc(int i) {
-        this.a = i;
-        if (!this.c && !this.d) {
-            this.d = true;
-            zk7.a0(i).a.b(new vgc(this, (byte) 2));
-        }
+    public zgc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        ru7.f(this.a).k(ru7.g3, new Object[0]);
-        e();
-    }
-
-    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            ygc ygcVar = (ygc) arrayList.get(i);
-            if (ygcVar != null && !ygcVar.a && ygcVar.b == tL_updateNewAuthorization.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (tL_updateNewAuthorization.unconfirmed) {
-            arrayList.add(new ygc(this, tL_updateNewAuthorization));
-        }
-        ru7.f(this.a).k(ru7.g3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ygc ygcVar = (ygc) arrayList.get(i);
-                if (ygcVar != null && ygcVar.a && ygcVar.c == tL_updateNewBotConnection.bot_id) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
-            } else {
-                arrayList.add(new ygc(this, tL_updateNewBotConnection));
-                ru7.f(this.a).k(ru7.g3, new Object[0]);
-                e();
-                d();
+    @Override
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                twoStepVerificationActivity.E0();
                 return;
-            }
-        }
-    }
-
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        if (this.d) {
-            this.e = true;
-            return;
-        }
-        this.g = true;
-        zk7.a0(this.a).a.b(new vgc(this, (byte) 1));
-    }
-
-    public final void e() {
-        vgc vgcVar = this.f;
-        am.r(vgcVar);
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            long j = Long.MAX_VALUE;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                j = Math.min(j, ((ygc) obj).a());
-            }
-            if (j == Long.MAX_VALUE) {
+            default:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.R >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    bm.H3(twoStepVerificationActivity.r);
+                    return;
+                }
                 return;
-            }
-            am.g3(vgcVar, Math.max(0L, j * 1000));
-        }
-    }
-
-    public final void f(boolean z, ArrayList arrayList, xkc xkcVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        xkc[] xkcVarArr = new xkc[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            xkcVarArr[i] = new t42(zArr, i, z, (ygc) arrayList2.get(i));
-        }
-        Utilities.B(new ig7(this, zArr, arrayList2, z, xkcVar, (byte) 24), xkcVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((ygc) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
-                }
-                if (hashSet.contains(Long.valueOf(((ygc) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (!hashSet.isEmpty()) {
-                d();
-                ru7.f(this.a).k(ru7.g3, new Object[0]);
-                e();
-            }
         }
     }
 }

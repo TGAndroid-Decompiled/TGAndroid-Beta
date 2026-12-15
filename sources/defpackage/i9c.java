@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class i9c extends Drawable {
-    public Paint a;
-    public RectF b;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class i9c extends rg9 {
+    public final byte a;
+    public final s9c b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(am.M(1.0f), (rectF.height() - am.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, am.M(14.0f), am.M(14.0f), this.a);
+    public i9c(s9c s9cVar, byte b) {
+        this.a = b;
+        this.b = s9cVar;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        qt3 qt3Var;
+        byte b = this.a;
+        s9c s9cVar = this.b;
+        switch (b) {
+            case 0:
+                s9cVar.A0();
+                return;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (qt3Var = s9cVar.i1) != null) {
+                    qt3Var.f(i, i2);
+                    s9cVar.z0();
+                    return;
+                }
+                return;
+        }
     }
 }

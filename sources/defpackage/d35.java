@@ -1,18 +1,21 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class d35 extends FrameLayout {
-    public View a;
-    public TextView b;
+public final class d35 extends om {
+    public final e35 N;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(80.0f), 1073741824));
+    public d35(e35 e35Var, View view, int i) {
+        super(i, view);
+        this.N = e35Var;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

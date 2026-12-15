@@ -1,21 +1,19 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qh9 extends c4 {
-    public static final Parcelable.Creator<qh9> CREATOR = new s27((byte) 17);
-    public final Bundle a;
-    public ot b;
+import java.io.Serializable;
+import java.util.regex.Pattern;
+public final class qh9 implements Serializable {
+    public final Pattern a;
 
-    public qh9(Bundle bundle) {
-        this.a = bundle;
+    public qh9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.b(parcel, 2, this.a);
-        i7f.s(parcel, r);
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

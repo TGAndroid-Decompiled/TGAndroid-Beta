@@ -1,5 +1,5 @@
 package defpackage;
-public final class e82 extends nk8 {
+public final class e82 extends ol8 {
     public boolean a;
     public final int b;
     public final v82 c;
@@ -12,13 +12,13 @@ public final class e82 extends nk8 {
     @Override
     public final void C() {
         if (this.a) {
-            this.c.r0(this.b);
+            this.c.s0(this.b);
         }
     }
 
     @Override
     public final void I() {
-        this.c.v0(this.b, null);
+        this.c.w0(this.b, null);
     }
 
     @Override

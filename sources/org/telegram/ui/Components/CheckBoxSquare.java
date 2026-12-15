@@ -21,38 +21,38 @@ public class CheckBoxSquare extends View {
     public int s;
     public int w;
     public int x;
-    public final ewb y;
+    public final rxb y;
 
-    public CheckBoxSquare(ewb ewbVar, Context context, boolean z) {
+    public CheckBoxSquare(rxb rxbVar, Context context, boolean z) {
         super(context);
         int i;
         int i2;
         int i3;
-        this.y = ewbVar;
-        if (jwb.o0 == null) {
-            jwb.Q(context);
+        this.y = rxbVar;
+        if (vxb.m0 == null) {
+            vxb.N(context);
         }
         boolean z2 = this.r;
         if (z2) {
-            i = jwb.y5;
+            i = vxb.s5;
         } else {
-            i = jwb.Y6;
+            i = vxb.S6;
         }
         this.s = i;
         if (z2) {
-            i2 = jwb.w5;
+            i2 = vxb.q5;
         } else {
-            i2 = jwb.W6;
+            i2 = vxb.Q6;
         }
         this.w = i2;
         if (z2) {
-            i3 = jwb.x5;
+            i3 = vxb.r5;
         } else {
-            i3 = jwb.X6;
+            i3 = vxb.R6;
         }
         this.x = i3;
         this.a = new RectF();
-        Bitmap createBitmap = Bitmap.createBitmap(am.M(18.0f), am.M(18.0f), Bitmap.Config.ARGB_4444);
+        Bitmap createBitmap = Bitmap.createBitmap(bm.M(18.0f), bm.M(18.0f), Bitmap.Config.ARGB_4444);
         this.b = createBitmap;
         this.c = new Canvas(createBitmap);
         this.r = z;
@@ -109,46 +109,46 @@ public class CheckBoxSquare extends View {
             return;
         }
         int i2 = this.s;
-        ewb ewbVar = this.y;
-        int w0 = jwb.w0(i2, ewbVar);
-        int w02 = jwb.w0(this.w, ewbVar);
+        rxb rxbVar = this.y;
+        int u0 = vxb.u0(i2, rxbVar);
+        int u02 = vxb.u0(this.w, rxbVar);
         float f3 = this.d;
         if (f3 <= 0.5f) {
             f2 = f3 / 0.5f;
-            jwb.o0.setColor(Color.rgb(Color.red(w0) + ((int) ((Color.red(w02) - Color.red(w0)) * f2)), Color.green(w0) + ((int) ((Color.green(w02) - Color.green(w0)) * f2)), Color.blue(w0) + ((int) ((Color.blue(w02) - Color.blue(w0)) * f2))));
+            vxb.m0.setColor(Color.rgb(Color.red(u0) + ((int) ((Color.red(u02) - Color.red(u0)) * f2)), Color.green(u0) + ((int) ((Color.green(u02) - Color.green(u0)) * f2)), Color.blue(u0) + ((int) ((Color.blue(u02) - Color.blue(u0)) * f2))));
             f = f2;
         } else {
-            jwb.o0.setColor(w02);
+            vxb.m0.setColor(u02);
             f = 2.0f - (f3 / 0.5f);
             f2 = 1.0f;
         }
         if (this.n) {
-            Paint paint = jwb.o0;
+            Paint paint = vxb.m0;
             if (this.r) {
-                i = jwb.z5;
+                i = vxb.t5;
             } else {
-                i = jwb.Z6;
+                i = vxb.T6;
             }
-            paint.setColor(jwb.w0(i, ewbVar));
+            paint.setColor(vxb.u0(i, rxbVar));
         }
-        float M = am.M(1.0f) * f;
+        float M = bm.M(1.0f) * f;
         RectF rectF = this.a;
-        rectF.set(M, M, am.M(18.0f) - M, am.M(18.0f) - M);
+        rectF.set(M, M, bm.M(18.0f) - M, bm.M(18.0f) - M);
         Bitmap bitmap = this.b;
         bitmap.eraseColor(0);
-        Paint paint2 = jwb.o0;
+        Paint paint2 = vxb.m0;
         Canvas canvas2 = this.c;
-        canvas2.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint2);
+        canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint2);
         if (f2 != 1.0f) {
-            float min = Math.min(am.M(7.0f), (am.M(7.0f) * f2) + M);
-            rectF.set(am.M(1.33f) + min, am.M(1.33f) + min, am.M(16.66f) - min, am.M(16.66f) - min);
-            canvas2.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), jwb.m0);
+            float min = Math.min(bm.M(7.0f), (bm.M(7.0f) * f2) + M);
+            rectF.set(bm.M(1.33f) + min, bm.M(1.33f) + min, bm.M(16.66f) - min, bm.M(16.66f) - min);
+            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), vxb.k0);
         }
         if (this.d > 0.5f) {
-            jwb.n0.setColor(jwb.w0(this.x, ewbVar));
+            vxb.l0.setColor(vxb.u0(this.x, rxbVar));
             float f4 = 1.0f - f;
-            canvas2.drawLine(am.M(7.0f), (int) am.O(13.0f), (int) (am.M(7.0f) - (am.M(3.0f) * f4)), (int) (am.O(13.0f) - (am.M(3.0f) * f4)), jwb.n0);
-            canvas2.drawLine((int) am.O(7.0f), (int) am.O(13.0f), (int) ((am.M(7.0f) * f4) + am.O(7.0f)), (int) (am.O(13.0f) - (am.M(7.0f) * f4)), jwb.n0);
+            canvas2.drawLine(bm.M(7.0f), (int) bm.O(13.0f), (int) (bm.M(7.0f) - (bm.M(3.0f) * f4)), (int) (bm.O(13.0f) - (bm.M(3.0f) * f4)), vxb.l0);
+            canvas2.drawLine((int) bm.O(7.0f), (int) bm.O(13.0f), (int) ((bm.M(7.0f) * f4) + bm.O(7.0f)), (int) (bm.O(13.0f) - (bm.M(7.0f) * f4)), vxb.l0);
         }
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
     }

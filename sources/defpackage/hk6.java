@@ -1,42 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class hk6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final nn6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hk6 extends c4 {
+    public static final Parcelable.Creator<hk6> CREATOR = new dkd((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
     public final boolean f;
 
-    public hk6(nn6 nn6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = nn6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public hk6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                return;
-            default:
-                this.b.v1(this.c, this.d, this.e, this.f, (h0a) obj);
-                return;
-        }
-    }
-
-    public hk6(nn6 nn6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = nn6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        c9f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

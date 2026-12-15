@@ -1,15 +1,14 @@
 package defpackage;
+public final class ama {
+    public double a;
+    public double b;
 
-import java.util.Comparator;
-public final class ama implements Comparator {
-    public final byte a;
-
-    public ama(byte b) {
-        this.a = b;
+    public ama(double d, double d2) {
+        this.a = d;
+        this.b = d2;
     }
 
-    @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ama.compare(java.lang.Object, java.lang.Object):int");
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
     }
 }

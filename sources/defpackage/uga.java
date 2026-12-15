@@ -1,24 +1,33 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class uga implements View.OnClickListener {
-    public final j02 a;
-    public final TLRPC.TL_authorization b;
-    public final xga c;
+import android.widget.FrameLayout;
+public final class uga extends FrameLayout {
+    public final xga a;
 
-    public uga(xga xgaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = xgaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public uga(xga xgaVar, Context context) {
+        super(context);
+        this.a = xgaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.encrypted_requests_disabled = !r3.h;
-        this.c.z0();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        xga xgaVar = this.a;
+        View contentView = xgaVar.getContentView();
+        contentView.getLocationInWindow(r3);
+        int[] iArr = {iArr[0] + xgaVar.F, iArr[1] + xgaVar.G};
+        int[] iArr2 = new int[2];
+        getLocationInWindow(iArr2);
+        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+            motionEvent.offsetLocation(iArr2[0] - iArr[0], (bm.m + iArr2[1]) - iArr[1]);
+            return contentView.dispatchTouchEvent(motionEvent);
+        }
+        if (!xgaVar.B && !xgaVar.E) {
+            xgaVar.E = true;
+            xgaVar.l(new jza[0]);
+        }
+        return true;
     }
 }

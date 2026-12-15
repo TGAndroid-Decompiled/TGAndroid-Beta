@@ -1,66 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cpa extends AnimatorListenerAdapter {
-    public final byte a;
-    public final era b;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class cpa implements vd, ul7 {
+    public final nsa a;
+    public final TL_stories.StoryItem b;
 
-    public cpa(era eraVar, byte b) {
-        this.a = b;
-        this.b = eraVar;
+    public cpa(nsa nsaVar, TL_stories.StoryItem storyItem) {
+        this.a = nsaVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        era eraVar = this.b;
-        switch (b) {
-            case 0:
-                eraVar.O0 = null;
-                return;
-            default:
-                t7 t7Var = eraVar.q0;
-                eraVar.i1 = null;
-                boolean z = eraVar.l1;
-                ypa[] ypaVarArr = eraVar.n0;
-                int i = 4;
-                if (z) {
-                    ypaVarArr[1].setVisibility(8);
-                    if (t7Var != null && !eraVar.r()) {
-                        if (eraVar.w0()) {
-                            i = 8;
-                        }
-                        eraVar.setSearchItemVisibility(i);
-                        eraVar.r0 = 0.0f;
-                    } else {
-                        eraVar.r0 = eraVar.X(0.0f);
-                        eraVar.P1(0.0f);
-                    }
-                    eraVar.L1(false);
-                    eraVar.A0 = (byte) 0;
-                } else {
-                    ypa ypaVar = ypaVarArr[0];
-                    ypaVarArr[0] = ypaVarArr[1];
-                    ypaVarArr[1] = ypaVar;
-                    ypaVar.setVisibility(8);
-                    if (t7Var != null && eraVar.A0 == 2) {
-                        if (eraVar.w0()) {
-                            i = 8;
-                        }
-                        eraVar.setSearchItemVisibility(i);
-                    }
-                    eraVar.A0 = (byte) 0;
-                    eraVar.k1(1.0f, ypaVarArr[0].F);
-                    eraVar.W0();
-                    eraVar.u1();
-                }
-                eraVar.j1 = false;
-                eraVar.B1 = false;
-                eraVar.A1 = false;
-                eraVar.setHeaderEnabled(true);
-                eraVar.L0.setEnabled(true);
-                return;
-        }
+    public final void a(String str) {
+        this.a.C0(this.b, str);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        nsa nsaVar = this.a;
+        e eVar = nsaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, nsaVar.m1);
+        m41.b0(eVar).Q(2131624053, 36, fi6.G(1, "StoriesDeleted", new Object[0])).j();
+        nsaVar.F(false);
     }
 }

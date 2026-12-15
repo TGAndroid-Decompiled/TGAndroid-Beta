@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class exe {
-    public static int a = 22336;
-    public static b95 b;
+public final class exe {
+    public static final exe b = new exe();
+    public final dud a = new dud(new Object());
 }

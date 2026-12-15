@@ -1,104 +1,124 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class l66 implements Runnable {
-    public final LaunchActivity a;
-    public final e b;
-    public final int c;
-    public final TLRPC.User d;
-    public final TLRPC.TL_messages_botApp e;
-    public final AtomicBoolean f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final TLObject c;
+    public final int d;
+    public final String e;
+    public final TLRPC.TL_error f;
+    public final x76 h;
 
-    public l66(LaunchActivity launchActivity, e eVar, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = launchActivity;
-        this.b = eVar;
-        this.c = i;
-        this.d = user;
-        this.e = tL_messages_botApp;
-        this.f = atomicBoolean;
-        this.h = str;
-        this.n = z;
-        this.r = z2;
-        this.s = z3;
-        this.w = z4;
+    public l66(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, x76 x76Var) {
+        this.b = launchActivity;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.f = tL_error;
+        this.h = x76Var;
     }
 
     @Override
     public final void run() {
-        TLRPC.TL_attachMenuBot tL_attachMenuBot;
-        String a0;
-        String str = LaunchActivity.D1;
-        e eVar = this.b;
-        if (eVar != null && LaunchActivity.F1) {
-            LaunchActivity launchActivity = this.a;
-            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
-                TLRPC.User user = this.d;
-                long j = user.id;
-                TLRPC.TL_messages_botApp tL_messages_botApp = this.e;
-                TLRPC.BotApp botApp = tL_messages_botApp.app;
-                boolean z = this.f.get();
-                int i = this.c;
-                String str2 = this.h;
-                boolean z2 = this.n;
-                boolean z3 = this.r;
-                e8d b = e8d.b(i, j, j, null, null, 3, 0, 0L, botApp, z, str2, user, 0, z2, z3);
-                if (launchActivity.O() == null || launchActivity.O().l(b) == null) {
-                    a8f.c(launchActivity.P, user.id);
-                    fy0 fy0Var = new fy0(launchActivity, eVar.getResourceProvider());
-                    xx0 xx0Var = fy0Var.E;
-                    if (xx0Var != null) {
-                        xx0Var.setWasOpenedByLinkIntent(this.s);
-                    }
-                    fy0Var.B(!z2);
-                    if (z3) {
-                        fy0Var.C(true, false, fy0Var.g0);
-                    }
-                    fy0Var.C0 = false;
-                    fy0Var.m0 = launchActivity;
-                    fy0Var.x(eVar, b);
-                    fy0Var.show();
-                    if (tL_messages_botApp.inactive || this.w) {
-                        TLRPC.User X1 = li7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J));
-                        ArrayList<TLRPC.TL_attachMenuBot> arrayList = rx6.d0(fy0Var.I).b.bots;
-                        int size = arrayList.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TLRPC.TL_attachMenuBot tL_attachMenuBot2 = arrayList.get(i2);
-                                i2++;
-                                tL_attachMenuBot = tL_attachMenuBot2;
-                                if (tL_attachMenuBot.bot_id == fy0Var.J) {
-                                    break;
-                                }
-                            } else {
-                                tL_attachMenuBot = null;
-                                break;
-                            }
+        m41 b0;
+        int i;
+        int i2;
+        String str;
+        byte b = this.a;
+        x76 x76Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str2 = this.e;
+        TLObject tLObject = this.c;
+        switch (b) {
+            case 0:
+                String str3 = LaunchActivity.D1;
+                if (tL_error != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = m41.b0(S);
+                            i = 2131624021;
+                            i2 = 2131743438;
+                        } else {
+                            b0 = m41.b0(S);
+                            i = 2131624012;
+                            i2 = 2131743439;
                         }
-                        if (tL_attachMenuBot != null) {
-                            if (tL_attachMenuBot.show_in_side_menu) {
-                                if (tL_attachMenuBot.show_in_attach_menu) {
-                                    a0 = jh6.a0(null, null, 2131753125, X1.first_name);
-                                } else {
-                                    a0 = jh6.a0(null, null, 2131753124, X1.first_name);
-                                }
+                        zu2.u(null, i2, b0, i, 36);
+                    } else {
+                        return;
+                    }
+                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    ij7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
+                    ij7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
+                    e S2 = LaunchActivity.S();
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        p4b p4bVar = new p4b(launchActivity, this.d, 0L, null, null);
+                        p4bVar.i2(str2, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (S2 != null) {
+                            if (S2.getLastStoryViewer() != null && S2.getLastStoryViewer().K0) {
+                                S2.getLastStoryViewer().t(p4bVar);
                             } else {
-                                a0 = jh6.a0(null, null, 2131753126, X1.first_name);
+                                S2.showDialog(p4bVar);
                             }
-                            am.g3(new d40(fy0Var, a0, (byte) 23), 200L);
+                        } else {
+                            p4bVar.show();
                         }
                     }
                 }
-            }
+                try {
+                    x76Var.run();
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                String str4 = LaunchActivity.D1;
+                boolean z = tLObject instanceof TLRPC.User;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) tLObject;
+                    ij7.s1(this.d).j4(user, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", user.id);
+                    launchActivity2.t0(new gw1(bundle));
+                } else {
+                    StringBuilder p = zs8.p("cant import contact token. token=", str2, " err=");
+                    if (tL_error == null) {
+                        str = null;
+                    } else {
+                        str = tL_error.text;
+                    }
+                    p.append(str);
+                    zf4.d(p.toString());
+                    c4c.x(null, 2131747780, m41.b0((e) o40.h(1, launchActivity2.e0)), null);
+                }
+                try {
+                    x76Var.run();
+                    return;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
         }
+    }
+
+    public l66(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, x76 x76Var) {
+        this.b = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.h = x76Var;
     }
 }

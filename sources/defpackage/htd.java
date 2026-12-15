@@ -1,54 +1,33 @@
 package defpackage;
+public final class htd extends zsd {
+    public final z69 a;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class htd extends sqd {
-    public final transient vkd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public htd(vkd vkdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = vkdVar;
-        this.n = objArr;
-        this.r = true;
+    public htd(z69 z69Var) {
+        this.a = z69Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof htd) {
+            return this.a.equals(((htd) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        fqd fqdVar = this.f;
-        if (fqdVar == null) {
-            fqdVar = new dtd(this);
-            this.f = fqdVar;
-        }
-        return fqdVar.h(objArr);
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override
-    public final Iterator iterator() {
-        fqd fqdVar = this.f;
-        if (fqdVar == null) {
-            fqdVar = new dtd(this);
-            this.f = fqdVar;
-        }
-        return fqdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final String toString() {
+        return go4.x("Optional.of(", this.a.toString(), ")");
     }
 }

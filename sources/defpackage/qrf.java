@@ -1,3 +1,17 @@
 package defpackage;
-public abstract class qrf {
+public final class qrf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof qrf)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -228219804;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
+    }
 }

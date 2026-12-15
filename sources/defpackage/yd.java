@@ -1,242 +1,261 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
-public final class yd implements ewb {
-    public final byte a;
-    public final Object b;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Color;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class yd extends ce {
+    public wd k;
+    public FrameLayout l;
+    public FrameLayout m;
+    public ValueAnimator n;
+    public final de o;
 
-    public yd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yd(de deVar) {
+        super(deVar);
+        this.o = deVar;
     }
 
     @Override
-    public final boolean b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return jwb.I.o();
-            case 3:
-                return ((sb8) obj).T;
-            case 4:
-                return ((vyb) obj).f.a.b();
+    public final void c() {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            this.n = null;
+            valueAnimator.cancel();
         }
     }
 
     @Override
-    public final void c(float f, float f2, int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            default:
-                jwb.q(f, f2, i, i2);
-                return;
-            case 4:
-                ayb aybVar = ((vyb) this.b).f.a;
-                if (aybVar != null) {
-                    aybVar.c(f, f2, i, i2);
-                    return;
+    public final ValueAnimator e() {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = this.k.b;
+        y0 y0Var = new y0(this, r1, (byte) 1);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+        ofFloat.addUpdateListener(new g0(y0Var, (byte) 5));
+        ofFloat.setDuration(220L).setInterpolator(f73.g);
+        this.n = ofFloat;
+        ValueAnimator[] valueAnimatorArr = {ofFloat};
+        return ofFloat;
+    }
+
+    @Override
+    public final View f() {
+        de deVar = this.o;
+        this.k = new FrameLayout(deVar.getContext());
+        FrameLayout frameLayout = new FrameLayout(deVar.getContext());
+        this.l = frameLayout;
+        this.k.addView(frameLayout, x2f.c(-1.0f, -1));
+        this.k.setOnClickListener(new View.OnClickListener(this) {
+            public final yd b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                yd ydVar = this.b;
+                switch (b) {
+                    case 0:
+                        de deVar2 = ydVar.o;
+                        if (deVar2.h1 && deVar2.i1 && deVar2.isShowing()) {
+                            deVar2.cancel();
+                            return;
+                        }
+                        return;
+                    default:
+                        de deVar3 = ydVar.o;
+                        new w8b(deVar3.getContext(), deVar3.P0).show();
+                        return;
+                }
+            }
+        });
+        if (deVar.X0 == null) {
+            rf0 rf0Var = new rf0(wkc.t0, deVar.P0, deVar.getContext());
+            deVar.X0 = rf0Var;
+            h9f.a(rf0Var);
+            deVar.X0.setOnClickListener(new View.OnClickListener(this) {
+                public final yd b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    byte b = r2;
+                    yd ydVar = this.b;
+                    switch (b) {
+                        case 0:
+                            de deVar2 = ydVar.o;
+                            if (deVar2.h1 && deVar2.i1 && deVar2.isShowing()) {
+                                deVar2.cancel();
+                                return;
+                            }
+                            return;
+                        default:
+                            de deVar3 = ydVar.o;
+                            new w8b(deVar3.getContext(), deVar3.P0).show();
+                            return;
+                    }
+                }
+            });
+        }
+        bm.E2(deVar.Y0);
+        bm.E2(deVar.X0);
+        FrameLayout frameLayout2 = new FrameLayout(deVar.getContext());
+        this.m = frameLayout2;
+        frameLayout2.setClipChildren(false);
+        this.m.addView(deVar.X0, x2f.c(-2.0f, -2));
+        this.l.addView(deVar.Y0, x2f.e(-2, -2, 17));
+        this.l.addView(this.m, x2f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        wd wdVar = this.k;
+        m0 m0Var = new m0(this, (byte) 8);
+        WeakHashMap weakHashMap = jrc.a;
+        brc.i(wdVar, m0Var);
+        deVar.W0 = this.l;
+        return this.k;
+    }
+
+    @Override
+    public final float h() {
+        wd wdVar = this.k;
+        if (wdVar == null) {
+            return 0.0f;
+        }
+        return (Color.alpha(wdVar.a) / 255.0f) * this.k.b;
+    }
+
+    @Override
+    public final View i() {
+        return this.l;
+    }
+
+    @Override
+    public final View j() {
+        return this.m;
+    }
+
+    @Override
+    public final void l(Window window, boolean z) {
+        eef fddVar;
+        boolean z2;
+        if (z) {
+            bm.T(window);
+            de deVar = this.o;
+            Activity X = bm.X(deVar.getContext());
+            if (X != null && X.getWindow() != null) {
+                Window window2 = X.getWindow();
+                hx8 hx8Var = new hx8(window2.getDecorView());
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 35) {
+                    fddVar = new hdd(window2, hx8Var);
+                } else if (i >= 30) {
+                    fddVar = new hdd(window2, hx8Var);
+                } else if (i >= 26) {
+                    fddVar = new fdd(window2, hx8Var);
                 } else {
-                    jwb.q(f, f2, i, i2);
-                    return;
+                    fddVar = new fdd(window2, hx8Var);
                 }
+                int systemUiVisibility = window2.getDecorView().getSystemUiVisibility();
+                boolean z3 = true;
+                if (!fddVar.c() && (systemUiVisibility & 8192) == 0) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                bm.q3(window, z2);
+                if (!fddVar.b() && !bm.P0(window2)) {
+                    z3 = false;
+                }
+                bm.l3(deVar, z3);
+            }
         }
     }
 
     @Override
-    public final ColorFilter d() {
-        byte b = this.a;
-        return jwb.v3;
+    public final boolean m() {
+        if (Build.VERSION.SDK_INT < 30 && this.o.R0) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final Paint e(String str) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return jwb.U0(str);
-            case 3:
-                return jwb.U0(str);
-            case 4:
-                return ((vyb) this.b).f.a.e(str);
+    public final void n(int i) {
+        de deVar = this.o;
+        ViewGroup.LayoutParams layoutParams = deVar.Y0.getLayoutParams();
+        if (layoutParams != null && layoutParams.width != i) {
+            layoutParams.width = i;
+            deVar.Y0.requestLayout();
         }
     }
 
     @Override
-    public final boolean f() {
-        byte b = this.a;
-        return uma.C0;
+    public final void o(View view) {
+        this.o.setContentView(view, new ViewGroup.LayoutParams(-1, -1));
     }
 
     @Override
-    public final int g(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((ce) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((hw1) obj).getThemedColor(i);
-            case 3:
-                return j(i);
-            case 4:
-                return ((vyb) obj).f.a.j(i);
-            default:
-                return ((rhc) obj).I(i);
+    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
+        float f;
+        de deVar = this.o;
+        float f2 = 0.0f;
+        if (deVar.N0) {
+            f = deVar.O0;
+        } else {
+            f = 0.0f;
+        }
+        wd wdVar = this.k;
+        wdVar.a = hp2.o(-16777216, (int) (255.0f * f));
+        wdVar.invalidate();
+        layoutParams.width = -1;
+        layoutParams.height = -1;
+        int i = layoutParams.flags & (-3);
+        layoutParams.flags = i;
+        if (!z) {
+            f2 = f;
+        }
+        layoutParams.dimAmount = f2;
+        layoutParams.flags = (-2147483392) | i;
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 30) {
+            layoutParams.flags = i | (-2147417856);
+        }
+        bm.m(layoutParams);
+        if (i2 >= 30) {
+            tta.e(layoutParams);
+        }
+        deVar.Y0.getLayoutParams().width = deVar.e();
+        if (z) {
+            this.i = true;
+            layoutParams.windowAnimations = 2131755178;
         }
     }
 
     @Override
-    public final Drawable getDrawable(String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            case 3:
-                sb8 sb8Var = (sb8) obj;
-                if (str.equals("drawableMsgIn")) {
-                    return sb8Var.x;
-                }
-                if (str.equals("drawableMsgInSelected")) {
-                    return sb8Var.y;
-                }
-                ewb ewbVar = sb8Var.s;
-                if (ewbVar != null) {
-                    return ewbVar.getDrawable(str);
-                }
-                return jwb.Q0(str);
-            case 4:
-                zyb zybVar = ((vyb) obj).f;
-                if (str.equals("drawableMsgOut")) {
-                    return zybVar.T;
-                }
-                if (str.equals("drawableMsgOutSelected")) {
-                    return zybVar.U;
-                }
-                if (str.equals("drawableMsgOutMedia")) {
-                    return zybVar.V;
-                }
-                if (str.equals("drawableMsgOutMediaSelected")) {
-                    return zybVar.W;
-                }
-                ayb aybVar = zybVar.a;
-                if (aybVar != null) {
-                    return aybVar.getDrawable(str);
-                }
-                return jwb.Q0(str);
-            default:
-                return null;
+    public final void q() {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    @Override
-    public final boolean h() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return false;
-            case 4:
-                return ((vyb) this.b).f.a.h();
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final ewb i() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int j(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((ce) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((hw1) obj).getThemedColor(i);
-            case 3:
-                sb8 sb8Var = (sb8) obj;
-                SparseIntArray sparseIntArray = sb8Var.w;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                ewb ewbVar = sb8Var.s;
-                if (ewbVar != null) {
-                    return ewbVar.j(i);
-                }
-                return jwb.x0(null, i, false);
-            case 4:
-                return ((vyb) obj).f.a.j(i);
-            default:
-                return ((rhc) obj).I(i);
-        }
-    }
-
-    @Override
-    public final void k(int i, int i2) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int l(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((ce) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((hw1) obj).getThemedColor(i);
-            case 3:
-                return j(i);
-            case 4:
-                return ((vyb) obj).f.a.l(i);
-            default:
-                return ((rhc) obj).I(i);
-        }
-    }
-
-    private final void a(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
-    }
-
-    private final void n(int i, int i2) {
-    }
-
-    private final void o(int i, int i2) {
-    }
-
-    private final void p(int i, int i2) {
-    }
-
-    private final void q(int i, int i2) {
+        float f = this.k.b;
+        y0 y0Var = new y0(this, r1, (byte) 1);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 1.0f);
+        ofFloat.addUpdateListener(new g0(y0Var, (byte) 5));
+        ofFloat.setDuration(220L).setInterpolator(f73.g);
+        this.n = ofFloat;
+        ValueAnimator[] valueAnimatorArr = {ofFloat};
+        ofFloat.start();
     }
 }

@@ -1,49 +1,46 @@
 package defpackage;
 
 import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class sl extends CharacterStyle {
-    public final byte a;
-    public final Object b;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class sl extends ClickableSpan {
+    public final int a;
+    public final int b;
+    public final rxb c;
+    public final Runnable d;
 
-    public sl(p99 p99Var) {
-        this.a = (byte) 1;
-        this.b = p99Var;
+    public sl(int i, int i2, rxb rxbVar, Runnable runnable) {
+        this.a = i;
+        this.b = i2;
+        this.c = rxbVar;
+        this.d = runnable;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        Runnable runnable = this.d;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                textPaint.setTypeface(am.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(jwb.w0(jwb.n6, (ewb) obj));
-                textPaint.setAlpha(alpha);
-                return;
-            case 1:
-                textPaint.setColor(jwb.v(jwb.r1(0.55f, textPaint.getColor()), jwb.r1(0.4f, ((p99) obj).J)));
-                return;
-            case 2:
-                textPaint.setColor(jwb.v(jwb.r1(0.55f, textPaint.getColor()), jwb.r1(0.4f, jwb.w0(jwb.Di, ((xt9) obj).a))));
-                return;
-            case 3:
-                textPaint.setColor(((kxc) obj).t0);
-                return;
-            default:
-                float[] fArr = ((tzc) obj).b0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = vo2.f(fArr[8], z0d.p(-9577217, 0, fArr), z0d.p(-9577217, 3, fArr));
-                }
-                textPaint.setColor(i);
-                return;
+        boolean z;
+        super.updateDrawState(textPaint);
+        int i = this.a;
+        if (i == 4) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public sl(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        textPaint.setUnderlineText(z);
+        int i2 = this.b;
+        if (i2 >= 0) {
+            textPaint.setColor(vxb.u0(i2, this.c));
+        }
+        if (i == 2) {
+            textPaint.setTypeface(bm.o());
+        }
     }
 }

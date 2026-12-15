@@ -1,46 +1,35 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
-public final class e13 {
-    public static final rje c = new Object();
-    public final h18 a;
-    public final AtomicReference b = new AtomicReference(null);
+import j$.util.function.BiConsumer$CC;
+import java.util.List;
+import java.util.function.BiConsumer;
+public final class e13 implements BiConsumer {
+    public final byte a;
+    public final wz0 b;
 
-    public e13(h18 h18Var) {
-        this.a = h18Var;
-        h18Var.a(new lv2(this, (byte) 3));
+    public e13(wz0 wz0Var, byte b) {
+        this.a = b;
+        this.b = wz0Var;
     }
 
-    public final rje a() {
-        e13 e13Var = (e13) this.b.get();
-        if (e13Var == null) {
-            return c;
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        wz0 wz0Var = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                ((i13) wz0Var).S1.addAll((List) obj2);
+                return;
+            default:
+                String str2 = (String) obj;
+                ((oba) wz0Var).b2.addAll((List) obj2);
+                return;
         }
-        return e13Var.a();
     }
 
-    public final boolean b() {
-        e13 e13Var = (e13) this.b.get();
-        if (e13Var != null && e13Var.b()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        e13 e13Var = (e13) this.b.get();
-        if (e13Var != null && e13Var.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(String str, long j, wb0 wb0Var) {
-        String i = j10.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
-        }
-        this.a.a(new yt0(str, j, wb0Var, (byte) 1));
+    public final BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

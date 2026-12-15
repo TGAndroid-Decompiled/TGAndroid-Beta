@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.graphics.drawable.StateListDrawable;
-public final class xvb extends StateListDrawable {
+import java.util.ArrayList;
+public interface xvb extends fwb {
+    void j(ArrayList arrayList);
 }

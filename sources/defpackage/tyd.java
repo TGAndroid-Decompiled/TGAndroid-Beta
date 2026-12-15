@@ -1,17 +1,11 @@
 package defpackage;
-public final class tyd implements fy7 {
-    public static final tyd a = new Object();
+public final class tyd {
+    public static final tyd b = new tyd(new syd("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final tyd c = new tyd(new syd("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    static {
-        gwb.y(gwb.o(zld.class, new rkd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public tyd(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

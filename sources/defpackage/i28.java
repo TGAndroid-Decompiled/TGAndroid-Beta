@@ -1,156 +1,115 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class i28 extends View {
-    public long E;
-    public float F;
-    public final int[] G;
-    public final float H;
-    public final h28 a;
-    public final RectF b;
-    private final Path c;
-    public final e8b d;
-    public final fn e;
-    public final fn f;
-    public final ho h;
-    public final Paint n;
-    public final Paint r;
-    public final Drawable s;
-    public final bmb w;
-    public int x;
-    public boolean y;
+import android.content.Intent;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.ArrayList;
+public abstract class i28 {
+    public static final vb4[] a = new vb4[0];
+    public static final vb4 b;
+    public static final vb4 c;
+    public static final fod d;
 
-    public i28(Context context, h28 h28Var, km0 km0Var) {
-        super(context);
-        this.b = new RectF();
-        this.c = new Path();
-        r63 r63Var = r63.h;
-        this.e = new fn(320L, this, r63Var);
-        this.f = new fn(320L, this, r63Var);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.G = new int[2];
-        this.H = 1.0f;
-        this.a = h28Var;
-        n7f.a(this);
-        this.s = context.getResources().getDrawable(2131232782).mutate();
-        bmb bmbVar = new bmb();
-        this.w = bmbVar;
-        bmbVar.a = km0Var;
-        bmbVar.a();
-        ho hoVar = new ho(false, true, true);
-        this.h = hoVar;
-        hoVar.u(-9866632);
-        hoVar.w(am.M(9.0f));
-        hoVar.setCallback(this);
-        hoVar.x(am.q1("fonts/num.otf"));
-        hoVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        wo2 wo2Var = new wo2(2131232782, 0);
-        wo2Var.I = 1.8f;
-        wo2Var.J = 1.8f;
-        setCount(0);
-        this.d = new e8b(1, 50);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        float M = am.M(38.0f);
-        float d = this.e.d(this.y);
-        if (this.x > 0) {
-            z = true;
-        } else {
-            z = false;
+    static {
+        vb4 vb4Var = new vb4("vision.barcode", 1L);
+        vb4 vb4Var2 = new vb4("vision.custom.ica", 1L);
+        vb4 vb4Var3 = new vb4("vision.face", 1L);
+        vb4 vb4Var4 = new vb4("vision.ica", 1L);
+        vb4 vb4Var5 = new vb4("vision.ocr", 1L);
+        vb4 vb4Var6 = new vb4("mlkit.langid", 1L);
+        b = vb4Var6;
+        vb4 vb4Var7 = new vb4("mlkit.nlclassifier", 1L);
+        vb4 vb4Var8 = new vb4("tflite_dynamite", 1L);
+        vb4 vb4Var9 = new vb4("mlkit.barcode.ui", 1L);
+        vb4 vb4Var10 = new vb4("mlkit.smartreply", 1L);
+        c = new vb4("mlkit.segmentation.subject", 1L);
+        kq kqVar = new kq((byte) 17);
+        kqVar.B("barcode", vb4Var);
+        kqVar.B("custom_ica", vb4Var2);
+        kqVar.B("face", vb4Var3);
+        kqVar.B("ica", vb4Var4);
+        kqVar.B("ocr", vb4Var5);
+        kqVar.B("langid", vb4Var6);
+        kqVar.B("nlclassifier", vb4Var7);
+        kqVar.B("tflite_dynamite", vb4Var8);
+        kqVar.B("barcode_ui", vb4Var9);
+        kqVar.B("smart_reply", vb4Var10);
+        fmd fmdVar = (fmd) kqVar.d;
+        if (fmdVar == null) {
+            fod c2 = fod.c(kqVar.b, (Object[]) kqVar.c, kqVar);
+            fmd fmdVar2 = (fmd) kqVar.d;
+            if (fmdVar2 == null) {
+                d = c2;
+                kq kqVar2 = new kq((byte) 17);
+                kqVar2.B("com.google.android.gms.vision.barcode", vb4Var);
+                kqVar2.B("com.google.android.gms.vision.custom.ica", vb4Var2);
+                kqVar2.B("com.google.android.gms.vision.face", vb4Var3);
+                kqVar2.B("com.google.android.gms.vision.ica", vb4Var4);
+                kqVar2.B("com.google.android.gms.vision.ocr", vb4Var5);
+                kqVar2.B("com.google.android.gms.mlkit.langid", vb4Var6);
+                kqVar2.B("com.google.android.gms.mlkit.nlclassifier", vb4Var7);
+                kqVar2.B("com.google.android.gms.tflite_dynamite", vb4Var8);
+                kqVar2.B("com.google.android.gms.mlkit_smartreply", vb4Var10);
+                fmd fmdVar3 = (fmd) kqVar2.d;
+                if (fmdVar3 == null) {
+                    fod.c(kqVar2.b, (Object[]) kqVar2.c, kqVar2);
+                    fmd fmdVar4 = (fmd) kqVar2.d;
+                    if (fmdVar4 == null) {
+                        return;
+                    }
+                    throw fmdVar4.a();
+                }
+                throw fmdVar3.a();
+            }
+            throw fmdVar2.a();
         }
-        float d2 = this.f.d(z);
-        RectF rectF = this.b;
-        rectF.set((getWidth() - M) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + M) / 2.0f, (getHeight() + M) / 2.0f);
-        int f = vo2.f(d, -14670806, -548067);
-        Paint paint = this.n;
-        paint.setColor(f);
-        bmb bmbVar = this.w;
-        bmbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        bmbVar.g.setColor(f);
-        bmbVar.invalidateSelf();
-        bmbVar.draw(canvas);
-        int M2 = am.M(20.0f);
-        Drawable drawable = this.s;
-        drawable.setBounds((getWidth() - M2) / 2, (getHeight() - M2) / 2, (getWidth() + M2) / 2, (getHeight() + M2) / 2);
-        drawable.draw(canvas);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        float U1 = am.U1(5.0f, 15.0f, d);
-        e8b e8bVar = this.d;
-        e8bVar.h = U1;
-        e8bVar.g(rectF);
-        e8bVar.d();
-        e8bVar.b(canvas, -1, am.U1(0.5f, 1.0f, d));
-        invalidate();
-        canvas.restore();
-        if (d2 > 0.0f) {
-            ho hoVar = this.h;
-            float max = Math.max(am.M(12.0f), hoVar.c() + am.M(6.0f));
-            float i = hoVar.i() * this.H * d2;
-            canvas.save();
-            RectF rectF2 = am.P;
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), am.M(13.0f));
-            canvas.scale(i, i, rectF2.centerX(), rectF2.centerY());
-            rectF2.inset(-am.M(2.0f), -am.M(2.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, this.r);
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), am.M(13.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
-            canvas.translate(((max - hoVar.c()) / 2.0f) + rectF2.left, am.M(6.33f));
-            hoVar.u(vo2.f(d, -9866632, -1));
-            hoVar.draw(canvas);
-            canvas.restore();
-        }
+        throw fmdVar.a();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.c(this);
-    }
-
-    public void setCount(int i) {
-        this.x = i;
-        ho hoVar = this.h;
-        if (i > 50000) {
-            hoVar.t(am.p0(i, 0), true, true);
-        } else {
-            hoVar.t(jh6.E(i, ','), true, true);
-        }
-        invalidate();
-        requestLayout();
-    }
-
-    public void setFilled(boolean z) {
-        if (this.y == z) {
+    public static void a(Context context) {
+        lld lldVar = bmd.n;
+        Object[] objArr = {"ica"};
+        zef.a(1, objArr);
+        lnd lndVar = new lnd(1, objArr);
+        c65.b.getClass();
+        if (v65.a(context) >= 221500000) {
+            int i = lndVar.s;
+            vb4[] vb4VarArr = new vb4[i];
+            for (int i2 = 0; i2 < i; i2++) {
+                vb4 vb4Var = (vb4) d.get(lndVar.get(i2));
+                z6f.h(vb4Var);
+                vb4VarArr[i2] = vb4Var;
+            }
+            b(context, vb4VarArr);
             return;
         }
-        this.y = z;
-        invalidate();
+        Intent intent = new Intent();
+        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", lndVar));
+        intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+        context.sendBroadcast(intent);
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.h != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public static void b(Context context, vb4[] vb4VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new jkf(vb4VarArr, (byte) 0));
+        z6f.a("APIs must not be empty.", !arrayList.isEmpty());
+        a65 a65Var = new a65(context, ne4.p, xo.g, z55.c);
+        fp b2 = fp.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new jn7(0, false));
+        } else {
+            qtb b3 = rtb.b();
+            b3.c = new vb4[]{jtd.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new jgc(a65Var, b2, (byte) 9);
+            e = a65Var.e(0, b3.a());
         }
-        return true;
+        e.addOnFailureListener(new jkd((byte) 4));
     }
 }

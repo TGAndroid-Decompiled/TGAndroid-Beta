@@ -1,19 +1,13 @@
 package defpackage;
+public final class spa extends ol8 {
+    public final nsa a;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public interface spa {
-    void K();
+    public spa(nsa nsaVar) {
+        this.a = nsaVar;
+    }
 
-    void W();
-
-    boolean Y();
-
-    ye9 d();
-
-    TLRPC.Chat f();
-
-    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
-
-    boolean v();
+    @Override
+    public final defpackage.vl8 M(defpackage.xa7 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.spa.M(xa7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):vl8");
+    }
 }

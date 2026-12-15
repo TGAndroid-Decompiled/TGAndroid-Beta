@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.webkit.PermissionRequest;
-public final class jw0 implements tv2 {
+public final class jw0 implements fw2 {
     public final byte a;
     public final rw0 b;
     public final PermissionRequest c;

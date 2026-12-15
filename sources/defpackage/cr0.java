@@ -2,11 +2,11 @@ package defpackage;
 public final class cr0 {
     public final long a;
     public final long b;
-    public final ca7 c;
+    public final xa7 c;
 
-    public cr0(long j, long j2, ca7 ca7Var) {
+    public cr0(long j, long j2, xa7 xa7Var) {
         this.a = j;
         this.b = j2;
-        this.c = ca7Var;
+        this.c = xa7Var;
     }
 }

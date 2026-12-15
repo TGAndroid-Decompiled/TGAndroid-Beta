@@ -1,31 +1,64 @@
 package defpackage;
 public abstract class h0e {
-    public static final int a(qt qtVar, Object obj, int i) {
-        int i2 = qtVar.c;
-        if (i2 == 0) {
-            return -1;
+    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.b == l2Var) {
+                u2Var.b = l2Var2;
+                return true;
+            }
+            return false;
         }
-        try {
-            int a = ys3.a(i2, i, qtVar.a);
-            if (a < 0 || fx5.a(obj, qtVar.b[a])) {
-                return a;
+    }
+
+    public boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a == obj) {
+                u2Var.a = obj2;
+                return true;
             }
-            int i3 = a + 1;
-            while (i3 < i2 && qtVar.a[i3] == i) {
-                if (fx5.a(obj, qtVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && qtVar.a[i4] == i; i4--) {
-                if (fx5.a(obj, qtVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            ug.b();
-            return 0;
+            return false;
         }
+    }
+
+    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c == t2Var) {
+                u2Var.c = t2Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public l2 d(u2 u2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (u2Var) {
+            l2Var = u2Var.b;
+            if (l2Var != l2Var2) {
+                u2Var.b = l2Var2;
+            }
+        }
+        return l2Var;
+    }
+
+    public t2 e(u2 u2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (u2Var) {
+            t2Var = u2Var.c;
+            if (t2Var != t2Var2) {
+                u2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    public void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    public void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
     }
 }

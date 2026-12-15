@@ -1,78 +1,69 @@
 package defpackage;
+public final class jp2 implements ew4 {
+    public final byte a;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class jp2 extends wz0 {
-    public rhc O1;
-    public boolean P1;
-    public final FrameLayout Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public int T1;
-
-    public jp2(android.content.Context r17, org.telegram.tgnet.TLRPC.Chat r18, long r19, defpackage.xkc r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jp2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, xkc):void");
+    public jp2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final xe9 B0(ye9 ye9Var) {
-        rhc rhcVar = new rhc(this.j1, getContext(), this.a, 0, false, new ia2(this, (byte) 7), this.H0);
-        this.O1 = rhcVar;
-        rhcVar.r = false;
-        return rhcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        int i;
-        if (this.S1) {
-            i = 2131751941;
-        } else {
-            i = 2131751936;
-        }
-        return jh6.M0(i, null);
-    }
-
-    public final void T0(xkc xkcVar, boolean z, boolean z2) {
-        int i;
-        if (z2 && !z && !this.S1) {
-            Context context = getContext();
-            ewb ewbVar = this.H0;
-            String M0 = jh6.M0(2131751929, null);
-            if (this.R1) {
-                i = 2131751932;
-            } else {
-                i = 2131751931;
-            }
-            ck.M(context, ewbVar, M0, jh6.M0(i, null), jh6.M0(2131754479, null), new pf7(this, xkcVar, z, (byte) 15)).show();
-            return;
-        }
-        xkcVar.a(Boolean.valueOf(z));
-        dismiss();
-    }
-
-    public final void U0(boolean z) {
-        boolean z2;
-        if (this.P1 != z) {
-            this.P1 = z;
-            ye9 ye9Var = this.j1;
-            View Z0 = ye9Var.Z0(this.T1 + 1);
-            if (Z0 instanceof fa9) {
-                ((fa9) Z0).a(!z);
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            View Z02 = ye9Var.Z0(this.T1 + 2);
-            if (Z02 instanceof fa9) {
-                ((fa9) Z02).a(z);
-            } else {
-                z2 = true;
-            }
-            if (z2) {
-                this.O1.O(true);
-            }
+    public final Object invoke(Object obj, Object obj2) {
+        kp2 kp2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                b03 b03Var = (b03) obj2;
+                str.getClass();
+                b03Var.getClass();
+                if (str.length() == 0) {
+                    return b03Var.toString();
+                }
+                return str + ", " + b03Var;
+            case 1:
+                d03 d03Var = (d03) obj;
+                b03 b03Var2 = (b03) obj2;
+                d03Var.getClass();
+                b03Var2.getClass();
+                d03 minusKey = d03Var.minusKey(b03Var2.getKey());
+                s54 s54Var = s54.a;
+                if (minusKey != s54Var) {
+                    bm2 bm2Var = bm2.b;
+                    g03 g03Var = (g03) minusKey.get(bm2Var);
+                    if (g03Var == null) {
+                        kp2Var = new kp2(b03Var2, minusKey);
+                    } else {
+                        d03 minusKey2 = minusKey.minusKey(bm2Var);
+                        if (minusKey2 == s54Var) {
+                            return new kp2(g03Var, b03Var2);
+                        }
+                        kp2Var = new kp2(g03Var, new kp2(b03Var2, minusKey2));
+                    }
+                    return kp2Var;
+                }
+                return b03Var2;
+            case 2:
+                b03 b03Var3 = (b03) obj2;
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((d03) obj).plus((b03) obj2);
+            case 4:
+                return ((d03) obj).plus((b03) obj2);
+            case 5:
+                b03 b03Var4 = (b03) obj2;
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                b03 b03Var5 = (b03) obj2;
+                return obj;
+            case 7:
+                if (obj == null) {
+                    b03 b03Var6 = (b03) obj2;
+                    return null;
+                }
+                gfc.e();
+                return null;
+            default:
+                b03 b03Var7 = (b03) obj2;
+                return (f1c) obj;
         }
     }
 }

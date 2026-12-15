@@ -1,48 +1,59 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class tt5 extends ut5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class tt5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    public tt5(int i) {
-        l5e.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public tt5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            pt5.z().D(this.a);
+        }
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
-    }
-
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof vt5) {
-                this.b = ((vt5) collection).i(this.b, this.a);
-                return;
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
             }
-        }
-        for (Object obj : iterable) {
-            a(obj);
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = ut5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
+            this.c = null;
+            this.d = null;
             return;
         }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
+        boolean l = pt5.z().l(this.a);
+        if (!pt5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof ab9) {
+                        ((ab9) drawable).y(false);
+                    } else if (drawable instanceof fn) {
+                        ((fn) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public tt5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

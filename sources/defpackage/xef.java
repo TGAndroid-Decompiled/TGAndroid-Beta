@@ -1,13 +1,21 @@
 package defpackage;
 
-import sun.misc.Unsafe;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 public abstract class xef {
-    public static boolean a(Unsafe unsafe, qxd qxdVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(qxdVar, j, obj, obj2)) {
-            if (unsafe.getObject(qxdVar, j) != obj && unsafe.getObject(qxdVar, j) != obj) {
-                return false;
+    public static Map a(String str, Bundle bundle) {
+        Map map = (Map) bundle.getSerializable(str);
+        if (map == null) {
+            return gme.n;
+        }
+        HashMap hashMap = new HashMap();
+        for (Map.Entry entry : map.entrySet()) {
+            if (entry != null && entry.getKey() != null && entry.getValue() != null) {
+                hashMap.put((Integer) entry.getKey(), (Integer) entry.getValue());
             }
         }
-        return true;
+        return DesugarCollections.unmodifiableMap(hashMap);
     }
 }

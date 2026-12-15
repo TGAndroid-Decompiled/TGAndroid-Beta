@@ -1,23 +1,17 @@
 package defpackage;
+public final class joe implements cz7 {
+    public static final joe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class joe extends c4 {
-    public static final Parcelable.Creator<joe> CREATOR = new fce((byte) 17);
-    public final int a;
-    public final z2e b;
-
-    public joe(int i, z2e z2eVar) {
-        this.a = i;
-        this.b = z2eVar;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.k(parcel, 3, this.b, i);
-        i7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

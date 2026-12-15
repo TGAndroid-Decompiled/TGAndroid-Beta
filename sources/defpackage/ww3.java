@@ -1,221 +1,87 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.TextPaint;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class ww3 extends EditTextBoldCursor {
-    public final Canvas N1;
-    public final TextPaint O1;
-    public final Paint P1;
-    public Bitmap Q1;
-    public boolean R1;
-    public int S1;
-    public float T1;
-    public int U1;
-    public final nz2 V1;
-    public RectF[] W1;
-    public RectF X1;
-    public boolean Y1;
-    public float Z1;
-    public boolean a2;
-    public int[] b2;
-    public long c2;
-    public int d2;
-    public Paint e2;
-    private final Path f2;
-    public final RectF g2;
-    public final RectF h2;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class ww3 extends vw3 {
+    public final int f2;
+    public final rxb g2;
+    public final boolean h2;
+    public final xw3 i2;
 
-    public ww3(Context context) {
-        super(context);
-        this.N1 = new Canvas();
-        TextPaint textPaint = new TextPaint(1);
-        this.O1 = textPaint;
-        this.P1 = new Paint(1);
-        this.V1 = new nz2();
-        this.d2 = Integer.MIN_VALUE;
-        this.f2 = new Path();
-        this.g2 = new RectF();
-        this.h2 = new RectF();
-        this.S1 = 0;
-        setInputType(getInputType() | 655360);
-        this.R1 = true;
-        this.Y1 = true;
-        setFrameRoundRadius(am.M(16.0f));
-        textPaint.setStyle(Paint.Style.FILL_AND_STROKE);
+    public ww3(xw3 xw3Var, Context context, rxb rxbVar, int i, rxb rxbVar2, boolean z) {
+        super(context, rxbVar);
+        this.i2 = xw3Var;
+        this.f2 = i;
+        this.g2 = rxbVar2;
+        this.h2 = z;
     }
 
-    private void setFrameRoundRadius(float f) {
-        if (Math.abs(this.Z1 - f) > 0.1f) {
-            this.Z1 = f;
-            this.P1.setPathEffect(new CornerPathEffect(f));
-        }
-    }
-
-    public final boolean B(long j) {
-        this.c2 = j;
-        if (this.b2 == null) {
-            return false;
-        }
-        int C = C(j);
-        if (C < 0) {
-            C = -1;
-        } else if (j - this.b2[(C << 2) + 2] < 240) {
-            C = -2;
-        }
-        if (C == this.d2 && C != -2) {
-            return false;
-        }
-        this.d2 = C;
-        invalidate();
-        return true;
-    }
-
-    public final int C(long j) {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
         int i;
-        int i2 = -1;
-        int i3 = 0;
-        while (true) {
-            int i4 = i3;
-            i = i2;
-            i2 = i4;
-            int i5 = i2 << 2;
-            int i6 = i5 + 3;
-            int[] iArr = this.b2;
-            if (i6 >= iArr.length || iArr[i5 + 2] > j) {
-                break;
-            }
-            i3 = i2 + 1;
+        super.dispatchDraw(canvas);
+        xw3 xw3Var = this.i2;
+        io ioVar = xw3Var.y;
+        fm fmVar = xw3Var.w;
+        if (xw3Var.x <= 0) {
+            i = vxb.j7;
+        } else {
+            i = vxb.J5;
         }
-        return i;
-    }
-
-    public final boolean D(Layout layout, int i, RectF rectF) {
-        int[] iArr = this.b2;
-        int i2 = i << 2;
-        int i3 = iArr[i2];
-        int i4 = iArr[i2 + 1];
-        if (i3 >= 0 && i3 < i4 && i4 <= layout.getText().length()) {
-            this.f2.rewind();
-            layout.getSelectionPath(i3, i4, this.f2);
-            this.f2.computeBounds(rectF, false);
-            if (!rectF.isEmpty()) {
-                Paint.FontMetrics fontMetrics = getPaint().getFontMetrics();
-                float lineBaseline = layout.getLineBaseline(layout.getLineForOffset(i3));
-                float textSize = getTextSize() * 0.14f;
-                rectF.set(rectF.left - textSize, ((fontMetrics.ascent * 0.86f) + lineBaseline) - textSize, rectF.right + textSize, ku2.g(fontMetrics.descent, 0.9f, lineBaseline, textSize));
-                return true;
-            }
-        }
-        return false;
+        ioVar.u(fmVar.a(vxb.u0(i, this.g2), false));
+        int min = Math.min(bm.M(52.0f), getHeight());
+        ioVar.setBounds(getScrollX(), getHeight() - min, bm.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
+        ioVar.draw(canvas);
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ww3.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if (i != i3) {
-            this.Y1 = true;
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i > 0 && i2 > 0) {
-            this.R1 = true;
-            this.Y1 = true;
-            Bitmap bitmap = this.Q1;
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-            this.Q1 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (!this.h2 || menu.findItem(2131296493) != null) {
             return;
         }
-        this.Q1 = null;
+        menu.removeItem(16908341);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fi6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new whc(bm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fi6.M0(2131748808, null));
+        spannableStringBuilder2.setSpan(new whc(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(fi6.M0(2131743993, null));
+        ?? obj = new Object();
+        obj.a |= 8;
+        spannableStringBuilder3.setSpan(new pwb(obj, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(2131296498, 2131296511, 8, spannableStringBuilder3);
+        menu.add(2131296498, 2131296505, 9, fi6.M0(2131745979, null));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
     }
 
     @Override
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
-        this.R1 = true;
-        this.Y1 = true;
-    }
-
-    public void setFrameColor(int i) {
-        int i2 = this.U1;
-        if (i2 == 0 && i != 0) {
-            setPadding(am.M(19.0f), am.M(7.0f), am.M(19.0f), am.M(7.0f));
-            setCursorColor(-1);
-        } else if (i2 != 0 && i == 0) {
-            setPadding(am.M(7.0f), am.M(7.0f), am.M(7.0f), am.M(7.0f));
-            setCursorColor(-1);
+        xw3 xw3Var = this.i2;
+        io ioVar = xw3Var.y;
+        if (ioVar != null && this.f2 > 0) {
+            ioVar.a();
+            xw3Var.c();
         }
-        this.U1 = i;
-        if (i != 0) {
-            float B = am.B(i);
-            if (B == 0.0f) {
-                B = Color.red(this.U1) / 255.0f;
-            }
-            if (B > 0.87d) {
-                setTextColor(-16777216);
-            } else {
-                setTextColor(-1);
-            }
-            this.Y1 = true;
-        }
-        this.R1 = true;
-        invalidate();
     }
 
     @Override
-    public void setGravity(int i) {
-        super.setGravity(i);
-        this.R1 = true;
-        this.Y1 = true;
-        invalidate();
-    }
-
-    public void setSpokenWords(int[] iArr) {
-        if (this.b2 == iArr) {
-            return;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.i2.y && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        this.b2 = iArr;
-        this.d2 = Integer.MIN_VALUE;
-        invalidate();
-    }
-
-    public void setStrokeColor(int i) {
-        this.S1 = i;
-        this.R1 = true;
-        invalidate();
-    }
-
-    public void setStrokeWidth(float f) {
-        this.T1 = f;
-        this.R1 = true;
-        invalidate();
-    }
-
-    public void setTallFrame(boolean z) {
-        if (this.a2 == z) {
-            return;
-        }
-        this.a2 = z;
-        this.Y1 = true;
-        invalidate();
+        return true;
     }
 }

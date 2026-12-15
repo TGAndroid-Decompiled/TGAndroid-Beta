@@ -1,6 +1,18 @@
 package defpackage;
-public class m26 extends jga {
-    public m26(int i) {
-        super(gp9.k(i, "An unknown field for index "));
+
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class m26 extends FrameLayout {
+    public View a;
+    public TextView b;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

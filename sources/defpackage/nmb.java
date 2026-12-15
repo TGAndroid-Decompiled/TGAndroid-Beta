@@ -1,161 +1,75 @@
 package defpackage;
 
-import android.text.Html;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class nmb implements bnb {
-    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
-    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
-    public final StringBuilder a = new StringBuilder();
-    public final ArrayList b = new ArrayList();
-    public final o58 c = new o58();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nmb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<nmb> CREATOR = new n37((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public static defpackage.t63 a(android.text.Spanned r21, java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nmb.a(android.text.Spanned, java.lang.String):t63");
+    static {
+        String str = gmc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public static long b(Matcher matcher, int i) {
-        long j;
-        String group = matcher.group(i + 1);
-        if (group != null) {
-            j = Long.parseLong(group) * 3600000;
-        } else {
-            j = 0;
-        }
-        String group2 = matcher.group(i + 2);
-        group2.getClass();
-        long parseLong = (Long.parseLong(group2) * 60000) + j;
-        String group3 = matcher.group(i + 3);
-        group3.getClass();
-        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
-        String group4 = matcher.group(i + 4);
-        if (group4 != null) {
-            parseLong2 += Long.parseLong(group4);
-        }
-        return parseLong2 * 1000;
+    public nmb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
     }
 
     @Override
-    public final rmb i(int i, int i2, byte[] bArr) {
-        return gp9.c(this, bArr, i2);
+    public final int compareTo(Object obj) {
+        nmb nmbVar = (nmb) obj;
+        int i = this.a - nmbVar.a;
+        if (i == 0 && (i = this.b - nmbVar.b) == 0) {
+            return this.c - nmbVar.c;
+        }
+        return i;
     }
 
     @Override
-    public final void r(byte[] bArr, int i, int i2, anb anbVar, sv2 sv2Var) {
-        ArrayList arrayList;
-        String n;
-        String str;
-        nmb nmbVar = this;
-        long j = anbVar.a;
-        o58 o58Var = nmbVar.c;
-        o58Var.L(i + i2, bArr);
-        o58Var.N(i);
-        Charset J = o58Var.J();
-        if (J == null) {
-            J = StandardCharsets.UTF_8;
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        long j2 = -9223372036854775807L;
-        if (j != -9223372036854775807L && anbVar.b) {
-            arrayList = new ArrayList();
-        } else {
-            arrayList = null;
-        }
-        while (true) {
-            String n2 = o58Var.n(J);
-            if (n2 == null) {
-                break;
-            } else if (!n2.isEmpty()) {
-                try {
-                    Integer.parseInt(n2);
-                    n = o58Var.n(J);
-                } catch (NumberFormatException unused) {
-                    hod.f("SubripParser", "Skipping invalid index: ".concat(n2));
-                }
-                if (n == null) {
-                    hod.f("SubripParser", "Unexpected end");
-                    break;
-                }
-                Matcher matcher = d.matcher(n);
-                if (matcher.matches()) {
-                    long b = b(matcher, 1);
-                    long b2 = b(matcher, 6);
-                    StringBuilder sb = nmbVar.a;
-                    sb.setLength(0);
-                    long j3 = j2;
-                    ArrayList arrayList2 = nmbVar.b;
-                    arrayList2.clear();
-                    for (String n3 = o58Var.n(J); !TextUtils.isEmpty(n3); n3 = o58Var.n(J)) {
-                        if (sb.length() > 0) {
-                            sb.append("<br>");
-                        }
-                        String trim = n3.trim();
-                        StringBuilder sb2 = new StringBuilder(trim);
-                        Matcher matcher2 = e.matcher(trim);
-                        int i3 = 0;
-                        while (matcher2.find()) {
-                            String group = matcher2.group();
-                            arrayList2.add(group);
-                            int start = matcher2.start() - i3;
-                            int length = group.length();
-                            sb2.replace(start, start + length, "");
-                            i3 += length;
-                            j = j;
-                        }
-                        sb.append(sb2.toString());
-                    }
-                    long j4 = j;
-                    Spanned fromHtml = Html.fromHtml(sb.toString());
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < arrayList2.size()) {
-                            str = (String) arrayList2.get(i4);
-                            if (str.matches("\\{\\\\an[1-9]\\}")) {
-                                break;
-                            }
-                            i4++;
-                        } else {
-                            str = null;
-                            break;
-                        }
-                    }
-                    if (j4 != j3 && b2 < j4) {
-                        if (arrayList != null) {
-                            arrayList.add(new w63(b, b2 - b, bu5.u(a(fromHtml, str))));
-                        }
-                    } else {
-                        sv2Var.accept(new w63(b, b2 - b, bu5.u(a(fromHtml, str))));
-                    }
-                    nmbVar = this;
-                    j2 = j3;
-                    j = j4;
-                } else {
-                    hod.f("SubripParser", "Skipping invalid timing: ".concat(n));
-                    nmbVar = this;
-                }
+        if (obj != null && nmb.class == obj.getClass()) {
+            nmb nmbVar = (nmb) obj;
+            if (this.a == nmbVar.a && this.b == nmbVar.b && this.c == nmbVar.c) {
+                return true;
             }
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i5 = 0;
-            while (i5 < size) {
-                Object obj = arrayList.get(i5);
-                i5++;
-                sv2Var.accept((w63) obj);
-            }
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
+    }
+
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
     }
 
     @Override
-    public final int s() {
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
     }
 
-    @Override
-    public final void reset() {
+    public nmb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

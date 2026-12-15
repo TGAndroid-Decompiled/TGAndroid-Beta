@@ -1,56 +1,22 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class mh4 extends FrameLayout {
-    public float[] E;
-    public FrameLayout a;
-    public kua b;
-    public kua c;
-    public ImageView d;
-    public lh4 e;
-    public zb f;
-    public zb h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
+import java.io.FileOutputStream;
+public final class mh4 extends rz2 {
+    public FileOutputStream a;
+    public FileOutputStream b;
+    public Object c;
+    public final nh4 d;
+    public int e;
 
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        FrameLayout frameLayout3 = frameLayout;
-        while (frameLayout3 != frameLayout2) {
-            float y = frameLayout3.getY() + f;
-            f2 += frameLayout3.getX();
-            if (frameLayout3 instanceof ScrollView) {
-                y -= frameLayout3.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout3.getParent() instanceof View)) {
-                break;
-            }
-            ?? r3 = (View) frameLayout3.getParent();
-            boolean z = r3 instanceof ViewGroup;
-            frameLayout3 = r3;
-            if (!z) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public mh4(nh4 nh4Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = nh4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(127.0f), 1073741824));
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.b(null, this);
     }
 }

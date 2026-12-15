@@ -1,467 +1,171 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class me2 {
-    public final c8 a;
-    public final c8 b;
-    public final c8 c;
-    public final c8 d;
-    public final c8 e;
-    public final ke2 f;
-    public final int g;
-    public o8 h;
-    public final le2 i;
-    public long j;
-    public int k;
-    public int l;
-    public final FrameLayout m;
-    public final TextView n;
-    public boolean o;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+public final class me2 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final Object e;
+    public final Object f;
 
-    public me2(Context context, int i, xq8 xq8Var, boolean z, final le2 le2Var, ewb ewbVar) {
-        int i2;
-        this.g = i;
-        this.i = le2Var;
-        if (z) {
-            i2 = 2131232590;
-        } else {
-            i2 = 0;
-        }
-        ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(i2, 0, ewbVar, context);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.U = new Path();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-        if (xq8Var != null) {
-            c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232067, jh6.M0(2131753742, null), false, ewbVar);
-            this.a = c;
-            c.setOnClickListener(new f80(xq8Var, (byte) 1));
-        }
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232413, jh6.M0(2131744925, null), false, ewbVar);
-        this.b = c2;
-        c2.setOnClickListener(new View.OnClickListener(this) {
-            public final me2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                le2 le2Var2 = le2Var;
-                me2 me2Var = this.b;
-                switch (b) {
-                    case 0:
-                        me2Var.a();
-                        le2Var2.q();
-                        return;
-                    case 1:
-                        me2Var.a();
-                        le2Var2.s(me2Var.l);
-                        return;
-                    case 2:
-                        me2Var.a();
-                        le2Var2.s(me2Var.k);
-                        return;
-                    case 3:
-                        me2Var.a();
-                        le2Var2.n();
-                        return;
-                    case 4:
-                        me2Var.a();
-                        am.f3(new je2(le2Var2, (byte) 0));
-                        return;
-                    default:
-                        le2Var2.h();
-                        me2Var.a();
-                        return;
-                }
-            }
-        });
-        c8 c3 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232267, jh6.M0(2131748038, null), false, ewbVar);
-        this.d = c3;
-        c3.setOnClickListener(new View.OnClickListener(this) {
-            public final me2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                le2 le2Var2 = le2Var;
-                me2 me2Var = this.b;
-                switch (b) {
-                    case 0:
-                        me2Var.a();
-                        le2Var2.q();
-                        return;
-                    case 1:
-                        me2Var.a();
-                        le2Var2.s(me2Var.l);
-                        return;
-                    case 2:
-                        me2Var.a();
-                        le2Var2.s(me2Var.k);
-                        return;
-                    case 3:
-                        me2Var.a();
-                        le2Var2.n();
-                        return;
-                    case 4:
-                        me2Var.a();
-                        am.f3(new je2(le2Var2, (byte) 0));
-                        return;
-                    default:
-                        le2Var2.h();
-                        me2Var.a();
-                        return;
-                }
-            }
-        });
-        c8 c4 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232267, jh6.M0(2131748038, null), false, ewbVar);
-        this.e = c4;
-        c4.setOnClickListener(new View.OnClickListener(this) {
-            public final me2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                le2 le2Var2 = le2Var;
-                me2 me2Var = this.b;
-                switch (b) {
-                    case 0:
-                        me2Var.a();
-                        le2Var2.q();
-                        return;
-                    case 1:
-                        me2Var.a();
-                        le2Var2.s(me2Var.l);
-                        return;
-                    case 2:
-                        me2Var.a();
-                        le2Var2.s(me2Var.k);
-                        return;
-                    case 3:
-                        me2Var.a();
-                        le2Var2.n();
-                        return;
-                    case 4:
-                        me2Var.a();
-                        am.f3(new je2(le2Var2, (byte) 0));
-                        return;
-                    default:
-                        le2Var2.h();
-                        me2Var.a();
-                        return;
-                }
-            }
-        });
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232268, jh6.M0(2131748035, null), false, ewbVar).setOnClickListener(new ie2(this, context, ewbVar, i, le2Var, (byte) 0));
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232116, jh6.M0(2131747575, null), false, ewbVar).setOnClickListener(new View.OnClickListener(this) {
-            public final me2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                le2 le2Var2 = le2Var;
-                me2 me2Var = this.b;
-                switch (b) {
-                    case 0:
-                        me2Var.a();
-                        le2Var2.q();
-                        return;
-                    case 1:
-                        me2Var.a();
-                        le2Var2.s(me2Var.l);
-                        return;
-                    case 2:
-                        me2Var.a();
-                        le2Var2.s(me2Var.k);
-                        return;
-                    case 3:
-                        me2Var.a();
-                        le2Var2.n();
-                        return;
-                    case 4:
-                        me2Var.a();
-                        am.f3(new je2(le2Var2, (byte) 0));
-                        return;
-                    default:
-                        le2Var2.h();
-                        me2Var.a();
-                        return;
-                }
-            }
-        });
-        c8 c5 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, "", false, ewbVar);
-        this.c = c5;
-        c5.setOnClickListener(new View.OnClickListener(this) {
-            public final me2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                le2 le2Var2 = le2Var;
-                me2 me2Var = this.b;
-                switch (b) {
-                    case 0:
-                        me2Var.a();
-                        le2Var2.q();
-                        return;
-                    case 1:
-                        me2Var.a();
-                        le2Var2.s(me2Var.l);
-                        return;
-                    case 2:
-                        me2Var.a();
-                        le2Var2.s(me2Var.k);
-                        return;
-                    case 3:
-                        me2Var.a();
-                        le2Var2.n();
-                        return;
-                    case 4:
-                        me2Var.a();
-                        am.f3(new je2(le2Var2, (byte) 0));
-                        return;
-                    default:
-                        le2Var2.h();
-                        me2Var.a();
-                        return;
-                }
-            }
-        });
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.m = frameLayout;
-        hxb.h(jwb.H8, ewbVar, frameLayout);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, b1f.o(-1, 8));
-        TextView textView = new TextView(context);
-        this.n = textView;
-        textView.setPadding(am.M(13.0f), am.M(8.0f), am.M(13.0f), am.M(8.0f));
-        textView.setTextSize(1, 13.0f);
-        hxb.X(textView, jwb.E8, ewbVar);
-        frameLayout.setTag(2131296439, 1);
-        textView.setTag(2131296439, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, b1f.o(-2, -2));
-        int i3 = jwb.I5;
-        pg0 Y = jwb.Y(jwb.w0(i3, ewbVar), 0, 6);
-        dxb M = hxb.M(i3);
-        textView.setBackground(Y);
-        hxb.j(textView, Y, null, M, ewbVar);
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final me2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                le2 le2Var2 = le2Var;
-                me2 me2Var = this.b;
-                switch (b) {
-                    case 0:
-                        me2Var.a();
-                        le2Var2.q();
-                        return;
-                    case 1:
-                        me2Var.a();
-                        le2Var2.s(me2Var.l);
-                        return;
-                    case 2:
-                        me2Var.a();
-                        le2Var2.s(me2Var.k);
-                        return;
-                    case 3:
-                        me2Var.a();
-                        le2Var2.n();
-                        return;
-                    case 4:
-                        me2Var.a();
-                        am.f3(new je2(le2Var2, (byte) 0));
-                        return;
-                    default:
-                        le2Var2.h();
-                        me2Var.a();
-                        return;
-                }
-            }
-        });
+    public me2(int i, long j, long j2, c8 c8Var, c8 c8Var2) {
+        this.a = (byte) 0;
+        this.d = i;
+        this.b = j;
+        this.c = j2;
+        this.e = c8Var;
+        this.f = c8Var2;
     }
 
-    public static String b(int i) {
-        StringBuilder sb = new StringBuilder();
-        int i2 = i / 86400;
-        int i3 = i - (86400 * i2);
-        int i4 = i3 / 3600;
-        int i5 = (i3 - (i4 * 3600)) / 60;
-        if (i2 != 0) {
-            sb.append(i2);
-            sb.append(jh6.M0(2131745348, null));
-        }
-        if (i4 != 0) {
-            if (sb.length() > 0) {
-                sb.append(" ");
-            }
-            sb.append(i4);
-            sb.append(jh6.M0(2131745347, null));
-        }
-        if (i5 != 0) {
-            if (sb.length() > 0) {
-                sb.append(" ");
-            }
-            sb.append(i5);
-            sb.append(jh6.M0(2131745346, null));
-        }
-        return jh6.a0("MuteForButton", null, 2131748036, sb.toString());
-    }
-
-    public static void c(c8 c8Var, int i) {
-        int x0 = jwb.x0(null, i, false);
-        c8Var.c(i, i);
-        c8Var.i(0.1f, i);
-        if (c8Var.getTextView() != null && c8Var.getTextView().getCurrentTextColor() == x0) {
-            return;
-        }
-        c8Var.d(x0, x0);
-        c8Var.setSelectorColor(jwb.r1(0.1f, x0));
-    }
-
-    public final void a() {
-        o8 o8Var = this.h;
-        if (o8Var != null) {
-            o8Var.d(true);
-            this.h.d(true);
-        }
-        this.i.dismiss();
-        this.j = System.currentTimeMillis();
-    }
-
-    public final void d(e eVar, View view, float f, float f2, boolean z) {
-        float measuredWidth;
-        float measuredHeight;
-        if (eVar.getFragmentView() != null) {
-            ke2 ke2Var = this.f;
-            o8 o8Var = new o8(ke2Var, -2, -2);
-            this.h = o8Var;
-            o8Var.e = true;
-            o8Var.c = (short) 220;
-            o8Var.setOutsideTouchable(true);
-            this.h.setClippingEnabled(true);
-            this.h.setAnimationStyle(2131755192);
-            this.h.setFocusable(true);
-            ke2Var.measure(View.MeasureSpec.makeMeasureSpec(am.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(am.M(1000.0f), Integer.MIN_VALUE));
-            this.h.setInputMethodMode(2);
-            this.h.getContentView().setFocusableInTouchMode(true);
-            while (view != eVar.getFragmentView()) {
-                if (view.getParent() == null) {
+    @Override
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                int i2 = this.d;
+                long j = this.b;
+                long j2 = this.c;
+                c8 c8Var = (c8) this.e;
+                c8 c8Var2 = (c8) this.f;
+                if (ij7.s1(i2).p2(j, j2, null)) {
+                    c8Var.k(fi6.M0(2131743406, null), 2131232422, null);
+                    i = vxb.r6;
+                    c8Var2.setVisibility(8);
+                } else {
+                    c8Var.k(fi6.M0(2131748017, null), 2131232266, null);
+                    int i3 = vxb.k7;
+                    c8Var2.setVisibility(0);
+                    if (ij7.s1(i2).q2(j, j2)) {
+                        c8Var2.k(fi6.M0(2131744911, null), 2131232412, null);
+                    } else {
+                        c8Var2.k(fi6.M0(2131744909, null), 2131232413, null);
+                    }
+                    i = i3;
+                }
+                se2.c(c8Var, i);
+                return;
+            case 1:
+                my6 my6Var = (my6) this.e;
+                long j3 = this.b;
+                long j4 = this.c;
+                lf7 lf7Var = (lf7) this.f;
+                int i4 = this.d;
+                try {
+                    TL_bots.BotInfo K0 = my6Var.K0(j3, j4);
+                    if (K0 != null) {
+                        bm.f3(new le2(my6Var, j3, j4, K0, lf7Var, i4));
+                    } else if (lf7Var != null) {
+                        bm.f3(new d86(lf7Var, (byte) 24));
+                    }
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
                     return;
                 }
-                f += view.getX();
-                f2 += view.getY();
-                view = (View) view.getParent();
-            }
-            if (z) {
-                measuredWidth = f - am.O(8.0f);
-                measuredHeight = am.O(16.0f);
-            } else {
-                measuredWidth = f - (ke2Var.getMeasuredWidth() / 2.0f);
-                measuredHeight = ke2Var.getMeasuredHeight() / 2.0f;
-            }
-            this.h.showAtLocation(eVar.getFragmentView(), 0, (int) measuredWidth, (int) (f2 - measuredHeight));
-            this.h.b();
+            case 2:
+                ij7 ij7Var = (ij7) this.e;
+                long j5 = this.b;
+                TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) this.f;
+                int i5 = this.d;
+                long j6 = this.c;
+                LongSparseIntArray longSparseIntArray = ij7Var.z0;
+                ro6 ro6Var = ij7Var.e1;
+                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) ro6Var.f(j5);
+                if (chatFull != null) {
+                    tL_messages_chatFull.full_chat.inviterId = chatFull.inviterId;
+                }
+                ro6Var.k(j5, tL_messages_chatFull.full_chat);
+                long j7 = -j5;
+                ij7Var.l4.N(j7);
+                TLRPC.PeerNotifySettings peerNotifySettings = tL_messages_chatFull.full_chat.notify_settings;
+                ay7 ay7Var = ij7Var.getNotificationsController().h0;
+                ay7Var.getClass();
+                if (peerNotifySettings != null) {
+                    qr3 qr3Var = Utilities.e;
+                    w40 w40Var = new w40(ay7Var, j7, 0L, peerNotifySettings, (byte) 12);
+                    j7 = j7;
+                    qr3Var.b(w40Var);
+                }
+                for (int i6 = 0; i6 < tL_messages_chatFull.full_chat.bot_info.size(); i6++) {
+                    ij7Var.getMediaDataController().H1(j7, tL_messages_chatFull.full_chat.bot_info.get(i6));
+                }
+                int indexOfKey = longSparseIntArray.indexOfKey(j7);
+                if (tL_messages_chatFull.full_chat.blocked) {
+                    if (indexOfKey < 0) {
+                        longSparseIntArray.put(j7, 1);
+                        ij7Var.getNotificationCenter().k(46, new Object[0]);
+                    }
+                } else if (indexOfKey >= 0) {
+                    longSparseIntArray.removeAt(indexOfKey);
+                    ij7Var.getNotificationCenter().k(46, new Object[0]);
+                }
+                ij7Var.r.k(j5, tL_messages_chatFull.full_chat.exported_invite);
+                ij7Var.n1.remove(Long.valueOf(j5));
+                ij7Var.r1.put(j5, System.currentTimeMillis());
+                ij7Var.k4(tL_messages_chatFull.users, false);
+                ij7Var.d4(tL_messages_chatFull.chats, false);
+                if (tL_messages_chatFull.full_chat.stickerset != null) {
+                    ij7Var.getMediaDataController().a0(tL_messages_chatFull.full_chat.stickerset);
+                }
+                if (tL_messages_chatFull.full_chat.emojiset != null) {
+                    ij7Var.getMediaDataController().a0(tL_messages_chatFull.full_chat.emojiset);
+                }
+                ij7Var.getNotificationCenter().k(33, tL_messages_chatFull.full_chat, Integer.valueOf(i5), Boolean.FALSE, Boolean.TRUE);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) ij7Var.T.f(j7);
+                if (dialog != null) {
+                    TLRPC.ChatFull chatFull2 = tL_messages_chatFull.full_chat;
+                    if ((chatFull2.flags & 2048) != 0) {
+                        int i7 = dialog.folder_id;
+                        int i8 = chatFull2.folder_id;
+                        if (i7 != i8) {
+                            dialog.folder_id = i8;
+                            ij7Var.i5(null);
+                            ij7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    }
+                    int i9 = dialog.ttl_period;
+                    int i10 = tL_messages_chatFull.full_chat.ttl_period;
+                    if (i9 != i10) {
+                        dialog.ttl_period = i10;
+                        ij7Var.getNotificationCenter().k(3, new Object[0]);
+                    }
+                    boolean z = dialog.view_forum_as_messages;
+                    boolean z2 = tL_messages_chatFull.full_chat.view_forum_as_messages;
+                    if (z != z2) {
+                        dialog.view_forum_as_messages = z2;
+                        wl7 messagesStorage = ij7Var.getMessagesStorage();
+                        messagesStorage.a.b(new uk7(messagesStorage, j6, tL_messages_chatFull.full_chat.view_forum_as_messages, (byte) 1));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ((wl7) this.e).getMessagesController().Y(null, null, null, this.b, true, 0, false, this.c, (TLMethod) this.f, this.d);
+                return;
         }
     }
 
-    public final void e(long j, long j2, HashSet hashSet) {
-        int i;
-        int i2;
-        int i3;
-        if (System.currentTimeMillis() - this.j < 200) {
-            am.f3(new v40(this, j, j2, hashSet, (byte) 1));
-            return;
-        }
-        int i4 = this.g;
-        boolean p2 = li7.s1(i4).p2(j, j2, null);
-        c8 c8Var = this.c;
-        c8 c8Var2 = this.b;
-        if (p2) {
-            c8Var.k(jh6.M0(2131743422, null), 2131232422, null);
-            i = jwb.x6;
-            c8Var2.setVisibility(8);
-        } else {
-            c8Var.k(jh6.M0(2131748033, null), 2131232266, null);
-            int i5 = jwb.q7;
-            c8Var2.setVisibility(0);
-            if (li7.s1(i4).q2(j, j2)) {
-                c8Var2.k(jh6.M0(2131744927, null), 2131232412, null);
-            } else {
-                c8Var2.k(jh6.M0(2131744925, null), 2131232413, null);
-            }
-            i = i5;
-        }
-        if (this.o) {
-            this.a.setVisibility(8);
-        }
-        if (!p2 && !this.o) {
-            SharedPreferences sharedPreferences = li7.s1(i4).Z3;
-            i3 = sharedPreferences.getInt("last_selected_mute_until_time", 0);
-            i2 = sharedPreferences.getInt("last_selected_mute_until_time2", 0);
-        } else {
-            i2 = 0;
-            i3 = 0;
-        }
-        c8 c8Var3 = this.d;
-        if (i3 != 0) {
-            this.l = i3;
-            c8Var3.setVisibility(0);
-            c8Var3.getImageView().setImageDrawable(a1c.a(i3));
-            c8Var3.setText(b(i3));
-        } else {
-            c8Var3.setVisibility(8);
-        }
-        c8 c8Var4 = this.e;
-        if (i2 != 0) {
-            this.k = i2;
-            c8Var4.setVisibility(0);
-            c8Var4.getImageView().setImageDrawable(a1c.a(i2));
-            c8Var4.setText(b(i2));
-        } else {
-            c8Var4.setVisibility(8);
-        }
-        c(c8Var, i);
-        FrameLayout frameLayout = this.m;
-        TextView textView = this.n;
-        if (hashSet != null && !hashSet.isEmpty()) {
-            frameLayout.setVisibility(0);
-            textView.setVisibility(0);
-            textView.setText(am.Q2(jh6.G(hashSet.size(), "TopicNotificationsExceptions", new Object[0]), jwb.n6, 1, null, null));
-            return;
-        }
-        frameLayout.setVisibility(8);
-        textView.setVisibility(8);
+    public me2(zg0 zg0Var, long j, long j2, Object obj, int i, byte b) {
+        this.a = b;
+        this.e = zg0Var;
+        this.b = j;
+        this.c = j2;
+        this.f = obj;
+        this.d = i;
+    }
+
+    public me2(ij7 ij7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
+        this.a = (byte) 2;
+        this.e = ij7Var;
+        this.b = j;
+        this.f = tL_messages_chatFull;
+        this.d = i;
+        this.c = j2;
     }
 }

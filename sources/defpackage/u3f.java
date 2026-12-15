@@ -1,17 +1,25 @@
 package defpackage;
-public final class u3f implements fy7 {
-    public static final u3f a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
+import java.util.Map;
+public abstract class u3f {
+    public static int a(int i) {
+        if (i < 3) {
+            i7e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

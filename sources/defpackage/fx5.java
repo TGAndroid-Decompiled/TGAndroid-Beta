@@ -1,58 +1,15 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class fx5 {
-    public static final sc a = new sc((byte) 1);
+import android.app.Activity;
+import android.view.View;
+public interface fx5 {
+    void I(qu6 qu6Var, qoc qocVar, boolean z, int i, boolean z2, long j);
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        }
-        return obj.equals(obj2);
-    }
+    int getClassGuid();
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
-        }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
-    }
+    View getFragmentView();
 
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        jw2 jw2Var = new jw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        sc scVar = a;
-        task.continueWithTask(scVar, jw2Var);
-        task2.continueWithTask(scVar, jw2Var);
-        return taskCompletionSource.getTask();
-    }
+    Activity getParentActivity();
 
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
-        }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(ah4.y("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, fx5.class.getName());
-        throw runtimeException;
-    }
+    boolean z();
 }

@@ -1,57 +1,35 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-public abstract class s61 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
+public final class s61 implements ByteChannel {
+    public ByteBuffer a;
+
+    @Override
+    public final boolean isOpen() {
+        return true;
     }
 
-    public static byte[] b(InputStream inputStream) {
-        int i;
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i2 = 128;
-        int i3 = 0;
-        while (i3 < 2147483639) {
-            int min = Math.min(i2, 2147483639 - i3);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i4 = 0;
-            while (i4 < min) {
-                int read = inputStream.read(bArr, i4, min - i4);
-                if (read == -1) {
-                    return a(arrayDeque, i3);
-                }
-                i4 += read;
-                i3 += read;
-            }
-            if (i2 < 4096) {
-                i = 4;
-            } else {
-                i = 2;
-            }
-            i2 = aze.d(i2 * i);
+    @Override
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
-        }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
+    }
+
+    @Override
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
+    }
+
+    @Override
+    public final void close() {
     }
 }

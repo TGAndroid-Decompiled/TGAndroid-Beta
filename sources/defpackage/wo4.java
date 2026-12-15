@@ -1,60 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class wo4 extends FrameLayout {
-    public final byte a;
-    public final ep4 b;
+import android.view.View;
+public final class wo4 {
+    public final gq4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public wo4(ep4 ep4Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = ep4Var;
+    public wo4(gq4 gq4Var) {
+        this.a = gq4Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.dispatchDraw(canvas);
-                ep4 ep4Var = this.b;
-                t6a t6aVar = ep4Var.J;
-                if (t6aVar != null && t6aVar.a()) {
-                    ep4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    ep4Var.J.draw(canvas);
-                    return;
-                }
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            gq4 gq4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = gq4Var.a;
+                tp4 tp4Var = gq4Var.l;
+                view.removeOnLayoutChangeListener(tp4Var);
+                gq4Var.a.addOnLayoutChangeListener(tp4Var);
+                gq4Var.c();
+                this.g = System.currentTimeMillis();
                 return;
-            default:
-                super.dispatchDraw(canvas);
+            }
+            eq4 eq4Var = gq4Var.b;
+            if (!eq4Var.e()) {
                 return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wo4.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                ep4 ep4Var = this.b;
-                zmc zmcVar = ep4Var.I;
-                if (zmcVar.j) {
-                    zmcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    zmcVar.draw(canvas);
-                }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                ep4Var.b.E0(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+            }
+            eq4Var.G = true;
+            eq4Var.x.start();
+            eq4Var.D.setEmpty();
         }
     }
 }

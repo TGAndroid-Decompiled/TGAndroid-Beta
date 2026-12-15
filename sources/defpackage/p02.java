@@ -3,8 +3,8 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-public class p02 extends ca9 {
-    public final fn E;
+public class p02 extends db9 {
+    public final gn E;
     public final m02 F;
     public n02 r;
     public o02 s;
@@ -14,7 +14,7 @@ public class p02 extends ca9 {
 
     public p02(Context context, int i) {
         super(context);
-        this.E = new fn(this, 0L, 320L, r63.h);
+        this.E = new gn(this, 0L, 320L, f73.h);
         this.F = new m02(this, (byte) 0);
         this.w = i;
     }
@@ -41,8 +41,8 @@ public class p02 extends ca9 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float A = ah4.A(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(A, A, width, height);
+            float z = go4.z(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(z, z, width, height);
             super.onDraw(canvas);
             canvas2.restore();
         } else {

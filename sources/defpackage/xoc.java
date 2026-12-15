@@ -1,121 +1,65 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-public final class xoc extends View {
-    public ShapeDrawable a;
-    public Drawable b;
-    public StaticLayout c;
-    public TextPaint d;
-    public long e;
-    public float f;
-    public float h;
-    public boolean n;
-    public int r;
+import android.util.Range;
+public final class xoc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    public final void a(boolean z) {
-        this.n = z;
-        invalidate();
+    public xoc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7f.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
+        }
+        a7f.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
+        }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
     }
 
     public final void b() {
-        int i;
-        Drawable drawable = this.b;
-        this.d.setColor(jwb.x0(null, jwb.gg, false));
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            i = jwb.hg;
-            jwb.C1(jwb.x0(null, i, false), shapeDrawable);
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
         } else {
-            int M = am.M(5.0f);
-            i = jwb.hg;
-            this.a = jwb.b0(M, jwb.x0(null, i, false));
+            z = false;
         }
-        int x0 = jwb.x0(null, i, false);
-        if (x0 == this.r && drawable.getColorFilter() != null) {
-            return;
-        }
-        this.r = x0;
-        drawable.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.MULTIPLY));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Drawable drawable = this.b;
-        if (this.c != null) {
-            boolean z = this.n;
-            float f2 = this.h;
-            if (z) {
-                if (f2 != 1.0f) {
-                    float f3 = f2 + 0.12f;
-                    this.h = f3;
-                    if (f3 > 1.0f) {
-                        this.h = 1.0f;
-                    }
-                    invalidate();
-                }
-            } else {
-                if (f2 != 0.0f) {
-                    float f4 = f2 - 0.12f;
-                    this.h = f4;
-                    if (f4 < 0.0f) {
-                        this.h = 0.0f;
-                    }
-                    invalidate();
-                }
-                if (this.h == 0.0f) {
-                    return;
-                }
-            }
-            float f5 = this.h;
-            if (f5 > 0.5f) {
-                f = 1.0f;
-            } else {
-                f = f5 / 0.5f;
-            }
-            int i = (int) (f * 255.0f);
-            canvas.save();
-            float f6 = this.h;
-            canvas.scale(f6, f6, this.f, getMeasuredHeight());
-            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
-            this.a.setBounds(-am.M(8.0f), 0, am.M(8.0f) + this.c.getWidth(), (int) (am.O(4.0f) + this.c.getHeight()));
-            drawable.setBounds(kq1.A(2, this.c.getWidth() / 2, drawable), (int) (am.O(4.0f) + this.c.getHeight()), kq1.x(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (am.O(4.0f) + this.c.getHeight())));
-            drawable.setAlpha(i);
-            this.a.setAlpha(i);
-            this.d.setAlpha(i);
-            drawable.draw(canvas);
-            this.a.draw(canvas);
-            canvas.translate(0.0f, am.O(1.0f));
-            this.c.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + am.M(4.0f) + this.c.getHeight(), 1073741824));
-    }
-
-    public void setCx(float f) {
-        this.f = f;
-        invalidate();
-    }
-
-    public void setTime(int i) {
-        long j = i;
-        if (j != this.e) {
-            this.e = j;
-            String h0 = am.h0(i, false, false);
-            TextPaint textPaint = this.d;
-            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        }
+        a7f.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

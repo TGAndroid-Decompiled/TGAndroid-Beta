@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class lpa extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), am.M(24.0f) + view.getHeight(), am.M(24.0f));
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class lpa {
+    public final Context a;
+    public final e b;
+    public final rxb c;
+    public final nsa d;
+
+    public lpa(nsa nsaVar, Context context, e eVar, rxb rxbVar) {
+        this.d = nsaVar;
+        this.a = context;
+        this.b = eVar;
+        this.c = rxbVar;
     }
 }

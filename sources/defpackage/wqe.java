@@ -1,15 +1,37 @@
 package defpackage;
-
-import java.util.Calendar;
-import java.util.Locale;
 public abstract class wqe {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (wcf.G == null) {
-                wcf.G = new wcf((byte) 15);
-            }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", ku2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    public static final int[] a;
+
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return i;
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

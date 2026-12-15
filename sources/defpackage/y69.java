@@ -1,40 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class y69 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final o79 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class y69 extends c4 {
+    public static final Parcelable.Creator<y69> CREATOR;
+    public final c79 a;
+    public final wpe b;
+    public final ArrayList c;
 
-    public y69(o79 o79Var, Context context) {
-        super(context);
-        this.c = o79Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(o79Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(am.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, b1f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(am.o());
-        textView2.setGravity(17);
-        textView2.setPadding(am.M(10.0f), 0, am.M(10.0f), 0);
-        textView2.setText(jh6.M0(2131743450, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(am.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new mt8(this, (byte) 9));
-        addView(textView2, b1f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    static {
+        uxd.y(2, hzd.a, hzd.b);
+        CREATOR = new dkd((byte) 27);
+    }
+
+    public y69(String str, byte[] bArr, ArrayList arrayList) {
+        wpe wpeVar = wpe.c;
+        wpe o = wpe.o(bArr.length, bArr);
+        z6f.h(str);
+        try {
+            this.a = c79.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (b79 e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof y69) {
+            y69 y69Var = (y69) obj;
+            ArrayList arrayList = y69Var.c;
+            if (this.a.equals(y69Var.a) && x5f.a(this.b, y69Var.b)) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 == null) {
+                    if (arrayList == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String b = i3e.b(this.b.p());
+        return o40.l(c4c.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        this.a.getClass();
+        c9f.l(parcel, 2, "public-key");
+        c9f.c(parcel, 3, this.b.p());
+        c9f.p(parcel, 4, this.c);
+        c9f.s(parcel, r);
     }
 }

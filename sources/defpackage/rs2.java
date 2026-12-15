@@ -1,9 +1,7 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
-public final class rs2 implements v49 {
+import java.util.UUID;
+public final class rs2 implements ov4 {
     public final byte a;
     public final Object b;
 
@@ -13,34 +11,23 @@ public final class rs2 implements v49 {
     }
 
     @Override
-    public final Object get() {
+    public final Object invoke() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new RuntimeException("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(ah4.y("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new RuntimeException(ah4.y("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new RuntimeException(j10.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new RuntimeException(j10.i("Could not instantiate ", str), e4);
-                }
+                ((at2) obj).reportFullyDrawn();
+                return null;
             case 1:
-                return (ComponentRegistrar) obj;
+                ((hn4) obj).a.await();
+                return fjc.a;
             default:
-                return new pr5((sl4) obj);
+                ((wmc) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
     }
 }

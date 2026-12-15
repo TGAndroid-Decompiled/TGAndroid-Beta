@@ -1,43 +1,123 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class o79 extends c79 {
-    public final r79 N;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
+public final class o79 {
+    public final sn2 a;
+    public boolean b;
+    public n79 c;
+    public final gn d;
+    public final gn e;
+    public final gn f;
+    public final gn[] g;
+    public final gn[] h;
+    public final Paint i;
+    private final Path j;
 
-    public o79(r79 r79Var, Activity activity, int i, n79 n79Var) {
-        super(activity, i, n79Var);
-        this.N = r79Var;
+    public o79(sn2 sn2Var) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-8697);
+        paint.setStrokeWidth(bm.M(6.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setShadowLayer(1.0804527E9f, 0.0f, bm.M(3.0f), bm.M(6.0f));
+        this.j = new Path();
+        this.a = sn2Var;
+        f73 f73Var = f73.g;
+        this.d = new gn(0.0f, sn2Var, 0L, 320L, f73Var);
+        this.e = new gn(0.0f, sn2Var, 0L, 160L, f73Var);
+        this.f = new gn(0.0f, sn2Var, 0L, 160L, f73Var);
+        this.g = new gn[]{new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var)};
+        this.h = new gn[]{new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var)};
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        r79 r79Var = this.N;
-        float min = Math.min(getHeight(), r79Var.w - (getTranslationY() + getTop()));
-        y04 y04Var = r79Var.y;
-        if (y04Var != null) {
-            y04Var.H = min;
-        }
-        r79Var.L = min;
-        if (y04Var != null) {
-            y04Var.V = r79Var.s - y04Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        r79 r79Var = this.N;
-        f89 f89Var = r79Var.d;
-        if (f89Var != null && (f89Var.m1 > 0.5f || f89Var.l1 > 0.5f)) {
-            if (motionEvent.getActionMasked() == 1) {
-                f89 f89Var2 = r79Var.d;
-                f89Var2.m1 = 0.0f;
-                f89Var2.invalidate();
+    public final void a(Canvas canvas, RectF rectF) {
+        int i;
+        n79 n79Var = this.c;
+        if (n79Var != null && n79Var.b.length > 0) {
+            float d = this.d.d(this.b);
+            int i2 = 0;
+            float e = this.e.e(false, this.c.c);
+            float width = (rectF.width() * e) + rectF.left;
+            float e2 = this.f.e(false, this.c.d);
+            float height = (rectF.height() * e2) + rectF.top;
+            float U1 = bm.U1(0.5f, 1.1f, d);
+            canvas.save();
+            canvas.scale(U1, U1, width, height);
+            if (d > 0.0f) {
+                this.j.rewind();
+                int min = Math.min(4, this.c.b.length);
+                int i3 = 0;
+                while (i3 < min) {
+                    int i4 = i3 - 1;
+                    if (i4 < 0) {
+                        i4 = min - 1;
+                    }
+                    int i5 = i3 + 1;
+                    if (i5 >= min) {
+                        i = i2;
+                    } else {
+                        i = i5;
+                    }
+                    n79 n79Var2 = this.c;
+                    PointF[] pointFArr = n79Var2.b;
+                    PointF pointF = pointFArr[i4];
+                    PointF pointF2 = pointFArr[i3];
+                    PointF pointF3 = pointFArr[i];
+                    float f = rectF.left;
+                    float f2 = d;
+                    gn[] gnVarArr = this.g;
+                    float f3 = e;
+                    float width2 = (rectF.width() * (gnVarArr[i4].e(false, pointF.x - n79Var2.c) + f3)) + f;
+                    float f4 = rectF.top;
+                    gn[] gnVarArr2 = this.h;
+                    float height2 = (rectF.height() * (gnVarArr2[i4].e(false, pointF.y - this.c.d) + e2)) + f4;
+                    float width3 = (rectF.width() * (gnVarArr[i3].e(false, pointF2.x - this.c.c) + f3)) + rectF.left;
+                    float height3 = (rectF.height() * (gnVarArr2[i3].e(false, pointF2.y - this.c.d) + e2)) + rectF.top;
+                    float width4 = (rectF.width() * (gnVarArr[i].e(false, pointF3.x - this.c.c) + f3)) + rectF.left;
+                    float height4 = (rectF.height() * (gnVarArr2[i].e(false, pointF3.y - this.c.d) + e2)) + rectF.top;
+                    this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
+                    this.j.lineTo(width3, height3);
+                    this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
+                    i2 = 0;
+                    i3 = i5;
+                    d = f2;
+                    e = f3;
+                }
+                int i6 = (int) (d * 255.0f);
+                Paint paint = this.i;
+                paint.setAlpha(i6);
+                canvas.drawPath(this.j, paint);
             }
-            return true;
+            canvas.restore();
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final void b(n79 n79Var) {
+        boolean z = false;
+        if (n79Var != null) {
+            this.c = n79Var;
+            float f = n79Var.d;
+            float f2 = n79Var.c;
+            PointF[] pointFArr = n79Var.b;
+            if (!this.b) {
+                this.e.e(true, f2);
+                this.f.e(true, f);
+                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
+                    this.g[i].e(true, pointFArr[i].x - f2);
+                    this.h[i].e(true, pointFArr[i].y - f);
+                }
+            }
+        }
+        if (n79Var != null) {
+            z = true;
+        }
+        this.b = z;
+        this.a.run();
     }
 }

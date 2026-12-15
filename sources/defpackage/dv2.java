@@ -1,47 +1,50 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-public final class dv2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class dv2 extends lu2 {
+    public int d;
+    public fs e;
+    public TimeUnit f;
 
-    public dv2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public final ev2 u(yu2 yu2Var) {
+        boolean z;
+        if (this.e == null) {
+            long j = this.d;
+            if (j >= 0 && j <= Long.MAX_VALUE) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Long.valueOf(j));
+        }
+        if (this.f != null) {
+            String s = s();
+            fs fsVar = this.e;
+            if (fsVar == null) {
+                final long j2 = this.d;
+                fsVar = new LongSupplier(j2) {
+                    public final int a;
+
+                    {
+                        this.a = (int) j2;
+                    }
+
+                    @Override
+                    public final long getAsLong() {
+                        return this.a;
+                    }
+                };
+            }
+            ev2 ev2Var = new ev2(s, fsVar, this.f, this.a);
+            q(yu2Var, ev2Var);
+            return ev2Var;
+        }
+        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
-                ru7.f(i2).k(159, Integer.valueOf(i));
-                return;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-        }
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class a42 implements oe9, f42 {
+public final class a42 implements qf9, f42 {
     public final o42 a;
 
     public a42(o42 o42Var) {
@@ -18,10 +18,10 @@ public final class a42 implements oe9, f42 {
     }
 
     @Override
-    public final boolean d(int i, View view) {
+    public final boolean c(int i, View view) {
         Object O;
         o42 o42Var = this.a;
-        df9 adapter = o42Var.L.getAdapter();
+        fg9 adapter = o42Var.L.getAdapter();
         k42 k42Var = o42Var.R;
         if (adapter == k42Var) {
             O = k42Var.E(i);
@@ -30,7 +30,7 @@ public final class a42 implements oe9, f42 {
             O = i42Var.O(i42Var.S(i), i42Var.Q(i));
         }
         if (O != null) {
-            o42Var.d0((n42) view, O);
+            o42Var.e0((n42) view, O);
             return true;
         }
         return false;

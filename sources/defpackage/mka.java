@@ -1,68 +1,57 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class mka extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+import android.widget.Toast;
+public final class mka implements View.OnClickListener {
+    public final byte a;
+    public final wka b;
 
-    public mka(Context context, gp9 gp9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
-    }
-
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231235;
-            }
-            return 2131231236;
-        } else if (z2) {
-            return 2131231237;
-        } else {
-            return 2131232823;
-        }
+    public mka(wka wkaVar, byte b) {
+        this.a = b;
+        this.b = wkaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public mka(Context context, Object obj) {
-        this(context, (gp9) null);
-    }
-
-    public mka(Context context) {
-        this(context, (gp9) null);
-    }
-
-    public mka(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public final void onClick(View view) {
+        byte b = this.a;
+        wka wkaVar = this.b;
+        switch (b) {
+            case 0:
+                v11.u(wkaVar.getParentActivity(), wkaVar.getMessagesController().n4.x2.f);
+                wkaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                return;
+            case 1:
+                wkaVar.getClass();
+                wkaVar.presentFragment(new x8(3));
+                return;
+            case 2:
+                wkaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                return;
+            case 3:
+                wkaVar.getClass();
+                wkaVar.presentFragment(new mhc(8, null));
+                return;
+            case 4:
+                wkaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                return;
+            case 5:
+                wkaVar.e0();
+                return;
+            default:
+                int i = wkaVar.R + 1;
+                wkaVar.R = i;
+                if (i < 2) {
+                    boolean z = o21.a;
+                    try {
+                        Toast.makeText(wkaVar.getParentActivity(), fi6.M0(2131751584, null), 0).show();
+                        return;
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                        return;
+                    }
+                }
+                wkaVar.presentFragment(new mjc());
+                return;
         }
     }
 }

@@ -1,24 +1,25 @@
 package defpackage;
 
-import java.security.SecureRandom;
-import java.util.List;
-public abstract class oz9 {
-    public static final int a = 0;
+import android.view.Surface;
+public final class oz9 implements k0a {
+    public final zz9 a;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = xl7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public oz9(zz9 zz9Var) {
+        this.a = zz9Var;
+    }
+
+    @Override
+    public final void a(int i, int i2) {
+        bm.f3(new gu(this, i / i2, (byte) 4));
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a.r0;
     }
 }

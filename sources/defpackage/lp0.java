@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class lp0 implements xkc {
+public final class lp0 implements qmc {
     public final byte a;
     public final up0 b;
 
@@ -16,10 +16,10 @@ public final class lp0 implements xkc {
         up0 up0Var = this.b;
         switch (b) {
             case 0:
-                up0Var.V = (fi1) obj;
+                up0Var.V = (ii1) obj;
                 return;
             default:
-                am.f3(new d40(up0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 15));
+                bm.f3(new d40(up0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 15));
                 return;
         }
     }

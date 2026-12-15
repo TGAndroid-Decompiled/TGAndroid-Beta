@@ -1,74 +1,67 @@
 package defpackage;
-public final class zg3 {
-    public final i89 a;
-    public final byte b;
-    public final byte c;
 
-    public zg3(i89 i89Var, int i, int i2) {
-        h5f.a(i89Var, "Null dependency anInterface.");
-        this.a = i89Var;
-        this.b = i;
-        this.c = i2;
+import java.nio.ByteBuffer;
+public final class zg3 extends mva implements dob {
+    public final String r;
+    public final mob s;
+
+    public zg3(String str, mob mobVar) {
+        super(new iob[2], new job[2]);
+        this.r = str;
+        q(1024);
+        this.s = mobVar;
     }
 
-    public static zg3 a(i89 i89Var) {
-        return new zg3(i89Var, 1, 0);
+    @Override
+    public final nc3 f() {
+        return new iob();
     }
 
-    public static zg3 b(Class cls) {
-        return new zg3(1, 0, cls);
+    @Override
+    public final pc3 g() {
+        return new rva(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zg3) {
-            zg3 zg3Var = (zg3) obj;
-            if (this.a.equals(zg3Var.a) && this.b == zg3Var.b && this.c == zg3Var.c) {
-                return true;
+    @Override
+    public final String getName() {
+        return this.r;
+    }
+
+    @Override
+    public final lc3 h(Throwable th) {
+        return new Exception("Unexpected decode error", th);
+    }
+
+    @Override
+    public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
+        iob iobVar = (iob) nc3Var;
+        job jobVar = (job) pc3Var;
+        try {
+            ByteBuffer byteBuffer = iobVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            mob mobVar = this.s;
+            if (z) {
+                mobVar.reset();
             }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
-        sb.append(this.a);
-        sb.append(", type=");
-        byte b = this.b;
-        if (b == 1) {
-            str = "required";
-        } else if (b == 0) {
-            str = "optional";
-        } else {
-            str = "set";
-        }
-        sb.append(str);
-        sb.append(", injection=");
-        byte b2 = this.c;
-        if (b2 != 0) {
-            if (b2 != 1) {
-                if (b2 == 2) {
-                    str2 = "deferred";
-                } else {
-                    k47.b(gp9.k(b2, "Unsupported injection: "));
-                    return null;
-                }
-            } else {
-                str2 = "provider";
+            cob i = mobVar.i(0, limit, array);
+            long j = iobVar.e;
+            long j2 = iobVar.r;
+            jobVar.timeUs = j;
+            jobVar.a = i;
+            if (j2 != Long.MAX_VALUE) {
+                j = j2;
             }
-        } else {
-            str2 = "direct";
+            jobVar.b = j;
+            jobVar.shouldBeSkipped = false;
+            return null;
+        } catch (eob e) {
+            return e;
         }
-        return j10.k(sb, str2, "}");
     }
 
-    public zg3(int i, int i2, Class cls) {
-        this(i89.a(cls), i, i2);
+    @Override
+    public final void b(long j) {
     }
 }

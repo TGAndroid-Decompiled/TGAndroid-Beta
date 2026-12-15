@@ -1,81 +1,38 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class ype extends c4 {
-    public static final Parcelable.Creator<ype> CREATOR = new eve((byte) 4);
-    public final boolean a;
-    public final doe b;
-
-    public ype(boolean z, doe doeVar) {
-        this.a = z;
-        this.b = doeVar;
-    }
-
-    public final JSONObject b() {
-        byte[] p;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
-            }
-            doe doeVar = this.b;
-            if (doeVar == null) {
-                p = null;
-            } else {
-                p = doeVar.p();
-            }
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            odc.g("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ype) {
-            ype ypeVar = (ype) obj;
-            if (this.a == ypeVar.a && d4f.a(this.b, ypeVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return ah4.y("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
+public final class ype implements cz7 {
+    public static final ype a = new Object();
+    public static final pe4 b = new pe4("appId", o40.o(c4c.n(qmd.class, new nld(1))));
+    public static final pe4 c = new pe4("appVersion", o40.o(c4c.n(qmd.class, new nld(2))));
+    public static final pe4 d = new pe4("firebaseProjectId", o40.o(c4c.n(qmd.class, new nld(3))));
+    public static final pe4 e = new pe4("mlSdkVersion", o40.o(c4c.n(qmd.class, new nld(4))));
+    public static final pe4 f = new pe4("tfliteSchemaVersion", o40.o(c4c.n(qmd.class, new nld(5))));
+    public static final pe4 g = new pe4("gcmSenderId", o40.o(c4c.n(qmd.class, new nld(6))));
+    public static final pe4 h = new pe4("apiKey", o40.o(c4c.n(qmd.class, new nld(7))));
+    public static final pe4 i = new pe4("languages", o40.o(c4c.n(qmd.class, new nld(8))));
+    public static final pe4 j = new pe4("mlSdkInstanceId", o40.o(c4c.n(qmd.class, new nld(9))));
+    public static final pe4 k = new pe4("isClearcutClient", o40.o(c4c.n(qmd.class, new nld(10))));
+    public static final pe4 l = new pe4("isStandaloneMlkit", o40.o(c4c.n(qmd.class, new nld(11))));
+    public static final pe4 m = new pe4("isJsonLogging", o40.o(c4c.n(qmd.class, new nld(12))));
+    public static final pe4 n = new pe4("buildLevel", o40.o(c4c.n(qmd.class, new nld(13))));
+    public static final pe4 o = new pe4("optionalModuleVersion", o40.o(c4c.n(qmd.class, new nld(14))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        doe doeVar = this.b;
-        if (doeVar == null) {
-            p = null;
-        } else {
-            p = doeVar.p();
-        }
-        i7f.c(parcel, 2, p);
-        i7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        vbf vbfVar = (vbf) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, vbfVar.a);
+        dz7Var.a(c, vbfVar.b);
+        dz7Var.a(d, null);
+        dz7Var.a(e, vbfVar.c);
+        dz7Var.a(f, vbfVar.d);
+        dz7Var.a(g, null);
+        dz7Var.a(h, null);
+        dz7Var.a(i, vbfVar.e);
+        dz7Var.a(j, vbfVar.f);
+        dz7Var.a(k, vbfVar.g);
+        dz7Var.a(l, vbfVar.h);
+        dz7Var.a(m, vbfVar.i);
+        dz7Var.a(n, vbfVar.j);
+        dz7Var.a(o, vbfVar.k);
     }
 }

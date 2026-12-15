@@ -1,521 +1,182 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.os.Environment;
-import android.os.ProfilingManager;
-import android.os.ProfilingResult;
-import android.os.ProfilingTrigger;
-import android.os.StatFs;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Locale;
-import java.util.NavigableSet;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicMarkableReference;
-public final class b13 {
-    public static final w03 r = new w03((byte) 1);
-    public static final Charset s = Charset.forName("UTF-8");
-    public final Context a;
-    public final w83 b;
-    public final w27 c;
-    public final ws2 d;
-    public final x27 e;
-    public final lr5 f;
-    public final qg4 g;
-    public final cs h;
-    public final jj2 i;
-    public final e13 j;
-    public final lk k;
-    public final x03 l;
-    public final xha m;
-    public l23 n;
-    public final TaskCompletionSource o = new TaskCompletionSource();
-    public final TaskCompletionSource p = new TaskCompletionSource();
-    public final TaskCompletionSource q = new TaskCompletionSource();
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class b13 extends e {
+    public ag9 a;
+    public z54 b;
+    public y03 c;
+    public z42 d;
+    public boolean e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
+    public a13 r;
+    public final ArrayList s;
 
-    public b13(Context context, lr5 lr5Var, w83 w83Var, qg4 qg4Var, w27 w27Var, cs csVar, ws2 ws2Var, jj2 jj2Var, xha xhaVar, e13 e13Var, lk lkVar, x03 x03Var, x27 x27Var) {
-        new AtomicBoolean(false);
-        this.a = context;
-        this.f = lr5Var;
-        this.b = w83Var;
-        this.g = qg4Var;
-        this.c = w27Var;
-        this.h = csVar;
-        this.d = ws2Var;
-        this.i = jj2Var;
-        this.j = e13Var;
-        this.k = lkVar;
-        this.l = x03Var;
-        this.m = xhaVar;
-        this.e = x27Var;
+    public b13(ArrayList arrayList, boolean z) {
+        super(null);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            this.s = new ArrayList(arrayList);
+        }
+        this.h = z;
     }
 
-    public final void a(boolean r32, defpackage.rd1 r33, boolean r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b13.a(boolean, rd1, boolean):void");
+    public static nwb a0(Context context) {
+        float f;
+        nwb nwbVar = new nwb(context);
+        float f2 = 12.0f;
+        if (fi6.a0) {
+            f = 16.0f;
+        } else {
+            f = 12.0f;
+        }
+        int M = bm.M(f);
+        if (!fi6.a0) {
+            f2 = 16.0f;
+        }
+        nwbVar.setPadding(M, 0, bm.M(f2), 0);
+        id idVar = new id();
+        idVar.b = new dy2(nwbVar, (byte) 1);
+        nwbVar.addOnAttachStateChangeListener(idVar);
+        return nwbVar;
     }
 
-    public final void b(String str, Boolean bool) {
-        int i;
-        String str2;
-        String str3;
-        String str4;
-        String str5;
-        int i2;
-        Integer num;
-        long currentTimeMillis = System.currentTimeMillis() / 1000;
-        String i3 = j10.i("Opening a new session with ID ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", i3, null);
+    public static SpannableStringBuilder b0(x03 x03Var) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        String E0 = fi6.E0(x03Var.d);
+        if (E0 != null) {
+            spannableStringBuilder.append((CharSequence) E0).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new w03((byte) 0), E0.length(), E0.length() + 1, 0);
         }
-        Locale locale = Locale.US;
-        lr5 lr5Var = this.f;
-        cs csVar = this.h;
-        String str6 = lr5Var.c;
-        String str7 = csVar.f;
-        String str8 = csVar.g;
-        String str9 = lr5Var.c().a;
-        if (csVar.d != null) {
-            i = 4;
-        } else {
-            i = 1;
-        }
-        xb0 xb0Var = new xb0(str6, str7, str8, str9, ku2.f(i), csVar.h);
-        String str10 = Build.VERSION.RELEASE;
-        String str11 = Build.VERSION.CODENAME;
-        zb0 zb0Var = new zb0(ip2.i());
-        Context context = this.a;
-        StatFs statFs = new StatFs(Environment.getDataDirectory().getPath());
-        long blockCount = statFs.getBlockCount() * statFs.getBlockSize();
-        gp2 gp2Var = gp2.a;
-        String str12 = Build.CPU_ABI;
-        if (TextUtils.isEmpty(str12)) {
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", "Architecture#getValue()::Build.CPU_ABI returned null or empty", null);
-            }
-        } else {
-            gp2 gp2Var2 = (gp2) gp2.b.get(str12.toLowerCase(locale));
-            if (gp2Var2 != null) {
-                gp2Var = gp2Var2;
-            }
-        }
-        int ordinal = gp2Var.ordinal();
-        String str13 = Build.MODEL;
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        long a = ip2.a(context);
-        boolean h = ip2.h();
-        int d = ip2.d();
-        String str14 = Build.MANUFACTURER;
-        String str15 = Build.PRODUCT;
-        this.j.d(str, currentTimeMillis, new wb0(xb0Var, zb0Var, new yb0(ordinal, availableProcessors, d, a, blockCount, h)));
-        if (bool.booleanValue() && str != null) {
-            ws2 ws2Var = this.d;
-            synchronized (((String) ws2Var.c)) {
-                ws2Var.c = str;
-                str4 = str15;
-                str5 = str13;
-                str2 = str11;
-                str3 = str14;
-                i2 = 4;
-                ((m23) ((x27) ws2Var.b).c).a(new p0b(ws2Var, str, ((j36) ((AtomicMarkableReference) ((hl4) ws2Var.d).b).getReference()).a(), ((xp7) ws2Var.f).g(), (byte) 21));
-            }
-        } else {
-            str2 = str11;
-            str3 = str14;
-            str4 = str15;
-            str5 = str13;
-            i2 = 4;
-        }
-        jj2 jj2Var = this.i;
-        ((mf4) jj2Var.c).a();
-        jj2Var.c = jj2.f;
-        if (str != null) {
-            jj2Var.c = new o89(((qg4) jj2Var.b).b(str, "userlog"));
-        }
-        this.l.b(str);
-        xha xhaVar = this.m;
-        h23 h23Var = xhaVar.a;
-        Charset charset = g23.a;
-        ?? obj = new Object();
-        obj.a = "20.1.1";
-        cs csVar2 = h23Var.c;
-        String str16 = csVar2.a;
-        if (str16 != null) {
-            obj.b = str16;
-            lr5 lr5Var2 = h23Var.b;
-            String str17 = lr5Var2.c().a;
-            if (str17 != null) {
-                obj.d = str17;
-                obj.e = lr5Var2.c().b;
-                obj.f = lr5Var2.c().c;
-                String str18 = csVar2.f;
-                if (str18 != null) {
-                    obj.h = str18;
-                    String str19 = csVar2.g;
-                    if (str19 != null) {
-                        obj.i = str19;
-                        obj.c = i2;
-                        obj.m = (byte) (obj.m | 1);
-                        ?? obj2 = new Object();
-                        obj2.f = false;
-                        obj2.d = currentTimeMillis;
-                        obj2.m = (byte) (((byte) (obj2.m | 2)) | 1);
-                        if (str != null) {
-                            obj2.b = str;
-                            String str20 = h23.g;
-                            if (str20 != null) {
-                                obj2.a = str20;
-                                String str21 = lr5Var2.c;
-                                if (str21 != null) {
-                                    jj2 jj2Var2 = csVar2.h;
-                                    String str22 = lr5Var2.c().a;
-                                    j5 j5Var = (j5) jj2Var2.c;
-                                    if (j5Var == null) {
-                                        j5Var = new j5(jj2Var2);
-                                        jj2Var2.c = j5Var;
-                                    }
-                                    j5 j5Var2 = j5Var;
-                                    String str23 = j5Var.b;
-                                    if (j5Var2 == null) {
-                                        j5Var2 = new j5(jj2Var2);
-                                        jj2Var2.c = j5Var2;
-                                    }
-                                    obj2.g = new w90(str21, str18, str19, str22, str23, j5Var2.c);
-                                    ?? obj3 = new Object();
-                                    obj3.a = 3;
-                                    obj3.e = (byte) (obj3.e | 1);
-                                    if (str10 != null) {
-                                        obj3.b = str10;
-                                        if (str2 != null) {
-                                            obj3.c = str2;
-                                            obj3.d = ip2.i();
-                                            obj3.e = (byte) (obj3.e | 2);
-                                            obj2.i = obj3.a();
-                                            StatFs statFs2 = new StatFs(Environment.getDataDirectory().getPath());
-                                            int i4 = 7;
-                                            if (!TextUtils.isEmpty(str12) && (num = (Integer) h23.f.get(str12.toLowerCase(locale))) != null) {
-                                                i4 = num.intValue();
-                                            }
-                                            int availableProcessors2 = Runtime.getRuntime().availableProcessors();
-                                            long a2 = ip2.a(h23Var.a);
-                                            long blockCount2 = statFs2.getBlockCount() * statFs2.getBlockSize();
-                                            boolean h2 = ip2.h();
-                                            int d2 = ip2.d();
-                                            ?? obj4 = new Object();
-                                            obj4.a = i4;
-                                            byte b = (byte) (obj4.j | 1);
-                                            obj4.j = b;
-                                            if (str5 != null) {
-                                                obj4.b = str5;
-                                                obj4.c = availableProcessors2;
-                                                obj4.d = a2;
-                                                obj4.e = blockCount2;
-                                                obj4.f = h2;
-                                                obj4.g = d2;
-                                                obj4.j = (byte) (((byte) (((byte) (((byte) (((byte) (b | 2)) | 4)) | 8)) | 16)) | 32);
-                                                String str24 = str3;
-                                                if (str24 != null) {
-                                                    obj4.h = str24;
-                                                    String str25 = str4;
-                                                    if (str25 != null) {
-                                                        obj4.i = str25;
-                                                        obj2.j = obj4.a();
-                                                        obj2.l = 3;
-                                                        obj2.m = (byte) (obj2.m | 4);
-                                                        obj.j = obj2.a();
-                                                        k90 a3 = obj.a();
-                                                        qg4 qg4Var = xhaVar.b.b;
-                                                        v90 v90Var = a3.k;
-                                                        if (v90Var == null) {
-                                                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                                                Log.d("FirebaseCrashlytics", "Could not get session for report", null);
-                                                                return;
-                                                            }
-                                                            return;
-                                                        }
-                                                        String str26 = v90Var.b;
-                                                        try {
-                                                            k23.g.getClass();
-                                                            k23.g(qg4Var.b(str26, "report"), i23.a.k(a3));
-                                                            File b2 = qg4Var.b(str26, "start-time");
-                                                            long j = v90Var.d;
-                                                            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(b2), k23.e);
-                                                            outputStreamWriter.write("");
-                                                            b2.setLastModified(j * 1000);
-                                                            outputStreamWriter.close();
-                                                            return;
-                                                        } catch (IOException e) {
-                                                            String i5 = j10.i("Could not persist report for session ", str26);
-                                                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                                                Log.d("FirebaseCrashlytics", i5, e);
-                                                                return;
-                                                            }
-                                                            return;
-                                                        }
-                                                    }
-                                                    t8d.i("Null modelClass");
-                                                    return;
-                                                }
-                                                t8d.i("Null manufacturer");
-                                                return;
-                                            }
-                                            t8d.i("Null model");
-                                            return;
-                                        }
-                                        t8d.i("Null buildVersion");
-                                        return;
-                                    }
-                                    t8d.i("Null version");
-                                    return;
-                                }
-                                t8d.i("Null identifier");
-                                return;
-                            }
-                            t8d.i("Null generator");
-                            return;
-                        }
-                        t8d.i("Null identifier");
-                        return;
-                    }
-                    t8d.i("Null displayVersion");
-                    return;
-                }
-                t8d.i("Null buildVersion");
-                return;
-            }
-            t8d.i("Null installationUuid");
-            return;
-        }
-        t8d.i("Null gmpAppId");
+        spannableStringBuilder.append((CharSequence) x03Var.a);
+        return spannableStringBuilder;
     }
 
-    public final void c(String str) {
-        ExecutorService executorService = ((m23) this.e.c).a;
-        ProfilingManager profilingManager = (ProfilingManager) this.a.getSystemService(ProfilingManager.class);
-        Object[] objArr = {new ProfilingTrigger.Builder(7).build(), new ProfilingTrigger.Builder(8).build()};
-        ArrayList arrayList = new ArrayList(2);
-        for (int i = 0; i < 2; i++) {
-            Object obj = objArr[i];
-            Objects.requireNonNull(obj);
-            arrayList.add(obj);
-        }
-        profilingManager.addProfilingTriggers(DesugarCollections.unmodifiableList(arrayList));
-        profilingManager.registerForAllProfilingResults(executorService, new y03(this, str, (byte) 0));
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(vxb.v6));
+        hashSet.add(Integer.valueOf(vxb.C6));
+        hashSet.add(Integer.valueOf(vxb.X6));
+        hashSet.add(Integer.valueOf(vxb.c6));
+        hashSet.add(Integer.valueOf(vxb.n8));
+        hashSet.add(Integer.valueOf(vxb.u8));
+        hashSet.add(Integer.valueOf(vxb.p8));
+        hashSet.add(Integer.valueOf(vxb.m8));
     }
 
-    public final boolean d(rd1 rd1Var) {
-        boolean z;
-        x27.x();
-        l23 l23Var = this.n;
-        if (l23Var != null && l23Var.e.get()) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(2131231246);
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setTitle(fi6.M0(2131752093, null));
+        xyb.h(vxb.X5, null, this.actionBar);
+        a aVar = this.actionBar;
+        int i = vxb.A6;
+        int i2 = 1;
+        xyb.l(aVar, 1, i, null);
+        xyb.l(this.actionBar, 3, vxb.o8, null);
+        xyb.l(this.actionBar, 5, i, null);
+        this.actionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 8));
+        t7 a = this.actionBar.x().a(0, 2131232512);
+        a.N();
+        a.I = new y20(this, (byte) 8);
+        a.setSearchFieldHint(fi6.M0(2131745476, null));
+        this.actionBar.P(vxb.v0(null, vxb.s6, false), true);
+        this.actionBar.P(vxb.v0(null, i, false), false);
+        this.actionBar.setSearchCursorColor(vxb.v0(null, i, false));
+        this.f = false;
+        this.e = false;
+        y03 y03Var = new y03(this, context, this.s, this.n);
+        this.c = y03Var;
+        this.d = new z42(this, context, y03Var.s);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        z54 z54Var = new z54(context, null);
+        this.b = z54Var;
+        z54Var.c();
+        this.b.setShowAtCenter(true);
+        this.b.setText(fi6.M0(2131747813, null));
+        ag9 ag9Var = new ag9(context, null);
+        this.a = ag9Var;
+        ag9Var.setSectionsType(3);
+        this.a.setEmptyView(this.b);
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setFastScrollEnabled(0);
+        this.a.setFastScrollVisible(true);
+        this.a.setLayoutManager(new lb6(1, false));
+        this.a.setAdapter(this.c);
+        ag9 ag9Var2 = this.a;
+        if (!fi6.a0) {
+            i2 = 2;
         }
-        rje rjeVar = rje.b;
-        if (z) {
-            rjeVar.l("Skipping session finalization because a crash has already occurred.", null);
-            return false;
-        }
-        rjeVar.k("Finalizing previously open sessions.");
-        try {
-            a(true, rd1Var, true);
-            rjeVar.k("Closed all previously open sessions.");
-            return true;
-        } catch (Exception e) {
-            Log.e("FirebaseCrashlytics", "Unable to finalize previously open sessions.", e);
-            return false;
-        }
+        ag9Var2.setVerticalScrollbarPosition(i2);
+        frameLayout.addView(this.a, x2f.c(-1.0f, -1));
+        frameLayout.addView(this.b, x2f.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new u(this, (byte) 17));
+        this.a.setOnScrollListener(new br2(this, (byte) 3));
+        return this.fragmentView;
     }
 
-    public final String e() {
-        NavigableSet d = this.m.b.d();
-        if (!d.isEmpty()) {
-            return (String) d.first();
-        }
-        return null;
-    }
-
-    public final String f() {
-        String string;
-        InputStream resourceAsStream;
-        Context context = this.a;
-        int e = ip2.e(context, "com.google.firebase.crashlytics.version_control_info", "string");
-        if (e == 0) {
-            string = null;
-        } else {
-            string = context.getResources().getString(e);
-        }
-        if (string != null) {
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", "Read version control info from string resource", null);
-            }
-            return Base64.encodeToString(string.getBytes(s), 0);
-        }
-        ClassLoader classLoader = b13.class.getClassLoader();
-        if (classLoader == null) {
-            Log.w("FirebaseCrashlytics", "Couldn't get Class Loader", null);
-            resourceAsStream = null;
-        } else {
-            resourceAsStream = classLoader.getResourceAsStream("META-INF/version-control-info.textproto");
-        }
-        if (resourceAsStream != null) {
-            try {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Read version control info from file", null);
-                }
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                byte[] bArr = new byte[1024];
-                while (true) {
-                    int read = resourceAsStream.read(bArr);
-                    if (read != -1) {
-                        byteArrayOutputStream.write(bArr, 0, read);
-                    } else {
-                        byte[] byteArray = byteArrayOutputStream.toByteArray();
-                        byteArrayOutputStream.close();
-                        String encodeToString = Base64.encodeToString(byteArray, 0);
-                        resourceAsStream.close();
-                        return encodeToString;
-                    }
-                }
-            } catch (Throwable th) {
-                try {
-                    resourceAsStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } else {
-            if (resourceAsStream != null) {
-                resourceAsStream.close();
-            }
-            Log.i("FirebaseCrashlytics", "No version control information found", null);
-            return null;
-        }
-    }
-
-    public final void g(String str, ProfilingResult profilingResult) {
-        String str2;
-        int triggerType = profilingResult.getTriggerType();
-        if (triggerType == 8) {
-            str2 = "trigger-type-anomaly";
-        } else if (triggerType == 7) {
-            str2 = "trigger-type-oom";
-        } else {
-            str2 = "trigger-type-unknown";
-        }
-        try {
-            if (!this.g.b(str, str2).createNewFile()) {
-                String str3 = "Trigger file " + str2 + " exists for session: " + str;
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", str3, null);
-                }
-            }
-        } catch (IOException unused) {
-            Log.e("FirebaseCrashlytics", "Unable to touch trigger file ".concat(str2), null);
-        }
-    }
-
-    public final Task h() {
-        Task call;
+    @Override
+    public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        for (File file : qg4.g(((File) this.g.c).listFiles(r))) {
-            try {
-                long parseLong = Long.parseLong(file.getName().substring(3));
-                try {
-                    Class.forName("com.google.firebase.crash.FirebaseCrash");
-                    Log.w("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, FirebaseCrash exists", null);
-                    call = Tasks.forResult(null);
-                } catch (ClassNotFoundException unused) {
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Logging app exception event to Firebase Analytics", null);
-                    }
-                    call = Tasks.call(new ScheduledThreadPoolExecutor(1), new a13(this, parseLong));
-                }
-                arrayList.add(call);
-            } catch (NumberFormatException unused2) {
-                Log.w("FirebaseCrashlytics", "Could not parse app exception timestamp from file " + file.getName(), null);
-            }
-            file.delete();
-        }
-        return Tasks.whenAll(arrayList);
+        arrayList.add(new zyb(this.actionBar, 134217728, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.w8));
+        arrayList.add(new zyb(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.x8));
+        arrayList.add(new zyb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.f7));
+        arrayList.add(new zyb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.g7));
+        arrayList.add(new zyb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.h7));
+        arrayList.add(new zyb(this.b, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.W6));
+        return arrayList;
     }
 
-    public final void i() {
-        boolean z;
+    @Override
+    public final boolean isLightStatusBar() {
+        if (hp2.h(vxb.v0(null, vxb.X5, true)) > 0.699999988079071d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        y03 y03Var = this.c;
+        if (y03Var != null) {
+            y03Var.X(false);
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
         try {
-            String f = f();
-            if (f != null) {
-                try {
-                    ((hl4) this.d.e).H("com.crashlytics.version-control-info", f);
-                } catch (IllegalArgumentException e) {
-                    Context context = this.a;
-                    if (context != null) {
-                        if ((context.getApplicationInfo().flags & 2) != 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (z) {
-                            throw e;
-                        }
-                    }
-                    Log.e("FirebaseCrashlytics", "Attempting to set custom attribute with null key, ignoring.", null);
+            super.onThemeColorsChanged();
+            a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.P(vxb.v0(null, vxb.s6, false), true);
+                a aVar2 = this.actionBar;
+                int i = vxb.A6;
+                aVar2.P(vxb.v0(null, i, false), false);
+                this.actionBar.setSearchCursorColor(vxb.v0(null, i, false));
+            }
+            ag9 ag9Var = this.a;
+            if (ag9Var != null) {
+                ag9Var.E1();
+                if (this.a.getFastScroll() != null) {
+                    this.a.getFastScroll().invalidate();
                 }
-                Log.i("FirebaseCrashlytics", "Saved version control info", null);
             }
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Unable to save version control info", e2);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-    }
-
-    public final void j(Task task) {
-        Task task2;
-        Task c;
-        TaskCompletionSource taskCompletionSource = this.o;
-        qg4 qg4Var = this.m.b.b;
-        if (qg4.g(((File) qg4Var.e).listFiles()).isEmpty() && qg4.g(((File) qg4Var.f).listFiles()).isEmpty() && qg4.g(((File) qg4Var.h).listFiles()).isEmpty()) {
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", "No crash reports are available to be sent.", null);
-            }
-            taskCompletionSource.trySetResult(Boolean.FALSE);
-            return;
-        }
-        rje rjeVar = rje.b;
-        rjeVar.k("Crash reports are available to be sent.");
-        w83 w83Var = this.b;
-        if (w83Var.a()) {
-            rjeVar.g("Automatic data collection is enabled. Allowing upload.");
-            taskCompletionSource.trySetResult(Boolean.FALSE);
-            c = Tasks.forResult(Boolean.TRUE);
-        } else {
-            rjeVar.g("Automatic data collection is disabled.");
-            rjeVar.k("Notifying that unsent reports are available.");
-            taskCompletionSource.trySetResult(Boolean.TRUE);
-            synchronized (w83Var.c) {
-                task2 = w83Var.d.getTask();
-            }
-            Task onSuccessTask = task2.onSuccessTask(new hm7((byte) 16));
-            rjeVar.g("Waiting for send/deleteUnsentReports to be called.");
-            c = fx5.c(onSuccessTask, this.p.getTask());
-        }
-        c.onSuccessTask((m23) this.e.b, new jj2(this, task, false, (byte) 17));
     }
 }

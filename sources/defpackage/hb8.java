@@ -1,65 +1,71 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class hb8 extends e9a {
-    public final kb8 f2;
-    public final u8a[] g2;
-    public final lb8 h2;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import org.telegram.ui.p;
+public final class hb8 extends WebView {
+    public final byte a = 1;
+    public final Object b;
 
-    public hb8(lb8 lb8Var, e eVar, Context context, Integer num, int i, ewb ewbVar, int i2, int i3, kb8 kb8Var, u8a[] u8aVarArr) {
-        super(eVar, context, true, num, i, true, ewbVar, i2, i3);
-        this.h2 = lb8Var;
-        this.f2 = kb8Var;
-        this.g2 = u8aVarArr;
+    public hb8(p pVar, Context context) {
+        super(context);
+        this.b = pVar;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                bm.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        long longValue;
-        lb8 lb8Var = this.h2;
-        if (tL_starGiftUnique != null) {
-            if (!lb8Var.n0) {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (peerColor instanceof TLRPC.TL_peerColorCollectible) {
-                    lb8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                    lb8Var.r = null;
-                } else {
-                    return;
-                }
-            } else {
-                lb8Var.s = null;
-                lb8Var.r = li7.p0(tL_starGiftUnique);
-            }
-            lb8Var.J = null;
-            lb8Var.h = -1;
-        } else {
-            if (l == null) {
-                longValue = 0;
-            } else {
-                longValue = l.longValue();
-            }
-            lb8Var.n = longValue;
-            lb8Var.r = null;
-            lb8Var.s = null;
-            lb8Var.J = null;
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                bm.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
         }
-        this.f2.b(true);
-        lb8Var.j(true);
-        lb8Var.i();
-        lb8Var.f(true);
-        u8a u8aVar = this.g2[0];
-        if (u8aVar != null) {
-            lb8Var.p0 = null;
-            u8aVar.dismiss();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public hb8(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

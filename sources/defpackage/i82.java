@@ -3,12 +3,12 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class i82 implements z34 {
-    public final xkc a;
+public final class i82 implements n44 {
+    public final qmc a;
     public final o51 b;
 
-    public i82(xkc xkcVar, o51 o51Var) {
-        this.a = xkcVar;
+    public i82(qmc qmcVar, o51 o51Var) {
+        this.a = qmcVar;
         this.b = o51Var;
     }
 
@@ -59,13 +59,13 @@ public final class i82 implements z34 {
 
     @Override
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new ap8(null, document));
+        this.a.a(new aq8(null, document));
         this.b.W(true);
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, y97 y97Var, boolean z, int i) {
-        this.a.a(new ap8(obj, document));
+    public final void x(View view, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, int i) {
+        this.a.a(new aq8(obj, document));
         this.b.W(true);
     }
 
@@ -75,7 +75,7 @@ public final class i82 implements z34 {
     }
 
     @Override
-    public final void g(kec kecVar) {
+    public final void g(dgc dgcVar) {
     }
 
     @Override

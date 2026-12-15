@@ -1,12 +1,18 @@
 package defpackage;
-public final class daf {
-    public final y4f a;
-    public final yaf b;
-    public final g4f c;
-
-    public daf(r0e r0eVar) {
-        this.a = (y4f) r0eVar.b;
-        this.b = (yaf) r0eVar.c;
-        this.c = (g4f) r0eVar.d;
+public abstract class daf {
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length >= 0 && length <= 1) {
+            StringBuilder sb = new StringBuilder(str2.length() + str.length());
+            for (int i = 0; i < str.length(); i++) {
+                sb.append(str.charAt(i));
+                if (str2.length() > i) {
+                    sb.append(str2.charAt(i));
+                }
+            }
+            return sb.toString();
+        }
+        ei6.j("Invalid input received");
+        return null;
     }
 }

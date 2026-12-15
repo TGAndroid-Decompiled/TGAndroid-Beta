@@ -1,4 +1,48 @@
 package defpackage;
-public abstract class kyd {
-    public static final hb4[] a = {new hb4("name_ulr_private", 1), new hb4("name_sleep_segment_request", 1), new hb4("get_last_activity_feature_id", 1), new hb4("support_context_feature_id", 1), new hb4("get_current_location", 2), new hb4("get_last_location_with_request", 1), new hb4("set_mock_mode_with_callback", 1), new hb4("set_mock_location_with_callback", 1), new hb4("inject_location_with_callback", 1), new hb4("location_updates_with_callback", 1), new hb4("use_safe_parcelable_in_intents", 1)};
+public final class kyd implements szd {
+    public final byte a;
+
+    public kyd(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final Class annotationType() {
+        return szd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof szd) {
+                szd szdVar = (szd) obj;
+                if (this.a == szdVar.zza() && mzd.a.equals(szdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (mzd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + mzd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final mzd zzb() {
+        return mzd.a;
+    }
 }

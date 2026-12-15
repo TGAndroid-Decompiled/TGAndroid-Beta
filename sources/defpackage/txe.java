@@ -1,14 +1,11 @@
 package defpackage;
+public final class txe {
+    public static final mid a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class txe {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+    static {
+        int i = uxd.r;
+        Object[] objArr = d1e.F;
+        new h2e("FIDO");
+        a = new mid(Boolean.FALSE, (byte) 3);
     }
 }

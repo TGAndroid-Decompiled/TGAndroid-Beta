@@ -1,8 +1,12 @@
 package defpackage;
 
-import java.util.List;
-public interface d0e extends List {
-    List c();
+import java.io.IOException;
+public final class d0e extends IOException {
+    public static d0e a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
 
-    d0e g();
+    public static d0e b() {
+        return new IOException("Failed to parse the message.");
+    }
 }

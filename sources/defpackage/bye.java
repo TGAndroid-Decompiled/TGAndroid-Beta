@@ -1,20 +1,17 @@
 package defpackage;
-public enum bye implements mkd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class bye implements cz7 {
+    public static final bye a = new Object();
 
-    bye(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

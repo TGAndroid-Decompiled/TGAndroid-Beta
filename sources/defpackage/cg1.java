@@ -1,131 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
-public final class cg1 extends hc6 {
-    public final byte M;
-    public final Object N;
+public final class cg1 extends FrameLayout implements oxb {
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final ig1 c;
 
-    public cg1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.M = b;
-        this.N = obj;
-    }
-
-    @Override
-    public final int a() {
-        switch (this.M) {
-            case 4:
-                return ((UndoView) this.N).a;
-            default:
-                return super.a();
+    public cg1(ig1 ig1Var, Activity activity) {
+        super(activity);
+        int i;
+        this.c = ig1Var;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        this.a = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        xyb.D(editTextBoldCursor, vxb.B6, null);
+        int i2 = vxb.A6;
+        xyb.X(editTextBoldCursor, i2, null);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        if (fi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 48);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(fi6.M0(2131743206, null));
+        xyb.l(editTextBoldCursor, 30, i2, null);
+        editTextBoldCursor.setCursorSize(bm.M(19.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 4));
+        String str = ig1Var.r;
+        long j = ig1Var.y;
+        editTextBoldCursor.setText(str);
+        editTextBoldCursor.addTextChangedListener(new d7(this, (byte) 5));
+        int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i3 != 0) {
+            editTextBoldCursor.setEnabled(false);
+        }
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setMaxLines(1);
+        textView.setLines(1);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setSingleLine(true);
+        textView.setText(ig1Var.getMessagesController().P2 + "/");
+        textView.setTextSize(1, 17.0f);
+        xyb.X(textView, i2, null);
+        textView.setGravity((fi6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-bm.M(3.0f));
+        linearLayout.addView(textView, x2f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, x2f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, x2f.e(-1, -1, 48));
+        if (i3 != 0) {
+            editTextBoldCursor.setAlpha(0.6f);
+            textView.setAlpha(0.6f);
         }
     }
 
     @Override
-    public final int c() {
-        switch (this.M) {
-            case 3:
-                Integer num = ((rtb) this.N).d;
-                if (num != null) {
-                    return num.intValue();
-                }
-                return super.c();
-            default:
-                return super.c();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setCursorColor(vxb.v0(null, vxb.A6, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((ri2) obj).f();
-                return;
-            case 3:
-                rtb rtbVar = (rtb) obj;
-                rtbVar.b();
-                super.onDraw(canvas);
-                rtbVar.a();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        String str;
-        byte b = this.M;
-        Object obj = this.N;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = am.V2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new pr4(jwb.p7, ((dg1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    dgc[] dgcVarArr = (dgc[]) charSequence.getSpans(0, charSequence.length(), dgc.class);
-                    while (i < dgcVarArr.length) {
-                        charSequence.setSpan(new j41(this, (byte) 1), charSequence.getSpanStart(dgcVarArr[i]), charSequence.getSpanEnd(dgcVarArr[i]), 33);
-                        charSequence.removeSpan(dgcVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 1:
-                pj1 pj1Var = (pj1) obj;
-                if (charSequence != 0) {
-                    charSequence = am.V2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new pr4(jwb.p7, pj1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    dgc[] dgcVarArr2 = (dgc[]) charSequence.getSpans(0, charSequence.length(), dgc.class);
-                    EditTextBoldCursor editTextBoldCursor = pj1Var.x;
-                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
-                        str = pj1Var.x.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    while (i < dgcVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(dgcVarArr2[i]), charSequence.getSpanEnd(dgcVarArr2[i]), 33);
-                        charSequence.removeSpan(dgcVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 2:
-                super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-        }
-    }
-
-    public cg1(rtb rtbVar, Context context, ec6 ec6Var, ewb ewbVar) {
-        super(context, ec6Var, ewbVar);
-        this.M = (byte) 3;
-        this.N = rtbVar;
-    }
-
-    public cg1(UndoView undoView, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.M = (byte) 4;
-        this.N = undoView;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,17 +1,76 @@
 package defpackage;
-public final class qm2 {
-    public static final qm2 d = new qm2(0, 0, false);
-    public final int a;
-    public final int b;
-    public final boolean c;
 
-    public qm2(int i, int i2, boolean z) {
-        this.c = z;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
+public final class qm2 extends CharacterStyle {
+    public final int a;
+
+    public qm2(int i) {
         this.a = i;
-        this.b = i2;
     }
 
-    public static qm2 a(int i) {
-        return new qm2(i, -1, false);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = rv8.b;
+        int i2 = this.a & 255;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
+            case 1:
+                i = vxb.rl;
+                break;
+            case 2:
+                i = vxb.sl;
+                break;
+            case 3:
+                i = vxb.tl;
+                break;
+            case 4:
+                i = vxb.ul;
+                break;
+            case 5:
+                i = vxb.vl;
+                break;
+            case 6:
+                i = vxb.wl;
+                break;
+            case 7:
+                i = vxb.xl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(vxb.v0(null, i, false));
+        }
     }
 }

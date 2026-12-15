@@ -1,17 +1,15 @@
 package defpackage;
-public final class sse implements fy7 {
-    public static final sse a = new Object();
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class sse {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (oef.G == null) {
+                oef.G = new oef((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", zu2.l(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

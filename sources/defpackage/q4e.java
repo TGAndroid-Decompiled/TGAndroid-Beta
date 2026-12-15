@@ -1,17 +1,35 @@
 package defpackage;
-public final class q4e implements fy7 {
-    public static final q4e a = new Object();
+public final class q4e extends jhe {
+    private static final q4e zzb;
+    private int zzd;
+    private u5e zze;
+    private u5e zzf;
+    private int zzg;
 
     static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)));
+        ?? jheVar = new jhe();
+        zzb = jheVar;
+        jhe.k(q4e.class, jheVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new lfe(zzb);
+                }
+                return new jhe();
+            }
+            return new bqe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", f6e.b});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

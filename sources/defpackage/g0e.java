@@ -1,12 +1,17 @@
 package defpackage;
+public final class g0e implements cz7 {
+    public static final g0e a = new Object();
 
-import java.io.IOException;
-public abstract class g0e {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            xpb.f(e);
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

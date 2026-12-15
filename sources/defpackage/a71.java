@@ -1,49 +1,28 @@
 package defpackage;
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
+import android.os.Build;
+import android.os.IBinder;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
-public final class a71 {
-    public static final String b = ip2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+public abstract class a71 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    public a71() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = ip2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
-    }
-
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
-    }
-
-    public final String toString() {
-        return this.a;
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 30) {
+            i = IBinder.getSuggestedMaxIpcSizeBytes();
+        } else {
+            i = 65536;
+        }
+        a = i;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

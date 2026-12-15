@@ -1,31 +1,15 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
-public interface dr {
-    boolean a();
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
+public final class dr extends View.BaseSavedState {
+    public static final Parcelable.Creator<dr> CREATOR = new p41((byte) 3);
+    public boolean a;
 
-    int b();
-
-    void c(int i);
-
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable h();
-
-    void i(CharSequence charSequence);
-
-    void j(Drawable drawable);
-
-    void k(int i);
-
-    void l(int i);
-
-    void m(int i, int i2);
-
-    int n();
-
-    void o(ListAdapter listAdapter);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
+    }
 }

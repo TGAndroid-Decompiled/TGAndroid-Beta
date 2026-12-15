@@ -1,37 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 public final class ut6 implements Runnable {
     public final byte a;
-    public final vt6 b;
+    public final boolean[] b;
+    public final de c;
 
-    public ut6(vt6 vt6Var, byte b) {
+    public ut6(de deVar, boolean[] zArr, byte b) {
         this.a = b;
-        this.b = vt6Var;
+        this.c = deVar;
+        this.b = zArr;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        vt6 vt6Var = this.b;
+        boolean[] zArr = this.b;
+        de deVar = this.c;
         switch (b) {
             case 0:
-                vt6Var.d();
-                am.f3(new ut6(vt6Var, (byte) 1));
-                return;
-            default:
-                vt6Var.X = false;
-                vt6Var.Y = false;
-                vt6Var.Z = null;
-                ArrayList arrayList = vt6Var.a0;
-                vt6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                if (!zArr[0]) {
+                    deVar.show();
                     return;
                 }
                 return;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.J1;
+                if (!zArr[0]) {
+                    deVar.show();
+                    return;
+                }
+                return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.J1;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.J1;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
         }
+    }
+
+    public ut6(boolean[] zArr, de deVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = deVar;
     }
 }

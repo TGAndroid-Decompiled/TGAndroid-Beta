@@ -1,11 +1,16 @@
 package defpackage;
+public final class lq7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-import androidx.core.widget.NestedScrollView;
-public abstract class lq7 {
-    public static void a(NestedScrollView nestedScrollView, float f) {
-        try {
-            nestedScrollView.setFrameContentVelocity(f);
-        } catch (LinkageError unused) {
-        }
+    public lq7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

@@ -1,196 +1,152 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pdb implements RequestDelegate {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class pdb extends FrameLayout {
+    public static int H;
+    public float E;
+    public boolean F;
+    public float G;
     public final byte a;
-    public final meb b;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public final mf0 e;
+    public final ImageView f;
+    public final ba9 h;
+    public final View n;
+    public boolean r;
+    public final int s;
+    public aqb w;
+    public boolean x;
+    public ValueAnimator y;
 
-    public pdb(meb mebVar, byte b) {
-        this.a = b;
-        this.b = mebVar;
+    public pdb(Context context, int i) {
+        super(context);
+        this.a = i;
+        int i2 = H;
+        H = i2 + 1;
+        this.s = i2;
+        if (i == 2) {
+            mf0 mf0Var = new mf0(getContext());
+            this.e = mf0Var;
+            mf0Var.setLayerNum(1);
+            mf0Var.setAspectFit(false);
+            mf0Var.setRoundRadius(bm.M(6.0f));
+            addView(mf0Var, x2f.e(26, 26, 17));
+            this.n = mf0Var;
+        } else if (i == 1) {
+            ImageView imageView = new ImageView(context);
+            this.f = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            addView(imageView, x2f.e(24, 24, 17));
+            this.n = imageView;
+        } else {
+            mf0 mf0Var2 = new mf0(getContext());
+            this.e = mf0Var2;
+            mf0Var2.setLayerNum(1);
+            mf0Var2.setAspectFit(true);
+            mf0Var2.setRoundRadius(bm.M(6.0f));
+            addView(mf0Var2, x2f.e(26, 26, 17));
+            this.n = mf0Var2;
+        }
+        ba9 ba9Var = new ba9(context, (byte) 5);
+        this.h = ba9Var;
+        ba9Var.addOnLayoutChangeListener(new bm1(this, (byte) 12));
+        ba9Var.setLines(1);
+        ba9Var.setEllipsize(TextUtils.TruncateAt.END);
+        ba9Var.setTextSize(1, 11.0f);
+        ba9Var.setGravity(1);
+        xyb.X(ba9Var, vxb.A6, null);
+        addView(ba9Var, x2f.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
+        ba9Var.setVisibility(8);
     }
 
-    @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(float f) {
+        float f2;
+        float f3;
         byte b = this.a;
-        final meb mebVar = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        boolean z = true;
-                        TLObject tLObject2 = tLObject;
-                        meb mebVar2 = mebVar;
-                        switch (b2) {
-                            case 0:
-                                HashSet hashSet = mebVar2.L;
-                                int i = mebVar2.a;
-                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
-                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
-                                    li7.s1(i).k4(tL_contacts_blocked.users, false);
-                                    li7.s1(i).d4(tL_contacts_blocked.chats, false);
-                                    hashSet.clear();
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
-                                        i2++;
-                                        hashSet.add(Long.valueOf(fi3.n(tL_peerBlocked.peer_id)));
-                                    }
-                                    mebVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
-                                    mebVar2.O = true;
-                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
-                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
-                                    li7.s1(i).k4(tL_contacts_blockedSlice.users, false);
-                                    li7.s1(i).d4(tL_contacts_blockedSlice.chats, false);
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
-                                    int size2 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (i3 < size2) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
-                                        i3++;
-                                        hashSet.add(Long.valueOf(fi3.n(tL_peerBlocked2.peer_id)));
-                                    }
-                                    mebVar2.N = tL_contacts_blockedSlice.count;
-                                    if (hashSet.size() < mebVar2.N) {
-                                        z = false;
-                                    }
-                                    mebVar2.O = z;
-                                } else {
-                                    return;
-                                }
-                                ru7.f(i).k(200, new Object[0]);
-                                mebVar2.P = false;
-                                mebVar2.Q = System.currentTimeMillis();
-                                return;
-                            default:
-                                int i4 = mebVar2.a;
-                                ArrayList arrayList3 = mebVar2.T;
-                                arrayList3.clear();
-                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
-                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
-                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
-                                    li7.s1(i4).d4(arrayList4, false);
-                                    int size3 = arrayList4.size();
-                                    int i5 = 0;
-                                    while (i5 < size3) {
-                                        TLRPC.Chat chat = arrayList4.get(i5);
-                                        i5++;
-                                        arrayList3.add(li7.l1(chat));
-                                    }
-                                }
-                                mebVar2.U = false;
-                                mebVar2.V = true;
-                                ru7.f(i4).k(202, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        boolean z = true;
-                        TLObject tLObject2 = tLObject;
-                        meb mebVar2 = mebVar;
-                        switch (b2) {
-                            case 0:
-                                HashSet hashSet = mebVar2.L;
-                                int i = mebVar2.a;
-                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
-                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
-                                    li7.s1(i).k4(tL_contacts_blocked.users, false);
-                                    li7.s1(i).d4(tL_contacts_blocked.chats, false);
-                                    hashSet.clear();
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
-                                        i2++;
-                                        hashSet.add(Long.valueOf(fi3.n(tL_peerBlocked.peer_id)));
-                                    }
-                                    mebVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
-                                    mebVar2.O = true;
-                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
-                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
-                                    li7.s1(i).k4(tL_contacts_blockedSlice.users, false);
-                                    li7.s1(i).d4(tL_contacts_blockedSlice.chats, false);
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
-                                    int size2 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (i3 < size2) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
-                                        i3++;
-                                        hashSet.add(Long.valueOf(fi3.n(tL_peerBlocked2.peer_id)));
-                                    }
-                                    mebVar2.N = tL_contacts_blockedSlice.count;
-                                    if (hashSet.size() < mebVar2.N) {
-                                        z = false;
-                                    }
-                                    mebVar2.O = z;
-                                } else {
-                                    return;
-                                }
-                                ru7.f(i).k(200, new Object[0]);
-                                mebVar2.P = false;
-                                mebVar2.Q = System.currentTimeMillis();
-                                return;
-                            default:
-                                int i4 = mebVar2.a;
-                                ArrayList arrayList3 = mebVar2.T;
-                                arrayList3.clear();
-                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
-                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
-                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
-                                    li7.s1(i4).d4(arrayList4, false);
-                                    int size3 = arrayList4.size();
-                                    int i5 = 0;
-                                    while (i5 < size3) {
-                                        TLRPC.Chat chat = arrayList4.get(i5);
-                                        i5++;
-                                        arrayList3.add(li7.l1(chat));
-                                    }
-                                }
-                                mebVar2.U = false;
-                                mebVar2.V = true;
-                                ru7.f(i4).k(202, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 2:
-                mebVar.getClass();
-                am.f3(new odb(mebVar, (byte) 1));
-                return;
-            case 3:
-                mebVar.getClass();
-                if (tL_error == null) {
-                    am.f3(new odb(mebVar, (byte) 1));
-                    return;
-                }
-                return;
-            case 4:
-                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                if (updates != null) {
-                    li7.s1(mebVar.a).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
-                    am.f3(new odb(mebVar, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                am.f3(new j0b(mebVar, tLObject, tL_error, (byte) 17));
-                return;
+        if (b == 2) {
+            return;
+        }
+        boolean z = this.r;
+        View view = this.n;
+        if (z) {
+            if (b == 1) {
+                f2 = 24.0f;
+                f3 = 38.0f;
+            } else {
+                f2 = 26.0f;
+                f3 = 44.0f;
+            }
+            int i = r3a.u0;
+            float f4 = 1.0f - f;
+            view.setTranslationY((((bm.M(36.0f - f2) / 2.0f) - (bm.M(86.0f - f3) / 2.0f)) * f4) - (bm.M(8.0f) * f));
+            view.setTranslationX(((bm.M(33.0f - f2) / 2.0f) - (bm.M(64.0f - f3) / 2.0f)) * f4);
+            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
+            ba9 ba9Var = this.h;
+            ba9Var.setAlpha(max);
+            ba9Var.setTranslationY((-bm.M(40.0f)) * f4);
+            ba9Var.setTranslationX((-bm.M(12.0f)) * f4);
+            view.setPivotX(0.0f);
+            view.setPivotY(0.0f);
+            float f5 = ((f2 / f3) * f4) + f;
+            view.setScaleX(f5);
+            view.setScaleY(f5);
+            return;
+        }
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+        view.setScaleX(1.0f);
+        view.setScaleY(1.0f);
+    }
+
+    public float getTextWidth() {
+        return this.G;
+    }
+
+    public void setExpanded(boolean z) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        byte b = this.a;
+        if (b != 2) {
+            this.r = z;
+            if (b == 1) {
+                f = 24.0f;
+                f2 = 38.0f;
+            } else {
+                f = 26.0f;
+                f2 = 44.0f;
+            }
+            View view = this.n;
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (z) {
+                f3 = f2;
+            } else {
+                f3 = f;
+            }
+            layoutParams.width = bm.M(f3);
+            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
+            if (z) {
+                f = f2;
+            }
+            layoutParams2.height = bm.M(f);
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            this.h.setVisibility(i);
+            if (b != 1 && this.x) {
+                this.e.setRoundRadius(bm.M(view.getLayoutParams().width / 2.0f));
+            }
         }
     }
 }

@@ -1,42 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class a46 extends hw1 {
-    public final l46 Zd;
+import android.view.View;
+import android.view.ViewTreeObserver;
+public final class a46 implements View.OnAttachStateChangeListener {
+    public final boolean a;
+    public final View b;
+    public final b46 c;
 
-    public a46(l46 l46Var) {
-        super(null);
-        this.Zd = l46Var;
+    public a46(b46 b46Var, boolean z, View view) {
+        this.c = b46Var;
+        this.a = z;
+        this.b = view;
     }
 
     @Override
-    public final boolean Y7() {
-        return false;
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        b46 b46Var = this.c;
+        if (z) {
+            b46Var.b = view.getRootView();
+        }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(b46Var.j);
+        view2.addOnLayoutChangeListener(b46Var.i);
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return am.X(this.Zd.getContext());
-    }
-
-    @Override
-    public final ewb getResourceProvider() {
-        return this.Zd.q1;
-    }
-
-    @Override
-    public final TLRPC.User i() {
-        return djc.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        b46 b46Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(b46Var.j);
+        view2.removeOnLayoutChangeListener(b46Var.i);
     }
 }

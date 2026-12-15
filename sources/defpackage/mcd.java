@@ -1,73 +1,71 @@
 package defpackage;
 
-import java.util.Random;
-public final class mcd extends Random {
-    public long a;
-    public long b;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+public final class mcd extends WindowInsetsAnimation$Callback {
+    public final ccd a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    @Override
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    public mcd(ccd ccdVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = ccdVar;
     }
 
-    @Override
-    public final boolean nextBoolean() {
-        if (nextLong() >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
+    public final pcd a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        pcd pcdVar = (pcd) hashMap.get(windowInsetsAnimation);
+        if (pcdVar == null) {
+            pcdVar = new pcd(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                pcdVar.a = new ncd(windowInsetsAnimation);
             }
+            hashMap.put(windowInsetsAnimation, pcdVar);
         }
+        return pcdVar;
     }
 
-    @Override
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
     }
 
-    @Override
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
     }
 
-    @Override
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
         }
-        ul4.i("No seed set");
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            pcd a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        edd h = edd.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
+    }
+
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        jgc e = this.a.e(a(windowInsetsAnimation), new jgc(bounds));
+        e.getClass();
+        pf3.d();
+        return pf3.a(((sw5) e.b).d(), ((sw5) e.c).d());
     }
 }

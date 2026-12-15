@@ -33,7 +33,7 @@ public class d3 implements Iterator {
         if (m3Var.c == ((Collection) this.c)) {
             return;
         }
-        ug.b();
+        vg.b();
     }
 
     public final void b() {
@@ -44,7 +44,7 @@ public class d3 implements Iterator {
                 m3 m3Var = (m3) obj;
                 m3Var.zzb();
                 if (m3Var.c != ((Collection) this.c)) {
-                    ug.b();
+                    vg.b();
                     return;
                 }
                 return;
@@ -52,7 +52,7 @@ public class d3 implements Iterator {
                 m3 m3Var2 = (m3) obj;
                 m3Var2.zzb();
                 if (m3Var2.c != ((Collection) this.c)) {
-                    ug.b();
+                    vg.b();
                     return;
                 }
                 return;
@@ -110,14 +110,14 @@ public class d3 implements Iterator {
                 Map.Entry entry3 = (Map.Entry) it.next();
                 this.c = (Collection) entry3.getValue();
                 Object key = entry3.getKey();
-                jvf jvfVar = (jvf) ((e3) obj).e;
+                bxf bxfVar = (bxf) ((e3) obj).e;
                 List list = (List) ((Collection) entry3.getValue());
                 if (list instanceof RandomAccess) {
-                    m3Var = new m3(jvfVar, key, list, (m3) null);
+                    m3Var = new m3(bxfVar, key, list, (m3) null);
                 } else {
-                    m3Var = new m3(jvfVar, key, list, (m3) null);
+                    m3Var = new m3(bxfVar, key, list, (m3) null);
                 }
-                return new smd(key, m3Var);
+                return new kod(key, m3Var);
             case 5:
                 b();
                 return it.next();
@@ -125,14 +125,14 @@ public class d3 implements Iterator {
                 Map.Entry entry4 = (Map.Entry) it.next();
                 this.c = (Collection) entry4.getValue();
                 Object key2 = entry4.getKey();
-                ald aldVar = (ald) ((e3) obj).e;
+                tmd tmdVar = (tmd) ((e3) obj).e;
                 List list2 = (List) ((Collection) entry4.getValue());
                 if (list2 instanceof RandomAccess) {
-                    m3Var2 = new m3(aldVar, key2, list2, (m3) null);
+                    m3Var2 = new m3(tmdVar, key2, list2, (m3) null);
                 } else {
-                    m3Var2 = new m3(aldVar, key2, list2, (m3) null);
+                    m3Var2 = new m3(tmdVar, key2, list2, (m3) null);
                 }
-                return new lpd(key2, m3Var2);
+                return new drd(key2, m3Var2);
             default:
                 Map.Entry entry5 = (Map.Entry) it.next();
                 this.c = entry5;
@@ -151,9 +151,9 @@ public class d3 implements Iterator {
                 if (((Collection) this.c) != null) {
                     z = true;
                 }
-                g5f.o("no calls to next() since the last call to remove()", z);
+                a7f.o("no calls to next() since the last call to remove()", z);
                 it.remove();
-                ((so7) ((e3) obj).e).f -= ((Collection) this.c).size();
+                ((op7) ((e3) obj).e).f -= ((Collection) this.c).size();
                 ((Collection) this.c).clear();
                 this.c = null;
                 return;
@@ -161,7 +161,7 @@ public class d3 implements Iterator {
                 if (((Map.Entry) this.c) != null) {
                     z = true;
                 }
-                g5f.o("no calls to next() since the last call to remove()", z);
+                a7f.o("no calls to next() since the last call to remove()", z);
                 Collection collection = (Collection) ((Map.Entry) this.c).getValue();
                 it.remove();
                 ((f3) obj).c.f -= collection.size();
@@ -171,14 +171,14 @@ public class d3 implements Iterator {
             case 2:
                 it.remove();
                 m3 m3Var = (m3) obj;
-                ((so7) m3Var.f).f--;
+                ((op7) m3Var.f).f--;
                 m3Var.j();
                 return;
             case 3:
                 it.remove();
                 m3 m3Var2 = (m3) obj;
-                ald aldVar = (ald) m3Var2.f;
-                aldVar.d--;
+                tmd tmdVar = (tmd) m3Var2.f;
+                tmdVar.d--;
                 m3Var2.l();
                 return;
             case 4:
@@ -192,7 +192,7 @@ public class d3 implements Iterator {
                     this.c = null;
                     return;
                 }
-                xpb.d("no calls to next() since the last call to remove()");
+                irb.b("no calls to next() since the last call to remove()");
                 return;
             case 5:
                 it.remove();
@@ -204,12 +204,12 @@ public class d3 implements Iterator {
                 }
                 if (z) {
                     it.remove();
-                    ((ald) ((e3) obj).e).d -= ((Collection) this.c).size();
+                    ((tmd) ((e3) obj).e).d -= ((Collection) this.c).size();
                     ((Collection) this.c).clear();
                     this.c = null;
                     return;
                 }
-                xpb.d("no calls to next() since the last call to remove()");
+                irb.b("no calls to next() since the last call to remove()");
                 return;
             default:
                 Map.Entry entry = (Map.Entry) this.c;
@@ -219,12 +219,12 @@ public class d3 implements Iterator {
                 if (z) {
                     Collection collection2 = (Collection) entry.getValue();
                     it.remove();
-                    ((tid) obj).c.d -= collection2.size();
+                    ((nkd) obj).c.d -= collection2.size();
                     collection2.clear();
                     this.c = null;
                     return;
                 }
-                xpb.d("no calls to next() since the last call to remove()");
+                irb.b("no calls to next() since the last call to remove()");
                 return;
         }
     }
@@ -245,13 +245,13 @@ public class d3 implements Iterator {
     public d3(e3 e3Var, byte b) {
         this.a = (byte) 4;
         this.d = e3Var;
-        this.b = ((kr2) e3Var.d).entrySet().iterator();
+        this.b = ((wr2) e3Var.d).entrySet().iterator();
     }
 
     public d3(e3 e3Var, char c) {
         this.a = (byte) 6;
         this.d = e3Var;
-        this.b = ((kr2) e3Var.d).entrySet().iterator();
+        this.b = ((wr2) e3Var.d).entrySet().iterator();
     }
 
     public d3(m3 m3Var, ListIterator listIterator, byte b) {

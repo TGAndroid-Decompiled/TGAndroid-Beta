@@ -1,44 +1,17 @@
 package defpackage;
+public final class f0f implements cz7 {
+    public static final f0f a = new Object();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class f0f extends scd {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public f0f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
     }
 
     @Override
-    public final void P(Status status, cv5 cv5Var) {
-        switch (this.b) {
-            case 0:
-                return;
-            default:
-                status.getClass();
-                z8f.a(status, cv5Var, this.c);
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void f(Status status, v74 v74Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                z8f.a(status, v74Var, this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void T(Status status, v74 v74Var) {
-    }
-
-    private final void U(Status status, cv5 cv5Var) {
+        throw new ClassCastException();
     }
 }

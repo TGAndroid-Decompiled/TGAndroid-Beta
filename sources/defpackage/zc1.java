@@ -1,205 +1,90 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-public final class zc1 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public final yc1 c;
-    public final yc1 d;
-    public boolean e;
-    public final fn f;
-    private final Path g;
-    public final byte h;
-    public float i;
-    public float j;
-    public float k;
-    public int l;
-    public boolean m;
-    public float n;
-    public float o;
-    public boolean p;
-    public long q;
-    public boolean r;
-    public final float[] s;
-    public final float[] t;
-    public final float[] u;
-    public final boolean[] v;
-    public int w;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class zc1 extends d87 {
+    public final byte W;
+    public final KeyEvent.Callback a0;
 
-    public zc1(int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        yc1 yc1Var = new yc1(this, (byte) 0);
-        this.c = yc1Var;
-        yc1 yc1Var2 = new yc1(this, (byte) 1);
-        this.d = yc1Var2;
-        this.e = false;
-        ct0 ct0Var = new ct0(this, (byte) 22);
-        r63 r63Var = r63.h;
-        this.f = new fn(ct0Var, 350L, r63Var, 0);
-        this.g = new Path();
-        this.i = 21.0f;
-        this.s = new float[12];
-        this.t = new float[12];
-        this.u = new float[12];
-        this.v = new boolean[12];
-        this.w = 1831565813;
-        this.h = i;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(am.O(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        yc1Var.n(0.3f, 250L, r63Var);
-        yc1Var.x(am.q1("fonts/num.otf"));
-        yc1Var.w(am.O(12.0f));
-        yc1Var.b = 17;
-        yc1Var2.n(0.3f, 250L, r63Var);
-        yc1Var2.x(am.q1("fonts/num.otf"));
-        yc1Var2.w(am.O(12.0f));
-        yc1Var2.b = 17;
-        g(-1, -15033089, -1);
-    }
-
-    public static float a(float f) {
-        if (f < 0.0f) {
-            return 0.0f;
-        }
-        if (f > 1.0f) {
-            return 1.0f;
-        }
-        return f;
-    }
-
-    public final void b(android.graphics.Canvas r33, float r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc1.b(android.graphics.Canvas, float):void");
-    }
-
-    public final float c() {
-        int i = this.w;
-        int i2 = i ^ (i << 13);
-        int i3 = i2 ^ (i2 >>> 17);
-        int i4 = i3 ^ (i3 << 5);
-        this.w = i4;
-        return (i4 >>> 8) / 1.6777216E7f;
-    }
-
-    public final void d(boolean z) {
-        PorterDuffXfermode porterDuffXfermode;
-        if (this.m != z) {
-            this.m = z;
-            PorterDuffXfermode porterDuffXfermode2 = null;
-            if (z) {
-                porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.CLEAR);
-            } else {
-                porterDuffXfermode = null;
-            }
-            this.a.setXfermode(porterDuffXfermode);
-            TextPaint textPaint = this.c.a;
-            if (z) {
-                porterDuffXfermode2 = new PorterDuffXfermode(PorterDuff.Mode.CLEAR);
-            }
-            textPaint.setXfermode(porterDuffXfermode2);
-        }
+    public zc1(KeyEvent.Callback callback, Context context, long j, e eVar, rxb rxbVar, byte b) {
+        super(context, j, 0L, eVar, rxbVar);
+        this.W = b;
+        this.a0 = callback;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        b(canvas, 1.0f);
-    }
-
-    public final void e(float f) {
-        this.d.w(am.O(f));
-        this.c.w(am.O(f));
-    }
-
-    public final void f(int i, boolean z, boolean z2) {
-        boolean z3;
-        this.c.t(String.valueOf(i), z2, true);
-        this.d.t(String.valueOf(i), z2, true);
-        boolean z4 = this.p;
-        fn fnVar = this.f;
-        if (z4 && z2 && z != this.e) {
-            this.q = SystemClock.uptimeMillis();
-            this.r = z;
-            if (z) {
-                for (int i2 = 0; i2 < 12; i2++) {
-                    this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
-                    this.t[i2] = am.O((c() * 5.0f) + 7.0f);
-                    this.u[i2] = am.O((c() * 0.8f) + 1.0f) / 2.0f;
-                    if ((i2 & 1) == 1) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    this.v[i2] = z3;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.W) {
+            case 0:
+                dd1 dd1Var = (dd1) this.a0;
+                Paint paint = dd1Var.e;
+                RectF rectF = dd1Var.z0;
+                rectF.set(rect);
+                boolean g = dd1Var.g();
+                gn0 gn0Var = dd1Var.U;
+                if (g) {
+                    dd1Var.h(gn0Var, canvas, dd1Var.z0, f, false, -dd1Var.N.getX(), -dd1Var.N.getY(), false);
+                    return;
                 }
-            }
-            this.e = z;
-            fnVar.f(z, true);
-            invalidateSelf();
-            return;
+                Paint c = gn0Var.c(1.0f);
+                if (c == null) {
+                    paint.setAlpha(128);
+                    canvas.drawRoundRect(rectF, f, f, paint);
+                    return;
+                }
+                canvas.drawRoundRect(rectF, f, f, c);
+                paint.setAlpha(80);
+                canvas.drawRoundRect(rectF, f, f, paint);
+                return;
+            default:
+                super.f(canvas, rect, f);
+                return;
         }
-        if (z4 && !z2) {
-            this.q = 0L;
+    }
+
+    @Override
+    public final boolean h() {
+        switch (this.W) {
+            case 0:
+                return true;
+            default:
+                return super.h();
         }
-        this.e = z;
-        if (!z2) {
-            fnVar.f(z, true);
+    }
+
+    @Override
+    public final void i() {
+        switch (this.W) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) this.a0).p1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        invalidateSelf();
-    }
-
-    public final void g(int i, int i2, int i3) {
-        this.l = i;
-        this.a.setColor(i);
-        this.c.u(i);
-        this.d.u(i3);
-        this.b.setColor(i2);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return am.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return am.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        this.n = getBounds().centerX();
-        this.o = getBounds().centerY();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.n = getBounds().centerX();
-        this.o = getBounds().centerY();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void n(boolean z) {
+        switch (this.W) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) this.a0).p1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

@@ -1,46 +1,85 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class nk6 implements Runnable {
-    public final byte a;
-    public final zl6 b;
+import sun.misc.Unsafe;
+public class nk6 {
+    public static final long a = cy.a.objectFieldOffset(nk6.class.getDeclaredField("_cur$volatile"));
+    private volatile Object _cur$volatile = new pk6(8, false);
 
-    public nk6(zl6 zl6Var, byte b) {
-        this.a = b;
-        this.b = zl6Var;
+    public final boolean a(Runnable runnable) {
+        nk6 nk6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            pk6 pk6Var = (pk6) unsafe.getObjectVolatile(this, j);
+            int a2 = pk6Var.a(runnable);
+            if (a2 == 0) {
+                return true;
+            }
+            if (a2 != 1) {
+                if (a2 != 2) {
+                    nk6Var = this;
+                } else {
+                    return false;
+                }
+            } else {
+                pk6 c = pk6Var.c();
+                while (true) {
+                    Unsafe unsafe2 = cy.a;
+                    nk6Var = this;
+                    if (!unsafe2.compareAndSwapObject(nk6Var, a, pk6Var, c) && unsafe2.getObjectVolatile(nk6Var, j) == pk6Var) {
+                        this = nk6Var;
+                    }
+                }
+            }
+            this = nk6Var;
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        zl6 zl6Var = this.b;
-        switch (b) {
-            case 0:
-                zl6Var.N.m();
+    public final void b() {
+        nk6 nk6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            pk6 pk6Var = (pk6) unsafe.getObjectVolatile(this, j);
+            if (pk6Var.b()) {
                 return;
-            case 1:
-                zl6Var.O = null;
-                zl6Var.P = null;
-                zl6Var.o(true);
-                zl6Var.e.n(null, null, zl6Var.f, null);
-                lj1 lj1Var = zl6Var.n;
-                z99 z99Var = zl6Var.K;
-                lj1Var.setAnimation(z99Var);
-                z99Var.I(0);
-                zl6Var.M = true;
-                return;
-            case 2:
-                zl6Var.M = true;
-                return;
-            default:
-                EditTextBoldCursor editTextBoldCursor = zl6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    am.H3(editTextBoldCursor);
-                    return;
+            }
+            pk6 c = pk6Var.c();
+            while (true) {
+                nk6Var = this;
+                if (!cy.a.compareAndSwapObject(nk6Var, a, pk6Var, c) && cy.a.getObjectVolatile(nk6Var, j) == pk6Var) {
+                    this = nk6Var;
                 }
-                return;
+            }
+            this = nk6Var;
+        }
+    }
+
+    public final int c() {
+        pk6 pk6Var = (pk6) cy.a.getObjectVolatile(this, a);
+        pk6Var.getClass();
+        long longVolatile = cy.a.getLongVolatile(pk6Var, pk6.g);
+        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
+    }
+
+    public final Object d() {
+        nk6 nk6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            pk6 pk6Var = (pk6) unsafe.getObjectVolatile(this, j);
+            Object d = pk6Var.d();
+            if (d != pk6.e) {
+                return d;
+            }
+            pk6 c = pk6Var.c();
+            while (true) {
+                nk6Var = this;
+                if (!cy.a.compareAndSwapObject(nk6Var, a, pk6Var, c) && cy.a.getObjectVolatile(nk6Var, j) == pk6Var) {
+                    this = nk6Var;
+                }
+            }
+            this = nk6Var;
         }
     }
 }

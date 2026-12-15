@@ -6,8 +6,8 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 public final class u31 extends FrameLayout {
-    public final fn a;
-    public final fn b;
+    public final gn a;
+    public final gn b;
     public final Paint c;
     public final RectF d;
     public final long e;
@@ -16,14 +16,14 @@ public final class u31 extends FrameLayout {
     public u31(v31 v31Var, Activity activity) {
         super(activity);
         this.f = v31Var;
-        r63 r63Var = r63.h;
-        this.a = new fn(320L, this, r63Var);
-        this.b = new fn(320L, this, r63Var);
+        f73 f73Var = f73.h;
+        this.a = new gn(320L, this, f73Var);
+        this.b = new gn(320L, this, f73Var);
         Paint paint = new Paint(1);
         this.c = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setColor(268435455);
-        paint.setStrokeWidth(am.M(1.66f));
+        paint.setStrokeWidth(bm.M(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
         this.d = new RectF();
@@ -45,17 +45,17 @@ public final class u31 extends FrameLayout {
         float width = getWidth() / 2.0f;
         float height = getHeight() / 2.0f;
         RectF rectF = this.d;
-        rectF.set(width - am.O(13.0f), height - am.O(13.0f), am.O(13.0f) + width, am.O(13.0f) + height);
+        rectF.set(width - bm.O(13.0f), height - bm.O(13.0f), bm.O(13.0f) + width, bm.O(13.0f) + height);
         float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
         float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
         for (int i2 = 0; i2 < 4; i2++) {
-            eb4 eb4Var = bk2.h;
-            eb4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += eb4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
+            sb4 sb4Var = nk2.h;
+            sb4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
+            max += sb4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
         }
-        int r1 = jwb.r1((1.0f - d) * 1.0f, -1);
+        int p1 = vxb.p1((1.0f - d) * 1.0f, -1);
         Paint paint = this.c;
-        paint.setColor(r1);
+        paint.setColor(p1);
         canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
         if (e < 1.0f && d < 1.0f) {
             invalidate();

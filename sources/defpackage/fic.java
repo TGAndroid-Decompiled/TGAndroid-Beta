@@ -1,19 +1,41 @@
 package defpackage;
-public final class fic extends r58 {
-    public final bu5 c;
 
-    public fic(String str, dh9 dh9Var) {
-        super(str, null, false, 1);
-        this.c = bu5.q(dh9Var);
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class fic extends URLSpan {
+    public final owb a;
+    public boolean b;
+
+    public fic(String str, owb owbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = owbVar;
     }
 
     @Override
-    public final String getMessage() {
-        String message = super.getMessage();
-        bu5 bu5Var = this.c;
-        if (bu5Var.isEmpty()) {
-            return message;
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
         }
-        return message + "\nsniff failures: " + bu5Var;
+        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        owb owbVar = this.a;
+        if (owbVar != null) {
+            owbVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
+            }
+            textPaint.setUnderlineText(z);
+        }
     }
 }

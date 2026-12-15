@@ -1,119 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import java.io.Closeable;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class lhb extends vy0 implements nu7 {
-    public final int h1;
-    public ArrayList i1;
-    public final TLRPC.InputPeer j1;
-    public final ye9 k1;
-    public final khb l1;
-    public final TextView m1;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.TreeMap;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class lhb {
+    public static jp3 A;
+    public static final long[] y = {30000, 90000};
+    public static String z;
+    public final String b;
+    public final jhb c;
+    public final Runnable e;
+    public jp3 f;
+    public int g;
+    public boolean h;
+    public long l;
+    public long m;
+    public hhb n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public ghb t;
+    public rd1 u;
+    public float v;
+    public wn1 w;
+    public gza x;
+    public final Set a = DesugarCollections.synchronizedSet(new HashSet());
+    public int d = -1;
+    public final TreeMap i = new TreeMap();
+    public final HashMap j = new HashMap();
+    public long k = Long.MAX_VALUE;
+    public final ArrayList s = new ArrayList();
 
-    public lhb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final xkc xkcVar, final ewb ewbVar) {
-        super(1, ewbVar, context, false);
-        int i2;
-        F();
-        li7.s1(i).O1().T();
-        this.h1 = i;
-        this.i1 = li7.s1(i).O1().T;
-        this.j1 = inputPeer;
-        this.b = new ihb(this, context, ewbVar);
-        ye9 ye9Var = new ye9(context, ewbVar);
-        this.k1 = ye9Var;
-        int i3 = this.s0;
-        ye9Var.setPadding(i3, 0, i3, 0);
-        khb khbVar = new khb(this);
-        this.l1 = khbVar;
-        ye9Var.setAdapter(khbVar);
-        ye9Var.setLayoutManager(new pa6());
-        this.b.addView(ye9Var, b1f.e(-1, -1, 119));
-        ye9Var.setOnItemClickListener(new me9() {
-            @Override
-            public final void d(int i4, View view) {
-                if (i4 <= 1) {
-                    return;
-                }
-                lhb lhbVar = lhb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) lhbVar.i1.get(i4 - 2);
-                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
-                xkc xkcVar2 = xkcVar;
-                if (i5 == 0 && inputPeer2.chat_id == 0) {
-                    xkcVar2.a(inputPeer2);
-                    lhbVar.dismiss();
-                    return;
-                }
-                Context context2 = lhbVar.getContext();
-                ewb ewbVar2 = ewbVar;
-                ce ceVar = new ce(3, ewbVar2, context2);
-                ceVar.r(200L);
-                li7.s1(i).O1().j(fi3.m(inputPeer2), new xs7(ceVar, xkcVar2, inputPeer2, (byte) 13), true, ewbVar2);
-                lhbVar.dismiss();
-            }
-        });
-        ye9Var.setOnScrollListener(new jhb(this));
-        TextView textView = new TextView(getContext());
-        this.m1 = textView;
-        hxb.X(textView, jwb.G6, ewbVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(am.M(22.0f) + this.s0, am.M(2.0f), am.M(22.0f) + this.s0, am.M(14.0f));
-        hxb.h(jwb.h5, ewbVar, textView);
-        textView.setTypeface(am.o());
-        if (z) {
-            i2 = 2131744090;
+    public lhb(jhb jhbVar, long j, long j2, Runnable runnable) {
+        this.c = jhbVar;
+        this.e = runnable;
+        this.l = j;
+        this.m = j2;
+        String str = jhbVar.f() + "|" + j;
+        this.b = str;
+        if (str.equals(z)) {
+            this.f = A;
         } else {
-            i2 = 2131744091;
+            new Thread(new w40(this, j, j2, jhbVar, (byte) 16), "StoryCaptions").start();
         }
-        textView.setText(jh6.M0(i2, null));
-        this.b.addView(textView, b1f.c(-2.0f, -1));
     }
 
-    @Override
-    public final boolean A() {
-        if (y0() > ((int) (am.q.y * 0.5f))) {
+    public static int a(long j) {
+        return (int) (Math.max(0L, j) / 30000);
+    }
+
+    public static float[] b(defpackage.jhb r39, long r40, long r42, long[] r44, defpackage.lhb r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lhb.b(jhb, long, long, long[], lhb):float[]");
+    }
+
+    public static long d(int[] iArr, int i) {
+        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
+    }
+
+    public static int g(int i, int i2, float[] fArr) {
+        int max = Math.max(0, i);
+        int min = Math.min(fArr.length, i2);
+        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
+        double d = Double.MAX_VALUE;
+        while (true) {
+            int i3 = max + 1600;
+            if (i3 <= min) {
+                double d2 = 0.0d;
+                for (int i4 = max; i4 < i3; i4++) {
+                    float f = fArr[i4];
+                    d2 += f * f;
+                }
+                if (d2 < d) {
+                    max2 = max + 800;
+                    d = d2;
+                }
+                max += 800;
+            } else {
+                return max2;
+            }
+        }
+    }
+
+    public static float k(float[] fArr, float[] fArr2, int i, int i2) {
+        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
+    }
+
+    public final void c() {
+        int i;
+        Closeable[] closeableArr;
+        this.h = true;
+        i();
+        synchronized (this.a) {
+            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
+        }
+        for (Closeable closeable : closeableArr) {
+            try {
+                closeable.close();
+            } catch (Throwable unused) {
+            }
+        }
+    }
+
+    public final boolean e(int i) {
+        fhb fhbVar = (fhb) this.i.get(Integer.valueOf(i));
+        if ((fhbVar != null && fhbVar.c) || i * 30000 >= this.k) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.f3) {
-            this.i1 = li7.s1(this.h1).O1().T;
-            this.l1.f();
+    public final void f() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lhb.f():void");
+    }
+
+    public final void h(long j, long j2, ghb ghbVar) {
+        this.t = ghbVar;
+        if (this.f != null) {
+            this.l = j;
+            this.m = j2;
+            this.o = true;
+            this.r = false;
+            ArrayList arrayList = this.s;
+            if (!arrayList.isEmpty()) {
+                ghbVar.a(arrayList);
+            }
+            f();
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ru7.f(this.h1).b(this, ru7.f3);
+    public final void i() {
+        this.g++;
+        wn1 wn1Var = this.w;
+        if (wn1Var != null) {
+            wn1Var.run();
+            this.w = null;
+        }
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            if (!((fhb) it.next()).c) {
+                it.remove();
+            }
+        }
+        this.p = false;
+        this.o = false;
+        j();
+        this.t = null;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ru7.f(this.h1).n(this, ru7.f3);
-    }
-
-    public final float y0() {
-        int S;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            ye9 ye9Var = this.k1;
-            if (i < ye9Var.getChildCount()) {
-                View childAt = ye9Var.getChildAt(i);
-                if (childAt != null && (S = RecyclerView.S(childAt)) != -1 && S > 0) {
-                    measuredHeight = Math.min(am.U1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-                }
-                i++;
-            } else {
-                return measuredHeight;
+    public final void j() {
+        gza gzaVar = this.x;
+        if (gzaVar != null) {
+            DictationAsr.f0(gzaVar);
+            this.x = null;
+            ghb ghbVar = this.t;
+            if (ghbVar != null) {
+                ghbVar.c(0L, 0L, false);
             }
         }
     }

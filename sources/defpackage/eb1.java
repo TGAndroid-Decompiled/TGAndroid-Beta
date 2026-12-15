@@ -1,33 +1,147 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class eb1 {
-    public Serializable a;
-    public gb1 b;
-    public gl9 c;
-    public boolean d;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class eb1 extends FrameLayout {
+    public final iwc a;
+    public final za1 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
+    public final cb1 f;
+    public TLRPC.User h;
+    public boolean n;
+    public long r;
 
-    public final void a() {
-        this.d = true;
-        gb1 gb1Var = this.b;
-        if (gb1Var != null && gb1Var.b.k(null)) {
-            this.a = null;
-            this.b = null;
-            this.c = null;
+    public eb1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n = false;
+        this.r = SystemClock.elapsedRealtime();
+        setBackgroundColor(-14999773);
+        iwc iwcVar = new iwc(launchActivity, false, true, false, false);
+        this.a = iwcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
+        hwc hwcVar = iwcVar.d;
+        hwcVar.setScalingType(scalingType);
+        hwcVar.setEnableHardwareScaler(true);
+        hwcVar.setRotateTextureWithScreen(true);
+        iwcVar.b0 = (byte) 1;
+        hwcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = iwcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
+        addView(iwcVar, x2f.c(-1.0f, -1));
+        za1 za1Var = new za1(launchActivity);
+        this.b = za1Var;
+        addView(za1Var, x2f.c(-1.0f, -1));
+        TextView textView = new TextView(launchActivity);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 13.0f);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(1);
+        textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        addView(textView, x2f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
+        TextView textView2 = new TextView(launchActivity);
+        this.d = textView2;
+        textView2.setTextColor(-1275068417);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setSingleLine();
+        textView2.setGravity(1);
+        textView2.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        textView2.setVisibility(8);
+        addView(textView2, x2f.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
+        cb1 cb1Var = new cb1(launchActivity);
+        this.f = cb1Var;
+        addView(cb1Var, x2f.c(-1.0f, -1));
+        cb1Var.a();
+        ImageView imageView = new ImageView(launchActivity);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(vxb.H(bm.M(28.0f), 1711276032));
+        addView(imageView, x2f.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
     }
 
-    public final void finalize() {
-        gl9 gl9Var;
-        gb1 gb1Var = this.b;
-        if (gb1Var != null) {
-            fb1 fb1Var = gb1Var.b;
-            if (!fb1Var.isDone()) {
-                fb1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
-            }
+    public static boolean a(VoIPService voIPService) {
+        if (voIPService != null && voIPService.getRemoteVideoState() == 2) {
+            return true;
         }
-        if (!this.d && (gl9Var = this.c) != null) {
-            gl9Var.k(null);
+        return false;
+    }
+
+    public final void b() {
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
+        }
+        TLRPC.User user = sharedInstance.getUser();
+        TextView textView = this.c;
+        za1 za1Var = this.b;
+        if (user != null && user != this.h) {
+            this.h = user;
+            sharedInstance.getAccount();
+            za1Var.a(user);
+            textView.setText(klc.r(user));
+        }
+        boolean a = a(sharedInstance);
+        boolean z2 = true;
+        iwc iwcVar = this.a;
+        if (a && !iwcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!a || (!iwcVar.d.c.P && !z)) {
+            z2 = false;
+        }
+        if (this.n != z2) {
+            this.n = z2;
+            if (z2) {
+                i2 = 8;
+            } else {
+                i2 = 0;
+            }
+            za1Var.setVisibility(i2);
+            if (z2) {
+                i3 = 8;
+            } else {
+                i3 = 0;
+            }
+            textView.setVisibility(i3);
+        }
+        if (sharedInstance.isMicMute()) {
+            i = 2131232437;
+        } else {
+            i = 2131232441;
+        }
+        this.e.setImageResource(i);
+        this.f.c();
+        int callState = sharedInstance.getCallState();
+        TextView textView2 = this.d;
+        if (callState == 5) {
+            textView2.setText(fi6.M0(2131742807, null));
+            textView2.setVisibility(0);
+        } else if (callState != 3) {
+            textView2.setText(fi6.M0(2131742973, null));
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(8);
         }
     }
 }

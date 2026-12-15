@@ -1,84 +1,152 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class y09 implements kqc {
-    public final ey8 a;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class y09 extends View {
+    public static final int r = 0;
+    public final RectF a;
+    public final TextPaint b;
+    public final Paint c;
+    public final ValueAnimator d;
+    public final float[] e;
+    public final c38 f;
+    public boolean h;
+    public final ProfileActivity n;
 
-    public y09(ey8 ey8Var) {
-        this.a = ey8Var;
+    public y09(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.n = profileActivity;
+        this.a = new RectF();
+        this.e = new float[]{0.0f, 1.0f};
+        c38 adapter = profileActivity.o0.getAdapter();
+        this.f = adapter;
+        setVisibility(8);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTypeface(Typeface.SANS_SERIF);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(bm.O(15.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setColor(637534208);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.setInterpolator(f73.j);
+        ofFloat.addUpdateListener(new qf6(this, (byte) 29));
+        ofFloat.addListener(new dj4((byte) 25, this, profileActivity.n1));
+        profileActivity.o0.b(new pk2(this, (byte) 1));
+        adapter.a.registerObserver(new p73(this, (byte) 2));
     }
 
-    @Override
-    public final void a(int i) {
+    public final void a(boolean z) {
+        a aVar;
+        int i;
+        a aVar2;
+        ProfileActivity profileActivity = this.n;
+        if (z) {
+            x09 x09Var = profileActivity.N;
+            x09Var.K = x09Var.M;
+            x09Var.L = x09Var.N;
+            x09Var.O = 0.0f;
+            x09Var.P = 1;
+        }
+        profileActivity.N.invalidate();
+        float measureText = this.b.measureText(((String) this.f.d(profileActivity.o0.getCurrentItem())).toString());
+        float measuredWidth = getMeasuredWidth() - bm.M(54.0f);
+        RectF rectF = this.a;
+        rectF.right = measuredWidth;
+        rectF.left = measuredWidth - (bm.O(16.0f) + measureText);
+        aVar = ((e) profileActivity).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) profileActivity).actionBar;
+            if (aVar2.getOccupyStatusBar()) {
+                i = bm.m;
+                float M = bm.M(15.0f) + i;
+                rectF.top = M;
+                rectF.bottom = M + bm.M(26.0f);
+                setPivotX(rectF.centerX());
+                setPivotY(rectF.centerY());
+                invalidate();
+            }
+        }
+        i = 0;
+        float M2 = bm.M(15.0f) + i;
+        rectF.top = M2;
+        rectF.bottom = M2 + bm.M(26.0f);
+        setPivotX(rectF.centerX());
+        setPivotY(rectF.centerY());
+        invalidate();
+    }
+
+    public final void b(float f) {
         boolean z;
-        ey8 ey8Var = this.a;
-        int i2 = ey8Var.p1;
-        int i3 = 0;
-        if (i >= i2) {
+        ProfileActivity profileActivity = this.n;
+        if (profileActivity.q2 && profileActivity.o0.getRealCount() > 20) {
             z = true;
         } else {
             z = false;
         }
-        if (i != i2) {
-            ey8Var.p1 = i;
-        }
-        th7 th7Var = ey8Var.T0;
-        if (th7Var != null) {
-            d19 d19Var = ey8Var.E0;
-            if (d19Var != null) {
-                i3 = d19Var.j();
+        if (z != this.h) {
+            this.h = z;
+            ValueAnimator valueAnimator = this.d;
+            valueAnimator.cancel();
+            float animatedFraction = valueAnimator.getAnimatedFraction();
+            float[] fArr = this.e;
+            float V1 = bm.V1(animatedFraction, fArr);
+            float f2 = 0.0f;
+            if (f <= 0.0f) {
+                valueAnimator.setDuration(0L);
+            } else if (z) {
+                valueAnimator.setDuration(((1.0f - V1) * 250.0f) / f);
+            } else {
+                valueAnimator.setDuration((250.0f * V1) / f);
             }
-            th7Var.b(i - i3, z);
+            fArr[0] = V1;
+            if (z) {
+                f2 = 1.0f;
+            }
+            fArr[1] = f2;
+            valueAnimator.start();
+        }
+    }
+
+    public final void c() {
+        ez8 ez8Var;
+        ProfileActivity profileActivity = this.n;
+        if (profileActivity.T0 != null && (ez8Var = profileActivity.o0) != null && profileActivity.q2) {
+            int realPosition = ez8Var.getRealPosition();
+            fva fvaVar = profileActivity.T0;
+            if (realPosition == 0) {
+                fvaVar.u(33);
+                profileActivity.T0.S(36);
+                return;
+            }
+            fvaVar.S(33);
+            profileActivity.T0.u(36);
         }
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        vs5 vs5Var;
-        ey8 ey8Var = this.a;
-        ey8Var.B(f, i);
-        if (i2 == 0) {
-            int k = ey8Var.E0.k(i);
-            ey8Var.getCurrentItemView();
-            int childCount = ey8Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = ey8Var.getChildAt(i3);
-                if (childAt instanceof lf0) {
-                    d19 d19Var = ey8Var.E0;
-                    int k2 = d19Var.k(d19Var.d.indexOf(childAt));
-                    ImageReceiver imageReceiver = ((lf0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < ey8Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            vs5 vs5Var2 = (vs5) ey8Var.X0.get(k2);
-                            if (vs5Var2 != null) {
-                                gf4 H = gf4.H(ey8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vs5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    gf4.K.b(new g04(H, tL_fileLocationToBeDeprecated, (byte) 20));
-                                }
-                            }
-                        } else if (z) {
-                            en m = imageReceiver.m();
-                            if (m != null && (vs5Var = (vs5) ey8Var.X0.get(k2)) != null) {
-                                m.y(vs5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
-                }
-            }
-        }
+    public final void onDraw(Canvas canvas) {
+        float O = bm.O(12.0f);
+        Paint paint = this.c;
+        RectF rectF = this.a;
+        canvas.drawRoundRect(rectF, O, O, paint);
+        canvas.drawText(((String) this.f.d(this.n.o0.getCurrentItem())).toString(), rectF.centerX(), bm.O(18.5f) + rectF.top, this.b);
     }
 
     @Override
-    public final void c(int i) {
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        a(false);
     }
 }

@@ -1,75 +1,129 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class acc implements qkc {
-    public final byte a;
-    public final hcc b;
+import java.util.HashMap;
+import java.util.HashSet;
+public class acc {
+    public boolean A;
+    public fi9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public fi9 m;
+    public fi9 n;
+    public fi9 o;
+    public int p;
+    public fi9 q;
+    public fi9 r;
+    public int s;
+    public int t;
+    public int u;
+    public fi9 v;
+    public zbc w;
+    public boolean x;
+    public fi9 y;
+    public int z;
+    public int a = Integer.MAX_VALUE;
+    public int b = Integer.MAX_VALUE;
+    public int c = Integer.MAX_VALUE;
+    public int d = Integer.MAX_VALUE;
+    public int i = Integer.MAX_VALUE;
+    public int j = Integer.MAX_VALUE;
+    public boolean k = true;
+    public boolean l = true;
 
-    public acc(hcc hccVar, byte b) {
-        this.a = b;
-        this.b = hccVar;
+    public acc() {
+        uu5 uu5Var = wu5.b;
+        fi9 fi9Var = fi9.e;
+        this.m = fi9Var;
+        this.n = fi9Var;
+        this.o = fi9Var;
+        this.p = 0;
+        this.q = fi9Var;
+        this.r = fi9Var;
+        this.s = 0;
+        this.t = Integer.MAX_VALUE;
+        this.u = Integer.MAX_VALUE;
+        this.v = fi9Var;
+        this.w = zbc.d;
+        this.x = false;
+        this.y = fi9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = fi9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        String str;
-        byte b = this.a;
-        hcc hccVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                rhc rhcVar = (rhc) obj2;
-                String[] strArr = hccVar.Z1;
-                arrayList.add(ggc.D(null));
-                rhcVar.G = true;
-                rhcVar.V();
-                String str2 = hccVar.V1;
-                if (str2 != null) {
-                    M0 = xbc.A0(xbc.F0(str2, null, null, false));
-                } else {
-                    M0 = jh6.M0(2131754983, null);
-                }
-                arrayList.add(bcc.i(3, "", M0, null, null));
-                arrayList.add(fcc.i(4, hccVar.R1, hccVar.b2, new tib(hccVar, rhcVar, (byte) 7), new vs8(hccVar, (byte) 1), null));
-                StringBuilder sb = new StringBuilder();
-                sb.append(xbc.F0(hccVar.W1, null, null, false));
-                if (hccVar.X1 == 1 || strArr == null) {
-                    str = "";
-                } else {
-                    str = j10.k(new StringBuilder(" ("), strArr[hccVar.X1], ")");
-                }
-                sb.append(str);
-                arrayList.add(bcc.i(5, "", xbc.A0(sb.toString()), null, new zbc(hccVar, (byte) 4)));
-                arrayList.add(fcc.i(6, hccVar.T1, false, null, new vs8(hccVar, (byte) 1), null));
-                rhcVar.U();
-                arrayList.add(ggc.D(null));
-                rhcVar.V();
-                arrayList.add(ggc.c(1, 2131232113, jh6.M0(2131743532, null)));
-                rhcVar.U();
-                return;
-            default:
-                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                hccVar.c2 = -1;
-                l61 l61Var = hccVar.Q1;
-                l61Var.setLoading(false);
-                if (tL_error != null) {
-                    zr8.u(hccVar.E, hccVar.H0, tL_error, false);
-                    l61Var.setText(jh6.M0(2131747489, null));
-                    l61Var.setOnClickListener(new zbc(hccVar, (byte) 0));
-                    return;
-                } else if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
-                    hccVar.T1 = ca7.h0(tL_messages_translateResult.result.get(0), false);
-                    hccVar.S1 = false;
-                    hccVar.a2.O(true);
-                    return;
-                } else {
-                    l61Var.setText(jh6.M0(2131747489, null));
-                    l61Var.setOnClickListener(new zbc(hccVar, (byte) 1));
-                    return;
-                }
+    public static fi9 e(String[] strArr) {
+        tu5 p = wu5.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(gmc.U(str));
         }
+        return p.f();
+    }
+
+    public void a(ybc ybcVar) {
+        this.H.put(ybcVar.a, ybcVar);
+    }
+
+    public bcc b() {
+        return new bcc(this);
+    }
+
+    public acc c() {
+        this.H.clear();
+        return this;
+    }
+
+    public final void d(bcc bccVar) {
+        this.a = bccVar.a;
+        this.b = bccVar.b;
+        this.c = bccVar.c;
+        this.d = bccVar.d;
+        this.e = bccVar.e;
+        this.f = bccVar.f;
+        this.g = bccVar.g;
+        this.h = bccVar.h;
+        this.i = bccVar.i;
+        this.j = bccVar.j;
+        this.k = bccVar.k;
+        this.l = bccVar.l;
+        this.n = bccVar.n;
+        this.m = bccVar.m;
+        this.o = bccVar.o;
+        this.p = bccVar.p;
+        this.q = bccVar.q;
+        this.s = bccVar.s;
+        this.r = bccVar.r;
+        this.t = bccVar.t;
+        this.u = bccVar.u;
+        this.v = bccVar.v;
+        this.w = bccVar.w;
+        this.x = bccVar.x;
+        this.y = bccVar.y;
+        this.z = bccVar.A;
+        this.A = bccVar.B;
+        this.B = bccVar.z;
+        this.C = bccVar.C;
+        this.D = bccVar.D;
+        this.E = bccVar.E;
+        this.F = bccVar.F;
+        this.G = bccVar.G;
+        this.I = new HashSet(bccVar.I);
+        this.H = new HashMap(bccVar.H);
     }
 }

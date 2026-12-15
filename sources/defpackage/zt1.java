@@ -2,18 +2,18 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-public final class zt1 extends zub {
-    public final hw1 L;
+public final class zt1 extends mwb {
+    public final gw1 L;
 
-    public zt1(hw1 hw1Var, ewb ewbVar, Activity activity) {
-        super(activity, ewbVar);
-        this.L = hw1Var;
+    public zt1(gw1 gw1Var, rxb rxbVar, Activity activity) {
+        super(activity, rxbVar);
+        this.L = gw1Var;
     }
 
     public final void d() {
-        int i = -(am.M(16.0f) + getMeasuredHeight());
-        hw1 hw1Var = this.L;
-        int top = hw1Var.a0.getTop() - hw1Var.m1.getMeasuredHeight();
+        int i = -(bm.M(16.0f) + getMeasuredHeight());
+        gw1 gw1Var = this.L;
+        int top = gw1Var.a0.getTop() - gw1Var.m1.getMeasuredHeight();
         setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
     }
 

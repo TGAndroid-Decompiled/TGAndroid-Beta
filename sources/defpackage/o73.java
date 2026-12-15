@@ -1,54 +1,55 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-public final class o73 implements Runnable {
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
+public final class o73 extends ContentObserver {
     public final byte a;
-    public final r73 b;
+    public final Object b;
 
-    public o73(r73 r73Var, byte b) {
-        this.a = b;
-        this.b = r73Var;
+    public o73(apb apbVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = apbVar;
     }
 
     @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        r73 r73Var = this.b;
-        switch (b) {
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
             case 0:
-                if (r73Var.b == null && (view = r73Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        r73Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = r73Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || r73Var.e) {
-                        try {
-                            r73Var.performHapticFeedback(3, 2);
-                            r73Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        r73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        r73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (r73Var.f) {
-                            r73Var.postDelayed(r73Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
+                return true;
+            default:
+                return super.deliverSelfNotifications();
+        }
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                apb apbVar = (apb) this.b;
+                if (apbVar.b && (cursor = apbVar.c) != null && !cursor.isClosed()) {
+                    apbVar.a = apbVar.c.requery();
                     return;
                 }
                 return;
+            case 1:
+                bm.f3(new il4(this, (byte) 14));
+                return;
             default:
-                r73Var.n = false;
-                r73Var.f = true;
-                r73Var.h.run();
+                zkd zkdVar = (zkd) this.b;
+                synchronized (zkdVar.d) {
+                    zkdVar.e = null;
+                }
+                ((zkd) this.b).b();
                 return;
         }
+    }
+
+    public o73(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

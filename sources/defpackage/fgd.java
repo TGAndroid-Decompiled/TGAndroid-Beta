@@ -1,3 +1,6 @@
 package defpackage;
-public final class fgd extends tcd {
+
+import android.os.IBinder;
+public interface fgd {
+    Object a(IBinder iBinder);
 }

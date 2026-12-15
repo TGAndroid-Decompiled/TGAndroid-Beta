@@ -1,34 +1,43 @@
 package defpackage;
+public final class hsb {
+    public final byte a;
 
-import java.util.concurrent.TimeUnit;
-public abstract class hsb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final wff f;
+    public hsb(byte b) {
+        this.a = b;
+    }
 
-    static {
-        String str;
-        int i = lpb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    public final int a(osb osbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
+    }
+
+    public final int b(osb osbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
         }
-        a = str;
-        b = v8f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = lpb.a;
-        if (i2 < 2) {
-            i2 = 2;
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
         }
-        c = v8f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = v8f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(v8f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = wff.d;
     }
 }

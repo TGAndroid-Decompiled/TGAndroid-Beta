@@ -1,29 +1,39 @@
 package defpackage;
-public final class jn3 implements Runnable {
-    public final byte a;
-    public final v4a b;
-    public final int c;
-    public final String d;
-    public final String e;
 
-    public jn3(v4a v4aVar, int i, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = v4aVar;
-        this.c = i;
-        this.d = str;
-        this.e = str2;
+import android.animation.ValueAnimator;
+public final class jn3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ln3 b;
+
+    public jn3(ln3 ln3Var, byte b) {
+        this.a = b;
+        this.b = ln3Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jn3.run():void");
-    }
-
-    public jn3(v4a v4aVar, String str, int i, String str2, byte b) {
-        this.a = b;
-        this.b = v4aVar;
-        this.d = str;
-        this.c = i;
-        this.e = str2;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ln3 ln3Var = this.b;
+        switch (b) {
+            case 0:
+                ln3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ln3Var.requestLayout();
+                fw2 fw2Var = ln3Var.c;
+                if (fw2Var != null) {
+                    fw2Var.accept(Float.valueOf(ln3Var.a));
+                    return;
+                }
+                return;
+            default:
+                ln3Var.getClass();
+                ln3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ln3Var.requestLayout();
+                fw2 fw2Var2 = ln3Var.c;
+                if (fw2Var2 != null) {
+                    fw2Var2.accept(Float.valueOf(ln3Var.a));
+                    return;
+                }
+                return;
+        }
     }
 }

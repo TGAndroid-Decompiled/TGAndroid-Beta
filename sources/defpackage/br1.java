@@ -1,23 +1,46 @@
 package defpackage;
-public final class br1 implements wq8 {
-    public boolean a = true;
-    public final ec9 b;
+public final class br1 extends o8 {
+    public final gd9 p;
+    public final gw1 q;
 
-    public br1(ec9 ec9Var) {
-        this.b = ec9Var;
+    public br1(gw1 gw1Var, ug1 ug1Var, gd9 gd9Var) {
+        super(ug1Var, -2, -2);
+        this.q = gw1Var;
+        this.p = gd9Var;
     }
 
     @Override
-    public final void a(float f, float f2) {
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        ec9 ec9Var = this.b;
-        if (i == 0 && !this.a) {
-            ec9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            ec9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
+    public final void d(boolean z) {
+        super.d(z);
+        gd9 gd9Var = this.p;
+        if (gd9Var != null) {
+            gd9Var.a(z);
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        gw1 gw1Var = this.q;
+        if (gw1Var.i9 == this) {
+            e41 e41Var = e41.x;
+            e41 e41Var2 = gw1Var.C1;
+            if (e41Var == e41Var2 && e41Var2 != null) {
+                e41Var2.b();
+                gw1Var.C1 = null;
+            }
+            gw1Var.i9 = null;
+            gw1Var.n9 = null;
+            gw1Var.m9 = null;
+            gw1Var.C0.R = true;
+            if (gw1Var.j9) {
+                gw1Var.x6(false, true, 0.0f);
+            } else {
+                gw1Var.j9 = true;
+            }
+            ws1 ws1Var = gw1Var.a0;
+            if (ws1Var != null && ws1Var.getEditField() != null) {
+                gw1Var.a0.getEditField().setAllowDrawCursor(true);
             }
         }
     }

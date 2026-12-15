@@ -1,70 +1,35 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class va4 implements TextWatcher {
-    public boolean a;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class va4 implements DialogInterface.OnCancelListener {
+    public final byte a;
     public final int b;
-    public final ta4 c;
-    public final TextView[] d;
-    public final TLRPC.TL_factCheck e;
+    public final int[] c;
 
-    public va4(int i, ta4 ta4Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
+    public va4(byte b, int i, int[] iArr) {
+        this.a = b;
         this.b = i;
-        this.c = ta4Var;
-        this.d = textViewArr;
-        this.e = tL_factCheck;
+        this.c = iArr;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        int i2;
-        if (!this.a) {
-            int length = editable.length();
-            boolean z = true;
-            int i3 = this.b;
-            if (length > i3) {
-                this.a = true;
-                editable.delete(i3, editable.length());
-                ta4 ta4Var = this.c;
-                am.C3(ta4Var);
-                try {
-                    ta4Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                this.a = false;
-            }
-            TextView[] textViewArr = this.d;
-            if (textViewArr[0] != null) {
-                if (editable.length() <= 0 && this.e != null) {
-                    z = false;
-                }
-                TextView textView = textViewArr[0];
-                if (z) {
-                    i = 2131751313;
-                } else {
-                    i = 2131745979;
-                }
-                textView.setText(jh6.M0(i, null));
-                TextView textView2 = textViewArr[0];
-                if (z) {
-                    i2 = jwb.H5;
-                } else {
-                    i2 = jwb.q7;
-                }
-                textView2.setTextColor(jwb.x0(null, i2, false));
-            }
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
+            default:
+                String str = LaunchActivity.D1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

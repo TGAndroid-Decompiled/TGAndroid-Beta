@@ -1,4 +1,7 @@
 package defpackage;
-public interface ou7 {
-    void a();
+
+import org.telegram.tgnet.TLRPC;
+public final class ou7 {
+    public String a;
+    public TLRPC.TL_textWithEntities b;
 }

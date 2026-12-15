@@ -1,43 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class xs7 implements xkc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-
-    public xs7(t1d t1dVar, xkc xkcVar, c cVar, w85 w85Var) {
-        this.a = (byte) 16;
-        this.c = t1dVar;
-        this.d = xkcVar;
-        this.b = w85Var;
+import android.view.MotionEvent;
+import android.view.View;
+public final class xs7 extends dk4 {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void a(java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xs7.a(java.lang.Object):void");
-    }
-
-    public xs7(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = obj3;
-    }
-
-    public xs7(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-    }
-
-    public xs7(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2) {
-        this.a = (byte) 18;
-        this.d = user;
-        this.c = charSequence;
-        this.b = charSequence2;
+    public final void onMeasure(int i, int i2) {
+        zj4 zj4Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getTabsCount(); i5++) {
+            if (i5 >= 0 && i5 < getTabsCount()) {
+                zj4Var = (zj4) this.h.get(i5);
+            } else {
+                zj4Var = null;
+            }
+            i4 = ms9.v(24.0f, zj4Var.a(false), i4);
+        }
+        if (getTabsCount() > 0) {
+            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        }
+        setExtraTabWidth(i3);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

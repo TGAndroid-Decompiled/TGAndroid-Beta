@@ -21,7 +21,7 @@ public final class ku0 implements RequestDelegate {
             case 0:
                 final tu0 tu0Var = this.b;
                 final long j = this.c;
-                am.f3(new Runnable() {
+                bm.f3(new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r5;
@@ -38,7 +38,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j2), null);
                                 }
                                 tu0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var2.a).k(229, Long.valueOf(j2));
+                                ov7.f(tu0Var2.a).k(229, Long.valueOf(j2));
                                 return;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -49,7 +49,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j2), null);
                                 }
                                 tu0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var2.a).k(229, Long.valueOf(j2));
+                                ov7.f(tu0Var2.a).k(229, Long.valueOf(j2));
                                 return;
                         }
                     }
@@ -58,7 +58,7 @@ public final class ku0 implements RequestDelegate {
             default:
                 final tu0 tu0Var2 = this.b;
                 final long j2 = this.c;
-                am.f3(new Runnable() {
+                bm.f3(new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r5;
@@ -75,7 +75,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j22), null);
                                 }
                                 tu0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var22.a).k(229, Long.valueOf(j22));
+                                ov7.f(tu0Var22.a).k(229, Long.valueOf(j22));
                                 return;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -86,7 +86,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j22), null);
                                 }
                                 tu0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var22.a).k(229, Long.valueOf(j22));
+                                ov7.f(tu0Var22.a).k(229, Long.valueOf(j22));
                                 return;
                         }
                     }

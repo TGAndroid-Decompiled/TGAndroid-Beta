@@ -2,29 +2,104 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class tob extends ox7 {
-    public final uob z0;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+public final class tob extends View {
+    public static final int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final gn e;
+    public final uob f;
 
     public tob(uob uobVar, Context context) {
-        super(13, null, context);
-        this.z0 = uobVar;
+        super(context);
+        this.f = uobVar;
+        this.d = 0;
+        this.e = new gn(350L, this, new OvershootInterpolator(5.0f));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int x0 = jwb.x0(null, jwb.j5, false);
-        uob uobVar = this.z0;
-        Paint paint = uobVar.e;
-        if (x0 != uobVar.a) {
-            uobVar.a = x0;
-            setTextColor(x0);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        super.onDraw(canvas);
-        float M = am.M(31.0f);
-        paint.setColor(jwb.x0(null, jwb.h7, false));
-        canvas.drawLine(am.M(2.0f), M, getMeasuredWidth() - am.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - am.M(31.0f);
-        canvas.drawLine(am.M(2.0f), measuredHeight, getMeasuredWidth() - am.M(2.0f), measuredHeight, paint);
+        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int height = getHeight() - getPaddingBottom();
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
+            Drawable drawable = this.b;
+            if (drawable instanceof qm) {
+                ((qm) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof qm) {
+            ((qm) drawable).b(this);
+        }
+        this.c = true;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof qm) {
+            ((qm) drawable).o(this);
+        }
+        this.c = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int M = bm.M(3.0f);
+        float f2 = 6.66f;
+        if (this.d == 0) {
+            f = 0.0f;
+        } else {
+            f = 6.66f;
+        }
+        int M2 = bm.M(f + 3.0f);
+        int M3 = bm.M(3.0f);
+        if (this.d != 0) {
+            f2 = 0.0f;
+        }
+        setPadding(M, M2, M3, bm.M(f2 + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), 1073741824));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof qm) {
+            ((qm) drawable2).o(this);
+        }
+        this.b = drawable;
+        if ((drawable instanceof qm) && this.c) {
+            ((qm) drawable).b(this);
+        }
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

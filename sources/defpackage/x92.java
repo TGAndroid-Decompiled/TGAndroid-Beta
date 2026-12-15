@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
-public final class x92 implements h80 {
+public final class x92 implements i80 {
     public final o8[] a;
     public final aa2 b;
 
@@ -20,25 +20,25 @@ public final class x92 implements h80 {
     }
 
     @Override
-    public final void p(int i, int i2) {
+    public final void u(int i, int i2) {
         int i3;
-        hw1 hw1Var = this.b.H;
-        if (hw1Var != null) {
-            hw1Var.getMessagesController().W4(i, hw1Var.a());
-            TLRPC.ChatFull chatFull = hw1Var.s8;
-            TLRPC.UserFull userFull = hw1Var.t8;
+        gw1 gw1Var = this.b.H;
+        if (gw1Var != null) {
+            gw1Var.getMessagesController().W4(i, gw1Var.a());
+            TLRPC.ChatFull chatFull = gw1Var.s8;
+            TLRPC.UserFull userFull = gw1Var.t8;
             if (userFull != null || chatFull != null) {
-                hw1Var.j6();
-                UndoView undoView = hw1Var.N3;
+                gw1Var.h6();
+                UndoView undoView = gw1Var.N3;
                 if (undoView != null) {
-                    long a = hw1Var.a();
-                    TLRPC.User i4 = hw1Var.i();
+                    long a = gw1Var.a();
+                    TLRPC.User h = gw1Var.h();
                     if (userFull != null) {
                         i3 = userFull.ttl_period;
                     } else {
                         i3 = chatFull.ttl_period;
                     }
-                    undoView.k(a, i2, i4, Integer.valueOf(i3), null, null);
+                    undoView.k(a, i2, h, Integer.valueOf(i3), null, null);
                 }
             }
         }

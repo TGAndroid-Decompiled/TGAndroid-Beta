@@ -1,109 +1,231 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Pair;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public abstract class k81 {
-    public final long a;
-    public HashMap b;
-    public HashMap c;
-    public HashMap d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class k81 extends FrameLayout implements kv7 {
+    public f81 a;
+    public final rxb b;
+    public final TextView c;
+    public final jo d;
+    public final mf0 e;
+    public boolean f;
+    public boolean h;
+    public yi2 n;
 
-    public k81() {
-        this(240000);
-    }
-
-    public final void a(Pair pair, Object obj) {
-        if (!j(pair.second)) {
-            return;
-        }
-        HashMap hashMap = this.b;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.b = hashMap;
-        }
-        hashMap.put(pair, obj);
-    }
-
-    public boolean b(Object obj) {
-        return false;
-    }
-
-    public final void c(int i, Object obj, xkc xkcVar) {
-        Object obj2;
-        Pair pair = new Pair(Integer.valueOf(i), obj);
-        HashMap hashMap = this.c;
-        if (hashMap != null && hashMap.get(pair) != null) {
-            am.f3(new xw0(this, pair, xkcVar, (byte) 9));
-            return;
-        }
-        HashMap hashMap2 = this.b;
-        if (hashMap2 == null) {
-            obj2 = null;
+    public k81(Context context, rxb rxbVar) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.b = rxbVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (fi6.a0) {
+            i = 5;
         } else {
-            obj2 = hashMap2.get(pair);
+            i = 3;
         }
-        if (obj2 != null && !i(pair)) {
-            xkcVar.a(obj2);
-            return;
+        textView.setGravity(i | 16);
+        xyb.X(textView, vxb.A6, rxbVar);
+        boolean z = fi6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        am.f3(new xw0(this, pair, xkcVar, (byte) 9));
-        e(i, obj, new f(this, pair, obj, i, (byte) 4));
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 72.0f;
+        }
+        if (z) {
+            f2 = 72.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, x2f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        jo joVar = new jo(context, true, true, !fi6.a0);
+        this.d = joVar;
+        joVar.b(0.55f, 320L, f73.h);
+        joVar.setTextSize(bm.M(16.0f));
+        if (fi6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        joVar.setGravity(i3 | 16);
+        xyb.U(joVar, vxb.C6, rxbVar);
+        boolean z2 = fi6.a0;
+        if (z2) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(joVar, x2f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        this.e = mf0Var;
+        mf0Var.getAvatarDrawable().p = 0.8f;
+        addView(mf0Var, x2f.d(38, 38.0f, (fi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    public final void d(int i, Integer num) {
-        if (this.d != null) {
-            Pair pair = new Pair(Integer.valueOf(i), num);
-            this.d.remove(pair);
-            if (this instanceof ih7) {
-                h(pair.hashCode(), 0L);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == ov7.n4 && (textView = this.c) != null) {
+            textView.invalidate();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            if (fi6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(72.0f);
             }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fi6.a0) {
+                i = bm.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, vxb.h0);
         }
     }
 
-    public void e(int i, Object obj, qkc qkcVar) {
-        ((f) qkcVar).a(0L, null);
+    public mf0 getImageView() {
+        return this.e;
     }
 
-    public void f(int i, Object obj, long j, j81 j81Var) {
-        TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
-        tL_messages_searchCustomEmoji.emoticon = (String) obj;
-        tL_messages_searchCustomEmoji.hash = j;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new fh7(j81Var, (byte) 3));
+    public TextView getTextView() {
+        return this.c;
     }
 
-    public final boolean i(Pair pair) {
-        Long l;
-        HashMap hashMap = this.d;
-        if (hashMap != null) {
-            l = (Long) hashMap.get(pair);
+    public jo getValueTextView() {
+        return this.d;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ov7.e().b(this, ov7.n4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ov7.e().n(this, ov7.n4);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        jo joVar = this.d;
+        if (joVar != null && joVar.getVisibility() == 0) {
+            str = "\n" + ((Object) joVar.getText());
         } else {
-            l = null;
+            str = "";
         }
-        if ((this instanceof ih7) && l == null) {
-            int hashCode = pair.hashCode();
-            SharedPreferences sharedPreferences = ((ih7) this).e.a4;
-            l = Long.valueOf(sharedPreferences.getLong("effects_last_" + hashCode, 0L));
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(34.0f);
+        int i3 = measuredWidth / 2;
+        mf0 mf0Var = this.e;
+        if (mf0Var.getVisibility() == 0) {
+            mf0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), 1073741824));
         }
-        if (l != null && System.currentTimeMillis() - l.longValue() < this.a) {
-            return false;
+        jo joVar = this.d;
+        if (joVar.getVisibility() == 0) {
+            joVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            measuredWidth = (measuredWidth - joVar.getMeasuredWidth()) - bm.M(8.0f);
         }
-        return true;
+        int M = bm.M(12.0f) + joVar.getMeasuredWidth();
+        boolean z = fi6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        yi2 yi2Var = this.n;
+        if (yi2Var != null) {
+            yi2Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824));
+        }
     }
 
-    public boolean j(Object obj) {
-        return true;
+    public void setCanDisable(boolean z) {
+        this.h = z;
     }
 
-    public k81(int i) {
-        this.a = i;
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 1.0f;
+        if (!z && this.h) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.c.setAlpha(f);
+        jo joVar = this.d;
+        if (joVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f2 = 0.5f;
+            }
+            joVar.setAlpha(f2);
+        }
     }
 
-    public void h(int i, long j) {
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
     }
 
-    public void g(int i, Object obj, Object obj2) {
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

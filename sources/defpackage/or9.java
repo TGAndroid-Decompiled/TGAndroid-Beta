@@ -1,12 +1,24 @@
 package defpackage;
+public final class or9 implements vd {
+    public final byte a;
+    public final dr9 b;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class or9 {
-    public final TL_iv.RichText a;
-    public final int b;
+    public or9(dr9 dr9Var, byte b) {
+        this.a = b;
+        this.b = dr9Var;
+    }
 
-    public or9(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        dr9 dr9Var = this.b;
+        switch (b) {
+            case 1:
+                dr9Var.b();
+                return;
+            default:
+                dr9Var.b();
+                return;
+        }
     }
 }

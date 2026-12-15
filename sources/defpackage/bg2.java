@@ -1,30 +1,71 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class bg2 implements yyb {
+public final class bg2 implements Runnable {
     public final byte a;
-    public final b32 b;
-    public final ji1 c;
+    public final dg2 b;
 
-    public bg2(b32 b32Var, ji1 ji1Var, byte b) {
+    public bg2(dg2 dg2Var, byte b) {
         this.a = b;
-        this.b = b32Var;
-        this.c = ji1Var;
+        this.b = dg2Var;
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        ji1 ji1Var = this.c;
-        b32 b32Var = this.b;
-        switch (b) {
+    public final void run() {
+        boolean z;
+        int i;
+        byte b;
+        byte b2 = this.a;
+        dg2 dg2Var = this.b;
+        switch (b2) {
             case 0:
-                b32Var.d();
-                ji1Var.a(wallPaper);
+                dg2Var.c(true);
                 return;
             default:
-                b32Var.d();
-                ji1Var.a(wallPaper);
+                dg2Var.e = dg2Var.b();
+                byte b3 = dg2Var.f;
+                byte b4 = dg2Var.h;
+                gw1 gw1Var = dg2Var.a;
+                if (dg2Var.b == null) {
+                    if (gw1Var.getUserConfig().e() == gw1Var.a()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        i = 3;
+                    } else {
+                        i = 0;
+                    }
+                    ?? gd9Var = new gd9(i, gw1Var.getCurrentAccount(), gw1Var.getResourceProvider(), dg2Var.getContext(), dg2Var.a);
+                    gd9Var.n1 = 1.0f;
+                    gd9Var.setWillNotDraw(false);
+                    dg2Var.b = gd9Var;
+                    int M = bm.M(4.0f);
+                    if (fi6.a0) {
+                        b = 0;
+                    } else {
+                        b = b4;
+                    }
+                    int i2 = M + b;
+                    int M2 = bm.M(4.0f);
+                    int M3 = bm.M(4.0f);
+                    if (!fi6.a0) {
+                        b4 = 0;
+                    }
+                    gd9Var.setPadding(i2, M2, M3 + b4, bm.M(b3));
+                    dg2Var.b.setDelegate(new pv2(dg2Var));
+                    dg2Var.b.setClipChildren(false);
+                    dg2Var.b.setClipToPadding(false);
+                    dg2Var.addView(dg2Var.b, x2f.e(-2, b3 + 70, 5));
+                }
+                dg2Var.c(false);
+                if (dg2Var.b.isEnabled()) {
+                    dg2Var.y = true;
+                    dg2Var.b.m(dg2Var.e, gw1Var.s8, true);
+                    dg2Var.b.p(false);
+                    return;
+                }
+                dg2Var.y = false;
+                dg2Var.b.setTransitionProgress(1.0f);
                 return;
         }
     }

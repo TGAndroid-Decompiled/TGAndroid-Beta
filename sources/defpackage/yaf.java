@@ -1,24 +1,17 @@
 package defpackage;
+public final class yaf implements cz7 {
+    public static final yaf a = new Object();
 
-import java.util.Arrays;
-public final class yaf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof yaf)) {
-            return false;
-        }
-        yaf yafVar = (yaf) obj;
-        if (d4f.a(null, null) && d4f.a(this.a, yafVar.a) && d4f.a(null, null)) {
-            return true;
-        }
-        return false;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

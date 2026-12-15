@@ -1,17 +1,23 @@
 package defpackage;
-public final class b2e implements fy7 {
-    public static final b2e a = new Object();
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class b2e {
+    public static final d3e a = new Object();
+    public static final e3e b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) bfe.l(j, obj);
+        if (list instanceof w1e) {
+            unmodifiableList = ((w1e) list).g();
+        } else if (d3e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw new ClassCastException();
+        bfe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(dyd dydVar, dyd dydVar2, long j);
 }

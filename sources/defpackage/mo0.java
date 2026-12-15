@@ -10,60 +10,60 @@ import org.telegram.ui.ActionBar.e;
 public final class mo0 extends vy0 {
     public static mo0 k1;
     public final jo0 h1;
-    public final jaa i1;
+    public final oba i1;
     public boolean j1;
 
-    public mo0(Activity activity, jp0 jp0Var, jaa jaaVar, ewb ewbVar, boolean z) {
-        super(1, ewbVar, (Context) activity, true);
+    public mo0(Activity activity, jp0 jp0Var, oba obaVar, rxb rxbVar, boolean z) {
+        super(1, rxbVar, (Context) activity, true);
         boolean z2;
         boolean z3;
-        this.i1 = jaaVar;
+        this.i1 = obaVar;
         this.u0 = false;
         this.t0 = false;
         this.R0 = false;
         o0(0);
-        F();
-        if (vo2.h(jwb.w0(jwb.h5, this.H0)) > 0.699999988079071d) {
+        G();
+        if (hp2.h(vxb.u0(vxb.b5, this.H0)) > 0.699999988079071d) {
             z2 = true;
         } else {
             z2 = false;
         }
-        am.o3(this, z2);
+        bm.o3(this, z2);
         if (getContext().getResources().getConfiguration().orientation == 2) {
             z3 = true;
         } else {
             z3 = false;
         }
         this.j1 = z3;
-        jo0 jo0Var = new jo0(this, getContext(), jaaVar, ewbVar, jp0Var);
+        jo0 jo0Var = new jo0(this, getContext(), obaVar, rxbVar, jp0Var);
         this.h1 = jo0Var;
         jo0Var.setOverScrollMode(2);
         jo0Var.setClipToPadding(false);
-        jo0Var.setAdapter(new ko0(jp0Var, jaaVar));
+        jo0Var.setAdapter(new ko0(jp0Var, obaVar));
         jo0Var.setPosition(0);
         this.N = jo0Var;
         jp0Var.k2 = new io0(this, (byte) 0);
-        jp0Var.i2 = new w27(this, jaaVar, (byte) 8);
-        jaaVar.l2 = new lo0(this, jp0Var, ewbVar);
-        jaaVar.j2 = new io0(this, (byte) 1);
+        jp0Var.i2 = new r37(this, obaVar, (byte) 8);
+        obaVar.l2 = new lo0(this, jp0Var, rxbVar);
+        obaVar.j2 = new io0(this, (byte) 1);
         if (!z) {
-            li7.s1(this.a).O1().T();
+            ij7.s1(this.a).O1().T();
         }
-        e41.a(this.c, new yz((byte) 1));
+        e41.a(this.c, new zz((byte) 1));
     }
 
-    public static void y0(e eVar, ewb ewbVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+    public static void y0(e eVar, rxb rxbVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
         e eVar2;
         if (k1 != null) {
             return;
         }
-        boolean z = ewbVar instanceof e83;
+        boolean z = rxbVar instanceof s83;
         if (z) {
             eVar2 = new zv0(eVar);
         } else {
             eVar2 = eVar;
         }
-        mo0 mo0Var = new mo0(eVar.getParentActivity(), new jp0(eVar2, j, prepaidGiveaway), new jaa(eVar2, j), eVar2.getResourceProvider(), z);
+        mo0 mo0Var = new mo0(eVar.getParentActivity(), new jp0(eVar2, j, prepaidGiveaway), new oba(eVar2, j), eVar2.getResourceProvider(), z);
         mo0Var.show();
         k1 = mo0Var;
     }
@@ -96,42 +96,42 @@ public final class mo0 extends vy0 {
         String M0;
         jo0 jo0Var = this.h1;
         if (jo0Var.getCurrentPosition() > 0) {
-            jaa jaaVar = this.i1;
-            HashSet hashSet = jaaVar.V1;
+            oba obaVar = this.i1;
+            HashSet hashSet = obaVar.V1;
             int size = hashSet.size();
-            HashSet hashSet2 = jaaVar.W1;
+            HashSet hashSet2 = obaVar.W1;
             if (size == hashSet2.size() && hashSet2.containsAll(hashSet) && hashSet.containsAll(hashSet2)) {
                 if (this.d) {
-                    am.w1(jaaVar.b);
+                    bm.w1(obaVar.b);
                 }
-                jo0Var.C(0);
+                jo0Var.E(0);
                 return;
             }
-            byte b = jaaVar.i2;
-            Context context = jaaVar.getContext();
-            ewb ewbVar = jaaVar.H0;
-            eaa eaaVar = new eaa(jaaVar, (byte) 0);
-            eaa eaaVar2 = new eaa(jaaVar, (byte) 6);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ewbVar, context);
-            String M02 = jh6.M0(2131743409, "UnsavedChanges");
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.S = M02;
+            byte b = obaVar.i2;
+            Context context = obaVar.getContext();
+            rxb rxbVar = obaVar.H0;
+            jba jbaVar = new jba(obaVar, (byte) 0);
+            jba jbaVar2 = new jba(obaVar, (byte) 6);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+            String M02 = fi6.M0(2131743393, "UnsavedChanges");
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M02;
             if (b != 1) {
                 if (b != 2) {
                     if (b != 3) {
                         M0 = "";
                     } else {
-                        M0 = jh6.M0(2131753583, "BoostingApplyChangesCountries");
+                        M0 = fi6.M0(2131753583, "BoostingApplyChangesCountries");
                     }
                 } else {
-                    M0 = jh6.M0(2131753584, "BoostingApplyChangesChannels");
+                    M0 = fi6.M0(2131753584, "BoostingApplyChangesChannels");
                 }
             } else {
-                M0 = jh6.M0(2131753582, "BoostingApplyChangesUsers");
+                M0 = fi6.M0(2131753582, "BoostingApplyChangesUsers");
             }
-            ceVar.U = M0;
-            alertDialog$Builder.j(jh6.M0(2131754201, "ApplyTheme"), new mh0(eaaVar, (byte) 4));
-            alertDialog$Builder.g(jh6.M0(2131751365, "Discard"), new mh0(eaaVar2, (byte) 5));
+            deVar.U = M0;
+            alertDialog$Builder.j(fi6.M0(2131754201, "ApplyTheme"), new mh0(jbaVar, (byte) 4));
+            alertDialog$Builder.g(fi6.M0(2131751365, "Discard"), new mh0(jbaVar2, (byte) 5));
             alertDialog$Builder.o();
             return;
         }

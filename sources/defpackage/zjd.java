@@ -1,46 +1,26 @@
 package defpackage;
-public final class zjd extends hkd {
-    public final transient int r;
-    public final transient int s;
-    public final hkd w;
 
-    public zjd(hkd hkdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = hkdVar;
-        this.r = i;
-        this.s = i2;
+import android.content.Context;
+public final class zjd implements zrd, rv3, et2, fuf {
+    @Override
+    public final Object H(mo2 mo2Var) {
+        return new ti9(mo2Var.e(kle.class));
     }
 
     @Override
-    public final Object get(int i) {
-        kjf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final int a(Context context, String str, boolean z) {
+        return tv3.d(context, str, z);
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final int b(Context context, String str) {
+        return tv3.a(context, str);
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final hkd subList(int i, int i2) {
-        kjf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 }

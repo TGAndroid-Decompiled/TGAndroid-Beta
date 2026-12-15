@@ -1,23 +1,48 @@
 package defpackage;
-public final class aic extends tz2 {
-    public static final aic c = new tz2();
 
-    @Override
-    public final void c(qz2 qz2Var, Runnable runnable) {
-        ye3.d.c.b(runnable, true);
+import android.text.TextPaint;
+public final class aic extends dic {
+    public static boolean h = true;
+    public final int e;
+    public final owb f;
+
+    public aic(String str, int i, owb owbVar) {
+        super(str, (owb) null);
+        this.e = i;
+        this.f = owbVar;
     }
 
     @Override
-    public final tz2 e(int i) {
-        m1f.a(i);
-        if (i >= hsb.d) {
-            return this;
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        int i2;
+        super.updateDrawState(textPaint);
+        int i3 = this.e;
+        if (i3 == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i3 == 1) {
+                if (z) {
+                    i2 = vxb.Sc;
+                } else {
+                    i2 = vxb.Qc;
+                }
+                textPaint.setColor(vxb.v0(null, i2, false));
+            } else {
+                if (z) {
+                    i = vxb.Rc;
+                } else {
+                    i = vxb.Pc;
+                }
+                textPaint.setColor(vxb.v0(null, i, false));
+            }
         }
-        return super.e(i);
-    }
-
-    @Override
-    public final String toString() {
-        return "Dispatchers.IO";
+        owb owbVar = this.f;
+        if (owbVar != null) {
+            owbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

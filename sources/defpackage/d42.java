@@ -3,12 +3,12 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class d42 extends dh4 {
+public final class d42 extends qh4 {
     public final byte U;
     public final p22 V;
 
-    public d42(i62 i62Var, bv bvVar) {
-        super(0, 0, bvVar);
+    public d42(i62 i62Var, cv cvVar) {
+        super(0, 0, cvVar);
         this.U = (byte) 2;
         this.V = i62Var;
     }
@@ -31,7 +31,7 @@ public final class d42 extends dh4 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, wf9 wf9Var, int i) {
+    public final void u0(RecyclerView recyclerView, yg9 yg9Var, int i) {
         switch (this.U) {
             case 0:
                 c42 c42Var = new c42(this, recyclerView.getContext());
@@ -62,20 +62,20 @@ public final class d42 extends dh4 {
     }
 
     @Override
-    public final void y0(wf9 wf9Var, int[] iArr) {
+    public final void y0(yg9 yg9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(wf9Var, iArr);
+                super.y0(yg9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((i62) this.V).g0.getHeight());
                 return;
             default:
-                super.y0(wf9Var, iArr);
+                super.y0(yg9Var, iArr);
                 return;
         }
     }
 
-    public d42(p22 p22Var, int i, ye9 ye9Var, byte b) {
-        super(i, 0, ye9Var);
+    public d42(p22 p22Var, int i, ag9 ag9Var, byte b) {
+        super(i, 0, ag9Var);
         this.U = b;
         this.V = p22Var;
     }

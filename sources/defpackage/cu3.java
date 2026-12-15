@@ -1,204 +1,212 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-public final class cu3 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public boolean b;
+import android.graphics.Paint;
+import java.util.ArrayList;
+public abstract class cu3 implements kv7 {
+    public static qd M;
+    public final rr3 E;
+    public boolean F;
+    public boolean H;
+    public boolean J;
+    public int K;
+    public final int L;
+    public boolean a;
+    public Bitmap b;
+    public Canvas c;
+    public Bitmap d;
+    public Canvas e;
+    public boolean f;
+    public int n;
+    public boolean r;
+    public int w;
+    public int x;
+    public int y;
+    public byte h = 1;
+    public final Paint s = new Paint(1);
+    public final bu3 G = new bu3(this, (byte) 0);
+    public final bu3 I = new bu3(this, (byte) 1);
 
-    public final void a(Canvas canvas) {
-        this.a.draw(canvas);
-    }
-
-    public final void b(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    public final void c(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    public final boolean d(boolean z, boolean z2) {
-        if (!super.setVisible(z, z2) && !this.a.setVisible(z, z2)) {
-            return false;
+    public cu3() {
+        int i = 0;
+        qd qdVar = M;
+        if (qdVar == null) {
+            qdVar = new qd((byte) 7);
+            M = qdVar;
         }
-        return true;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.b) {
-            a(canvas);
+        int i2 = qdVar.b + 1;
+        qdVar.b = i2;
+        if (i2 > 1) {
+            qdVar.b = 0;
+        } else {
+            i = i2;
         }
+        rr3[] rr3VarArr = (rr3[]) qdVar.c;
+        rr3 rr3Var = rr3VarArr[i];
+        if (rr3Var == null) {
+            rr3Var = new rr3("draw_background_queue_" + qdVar.b, true);
+            rr3VarArr[i] = rr3Var;
+        }
+        this.E = rr3Var;
+        this.L = M.b;
     }
 
-    @Override
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override
-    public final Drawable getCurrent() {
-        return this.a.getCurrent();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return this.a.getMinimumHeight();
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return this.a.getMinimumWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        return this.a.getPadding(rect);
-    }
-
-    @Override
-    public final int[] getState() {
-        return this.a.getState();
-    }
-
-    @Override
-    public final Region getTransparentRegion() {
-        return this.a.getTransparentRegion();
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isAutoMirrored() {
-        return this.a.isAutoMirrored();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final boolean onLevelChange(int i) {
-        return this.a.setLevel(i);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setAutoMirrored(boolean z) {
-        this.a.setAutoMirrored(z);
-    }
-
-    @Override
-    public final void setChangingConfigurations(int i) {
-        this.a.setChangingConfigurations(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setDither(boolean z) {
-        this.a.setDither(z);
-    }
-
-    @Override
-    public final void setFilterBitmap(boolean z) {
-        this.a.setFilterBitmap(z);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        if (this.b) {
-            b(f, f2);
+    public void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.F) {
+            boolean z = o21.a;
+            return;
+        }
+        this.x = i2;
+        this.y = i;
+        if (this.H) {
+            this.H = false;
+            Bitmap bitmap = this.d;
+            Canvas canvas2 = this.e;
+            this.d = this.b;
+            this.e = this.c;
+            this.b = bitmap;
+            this.c = canvas2;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null || this.J) {
+            this.J = false;
+            if (bitmap2 != null) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(this.d);
+                bm.A2(arrayList);
+                this.d = null;
+            }
+            int i3 = this.x + 0;
+            Bitmap bitmap3 = this.d;
+            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
+                this.d.eraseColor(0);
+            } else {
+                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
+                this.e = new Canvas(this.d);
+            }
+            this.e.save();
+            this.e.translate(0.0f, 0);
+            d(this.e, f);
+            this.e.restore();
+        }
+        if (!this.f && !this.r) {
+            this.f = true;
+            i(j);
+            this.K = this.w;
+            this.E.postRunnable(this.G);
+        }
+        Bitmap bitmap4 = this.d;
+        if (bitmap4 != null) {
+            Paint paint = this.s;
+            paint.setAlpha((int) (f * 255.0f));
+            canvas.save();
+            canvas.translate(0.0f, -0);
+            b(canvas, bitmap4, paint);
+            canvas.restore();
         }
     }
 
+    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
+
+    public abstract void c(Canvas canvas);
+
+    public abstract void d(Canvas canvas, float f);
+
     @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        if (this.b) {
-            c(i, i2, i3, i4);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        if (i == ov7.l1) {
+            Integer num = (Integer) objArr[0];
+            if (this.h < num.intValue()) {
+                if (num.intValue() != 512 || doa.o() < 2) {
+                    int intValue = this.n | num.intValue();
+                    this.n = intValue;
+                    if (intValue != 0 && !this.r) {
+                        this.r = true;
+                    }
+                }
+            }
+        } else if (i == ov7.m1) {
+            Integer num2 = (Integer) objArr[0];
+            if (this.h < num2.intValue() && (i3 = this.n) != 0) {
+                int i4 = i3 & (~num2.intValue());
+                this.n = i4;
+                if (i4 == 0 && this.r) {
+                    this.r = false;
+                }
+            }
         }
     }
 
-    @Override
-    public final boolean setState(int[] iArr) {
-        if (this.b) {
-            return this.a.setState(iArr);
+    public final void e() {
+        if (this.a) {
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final void setTint(int i) {
-        this.a.setTint(i);
-    }
-
-    @Override
-    public final void setTintList(ColorStateList colorStateList) {
-        this.a.setTintList(colorStateList);
-    }
-
-    @Override
-    public final void setTintMode(PorterDuff.Mode mode) {
-        this.a.setTintMode(mode);
-    }
-
-    @Override
-    public final boolean setVisible(boolean z, boolean z2) {
-        if (this.b) {
-            return d(z, z2);
+        this.a = true;
+        this.F = false;
+        int i = ov7.e().p & (~this.h);
+        this.n = i;
+        if (i == 0 && this.r) {
+            this.r = false;
         }
-        return false;
+        ov7.e().b(this, ov7.l1);
+        ov7.e().b(this, ov7.m1);
     }
 
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void f() {
+        if (!this.a) {
+            return;
+        }
+        if (!this.f) {
+            j();
+        }
+        this.a = false;
+        ov7.e().n(this, ov7.l1);
+        ov7.e().n(this, ov7.m1);
+    }
+
+    public abstract void g();
+
+    public abstract void i(long j);
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        Bitmap bitmap = this.d;
+        if (bitmap != null) {
+            arrayList.add(bitmap);
+        }
+        Bitmap bitmap2 = this.b;
+        if (bitmap2 != null) {
+            arrayList.add(bitmap2);
+        }
+        this.d = null;
+        this.b = null;
+        this.c = null;
+        this.e = null;
+        bm.A2(arrayList);
+    }
+
+    public final void k() {
+        this.J = true;
+        this.w++;
+        if (this.d != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.d);
+            this.d = null;
+            bm.A2(arrayList);
+        }
+    }
+
+    public final void l(int i) {
+        this.h = (byte) 7;
+        if (this.a) {
+            this.n = ov7.e().p & (~this.h);
+        }
+    }
+
+    public final void h() {
     }
 }

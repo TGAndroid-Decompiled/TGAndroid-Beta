@@ -1,14 +1,17 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface q6e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
-
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(mq5 mq5Var);
+public abstract class q6e {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
+        }
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
+        return false;
+    }
 }

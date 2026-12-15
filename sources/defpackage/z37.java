@@ -1,3 +1,4 @@
 package defpackage;
-public final class z37 extends a47 {
+public interface z37 {
+    void d(w27 w27Var, int i);
 }

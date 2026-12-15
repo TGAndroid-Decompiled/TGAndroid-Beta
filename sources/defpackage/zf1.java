@@ -1,34 +1,57 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class zf1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ag1 b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class zf1 implements of9 {
+    public final ig1 a;
 
-    public zf1(ag1 ag1Var, byte b) {
-        this.a = b;
-        this.b = ag1Var;
+    public zf1(ig1 ig1Var) {
+        this.a = ig1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ag1 ag1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ag1Var.n = floatValue;
-                ag1Var.f.setTranslationX(floatValue * am.M(16.0f));
-                ag1Var.d.setAlpha(ag1Var.n);
-                return;
-            default:
-                ag1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = jwb.z6;
-                ewb ewbVar = ag1Var.b;
-                int f = vo2.f(ag1Var.F, jwb.w0(i, ewbVar), jwb.w0(jwb.n6, ewbVar));
-                ag1Var.e.b(f);
-                ag1Var.f.setTextColor(f);
-                return;
+    public final void c(int i, View view) {
+        int i2;
+        int i3;
+        int i4;
+        boolean z = view instanceof eg1;
+        ig1 ig1Var = this.a;
+        if (z) {
+            eg1 eg1Var = (eg1) view;
+            TLRPC.TL_username tL_username = eg1Var.w;
+            if (tL_username != null && !eg1Var.r) {
+                if (tL_username.editable && ig1Var.y == 0) {
+                    ig1Var.b.D0(0);
+                    ig1Var.e0(true);
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ig1Var.getResourceProvider(), ig1Var.getParentActivity());
+                if (tL_username.active) {
+                    i2 = 2131743222;
+                } else {
+                    i2 = 2131743229;
+                }
+                String M0 = fi6.M0(i2, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                if (tL_username.active) {
+                    i3 = 2131743220;
+                } else {
+                    i3 = 2131743227;
+                }
+                deVar.U = fi6.M0(i3, null);
+                if (tL_username.active) {
+                    i4 = 2131749046;
+                } else {
+                    i4 = 2131744987;
+                }
+                alertDialog$Builder.j(fi6.M0(i4, null), new ao(this, tL_username, i, view, (byte) 2));
+                alertDialog$Builder.g(fi6.M0(2131752564, null), new ao0((byte) 20));
+                alertDialog$Builder.o();
+            }
+        } else if (view instanceof cg1) {
+            ig1Var.e0(true);
         }
     }
 }

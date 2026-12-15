@@ -1,30 +1,17 @@
 package defpackage;
-public final class wxd extends bic {
-    public static final Object c = new Object();
-    public Object b;
+public final class wxd implements cz7 {
+    public static final wxd a = new Object();
 
-    public wxd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        pb5.n();
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,45 +1,27 @@
 package defpackage;
-
-import android.app.Activity;
 public final class vg7 implements Runnable {
     public final byte a;
-    public final Activity b;
-    public final ce c;
+    public final fw2 b;
+    public final int c;
 
-    public vg7(Activity activity, ce ceVar, byte b) {
+    public vg7(fw2 fw2Var, int i, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = ceVar;
+        this.b = fw2Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ce ceVar = this.c;
-        Activity activity = this.b;
+        int i = this.c;
+        fw2 fw2Var = this.b;
         switch (b) {
             case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        ceVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        lf4.g(e, true);
-                        return;
-                    }
-                }
+                fw2Var.accept(Integer.valueOf(i));
                 return;
             default:
-                try {
-                    if (!activity.isFinishing()) {
-                        ceVar.dismiss();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                    return;
-                }
+                fw2Var.accept(Integer.valueOf(i));
+                return;
         }
     }
 }

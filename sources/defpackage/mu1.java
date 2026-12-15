@@ -1,18 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-public final class mu1 extends nr0 {
-    public final qu1 M;
+public final class mu1 extends xp0 {
+    public final pu1 f;
 
-    public mu1(qu1 qu1Var, Context context, int i, ewb ewbVar) {
-        super(i, ewbVar, context);
-        this.M = qu1Var;
+    public mu1(pu1 pu1Var, Context context, int i, rxb rxbVar) {
+        super(i, rxbVar, context);
+        this.f = pu1Var;
     }
 
     @Override
     public final int getSideMenuWidth() {
-        hw1 hw1Var = this.M.R;
-        int i = hw1.Qd;
-        return hw1Var.o7();
+        gw1 gw1Var = this.f.R;
+        int i = gw1.Pd;
+        return gw1Var.l7();
     }
 }

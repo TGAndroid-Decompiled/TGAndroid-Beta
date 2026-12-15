@@ -16,7 +16,7 @@ public final class gx1 implements InputFilter {
         StringBuilder sb = null;
         switch (this.a) {
             case 0:
-                int i5 = ChatActivityEnterView.W7;
+                int i5 = ChatActivityEnterView.U7;
                 for (int i6 = i; i6 < i2; i6++) {
                     char charAt = charSequence.charAt(i6);
                     if (charAt == '\n' || charAt == '\r') {
@@ -42,7 +42,7 @@ public final class gx1 implements InputFilter {
                 if (max >= 0 && (sb3.length() - max) - 1 > 9) {
                     return spanned.subSequence(i3, i4);
                 }
-                if (g3d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                if (z4d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
                     return spanned.subSequence(i3, i4);
                 }
                 if (i == i2) {

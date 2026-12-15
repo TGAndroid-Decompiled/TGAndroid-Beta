@@ -1,74 +1,71 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class ee3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final fe3 b;
-    public final ViewPropertyAnimator c;
-    public final View d;
-    public final he3 e;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
+public final class ee3 implements ctc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public ee3(he3 he3Var, fe3 fe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = he3Var;
-        this.b = fe3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        he3 he3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        fe3 fe3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (he3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < 7) {
+                if (d[i2] == i) {
+                    break;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zf9 zf9Var = fe3Var.a;
-                he3Var.O();
-                he3Var.d(fe3Var.a);
-                he3Var.B.remove(fe3Var.a);
-                he3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (he3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zf9 zf9Var2 = fe3Var.b;
-                he3Var.O();
-                he3Var.d(fe3Var.b);
-                he3Var.B.remove(fe3Var.b);
-                he3Var.G();
-                return;
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
+            arrayList.add(Integer.valueOf(i));
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                zf9 zf9Var = this.b.a;
-                return;
-            default:
-                zf9 zf9Var2 = this.b.b;
-                return;
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final fs4 e(fs4 fs4Var) {
+        String str;
+        if (this.a && ((ktf) this.c).g(fs4Var)) {
+            es4 a = fs4Var.a();
+            String str2 = fs4Var.l;
+            a.s = qm7.n("application/x-media3-cues");
+            a.T = ((ktf) this.c).y(fs4Var);
+            StringBuilder sb = new StringBuilder();
+            sb.append(fs4Var.t);
+            if (str2 != null) {
+                str = " ".concat(str2);
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            a.k = sb.toString();
+            a.x = Long.MAX_VALUE;
+            return new fs4(a);
+        }
+        return fs4Var;
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class mve {
-    public static final java.lang.Object a(defpackage.vp4 r8, defpackage.kw8 r9, boolean r10, defpackage.ez2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mve.a(vp4, kw8, boolean, ez2):java.lang.Object");
+public final class mve implements cz7 {
+    public static final mve a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,15 +1,14 @@
 package defpackage;
-public final class vn7 implements xkc {
-    public final byte a;
-    public final Object b;
+public final class vn7 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
 
-    public vn7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void a(java.lang.Object r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.a(java.lang.Object):void");
+    public vn7(String str, String str2, long j, long j2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
     }
 }

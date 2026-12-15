@@ -1,31 +1,64 @@
 package defpackage;
-public final class os implements il7 {
-    public final int a;
-    public final String b;
 
-    public os(int i, String str) {
-        this.a = i;
-        this.b = str;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class os extends ag9 implements kv7 {
+    public ArrayList g3;
+    public lb6 h3;
+    public int i3;
+
+    public final void G1() {
+        ArrayList arrayList = this.g3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(t86.values()));
+        if (ij7.s1(this.i3).N3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((t86) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            }
+        }
+        getAdapter().f();
+        d0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (u2f.a((t86) arrayList.get(i2))) {
+                this.h3.g1(i2, bm.M(16.0f));
+                return;
+            }
+        }
     }
 
     @Override
-    public final sr4 a() {
-        return null;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ov7.m5) {
+            G1();
+        }
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Ait(controlCode=");
-        sb.append(this.a);
-        sb.append(",url=");
-        return j10.k(sb, this.b, ")");
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ov7.e().b(this, ov7.m5);
     }
 
     @Override
-    public final void b(sy6 sy6Var) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ov7.e().n(this, ov7.m5);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        d0();
     }
 }

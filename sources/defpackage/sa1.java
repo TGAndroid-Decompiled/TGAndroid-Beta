@@ -1,68 +1,91 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class sa1 extends FrameLayout implements bwb {
-    public final b39 a;
-    public final u39 b;
-    public TLRPC.Chat c;
+import android.widget.ImageView;
+import org.telegram.ui.Components.CheckBoxBase;
+public final class sa1 extends FrameLayout {
+    public final int a;
+    public final sd0 b;
+    public final ImageView c;
+    public final d49 d;
+    public final yi2 e;
+    public Drawable f;
+    public Drawable h;
 
-    public sa1(Context context) {
+    public sa1(Context context, int i) {
         super(context);
-        int i;
+        int i2;
         int M;
-        String M0 = jh6.M0(2131743013, null);
-        u39 u39Var = new u39(context);
-        this.b = u39Var;
-        int ceil = (int) Math.ceil(u39Var.getPaint().measureText(M0));
-        b39 b39Var = new b39(context, null);
-        this.a = b39Var;
-        b39Var.N0 = true;
-        b39Var.F0 = true;
-        if (jh6.a0) {
-            i = am.M(44.0f) + ceil;
+        float f;
+        int i3;
+        int i4;
+        this.a = i;
+        d49 d49Var = new d49(context, null);
+        this.d = d49Var;
+        d49Var.N0 = true;
+        d49Var.F0 = true;
+        if (fi6.a0) {
+            i2 = bm.M(32.0f);
         } else {
-            i = 0;
+            i2 = 0;
         }
-        if (jh6.a0) {
+        if (fi6.a0) {
             M = 0;
         } else {
-            M = am.M(44.0f) + ceil;
+            M = bm.M(32.0f);
         }
-        b39Var.setPadding(i, 0, M, 0);
-        b39Var.b0 = 0;
-        b39Var.c0 = -am.M(4.0f);
-        addView(b39Var, b1f.c(-1.0f, -1));
-        u39Var.setText(M0);
-        u39Var.setTextSize(1, 14.0f);
-        hxb.X(u39Var, jwb.Hi, null);
-        u39Var.setProgressColor(jwb.x0(null, jwb.Ci, false));
-        int i2 = jwb.Wl;
-        int x0 = jwb.x0(null, i2, false);
-        jwb.x0(null, jwb.Fi, false);
-        u39Var.setBackground(awb.e(x0, 16.0f));
-        Drawable background = u39Var.getBackground();
-        dxb M2 = hxb.M(i2);
-        u39Var.setBackground(background);
-        hxb.j(u39Var, background, M2, null, null);
-        u39Var.setPadding(am.M(14.0f), 0, am.M(14.0f), 0);
-        addView(u39Var, b1f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(jwb.x0(null, jwb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+        d49Var.setPadding(i2, 0, M, 0);
+        if (fi6.a0) {
+            f = 2.0f;
+        } else {
+            f = -2.0f;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        d49Var.b0 = bm.M(f);
+        d49Var.c0 = -bm.M(7.0f);
+        addView(d49Var, x2f.c(-1.0f, -1));
+        sd0 sd0Var = new sd0(context, false);
+        this.b = sd0Var;
+        sd0Var.setAvatarsTextSize(bm.M(18.0f));
+        sd0Var.setStepFactor(0.4f);
+        sd0Var.setSize(bm.M(29.0f));
+        sd0Var.setCentered(true);
+        sd0Var.setVisibility(8);
+        if (fi6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        addView(sd0Var, x2f.d(72, -1.0f, i3, -2.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        xyb.s(imageView, vxb.Rl, null, PorterDuff.Mode.SRC_IN);
+        int i5 = vxb.c6;
+        tv9 c0 = vxb.c0(vxb.v0(null, i5, false), 1, -1);
+        tyb M2 = xyb.M(i5);
+        imageView.setBackground(c0);
+        xyb.j(imageView, c0, null, M2, null);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(fi6.M0(2131752609, null));
+        if (fi6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        addView(imageView, x2f.d(48, 48.0f, i4 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        yi2 yi2Var = new yi2(21, null, context);
+        this.e = yi2Var;
+        CheckBoxBase checkBoxBase = yi2Var.getCheckBoxBase();
+        int v0 = vxb.v0(null, vxb.Ql, false);
+        if (checkBoxBase.x != v0) {
+            checkBoxBase.x = v0;
+            checkBoxBase.b();
+        }
+        yi2Var.b(-1, vxb.X5, vxb.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(3);
+        addView(yi2Var, x2f.d(24, 24.0f, (fi6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

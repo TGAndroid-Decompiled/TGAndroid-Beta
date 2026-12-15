@@ -1,39 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class rc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
+public final class rc0 implements ValueAnimator.AnimatorUpdateListener {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final xc0 d;
 
-    public final rc0 a() {
-        ?? obj = new Object();
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.b = this.b;
-        return obj;
+    public rc0(xc0 xc0Var, float f, float f2, boolean z) {
+        this.d = xc0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        yua yuaVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        xc0 xc0Var = this.d;
+        xc0Var.N = floatValue;
+        float U1 = bm.U1(this.a, this.b, floatValue);
+        yuaVar = ((e) xc0Var).simpleActionBar;
+        yuaVar.setTitlesAlpha(xc0Var.N);
+        if (xc0Var.G && !this.c) {
+            xc0Var.q0(false, 1.0f - xc0Var.N);
         }
-        if (!(obj instanceof rc0)) {
-            return false;
-        }
-        rc0 rc0Var = (rc0) obj;
-        if (this.c == rc0Var.c && this.d == rc0Var.d && this.e == rc0Var.e && this.f == rc0Var.f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
+        xc0Var.r.setTranslationY(U1);
+        xc0Var.y.setTranslationY(U1);
+        xc0Var.fragmentView.invalidate();
     }
 }

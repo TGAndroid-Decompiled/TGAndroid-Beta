@@ -1,108 +1,57 @@
 package defpackage;
+public final class lc6 implements Runnable {
+    public final byte a;
+    public final sc6 b;
+    public final String c;
 
-import java.util.List;
-public final class lc6 implements gga {
-    public final gga a;
-    public final gga b;
-
-    public lc6(gga ggaVar, gga ggaVar2) {
-        ggaVar.getClass();
-        ggaVar2.getClass();
-        this.a = ggaVar;
-        this.b = ggaVar2;
+    public lc6(sc6 sc6Var, String str, byte b) {
+        this.a = b;
+        this.b = sc6Var;
+        this.c = str;
     }
 
     @Override
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer b = tlb.b(str);
-        if (b != null) {
-            return b.intValue();
-        }
-        ih6.i(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override
-    public final s7f e() {
-        return cmb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof lc6) {
-                lc6 lc6Var = (lc6) obj;
-                if (!fx5.a(this.a, lc6Var.a) || !fx5.a(this.b, lc6Var.b)) {
-                    return false;
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        sc6 sc6Var = this.b;
+        switch (b) {
+            case 0:
+                if ("disable".equalsIgnoreCase(str)) {
+                    sc6Var.y("disablePasscodeRow");
                 }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return 2;
-    }
-
-    @Override
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return h54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        if (i >= 0) {
-            return h54.a;
-        }
-        sma.i(ah4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override
-    public final gga i(int i) {
-        if (i >= 0) {
-            int i2 = i % 2;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    return this.b;
+                if ("change".equalsIgnoreCase(str)) {
+                    sc6Var.y("changePasscodeRow");
                 }
-                xpb.d("Unreached");
-                return null;
-            }
-            return this.a;
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    sc6Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    sc6Var.y("fingerprintRow");
+                    return;
+                }
+                return;
+            case 1:
+                if (sc6Var.a()) {
+                    sc6Var.x(str);
+                    return;
+                }
+                return;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    sc6Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    sc6Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    sc6Var.y("emailRow");
+                    return;
+                }
+                return;
+            default:
+                sc6Var.x(str);
+                return;
         }
-        sma.i(ah4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

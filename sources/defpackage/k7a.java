@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class k7a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final e9a b;
-    public final boolean c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+public final class k7a extends View {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
 
-    public k7a(e9a e9aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = e9aVar;
-        this.c = z;
+    public k7a(Context context) {
+        super(context);
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new RectF();
+        path.moveTo(41.0f, 2.15f);
+        path.quadTo(50.0f, -1.3f, 59.0f, 2.15f);
+        path.lineTo(93.7f, 15.5f);
+        path.quadTo(100.0f, 17.9f, 100.0f, 25.0f);
+        path.lineTo(100.0f, 60.0f);
+        path.cubicTo(100.0f, 82.0f, 66.0f, 112.3f, 50.0f, 112.3f);
+        path.cubicTo(34.0f, 112.3f, 0.0f, 82.0f, 0.0f, 60.0f);
+        path.lineTo(0.0f, 25.0f);
+        path.quadTo(0.0f, 17.9f, 6.3f, 15.5f);
+        path.close();
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, 112.6f, -157382, -103875, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        e9a e9aVar = this.b;
-        switch (b) {
-            case 0:
-                b8a b8aVar = e9aVar.i0;
-                r7a r7aVar = e9aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                b8aVar.setAlpha(f);
-                b8aVar.setTranslationY(am.M(8.0f) * floatValue);
-                r7aVar.setAlpha(floatValue);
-                r7aVar.setTranslationY(am.M(8.0f) * f);
-                e9aVar.k0.setAlpha(r7aVar.getAlpha() * floatValue);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                e9aVar.k0.setAlpha(e9aVar.j0.getAlpha() * floatValue2);
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.scale(getWidth() / 100.0f, getHeight() / 112.6f);
+        canvas.drawPath(this.a, this.b);
+        RectF rectF = this.d;
+        rectF.set(43.9f, 22.8f, 56.1f, 65.3f);
+        Paint paint = this.c;
+        canvas.drawRoundRect(rectF, 6.1f, 6.1f, paint);
+        canvas.drawCircle(50.0f, 79.1f, 5.8f, paint);
+        canvas.restore();
     }
 }

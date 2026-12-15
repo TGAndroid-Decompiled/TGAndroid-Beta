@@ -1,22 +1,25 @@
 package defpackage;
-public final class gbc implements t46, s46 {
-    public final String a;
-    public final String b;
-    public final qkc c;
+public final class gbc {
+    public static final gbc a;
+    public static final gbc b;
+    public static final gbc c;
+    public static final gbc[] d;
 
-    public gbc(qkc qkcVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = qkcVar;
+    static {
+        ?? r0 = new Enum("TOP", 0);
+        a = r0;
+        ?? r1 = new Enum("LEFT", 1);
+        b = r1;
+        ?? r3 = new Enum("BOTTOM", 2);
+        c = r3;
+        d = new gbc[]{r0, r1, r3};
     }
 
-    @Override
-    public final void a(String str) {
-        xbc.y0(this.a, str, this.b, this.c);
+    public static gbc valueOf(String str) {
+        return (gbc) Enum.valueOf(gbc.class, str);
     }
 
-    @Override
-    public final void r(Exception exc) {
-        xbc.y0(this.a, "en", this.b, this.c);
+    public static gbc[] values() {
+        return (gbc[]) d.clone();
     }
 }

@@ -1,12 +1,15 @@
 package defpackage;
-public final class koc {
-    public final double a;
-    public final int b;
-    public final int c;
+public final class koc implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public koc(int i, int i2, double d) {
-        this.a = d;
-        this.b = i;
-        this.c = i2;
+    public koc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.koc.run():void");
     }
 }

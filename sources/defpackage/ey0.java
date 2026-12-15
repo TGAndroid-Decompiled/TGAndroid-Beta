@@ -13,34 +13,34 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
-public final class ey0 extends bva implements nz0 {
-    public final Paint T;
-    public boolean U;
-    public final RectF V;
-    private final Path W;
-    public final fy0 a0;
+public final class ey0 extends jwa implements nz0 {
+    public final Paint U;
+    public boolean V;
+    public final RectF W;
+    private final Path a0;
+    public final fy0 b0;
 
     public ey0(fy0 fy0Var, Context context) {
         super(context, null);
-        this.a0 = fy0Var;
+        this.b0 = fy0Var;
         setClipChildren(false);
         setClipToPadding(false);
         setWillNotDraw(false);
-        this.T = new Paint(1);
-        this.V = new RectF();
-        this.W = new Path();
+        this.U = new Paint(1);
+        this.W = new RectF();
+        this.a0 = new Path();
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.d6));
-        hashSet.add(Integer.valueOf(jwb.a7));
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.u8));
-        hashSet.add(Integer.valueOf(jwb.G8));
-        hashSet.add(Integer.valueOf(jwb.E8));
-        hashSet.add(Integer.valueOf(jwb.F8));
-        hashSet.add(Integer.valueOf(jwb.I5));
+        hashSet.add(Integer.valueOf(vxb.X5));
+        hashSet.add(Integer.valueOf(vxb.U6));
+        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(vxb.o8));
+        hashSet.add(Integer.valueOf(vxb.A8));
+        hashSet.add(Integer.valueOf(vxb.y8));
+        hashSet.add(Integer.valueOf(vxb.z8));
+        hashSet.add(Integer.valueOf(vxb.C5));
     }
 
     @Override
@@ -48,17 +48,17 @@ public final class ey0 extends bva implements nz0 {
         boolean z;
         Paint paint;
         float f;
-        fy0 fy0Var = this.a0;
-        q68 q68Var = fy0Var.u0;
+        fy0 fy0Var = this.b0;
+        q78 q78Var = fy0Var.u0;
         Rect rect = fy0Var.n;
         Rect rect2 = fy0Var.h;
-        if (!this.U) {
-            int visibility = q68Var.getVisibility();
-            Paint paint2 = this.T;
+        if (!this.V) {
+            int visibility = q78Var.getVisibility();
+            Paint paint2 = this.U;
             if (visibility != 0) {
                 float f2 = fy0Var.h0;
                 if (f2 < 1.0f && f2 > 0.0f) {
-                    paint2.setColor(jwb.r1(fy0Var.S0, fy0Var.T));
+                    paint2.setColor(vxb.p1(fy0Var.S0, fy0Var.T));
                     int i = rect2.left;
                     if (i > 0) {
                         canvas.drawRect(0.0f, 0.0f, i, getHeight(), paint2);
@@ -74,11 +74,11 @@ public final class ey0 extends bva implements nz0 {
                     }
                 }
             }
-            if (fy0Var.w != null && !am.R1()) {
+            if (fy0Var.w != null && !bm.R1()) {
                 canvas.save();
                 canvas.translate((1.0f - fy0Var.h0) * rect.left, 0.0f);
                 dz0 dz0Var = fy0Var.w;
-                int X1 = am.X1(fy0Var.h0, (getWidth() - rect.left) - rect.right, getWidth());
+                int X1 = bm.X1(fy0Var.h0, (getWidth() - rect.left) - rect.right, getWidth());
                 getHeight();
                 dz0Var.a(canvas, true, false, X1, 1.0f - fy0Var.h0);
                 canvas.translate((1.0f - fy0Var.h0) * (-rect.left), 0.0f);
@@ -90,8 +90,8 @@ public final class ey0 extends bva implements nz0 {
             if (z) {
                 canvas.restore();
             }
-            if (q68Var.getVisibility() != 0) {
-                paint2.setColor(jwb.r1(fy0Var.S0, fy0Var.T));
+            if (q78Var.getVisibility() != 0) {
+                paint2.setColor(vxb.p1(fy0Var.S0, fy0Var.T));
                 int i2 = rect2.left;
                 if (i2 > 0) {
                     paint = paint2;
@@ -114,7 +114,7 @@ public final class ey0 extends bva implements nz0 {
                     canvas.drawRect(0.0f, height - (f3 * f), getWidth(), getHeight(), paint);
                 }
                 if (rect2.right > 0) {
-                    canvas.drawRect(xz6.B(1.0f, fy0Var.h0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
+                    canvas.drawRect(a37.z(1.0f, fy0Var.h0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
                 }
             }
         }
@@ -123,7 +123,7 @@ public final class ey0 extends bva implements nz0 {
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         hz0 hz0Var;
-        fy0 fy0Var = this.a0;
+        fy0 fy0Var = this.b0;
         Rect rect = fy0Var.n;
         LaunchActivity launchActivity = LaunchActivity.I1;
         if (launchActivity != null) {
@@ -133,7 +133,7 @@ public final class ey0 extends bva implements nz0 {
         }
         if (hz0Var != null && rect != null) {
             int i = (int) ((1.0f - fy0Var.h0) * ((int) hz0Var.H));
-            if (motionEvent.getY() >= (getHeight() - rect.bottom) - i && motionEvent.getY() <= getHeight() - rect.bottom && !am.R1()) {
+            if (motionEvent.getY() >= (getHeight() - rect.bottom) - i && motionEvent.getY() <= getHeight() - rect.bottom && !bm.R1()) {
                 return hz0Var.j(motionEvent.getX(), motionEvent.getY() - ((getHeight() - rect.bottom) - i), motionEvent.getAction());
             }
         }
@@ -144,16 +144,16 @@ public final class ey0 extends bva implements nz0 {
     public final void draw(Canvas canvas) {
         float f;
         float U1;
-        fy0 fy0Var = this.a0;
+        fy0 fy0Var = this.b0;
         Rect rect = fy0Var.n;
         Paint paint = fy0Var.P;
         cy0 cy0Var = fy0Var.Y;
         Drawable drawable = fy0Var.a0;
-        if (this.U) {
+        if (this.V) {
             return;
         }
         super.draw(canvas);
-        if (am.R1()) {
+        if (bm.R1()) {
             f = 0.0f;
         } else {
             f = fy0Var.c;
@@ -162,15 +162,15 @@ public final class ey0 extends bva implements nz0 {
         paint.setAlpha((int) ((1.0f - fy0Var.h0) * (1.0f - (Math.min(0.5f, f) / 0.5f)) * paint.getAlpha()));
         canvas.save();
         float f2 = 1.0f - f;
-        boolean R1 = am.R1();
+        boolean R1 = bm.R1();
         wx0 wx0Var = fy0Var.x;
         if (R1) {
-            U1 = am.U1(wx0Var.getTranslationY() + am.M(12.0f), am.m / 2.0f, fy0Var.c);
+            U1 = bm.U1(wx0Var.getTranslationY() + bm.M(12.0f), bm.m / 2.0f, fy0Var.c);
         } else {
-            U1 = am.U1(wx0Var.getTranslationY(), (a.getCurrentActionBarHeight() / 2.0f) + am.m, f) + am.M(12.0f);
+            U1 = bm.U1(wx0Var.getTranslationY(), (a.getCurrentActionBarHeight() / 2.0f) + bm.m, f) + bm.M(12.0f);
         }
         canvas.scale(f2, f2, getWidth() / 2.0f, U1);
-        canvas.drawLine((getWidth() / 2.0f) - am.M(16.0f), U1, (getWidth() / 2.0f) + am.M(16.0f), U1, paint);
+        canvas.drawLine((getWidth() / 2.0f) - bm.M(16.0f), U1, (getWidth() / 2.0f) + bm.M(16.0f), U1, paint);
         canvas.restore();
         drawable.setAlpha((int) (cy0Var.getAlpha() * 255.0f));
         float translationY = cy0Var.getTranslationY() + cy0Var.getY() + cy0Var.getHeight();
@@ -181,10 +181,10 @@ public final class ey0 extends bva implements nz0 {
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
         boolean z;
-        fy0 fy0Var = this.a0;
+        fy0 fy0Var = this.b0;
         if (view == fy0Var.x && fy0Var.j0 && fy0Var.l0 > 0 && fy0Var.k0 > 0) {
             canvas.save();
-            canvas.clipRect(view.getX(), view.getY(), view.getX() + am.X1(fy0Var.i0, fy0Var.k0, view.getWidth()), view.getY() + am.X1(fy0Var.i0, fy0Var.l0, view.getHeight()));
+            canvas.clipRect(view.getX(), view.getY(), view.getX() + bm.X1(fy0Var.i0, fy0Var.k0, view.getWidth()), view.getY() + bm.X1(fy0Var.i0, fy0Var.l0, view.getHeight()));
             z = true;
         } else {
             z = false;
@@ -198,16 +198,16 @@ public final class ey0 extends bva implements nz0 {
 
     @Override
     public RectF getRect() {
-        wx0 wx0Var = this.a0.x;
-        RectF rectF = this.V;
-        rectF.set(wx0Var.getLeft(), wx0Var.getTranslationY() + am.M(24.0f), wx0Var.getRight(), getHeight());
+        wx0 wx0Var = this.b0.x;
+        RectF rectF = this.W;
+        rectF.set(wx0Var.getLeft(), wx0Var.getTranslationY() + bm.M(24.0f), wx0Var.getRight(), getHeight());
         return rectF;
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        setTag(2131296353, new yz((byte) 2));
+        setTag(2131296353, new zz((byte) 2));
     }
 
     @Override
@@ -221,11 +221,11 @@ public final class ey0 extends bva implements nz0 {
         Canvas canvas2;
         int i;
         boolean z;
-        fy0 fy0Var = this.a0;
+        fy0 fy0Var = this.b0;
         Paint paint = fy0Var.V;
         Paint paint2 = fy0Var.R;
         wx0 wx0Var = fy0Var.x;
-        if (!this.U) {
+        if (!this.V) {
             super.onDraw(canvas);
             if (fy0Var.u0.getVisibility() != 0) {
                 canvas.save();
@@ -240,21 +240,21 @@ public final class ey0 extends bva implements nz0 {
                     canvas2 = canvas;
                 }
                 if (!fy0Var.X) {
-                    int w0 = jwb.w0(jwb.d6, fy0Var.G);
-                    paint2.setColor(w0);
-                    fy0Var.E.setFlickerViewColor(w0);
-                    yw ywVar = fy0Var.Z0;
-                    if (ywVar != null) {
-                        if (am.B(paint2.getColor()) <= 0.721f) {
+                    int u0 = vxb.u0(vxb.X5, fy0Var.G);
+                    paint2.setColor(u0);
+                    fy0Var.E.setFlickerViewColor(u0);
+                    zw zwVar = fy0Var.Z0;
+                    if (zwVar != null) {
+                        if (bm.B(paint2.getColor()) <= 0.721f) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        ywVar.b(z, false);
+                        zwVar.b(z, false);
                         fy0Var.Z0.setBackgroundColor(paint2.getColor());
                     }
                 }
-                RectF rectF = am.P;
+                RectF rectF = bm.P;
                 rectF.set(0.0f, 0.0f, getWidth(), getHeight());
                 canvas2.drawRect(rectF, fy0Var.Q);
                 hz0 hz0Var = fy0Var.s;
@@ -264,15 +264,15 @@ public final class ey0 extends bva implements nz0 {
                     i = 0;
                 }
                 paint.setColor(fy0Var.S);
-                float M = am.M(16.0f);
-                if (!am.R1()) {
+                float M = bm.M(16.0f);
+                if (!bm.R1()) {
                     f = 1.0f - fy0Var.c;
                 }
                 float f2 = M * f;
-                rectF.set(am.X1(fy0Var.h0, wx0Var.getLeft(), 0), am.U1(wx0Var.getTranslationY(), 0.0f, fy0Var.c), wx0Var.getRight(), wx0Var.getTranslationY() + am.M(24.0f) + f2);
+                rectF.set(bm.X1(fy0Var.h0, wx0Var.getLeft(), 0), bm.U1(wx0Var.getTranslationY(), 0.0f, fy0Var.c), wx0Var.getRight(), wx0Var.getTranslationY() + bm.M(24.0f) + f2);
                 canvas2.drawRoundRect(rectF, f2, f2, paint);
                 int left = wx0Var.getLeft();
-                rectF.set(am.X1(fy0Var.h0, left, 0), wx0Var.getTranslationY() + am.M(24.0f), am.X1(fy0Var.h0, wx0Var.getRight(), getWidth()), getHeight() - i);
+                rectF.set(bm.X1(fy0Var.h0, left, 0), wx0Var.getTranslationY() + bm.M(24.0f), bm.X1(fy0Var.h0, wx0Var.getRight(), getWidth()), getHeight() - i);
                 canvas2.drawRect(rectF, paint2);
                 canvas2.restore();
             }
@@ -281,9 +281,9 @@ public final class ey0 extends bva implements nz0 {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fy0 fy0Var = this.a0;
+        fy0 fy0Var = this.b0;
         wx0 wx0Var = fy0Var.x;
-        if (motionEvent.getAction() == 0 && (motionEvent.getY() <= am.U1(wx0Var.getTranslationY() + am.M(24.0f), 0.0f, fy0Var.c) || motionEvent.getX() > wx0Var.getRight() || motionEvent.getX() < wx0Var.getLeft())) {
+        if (motionEvent.getAction() == 0 && (motionEvent.getY() <= bm.U1(wx0Var.getTranslationY() + bm.M(24.0f), 0.0f, fy0Var.c) || motionEvent.getX() > wx0Var.getRight() || motionEvent.getX() < wx0Var.getLeft())) {
             fy0Var.m(true);
             return true;
         }
@@ -292,10 +292,10 @@ public final class ey0 extends bva implements nz0 {
 
     @Override
     public void setDrawingFromOverlay(boolean z) {
-        if (this.U != z) {
-            this.U = z;
+        if (this.V != z) {
+            this.V = z;
             invalidate();
-            fy0 fy0Var = this.a0;
+            fy0 fy0Var = this.b0;
             fy0Var.L();
             LaunchActivity launchActivity = LaunchActivity.I1;
             if (launchActivity != null && fy0Var.f0) {
@@ -306,41 +306,41 @@ public final class ey0 extends bva implements nz0 {
 
     @Override
     public final void updateColors() {
-        int w0;
-        fy0 fy0Var = this.a0;
+        int u0;
+        fy0 fy0Var = this.b0;
         Paint paint = fy0Var.R;
         ey0 ey0Var = fy0Var.f;
         cy0 cy0Var = fy0Var.Y;
-        ewb ewbVar = fy0Var.G;
+        rxb rxbVar = fy0Var.G;
         if (cy0Var != null && ey0Var != null) {
             try {
                 if (fy0Var.E != null && paint != null) {
                     if (!fy0Var.W) {
                         int i = fy0Var.w0;
                         if (i < 0) {
-                            i = jwb.d6;
+                            i = vxb.X5;
                         }
-                        int w02 = jwb.w0(i, ewbVar);
+                        int u02 = vxb.u0(i, rxbVar);
                         int i2 = fy0Var.S;
-                        if (w02 != i2) {
-                            fy0Var.S = w02;
+                        if (u02 != i2) {
+                            fy0Var.S = u02;
                             if ((cy0Var.getBackground() instanceof ColorDrawable) && ((ColorDrawable) cy0Var.getBackground()).getColor() == i2) {
                                 cy0Var.setBackgroundColor(fy0Var.S);
                             }
                         }
                     }
-                    if (fy0Var.J0 && fy0Var.n0 != null && (w0 = jwb.w0(jwb.a7, ewbVar)) != fy0Var.T) {
-                        fy0Var.D(w0, false);
+                    if (fy0Var.J0 && fy0Var.n0 != null && (u0 = vxb.u0(vxb.U6, rxbVar)) != fy0Var.T) {
+                        fy0Var.D(u0, false);
                         fy0Var.J0 = true;
                     }
                     if (fy0Var.a == fy0Var.b) {
-                        int x0 = jwb.x0(null, jwb.xj, false);
-                        fy0Var.b = x0;
-                        fy0Var.a = x0;
+                        int v0 = vxb.v0(null, vxb.rj, false);
+                        fy0Var.b = v0;
+                        fy0Var.a = v0;
                     }
                     int color = paint.getColor();
                     if (!fy0Var.W) {
-                        color = (((((((((((color * 31) + jwb.w0(jwb.G6, ewbVar)) * 31) + jwb.w0(jwb.u8, ewbVar)) * 31) + jwb.w0(jwb.G8, ewbVar)) * 31) + jwb.w0(jwb.E8, ewbVar)) * 31) + jwb.w0(jwb.F8, ewbVar)) * 31) + jwb.w0(jwb.I5, ewbVar);
+                        color = (((((((((((color * 31) + vxb.u0(vxb.A6, rxbVar)) * 31) + vxb.u0(vxb.o8, rxbVar)) * 31) + vxb.u0(vxb.A8, rxbVar)) * 31) + vxb.u0(vxb.y8, rxbVar)) * 31) + vxb.u0(vxb.z8, rxbVar)) * 31) + vxb.u0(vxb.C5, rxbVar);
                     }
                     if (!fy0Var.K0 || color != fy0Var.L0) {
                         fy0Var.K0 = true;
@@ -351,32 +351,32 @@ public final class ey0 extends bva implements nz0 {
                     ey0Var.invalidate();
                 }
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
         }
     }
 
     @Override
     public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        fy0 fy0Var = this.a0;
+        fy0 fy0Var = this.b0;
         wx0 wx0Var = fy0Var.x;
-        RectF rectF3 = this.V;
-        rectF3.set(wx0Var.getLeft(), wx0Var.getTranslationY() + am.M(24.0f), wx0Var.getRight(), getHeight());
-        am.d2(f, rectF3, rectF, rectF2);
+        RectF rectF3 = this.W;
+        rectF3.set(wx0Var.getLeft(), wx0Var.getTranslationY() + bm.M(24.0f), wx0Var.getRight(), getHeight());
+        bm.d2(f, rectF3, rectF, rectF2);
         canvas.save();
-        this.W.rewind();
-        float M = am.M(16.0f);
+        this.a0.rewind();
+        float M = bm.M(16.0f);
         float f3 = 1.0f;
-        if (!am.R1()) {
+        if (!bm.R1()) {
             f3 = 1.0f - fy0Var.c;
         }
-        float U1 = am.U1(M * f3, am.M(18.0f), f);
-        this.W.addRoundRect(rectF2, U1, U1, Path.Direction.CW);
-        canvas.clipPath(this.W);
+        float U1 = bm.U1(M * f3, bm.M(18.0f), f);
+        this.a0.addRoundRect(rectF2, U1, U1, Path.Direction.CW);
+        canvas.clipPath(this.a0);
         canvas.drawPaint(fy0Var.R);
         if (wx0Var != null) {
             canvas.save();
-            canvas.translate(rectF2.left, (f * am.M(51.0f)) + Math.max(wx0Var.getY(), rectF2.top));
+            canvas.translate(rectF2.left, (f * bm.M(51.0f)) + Math.max(wx0Var.getY(), rectF2.top));
             wx0Var.draw(canvas);
             canvas.restore();
         }

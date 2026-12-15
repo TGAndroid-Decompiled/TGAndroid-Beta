@@ -1,111 +1,105 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class v6d extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+import java.math.RoundingMode;
+public final class v6d implements u6d {
+    public final bb4 a;
+    public final wbc b;
+    public final bx9 c;
+    public final fs4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
 
-    public static v6d a(uw0 uw0Var) {
-        v6d v6dVar = new v6d();
-        String K0 = am.K0(uw0Var.getUrl(), true);
-        v6dVar.b = K0;
-        if (TextUtils.isEmpty(K0)) {
-            return null;
+    public v6d(bb4 bb4Var, wbc wbcVar, bx9 bx9Var, String str, int i) {
+        int i2;
+        this.a = bb4Var;
+        this.b = wbcVar;
+        this.c = bx9Var;
+        int i3 = bx9Var.a;
+        int i4 = bx9Var.b;
+        int i5 = (bx9Var.d * i3) / 8;
+        int i6 = bx9Var.c;
+        if (i6 == i5) {
+            int i7 = i4 * i5;
+            int i8 = i7 << 3;
+            int max = Math.max(i5, i7 / 10);
+            this.e = max;
+            es4 es4Var = new es4();
+            es4Var.r = qm7.n("audio/wav");
+            es4Var.s = qm7.n(str);
+            es4Var.i = i8;
+            es4Var.j = i8;
+            es4Var.t = max;
+            es4Var.M = i3;
+            int i9 = bx9Var.e;
+            if (i9 == 0) {
+                i2 = -1;
+            } else {
+                i2 = i9 << 2;
+            }
+            es4Var.N = i2;
+            es4Var.O = i4;
+            es4Var.P = i;
+            this.d = new fs4(es4Var);
+            return;
         }
-        if (uw0Var.K) {
-            v6dVar.c = uw0Var.L;
-        }
-        v6dVar.d = uw0Var.r;
-        if (uw0Var.s) {
-            v6dVar.e = uw0Var.x;
-        }
-        if (uw0Var.w) {
-            v6dVar.f = uw0Var.y;
-        }
-        if (uw0Var.N) {
-            v6dVar.i = uw0Var.P;
-        }
-        return v6dVar;
+        throw s68.a("Expected block size: " + i5 + "; got: " + i6, null);
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-            return;
+    public final boolean a(yd3 yd3Var, long j) {
+        int i;
+        int i2;
+        int i3;
+        long j2 = j;
+        while (true) {
+            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
+                break;
+            }
+            int f = this.b.f(yd3Var, (int) Math.min(i3 - i2, j2), true);
+            if (f == -1) {
+                j2 = 0;
+            } else {
+                this.g += f;
+                j2 -= f;
+            }
         }
-        this.j = inputSerializedData.readByteArray(z);
-        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+        bx9 bx9Var = this.c;
+        int i4 = bx9Var.c;
+        int i5 = this.g / i4;
+        if (i5 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = bx9Var.b;
+            String str = gmc.a;
+            int i6 = i5 * i4;
+            int i7 = this.g - i6;
+            this.b.a(j3 + gmc.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
+            this.h += i5;
+            this.g = i7;
+        }
+        if (i <= 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        String str2 = "";
-        if (str == null) {
-            str = "";
-        }
-        outputSerializedData.writeString(str);
-        String str3 = this.c;
-        if (str3 == null) {
-            str3 = "";
-        }
-        outputSerializedData.writeString(str3);
-        String str4 = this.d;
-        if (str4 != null) {
-            str2 = str4;
-        }
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(1450380236);
-            return;
-        }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
-        } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
-        }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
+    }
+
+    @Override
+    public final void c(int i, long j) {
+        y6d y6dVar = new y6d(this.c, 1, i, j);
+        this.a.w0(y6dVar);
+        fs4 fs4Var = this.d;
+        wbc wbcVar = this.b;
+        wbcVar.g(fs4Var);
+        wbcVar.d(y6dVar.e);
     }
 }

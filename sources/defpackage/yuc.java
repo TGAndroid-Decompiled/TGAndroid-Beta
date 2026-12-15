@@ -1,163 +1,39 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-public abstract class yuc extends FrameLayout {
-    public Activity a;
-    public boolean b;
-    public po c;
-    public VelocityTracker d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public boolean r;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class yuc extends n26 {
+    public final TLRPC.User i1;
+    public final TLRPC.Chat j1;
+    public final String k1;
+    public final TLRPC.InputPeer l1;
+    public final boolean m1;
+    public final boolean n1;
+    public final boolean o1;
+    public final Activity p1;
+    public final e q1;
+    public final k5 r1;
+    public final boolean s1;
 
-    public static WindowManager.LayoutParams a() {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = -1;
-        layoutParams.format = -2;
-        layoutParams.width = -1;
-        layoutParams.gravity = 51;
-        layoutParams.type = 99;
-        layoutParams.screenOrientation = 1;
-        am.m(layoutParams);
-        layoutParams.flags = -2144665216;
-        return layoutParams;
-    }
-
-    public final void b() {
-        c(330L);
-    }
-
-    public final void c(long j) {
-        if (!this.f) {
-            this.f = true;
-            if (vsc.m1 != null) {
-                if (VoIPService.getSharedInstance() != null) {
-                    int measuredHeight = vsc.m1.u0.getMeasuredHeight();
-                    if (vsc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
-                        vsc vscVar = vsc.m1;
-                        mtc.f(vscVar.b, vscVar.a, vscVar.u0.getMeasuredWidth(), measuredHeight, 0);
-                        WindowInsets windowInsets = vsc.m1.r0;
-                        if (windowInsets != null) {
-                            mtc.W = windowInsets.getSystemWindowInsetTop();
-                            vsc.m1.r0.getSystemWindowInsetBottom();
-                        }
-                    }
-                }
-                vsc.m1.d0.d.e();
-                vsc.m1.e0.d.e();
-                vsc.m1.c0.e();
-                vsc.m1.b();
-            }
-            vsc.m1 = null;
-            ntc.c();
-            if (this.b) {
-                try {
-                    ((WindowManager) this.a.getSystemService("window")).removeView(this);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            }
-            this.c.d();
-            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new ocb(this, (byte) 28)).setDuration(j).setInterpolator(r63.f).start();
-        }
-    }
-
-    public final void d() {
-        if (getParent() != null) {
-            am.N3(this.a);
-            setVisibility(8);
-            ((WindowManager) this.a.getSystemService("window")).removeView(this);
-            OrientationHelper.cameraRotationDisabled = false;
-        }
+    public yuc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = z3;
+        this.p1 = activity;
+        this.q1 = eVar;
+        this.r1 = k5Var;
+        this.s1 = z4;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (!this.e) {
-            this.e = true;
-            if (!this.b) {
-                setTranslationY(getMeasuredHeight());
-                setAlpha(0.0f);
-                animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(r63.f).start();
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.b) {
-            if (motionEvent.getAction() == 0) {
-                this.h = motionEvent.getX();
-                this.n = motionEvent.getY();
-                VelocityTracker velocityTracker = this.d;
-                if (velocityTracker == null) {
-                    velocityTracker = VelocityTracker.obtain();
-                    this.d = velocityTracker;
-                }
-                velocityTracker.clear();
-                return false;
-            }
-            float f = 0.0f;
-            if (motionEvent.getAction() == 2) {
-                float x = motionEvent.getX() - this.h;
-                float y = motionEvent.getY() - this.n;
-                if (!this.r && Math.abs(y) > am.c1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
-                    this.n = motionEvent.getY();
-                    this.r = true;
-                    y = 0.0f;
-                }
-                if (this.r) {
-                    if (y >= 0.0f) {
-                        f = y;
-                    }
-                    VelocityTracker velocityTracker2 = this.d;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.d = velocityTracker2;
-                    }
-                    velocityTracker2.addMovement(motionEvent);
-                    setTranslationY(f);
-                }
-                return this.r;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                float translationY = getTranslationY();
-                VelocityTracker velocityTracker3 = this.d;
-                if (velocityTracker3 == null) {
-                    velocityTracker3 = VelocityTracker.obtain();
-                    this.d = velocityTracker3;
-                }
-                velocityTracker3.computeCurrentVelocity(1000);
-                float xVelocity = this.d.getXVelocity();
-                float yVelocity = this.d.getYVelocity();
-                if (translationY < getMeasuredHeight() / 3.0f && (xVelocity < 3500.0f || xVelocity < yVelocity)) {
-                    animate().translationY(0.0f).start();
-                } else {
-                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
-                }
-                this.r = false;
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public void setLockOnScreen(boolean z) {
-        this.b = z;
+    public final void y0() {
+        zuc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
     }
 }

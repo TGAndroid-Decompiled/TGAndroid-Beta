@@ -1,61 +1,127 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class lp7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+import java.io.File;
+import java.io.Serializable;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class lp7 extends l56 implements qv4 {
+    public final byte b;
+    public final Serializable c;
+    public final Object d;
 
-    public lp7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[131];
-        this.d = bArr;
-        bArr[2] = 1;
+    public lp7(Serializable serializable, Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = serializable;
+        this.d = obj;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.b) {
-            return;
-        }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.d;
-        int length = bArr2.length;
-        int i4 = this.e + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.d = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.e, i3);
-        this.e += i3;
-    }
-
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        boolean z = true;
-        g5f.p(!this.b);
-        if (i != this.a) {
-            z = false;
-        }
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
+    @Override
+    public final Object invoke(Object obj) {
+        Object zk1Var;
+        cl1 cl1Var;
+        ryc rycVar;
+        fjc fjcVar;
+        Throwable th;
+        byte b = this.b;
+        Object obj2 = this.d;
+        Serializable serializable = this.c;
+        fjc fjcVar2 = fjc.a;
+        switch (b) {
+            case 0:
+                if (by5.a((String) obj, ((File) serializable).getName())) {
+                    kx8 kx8Var = (kx8) obj2;
+                    Object d = kx8Var.d(fjcVar2);
+                    if (!(d instanceof al1)) {
+                        fjc fjcVar3 = (fjc) d;
+                    } else {
+                        Object obj3 = ((bl1) d5e.a(new uj1(kx8Var, null, (byte) 2))).a;
+                    }
+                }
+                return fjcVar2;
+            default:
+                Throwable th2 = (Throwable) obj;
+                ((gb3) serializable).invoke(th2);
+                i21 i21Var = (i21) ((wha) obj2).d;
+                i21Var.c(th2, false);
+                do {
+                    i21Var.getClass();
+                    Unsafe unsafe = cy.a;
+                    long longVolatile = unsafe.getLongVolatile(i21Var, i21.y);
+                    long longVolatile2 = unsafe.getLongVolatile(i21Var, i21.F);
+                    if (i21Var.r(longVolatile2, true)) {
+                        zk1Var = new zk1(i21Var.k());
+                    } else {
+                        int i = (longVolatile > (longVolatile2 & 1152921504606846975L) ? 1 : (longVolatile == (longVolatile2 & 1152921504606846975L) ? 0 : -1));
+                        al1 al1Var = bl1.b;
+                        if (i < 0) {
+                            vk9 vk9Var = k21.k;
+                            cl1 cl1Var2 = (cl1) unsafe.getObjectVolatile(i21Var, i21.x);
+                            while (true) {
+                                if (i21Var.s()) {
+                                    zk1Var = new zk1(i21Var.k());
+                                } else {
+                                    long andIncrement = i21.c.getAndIncrement(i21Var);
+                                    long j = k21.b;
+                                    long j2 = andIncrement / j;
+                                    int i2 = (int) (andIncrement % j);
+                                    if (cl1Var2.d != j2) {
+                                        cl1 h = i21Var.h(j2, cl1Var2);
+                                        if (h != null) {
+                                            cl1Var = h;
+                                        } else {
+                                            continue;
+                                        }
+                                    } else {
+                                        cl1Var = cl1Var2;
+                                    }
+                                    zk1Var = i21Var.C(cl1Var, i2, andIncrement, vk9Var);
+                                    cl1Var2 = cl1Var;
+                                    if (zk1Var == k21.m) {
+                                        if (vk9Var instanceof ryc) {
+                                            rycVar = (ryc) vk9Var;
+                                        } else {
+                                            rycVar = null;
+                                        }
+                                        if (rycVar != null) {
+                                            rycVar.a(cl1Var2, i2);
+                                        }
+                                        i21Var.F(andIncrement);
+                                        cl1Var2.i();
+                                    } else if (zk1Var == k21.o) {
+                                        if (andIncrement < i21Var.o()) {
+                                            cl1Var2.b();
+                                        }
+                                    } else if (zk1Var != k21.n) {
+                                        cl1Var2.b();
+                                    } else {
+                                        irb.b("unexpected");
+                                        zk1Var = null;
+                                    }
+                                }
+                            }
+                        }
+                        zk1Var = al1Var;
+                    }
+                    if (zk1Var instanceof al1) {
+                        zk1Var = null;
+                    }
+                    if (zk1Var != null) {
+                        gs2 gs2Var = ((m97) zk1Var).b;
+                        if (th2 == null) {
+                            th = new CancellationException("DataStore scope was cancelled before updateData could complete");
+                        } else {
+                            th = th2;
+                        }
+                        gs2Var.P(th);
+                        fjcVar = fjcVar2;
+                        continue;
+                    } else {
+                        fjcVar = null;
+                        continue;
+                    }
+                } while (fjcVar != null);
+                return fjcVar2;
         }
     }
 }

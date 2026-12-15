@@ -1,90 +1,64 @@
 package defpackage;
+public final class wc1 extends km0 {
+    public final byte s;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class wc1 extends i77 {
-    public final byte W;
-    public final KeyEvent.Callback a0;
-
-    public wc1(KeyEvent.Callback callback, Context context, long j, e eVar, ewb ewbVar, byte b) {
-        super(context, j, 0L, eVar, ewbVar);
-        this.W = b;
-        this.a0 = callback;
+    public wc1(int i, rxb rxbVar) {
+        super(i, rxbVar);
+        this.s = (byte) 2;
     }
 
     @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.W) {
-            case 0:
-                ad1 ad1Var = (ad1) this.a0;
-                Paint paint = ad1Var.e;
-                RectF rectF = ad1Var.z0;
-                rectF.set(rect);
-                boolean g = ad1Var.g();
-                gn0 gn0Var = ad1Var.U;
-                if (g) {
-                    ad1Var.h(gn0Var, canvas, ad1Var.z0, f, false, -ad1Var.N.getX(), -ad1Var.N.getY(), false);
-                    return;
+    public final int A0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
                 }
-                Paint c = gn0Var.c(1.0f);
-                if (c == null) {
-                    paint.setAlpha(128);
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                    return;
-                }
-                canvas.drawRoundRect(rectF, f, f, c);
-                paint.setAlpha(80);
-                canvas.drawRoundRect(rectF, f, f, paint);
-                return;
+                return 536870912;
             default:
-                super.f(canvas, rect, f);
-                return;
+                return super.A0();
         }
     }
 
     @Override
-    public final boolean h() {
-        switch (this.W) {
+    public final int M() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 117440511;
+                }
+                return 285212672;
+            default:
+                return super.M();
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.s) {
             case 0:
+            case 1:
                 return true;
             default:
-                return super.h();
+                return super.c();
         }
     }
 
     @Override
-    public final void i() {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.k0();
-                    return;
+    public final int h1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
                 }
-                return;
+                return 536870912;
             default:
-                return;
+                return super.h1();
         }
     }
 
-    @Override
-    public final void n(boolean z) {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.k0();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public wc1(rxb rxbVar, int i, float f, byte b) {
+        super(rxbVar, i, f);
+        this.s = b;
     }
 }

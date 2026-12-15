@@ -1,24 +1,12 @@
 package defpackage;
 
-import android.view.CollapsibleActionView;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class s77 extends FrameLayout implements mn2 {
-    public final CollapsibleActionView a;
+import org.telegram.tgnet.TLRPC;
+public final class s77 {
+    public final TLRPC.Document a;
+    public final Object b;
 
-    public s77(View view) {
-        super(view.getContext());
-        this.a = (CollapsibleActionView) view;
-        addView(view);
-    }
-
-    @Override
-    public final void onActionViewCollapsed() {
-        this.a.onActionViewCollapsed();
-    }
-
-    @Override
-    public final void onActionViewExpanded() {
-        this.a.onActionViewExpanded();
+    public s77(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

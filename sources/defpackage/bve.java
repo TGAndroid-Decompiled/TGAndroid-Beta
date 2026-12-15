@@ -1,4 +1,17 @@
 package defpackage;
-public interface bve {
-    byte[] a(int i, int i2, byte[] bArr);
+public final class bve implements cz7 {
+    public static final bve a = new Object();
+
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,17 +1,17 @@
 package defpackage;
-public final class ydf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof ydf)) {
-            return true;
+public final class ydf implements cz7 {
+    public static final ydf a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+        throw new ClassCastException();
     }
 }

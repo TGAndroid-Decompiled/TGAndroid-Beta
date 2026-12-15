@@ -1,12 +1,27 @@
 package defpackage;
+public final class x67 implements Runnable {
+    public final byte a;
+    public final g77 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class x67 {
-    public final TLRPC.Document a;
-    public final Object b;
+    public x67(g77 g77Var, byte b) {
+        this.a = b;
+        this.b = g77Var;
+    }
 
-    public x67(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        g77 g77Var = this.b;
+        switch (b) {
+            case 0:
+                g77Var.e();
+                return;
+            case 1:
+                g77.k(g77Var.q, true, true);
+                return;
+            default:
+                g77Var.e();
+                return;
+        }
     }
 }

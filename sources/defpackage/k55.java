@@ -1,117 +1,205 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.os.Build;
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Collections;
-import java.util.Set;
-public abstract class k55 {
-    public final Context a;
-    public final String b;
-    public final pz c;
-    public final zo d;
-    public final wo e;
-    public final gp f;
-    public final Looper g;
-    public final int h;
-    public final mfd i;
-    public final rrf j;
-    public final q55 k;
+public final class k55 implements b55, sm0, k45 {
+    public final b55 a;
+    public cj9 c;
+    public qt3 d;
+    public int e;
+    public b55 f;
+    public x35 h;
+    public boolean n;
+    public boolean r;
+    public RecordingCanvas s;
+    public final nh9 w = new nh9(0, false);
+    public final RenderNode b = iw1.k();
 
-    public k55(Context context, zo zoVar, wo woVar, j55 j55Var) {
-        String str;
-        f5f.i(context, "Null context is not permitted.");
-        f5f.i(zoVar, "Api must not be null.");
-        f5f.i(j55Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
-        Context applicationContext = context.getApplicationContext();
-        f5f.i(applicationContext, "The provided context did not have an application context.");
-        this.a = applicationContext;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30 && i >= 30) {
-            str = context.getAttributionTag();
+    public k55(b55 b55Var) {
+        this.a = b55Var;
+    }
+
+    @Override
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (!canvas.isHardwareAccelerated()) {
+            b55 b55Var = this.a;
+            if (b55Var != null) {
+                b55Var.J(f, f2, f3, f4, canvas);
+            }
+        } else if (!this.r) {
+            b55 b55Var2 = this.f;
+            if (b55Var2 != null) {
+                b55Var2.J(f, f2, f3, f4, canvas);
+            }
+            canvas.save();
+            if (!this.n) {
+                canvas.clipRect(f, f2, f3, f4);
+            }
+            if (Build.VERSION.SDK_INT >= 31) {
+                x35 x35Var = this.h;
+                if (x35Var != null) {
+                    x35Var.J(f, f2, f3, f4, canvas);
+                } else {
+                    qt3 qt3Var = this.d;
+                    if (qt3Var != null) {
+                        qt3Var.c(canvas, this.e);
+                    }
+                }
+                canvas.restore();
+            }
+            canvas.drawRenderNode(this.b);
+            canvas.restore();
         } else {
-            str = null;
+            irb.a();
         }
-        this.b = str;
-        this.c = i >= 31 ? new pz(context.getAttributionSource()) : null;
-        this.d = zoVar;
-        this.e = woVar;
-        this.g = j55Var.b;
-        this.f = new gp(zoVar, woVar, str);
-        this.i = new mfd(this);
-        q55 e = q55.e(applicationContext);
-        this.k = e;
-        this.h = e.n.getAndIncrement();
-        this.j = j55Var.a;
-        vg9 vg9Var = e.y;
-        vg9Var.sendMessage(vg9Var.obtainMessage(7, this));
     }
 
-    public final x27 a() {
-        x27 x27Var = new x27((byte) 24);
-        Set set = Collections.EMPTY_SET;
-        qt qtVar = (qt) x27Var.b;
-        if (qtVar == null) {
-            qtVar = new qt(0);
-            x27Var.b = qtVar;
+    @Override
+    public final int a() {
+        x35 x35Var = this.h;
+        if (x35Var == null) {
+            x35Var = null;
         }
-        qtVar.addAll(set);
-        Context context = this.a;
-        x27Var.d = context.getClass().getName();
-        x27Var.c = context.getPackageName();
-        return x27Var;
+        if (x35Var != null) {
+            return x35Var.a();
+        }
+        return 0;
     }
 
-    public final Task b(bq4 bq4Var) {
-        f5f.i(((wfd) bq4Var.b).a.b, "Listener has already been released.");
-        sxa sxaVar = (sxa) bq4Var.c;
-        f5f.i((qd6) sxaVar.b, "Listener has already been released.");
-        wfd wfdVar = (wfd) bq4Var.b;
-        q55 q55Var = this.k;
-        q55Var.getClass();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        q55Var.c(taskCompletionSource, wfdVar.d, this);
-        ufd ufdVar = new ufd(new hgd(new vfd(wfdVar, sxaVar), taskCompletionSource), q55Var.r.get(), this);
-        vg9 vg9Var = q55Var.y;
-        vg9Var.sendMessage(vg9Var.obtainMessage(8, ufdVar));
-        return taskCompletionSource.getTask();
+    @Override
+    public final rm0 b() {
+        rm0 rm0Var = new rm0(this, this, this);
+        c(rm0Var);
+        return rm0Var;
     }
 
-    public final Task c(qd6 qd6Var, int i) {
-        f5f.i(qd6Var, "Listener key cannot be null.");
-        q55 q55Var = this.k;
-        q55Var.getClass();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        q55Var.c(taskCompletionSource, i, this);
-        ufd ufdVar = new ufd(new hgd(qd6Var, taskCompletionSource), q55Var.r.get(), this);
-        vg9 vg9Var = q55Var.y;
-        vg9Var.sendMessage(vg9Var.obtainMessage(13, ufdVar));
-        return taskCompletionSource.getTask();
+    @Override
+    public final void c(rm0 rm0Var) {
+        this.w.add(rm0Var);
     }
 
-    public final void d(int i, th0 th0Var) {
-        th0Var.l();
-        q55 q55Var = this.k;
-        q55Var.getClass();
-        ufd ufdVar = new ufd(new dgd(i, th0Var), q55Var.r.get(), this);
-        vg9 vg9Var = q55Var.y;
-        vg9Var.sendMessage(vg9Var.obtainMessage(4, ufdVar));
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        qt3 qt3Var;
+        x35 x35Var = this.h;
+        if (x35Var == null) {
+            x35Var = null;
+        }
+        if (this.f != null || x35Var == null) {
+            canvas.save();
+            float f3 = 1.0f / i;
+            canvas.scale(f3, f3);
+            canvas.translate(-f, -f2);
+            b55 b55Var = this.f;
+            if (b55Var != null) {
+                float f4 = i << 1;
+                b55Var.J(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+            }
+            if (x35Var == null && Build.VERSION.SDK_INT >= 31 && (qt3Var = this.d) != null) {
+                qt3Var.c(canvas, this.e);
+            }
+            canvas.restore();
+        }
+        if (x35Var != null) {
+            x35Var.d(f, f2, i, canvas, rectF);
+        }
     }
 
-    public final Task e(int i, fsb fsbVar) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        q55 q55Var = this.k;
-        q55Var.getClass();
-        q55Var.c(taskCompletionSource, fsbVar.c, this);
-        ufd ufdVar = new ufd(new kgd(i, fsbVar, taskCompletionSource, this.j), q55Var.r.get(), this);
-        vg9 vg9Var = q55Var.y;
-        vg9Var.sendMessage(vg9Var.obtainMessage(4, ufdVar));
-        return taskCompletionSource.getTask();
+    @Override
+    public final int e() {
+        qt3 qt3Var;
+        ot3 ot3Var;
+        x35 x35Var = this.h;
+        if (x35Var == null) {
+            x35Var = null;
+        }
+        if (x35Var != null) {
+            return x35Var.e();
+        }
+        if (Build.VERSION.SDK_INT >= 31 && (qt3Var = this.d) != null) {
+            int i = this.e;
+            if (qt3Var.a && qt3Var.k != 0) {
+                pt3 pt3Var = (pt3) qt3Var.j.get(0);
+                if ((i == -2 || i == -4) && (ot3Var = pt3Var.c) != null) {
+                    return ot3Var.e;
+                }
+                return pt3Var.b.e;
+            }
+            return 1;
+        }
+        return 1;
     }
 
-    public k55(Context context, zo zoVar, wo woVar, rrf rrfVar) {
-        this(context, zoVar, woVar, new j55(rrfVar, Looper.getMainLooper()));
+    @Override
+    public final int f() {
+        x35 x35Var = this.h;
+        if (x35Var == null) {
+            x35Var = null;
+        }
+        if (x35Var != null) {
+            return x35Var.f();
+        }
+        return 0;
+    }
+
+    @Override
+    public final boolean g() {
+        if (e() > 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final RecordingCanvas h(int i, int i2) {
+        if (!this.r) {
+            this.r = true;
+            this.b.setPosition(0, 0, i, i2);
+            RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
+            this.s = beginRecording;
+            return beginRecording;
+        }
+        irb.a();
+        return null;
+    }
+
+    public final void i() {
+        if (this.r) {
+            this.b.endRecording();
+            this.r = false;
+            this.s = null;
+            return;
+        }
+        irb.a();
+    }
+
+    public final boolean j(int i, int i2) {
+        if (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void k(float f) {
+        RenderEffect renderEffect;
+        RenderNode renderNode = this.b;
+        if (f > 0.0f) {
+            renderEffect = RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP);
+        } else {
+            renderEffect = null;
+        }
+        renderNode.setRenderEffect(renderEffect);
+    }
+
+    public final void l(float f, RenderEffect renderEffect) {
+        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
+    }
+
+    public final void m(int i, int i2) {
+        this.b.setPosition(0, 0, i, i2);
     }
 }

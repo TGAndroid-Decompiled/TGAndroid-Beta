@@ -1,41 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class l6d implements xkc {
-    public final byte a;
-    public final n6d b;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
+public final class l6d implements h6d {
+    public final WallpapersListActivity a;
 
-    public l6d(n6d n6dVar, byte b) {
-        this.a = b;
-        this.b = n6dVar;
+    public l6d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        n6d n6dVar = this.b;
-        p6d p6dVar = (p6d) obj;
-        switch (b) {
-            case 0:
-                n6dVar.l = null;
-                n6dVar.i = true;
-                TLRPC.TL_webPage tL_webPage = n6dVar.j;
-                if (tL_webPage != null) {
-                    p6d.o(tL_webPage);
-                }
-                n6dVar.j = p6dVar.c;
-                n6dVar.c();
-                return;
-            default:
-                n6dVar.l = null;
-                n6dVar.i = true;
-                TLRPC.TL_webPage tL_webPage2 = n6dVar.j;
-                if (tL_webPage2 != null) {
-                    p6d.o(tL_webPage2);
-                }
-                n6dVar.j = p6dVar.c;
-                n6dVar.c();
-                return;
-        }
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        p0c p0cVar = new p0c(new q6d(file, file, ""), bitmap, false);
+        p0cVar.i1(0L);
+        this.a.presentFragment(p0cVar, z);
+    }
+
+    @Override
+    public final void a() {
     }
 }

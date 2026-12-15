@@ -1,5 +1,15 @@
 package defpackage;
+public abstract class zxe {
+    public final byte a = 1;
 
-import java.util.RandomAccess;
-public abstract class zxe extends bse implements l9f, RandomAccess {
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
+        }
+    }
 }

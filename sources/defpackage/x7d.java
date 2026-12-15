@@ -1,44 +1,38 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class x7d {
-    public static final boolean a;
-    public static final WeakHashMap b;
+import java.util.ArrayList;
+public final class x7d implements qmc {
+    public final byte a;
+    public final Object b;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public x7d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void a(WebView webView, String str, Set set, w7d w7dVar) {
-        if (a8d.c.b()) {
-            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new q79(w7dVar, (byte) 24)));
-            return;
+    @Override
+    public final void a(Object obj) {
+        kjc kjcVar;
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
+            case 0:
+                a8d a8dVar = (a8d) obj2;
+                a8dVar.r = ((ArrayList) obj).size();
+                za zaVar = a8dVar.a;
+                if (zaVar != null && (kjcVar = zaVar.h3) != null && zaVar.H) {
+                    kjcVar.O(true);
+                    return;
+                }
+                return;
+            default:
+                mdd mddVar = (mdd) obj2;
+                if (((c46) obj) == c46.d && ((b = mddVar.s) == 2 || b == 3)) {
+                    mddVar.s = (byte) 1;
+                }
+                mddVar.h.run();
+                return;
         }
-        odc.f("This method is not supported by the current version of the framework and the current WebView APK");
-    }
-
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static c8d c(WebView webView) {
-        if (a8d.e.b() && a) {
-            WeakHashMap weakHashMap = b;
-            c8d c8dVar = (c8d) weakHashMap.get(webView);
-            if (c8dVar == null) {
-                c8d c8dVar2 = new c8d(b8d.a.createWebView(webView));
-                weakHashMap.put(webView, c8dVar2);
-                return c8dVar2;
-            }
-            return c8dVar;
-        }
-        return new c8d(b8d.a.createWebView(webView));
     }
 }

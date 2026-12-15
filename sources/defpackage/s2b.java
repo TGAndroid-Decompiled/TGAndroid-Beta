@@ -1,36 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-public final class s2b extends h61 {
-    public final ewb Q;
-    public String R;
-    public int S;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
+public final class s2b extends TextView {
+    public final float a;
 
-    public s2b(Context context, ewb ewbVar) {
+    public s2b(Context context, float f) {
         super(context);
-        this.Q = ewbVar;
-        hxb.X(this, jwb.G6, ewbVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, am.M(4.0f), 0, am.M(4.0f));
+        this.a = f;
     }
 
-    public final void e(String str, int i, sza szaVar) {
-        hz8 hz8Var;
-        if (str == this.R && this.S == i) {
-            return;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float measureText;
+        float f;
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f2 = this.a;
+            textPaint.setTextSize(f2);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f2 = (float) Math.floor((f2 * f) / measureText);
+            }
+            if (getTextSize() != f2) {
+                setTextSize(0, f2);
+            }
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ay3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
-        String K0 = ec.K0(i);
-        if (szaVar != null) {
-            hz8Var = new hz8(this, szaVar, i, (byte) 16);
-        } else {
-            hz8Var = null;
-        }
-        append.append((CharSequence) i61.b(K0, hz8Var, this.Q, null));
-        setText(spannableStringBuilder);
-        this.R = str;
-        this.S = i;
+        super.onMeasure(i, i2);
     }
 }

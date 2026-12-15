@@ -1,12 +1,30 @@
 package defpackage;
-public final class x9c {
-    public final boolean a;
-    public final String b;
-    public final cac c;
-    public final short d;
-    public final byte[] e;
 
-    public x9c(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x9c.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
+import org.telegram.tgnet.TLRPC;
+public final class x9c extends na {
+    public final TLRPC.TL_forumTopic c;
+
+    public x9c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
+    }
+
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || x9c.class != obj.getClass()) {
+            return false;
+        }
+        x9c x9cVar = (x9c) obj;
+        if (this.a != x9cVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = x9cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

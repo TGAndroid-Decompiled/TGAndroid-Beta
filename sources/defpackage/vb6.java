@@ -1,26 +1,24 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class vb6 extends hw1 {
-    public boolean Zd;
-    public final TLRPC.User ae;
-    public final TLRPC.User[] be;
-    public final long ce;
+import android.content.Context;
+import android.view.View;
+public final class vb6 extends sd0 {
+    public final p91 e;
 
-    public vb6(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
-        super(bundle);
-        this.ae = user;
-        this.be = userArr;
-        this.ce = j;
+    public vb6(p91 p91Var, Context context) {
+        super(context, false);
+        this.e = p91Var;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Zd) {
-            this.Zd = true;
-            m41.b0(this).I(2131623990, jh6.a0(null, null, 2131751698, rjc.r(this.ae)), am.Q2(jh6.a0(null, null, 2131751699, rjc.r(this.be[0])), -1, 0, new gu(this, this.ce, (byte) 18), null)).j();
+    public final void onMeasure(int i, int i2) {
+        int l;
+        int min = Math.min(3, ((xb6) this.e.d).x);
+        if (min == 0) {
+            l = 0;
+        } else {
+            l = ds1.l(min, 1, 20, 32);
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(l), 1073741824), i2);
     }
 }

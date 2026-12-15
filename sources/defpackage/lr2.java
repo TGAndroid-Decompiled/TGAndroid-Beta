@@ -1,34 +1,44 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class lr2 extends l18 implements Serializable {
-    public final j23 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class lr2 implements ql7, nl7 {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final kv7 d;
+    public final Object e;
 
-    public lr2(j23 j23Var) {
-        this.a = j23Var;
+    public lr2(de deVar, e eVar, int i, long j, boolean z) {
+        this.d = deVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
+    public final void n(boolean z) {
+        long j = this.b;
+        boolean z2 = this.c;
+        ((nm3) this.d).a4(this.a, j, (TLRPC.Chat) this.e, z2, z);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void run(long j) {
+        e eVar = (e) this.e;
+        ((de) this.d).dismiss();
+        if (j == 0) {
+            return;
         }
-        if ((obj instanceof lr2) && this.a == ((lr2) obj).a) {
-            return true;
-        }
-        return false;
+        ij7.s1(this.a).Z2(-j, this.b, false, this.c, new tz(eVar, j, (byte) 1));
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public lr2(nm3 nm3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = nm3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

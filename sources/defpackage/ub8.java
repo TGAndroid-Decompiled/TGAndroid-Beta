@@ -1,45 +1,57 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class ub8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+import org.telegram.tgnet.tl.TL_stars;
+public final class ub8 implements jmc {
     public final byte a;
-    public final PeerConnection b;
-    public final MediaStream c;
+    public final TL_stars.TL_starGiftUnique b;
+    public final long c;
+    public final kv7 d;
+    public final Object e;
+    public final Object f;
 
-    public ub8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+    public ub8(kv7 kv7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+        this.d = kv7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
+        boolean z;
         byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        kv7 kv7Var = this.d;
         switch (b) {
             case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
+                ((uc8) kv7Var).I0((boolean[]) obj4, this.b, this.c, (rb8) obj3, (r3b) obj, (u11) obj2);
                 return;
             default:
-                peerConnection.lambda$dispose$47(mediaStream);
+                p4b p4bVar = (p4b) kv7Var;
+                y15 y15Var = (y15) obj3;
+                String str = (String) obj2;
+                ((u11) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    z2b z2bVar = p4bVar.L2;
+                    if (z2bVar != null) {
+                        if (y15Var != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2bVar.a(this.b, this.c, z);
+                    }
+                    if (y15Var != null) {
+                        bm.f3(new r15(y15Var, (byte) 3));
+                        p4bVar.M0 = true;
+                    }
+                    p4bVar.dismiss();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
     }
 }

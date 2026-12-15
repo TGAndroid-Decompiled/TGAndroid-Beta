@@ -1,26 +1,50 @@
 package defpackage;
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-public final class f0d {
-    public final g0d a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile e0d e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class f0d implements kv7 {
+    public final int a;
+    public final TL_wallet.walletTransaction[] b;
+    public final jm5 c;
 
-    public f0d(g0d g0dVar, Surface surface, int i) {
-        this.a = g0dVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    public f0d(int i, TL_wallet.walletTransaction[] wallettransactionArr, jm5 jm5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = jm5Var;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == ov7.e4 || i == ov7.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                    if (wallettransaction != wallettransaction2) {
+                        if (c.A0(wallettransaction2, wallettransaction)) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    wallettransaction = null;
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
+        }
     }
 }

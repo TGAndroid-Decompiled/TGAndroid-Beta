@@ -1,20 +1,20 @@
 package defpackage;
+public final class gt6 {
+    public static final gt6 i = new gt6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final ir d = new ir();
+    public long h = -9223372036854775807L;
 
-import org.telegram.messenger.MediaController;
-public final class gt6 implements Runnable {
-    public final MediaController a;
-
-    public gt6(MediaController mediaController) {
-        this.a = mediaController;
-    }
-
-    @Override
-    public final void run() {
-        MediaController mediaController = this.a;
-        ca7 ca7Var = mediaController.v0;
-        if (ca7Var == null) {
-            return;
-        }
-        gf4.H(ca7Var.K1).d0(mediaController.v0.F0(), true, false);
+    public gt6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

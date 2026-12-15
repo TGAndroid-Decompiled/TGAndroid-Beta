@@ -1,73 +1,187 @@
 package defpackage;
+public final class at8 extends xy4 {
+    public static final int BOOLEAN_FIELD_NUMBER = 1;
+    public static final int BYTES_FIELD_NUMBER = 8;
+    private static final at8 DEFAULT_INSTANCE;
+    public static final int DOUBLE_FIELD_NUMBER = 7;
+    public static final int FLOAT_FIELD_NUMBER = 2;
+    public static final int INTEGER_FIELD_NUMBER = 3;
+    public static final int LONG_FIELD_NUMBER = 4;
+    private static volatile r68 PARSER = null;
+    public static final int STRING_FIELD_NUMBER = 5;
+    public static final int STRING_SET_FIELD_NUMBER = 6;
+    private int valueCase_ = 0;
+    private Object value_;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.b0;
-public final class at8 extends ps8 {
-    public final byte r = 1;
-    public final xe9 s;
+    static {
+        at8 at8Var = new at8();
+        DEFAULT_INSTANCE = at8Var;
+        xy4.j(at8.class, at8Var);
+    }
 
-    public at8(b0 b0Var, Context context) {
-        super(context, null);
-        this.s = b0Var;
+    public static at8 n() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static ys8 v() {
+        return (ys8) ((vy4) DEFAULT_INSTANCE.c(5));
+    }
+
+    public final void A(int i) {
+        this.valueCase_ = 3;
+        this.value_ = Integer.valueOf(i);
+    }
+
+    public final void B(long j) {
+        this.valueCase_ = 4;
+        this.value_ = Long.valueOf(j);
+    }
+
+    public final void C(String str) {
+        this.valueCase_ = 5;
+        this.value_ = str;
+    }
+
+    public final void D(xs8 xs8Var) {
+        this.value_ = xs8Var;
+        this.valueCase_ = 6;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ewb ewbVar;
-        boolean o;
-        ewb ewbVar2;
-        byte b = this.r;
-        xe9 xe9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
+    public final Object c(int i) {
+        r68 r68Var;
+        switch (zs8.F(i)) {
             case 0:
-                RectF rectF = am.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                bt8 bt8Var = (bt8) ((wy0) xe9Var).d;
-                bt8Var.g2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, bt8Var.V1);
-                canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), bt8Var.g2.f);
-                super.dispatchDraw(canvas);
-                return;
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new ub9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", xs8.class});
+            case 3:
+                return new at8();
+            case 4:
+                return new vy4(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                r68 r68Var2 = PARSER;
+                if (r68Var2 == null) {
+                    synchronized (at8.class) {
+                        r68 r68Var3 = PARSER;
+                        r68Var = r68Var3;
+                        if (r68Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            r68Var = obj;
+                        }
+                    }
+                    return r68Var;
+                }
+                return r68Var2;
             default:
-                float M = am.M(10.0f);
-                RectF rectF2 = am.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) xe9Var).c;
-                premiumPreviewFragment.T.reset();
-                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                ewbVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (ewbVar != null) {
-                    ewbVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = ewbVar2.b();
-                } else {
-                    o = jwb.I.o();
-                }
-                if (o) {
-                    float M2 = am.M(1.0f);
-                    premiumPreviewFragment.R.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.R);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                return;
+                oad.b();
+                return null;
         }
     }
 
-    public at8(wy0 wy0Var, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.s = wy0Var;
+    public final boolean l() {
+        if (this.valueCase_ == 1) {
+            return ((Boolean) this.value_).booleanValue();
+        }
+        return false;
+    }
+
+    public final z61 m() {
+        if (this.valueCase_ == 8) {
+            return (z61) this.value_;
+        }
+        return z61.c;
+    }
+
+    public final double o() {
+        if (this.valueCase_ == 7) {
+            return ((Double) this.value_).doubleValue();
+        }
+        return 0.0d;
+    }
+
+    public final float p() {
+        if (this.valueCase_ == 2) {
+            return ((Float) this.value_).floatValue();
+        }
+        return 0.0f;
+    }
+
+    public final int q() {
+        if (this.valueCase_ == 3) {
+            return ((Integer) this.value_).intValue();
+        }
+        return 0;
+    }
+
+    public final long r() {
+        if (this.valueCase_ == 4) {
+            return ((Long) this.value_).longValue();
+        }
+        return 0L;
+    }
+
+    public final String s() {
+        if (this.valueCase_ == 5) {
+            return (String) this.value_;
+        }
+        return "";
+    }
+
+    public final xs8 t() {
+        if (this.valueCase_ == 6) {
+            return (xs8) this.value_;
+        }
+        return xs8.m();
+    }
+
+    public final int u() {
+        switch (this.valueCase_) {
+            case 0:
+                return 9;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            case 3:
+                return 3;
+            case 4:
+                return 4;
+            case 5:
+                return 5;
+            case 6:
+                return 6;
+            case 7:
+                return 7;
+            case 8:
+                return 8;
+            default:
+                return 0;
+        }
+    }
+
+    public final void w(boolean z) {
+        this.valueCase_ = 1;
+        this.value_ = Boolean.valueOf(z);
+    }
+
+    public final void x(z61 z61Var) {
+        this.valueCase_ = 8;
+        this.value_ = z61Var;
+    }
+
+    public final void y(double d) {
+        this.valueCase_ = 7;
+        this.value_ = Double.valueOf(d);
+    }
+
+    public final void z(float f) {
+        this.valueCase_ = 2;
+        this.value_ = Float.valueOf(f);
     }
 }

@@ -1,46 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class d28 extends TextView {
-    public final e28 a;
+import java.util.Calendar;
+import java.util.Locale;
+public final class d28 {
+    public int a;
+    public int b;
 
-    public d28(e28 e28Var, Context context, int i) {
-        super(context);
-        this.a = e28Var;
+    public d28(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        e28 e28Var = this.a;
-        if (e28Var.e.getAdapter() instanceof s34) {
-            ((s34) e28Var.e.getAdapter()).getClass();
-        }
-    }
-
-    @Override
-    public final void setSelected(boolean z) {
-        float f;
-        float f2;
-        super.setSelected(z);
-        Drawable background = getBackground();
-        e28 e28Var = this.a;
-        if (background != null) {
-            if (z) {
-                f2 = 0.1f;
-            } else {
-                f2 = 0.05f;
+    public static String a(int i) {
+        String str;
+        String str2;
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        fi6 D0 = fi6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = fi6.c0;
+                    if (z) {
+                        str = "HH:mm";
+                    } else {
+                        str = "h:mm a";
+                    }
+                    if (z) {
+                        str2 = "HH:mm";
+                    } else {
+                        str2 = "h:mm a";
+                    }
+                    D0.c = fi6.k(str, str2, locale);
+                }
             }
-            jwb.H1(background, e28Var.b(f2), true);
         }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.6f;
+        String format = D0.c.format(calendar.getTime());
+        if (i > 1440) {
+            return fi6.a0(null, null, 2131752723, format);
         }
-        setTextColor(e28Var.b(f));
+        return format;
+    }
+
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

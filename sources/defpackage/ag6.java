@@ -1,27 +1,53 @@
 package defpackage;
-public final class ag6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
 
-    public ag6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.TextView;
+public final class ag6 extends TextView {
+    public int a;
+    public final jp3 b;
+
+    public ag6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new jp3((byte) 8);
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            if (getLayout() == null) {
+                i = 0;
+            } else {
+                i = (int) getLayout().getLineWidth(0);
             }
-        } else if (this.c - this.d <= 1) {
-            return false;
+            this.a = i;
         }
-        return true;
+        if (i > bm.M(100.0f)) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            super.onDraw(canvas);
+            canvas.save();
+            RectF rectF = bm.P;
+            rectF.set(getWidth() - bm.M(15.0f), 0.0f, getWidth(), getHeight());
+            this.b.q(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE), i2);
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

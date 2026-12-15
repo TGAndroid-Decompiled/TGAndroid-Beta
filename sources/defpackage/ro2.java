@@ -1,55 +1,41 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import java.util.regex.Pattern;
-public final class ro2 implements TextWatcher {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.p;
+public final class ro2 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
-    public Object c;
-    public final ViewGroup d;
+    public final p b;
 
-    public ro2(so2 so2Var) {
-        this.a = (byte) 0;
-        this.d = so2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    public ro2(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro2.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
             case 0:
-                this.c = charSequence.toString();
+                if (pVar.L == pVar.M) {
+                    pVar.H.setVisibility(4);
+                }
+                pVar.E = null;
                 return;
             default:
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
+                if (pVar.L == 1) {
+                    pVar.G.setVisibility(4);
+                }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(2131296463) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                    }
+                }
+                pVar.E = null;
                 return;
         }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public ro2(ImageView imageView, vv6 vv6Var, al3 al3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = vv6Var;
-        this.d = al3Var;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

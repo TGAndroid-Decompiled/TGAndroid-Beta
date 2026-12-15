@@ -1,35 +1,19 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class w91 implements View.OnClickListener {
-    public final byte a;
-    public final ta1 b;
-
-    public w91(ta1 ta1Var, byte b) {
-        this.a = b;
-        this.b = ta1Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                Long l = (Long) view.getTag();
-                ta1 ta1Var = this.b;
-                te2 g1 = ta1Var.getMessagesController().g1(l.longValue(), false, null);
-                TLRPC.Chat M0 = ta1Var.getMessagesController().M0(l);
-                ta1Var.M = M0;
-                if (g1 != null) {
-                    gtc.l(M0, null, false, null, ta1Var.getParentActivity(), ta1Var, ta1Var.getAccountInstance());
-                    return;
-                }
-                ta1Var.N = l;
-                ta1Var.getMessagesController().e3(0, l.longValue(), true);
-                return;
-            default:
-                ta1.l0(this.b);
-                return;
-        }
-    }
+import java.util.ArrayList;
+public final class w91 {
+    public xa7 a;
+    public ArrayList b;
+    public int c;
+    public boolean f;
+    public int h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float d = 1.0f;
+    public float e = 1.0f;
+    public boolean g = true;
 }

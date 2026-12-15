@@ -1,41 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class cm3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+public final class cm3 implements Runnable {
+    public final byte a = 1;
+    public final em3 b;
+    public final ni7 c;
+    public final boolean d;
 
-    public cm3(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+    public cm3(em3 em3Var, ni7 ni7Var, boolean z) {
+        this.b = em3Var;
+        this.c = ni7Var;
+        this.d = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+    public final void run() {
+        e kj4Var;
+        byte b = this.a;
+        boolean z = this.d;
+        ni7 ni7Var = this.c;
+        em3 em3Var = this.b;
+        switch (b) {
+            case 0:
+                nm3 nm3Var = em3Var.b;
+                if (z) {
+                    kj4Var = new FiltersSetupActivity();
+                } else {
+                    kj4Var = new kj4(ni7Var, null);
+                }
+                nm3Var.presentFragment(kj4Var);
+                return;
+            default:
+                em3Var.b.getMessagesController().X4(ni7Var, !z);
+                return;
+        }
     }
 
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{vo2.o(i, (alpha * 232) / 255), vo2.o(i, (alpha * 192) / 255), vo2.o(i, (alpha * 144) / 255), vo2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
-        }
+    public cm3(em3 em3Var, boolean z, ni7 ni7Var) {
+        this.b = em3Var;
+        this.d = z;
+        this.c = ni7Var;
     }
 }

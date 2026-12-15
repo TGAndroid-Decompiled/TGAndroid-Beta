@@ -1,62 +1,59 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class a0a extends b0a implements Iterator {
-    public zz9 a;
-    public boolean b = true;
-    public final c0a c;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class a0a implements VideoSink {
+    public volatile bn8 a;
+    public volatile hwc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final fv9 f = new fv9(this, (byte) 8);
+    public final d0a h;
 
-    public a0a(c0a c0aVar) {
-        this.c = c0aVar;
+    public a0a(d0a d0aVar) {
+        this.h = d0aVar;
     }
 
-    @Override
-    public final void a(zz9 zz9Var) {
-        boolean z;
-        zz9 zz9Var2 = this.a;
-        if (zz9Var == zz9Var2) {
-            zz9 zz9Var3 = zz9Var2.d;
-            this.a = zz9Var3;
-            if (zz9Var3 == null) {
-                z = true;
-            } else {
-                z = false;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
             }
-            this.b = z;
-        }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b) {
-            if (this.c.a != null) {
-                return true;
-            }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
             return false;
-        }
-        zz9 zz9Var = this.a;
-        if (zz9Var != null && zz9Var.c != null) {
+        } else {
             return true;
         }
-        return false;
     }
 
     @Override
-    public final Object next() {
-        zz9 zz9Var;
-        if (this.b) {
-            this.b = false;
-            zz9 zz9Var2 = this.c.a;
-            this.a = zz9Var2;
-            return zz9Var2;
-        }
-        zz9 zz9Var3 = this.a;
-        if (zz9Var3 != null) {
-            zz9Var = zz9Var3.c;
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
         } else {
-            zz9Var = null;
+            z = false;
         }
-        this.a = zz9Var;
-        return zz9Var;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            bm.f3(this.f);
+        }
+        bn8 bn8Var = this.a;
+        hwc hwcVar = this.b;
+        if (bn8Var != null) {
+            bn8Var.onFrame(videoFrame);
+        }
+        if (hwcVar != null) {
+            hwcVar.onFrame(videoFrame);
+        }
     }
 }

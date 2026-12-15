@@ -1,21 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class m7b extends fgc {
-    public static final int b = 0;
+import org.telegram.ui.ActionBar.e;
+public final class m7b implements Runnable {
+    public final byte a;
+    public final vy0[] b;
+    public final Context c;
 
-    static {
-        fgc.h(new fgc());
+    public m7b(Context context, vy0[] vy0VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = vy0VarArr;
     }
 
     @Override
-    public final void b(android.view.View r32, defpackage.ggc r33, boolean r34, defpackage.rhc r35, defpackage.whc r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m7b.b(android.view.View, ggc, boolean, rhc, whc):void");
+    public final void run() {
+        vy0 vy0Var;
+        e eVar;
+        byte b = this.a;
+        Context context = this.c;
+        vy0[] vy0VarArr = this.b;
+        switch (b) {
+            case 0:
+                k0b k0bVar = new k0b(context);
+                if (!bm.R1() && !bm.v1(vy0VarArr[0].f1) && (vy0Var = vy0VarArr[0]) != null && (eVar = vy0Var.f1) != null) {
+                    k0bVar.U(eVar);
+                }
+                k0bVar.show();
+                return;
+            case 1:
+                vy0VarArr[0].dismiss();
+                v11.u(context, fi6.M0(2131751994, null));
+                return;
+            case 2:
+                vy0VarArr[0].dismiss();
+                v11.w(context, fi6.M0(2131751989, null), false);
+                return;
+            default:
+                vy0VarArr[0].dismiss();
+                v11.u(context, fi6.M0(2131751986, null));
+                return;
+        }
     }
 
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new n7b(i, ewbVar, context);
+    public m7b(vy0[] vy0VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = vy0VarArr;
+        this.c = context;
     }
 }

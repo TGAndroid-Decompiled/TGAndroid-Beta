@@ -14,36 +14,36 @@ import org.telegram.tgnet.tl.TL_aicompose;
 public final class s0 extends wz0 {
     public final FrameLayout O1;
     public final FrameLayout P1;
-    public final lf0 Q1;
-    public final jw3 R1;
-    public final jw3 S1;
+    public final mf0 Q1;
+    public final xw3 R1;
+    public final xw3 S1;
     public final FrameLayout T1;
-    public final mi2 U1;
+    public final yi2 U1;
     public final FrameLayout V1;
     public final FrameLayout W1;
-    public final l61 X1;
+    public final o61 X1;
     public Long Y1;
     public r0 Z1;
     public TL_aicompose.TL_aiComposeTone a2;
     public h b2;
     public h c2;
     public int d2;
-    public rhc e2;
+    public kjc e2;
     public int f2;
 
-    public s0(Context context, ewb ewbVar) {
-        super(context, null, true, false, 2, ewbVar);
+    public s0(Context context, rxb rxbVar) {
+        super(context, null, true, false, 2, rxbVar);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231275);
-        int i = jwb.G6;
-        hxb.s(imageView, i, ewbVar, PorterDuff.Mode.SRC_ATOP);
-        pg0 f0 = jwb.f0(jwb.r1(0.1f, jwb.w0(i, this.H0)), 1, -1);
-        dxb K = hxb.K(0.1f, i);
-        imageView.setBackground(f0);
-        hxb.j(imageView, f0, null, K, ewbVar);
-        this.k1.addView(imageView, b1f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-        n7f.b(imageView, 0.1f, 1.5f);
+        int i = vxb.A6;
+        xyb.s(imageView, i, rxbVar, PorterDuff.Mode.SRC_ATOP);
+        tv9 c0 = vxb.c0(vxb.p1(0.1f, vxb.u0(i, this.H0)), 1, -1);
+        tyb K = xyb.K(0.1f, i);
+        imageView.setBackground(c0);
+        xyb.j(imageView, c0, null, K, rxbVar);
+        this.k1.addView(imageView, x2f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
+        h9f.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final s0 b;
 
@@ -63,8 +63,8 @@ public final class s0 extends wz0 {
                         s0Var.T0();
                         return;
                     default:
-                        mi2 mi2Var = s0Var.U1;
-                        mi2Var.a(!mi2Var.a.q, true);
+                        yi2 yi2Var = s0Var.U1;
+                        yi2Var.a(!yi2Var.a.q, true);
                         return;
                 }
             }
@@ -73,18 +73,18 @@ public final class s0 extends wz0 {
         this.O1 = frameLayout;
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.P1 = frameLayout2;
-        int M = am.M(100.0f);
-        int i2 = jwb.d6;
-        ShapeDrawable K2 = jwb.K(M, jwb.w0(i2, ewbVar));
-        dxb M2 = hxb.M(i2);
-        frameLayout2.setBackground(K2);
-        hxb.j(frameLayout2, K2, M2, null, ewbVar);
-        n7f.a(frameLayout2);
-        frameLayout.addView(frameLayout2, b1f.e(100, 100, 17));
-        lf0 lf0Var = new lf0(context);
-        this.Q1 = lf0Var;
+        int M = bm.M(100.0f);
+        int i2 = vxb.X5;
+        ShapeDrawable H = vxb.H(M, vxb.u0(i2, rxbVar));
+        tyb M2 = xyb.M(i2);
+        frameLayout2.setBackground(H);
+        xyb.j(frameLayout2, H, M2, null, rxbVar);
+        h9f.a(frameLayout2);
+        frameLayout.addView(frameLayout2, x2f.e(100, 100, 17));
+        mf0 mf0Var = new mf0(context);
+        this.Q1 = mf0Var;
         V0();
-        frameLayout2.addView(lf0Var, b1f.e(64, 64, 17));
+        frameLayout2.addView(mf0Var, x2f.e(64, 64, 17));
         frameLayout2.setOnClickListener(new View.OnClickListener(this) {
             public final s0 b;
 
@@ -104,39 +104,39 @@ public final class s0 extends wz0 {
                         s0Var.T0();
                         return;
                     default:
-                        mi2 mi2Var = s0Var.U1;
-                        mi2Var.a(!mi2Var.a.q, true);
+                        yi2 yi2Var = s0Var.U1;
+                        yi2Var.a(!yi2Var.a.q, true);
                         return;
                 }
             }
         });
-        jw3 jw3Var = new jw3(context, jh6.M0(2131754962, null), false, false, li7.s1(this.a).n4.d0.f(), ewbVar);
-        this.R1 = jw3Var;
-        jw3Var.d.addTextChangedListener(new o0(this, (byte) 0));
-        jw3 jw3Var2 = new jw3(context, jh6.M0(2131754969, null), true, false, li7.s1(this.a).n4.e0.f(), ewbVar);
-        this.S1 = jw3Var2;
-        jw3Var2.setShowLimitWhenNear(Math.max(100, li7.s1(this.a).n4.e0.f() / 2));
-        jw3Var2.d.addTextChangedListener(new o0(this, (byte) 1));
+        xw3 xw3Var = new xw3(context, fi6.M0(2131754962, null), false, false, ij7.s1(this.a).n4.d0.f(), rxbVar);
+        this.R1 = xw3Var;
+        xw3Var.d.addTextChangedListener(new o0(this, (byte) 0));
+        xw3 xw3Var2 = new xw3(context, fi6.M0(2131754969, null), true, false, ij7.s1(this.a).n4.e0.f(), rxbVar);
+        this.S1 = xw3Var2;
+        xw3Var2.setShowLimitWhenNear(Math.max(100, ij7.s1(this.a).n4.e0.f() / 2));
+        xw3Var2.d.addTextChangedListener(new o0(this, (byte) 1));
         LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(am.M(12.0f), am.M(8.0f), am.M(12.0f), am.M(8.0f));
+        linearLayout.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(0);
-        int i3 = jwb.i6;
-        pg0 Y = jwb.Y(jwb.w0(i3, ewbVar), 24, 24);
-        dxb M3 = hxb.M(i3);
-        linearLayout.setBackground(Y);
-        hxb.j(linearLayout, Y, null, M3, ewbVar);
-        mi2 mi2Var = new mi2(24, ewbVar, context);
-        this.U1 = mi2Var;
-        mi2Var.b(jwb.h7, jwb.j7, jwb.k7);
-        mi2Var.setDrawUnchecked(true);
-        mi2Var.a(false, false);
-        mi2Var.setDrawBackgroundAsArc(10);
-        linearLayout.addView(mi2Var, b1f.t(26, 26, 16, 0, 0, 0, 0));
+        int i3 = vxb.c6;
+        tv9 V = vxb.V(vxb.u0(i3, rxbVar), 24, 24);
+        tyb M3 = xyb.M(i3);
+        linearLayout.setBackground(V);
+        xyb.j(linearLayout, V, null, M3, rxbVar);
+        yi2 yi2Var = new yi2(24, rxbVar, context);
+        this.U1 = yi2Var;
+        yi2Var.b(vxb.b7, vxb.d7, vxb.e7);
+        yi2Var.setDrawUnchecked(true);
+        yi2Var.a(false, false);
+        yi2Var.setDrawBackgroundAsArc(10);
+        linearLayout.addView(yi2Var, x2f.t(26, 26, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
-        hxb.X(textView, jwb.q5, ewbVar);
-        ku2.q(14.0f, 1, 2131754979, textView, null);
-        linearLayout.addView(textView, b1f.t(-2, -2, 16, 9, 0, 0, 0));
+        xyb.X(textView, vxb.k5, rxbVar);
+        zu2.p(14.0f, 1, 2131754979, textView, null);
+        linearLayout.addView(textView, x2f.t(-2, -2, 16, 9, 0, 0, 0));
         linearLayout.setOnClickListener(new View.OnClickListener(this) {
             public final s0 b;
 
@@ -156,40 +156,40 @@ public final class s0 extends wz0 {
                         s0Var.T0();
                         return;
                     default:
-                        mi2 mi2Var2 = s0Var.U1;
-                        mi2Var2.a(!mi2Var2.a.q, true);
+                        yi2 yi2Var2 = s0Var.U1;
+                        yi2Var2.a(!yi2Var2.a.q, true);
                         return;
                 }
             }
         });
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.T1 = frameLayout3;
-        frameLayout3.addView(linearLayout, b1f.d(-2, -2.0f, 17, 2.0f, 2.0f, 2.0f, 2.0f));
-        int i4 = jwb.a7;
+        frameLayout3.addView(linearLayout, x2f.d(-2, -2.0f, 17, 2.0f, 2.0f, 2.0f, 2.0f));
+        int i4 = vxb.U6;
         this.a0 = i4;
-        o0(jwb.w0(i4, this.H0));
-        ye9 ye9Var = this.j1;
+        o0(vxb.u0(i4, this.H0));
+        ag9 ag9Var = this.j1;
         int i5 = this.s0;
-        ye9Var.setPadding(i5, 0, i5, am.M(66.0f));
+        ag9Var.setPadding(i5, 0, i5, bm.M(66.0f));
         this.j1.setClipToPadding(false);
         this.j1.y1();
-        this.j1.setOnItemClickListener(new l0(this, ewbVar, (byte) 0));
+        this.j1.setOnItemClickListener(new l0(this, rxbVar, (byte) 0));
         this.B1 = false;
-        this.A1 = am.M(12.0f);
+        this.A1 = bm.M(12.0f);
         this.q1 = 0.35f;
         this.O0 = true;
         this.E1 = true;
         p0 p0Var = new p0(this);
         p0Var.m = false;
         p0Var.C = false;
-        p0Var.o(r63.h);
+        p0Var.o(f73.h);
         p0Var.n(350L);
         this.j1.setItemAnimator(p0Var);
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.V1 = frameLayout4;
-        frameLayout4.setPadding(am.M(12.0f), am.M(6.0f), am.M(12.0f), am.M(12.0f));
-        frameLayout4.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{jwb.r1(0.0f, jwb.w0(i4, this.H0)), jwb.w0(i4, this.H0), jwb.w0(i4, this.H0)}));
-        FrameLayout.LayoutParams e = b1f.e(-1, -2, 80);
+        frameLayout4.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(12.0f));
+        frameLayout4.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{vxb.p1(0.0f, vxb.u0(i4, this.H0)), vxb.u0(i4, this.H0), vxb.u0(i4, this.H0)}));
+        FrameLayout.LayoutParams e = x2f.e(-1, -2, 80);
         int i6 = e.leftMargin;
         int i7 = this.s0;
         e.leftMargin = i6 + i7;
@@ -197,27 +197,27 @@ public final class s0 extends wz0 {
         this.b.addView(frameLayout4, e);
         FrameLayout frameLayout5 = new FrameLayout(context);
         this.W1 = frameLayout5;
-        FrameLayout.LayoutParams d = b1f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
+        FrameLayout.LayoutParams d = x2f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
         int i8 = d.leftMargin;
         int i9 = this.s0;
         d.leftMargin = i8 + i9;
         d.rightMargin += i9;
         this.b.addView(frameLayout5, d);
-        l61 i10 = gwb.i(24, ewbVar, context, true);
+        o61 i10 = c4c.i(24, rxbVar, context, true);
         this.X1 = i10;
-        i10.setText(jh6.M0(2131754978, null));
-        i10.setOnClickListener(new t(this, ewbVar, (byte) 1));
-        frameLayout4.addView(i10, b1f.e(-1, 48, 119));
+        i10.setText(fi6.M0(2131754978, null));
+        i10.setOnClickListener(new t(this, rxbVar, (byte) 1));
+        frameLayout4.addView(i10, x2f.e(-1, 48, 119));
         U0();
         this.e2.O(false);
     }
 
     @Override
-    public final xe9 B0(ye9 ye9Var) {
-        rhc rhcVar = new rhc(ye9Var, getContext(), this.a, 0, true, new c(this, (byte) 2), this.H0);
-        this.e2 = rhcVar;
-        rhcVar.r = false;
-        return rhcVar;
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, true, new c(this, (byte) 2), this.H0);
+        this.e2 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
     }
 
     @Override
@@ -228,21 +228,21 @@ public final class s0 extends wz0 {
         } else {
             i = 2131754985;
         }
-        return jh6.M0(i, null);
+        return fi6.M0(i, null);
     }
 
     public final void T0() {
         if (this.Z1 != null) {
             return;
         }
-        q0 q0Var = new q0(this, getContext(), Integer.valueOf(am.M(150.0f)), this.H0, r6);
+        q0 q0Var = new q0(this, getContext(), Integer.valueOf(bm.M(150.0f)), this.H0, r6);
         q0Var.setSelected(this.Y1);
         q0Var.setSaveState(1);
         r0 r0Var = new r0(this, q0Var);
         this.Z1 = r0Var;
-        u8a[] u8aVarArr = {r0Var};
-        r0Var.showAsDropDown(this.P1, am.M(150.0f), -am.M(390.0f), 80);
-        u8aVarArr[0].a();
+        y9a[] y9aVarArr = {r0Var};
+        r0Var.showAsDropDown(this.P1, bm.M(150.0f), -bm.M(390.0f), 80);
+        y9aVarArr[0].a();
     }
 
     public final void U0() {
@@ -258,15 +258,15 @@ public final class s0 extends wz0 {
     public final void V0() {
         this.d2 = 0;
         Long l = this.Y1;
-        lf0 lf0Var = this.Q1;
+        mf0 mf0Var = this.Q1;
         if (l == null) {
-            lf0Var.setImageResource(2131231895);
-            lf0Var.setColorFilter(new PorterDuffColorFilter(jwb.w0(jwb.W5, this.H0), PorterDuff.Mode.SRC_IN));
+            mf0Var.setImageResource(2131231895);
+            mf0Var.setColorFilter(new PorterDuffColorFilter(vxb.u0(vxb.Q5, this.H0), PorterDuff.Mode.SRC_IN));
             return;
         }
-        lf0Var.setAnimatedEmojiDrawable(new pm(4, this.a, this.Y1.longValue()));
-        lf0Var.setColorFilter(null);
-        lf0Var.setEmojiColorFilter(new PorterDuffColorFilter(jwb.w0(jwb.j5, this.H0), PorterDuff.Mode.SRC_IN));
+        mf0Var.setAnimatedEmojiDrawable(new qm(4, this.a, this.Y1.longValue()));
+        mf0Var.setColorFilter(null);
+        mf0Var.setEmojiColorFilter(new PorterDuffColorFilter(vxb.u0(vxb.d5, this.H0), PorterDuff.Mode.SRC_IN));
     }
 
     @Override
@@ -280,34 +280,34 @@ public final class s0 extends wz0 {
         int i;
         try {
             super.l0();
-            int w0 = jwb.w0(jwb.a7, this.H0);
-            if (w0 != this.f2) {
-                this.f2 = w0;
-                o0(w0);
-                this.V1.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{jwb.r1(0.0f, w0), w0, w0}));
+            int u0 = vxb.u0(vxb.U6, this.H0);
+            if (u0 != this.f2) {
+                this.f2 = u0;
+                o0(u0);
+                this.V1.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{vxb.p1(0.0f, u0), u0, u0}));
             }
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
-        lf0 lf0Var = this.Q1;
-        if (lf0Var != null) {
+        mf0 mf0Var = this.Q1;
+        if (mf0Var != null) {
             try {
                 if (this.Y1 == null) {
-                    i = jwb.W5;
+                    i = vxb.Q5;
                 } else {
-                    i = jwb.j5;
+                    i = vxb.d5;
                 }
-                int w02 = jwb.w0(i, this.H0);
-                if (w02 != this.d2) {
-                    this.d2 = w02;
+                int u02 = vxb.u0(i, this.H0);
+                if (u02 != this.d2) {
+                    this.d2 = u02;
                     if (this.Y1 == null) {
-                        lf0Var.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
+                        mf0Var.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
                     } else {
-                        lf0Var.setEmojiColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
+                        mf0Var.setEmojiColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
                     }
                 }
             } catch (Exception e2) {
-                lf4.g(e2, true);
+                zf4.g(e2, true);
             }
         }
     }

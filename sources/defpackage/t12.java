@@ -23,13 +23,13 @@ public final class t12 extends View {
             case 0:
                 super.draw(canvas);
                 b32 b32Var = this.b;
-                e45 e45Var = b32Var.c1;
-                if (e45Var != null) {
+                p45 p45Var = b32Var.c1;
+                if (p45Var != null) {
                     canvas.save();
                     canvas.translate(-getLeft(), -getTop());
                     b32Var.b4.a(canvas, b32Var.f3);
                     canvas.translate(getLeft(), getTop());
-                    e45Var.draw(canvas);
+                    p45Var.draw(canvas);
                     b32Var.d1.draw(canvas);
                     canvas.restore();
                     return;
@@ -59,24 +59,24 @@ public final class t12 extends View {
                 String format = String.format("%d", Integer.valueOf(Math.max(1, b32Var.H1.getSelectedItemsCount())));
                 TextPaint textPaint = b32Var.S1;
                 int ceil = (int) Math.ceil(textPaint.measureText(format));
-                int max = Math.max(am.M(16.0f) + ceil, am.M(24.0f));
+                int max = Math.max(bm.M(16.0f) + ceil, bm.M(24.0f));
                 int measuredWidth = getMeasuredWidth() / 2;
-                int i = jwb.C5;
-                ewb ewbVar = b32Var.a;
-                int w0 = jwb.w0(i, ewbVar);
-                textPaint.setColor(vo2.o(w0, (int) (((b32Var.e2 * 0.42d) + 0.58d) * Color.alpha(w0))));
+                int i = vxb.w5;
+                rxb rxbVar = b32Var.a;
+                int u0 = vxb.u0(i, rxbVar);
+                textPaint.setColor(hp2.o(u0, (int) (((b32Var.e2 * 0.42d) + 0.58d) * Color.alpha(u0))));
                 Paint paint = b32Var.U1;
-                paint.setColor(jwb.w0(jwb.h5, ewbVar));
+                paint.setColor(vxb.u0(vxb.b5, rxbVar));
                 RectF rectF = b32Var.T1;
                 int i2 = max / 2;
                 int i3 = measuredWidth - i2;
                 int i4 = i2 + measuredWidth;
                 rectF.set(i3, 0.0f, i4, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), paint);
-                paint.setColor(jwb.w0(jwb.W9, ewbVar));
-                rectF.set(am.M(2.0f) + i3, am.M(2.0f), i4 - am.M(2.0f), getMeasuredHeight() - am.M(2.0f));
-                canvas.drawRoundRect(rectF, am.M(10.0f), am.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (ceil / 2), am.M(16.2f), textPaint);
+                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), paint);
+                paint.setColor(vxb.u0(vxb.Q9, rxbVar));
+                rectF.set(bm.M(2.0f) + i3, bm.M(2.0f), i4 - bm.M(2.0f), getMeasuredHeight() - bm.M(2.0f));
+                canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
+                canvas.drawText(format, measuredWidth - (ceil / 2), bm.M(16.2f), textPaint);
                 return;
             default:
                 super.onDraw(canvas);

@@ -6,11 +6,11 @@ public interface mz0 {
 
     gz0 c();
 
-    nz0 mo21d();
+    nz0 mo22d();
 
     int e(int i);
 
-    boolean h();
+    boolean i();
 
     boolean k(bz0 bz0Var);
 

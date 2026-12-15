@@ -1,50 +1,17 @@
 package defpackage;
+public final class lce implements cz7 {
+    public static final lce a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class lce extends c4 {
-    public static final Parcelable.Creator<lce> CREATOR = new fce((byte) 12);
-    public final doe a;
-    public final doe b;
-
-    public lce(doe doeVar, doe doeVar2) {
-        this.a = doeVar;
-        this.b = doeVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof lce) {
-            lce lceVar = (lce) obj;
-            if (d4f.a(this.a, lceVar.a) && d4f.a(this.b, lceVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = i7f.r(parcel, 20293);
-        byte[] bArr = null;
-        doe doeVar = this.a;
-        if (doeVar == null) {
-            p = null;
-        } else {
-            p = doeVar.p();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        i7f.c(parcel, 1, p);
-        doe doeVar2 = this.b;
-        if (doeVar2 != null) {
-            bArr = doeVar2.p();
-        }
-        i7f.c(parcel, 2, bArr);
-        i7f.s(parcel, r);
+        throw new ClassCastException();
     }
 }

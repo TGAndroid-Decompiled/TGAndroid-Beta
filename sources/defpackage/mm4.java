@@ -1,51 +1,232 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class mm4 {
-    public static im4 a;
+import android.text.TextUtils;
+import android.util.JsonReader;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class mm4 {
+    public static final Pattern d = Pattern.compile("[0-9]+s");
+    public static final Charset e = Charset.forName("UTF-8");
+    public final Context a;
+    public final x59 b;
+    public final gf1 c;
 
-    public static defpackage.vi0 a(android.content.Context r8, defpackage.dmc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm4.a(android.content.Context, dmc):vi0");
+    public mm4(Context context, x59 x59Var) {
+        this.a = context;
+        this.b = x59Var;
+        ?? obj = new Object();
+        kle kleVar = kle.E;
+        kle kleVar2 = kleVar;
+        if (kleVar == null) {
+            Pattern pattern = umc.b;
+            ?? obj2 = new Object();
+            kle.E = obj2;
+            kleVar2 = obj2;
+        }
+        umc umcVar = umc.c;
+        if (umcVar == null) {
+            umcVar = new umc(kleVar2);
+            umc.c = umcVar;
+        }
+        obj.c = umcVar;
+        this.c = obj;
     }
 
-    public static int b(Context context, int i) {
+    public static URL a(String str) {
         try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
+            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
+        } catch (MalformedURLException e2) {
+            throw new e50(e2.getMessage());
+        }
+    }
+
+    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
+        String j;
+        InputStream errorStream = httpURLConnection.getErrorStream();
+        String str4 = null;
+        if (errorStream != null) {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
+            try {
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                    sb.append('\n');
                 }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
+                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
+            } catch (IOException unused) {
+            } catch (Throwable th) {
+                try {
+                    bufferedReader.close();
+                } catch (IOException unused2) {
+                }
+                throw th;
+            }
+            try {
+                bufferedReader.close();
+            } catch (IOException unused3) {
+            }
+        }
+        if (!TextUtils.isEmpty(str4)) {
+            Log.w("Firebase-Installations", str4);
+            if (TextUtils.isEmpty(str)) {
+                j = "";
+            } else {
+                j = o40.j(", ", str);
+            }
+            Log.w("Firebase-Installations", o40.k("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, j));
+        }
+    }
+
+    public static long d(String str) {
+        z6f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        if (str != null && str.length() != 0) {
+            return Long.parseLong(str.substring(0, str.length() - 1));
+        }
+        return 0L;
+    }
+
+    public static hb0 e(HttpURLConnection httpURLConnection) {
+        InputStream inputStream = httpURLConnection.getInputStream();
+        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
+        byte b = (byte) (0 | 1);
+        jsonReader.beginObject();
+        long j = 0;
+        String str = null;
+        String str2 = null;
+        String str3 = null;
+        String str4 = null;
+        bc0 bc0Var = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            if (nextName.equals("name")) {
+                str2 = jsonReader.nextString();
+            } else if (nextName.equals("fid")) {
+                str3 = jsonReader.nextString();
+            } else if (nextName.equals("refreshToken")) {
+                str4 = jsonReader.nextString();
+            } else if (nextName.equals("authToken")) {
+                jsonReader.beginObject();
+                while (jsonReader.hasNext()) {
+                    String nextName2 = jsonReader.nextName();
+                    if (nextName2.equals("token")) {
+                        str = jsonReader.nextString();
+                    } else if (nextName2.equals("expiresIn")) {
+                        j = d(jsonReader.nextString());
+                        b = (byte) (b | 1);
+                    } else {
+                        jsonReader.skipValue();
+                    }
+                }
+                if (b == 1) {
+                    bc0Var = new bc0(str, j, 0);
+                    jsonReader.endObject();
+                } else {
+                    irb.b("Missing required properties: tokenExpirationTimestamp");
+                    return null;
                 }
             } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        jsonReader.close();
+        inputStream.close();
+        return new hb0(str2, str3, str4, bc0Var, 1);
+    }
+
+    public static bc0 f(HttpURLConnection httpURLConnection) {
+        InputStream inputStream = httpURLConnection.getInputStream();
+        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
+        byte b = (byte) (0 | 1);
+        jsonReader.beginObject();
+        long j = 0;
+        String str = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            if (nextName.equals("token")) {
+                str = jsonReader.nextString();
+            } else if (nextName.equals("expiresIn")) {
+                j = d(jsonReader.nextString());
+                b = (byte) (b | 1);
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        jsonReader.close();
+        inputStream.close();
+        if (b == 1) {
+            return new bc0(str, j, 1);
+        }
+        irb.b("Missing required properties: tokenExpirationTimestamp");
+        return null;
+    }
+
+    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("fid", str);
+            jSONObject.put("appId", str2);
+            jSONObject.put("authVersion", "FIS_v2");
+            jSONObject.put("sdkVersion", "a:19.1.2");
+            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
+        } catch (JSONException e2) {
+            gja.l(e2);
+        }
+    }
+
+    public static void h(HttpURLConnection httpURLConnection) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("sdkVersion", "a:19.1.2");
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("installation", jSONObject);
+            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
+        } catch (JSONException e2) {
+            gja.l(e2);
+        }
+    }
+
+    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
+        OutputStream outputStream = httpURLConnection.getOutputStream();
+        if (outputStream != null) {
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
+            try {
+                gZIPOutputStream.write(bArr);
+                try {
+                    return;
+                } catch (IOException unused) {
+                    return;
                 }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
+            } finally {
+                try {
+                    gZIPOutputStream.close();
+                    outputStream.close();
+                } catch (IOException unused2) {
                 }
             }
-            return -1;
-        } catch (Exception e) {
-            lf4.g(e, true);
-            return -1;
         }
+        tu3.d("Cannot send request to FIS servers. No OutputStream available.");
+    }
+
+    public final java.net.HttpURLConnection c(java.net.URL r9, java.lang.String r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm4.c(java.net.URL, java.lang.String):java.net.HttpURLConnection");
     }
 }

@@ -1,127 +1,185 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-public final class eu6 extends Binder implements wp5 {
-    public final WeakReference a;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
+public final class eu6 implements kpc {
+    public final byte a;
+    public final int b;
+    public final xa7 c;
+    public final MediaController d;
 
-    public eu6(f07 f07Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(f07Var);
+    public eu6(MediaController mediaController, int i, xa7 xa7Var, byte b) {
+        this.a = b;
+        this.d = mediaController;
+        this.b = i;
+        this.c = xa7Var;
     }
 
     @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        f07 f07Var = (f07) this.a.get();
-        if (f07Var != null) {
-            f07Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        f07 f07Var = (f07) this.a.get();
-        if (f07Var != null) {
-            f07Var.e(9, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        f07 f07Var = (f07) this.a.get();
-        if (f07Var != null) {
-            f07Var.e(12, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        boolean z = false;
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) aye.a(parcel, Bundle.CREATOR);
-                f07 f07Var = (f07) this.a.get();
-                if (f07Var != null) {
-                    f07Var.e(1, readString, bundle);
-                    break;
-                }
-                break;
-            case 2:
-                pb5.h();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) aye.a(parcel, PlaybackStateCompat.CREATOR));
-                break;
-            case 4:
-                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) aye.a(parcel, MediaMetadataCompat.CREATOR);
-                pb5.h();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                pb5.h();
-                return false;
-            case 6:
-                CharSequence charSequence = (CharSequence) aye.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
-                pb5.h();
-                return false;
-            case 7:
-                Bundle bundle2 = (Bundle) aye.a(parcel, Bundle.CREATOR);
-                pb5.h();
-                return false;
-            case 8:
-                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) aye.a(parcel, ParcelableVolumeInfo.CREATOR);
-                pb5.h();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                break;
-            case 10:
-                parcel.readInt();
-                break;
-            case 11:
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                f07 f07Var2 = (f07) this.a.get();
-                if (f07Var2 != null) {
-                    f07Var2.e(11, Boolean.valueOf(z), null);
-                    break;
-                }
-                break;
-            case 12:
-                i(parcel.readInt());
-                break;
-            case 13:
-                f07 f07Var3 = (f07) this.a.get();
-                if (f07Var3 != null) {
-                    f07Var3.e(13, null, null);
-                    break;
-                }
-                break;
+    public final void onError(mpc mpcVar, Exception exc) {
+        switch (this.a) {
+            case 0:
+                zf4.g(exc, true);
+                return;
             default:
-                return super.onTransact(i, parcel, parcel2, i2);
+                return;
         }
-        return true;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final void onRenderedFirstFrame() {
+        switch (this.a) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                MediaController mediaController = this.d;
+                mediaController.E();
+                gy gyVar = mediaController.M0;
+                if (gyVar != null && !gyVar.d) {
+                    mediaController.N0 = true;
+                    gyVar.setDrawingReady(true);
+                    mediaController.O0.setTag(1);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onSeekFinished(ok okVar) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onSeekStarted(ok okVar) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                MediaController mediaController = this.d;
+                if (i2 == mediaController.n0) {
+                    mediaController.F0(this.c, null, true, z, i);
+                    return;
+                }
+                return;
+            default:
+                MediaController mediaController2 = this.d;
+                ArrayList arrayList = mediaController2.S0;
+                if (i2 == mediaController2.n0) {
+                    xa7 xa7Var = this.c;
+                    if (i != 4 && ((i != 1 && i != 2) || !z || xa7Var.b0 < 0.999f)) {
+                        mpc mpcVar = mediaController2.j0;
+                        if (mpcVar != null && mediaController2.u0 != 0.0f && (i == 3 || i == 1)) {
+                            mediaController2.j0.p0((int) (((float) mpcVar.U()) * mediaController2.u0), false);
+                            mediaController2.u0 = 0.0f;
+                        }
+                    } else {
+                        xa7Var.b0 = 1.0f;
+                        ov7.f(xa7Var.K1).k(151, Integer.valueOf(xa7Var.f1()), 0);
+                        if (!mediaController2.Y()) {
+                            if (!arrayList.isEmpty() && (arrayList.size() > 1 || !xa7.T4(xa7Var.k))) {
+                                mediaController2.S(true);
+                            } else {
+                                mediaController2.l(true, mediaController2.C(), xa7.T4(xa7Var.k), false);
+                            }
+                        }
+                    }
+                    if (mediaController2.j0 != null && gp.w()) {
+                        mediaController2.j0.s0(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        switch (this.a) {
+            case 0:
+                if (this.d.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+                    return false;
+                }
+                PhotoViewer.r0().T2 = surfaceTexture;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2;
+        switch (this.a) {
+            case 0:
+                if (i2 == 0) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = (i * f) / i2;
+                }
+                MediaController mediaController = this.d;
+                mediaController.P0 = f2;
+                gy gyVar = mediaController.M0;
+                if (gyVar != null) {
+                    gyVar.a(f2, 0);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void c() {
+    }
+
+    private final void b(ok okVar) {
+    }
+
+    private final void d(ok okVar) {
+    }
+
+    private final void e(ok okVar) {
+    }
+
+    private final void f(ok okVar) {
+    }
+
+    private final void g(ok okVar) {
+    }
+
+    private final void h(ok okVar) {
+    }
+
+    private final void i(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void j(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void a(mpc mpcVar, Exception exc) {
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(ok okVar) {
+        byte b = this.a;
+    }
+
+    private final void k(int i, int i2, float f, int i3) {
     }
 }

@@ -1,11 +1,9 @@
 package defpackage;
-
-import dalvik.system.DelegateLastClassLoader;
 public abstract class bv3 {
-    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
-    }
+    public static final int a = 0;
 
-    public static void b() {
+    static {
+        for (int i = 0; i < 4; i++) {
+        }
     }
 }

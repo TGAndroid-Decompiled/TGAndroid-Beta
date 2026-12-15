@@ -1,9 +1,10 @@
 package defpackage;
-public final class xob extends ftb {
-    public static final int M = 0;
-    public byte L;
+public final class xob {
+    public final mub a;
+    public final mub b;
 
-    public int getType() {
-        return this.L;
+    public xob(mub mubVar, mub mubVar2) {
+        this.a = mubVar;
+        this.b = mubVar2;
     }
 }

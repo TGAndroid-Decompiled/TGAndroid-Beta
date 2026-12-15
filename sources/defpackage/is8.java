@@ -1,14 +1,16 @@
 package defpackage;
-public final class is8 extends wt8 {
+public enum is8 extends ms8 {
+    public is8() {
+        super("ALWAYS_TRUE", 0);
+    }
+
     @Override
-    public final void setOffset(float f) {
-        boolean z;
-        if (f == 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        setAutoPlayEnabled(z);
-        super.setOffset(f);
+    public final boolean apply(Object obj) {
+        return true;
+    }
+
+    @Override
+    public final String toString() {
+        return "Predicates.alwaysTrue()";
     }
 }

@@ -1,30 +1,139 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.animation.Interpolator;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 public final class t18 {
-    public final BitmapDrawable a;
-    public final Rect c;
-    public Interpolator d;
-    public long e;
-    public final Rect f;
-    public int g;
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
     public long i;
-    public boolean j;
+    public final int j;
     public boolean k;
-    public it4 l;
-    public float b = 1.0f;
-    public float h = 1.0f;
+    public final String l;
+    public final int m;
 
-    public t18(BitmapDrawable bitmapDrawable, Rect rect) {
-        this.a = bitmapDrawable;
-        this.f = rect;
-        Rect rect2 = new Rect(rect);
-        this.c = rect2;
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
-            bitmapDrawable.setBounds(rect2);
+    public t18(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
+    }
+
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    public static defpackage.t18 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t18.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):t18");
+    }
+
+    public static t18 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
+        } else {
+            j4 = j;
+        }
+        return new t18(i, 2131232877, true, 0, j4, j2, 0L, j3, 0, str, 2131742573);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return g9b.c1(true, fi6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742613, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742602, j2);
+            case 2:
+                return f(2131742612, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742606, j2);
+                }
+                return fi6.M0(2131742607, null);
+            case 4:
+                return fi6.M0(2131742605, null);
+            case 5:
+                return fi6.M0(2131742608, null);
+            case 6:
+                return fi6.M0(2131742611, null);
+            case 7:
+                return fi6.M0(2131742610, null);
+            case 8:
+                return fi6.M0(2131742609, null);
+            case 9:
+                return f(2131742604, j2);
+            default:
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return fi6.M0(2131742599, null);
+            case 1:
+                return fi6.M0(2131742596, null);
+            case 2:
+                return fi6.M0(2131742601, null);
+            case 3:
+                return fi6.M0(2131742598, null);
+            case 4:
+                return fi6.M0(2131742597, null);
+            case 5:
+                return fi6.M0(2131742608, null);
+            case 6:
+                return fi6.M0(2131742611, null);
+            case 7:
+                return fi6.M0(2131742610, null);
+            case 8:
+                return fi6.M0(2131742609, null);
+            case 9:
+                return fi6.M0(2131742600, null);
+            default:
+                return "";
         }
     }
 }

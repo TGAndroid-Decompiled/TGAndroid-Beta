@@ -1,14 +1,12 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-public final class x94 extends BitmapDrawable {
-    public final int a;
+public final class x94 {
+    public final a2c a;
     public final int b;
+    public final long c;
 
-    public x94(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
+    public x94(a2c a2cVar, int i, long j) {
+        this.a = a2cVar;
         this.b = i;
+        this.c = j;
     }
 }

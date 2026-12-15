@@ -1,6 +1,18 @@
 package defpackage;
-public interface za4 {
-    void I(float f, int i);
 
-    void q(int i, float f, float f2, ab4 ab4Var);
+import java.util.List;
+public interface za4 {
+    za4 a();
+
+    int b(ab4 ab4Var, e31 e31Var);
+
+    boolean c(ab4 ab4Var);
+
+    void d(long j, long j2);
+
+    List e();
+
+    void f(bb4 bb4Var);
+
+    void release();
 }

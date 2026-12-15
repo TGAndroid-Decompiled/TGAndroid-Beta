@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class aed extends idd implements bed {
-    public static final int i = 0;
+public final class aed {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
+
+    public aed(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

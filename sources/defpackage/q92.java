@@ -23,19 +23,19 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class q92 extends p22 implements nu7 {
+public final class q92 extends p22 implements kv7 {
     public static final int[] n0 = {1, 2, 16, 8, 256, 4, 16384, 32768};
     public final int J;
-    public final cq9 K;
-    public final hq9 L;
-    public x5c M;
-    public y44 N;
+    public final gr9 K;
+    public final lr9 L;
+    public q7c M;
+    public m54 N;
     public boolean O;
     public boolean P;
     public int Q;
-    public pn9 R;
+    public vo9 R;
     public int S;
-    public uz5 T;
+    public q06 T;
     public int U;
     public int V;
     public float W;
@@ -50,11 +50,11 @@ public final class q92 extends p22 implements nu7 {
     public int i0;
     public boolean j0;
     public float k0;
-    public dc7 l0;
+    public yc7 l0;
     public final g92 m0;
 
-    public q92(int i, b32 b32Var, ewb ewbVar, Context context) {
-        super(b32Var, ewbVar, context);
+    public q92(int i, b32 b32Var, rxb rxbVar, Context context) {
+        super(b32Var, rxbVar, context);
         m92 m92Var = new m92(this);
         this.V = -1;
         this.e0 = new g92(this, (byte) 3);
@@ -63,17 +63,17 @@ public final class q92 extends p22 implements nu7 {
         this.J = i;
         this.r = true;
         this.n = true;
-        cq9 cq9Var = new cq9(context, i, ewbVar, new w27(this, ewbVar, (byte) 13));
-        this.K = cq9Var;
-        cq9Var.setAdaptiveLinkDialogs(false);
-        cq9Var.setAllowTapAboveContent(false);
-        addView(cq9Var, b1f.e(-1, -1, 119));
-        addView(cq9Var.getOverlayView(), b1f.e(-1, -1, 119));
-        a(cq9Var);
-        cq9Var.I4();
-        oo9 oo9Var = cq9Var.S3;
-        if (oo9Var != null) {
-            oo9Var.j();
+        gr9 gr9Var = new gr9(context, i, rxbVar, new r37(this, rxbVar, (byte) 13));
+        this.K = gr9Var;
+        gr9Var.setAdaptiveLinkDialogs(false);
+        gr9Var.setAllowTapAboveContent(false);
+        addView(gr9Var, x2f.e(-1, -1, 119));
+        addView(gr9Var.getOverlayView(), x2f.e(-1, -1, 119));
+        a(gr9Var);
+        gr9Var.I4();
+        tp9 tp9Var = gr9Var.S3;
+        if (tp9Var != null) {
+            tp9Var.j();
         }
         setFocusable(true);
         setFocusableInTouchMode(true);
@@ -82,21 +82,21 @@ public final class q92 extends p22 implements nu7 {
         }
         setBackground(null);
         setForeground(null);
-        hq9 hq9Var = new hq9(context, m92Var);
-        this.L = hq9Var;
-        hq9Var.setBackVisible(false);
-        hq9Var.setTopGradientVisible(false);
-        v0();
-        addView(hq9Var, b1f.e(-1, -1, 119));
-        hq9Var.setClipChildren(false);
-        setClipChildren(false);
-        u0();
+        lr9 lr9Var = new lr9(context, m92Var);
+        this.L = lr9Var;
+        lr9Var.setBackVisible(false);
+        lr9Var.setTopGradientVisible(false);
         w0();
-        r0(false);
+        addView(lr9Var, x2f.e(-1, -1, 119));
+        lr9Var.setClipChildren(false);
+        setClipChildren(false);
+        v0();
+        x0();
+        s0(false);
         getViewTreeObserver().addOnGlobalFocusChangeListener(new k92(this, (byte) 0));
     }
 
-    public static void c0(q92 q92Var) {
+    public static void d0(q92 q92Var) {
         q92Var.setListTopProgress(1.0f);
     }
 
@@ -105,24 +105,24 @@ public final class q92 extends p22 implements nu7 {
         b32 b32Var = this.d;
         int J = b32Var.y2.J();
         if (J <= 0) {
-            SharedPreferences d1 = li7.d1();
+            SharedPreferences d1 = ij7.d1();
             if (b32Var.o()) {
                 str = "kbd_height_land3";
             } else {
                 str = "kbd_height";
             }
-            J = d1.getInt(str, am.M(200.0f));
+            J = d1.getInt(str, bm.M(200.0f));
         }
         if (J <= 0) {
-            J = am.M(200.0f);
+            J = bm.M(200.0f);
         }
         return J + b32Var.T.e;
     }
 
-    public static void o0(Context context, final String str, final xkc xkcVar, ewb ewbVar) {
+    public static void p0(Context context, final String str, final qmc qmcVar, rxb rxbVar) {
         String str2;
-        vy0 h = gp9.h(1, ewbVar, context, true);
-        LinearLayout j = gp9.j(context, 1);
+        vy0 g = ms9.g(1, rxbVar, context, true);
+        LinearLayout i = ms9.i(context, 1);
         if (str == null) {
             str2 = "";
         } else {
@@ -130,13 +130,13 @@ public final class q92 extends p22 implements nu7 {
         }
         final String[] strArr = {str2};
         ImageView imageView = new ImageView(context);
-        imageView.setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
-        int M = am.M(8.0f);
-        int i = jwb.G6;
-        ShapeDrawable b0 = jwb.b0(M, jwb.r1(0.05f, jwb.w0(i, ewbVar)));
-        dxb K = hxb.K(0.05f, i);
-        imageView.setBackground(b0);
-        hxb.j(imageView, b0, K, null, ewbVar);
+        imageView.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        int M = bm.M(8.0f);
+        int i2 = vxb.A6;
+        ShapeDrawable Y = vxb.Y(M, vxb.p1(0.05f, vxb.u0(i2, rxbVar)));
+        tyb K = xyb.K(0.05f, i2);
+        imageView.setBackground(Y);
+        xyb.j(imageView, Y, K, null, rxbVar);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
         HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
@@ -145,50 +145,50 @@ public final class q92 extends p22 implements nu7 {
         horizontalScrollView.setFillViewport(true);
         horizontalScrollView.setVisibility(8);
         horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        j.addView(horizontalScrollView, b1f.t(-1, -2, 49, 12, 2, 12, 0));
-        l61 i2 = gwb.i(24, ewbVar, context, true);
+        i.addView(horizontalScrollView, x2f.t(-1, -2, 49, 12, 2, 12, 0));
+        o61 i3 = c4c.i(24, rxbVar, context, true);
         final boolean[] zArr = {false};
         final boolean[] zArr2 = {false};
-        wo0 wo0Var = new wo0(strArr, horizontalScrollView, i2, zArr2, new c(strArr, (byte) 29), imageView, ewbVar, new int[]{6}, (byte) 2);
-        final jw3 jw3Var = new jw3(context, jh6.M0(2131753993, null), true, false, -1, ewbVar);
-        iw3 iw3Var = jw3Var.d;
-        iw3Var.setImeOptions(6);
-        iw3Var.setMaxLines(5);
-        int M2 = am.M(24.0f);
-        int i3 = jwb.d6;
-        ShapeDrawable b02 = jwb.b0(M2, jwb.w0(i3, ewbVar));
-        dxb M3 = hxb.M(i3);
-        jw3Var.setBackground(b02);
-        hxb.j(jw3Var, b02, M3, null, ewbVar);
-        jw3Var.setText(strArr[0]);
-        iw3Var.addTextChangedListener(new a00(strArr, wo0Var, false, (byte) 3));
-        j.addView(jw3Var, b1f.t(-1, -2, 55, 12, 8, 12, 0));
-        i2.setText(jh6.M0(2131751313, null));
-        j.addView(i2, b1f.t(-1, 48, 55, 12, 12, 12, 12));
+        wo0 wo0Var = new wo0(strArr, horizontalScrollView, i3, zArr2, new c(strArr, (byte) 29), imageView, rxbVar, new int[]{6}, (byte) 2);
+        final xw3 xw3Var = new xw3(context, fi6.M0(2131753993, null), true, false, -1, rxbVar);
+        ww3 ww3Var = xw3Var.d;
+        ww3Var.setImeOptions(6);
+        ww3Var.setMaxLines(5);
+        int M2 = bm.M(24.0f);
+        int i4 = vxb.X5;
+        ShapeDrawable Y2 = vxb.Y(M2, vxb.u0(i4, rxbVar));
+        tyb M3 = xyb.M(i4);
+        xw3Var.setBackground(Y2);
+        xyb.j(xw3Var, Y2, M3, null, rxbVar);
+        xw3Var.setText(strArr[0]);
+        ww3Var.addTextChangedListener(new b00(strArr, wo0Var, false, (byte) 3));
+        i.addView(xw3Var, x2f.t(-1, -2, 55, 12, 8, 12, 0));
+        i3.setText(fi6.M0(2131751313, null));
+        i.addView(i3, x2f.t(-1, 48, 55, 12, 12, 12, 12));
         wo0Var.run();
-        h.N = j;
-        h.G0 = new DialogInterface.OnDismissListener() {
+        g.N = i;
+        g.G0 = new DialogInterface.OnDismissListener() {
             @Override
             public final void onDismiss(DialogInterface dialogInterface) {
-                iw3 iw3Var2 = jw3.this.d;
-                iw3Var2.clearFocus();
-                am.w1(iw3Var2);
+                ww3 ww3Var2 = xw3.this.d;
+                ww3Var2.clearFocus();
+                bm.w1(ww3Var2);
                 boolean[] zArr3 = zArr;
                 if (!zArr3[0] && !zArr2[0]) {
                     String[] strArr2 = strArr;
                     if (!TextUtils.equals(str, strArr2[0])) {
                         zArr3[0] = true;
-                        xkcVar.a(strArr2[0]);
+                        qmcVar.a(strArr2[0]);
                     }
                 }
             }
         };
-        h.show();
-        int i4 = jwb.a7;
-        h.p0(i4);
-        h.H(i4);
-        i2.setOnClickListener(new gi(i2, zArr, xkcVar, strArr, h, (byte) 6));
-        am.g3(new e92(jw3Var, (byte) 0), 200L);
+        g.show();
+        int i5 = vxb.U6;
+        g.p0(i5);
+        g.I(i5);
+        i3.setOnClickListener(new hi(i3, zArr, qmcVar, strArr, g, (byte) 6));
+        bm.g3(new e92(xw3Var, (byte) 0), 200L);
     }
 
     public void setListTopProgress(float f) {
@@ -196,41 +196,24 @@ public final class q92 extends p22 implements nu7 {
         if (this.a0) {
             f2 = (1.0f - Utilities.i(f, 1.0f, 0.0f)) * this.W;
         }
-        cq9 cq9Var = this.K;
-        if (cq9Var.getTranslationY() != f2) {
-            cq9Var.setTranslationY(f2);
+        gr9 gr9Var = this.K;
+        if (gr9Var.getTranslationY() != f2) {
+            gr9Var.setTranslationY(f2);
             this.d.q1(this, 0);
-            x0();
+            y0();
         }
     }
 
     @Override
-    public final void B() {
-        this.K.removeCallbacks(this.e0);
-        ValueAnimator valueAnimator = this.c0;
-        if (valueAnimator != null) {
-            this.c0 = null;
-            valueAnimator.cancel();
+    public final boolean A() {
+        if (!g0()) {
+            return false;
         }
-        this.a0 = false;
-        setListTopProgress(1.0f);
-        this.V = -1;
+        return true;
     }
 
     @Override
     public final void C() {
-        this.V = -1;
-        x5c x5cVar = this.M;
-        if (x5cVar != null) {
-            x5cVar.a();
-        }
-        if (this.O) {
-            h0(false);
-        }
-    }
-
-    @Override
-    public final void E() {
         this.K.removeCallbacks(this.e0);
         ValueAnimator valueAnimator = this.c0;
         if (valueAnimator != null) {
@@ -243,32 +226,57 @@ public final class q92 extends p22 implements nu7 {
     }
 
     @Override
-    public final void F(float f, float f2) {
-        this.k0 = f2;
-        this.d0++;
-        e0(f);
-        j0();
+    public final void D() {
+        this.V = -1;
+        q7c q7cVar = this.M;
+        if (q7cVar != null) {
+            q7cVar.a();
+        }
+        if (this.O) {
+            i0(false);
+        }
     }
 
     @Override
     public final void G() {
+        this.K.removeCallbacks(this.e0);
+        ValueAnimator valueAnimator = this.c0;
+        if (valueAnimator != null) {
+            this.c0 = null;
+            valueAnimator.cancel();
+        }
+        this.a0 = false;
+        setListTopProgress(1.0f);
+        this.V = -1;
+    }
+
+    @Override
+    public final void H(float f, float f2) {
+        this.k0 = f2;
+        this.d0++;
+        f0(f);
+        k0();
+    }
+
+    @Override
+    public final void I() {
         this.k0 = 0.0f;
         this.K.removeCallbacks(this.e0);
         if (this.c0 == null) {
             if (this.a0 && this.d0 == 0) {
-                p0();
+                q0();
             } else {
                 this.a0 = false;
-                e0(1.0f);
+                f0(1.0f);
             }
         }
         this.h0 = this.d.x0();
-        j0();
-        x0();
+        k0();
+        y0();
     }
 
     @Override
-    public final void H(boolean z) {
+    public final void J(boolean z) {
         float translationY;
         float f;
         boolean z2;
@@ -279,17 +287,17 @@ public final class q92 extends p22 implements nu7 {
             i = b32Var.T.g;
         }
         this.k0 = Math.max(0, i - b32Var.T.e) - b32Var.o3.a;
-        int g0 = g0();
+        int h0 = h0();
         int i2 = this.V;
-        cq9 cq9Var = this.K;
+        gr9 gr9Var = this.K;
         if (i2 >= 0 && !this.a0) {
             translationY = i2;
         } else {
-            translationY = g0 + cq9Var.getTranslationY();
+            translationY = h0 + gr9Var.getTranslationY();
         }
         float f2 = 0.0f;
-        if (cq9Var.getChildCount() > 0) {
-            f = translationY - g0;
+        if (gr9Var.getChildCount() > 0) {
+            f = translationY - h0;
         } else {
             f = 0.0f;
         }
@@ -309,54 +317,54 @@ public final class q92 extends p22 implements nu7 {
         if (!z) {
             f2 = 1.0f;
         }
-        e0(f2);
+        f0(f2);
         this.d0 = 0;
         if (this.a0) {
             g92 g92Var = this.e0;
-            cq9Var.removeCallbacks(g92Var);
-            cq9Var.postOnAnimation(g92Var);
+            gr9Var.removeCallbacks(g92Var);
+            gr9Var.postOnAnimation(g92Var);
         }
-        j0();
+        k0();
         if (z && this.O && !this.P) {
-            h0(false);
+            i0(false);
         }
-        x0();
+        y0();
     }
 
     @Override
-    public final void N(int i, int i2) {
+    public final void O(int i, int i2) {
         int M;
         int i3;
         int i4;
         int i5;
-        uz5 uz5Var;
+        q06 q06Var;
         boolean z = this.h0;
         b32 b32Var = this.d;
         boolean x0 = b32Var.x0();
         this.h0 = x0;
-        if (!x0 && z && (uz5Var = this.T) != null) {
-            uz5Var.v();
+        if (!x0 && z && (q06Var = this.T) != null) {
+            q06Var.v();
             this.T = null;
         }
-        if (!this.h0 && this.Q <= am.M(20.0f)) {
+        if (!this.h0 && this.Q <= bm.M(20.0f)) {
             if (b32Var.l()) {
                 i5 = (int) (i2 / 3.5f);
             } else {
                 i5 = (i2 / 5) << 1;
             }
-            M = i5 - am.M(52.0f);
+            M = i5 - bm.M(52.0f);
             if (M < 0) {
                 M = 0;
             }
             b32Var.J = true;
         } else {
-            M = am.M(52.0f);
+            M = bm.M(52.0f);
             b32Var.J = false;
         }
         int currentActionBarHeight = a.getCurrentActionBarHeight() + b32Var.T.c + M;
-        cq9 cq9Var = this.K;
-        if (!cq9Var.n3() && !this.O && b32Var.b2) {
-            i3 = am.M(62.0f);
+        gr9 gr9Var = this.K;
+        if (!gr9Var.n3() && !this.O && b32Var.b2) {
+            i3 = bm.M(62.0f);
         } else {
             i3 = 0;
         }
@@ -365,96 +373,96 @@ public final class q92 extends p22 implements nu7 {
         } else {
             i4 = 0;
         }
-        int w = gp9.w(110.0f, i4, i3) + this.Q;
-        if (cq9Var.getPaddingTop() != currentActionBarHeight || cq9Var.getPaddingBottom() != w) {
+        int v = ms9.v(110.0f, i4, i3) + this.Q;
+        if (gr9Var.getPaddingTop() != currentActionBarHeight || gr9Var.getPaddingBottom() != v) {
             this.j0 = true;
-            cq9Var.x1(0, currentActionBarHeight, 0, w);
+            gr9Var.x1(0, currentActionBarHeight, 0, v);
             this.j0 = false;
         }
-        x0();
+        y0();
     }
 
     @Override
-    public final void S() {
+    public final void T() {
         this.V = -1;
     }
 
     @Override
-    public final void T(p22 p22Var) {
+    public final void U(p22 p22Var) {
         this.d.g2.setTitle("");
         this.K.h3.O(false);
-        r0(false);
+        s0(false);
         post(new g92(this, (byte) 5));
     }
 
     @Override
-    public final void V() {
-        this.K.C0(0);
+    public final void W() {
+        this.K.D0(0);
     }
 
     @Override
-    public final boolean W(boolean z, int i, int i2, long j, boolean z2) {
-        ca7 ca7Var;
-        wv1 wv1Var;
-        tca tcaVar;
+    public final boolean X(boolean z, int i, int i2, long j, boolean z2) {
+        xa7 xa7Var;
+        vv1 vv1Var;
+        xda xdaVar;
         long j2;
-        ca7 ca7Var2;
+        xa7 xa7Var2;
         ws1 ws1Var;
         e02 e02Var;
         ws1 ws1Var2;
         int i3 = this.J;
-        boolean E4 = li7.s1(i3).E4();
-        cq9 cq9Var = this.K;
-        if (!E4 && !djc.h(i3).p() && hr9.d(cq9Var.u3, cq9Var.v3)) {
-            ko9.s0(this.c, getContext(), new i92(cq9Var, (byte) 0), new g92(this, (byte) 2));
+        boolean E4 = ij7.s1(i3).E4();
+        gr9 gr9Var = this.K;
+        if (!E4 && !wkc.h(i3).p() && ls9.d(gr9Var.u3, gr9Var.v3)) {
+            pp9.s0(this.c, getContext(), new i92(gr9Var, (byte) 0), new g92(this, (byte) 2));
             return false;
         }
-        if (cq9Var.n3() && !cq9Var.p3()) {
-            if (!cq9Var.P3()) {
-                hq9 hq9Var = this.L;
-                if (hq9Var != null) {
-                    hq9Var.setSendEnabled(cq9Var.P3());
+        if (gr9Var.n3() && !gr9Var.p3()) {
+            if (!gr9Var.P3()) {
+                lr9 lr9Var = this.L;
+                if (lr9Var != null) {
+                    lr9Var.setSendEnabled(gr9Var.P3());
                     return false;
                 }
             } else {
-                boolean E42 = li7.s1(i3).E4();
+                boolean E42 = ij7.s1(i3).E4();
                 b32 b32Var = this.d;
                 if (!E42) {
                     e eVar = b32Var.k1;
-                    if ((eVar instanceof hw1) && (ws1Var2 = ((hw1) eVar).a0) != null) {
-                        ws1Var2.C1(hr9.g(cq9Var.u3), z, i, i2);
+                    if ((eVar instanceof gw1) && (ws1Var2 = ((gw1) eVar).a0) != null) {
+                        ws1Var2.C1(ls9.g(gr9Var.u3), z, i, i2);
                         b32Var.W(true);
                         return true;
                     }
                 } else {
-                    ArrayList c3 = cq9Var.c3();
+                    ArrayList c3 = gr9Var.c3();
                     if (!c3.isEmpty()) {
-                        ArrayList E2 = cq9Var.E2();
-                        ArrayList B2 = cq9Var.B2();
-                        ArrayList a = gr9.a(i3, c3);
+                        ArrayList E2 = gr9Var.E2();
+                        ArrayList B2 = gr9Var.B2();
+                        ArrayList a = ks9.a(i3, c3);
                         e eVar2 = b32Var.k1;
-                        if (eVar2 instanceof hw1) {
-                            hw1 hw1Var = (hw1) eVar2;
-                            ca7 ca7Var3 = hw1Var.F5;
-                            ca7 ca7Var4 = hw1Var.m4;
-                            wv1 wv1Var2 = hw1Var.D5;
-                            long k7 = hw1Var.k7();
-                            tcaVar = hw1Var.Y6();
-                            ca7Var = ca7Var4;
-                            wv1Var = wv1Var2;
-                            j2 = k7;
-                            ca7Var2 = ca7Var3;
+                        if (eVar2 instanceof gw1) {
+                            gw1 gw1Var = (gw1) eVar2;
+                            xa7 xa7Var3 = gw1Var.F5;
+                            xa7 xa7Var4 = gw1Var.m4;
+                            vv1 vv1Var2 = gw1Var.D5;
+                            long i7 = gw1Var.i7();
+                            xdaVar = gw1Var.W6();
+                            xa7Var = xa7Var4;
+                            vv1Var = vv1Var2;
+                            j2 = i7;
+                            xa7Var2 = xa7Var3;
                         } else {
-                            ca7Var = null;
-                            wv1Var = null;
-                            tcaVar = null;
+                            xa7Var = null;
+                            vv1Var = null;
+                            xdaVar = null;
                             j2 = 0;
-                            ca7Var2 = null;
+                            xa7Var2 = null;
                         }
-                        ifa.Q(k5.a(b32Var.N2), c3, E2, B2, a, b32Var.k0(), ca7Var2, ca7Var, wv1Var, z, i, i2, tcaVar, j, j2, 0L);
+                        nga.Q(k5.a(b32Var.N2), c3, E2, B2, a, b32Var.k0(), xa7Var2, xa7Var, vv1Var, z, i, i2, xdaVar, j, j2, 0L);
                         e eVar3 = b32Var.k1;
-                        if ((eVar3 instanceof hw1) && (ws1Var = ((hw1) eVar3).a0) != null && (e02Var = ws1Var.O3) != null) {
-                            e02Var.v(null, z, i, i2, 0L);
+                        if ((eVar3 instanceof gw1) && (ws1Var = ((gw1) eVar3).a0) != null && (e02Var = ws1Var.O3) != null) {
+                            e02Var.p(null, z, i, i2, 0L);
                         }
                         b32Var.W(true);
                         return true;
@@ -466,13 +474,8 @@ public final class q92 extends p22 implements nu7 {
     }
 
     @Override
-    public final boolean X() {
+    public final boolean Y() {
         return !this.K.n3();
-    }
-
-    @Override
-    public final boolean a0() {
-        return false;
     }
 
     @Override
@@ -480,35 +483,28 @@ public final class q92 extends p22 implements nu7 {
         return true;
     }
 
-    public final void d0(uz5 uz5Var, wl0 wl0Var, TL_iv.PageBlock pageBlock, int i, String str, int i2, uz5 uz5Var2) {
-        boolean z;
-        if (wl0Var != null && wl0Var.b.getClass() == pageBlock.getClass()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        uz5Var.i(z, i, null, str, new lp1(this, wl0Var, pageBlock, uz5Var2, (byte) 7));
-        uz5Var.B().a.setTypeface(am.q1("fonts/mw_bold.ttf"));
-        uz5Var.B().a.setTextSize(1, i2);
+    @Override
+    public final boolean b0() {
+        return false;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.k5) {
-            v0();
+        if (i == ov7.k5) {
+            w0();
         }
     }
 
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         int action = keyEvent.getAction();
-        cq9 cq9Var = this.K;
+        gr9 gr9Var = this.K;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
-            if ((this.d.k1 instanceof hw1) && cq9Var.t2() && l0()) {
-                ku2.u(null, 2131745658, new m41(this.L, this.c), 2131623990, 36);
+            if ((this.d.k1 instanceof gw1) && gr9Var.t2() && m0()) {
+                zu2.u(null, 2131745642, new m41(this.L, this.c), 2131623990, 36);
                 return true;
             }
-        } else if (!cq9Var.k3(keyEvent)) {
+        } else if (!gr9Var.k3(keyEvent)) {
             return super.dispatchKeyEvent(keyEvent);
         }
         return true;
@@ -517,24 +513,24 @@ public final class q92 extends p22 implements nu7 {
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         int height;
-        y44 y44Var;
-        cq9 cq9Var = this.K;
-        qp9 qp9Var = cq9Var.w3;
-        wub wubVar = cq9Var.x3;
-        if (!qp9Var.w() || !wubVar.onTouchEvent(motionEvent)) {
-            if (this.P && (y44Var = this.N) != null) {
-                height = (int) y44Var.getY();
+        m54 m54Var;
+        gr9 gr9Var = this.K;
+        uq9 uq9Var = gr9Var.w3;
+        jwb jwbVar = gr9Var.x3;
+        if (!uq9Var.w() || !jwbVar.onTouchEvent(motionEvent)) {
+            if (this.P && (m54Var = this.N) != null) {
+                height = (int) m54Var.getY();
             } else {
                 height = getHeight() - this.Q;
             }
-            int M = (height - am.M(60.0f)) - this.g0;
+            int M = (height - bm.M(60.0f)) - this.g0;
             if (motionEvent.getAction() == 0 && this.O && motionEvent.getY() < M) {
-                h0(false);
+                i0(false);
             }
-            if ((motionEvent.getAction() != 0 || (motionEvent.getY() > am.M(60.0f) && motionEvent.getY() < M)) && wubVar.b(motionEvent)) {
+            if ((motionEvent.getAction() != 0 || (motionEvent.getY() > bm.M(60.0f) && motionEvent.getY() < M)) && jwbVar.b(motionEvent)) {
                 motionEvent.setAction(3);
             }
-            if (motionEvent.getY() < M && cq9Var.l3(motionEvent)) {
+            if (motionEvent.getY() < M && gr9Var.l3(motionEvent)) {
                 return true;
             }
             return super.dispatchTouchEvent(motionEvent);
@@ -542,7 +538,19 @@ public final class q92 extends p22 implements nu7 {
         return true;
     }
 
-    public final void e0(float f) {
+    public final void e0(q06 q06Var, wl0 wl0Var, TL_iv.PageBlock pageBlock, int i, String str, int i2, q06 q06Var2) {
+        boolean z;
+        if (wl0Var != null && wl0Var.b.getClass() == pageBlock.getClass()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        q06Var.i(z, i, null, str, new kp1(this, wl0Var, pageBlock, q06Var2, (byte) 7));
+        q06Var.B().a.setTypeface(bm.q1("fonts/mw_bold.ttf"));
+        q06Var.B().a.setTextSize(1, i2);
+    }
+
+    public final void f0(float f) {
         if (this.c0 != null) {
             return;
         }
@@ -552,17 +560,17 @@ public final class q92 extends p22 implements nu7 {
         setListTopProgress(f);
     }
 
-    public final boolean f0() {
-        cq9 cq9Var = this.K;
-        if (cq9Var == null || !cq9Var.n3()) {
+    public final boolean g0() {
+        gr9 gr9Var = this.K;
+        if (gr9Var == null || !gr9Var.n3()) {
             return true;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-        String M0 = jh6.M0(2131753978, null);
-        ce ceVar = alertDialog$Builder.a;
-        ceVar.S = M0;
-        ceVar.U = jh6.M0(2131753979, null);
-        alertDialog$Builder.g(jh6.M0(2131751557, null), new ud(this) {
+        String M0 = fi6.M0(2131753978, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = fi6.M0(2131753979, null);
+        alertDialog$Builder.g(fi6.M0(2131751557, null), new vd(this) {
             public final q92 b;
 
             {
@@ -570,12 +578,12 @@ public final class q92 extends p22 implements nu7 {
             }
 
             @Override
-            public final void p(ce ceVar2, int i) {
+            public final void o(de deVar2, int i) {
                 byte b = r2;
                 q92 q92Var = this.b;
                 switch (b) {
                     case 0:
-                        q92Var.l0();
+                        q92Var.m0();
                         q92Var.d.dismiss();
                         return;
                     default:
@@ -584,7 +592,7 @@ public final class q92 extends p22 implements nu7 {
                 }
             }
         });
-        alertDialog$Builder.j(jh6.M0(2131745602, null), new ud(this) {
+        alertDialog$Builder.j(fi6.M0(2131745586, null), new vd(this) {
             public final q92 b;
 
             {
@@ -592,12 +600,12 @@ public final class q92 extends p22 implements nu7 {
             }
 
             @Override
-            public final void p(ce ceVar2, int i) {
+            public final void o(de deVar2, int i) {
                 byte b = r2;
                 q92 q92Var = this.b;
                 switch (b) {
                     case 0:
-                        q92Var.l0();
+                        q92Var.m0();
                         q92Var.d.dismiss();
                         return;
                     default:
@@ -611,42 +619,24 @@ public final class q92 extends p22 implements nu7 {
         return false;
     }
 
-    public final int g0() {
-        cq9 cq9Var = this.K;
-        if (cq9Var.getChildCount() <= 0) {
-            return cq9Var.getPaddingTop();
-        }
-        int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < cq9Var.getChildCount(); i2++) {
-            View childAt = cq9Var.getChildAt(i2);
-            if (RecyclerView.S(childAt) >= 0 && childAt.getTop() < i) {
-                i = childAt.getTop();
-            }
-        }
-        if (i == Integer.MAX_VALUE) {
-            return cq9Var.getPaddingTop();
-        }
-        return i;
-    }
-
     @Override
     public int getCurrentItemTop() {
-        cq9 cq9Var = this.K;
-        if (cq9Var.getChildCount() <= 0) {
-            int paddingTop = cq9Var.getPaddingTop();
+        gr9 gr9Var = this.K;
+        if (gr9Var.getChildCount() <= 0) {
+            int paddingTop = gr9Var.getPaddingTop();
             this.U = paddingTop;
-            cq9Var.setTopGlowOffset(paddingTop);
+            gr9Var.setTopGlowOffset(paddingTop);
             return Integer.MAX_VALUE;
         }
         boolean z = false;
         int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < cq9Var.getChildCount(); i2++) {
-            View childAt = cq9Var.getChildAt(i2);
-            int S = RecyclerView.S(childAt);
-            if (S == 0) {
+        for (int i2 = 0; i2 < gr9Var.getChildCount(); i2++) {
+            View childAt = gr9Var.getChildAt(i2);
+            int T = RecyclerView.T(childAt);
+            if (T == 0) {
                 z = true;
             }
-            if (S >= 0 && childAt.getTop() < i) {
+            if (T >= 0 && childAt.getTop() < i) {
                 i = childAt.getTop();
             }
         }
@@ -655,14 +645,14 @@ public final class q92 extends p22 implements nu7 {
         }
         boolean z2 = this.a0;
         b32 b32Var = this.d;
-        if (!z2 && cq9Var.getTranslationY() == 0.0f && !b32Var.k() && !b32Var.v3) {
+        if (!z2 && gr9Var.getTranslationY() == 0.0f && !b32Var.k() && !b32Var.v3) {
             this.V = i;
         }
-        int translationY = i + ((int) cq9Var.getTranslationY());
-        cq9Var.setTopGlowOffset(Math.max(0, translationY));
+        int translationY = i + ((int) gr9Var.getTranslationY());
+        gr9Var.setTopGlowOffset(Math.max(0, translationY));
         int i3 = translationY - b32Var.T.c;
-        int M = am.M(7.0f);
-        if (i3 < am.M(7.0f) || !z) {
+        int M = bm.M(7.0f);
+        if (i3 < bm.M(7.0f) || !z) {
             i3 = M;
         }
         this.U = i3;
@@ -671,7 +661,7 @@ public final class q92 extends p22 implements nu7 {
 
     @Override
     public int getFirstOffset() {
-        return am.M(56.0f) + getListTopPadding();
+        return bm.M(56.0f) + getListTopPadding();
     }
 
     @Override
@@ -687,51 +677,74 @@ public final class q92 extends p22 implements nu7 {
         return (paddingTop - b32Var.T.c) - a.getCurrentActionBarHeight();
     }
 
-    public lub getTextSelectionHelper() {
+    public yvb getTextSelectionHelper() {
         return this.K.getTextSelectionHelper();
     }
 
-    public final void h0(boolean z) {
+    public final int h0() {
+        gr9 gr9Var = this.K;
+        if (gr9Var.getChildCount() <= 0) {
+            return gr9Var.getPaddingTop();
+        }
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < gr9Var.getChildCount(); i2++) {
+            View childAt = gr9Var.getChildAt(i2);
+            if (RecyclerView.T(childAt) >= 0 && childAt.getTop() < i) {
+                i = childAt.getTop();
+            }
+        }
+        if (i == Integer.MAX_VALUE) {
+            return gr9Var.getPaddingTop();
+        }
+        return i;
+    }
+
+    public final void i0(boolean z) {
         if (this.P) {
             this.P = false;
-            y44 y44Var = this.N;
-            if (y44Var != null) {
-                y44Var.s(false);
+            m54 m54Var = this.N;
+            if (m54Var != null) {
+                m54Var.r(false);
                 if (!z) {
                     this.N.z();
                 }
             }
         }
         this.R = null;
-        y44 y44Var2 = this.N;
-        if (y44Var2 != null) {
-            y44Var2.setTranslationY(0.0f);
+        m54 m54Var2 = this.N;
+        if (m54Var2 != null) {
+            m54Var2.setTranslationY(0.0f);
             this.N.setVisibility(8);
         }
         this.O = false;
         this.Q = 0;
-        hq9 hq9Var = this.L;
-        if (hq9Var != null) {
-            hq9Var.setEmojiOpened(false);
+        lr9 lr9Var = this.L;
+        if (lr9Var != null) {
+            lr9Var.setEmojiOpened(false);
         }
-        r0(false);
+        s0(false);
         requestLayout();
     }
 
-    public final void i0(ValueAnimator valueAnimator) {
+    @Override
+    public final void j(ArrayList arrayList) {
+        gr9 gr9Var = this.K;
+        arrayList.add(gr9Var);
+        arrayList.add(gr9Var.getOverlayView());
+    }
+
+    public final void j0(ValueAnimator valueAnimator) {
         if (this.c0 == valueAnimator) {
             setListTopProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
     }
 
     @Override
-    public final void j(ArrayList arrayList) {
-        cq9 cq9Var = this.K;
-        arrayList.add(cq9Var);
-        arrayList.add(cq9Var.getOverlayView());
+    public final boolean k() {
+        return true;
     }
 
-    public final void j0() {
+    public final void k0() {
         int i;
         int i2;
         float f;
@@ -739,13 +752,13 @@ public final class q92 extends p22 implements nu7 {
         float f2;
         float f3;
         if (this.P) {
-            i = am.M(245.0f);
+            i = bm.M(245.0f);
         } else {
             i = this.Q;
         }
-        y44 y44Var = this.N;
+        m54 m54Var = this.N;
         float f4 = 0.0f;
-        if (y44Var != null) {
+        if (m54Var != null) {
             if (this.O) {
                 float f5 = this.Q - i;
                 if (this.P) {
@@ -757,10 +770,10 @@ public final class q92 extends p22 implements nu7 {
             } else {
                 f2 = 0.0f;
             }
-            y44Var.setTranslationY(f2);
+            m54Var.setTranslationY(f2);
         }
-        hq9 hq9Var = this.L;
-        if (hq9Var != null) {
+        lr9 lr9Var = this.L;
+        if (lr9Var != null) {
             boolean z = this.O;
             if (z) {
                 f = i;
@@ -775,8 +788,8 @@ public final class q92 extends p22 implements nu7 {
             if (!z || this.P) {
                 f -= this.k0;
             }
-            hq9Var.getBottomContainer().animate().cancel();
-            hq9Var.getBottomContainer().setTranslationY(-f);
+            lr9Var.getBottomContainer().animate().cancel();
+            lr9Var.getBottomContainer().setTranslationY(-f);
             boolean z2 = this.O;
             if (z2) {
                 f4 = i;
@@ -784,21 +797,16 @@ public final class q92 extends p22 implements nu7 {
             if (!z2 || this.P) {
                 f4 -= this.k0;
             }
-            hq9Var.setBottomGradientTranslationY(-f4);
+            lr9Var.setBottomGradientTranslationY(-f4);
             if (this.i0 != this.g0) {
-                ViewPropertyAnimator animate = hq9Var.getBottomInnerContainer().animate();
+                ViewPropertyAnimator animate = lr9Var.getBottomInnerContainer().animate();
                 this.i0 = this.g0;
-                animate.translationY(-i3).setDuration(320L).setInterpolator(r63.h).start();
+                animate.translationY(-i3).setDuration(320L).setInterpolator(f73.h).start();
             }
         }
     }
 
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    public final void k0(int i, int i2) {
+    public final void l0(int i, int i2) {
         b32 b32Var = this.d;
         if (b32Var.k1 == null) {
             return;
@@ -806,7 +814,7 @@ public final class q92 extends p22 implements nu7 {
         b32 b32Var2 = new b32(getContext(), b32Var.k1, false, false, true, this.c);
         b32Var2.d3 = new n92(this, b32Var2);
         b32Var2.p1.getClass();
-        ChatAttachAlertPhotoLayout.x0();
+        ChatAttachAlertPhotoLayout.E0();
         b32Var2.X0(1, true);
         b32Var2.a0(i);
         b32Var2.v4 = new h92(this, b32Var2);
@@ -816,21 +824,21 @@ public final class q92 extends p22 implements nu7 {
         if (i2 != 0) {
             b32Var2.I0(i2);
         }
-        b32Var2.v(true, false);
+        b32Var2.u(true, false);
         b32Var2.show();
     }
 
-    public final boolean l0() {
+    public final boolean m0() {
         e eVar = this.d.k1;
-        if (eVar instanceof hw1) {
-            hw1 hw1Var = (hw1) eVar;
-            cq9 cq9Var = this.K;
-            if (!cq9Var.t2()) {
+        if (eVar instanceof gw1) {
+            gw1 gw1Var = (gw1) eVar;
+            gr9 gr9Var = this.K;
+            if (!gr9Var.t2()) {
                 return false;
             }
-            TL_iv.RichMessage l2 = cq9Var.l2();
-            rx6.d0(k5.a(this.J).a).U1(hw1Var.a(), hw1Var.O5(hw1Var.F5), "", null, null, null, null, 0L, false, false, l2);
-            ws1 ws1Var = hw1Var.a0;
+            TL_iv.RichMessage l2 = gr9Var.l2();
+            my6.d0(k5.a(this.J).a).U1(gw1Var.a(), gw1Var.M5(gw1Var.F5), "", null, null, null, null, 0L, false, false, l2);
+            ws1 ws1Var = gw1Var.a0;
             if (ws1Var != null) {
                 ws1Var.setRichDraftPreview(l2);
                 return true;
@@ -840,77 +848,82 @@ public final class q92 extends p22 implements nu7 {
         return false;
     }
 
-    public final pn9 m0() {
-        cq9 cq9Var = this.K;
-        pn9 focusedEditTextOrNull = cq9Var.getFocusedEditTextOrNull();
+    public final vo9 n0() {
+        gr9 gr9Var = this.K;
+        vo9 focusedEditTextOrNull = gr9Var.getFocusedEditTextOrNull();
         if (focusedEditTextOrNull != null) {
             this.R = focusedEditTextOrNull;
             this.S = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
             return focusedEditTextOrNull;
         }
-        pn9 pn9Var = this.R;
-        if (pn9Var != null) {
-            return pn9Var;
+        vo9 vo9Var = this.R;
+        if (vo9Var != null) {
+            return vo9Var;
         }
-        return cq9Var.S2();
+        return gr9Var.S2();
     }
 
-    public final int n0(pn9 pn9Var) {
-        if (pn9Var == this.R && this.K.getFocusedEditTextOrNull() != pn9Var) {
-            return Math.min(this.S, pn9Var.length());
+    public final int o0(vo9 vo9Var) {
+        if (vo9Var == this.R && this.K.getFocusedEditTextOrNull() != vo9Var) {
+            return Math.min(this.S, vo9Var.length());
         }
-        return Math.max(0, pn9Var.getSelectionEnd());
+        return Math.max(0, vo9Var.getSelectionEnd());
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ru7.f(this.J).b(this, ru7.k5);
-        v0();
+        ov7.f(this.J).b(this, ov7.k5);
+        w0();
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ru7.f(this.J).n(this, ru7.k5);
+        ov7.f(this.J).n(this, ov7.k5);
     }
 
-    public final void p0() {
+    public final void q0() {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.addUpdateListener(new h02(this, (byte) 6));
-        ofFloat.addListener(new l91(this, (byte) 21));
+        ofFloat.addListener(new o91(this, (byte) 21));
         ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(r63.h);
+        ofFloat.setInterpolator(f73.h);
         this.c0 = ofFloat;
         ofFloat.start();
     }
 
-    public final void q0() {
+    @Override
+    public final int r() {
+        return 0;
+    }
+
+    public final void r0() {
         boolean z = this.O;
         b32 b32Var = this.d;
-        cq9 cq9Var = this.K;
+        gr9 gr9Var = this.K;
         if (z) {
-            pn9 S2 = cq9Var.S2();
+            vo9 S2 = gr9Var.S2();
             if (S2 != null) {
                 S2.P();
-                b32Var.w(S2);
+                b32Var.v(S2);
             }
-            h0(true);
+            i0(true);
             return;
         }
         if (this.N == null) {
-            y44 y44Var = new y44(b32Var.k1, true, false, false, getContext(), true, null, b32Var.y2, true, this.c, false, false);
-            this.N = y44Var;
-            y44Var.setVisibility(8);
-            y44 y44Var2 = this.N;
-            y44Var2.x2 = false;
-            y44Var2.setBottomInset(b32Var.T.e);
+            m54 m54Var = new m54(b32Var.k1, true, false, false, getContext(), true, null, b32Var.y2, true, this.c, false, false);
+            this.N = m54Var;
+            m54Var.setVisibility(8);
+            m54 m54Var2 = this.N;
+            m54Var2.x2 = false;
+            m54Var2.setBottomInset(b32Var.T.e);
             View view = this.N.w;
             if (view != null) {
                 view.setVisibility(8);
             }
             this.N.setDelegate(new p92(this));
-            addView(this.N, b1f.e(-1, getEmojiPanelHeight(), 87));
+            addView(this.N, x2f.e(-1, getEmojiPanelHeight(), 87));
         }
         int emojiPanelHeight = getEmojiPanelHeight();
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.N.getLayoutParams();
@@ -920,24 +933,50 @@ public final class q92 extends p22 implements nu7 {
         this.N.setVisibility(0);
         this.O = true;
         this.Q = emojiPanelHeight;
-        pn9 S22 = cq9Var.S2();
+        vo9 S22 = gr9Var.S2();
         if (S22 != null) {
             b32Var.j(S22);
         }
-        hq9 hq9Var = this.L;
-        if (hq9Var != null) {
-            hq9Var.setEmojiOpened(true);
+        lr9 lr9Var = this.L;
+        if (lr9Var != null) {
+            lr9Var.setEmojiOpened(true);
         }
-        r0(false);
+        s0(false);
         requestLayout();
     }
 
     @Override
-    public final int r() {
-        return 0;
+    public final void requestLayout() {
+        if (this.j0) {
+            return;
+        }
+        super.requestLayout();
     }
 
-    public final void r0(boolean z) {
+    @Override
+    public final boolean s() {
+        boolean z = this.P;
+        if (z) {
+            if (z) {
+                this.P = false;
+                m54 m54Var = this.N;
+                if (m54Var != null) {
+                    m54Var.r(false);
+                    this.N.z();
+                }
+                k0();
+                return false;
+            }
+        } else if (this.O) {
+            i0(false);
+            return false;
+        } else if (!this.K.I2() && !g0()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void s0(boolean z) {
         boolean z2;
         int i;
         int i2 = 0;
@@ -964,7 +1003,7 @@ public final class q92 extends p22 implements nu7 {
                     }
                     ViewPropertyAnimator alpha = animate.alpha(f);
                     if (z2) {
-                        f2 = am.M(48.0f);
+                        f2 = bm.M(48.0f);
                     }
                     alpha.translationY(f2).setDuration(180L).withEndAction(new l12(b32Var, z2, (byte) 2)).start();
                 } else {
@@ -973,7 +1012,7 @@ public final class q92 extends p22 implements nu7 {
                     }
                     v12Var.setAlpha(f);
                     if (z2) {
-                        f2 = am.M(48.0f);
+                        f2 = bm.M(48.0f);
                     }
                     v12Var.setTranslationY(f2);
                     if (z2) {
@@ -986,64 +1025,13 @@ public final class q92 extends p22 implements nu7 {
             }
         }
         if (!z2 && !b32Var.S0 && b32Var.b2) {
-            i2 = am.M(62.0f);
+            i2 = bm.M(62.0f);
         }
         this.g0 = i2;
-        j0();
+        k0();
         if (this.f0 == z2) {
             this.f0 = !z2;
             requestLayout();
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.j0) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final boolean s() {
-        boolean z = this.P;
-        if (z) {
-            if (z) {
-                this.P = false;
-                y44 y44Var = this.N;
-                if (y44Var != null) {
-                    y44Var.s(false);
-                    this.N.z();
-                }
-                j0();
-                return false;
-            }
-        } else if (this.O) {
-            h0(false);
-            return false;
-        } else if (!this.K.I2() && !f0()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void s0() {
-        boolean z;
-        int i = 0;
-        if (!this.K.n3() && !this.O) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            b32 b32Var = this.d;
-            if (!b32Var.S0 && b32Var.b2) {
-                i = am.M(62.0f);
-            }
-        }
-        if (this.g0 != i) {
-            this.g0 = i;
-            j0();
         }
     }
 
@@ -1055,24 +1043,44 @@ public final class q92 extends p22 implements nu7 {
     }
 
     public final void t0() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q92.t0():void");
+        boolean z;
+        int i = 0;
+        if (!this.K.n3() && !this.O) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            b32 b32Var = this.d;
+            if (!b32Var.S0 && b32Var.b2) {
+                i = bm.M(62.0f);
+            }
+        }
+        if (this.g0 != i) {
+            this.g0 = i;
+            k0();
+        }
     }
 
     public final void u0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q92.u0():void");
+    }
+
+    public final void v0() {
         boolean z;
         float f;
-        hq9 hq9Var = this.L;
-        if (hq9Var != null) {
-            cq9 cq9Var = this.K;
-            boolean t2 = cq9Var.t2();
-            oo9 oo9Var = cq9Var.S3;
-            if (oo9Var != null && !oo9Var.c.isEmpty()) {
+        lr9 lr9Var = this.L;
+        if (lr9Var != null) {
+            gr9 gr9Var = this.K;
+            boolean t2 = gr9Var.t2();
+            tp9 tp9Var = gr9Var.S3;
+            if (tp9Var != null && !tp9Var.c.isEmpty()) {
                 z = true;
             } else {
                 z = false;
             }
-            ImageView imageView = hq9Var.r;
-            ImageView imageView2 = hq9Var.n;
+            ImageView imageView = lr9Var.r;
+            ImageView imageView2 = lr9Var.n;
             imageView2.setEnabled(t2);
             float f2 = 0.35f;
             if (t2) {
@@ -1089,82 +1097,74 @@ public final class q92 extends p22 implements nu7 {
         }
     }
 
-    public final void v0() {
+    public final void w0() {
         boolean z;
-        hq9 hq9Var = this.L;
-        if (hq9Var != null) {
+        lr9 lr9Var = this.L;
+        if (lr9Var != null) {
             int i = this.J;
             boolean z2 = false;
-            if (!li7.s1(i).E4() && !djc.h(i).p()) {
+            if (!ij7.s1(i).E4() && !wkc.h(i).p()) {
                 z = true;
             } else {
                 z = false;
             }
-            i02 sendButton = hq9Var.getSendButton();
+            i02 sendButton = lr9Var.getSendButton();
             if (z) {
-                cq9 cq9Var = this.K;
-                if (hr9.d(cq9Var.u3, cq9Var.v3)) {
+                gr9 gr9Var = this.K;
+                if (ls9.d(gr9Var.u3, gr9Var.v3)) {
                     z2 = true;
                 }
             }
             sendButton.setLocked(z2);
-            hq9Var.setPremiumLocked(z);
+            lr9Var.setPremiumLocked(z);
         }
     }
 
     @Override
-    public final void w() {
-        dc7 dc7Var = this.l0;
-        if (dc7Var != null) {
-            dc7Var.g();
+    public final void x() {
+        yc7 yc7Var = this.l0;
+        if (yc7Var != null) {
+            yc7Var.g();
             this.l0 = null;
         }
-        x5c x5cVar = this.M;
-        if (x5cVar != null) {
-            x5cVar.a();
+        q7c q7cVar = this.M;
+        if (q7cVar != null) {
+            q7cVar.a();
         }
-        cq9 cq9Var = this.K;
-        if (cq9Var != null) {
-            cq9Var.y2();
+        gr9 gr9Var = this.K;
+        if (gr9Var != null) {
+            gr9Var.y2();
         }
-        y44 y44Var = this.N;
-        if (y44Var != null) {
-            y44Var.A();
+        m54 m54Var = this.N;
+        if (m54Var != null) {
+            m54Var.A();
         }
     }
 
-    public final void w0() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q92.w0():void");
+    public final void x0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q92.x0():void");
     }
 
     @Override
-    public final boolean x() {
-        cq9 cq9Var = this.K;
-        if (cq9Var != null) {
-            cq9Var.y2();
+    public final boolean y() {
+        gr9 gr9Var = this.K;
+        if (gr9Var != null) {
+            gr9Var.y2();
             return false;
         }
         return false;
     }
 
-    public final void x0() {
-        hq9 hq9Var = this.L;
-        if (hq9Var == null) {
+    public final void y0() {
+        lr9 lr9Var = this.L;
+        if (lr9Var == null) {
             return;
         }
         b32 b32Var = this.d;
         int i = b32Var.T.c;
         b32Var.getClass();
-        int currentActionBarHeight = (((a.getCurrentActionBarHeight() - am.M(44.0f)) / 2) + i) - am.M(8.0f);
-        hq9Var.setTopButtonsOffset(currentActionBarHeight);
-        hq9Var.setTopButtonsTranslationY(Math.max(0, (g0() + ((int) this.K.getTranslationY())) - currentActionBarHeight));
-    }
-
-    @Override
-    public final boolean z() {
-        if (!f0()) {
-            return false;
-        }
-        return true;
+        int currentActionBarHeight = (((a.getCurrentActionBarHeight() - bm.M(44.0f)) / 2) + i) - bm.M(8.0f);
+        lr9Var.setTopButtonsOffset(currentActionBarHeight);
+        lr9Var.setTopButtonsTranslationY(Math.max(0, (h0() + ((int) this.K.getTranslationY())) - currentActionBarHeight));
     }
 }

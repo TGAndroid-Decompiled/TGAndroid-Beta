@@ -1,87 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.RandomAccess;
-import java.util.Set;
-import java.util.SortedMap;
-public final class so7 extends r3 implements Serializable {
-    public final transient Map e;
-    public transient int f;
-    public transient ro7 h;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class so7 implements View.OnClickListener {
+    public final byte a;
+    public final yo7 b;
 
-    public so7(Map map) {
-        g5f.f(map.isEmpty());
-        this.e = map;
+    public so7(yo7 yo7Var, byte b) {
+        this.a = b;
+        this.b = yo7Var;
     }
 
     @Override
-    public final void b() {
-        Map map = this.e;
-        for (Collection collection : map.values()) {
-            collection.clear();
+    public final void onClick(View view) {
+        byte b = this.a;
+        yo7 yo7Var = this.b;
+        switch (b) {
+            case 0:
+                xo7 xo7Var = yo7Var.h2;
+                HashSet hashSet = yo7Var.U1;
+                if (hashSet.size() != 0 && xo7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : yo7Var.Z1.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
+                    }
+                    xo7Var.a(arrayList);
+                    yo7Var.dismiss();
+                    return;
+                }
+                return;
+            default:
+                yo7Var.U1.clear();
+                yo7Var.P1.d.b(true);
+                yo7Var.W0(true, false);
+                return;
         }
-        map.clear();
-        this.f = 0;
-    }
-
-    @Override
-    public final Map d() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new g3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new j3(this, (SortedMap) map);
-        }
-        return new e3(this, map, (byte) 0);
-    }
-
-    @Override
-    public final Set f() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new h3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new k3(this, (SortedMap) map);
-        }
-        return new f3(this, map);
-    }
-
-    @Override
-    public final Collection g() {
-        return super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new b3(this, (byte) 1);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        Collection collection = (Collection) this.e.get(obj);
-        if (collection == null) {
-            collection = m();
-        }
-        List list = (List) collection;
-        if (list instanceof RandomAccess) {
-            return new m3(this, obj, list, (m3) null);
-        }
-        return new m3(this, obj, list, (m3) null);
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    public final Collection m() {
-        return (List) this.h.get();
     }
 }

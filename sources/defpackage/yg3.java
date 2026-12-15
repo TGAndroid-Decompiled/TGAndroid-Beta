@@ -1,12 +1,35 @@
 package defpackage;
-public interface yg3 {
-    void a(zsb zsbVar, zsb zsbVar2, int i);
 
-    char b();
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class yg3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
 
-    int c();
+    public yg3(xg3 xg3Var) {
+        this.n = xg3Var.a(new ui9(this));
+    }
 
-    int d(xg3 xg3Var, xg3 xg3Var2);
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
+    }
 
-    char e();
+    @Override
+    public final void d() {
+        boolean z;
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        if ((obj instanceof u3) && ((u3) obj).a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        scheduledFuture.cancel(z);
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
+    }
 }

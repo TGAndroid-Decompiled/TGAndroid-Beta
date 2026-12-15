@@ -1,10 +1,24 @@
 package defpackage;
+public final class w94 {
+    public final w57 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-import java.io.ByteArrayOutputStream;
-public final class w94 extends ByteArrayOutputStream {
-    public final byte[] a() {
-        byte[] bArr = ((ByteArrayOutputStream) this).buf;
-        bArr.getClass();
-        return bArr;
+    public w94(w57 w57Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = w57Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

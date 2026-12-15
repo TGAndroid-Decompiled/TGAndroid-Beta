@@ -1,27 +1,31 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.widget.Filter;
-public final class d73 extends Filter {
-    public c73 a;
-
-    @Override
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
+import android.hardware.biometrics.BiometricPrompt;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public abstract class d73 {
+    public static BiometricPrompt.CryptoObject a(Signature signature) {
+        return new BiometricPrompt.CryptoObject(signature);
     }
 
-    @Override
-    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d73.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
+        return new BiometricPrompt.CryptoObject(cipher);
     }
 
-    @Override
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        c73 c73Var = this.a;
-        Cursor cursor = c73Var.c;
-        Object obj = filterResults.values;
-        if (obj != null && obj != cursor) {
-            c73Var.b((Cursor) obj);
-        }
+    public static BiometricPrompt.CryptoObject c(Mac mac) {
+        return new BiometricPrompt.CryptoObject(mac);
+    }
+
+    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getCipher();
+    }
+
+    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getMac();
+    }
+
+    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getSignature();
     }
 }

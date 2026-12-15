@@ -1,33 +1,33 @@
 package defpackage;
-public final class ghf extends isf {
-    private static final ghf zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(ghf.class, isfVar);
+import android.content.Context;
+import android.content.SharedPreferences;
+public abstract class ghf {
+    public static def a;
+    public static SharedPreferences b;
+
+    public static SharedPreferences a(Context context) {
+        SharedPreferences sharedPreferences;
+        synchronized (SharedPreferences.class) {
+            sharedPreferences = b;
+            if (sharedPreferences == null) {
+                sharedPreferences = (SharedPreferences) tgf.a(new fn7(context, (byte) 4));
+                b = sharedPreferences;
+            }
+        }
+        return sharedPreferences;
     }
 
-    @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hsf(zzb);
-                }
-                return new isf();
+    public static synchronized lgf b(qff qffVar) {
+        lgf lgfVar;
+        synchronized (ghf.class) {
+            def defVar = a;
+            if (defVar == null) {
+                defVar = new def((byte) 1);
+                a = defVar;
             }
-            return new fuf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", psf.r});
+            lgfVar = (lgf) defVar.c(qffVar);
         }
-        return (byte) 1;
+        return lgfVar;
     }
 }

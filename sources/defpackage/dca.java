@@ -1,26 +1,26 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class dca extends y6a {
-    public final AtomicReferenceArray g;
+import android.content.Context;
+import android.view.View;
+public final class dca extends ag9 implements egb {
+    public final uca g3;
+    public final uca h3;
 
-    public dca(long j, dca dcaVar, int i) {
-        super(j, dcaVar, i);
-        this.g = new AtomicReferenceArray(cca.f);
+    public dca(uca ucaVar, Context context, s83 s83Var) {
+        super(context, s83Var);
+        this.h3 = ucaVar;
+        this.g3 = ucaVar;
     }
 
     @Override
-    public final int g() {
-        return cca.f;
+    public final void b(int[] iArr) {
+        iArr[0] = bm.M(this.g3.e);
+        iArr[1] = getMeasuredHeight();
     }
 
     @Override
-    public final void h(int i, qz2 qz2Var) {
-        this.g.set(i, cca.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    public final void onMeasure(int i, int i2) {
+        this.h3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

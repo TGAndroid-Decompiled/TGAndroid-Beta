@@ -11,22 +11,22 @@ public final class i22 implements f42 {
 
     @Override
     public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
-        ((hw1) this.a.k1).Cb(arrayList, str, z, i, j, z2);
+        ((gw1) this.a.k1).yb(arrayList, str, z, i, j, z2);
     }
 
     @Override
     public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
-        hw1 hw1Var = (hw1) this.a.k1;
-        if (hw1Var.s5()) {
-            gfa g = gfa.g(tL_userContact_old2, hw1Var.l6, hw1Var.F5, hw1Var.m4, null, null, z, i, 0);
-            g.K = hw1Var.Y6();
-            g.O = 0L;
+        gw1 gw1Var = (gw1) this.a.k1;
+        if (gw1Var.q5()) {
+            lga g = lga.g(tL_userContact_old2, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, null, z, i, 0);
+            g.K = gw1Var.W6();
+            g.Q = 0L;
             g.L = false;
-            g.Q = j;
-            g.R = hw1Var.k7();
-            g.T = hw1Var.y5;
-            hw1Var.getSendMessagesHelper().q0(g);
-            hw1Var.F4();
+            g.S = j;
+            g.T = gw1Var.i7();
+            g.V = gw1Var.y5;
+            gw1Var.getSendMessagesHelper().q0(g);
+            gw1Var.D4();
         }
     }
 }

@@ -1,24 +1,23 @@
 package defpackage;
-
-import java.net.Socket;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
-public final class bwa {
-    public final SocketFactory a;
-    public final ta b;
-    public final short c;
-    public int d = 1;
-    public short e = 250;
-    public boolean f;
-    public Socket g;
-
-    public bwa(SocketFactory socketFactory, ta taVar, int i, x5f x5fVar, SSLSocketFactory sSLSocketFactory) {
-        this.a = socketFactory;
-        this.b = taVar;
-        this.c = i;
+public final class bwa implements u7a {
+    @Override
+    public final boolean d() {
+        return true;
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bwa.a():void");
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final t7a f(long j) {
+        w7a w7aVar = new w7a(j, 0L);
+        return new t7a(w7aVar, w7aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

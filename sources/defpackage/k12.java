@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.KeyEvent;
-public final class k12 implements ukc {
+public final class k12 implements nmc {
     public final byte a;
     public final KeyEvent.Callback b;
 
@@ -38,17 +38,17 @@ public final class k12 implements ukc {
                 b32Var2.H0();
                 return;
             default:
-                ed1 ed1Var = (ed1) callback;
+                hd1 hd1Var = (hd1) callback;
                 Integer num5 = (Integer) obj2;
                 Integer num6 = (Integer) obj3;
                 Boolean bool3 = (Boolean) obj4;
-                uc1 uc1Var = ed1Var.f;
-                uc1Var.setText((CharSequence) obj);
-                uc1Var.l();
-                uc1Var.m(true);
-                sc1 sc1Var = ed1Var.d0;
-                am.r(sc1Var);
-                sc1Var.run();
+                xc1 xc1Var = hd1Var.f;
+                xc1Var.setText((CharSequence) obj);
+                xc1Var.l();
+                xc1Var.m(true);
+                vc1 vc1Var = hd1Var.d0;
+                bm.r(vc1Var);
+                vc1Var.run();
                 return;
         }
     }

@@ -1,10 +1,16 @@
 package defpackage;
+public final class u45 {
+    public static final u45 c = new u45(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-import android.graphics.Canvas;
-public final class u45 implements q45 {
-    public static final u45 a = new Object();
-
-    @Override
-    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
+    public u45(boolean z, float f) {
+        if (!Float.isNaN(f) && f >= 0.0f) {
+            this.a = f;
+            this.b = z;
+            return;
+        }
+        ei6.j("distance must be >= 0");
+        throw null;
     }
 }

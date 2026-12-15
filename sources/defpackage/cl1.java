@@ -1,97 +1,56 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class cl1 implements al1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final m46 d;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class cl1 extends c8a {
+    public final i21 g;
+    public final AtomicReferenceArray h;
 
-    public cl1(long j, long j2, boolean z, m46 m46Var) {
-        boolean z2;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        g5f.f(z2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = m46Var;
+    public cl1(long j, cl1 cl1Var, i21 i21Var, int i) {
+        super(j, cl1Var, i);
+        this.g = i21Var;
+        this.h = new AtomicReferenceArray(k21.b << 1);
     }
 
     @Override
-    public final sr4 a() {
-        return null;
+    public final int g() {
+        return k21.b;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public final void h(int r5, defpackage.d03 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cl1.h(int, d03):void");
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && cl1.class == obj.getClass()) {
-                cl1 cl1Var = (cl1) obj;
-                if (this.a == cl1Var.a && this.b == cl1Var.b && this.c == cl1Var.c && Objects.equals(this.d, cl1Var.d)) {
-                    return true;
-                }
-                return false;
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
             }
-            return false;
-        }
-        return true;
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int b = (((z1f.b(this.b) + ((z1f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        m46 m46Var = this.d;
-        if (m46Var != null) {
-            i = m46Var.hashCode();
-        } else {
-            i = 0;
-        }
-        return b + i;
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
     }
 
-    public final String toString() {
-        Object valueOf;
-        String n;
-        String str;
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        if (j == -9223372036854775807L) {
-            valueOf = "UNSET";
-        } else {
-            valueOf = Long.valueOf(j);
+    public final void m(int i, boolean z) {
+        if (z) {
+            i21 i21Var = this.g;
+            i21Var.getClass();
+            i21Var.F((this.d * k21.b) + i);
         }
-        sb.append(valueOf);
-        long j2 = this.b;
-        String str2 = "";
-        if (j2 == -9223372036854775807L) {
-            n = "";
-        } else {
-            n = xz6.n(j2, ", endTimeMs=");
-        }
-        sb.append(n);
-        if (!this.c) {
-            str = "";
-        } else {
-            str = ", hidden";
-        }
-        sb.append(str);
-        m46 m46Var = this.d;
-        if (m46Var != null) {
-            str2 = ", title=" + m46Var;
-        }
-        sb.append(str2);
-        return sb.toString();
+        i();
     }
 
-    @Override
-    public final void b(sy6 sy6Var) {
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, vk9 vk9Var) {
+        this.h.set((i << 1) + 1, vk9Var);
     }
 }

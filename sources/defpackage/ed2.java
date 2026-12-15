@@ -1,37 +1,23 @@
 package defpackage;
 
+import android.text.style.ClickableSpan;
 import android.view.View;
-import java.util.Iterator;
-public final class ed2 implements xm {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.TLRPC;
+public final class ed2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final fd2 b;
 
-    public ed2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ed2(fd2 fd2Var, TLRPC.User user) {
+        this.b = fd2Var;
+        this.a = user;
     }
 
     @Override
-    public final void invalidate() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((td2) obj).t2();
-                return;
-            case 1:
-                Iterator it = ((me5) obj).i.iterator();
-                while (it.hasNext()) {
-                    ((View) it.next()).invalidate();
-                }
-                return;
-            default:
-                n8a n8aVar = (n8a) obj;
-                if (!do5.b && n8aVar.getParent() != null) {
-                    ((View) n8aVar.getParent()).invalidate();
-                    return;
-                }
-                return;
+    public final void onClick(View view) {
+        yd2 yd2Var = this.b.a;
+        sd2 sd2Var = yd2Var.kb;
+        if (sd2Var != null) {
+            sd2Var.d0(yd2Var, this.a, 0.0f, 0.0f);
         }
     }
 }

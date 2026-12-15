@@ -1,27 +1,19 @@
 package defpackage;
-public final class bia {
-    public final String a;
 
-    public bia(String str) {
-        str.getClass();
-        this.a = str;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class bia implements View.OnLongClickListener {
+    public final TLRPC.TL_authorization a;
+    public final hia b;
+
+    public bia(hia hiaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = hiaVar;
+        this.a = tL_authorization;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof bia) && fx5.a(this.a, ((bia) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    @Override
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
     }
 }

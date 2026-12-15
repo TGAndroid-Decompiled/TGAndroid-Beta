@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class fp0 implements xkc {
+public final class fp0 implements qmc {
     public final jp0 a;
     public final TL_stories.TL_prepaidStarsGiveaway b;
     public final long c;
@@ -26,13 +26,13 @@ public final class fp0 implements xkc {
         if (this.b != null) {
             e S = LaunchActivity.S();
             if (S != null) {
-                hw1 ha = hw1.ha(this.c);
-                ha.whenFullyVisible(new gp0(ha, this.d, (byte) 0));
-                S.presentFragment(ha);
+                gw1 da = gw1.da(this.c);
+                da.whenFullyVisible(new gp0(da, this.d, (byte) 0));
+                S.presentFragment(da);
                 return;
             }
             return;
         }
-        am.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
+        bm.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
     }
 }

@@ -1,33 +1,15 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.Map;
-public final class om2 {
-    public final HashMap a;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+public final class om2 implements AutoCloseable {
+    public final PrismaHighlighter a;
 
-    public om2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
-                return;
-            default:
-                this.a = new HashMap();
-                return;
-        }
+    public om2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
     }
 
-    public final void a(Runnable runnable) {
-        Runnable runnable2 = (Runnable) this.a.remove(runnable);
-        if (runnable2 != null) {
-            am.r(runnable2);
-        }
-    }
-
-    public final void b() {
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            am.r((Runnable) entry.getValue());
-        }
-        hashMap.clear();
+    @Override
+    public final void close() {
+        this.a.close();
     }
 }

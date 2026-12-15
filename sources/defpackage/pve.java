@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class pve {
-    public static final java.lang.Object a(defpackage.rzb r4, defpackage.ea3 r5, java.lang.Throwable r6, defpackage.dz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pve.a(rzb, ea3, java.lang.Throwable, dz2):java.lang.Object");
+public final class pve implements cz7 {
+    public static final pve a = new Object();
+
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

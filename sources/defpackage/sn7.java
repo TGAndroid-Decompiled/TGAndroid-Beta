@@ -1,14 +1,27 @@
 package defpackage;
+public final class sn7 implements Runnable {
+    public final byte a;
+    public final un7 b;
 
-import android.graphics.drawable.Drawable;
-public final class sn7 extends Drawable.ConstantState {
-    @Override
-    public final int getChangingConfigurations() {
-        return 0;
+    public sn7(un7 un7Var, byte b) {
+        this.a = b;
+        this.b = un7Var;
     }
 
     @Override
-    public final Drawable newDrawable() {
-        return new tn7();
+    public final void run() {
+        byte b = this.a;
+        un7 un7Var = this.b;
+        switch (b) {
+            case 0:
+                un7Var.A();
+                return;
+            case 1:
+                un7Var.a();
+                return;
+            default:
+                un7Var.p(true);
+                return;
+        }
     }
 }

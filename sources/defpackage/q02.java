@@ -8,7 +8,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.view.View;
 import java.util.HashSet;
-public final class q02 extends View implements bwb {
+public final class q02 extends View implements oxb {
     public LinearGradient E;
     public int F;
     public int G;
@@ -19,13 +19,13 @@ public final class q02 extends View implements bwb {
     public an0 b;
     public int c;
     public int d;
-    public s45 e;
+    public g55 e;
     public int f;
     public int h;
     public final Paint n;
     public LinearGradient r;
     public LinearGradient s;
-    public ewb w;
+    public rxb w;
     public final Paint x;
     public LinearGradient y;
 
@@ -49,8 +49,8 @@ public final class q02 extends View implements bwb {
 
     public final LinearGradient b(boolean z) {
         int i = this.h;
-        int o = vo2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = vo2.o(this.h, 0);
+        int o = hp2.o(i, (Color.alpha(i) << 1) / 3);
+        int o2 = hp2.o(this.h, 0);
         if (z) {
             return new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP);
         }
@@ -62,12 +62,12 @@ public final class q02 extends View implements bwb {
         c.q(xm0Var);
         an0 an0Var = new an0(c);
         this.a = an0Var;
-        an0Var.b(-am.M(30.0f), true);
+        an0Var.b(-bm.M(30.0f), true);
         rm0 c2 = tm0Var.c(this, null, false);
         c2.q(xm0Var);
         an0 an0Var2 = new an0(c2);
         this.b = an0Var2;
-        an0Var2.b(am.M(30.0f), true);
+        an0Var2.b(bm.M(30.0f), true);
     }
 
     @Override
@@ -75,17 +75,17 @@ public final class q02 extends View implements bwb {
         Canvas canvas2;
         Paint paint;
         super.onDraw(canvas);
-        if (jwb.i1(this.w)) {
-            int x0 = jwb.x0(null, jwb.Ca, false);
-            int x02 = jwb.x0(null, jwb.Da, false);
+        if (vxb.g1(this.w)) {
+            int v0 = vxb.v0(null, vxb.wa, false);
+            int v02 = vxb.v0(null, vxb.xa, false);
             int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.G != x0 || this.F != x02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
-                this.G = x0;
-                this.F = x02;
+            if (this.y == null || this.G != v0 || this.F != v02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
+                this.G = v0;
+                this.F = v02;
                 this.H = this.c;
                 this.I = this.d;
                 this.J = measuredHeight;
-                int[] iArr = {x0, x02, vo2.o(x02, 0)};
+                int[] iArr = {v0, v02, hp2.o(v02, 0)};
                 Shader.TileMode tileMode = Shader.TileMode.CLAMP;
                 this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
                 this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
@@ -191,8 +191,8 @@ public final class q02 extends View implements bwb {
         }
     }
 
-    public void setResourcesProvider(ewb ewbVar) {
-        this.w = ewbVar;
+    public void setResourcesProvider(rxb rxbVar) {
+        this.w = rxbVar;
     }
 
     public void setup(tm0 tm0Var) {
@@ -202,20 +202,20 @@ public final class q02 extends View implements bwb {
     public void setupColorKey(int i) {
         this.f = i;
         if (this.e == null) {
-            s45 s45Var = new s45();
-            this.e = s45Var;
-            s45Var.a(jwb.x0(null, i, false));
-            s45 s45Var2 = this.e;
-            setup(new tm0(s45Var2, s45Var2, s45Var2));
+            g55 g55Var = new g55();
+            this.e = g55Var;
+            g55Var.a(vxb.v0(null, i, false));
+            g55 g55Var2 = this.e;
+            setup(new tm0(g55Var2, g55Var2, g55Var2));
         }
     }
 
     @Override
     public final void updateColors() {
         int i;
-        s45 s45Var = this.e;
-        if (s45Var != null && (i = this.f) != -1) {
-            s45Var.a(jwb.x0(null, i, false));
+        g55 g55Var = this.e;
+        if (g55Var != null && (i = this.f) != -1) {
+            g55Var.a(vxb.v0(null, i, false));
             invalidate();
         }
     }

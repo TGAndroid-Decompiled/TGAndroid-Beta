@@ -1,37 +1,71 @@
 package defpackage;
 
-import android.text.style.URLSpan;
 import android.view.View;
-public final class pp1 implements ykc {
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class pp1 implements View.OnClickListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final gw1 b;
+    public final int c;
+    public final ArrayList d;
+    public final String e;
+    public final String f;
+    public final Serializable h;
+    public final TLRPC.InputPeer n;
+    public final int[] r;
+    public final boolean s;
+    public final op1 w;
+    public final Object x;
 
-    public pp1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public pp1(gw1 gw1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, op1 op1Var) {
+        this.a = (byte) 2;
+        this.b = gw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = op1Var;
     }
 
     @Override
-    public final Object a(Object obj) {
+    public final void onClick(View view) {
         byte b = this.a;
-        td2 td2Var = null;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        Object obj = this.x;
+        Serializable serializable = this.h;
         switch (b) {
             case 0:
-                hw1 hw1Var = (hw1) obj3;
-                View view = (View) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                ca7 ca7Var = hw1Var.v5;
-                if (view instanceof td2) {
-                    td2Var = (td2) view;
-                }
-                hw1Var.n6(uRLSpan, false, ca7Var, td2Var);
-                return Boolean.TRUE;
+                this.b.r8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                return;
+            case 1:
+                this.b.s8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                return;
             default:
-                return to8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                boolean z = this.s;
+                op1 op1Var = this.w;
+                this.b.t8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, op1Var);
+                return;
         }
+    }
+
+    public pp1(gw1 gw1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, op1 op1Var, byte b) {
+        this.a = b;
+        this.b = gw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = op1Var;
     }
 }

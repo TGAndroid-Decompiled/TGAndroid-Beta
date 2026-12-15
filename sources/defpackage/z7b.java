@@ -1,42 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-public final class z7b extends h8b {
-    public final boolean n0;
-    public final int o0;
-    public final k8b p0;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class z7b implements View.OnClickListener {
+    public final byte a;
+    public final t8b b;
 
-    public z7b(k8b k8bVar, Context context, ewb ewbVar, boolean z, int i) {
-        super(context, ewbVar);
-        this.p0 = k8bVar;
-        this.n0 = z;
-        this.o0 = i;
+    public z7b(t8b t8bVar, byte b) {
+        this.a = b;
+        this.b = t8bVar;
     }
 
     @Override
-    public final void e(int i) {
-        long j = i;
-        k8b k8bVar = this.p0;
-        k8bVar.D0(j);
-        l61 l61Var = k8bVar.s1;
-        if (l61Var != null) {
-            l61Var.i(t7b.a1(false, jh6.a0(null, null, 2131744623, jh6.E(j, ',')), k8bVar.I1), true, true);
-        }
-        if (this.n0) {
-            hf6 hf6Var = k8bVar.w1;
-            hf6Var.g = j;
-            k8bVar.x1.set(hf6Var);
-            int i2 = this.o0;
-            f(ql5.b(i2, i, 3), ql5.b(i2, i, 4), true);
-        }
-    }
-
-    @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.n0) {
-            int i2 = this.o0;
-            f(ql5.b(i2, i, 3), ql5.b(i2, i, 4), true);
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
+        byte b = this.a;
+        t8b t8bVar = this.b;
+        switch (b) {
+            case 0:
+                if (t8bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    Q.showAsSheet(new g9b(), obj);
+                    return;
+                }
+                return;
+            default:
+                if (t8bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
+                    ?? obj2 = new Object();
+                    obj2.a = true;
+                    Q2.showAsSheet(new g9b(), obj2);
+                    return;
+                }
+                return;
         }
     }
 }

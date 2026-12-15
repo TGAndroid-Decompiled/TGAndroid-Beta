@@ -1,52 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ClipData;
-import android.os.Build;
-import android.text.Selection;
-import android.text.Spannable;
-import android.view.DragEvent;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.util.AttributeSet;
 import android.view.View;
-import android.widget.TextView;
-public abstract class pq {
-    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        by2 by2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
-        textView.beginBatchEdit();
-        try {
-            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
-            ClipData clipData = dragEvent.getClipData();
-            if (Build.VERSION.SDK_INT >= 31) {
-                by2Var = new ay2(clipData, 3);
-            } else {
-                cy2 cy2Var = new cy2();
-                cy2Var.b = clipData;
-                cy2Var.c = (byte) 3;
-                by2Var = cy2Var;
-            }
-            qpc.j(textView, by2Var.build());
-            textView.endBatchEdit();
-            return true;
-        } catch (Throwable th) {
-            textView.endBatchEdit();
-            throw th;
-        }
+import android.widget.RatingBar;
+public final class pq extends RatingBar {
+    public final vj2 a;
+
+    public pq(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968908);
+        c1c.a(getContext(), this);
+        vj2 vj2Var = new vj2(this, (byte) 1);
+        this.a = vj2Var;
+        vj2Var.z(attributeSet, 2130968908);
     }
 
-    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        by2 by2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        ClipData clipData = dragEvent.getClipData();
-        if (Build.VERSION.SDK_INT >= 31) {
-            by2Var = new ay2(clipData, 3);
-        } else {
-            cy2 cy2Var = new cy2();
-            cy2Var.b = clipData;
-            cy2Var.c = (byte) 3;
-            by2Var = cy2Var;
+    @Override
+    public final synchronized void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Bitmap bitmap = (Bitmap) this.a.c;
+        if (bitmap != null) {
+            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
         }
-        qpc.j(view, by2Var.build());
-        return true;
     }
 }

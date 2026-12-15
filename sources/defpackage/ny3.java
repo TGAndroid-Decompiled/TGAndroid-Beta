@@ -1,143 +1,107 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class ny3 extends ot3 {
-    public int N;
-    public int O;
-    public ArrayList P;
-    public final ArrayList Q = new ArrayList();
-    public final boolean R = ae6.e(8200);
-    public final py3 S;
+public final class ny3 extends ky3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public jy3 c;
+    public boolean d;
 
-    public ny3(py3 py3Var) {
-        this.S = py3Var;
+    @Override
+    public final boolean a() {
+        Bitmap[][] bitmapArr = oy3.f;
+        jy3 jy3Var = this.c;
+        if (bitmapArr[jy3Var.a][jy3Var.b] != null) {
+            return true;
+        }
+        return false;
     }
 
-    public static void m(Canvas canvas, pm pmVar, oy3 oy3Var, float f) {
-        if (pmVar != null) {
-            pmVar.setAlpha((int) (f * 255.0f));
-            pmVar.draw(canvas);
-        } else if (oy3Var.f != null) {
-            canvas.save();
-            ImageReceiver imageReceiver = oy3Var.f;
-            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), oy3Var.f.x());
-            oy3Var.f.setAlpha(f);
-            oy3Var.f.h(canvas, null);
-            canvas.restore();
+    @Override
+    public final void b() {
+        if (!a()) {
+            jy3 jy3Var = this.c;
+            oy3.i(jy3Var.a, jy3Var.b);
         }
     }
 
     @Override
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        boolean z;
-        if (this.P == null) {
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        boolean z = this.d;
+        jy3 jy3Var = this.c;
+        if (!a()) {
+            oy3.i(jy3Var.a, jy3Var.b);
+            Paint paint = oy3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
             return;
         }
-        boolean z2 = true;
-        if (!this.S.d0() && this.P.size() > 4 && this.R) {
-            z = false;
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            if (z2) {
+                i = oy3.c;
+            } else {
+                i = oy3.b;
+            }
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            if (z2) {
+                i2 = oy3.c;
+            } else {
+                i2 = oy3.b;
+            }
+            bounds.right = (i2 / 2) + centerX;
+            if (z2) {
+                i3 = oy3.c;
+            } else {
+                i3 = oy3.b;
+            }
+            bounds.top = centerY - (i3 / 2);
+            if (z2) {
+                i4 = oy3.c;
+            } else {
+                i4 = oy3.b;
+            }
+            bounds.bottom = (i4 / 2) + centerY;
         } else {
-            z = true;
+            bounds = getBounds();
         }
-        if (!z) {
-            for (int i3 = 0; i3 < this.P.size(); i3++) {
-                if (((oy3) this.P.get(i3)).getScale() != 1.0f) {
-                    break;
-                }
+        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            if (z) {
+                canvas.save();
+                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
             }
-        }
-        z2 = z;
-        if (z2) {
-            i(System.currentTimeMillis());
-            d(canvas, f);
-            k();
-            return;
-        }
-        super.a(canvas, j, i, i2, f);
-    }
-
-    @Override
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i < arrayList.size()) {
-                oy3 oy3Var = (oy3) arrayList.get(i);
-                oy3Var.getClass();
-                pm pmVar = oy3Var.d;
-                if (pmVar != null) {
-                    pmVar.setColorFilter(this.S.q3);
-                }
-                oy3Var.r.h(canvas, oy3Var.n[this.L]);
-                i++;
-            } else {
-                return;
+            canvas.drawBitmap(oy3.f[jy3Var.a][jy3Var.b], (Rect) null, bounds, e);
+            if (z) {
+                canvas.restore();
             }
         }
     }
 
     @Override
-    public final void d(Canvas canvas, float f) {
-        pm pmVar;
-        if (this.P != null) {
-            canvas.save();
-            canvas.translate(-this.O, 0.0f);
-            for (int i = 0; i < this.P.size(); i++) {
-                oy3 oy3Var = (oy3) this.P.get(i);
-                oy3Var.getClass();
-                float scale = oy3Var.getScale();
-                float alpha = oy3Var.getAlpha() * f;
-                Rect rect = am.Q;
-                rect.set(oy3Var.getPaddingLeft() + ((int) oy3Var.getX()), oy3Var.getPaddingTop(), (oy3Var.getWidth() + ((int) oy3Var.getX())) - oy3Var.getPaddingRight(), oy3Var.getHeight() - oy3Var.getPaddingBottom());
-                pm pmVar2 = oy3Var.d;
-                if (pmVar2 != null) {
-                    pmVar2.setBounds(rect);
-                }
-                ImageReceiver imageReceiver = oy3Var.f;
-                if (imageReceiver != null) {
-                    imageReceiver.j0(rect);
-                }
-                PorterDuffColorFilter porterDuffColorFilter = this.S.q3;
-                if (porterDuffColorFilter != null && (pmVar = oy3Var.d) != null) {
-                    pmVar.setColorFilter(porterDuffColorFilter);
-                }
-                if (scale != 1.0f) {
-                    canvas.save();
-                    canvas.scale(scale, scale, rect.centerX(), rect.centerY());
-                    m(canvas, pmVar2, oy3Var, alpha);
-                    canvas.restore();
-                } else {
-                    m(canvas, pmVar2, oy3Var, alpha);
-                }
-            }
-            canvas.restore();
-        }
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i < arrayList.size()) {
-                xs5 xs5Var = ((oy3) arrayList.get(i)).n[this.L];
-                if (xs5Var != null) {
-                    xs5Var.c();
-                }
-                i++;
-            } else {
-                this.S.invalidate();
-                return;
-            }
-        }
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
     }
 
     @Override
-    public final void i(long r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ny3.i(long):void");
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

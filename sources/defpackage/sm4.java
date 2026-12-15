@@ -1,3 +1,6 @@
 package defpackage;
-public interface sm4 {
+
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class sm4 {
+    public final FirebaseMessaging a;
 }

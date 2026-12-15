@@ -3,13 +3,13 @@ package defpackage;
 import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
-public final class u42 extends gbb {
+public final class u42 extends tcb {
     public final byte L = 1;
     public final Object M;
 
-    public u42(z7c z7cVar, Context context, ao4 ao4Var) {
-        super(context, ao4Var, 0, null);
-        this.M = z7cVar;
+    public u42(s9c s9cVar, Context context, oo4 oo4Var) {
+        super(context, oo4Var, 0, null);
+        this.M = s9cVar;
     }
 
     @Override
@@ -17,19 +17,19 @@ public final class u42 extends gbb {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                z7c z7cVar = (z7c) this.M;
-                d6c d6cVar = z7cVar.n;
+                s9c s9cVar = (s9c) this.M;
+                w7c w7cVar = s9cVar.n;
                 float f = 1.0f;
                 if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) d6cVar.d).animate();
+                    ViewPropertyAnimator animate = ((TextView) w7cVar.d).animate();
                     if (z) {
                         f = 0.0f;
                     }
                     animate.alpha(f).start();
                     return;
                 }
-                ((TextView) d6cVar.d).animate().cancel();
-                TextView textView = (TextView) z7cVar.n.d;
+                ((TextView) w7cVar.d).animate().cancel();
+                TextView textView = (TextView) s9cVar.n.d;
                 if (z) {
                     f = 0.0f;
                 }
@@ -55,8 +55,8 @@ public final class u42 extends gbb {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                qba qbaVar = ((mba) this.M).d;
-                super.onMeasure(i, zr8.f(qbaVar.e, qbaVar.n - qbaVar.r.getPaddingTop(), 1073741824));
+                uca ucaVar = ((qca) this.M).d;
+                super.onMeasure(i, zs8.f(ucaVar.e, ucaVar.n - ucaVar.r.getPaddingTop(), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -76,13 +76,13 @@ public final class u42 extends gbb {
         }
     }
 
-    public u42(int i, e83 e83Var, mba mbaVar, Context context) {
-        super(context, null, i, e83Var);
-        this.M = mbaVar;
+    public u42(int i, s83 s83Var, qca qcaVar, Context context) {
+        super(context, null, i, s83Var);
+        this.M = qcaVar;
     }
 
-    public u42(h52 h52Var, Context context, ao4 ao4Var, ewb ewbVar) {
-        super(context, ao4Var, 1, ewbVar);
+    public u42(h52 h52Var, Context context, oo4 oo4Var, rxb rxbVar) {
+        super(context, oo4Var, 1, rxbVar);
         this.M = h52Var;
     }
 }

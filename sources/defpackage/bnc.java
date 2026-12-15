@@ -1,4 +1,43 @@
 package defpackage;
-public interface bnc {
-    public static final dh9 a = bu5.u(new rrf((byte) 28));
+public final class bnc {
+    public float a;
+    public float b;
+    public float c;
+
+    public bnc(float f) {
+        d(f);
+    }
+
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = go4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
+    }
 }

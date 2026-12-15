@@ -1,11 +1,18 @@
 package defpackage;
 
 import android.view.View;
-public final class bp0 implements ak, dva, da2, g64 {
+public final class bp0 implements bk, lwa, ga2, v64 {
     public final jp0 a;
 
     public bp0(jp0 jp0Var) {
         this.a = jp0Var;
+    }
+
+    @Override
+    public final void H(int i, int i2, boolean z) {
+        jp0 jp0Var = this.a;
+        jp0Var.d2 = i * 1000;
+        jp0Var.a1(false, true);
     }
 
     @Override
@@ -33,44 +40,44 @@ public final class bp0 implements ak, dva, da2, g64 {
         int V0 = jp0Var.V0();
         for (int i5 = 0; i5 < tn0Var.f.getChildCount(); i5++) {
             View childAt = tn0Var.f.getChildAt(i5);
-            if (childAt instanceof dnb) {
-                io ioVar = ((dnb) childAt).r;
+            if (childAt instanceof oob) {
+                jo joVar = ((oob) childAt).r;
                 if (V0 <= 0) {
                     G = "";
                 } else {
-                    G = jh6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+                    G = fi6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
                 }
-                ioVar.a();
-                ioVar.c(G, true, true);
+                joVar.a();
+                joVar.c(G, true, true);
             }
-            if (childAt instanceof ea2) {
-                ea2 ea2Var = (ea2) childAt;
-                int F = tn0Var.F(ea2Var.getChat());
-                boolean V = ve2.V(ea2Var.x);
-                if (ea2Var.y) {
+            if (childAt instanceof ha2) {
+                ha2 ha2Var = (ha2) childAt;
+                int F = tn0Var.F(ha2Var.getChat());
+                boolean V = bf2.V(ha2Var.x);
+                if (ha2Var.y) {
                     if (F >= 1) {
                         if (V) {
                             str2 = "Subscribers";
                         } else {
                             str2 = "Members";
                         }
-                        M0 = jh6.G(F, str2, new Object[0]);
+                        M0 = fi6.G(F, str2, new Object[0]);
                     } else {
                         if (V) {
                             i2 = 2131751349;
                         } else {
                             i2 = 2131754872;
                         }
-                        M0 = jh6.M0(i2, null);
+                        M0 = fi6.M0(i2, null);
                     }
-                    ea2Var.setSubtitle(M0);
+                    ha2Var.setSubtitle(M0);
                 } else {
                     if (V) {
                         str = "BoostingChannelWillReceiveBoost";
                     } else {
                         str = "BoostingGroupWillReceiveBoost";
                     }
-                    ea2Var.setSubtitle(jh6.G(V0, str, new Object[0]));
+                    ha2Var.setSubtitle(fi6.G(V0, str, new Object[0]));
                 }
             }
         }
@@ -79,13 +86,6 @@ public final class bp0 implements ak, dva, da2, g64 {
     }
 
     @Override
-    public final void s(int i, int i2, boolean z) {
-        jp0 jp0Var = this.a;
-        jp0Var.d2 = i * 1000;
-        jp0Var.a1(false, true);
-    }
-
-    @Override
-    public final void n() {
+    public final void p() {
     }
 }

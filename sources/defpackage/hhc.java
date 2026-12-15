@@ -1,31 +1,32 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class hhc implements View.OnClickListener {
+public final class hhc implements Runnable {
     public final byte a;
-    public final UndoView b;
+    public final mhc b;
+    public final byte[] c;
 
-    public hhc(UndoView undoView, byte b) {
+    public hhc(mhc mhcVar, byte[] bArr, byte b) {
         this.a = b;
-        this.b = undoView;
+        this.b = mhcVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        UndoView undoView = this.b;
+        byte[] bArr = this.c;
+        mhc mhcVar = this.b;
         switch (b) {
             case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    return;
-                }
+                mhcVar.n0(bArr);
                 return;
             default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
+                mhcVar.x0();
+                mhcVar.V = bArr;
+                mhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                mhc mhcVar2 = new mhc(9, mhcVar.U);
+                mhcVar2.K = mhcVar.K;
+                mhcVar2.J = mhcVar.J;
+                mhcVar.presentFragment(mhcVar2, true);
                 return;
         }
     }

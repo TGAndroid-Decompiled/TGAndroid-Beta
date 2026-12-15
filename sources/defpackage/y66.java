@@ -1,74 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class y66 implements xkc {
-    public final byte a;
+public final class y66 implements Runnable {
+    public final byte a = 1;
     public final int b;
-    public final String c;
-    public final Object d;
+    public final boolean c;
+    public final long d;
     public final Object e;
     public final Object f;
+    public final Object h;
+    public final Serializable n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
+    public final Object x;
 
-    public y66(Object obj, Object obj2, Object obj3, int i, String str, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
+    public y66(my6 my6Var, p2c p2cVar, ro6 ro6Var, AtomicInteger atomicInteger, Runnable runnable, int i, q2c q2cVar, ro6 ro6Var2, ro6 ro6Var3, boolean z, long j) {
+        this.e = my6Var;
+        this.f = p2cVar;
+        this.h = ro6Var;
+        this.n = atomicInteger;
+        this.r = runnable;
         this.b = i;
-        this.c = str;
+        this.s = q2cVar;
+        this.w = ro6Var2;
+        this.x = ro6Var3;
+        this.c = z;
+        this.d = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.User user;
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        switch (b) {
-            case 0:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                li7 li7Var = (li7) obj3;
-                u11 u11Var = (u11) obj2;
-                Long l = (Long) obj;
-                String str = LaunchActivity.D1;
-                if (l != null && l.longValue() > 0 && l.longValue() != Long.MAX_VALUE) {
-                    user = li7Var.X1(l);
-                } else {
-                    user = null;
-                }
-                int i = this.b;
-                if (user != null && !rjc.D(user)) {
-                    launchActivity.X(i, user, this.c, u11Var);
-                    return;
-                }
-                if (u11Var != null) {
-                    u11Var.b();
-                }
-                if (user != null) {
-                    launchActivity.m0(i, user.id, null);
-                    return;
-                }
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    gwb.x(null, 2131747796, m41.b0(Q), null);
-                    return;
-                }
-                return;
-            default:
-                Context context = (Context) obj3;
-                ewb ewbVar = (ewb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ((boolean[]) obj4)[0] = false;
-                if (arrayList != null) {
-                    new kza(context, ewbVar, this.b, this.c, arrayList, false).show();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y66.run():void");
+    }
+
+    public y66(LaunchActivity launchActivity, String str, TLRPC.TL_chatAdminRights tL_chatAdminRights, boolean z, String str2, int i, TLRPC.Chat chat, nm3 nm3Var, TLRPC.User user, long j, String str3) {
+        this.e = launchActivity;
+        this.f = str;
+        this.r = tL_chatAdminRights;
+        this.c = z;
+        this.h = str2;
+        this.b = i;
+        this.s = chat;
+        this.w = nm3Var;
+        this.x = user;
+        this.d = j;
+        this.n = str3;
     }
 }

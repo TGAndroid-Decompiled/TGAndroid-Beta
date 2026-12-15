@@ -59,12 +59,12 @@ public class CheckBox extends View {
             paint5.setColor(-1);
             L.setStyle(style);
         }
-        K.setStrokeWidth(am.M(28.0f));
-        L.setStrokeWidth(am.M(2.0f));
+        K.setStrokeWidth(bm.M(28.0f));
+        L.setStrokeWidth(bm.M(2.0f));
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
-        textPaint.setTextSize(am.M(18.0f));
-        textPaint.setTypeface(am.o());
+        textPaint.setTextSize(bm.M(18.0f));
+        textPaint.setTypeface(bm.o());
         this.a = context.getResources().getDrawable(i).mutate();
     }
 
@@ -85,7 +85,7 @@ public class CheckBox extends View {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.s = ofFloat;
-            ofFloat.addListener(new l91(this, (byte) 29));
+            ofFloat.addListener(new o91(this, (byte) 29));
             this.s.setDuration(300L);
             this.s.start();
             return;
@@ -186,7 +186,7 @@ public class CheckBox extends View {
     public void setSize(int i) {
         this.E = i;
         if (i == 40) {
-            this.b.setTextSize(am.M(24.0f));
+            this.b.setTextSize(bm.M(24.0f));
         }
     }
 
@@ -199,12 +199,12 @@ public class CheckBox extends View {
         super.setVisibility(i);
         if (i == 0 && this.c == null) {
             try {
-                int M = am.M(this.E);
-                int M2 = am.M(this.E);
+                int M = bm.M(this.E);
+                int M2 = bm.M(this.E);
                 Bitmap.Config config = Bitmap.Config.ARGB_4444;
                 this.c = Bitmap.createBitmap(M, M2, config);
                 this.e = new Canvas(this.c);
-                this.d = Bitmap.createBitmap(am.M(this.E), am.M(this.E), config);
+                this.d = Bitmap.createBitmap(bm.M(this.E), bm.M(this.E), config);
                 this.f = new Canvas(this.d);
             } catch (Throwable unused) {
             }

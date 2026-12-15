@@ -1,115 +1,46 @@
 package defpackage;
-public final class eac {
-    public final v9c a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
 
-    public eac(v9c v9cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        boolean z2;
-        boolean z3;
-        if (iArr.length == jArr2.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        g5f.f(z2);
-        if (jArr.length == jArr2.length) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        g5f.f(z3);
-        g5f.f(iArr2.length == jArr2.length);
-        this.a = v9cVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | 536870912;
-        }
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class eac extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final lac d;
+
+    public eac(lac lacVar, int i) {
+        this.d = lacVar;
+        this.c = i;
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return nkc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int g = zr8.g(length, i, 2, i);
-            if (jArr[iArr[g]] <= j) {
-                i = g + 1;
-                i2 = g;
-            } else {
-                length = g - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int u0 = vxb.u0(vxb.I5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        canvas.drawRoundRect(rectF, height, height, paint);
     }
 
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        if (this.j) {
-            return nkc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int g = zr8.g(length, i, 2, i);
-            if (jArr[iArr[g]] >= j) {
-                length = g - 1;
-                i2 = g;
-            } else {
-                i = g + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
-                }
-                i2 = i3;
-            }
-        }
-        return iArr[i2];
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

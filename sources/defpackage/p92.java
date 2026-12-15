@@ -5,7 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class p92 implements z34 {
+public final class p92 implements n44 {
     public final q92 a;
 
     public p92(q92 q92Var) {
@@ -44,7 +44,7 @@ public final class p92 implements z34 {
 
     @Override
     public final void j(int i) {
-        pn9 focusedEditTextOrNull;
+        vo9 focusedEditTextOrNull;
         boolean z = false;
         q92 q92Var = this.a;
         if (i != 0 && (focusedEditTextOrNull = q92Var.K.getFocusedEditTextOrNull()) != null) {
@@ -55,7 +55,7 @@ public final class p92 implements z34 {
             z = true;
         }
         q92Var.P = z;
-        q92Var.j0();
+        q92Var.k0();
     }
 
     @Override
@@ -65,26 +65,26 @@ public final class p92 implements z34 {
 
     @Override
     public final boolean l() {
-        pn9 m0 = this.a.m0();
-        if (m0 == null || m0.length() == 0) {
+        vo9 n0 = this.a.n0();
+        if (n0 == null || n0.length() == 0) {
             return false;
         }
-        m0.dispatchKeyEvent(new KeyEvent(0, 67));
+        n0.dispatchKeyEvent(new KeyEvent(0, 67));
         return true;
     }
 
     @Override
     public final void m(String str) {
         q92 q92Var = this.a;
-        pn9 m0 = q92Var.m0();
-        if (m0 != null) {
-            int n0 = q92Var.n0(m0);
+        vo9 n0 = q92Var.n0();
+        if (n0 != null) {
+            int o0 = q92Var.o0(n0);
             try {
-                CharSequence m = ay3.m(str, m0.getPaint().getFontMetricsInt(), false, null, 0);
-                m0.setText(m0.getText().insert(n0, m));
-                int length = n0 + m.length();
-                m0.setSelection(length, length);
-                if (m0 == q92Var.R) {
+                CharSequence m = oy3.m(str, n0.getPaint().getFontMetricsInt(), false, null, 0);
+                n0.setText(n0.getText().insert(o0, m));
+                int length = o0 + m.length();
+                n0.setSelection(length, length);
+                if (n0 == q92Var.R) {
                     q92Var.S = length;
                 }
             } catch (Exception unused) {
@@ -99,27 +99,27 @@ public final class p92 implements z34 {
 
     @Override
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        an anVar;
+        bn bnVar;
         q92 q92Var = this.a;
-        pn9 m0 = q92Var.m0();
-        if (m0 != null) {
-            int n0 = q92Var.n0(m0);
+        vo9 n0 = q92Var.n0();
+        if (n0 != null) {
+            int o0 = q92Var.o0(n0);
             try {
                 if (str == null) {
                     str = "😀";
                 }
                 SpannableString spannableString = new SpannableString(str);
                 if (document != null) {
-                    anVar = new an(document, m0.getPaint().getFontMetricsInt());
+                    bnVar = new bn(document, n0.getPaint().getFontMetricsInt());
                 } else {
-                    anVar = new an(j, m0.getPaint().getFontMetricsInt());
+                    bnVar = new bn(j, n0.getPaint().getFontMetricsInt());
                 }
-                anVar.cacheType = pm.f();
-                spannableString.setSpan(anVar, 0, spannableString.length(), 33);
-                m0.setText(m0.getText().insert(n0, spannableString));
-                int length = n0 + spannableString.length();
-                m0.setSelection(length, length);
-                if (m0 == q92Var.R) {
+                bnVar.cacheType = qm.f();
+                spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+                n0.setText(n0.getText().insert(o0, spannableString));
+                int length = o0 + spannableString.length();
+                n0.setSelection(length, length);
+                if (n0 == q92Var.R) {
                     q92Var.S = length;
                 }
             } catch (Exception unused) {
@@ -149,7 +149,7 @@ public final class p92 implements z34 {
     }
 
     @Override
-    public final void g(kec kecVar) {
+    public final void g(dgc dgcVar) {
     }
 
     @Override
@@ -185,6 +185,6 @@ public final class p92 implements z34 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, y97 y97Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, int i) {
     }
 }

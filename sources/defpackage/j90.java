@@ -1,43 +1,34 @@
 package defpackage;
-public final class j90 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public v90 j;
-    public q90 k;
-    public n90 l;
-    public byte m;
+public final class j90 extends ms2 {
+    public final eb0 a;
 
-    public final k90 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new k90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+    public j90(eb0 eb0Var) {
+        ls2 ls2Var = ls2.a;
+        this.a = eb0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ms2) {
+                if (this.a.equals(((j90) ((ms2) obj)).a)) {
+                    Object obj2 = ls2.a;
+                    if (obj2.equals(obj2)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
-        }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        xpb.d(ku2.n("Missing required properties:", sb));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ ls2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + ls2.a + "}";
     }
 }

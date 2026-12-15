@@ -1,38 +1,29 @@
 package defpackage;
 
-import java.util.Iterator;
-public abstract class bic implements Iterator {
-    public final byte a;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+public final class bic extends URLSpan {
+    public final owb a;
+
+    public bic(String str, owb owbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = owbVar;
+    }
 
     @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public final void onClick(View view) {
+        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        owb owbVar = this.a;
+        if (owbVar != null) {
+            owbVar.a(textPaint);
         }
+        textPaint.setUnderlineText(true);
     }
 }

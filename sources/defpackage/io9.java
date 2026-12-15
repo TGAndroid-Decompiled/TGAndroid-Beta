@@ -2,93 +2,125 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class io9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
+public final class io9 extends FrameLayout implements oxb, xvb {
+    public final rxb a;
+    public final lz8 b;
+    public final AnimatedArrowDrawable c;
+    public final vo9 d;
+    public final Paint e;
+    public wl0 f;
+    public pq9 h;
+    public boolean n;
 
-    public io9(Context context, int i) {
-        Drawable e = j10.e(context, i);
-        this.d = jwb.d6;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public io9(Context context, rxb rxbVar) {
+        super(context);
+        this.e = new Paint();
+        this.a = rxbVar;
+        setClipToPadding(false);
+        setWillNotDraw(false);
+        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(vxb.u0(vxb.ml, rxbVar));
+        this.c = animatedArrowDrawable;
+        animatedArrowDrawable.setCallback(new ko(this, (byte) 9));
+        lz8 lz8Var = new lz8((byte) 2, context, this);
+        this.b = lz8Var;
+        lz8Var.setOnClickListener(new mu8(this, (byte) 12));
+        addView(lz8Var, x2f.e(53, -1, 51));
+        vo9 vo9Var = new vo9(context, rxbVar);
+        this.d = vo9Var;
+        vo9Var.setAllowNewlines(false);
+        vo9Var.setTextSize(1, doa.S0);
+        vo9Var.setHint(fi6.M0(2131754003, null));
+        vo9Var.setPadding(0, bm.M(14.0f), 0, bm.M(12.66f));
+        vo9Var.setListener(new fo9(this));
+        vo9Var.setDelegate(new qn9(this, (byte) 1));
+        addView(vo9Var, x2f.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.ml));
+        hashSet.add(Integer.valueOf(vxb.ol));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        yvb yvbVar;
+        pq9 pq9Var = this.h;
+        if (pq9Var != null) {
+            yvbVar = pq9Var.a.getTextSelectionHelper();
+        } else {
+            yvbVar = null;
+        }
+        if (yvbVar != null) {
+            vo9 vo9Var = this.d;
+            if (vo9Var.getLayout() != null) {
+                canvas.save();
+                canvas.translate(vo9Var.getPaddingLeft() + vo9Var.getLeft(), vo9Var.getPaddingTop() + vo9Var.getTop());
+                yvbVar.Y(canvas, this, 0);
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public vo9 getEditText() {
+        return this.d;
+    }
+
+    public wl0 getRow() {
+        return this.f;
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        vo9 vo9Var = this.d;
+        Layout layout = vo9Var.getLayout();
+        if (layout == null) {
             return;
         }
-        this.g = z;
-        invalidateSelf();
+        arrayList.add(new go9(this, layout, vo9Var.getPaddingLeft() + vo9Var.getLeft(), vo9Var.getPaddingTop() + vo9Var.getTop()));
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(kq1.A(2, centerX, drawable), kq1.z(2, centerY, drawable), kq1.x(2, centerX, drawable), kq1.k(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = am.M(9.0f) + centerX;
-            int M2 = am.M(9.0f) + centerY;
-            int x0 = jwb.x0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = j10.e(context, 2131232784);
-                this.c = e;
-                this.e = x0;
-                e.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+    public final void onDraw(Canvas canvas) {
+        wl0 wl0Var = this.f;
+        if (wl0Var != null) {
+            TL_iv.PageBlock pageBlock = wl0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
+                return;
             }
-            if (x0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = x0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = j10.e(context, 2131232783);
-            }
-            this.c.setBounds(M - am.M(9.0f), M2 - am.M(9.0f), am.M(9.0f) + M, am.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - am.M(9.0f), M2 - am.M(9.0f), am.M(9.0f) + M, am.M(9.0f) + M2);
-            this.f.draw(canvas);
         }
+        int measuredHeight = getMeasuredHeight();
+        canvas.drawRect(0.0f, measuredHeight - 1, getMeasuredWidth(), measuredHeight, this.e);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return Math.max(am.M(38.0f), this.b.getIntrinsicHeight());
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setLocked(boolean z) {
+        this.d.setLocked(z);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return Math.max(am.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    public final void updateColors() {
+        this.d.updateColors();
+        int i = vxb.ml;
+        rxb rxbVar = this.a;
+        int u0 = vxb.u0(i, rxbVar);
+        AnimatedArrowDrawable animatedArrowDrawable = this.c;
+        animatedArrowDrawable.a.setColor(u0);
+        animatedArrowDrawable.invalidateSelf();
+        this.e.setColor(vxb.u0(vxb.ol, rxbVar));
     }
 }

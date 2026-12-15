@@ -24,7 +24,7 @@ public final class dz0 {
             i2 = (int) hz0Var.H;
         }
         int i3 = (int) (i2 * f);
-        int M = am.M(10.0f) * Math.min(1, i3 / am.M(60.0f));
+        int M = bm.M(10.0f) * Math.min(1, i3 / bm.M(60.0f));
         if (i3 <= 0) {
             return;
         }
@@ -46,7 +46,7 @@ public final class dz0 {
         Paint paint = this.e;
         paint.setAlpha(0);
         if (z) {
-            paint.setShadowLayer(am.M(2.0f), 0.0f, am.M(1.0f), 268435456);
+            paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(1.0f), 268435456);
             canvas.drawPath(this.d, paint);
         }
         canvas.clipPath(this.d);

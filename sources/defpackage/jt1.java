@@ -1,5 +1,5 @@
 package defpackage;
-public final class jt1 extends cb2 {
+public final class jt1 extends fb2 {
     public boolean U0;
 
     @Override

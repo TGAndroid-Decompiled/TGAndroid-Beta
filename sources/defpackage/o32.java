@@ -6,10 +6,10 @@ public final class o32 implements RequestDelegate {
     public final int b;
     public final Object c;
 
-    public o32(int i, yq2 yq2Var) {
+    public o32(int i, kr2 kr2Var) {
         this.a = (byte) 7;
         this.b = i;
-        this.c = yq2Var;
+        this.c = kr2Var;
     }
 
     @Override

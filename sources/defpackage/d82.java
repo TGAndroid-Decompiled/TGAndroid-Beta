@@ -25,7 +25,7 @@ public final class d82 extends AnimatorListenerAdapter {
             default:
                 v82Var.r1 = false;
                 v82Var.Q.setTranslationY(0.0f);
-                v82Var.o0();
+                v82Var.p0();
                 return;
         }
     }

@@ -1,23 +1,46 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.util.SparseArray;
-import java.util.WeakHashMap;
-public abstract class ml9 {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final WeakHashMap b = new WeakHashMap(0);
-    public static final Object c = new Object();
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+public final class ml9 extends TextView {
+    public final ip2 a;
 
-    public static void a(ll9 ll9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
-        synchronized (c) {
-            WeakHashMap weakHashMap = b;
-            SparseArray sparseArray = (SparseArray) weakHashMap.get(ll9Var);
-            if (sparseArray == null) {
-                sparseArray = new SparseArray();
-                weakHashMap.put(ll9Var, sparseArray);
-            }
-            sparseArray.append(i, new kl9(colorStateList, ll9Var.a.getConfiguration(), theme));
-        }
+    public ml9(Context context, rxb rxbVar) {
+        super(context);
+        int i = vxb.s8;
+        int u0 = vxb.u0(i, rxbVar);
+        xyb.X(this, i, rxbVar);
+        tv9 W = vxb.W(vxb.p1(0.08f, u0), vxb.p1(0.15f, u0), bm.M(13.0f), bm.M(13.0f));
+        tyb K = xyb.K(0.08f, i);
+        tyb K2 = xyb.K(0.15f, i);
+        setBackground(W);
+        xyb.j(this, W, K, K2, rxbVar);
+        setPadding(bm.M(11.0f), 0, bm.M(11.0f), 0);
+        setGravity(17);
+        setTypeface(bm.o());
+        h9f.a(this);
+        ip2 ip2Var = new ip2(2131230876, 0);
+        this.a = ip2Var;
+        ip2Var.H = 0.8f;
+        ip2Var.r = 0.0f;
+        ip2Var.s = bm.M(1.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(26.0f), 1073741824));
+    }
+
+    public void setSorting(defpackage.tl9 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ml9.setSorting(tl9):void");
+    }
+
+    public void setValue(CharSequence charSequence) {
+        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
+        int length = append.length();
+        append.setSpan(this.a, append.length() - 1, length, 33);
+        setText(append);
     }
 }

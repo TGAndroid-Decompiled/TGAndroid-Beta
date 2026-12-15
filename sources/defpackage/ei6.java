@@ -1,23 +1,134 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public final class ei6 implements InputFilter {
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.os.Build;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class ei6 implements lt6, bz4, z37, q57, ew2, o57 {
     public final byte a;
 
+    public static MediaCodecInfo.VideoCapabilities.PerformancePoint f(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
+    }
+
+    public static MediaRoute2Info g(Object obj) {
+        return (MediaRoute2Info) obj;
+    }
+
+    public static void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static void i(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static void j(String str) {
+        throw new IllegalArgumentException(str);
+    }
+
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
-                }
-                return null;
-            default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+    public final int a(Object obj) {
+        String str = ((dt6) obj).a;
+        if (!str.startsWith("OMX.google") && !str.startsWith("c2.android")) {
+            if (Build.VERSION.SDK_INT < 26 && str.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                return -1;
+            }
+            return 0;
         }
+        return 1;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        fp8 fp8Var = (fp8) obj;
+        switch (this.a) {
+            case 20:
+                fp8Var.C0();
+                return;
+            case 21:
+                fp8Var.d0();
+                return;
+            case 22:
+            default:
+                fp8Var.I();
+                return;
+            case 23:
+                fp8Var.E0();
+                return;
+            case 24:
+                fp8Var.C();
+                return;
+        }
+    }
+
+    @Override
+    public final void b(fp8 fp8Var, x27 x27Var, List list) {
+        switch (this.a) {
+            case 28:
+                fp8Var.w0(list);
+                return;
+            default:
+                fp8Var.w0(list);
+                return;
+        }
+    }
+
+    @Override
+    public final void d(w27 w27Var, int i) {
+        switch (this.a) {
+            case 15:
+                w27Var.getClass();
+                return;
+            case 16:
+                w27Var.b(i);
+                return;
+            default:
+                w27Var.getClass();
+                return;
+        }
+    }
+
+    @Override
+    public final Object k(a47 a47Var, x27 x27Var, int i) {
+        switch (this.a) {
+            case 18:
+                a47Var.getClass();
+                throw new ClassCastException();
+            case 19:
+                a47Var.getClass();
+                throw new ClassCastException();
+            case 22:
+                return a47Var.m(x27Var);
+            case 25:
+                a47Var.getClass();
+                throw new ClassCastException();
+            default:
+                iuf iufVar = a47Var.e;
+                a47Var.q(x27Var);
+                iufVar.getClass();
+                return dye.c(new jja(-6));
+        }
+    }
+
+    @Override
+    public final Object n(Object obj) {
+        Void r1 = (Void) obj;
+        switch (this.a) {
+            case 9:
+                return new TLRPC.TL_messageEntityBold();
+            case 10:
+                return new TLRPC.TL_messageEntityItalic();
+            case 11:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
+        }
+    }
+
+    public ei6(byte b) {
+        this.a = b;
     }
 }

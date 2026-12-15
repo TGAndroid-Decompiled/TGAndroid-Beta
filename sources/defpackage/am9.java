@@ -1,29 +1,46 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public class am9 implements Parcelable {
-    public static final Parcelable.Creator<am9> CREATOR = new s27((byte) 18);
-    public oq5 a;
+import org.telegram.tgnet.tl.TL_stars;
+public final class am9 implements Runnable {
+    public final byte a = 1;
+    public final dm9 b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final qmc[] d;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public am9(dm9 dm9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, qmc[] qmcVarArr) {
+        this.b = dm9Var;
+        this.c = tL_starGiftUnique;
+        this.d = qmcVarArr;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            oq5 oq5Var = this.a;
-            if (oq5Var == null) {
-                oq5Var = new zl9(this);
-                this.a = oq5Var;
-            }
-            parcel.writeStrongBinder(oq5Var.asBinder());
+    public final void run() {
+        byte b = this.a;
+        qmc[] qmcVarArr = this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        dm9 dm9Var = this.b;
+        switch (b) {
+            case 0:
+                op1 op1Var = dm9Var.a2;
+                if (op1Var != null) {
+                    qmcVarArr[0] = (qmc) op1Var.a(tL_starGiftUnique);
+                }
+                dm9Var.dismiss();
+                return;
+            default:
+                dm9Var.P1.c.s(tL_starGiftUnique);
+                qmc qmcVar = qmcVarArr[0];
+                if (qmcVar != null) {
+                    qmcVar.a(Boolean.TRUE);
+                    return;
+                }
+                return;
         }
     }
 
-    public void a(int i, Bundle bundle) {
+    public am9(dm9 dm9Var, qmc[] qmcVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.b = dm9Var;
+        this.d = qmcVarArr;
+        this.c = tL_starGiftUnique;
     }
 }

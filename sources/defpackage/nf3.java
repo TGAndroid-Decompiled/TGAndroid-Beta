@@ -1,16 +1,20 @@
 package defpackage;
-public final class nf3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
 
-    public nf3(sr4 sr4Var, int i) {
-        this.a = (sr4Var.e & 1) != 0;
-        this.b = xz6.c(i, false);
-    }
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+public final class nf3 {
+    public static final Logger f = Logger.getLogger(ifc.class.getName());
+    public final jp3 a;
+    public final Executor b;
+    public final im7 c;
+    public final x0a d;
+    public final x0a e;
 
-    @Override
-    public final int compareTo(Object obj) {
-        nf3 nf3Var = (nf3) obj;
-        return or2.a.c(this.b, nf3Var.b).c(this.a, nf3Var.a).e();
+    public nf3(Executor executor, im7 im7Var, jp3 jp3Var, x0a x0aVar, x0a x0aVar2) {
+        this.b = executor;
+        this.c = im7Var;
+        this.a = jp3Var;
+        this.d = x0aVar;
+        this.e = x0aVar2;
     }
 }

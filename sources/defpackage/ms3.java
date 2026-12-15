@@ -1,29 +1,39 @@
 package defpackage;
+public final class ms3 implements v59 {
+    public static final Object c = new Object();
+    public volatile v59 a;
+    public volatile Object b;
 
-import android.view.ViewGroup;
-public final class ms3 implements Runnable {
-    public final byte a;
-    public final ns3 b;
-
-    public ms3(ns3 ns3Var, byte b) {
-        this.a = b;
-        this.b = ns3Var;
+    public static v59 a(v59 v59Var) {
+        if (v59Var instanceof ms3) {
+            return v59Var;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = v59Var;
+        return obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ns3 ns3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ns3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) ns3Var.getParent()).removeView(ns3Var);
-                    return;
+    public final Object mo21get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.mo21get();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
                 }
-                return;
-            default:
-                ns3Var.a();
-                return;
+            }
+            return obj;
         }
+        return obj2;
     }
 }

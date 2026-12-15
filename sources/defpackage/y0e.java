@@ -1,15 +1,17 @@
 package defpackage;
+public final class y0e implements cz7 {
+    public static final y0e a = new Object();
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class y0e extends PhantomReference {
-    public final Set a;
-    public final ow b;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)));
+    }
 
-    public y0e(nk2 nk2Var, ReferenceQueue referenceQueue, Set set, ow owVar) {
-        super(nk2Var, referenceQueue);
-        this.a = set;
-        this.b = owVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

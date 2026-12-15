@@ -1,31 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-public final class xtc implements Runnable {
+public final class xtc implements View.OnClickListener {
     public final byte a;
-    public final TLObject b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final Runnable e;
+    public final ouc b;
+    public final VoIPService c;
 
-    public xtc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+    public xtc(ouc oucVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+        this.b = oucVar;
+        this.c = voIPService;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        VoIPService voIPService = this.c;
+        ouc oucVar = this.b;
+        switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                bm.f3(new ztc(oucVar, (byte) 8));
+                int i = oucVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    return;
+                }
                 return;
             default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                bm.f3(new ztc(oucVar, (byte) 10));
+                int i2 = oucVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    return;
+                }
                 return;
         }
     }

@@ -1,55 +1,14 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class p04 extends View {
-    public xs5[] a;
-    public gm b;
-    public an c;
-    public ValueAnimator d;
-    public float e;
+import java.io.IOException;
+public abstract class p04 {
+    public static final q04 a;
 
-    public TLRPC.Document getDocument() {
-        an anVar = this.c;
-        if (anVar != null) {
-            TLRPC.Document document = anVar.document;
-            if (document == null) {
-                return pm.e(djc.t0, anVar.getDocumentId());
-            }
-            return document;
-        }
-        return null;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(am.M(2.0f), am.M(2.0f), am.M(2.0f), am.M(2.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.d) != null) {
-                valueAnimator.removeAllListeners();
-                this.d.cancel();
-            }
-            if (!z) {
-                float f = this.e;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.d = ofFloat;
-                    ofFloat.addUpdateListener(new h02(this, (byte) 22));
-                    this.d.addListener(new ni2(this, (byte) 18));
-                    j10.o(5.0f, this.d);
-                    this.d.setDuration(350L);
-                    this.d.start();
-                }
-            }
+    static {
+        try {
+            a = new q04();
+        } catch (IOException e) {
+            tu3.f("Unable to open emoji.pack", e);
         }
     }
 }

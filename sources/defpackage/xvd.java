@@ -1,40 +1,27 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class xvd extends ntd {
-    public final transient gwd c;
-    public final transient awd d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class xvd {
+    public static final int a = 0;
 
-    public xvd(gwd gwdVar, awd awdVar) {
-        this.c = gwdVar;
-        this.d = awdVar;
+    static {
+        xvd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final vsd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

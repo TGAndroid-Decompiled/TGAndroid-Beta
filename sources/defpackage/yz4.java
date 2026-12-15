@@ -1,131 +1,168 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.view.View;
-public final class yz4 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    private final Path e;
-    private final Path f;
-    public final PathMeasure h;
-    public float n;
-    public boolean r;
-    public float s;
-    public ValueAnimator w;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class yz4 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public TL_stars.StarGift d;
+    public TL_stars.TL_StarGiftAuctionUserState e;
+    public TL_stars.TL_starGiftAuctionState f;
+    public TL_stars.TL_starGiftAuctionStateFinished g;
+    public ArrayList h;
+    public int i;
 
-    public yz4(Context context, ewb ewbVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        this.e = new Path();
-        this.f = new Path();
-        this.h = new PathMeasure();
-        this.n = -1.0f;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(am.M(1.4f));
-        paint.setColor(vo2.f(0.15f, jwb.w0(jwb.A6, ewbVar), jwb.w0(jwb.d6, ewbVar)));
-        paint2.setColor(jwb.w0(jwb.Di, ewbVar));
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(am.M(1.6f));
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setStrokeJoin(Paint.Join.ROUND);
-        paint3.setColor(jwb.w0(jwb.Hi, ewbVar));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.r == z && (z2 || this.w == null)) {
-            return;
-        }
-        this.r = z;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.w = null;
-        }
-        float f = 0.0f;
-        if (z2 && isAttachedToWindow()) {
-            float f2 = this.s;
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.w = ofFloat;
-            ofFloat.addUpdateListener(new wc4(this, (byte) 11));
-            this.w.addListener(new ax4(this, (byte) 1));
-            this.w.setDuration(200L);
-            this.w.setInterpolator(r63.g);
-            this.w.start();
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.s = f;
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        float min = Math.min(1.0f, this.s / 0.6f);
-        float h = ku2.h(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
-        int i = (min > 1.0f ? 1 : (min == 1.0f ? 0 : -1));
-        RectF rectF = this.d;
-        if (i < 0) {
-            Paint paint = this.a;
-            float strokeWidth = paint.getStrokeWidth() / 2.0f;
-            f = 0.6f;
-            rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
-            paint.setAlpha((int) ((1.0f - min) * 255.0f));
-            canvas.drawRoundRect(rectF, am.M(5.0f) - strokeWidth, am.M(5.0f) - strokeWidth, paint);
+    public yz4(int i, TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
+        long j;
+        this.a = i;
+        this.d = starGift;
+        this.e = tL_StarGiftAuctionUserState;
+        this.b = starGift.id;
+        TLRPC.Document document = starGift.sticker;
+        if (document != null) {
+            j = document.id;
         } else {
-            f = 0.6f;
+            j = 0;
         }
-        if (min > 0.0f) {
-            float interpolation = (r63.k.getInterpolation(min) * 0.4f) + f;
-            canvas.save();
-            canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
-            Paint paint2 = this.b;
-            paint2.setAlpha((int) (min * 255.0f));
-            rectF.set(0.0f, 0.0f, width, height);
-            canvas.drawRoundRect(rectF, am.M(5.0f), am.M(5.0f), paint2);
-            canvas.restore();
-        }
-        if (h > 0.0f) {
-            int i2 = (this.n > width ? 1 : (this.n == width ? 0 : -1));
-            PathMeasure pathMeasure = this.h;
-            if (i2 != 0) {
-                this.n = width;
-                float f2 = width / 18.0f;
-                this.e.rewind();
-                this.e.moveTo(4.5f * f2, 9.3f * f2);
-                this.e.lineTo(7.6f * f2, 12.3f * f2);
-                this.e.lineTo(13.6f * f2, f2 * 6.2f);
-                pathMeasure.setPath(this.e, false);
-            }
-            this.f.rewind();
-            pathMeasure.getSegment(0.0f, pathMeasure.getLength() * h, this.f, true);
-            canvas.drawPath(this.f, this.c);
-        }
+        this.c = j;
+        a(starGiftAuctionState);
     }
 
-    public void setChecked(boolean z) {
-        a(z, false);
+    public final boolean a(TL_stars.StarGiftAuctionState starGiftAuctionState) {
+        int i;
+        if (starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionState) {
+            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = (TL_stars.TL_starGiftAuctionState) starGiftAuctionState;
+            if (f()) {
+                i = Integer.MAX_VALUE;
+            } else {
+                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState2 = this.f;
+                if (tL_starGiftAuctionState2 != null) {
+                    i = tL_starGiftAuctionState2.version;
+                } else {
+                    i = 0;
+                }
+            }
+            if (tL_starGiftAuctionState.version > i) {
+                this.f = tL_starGiftAuctionState;
+                h();
+                return true;
+            }
+        } else if ((starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionStateFinished) && !f()) {
+            this.g = (TL_stars.TL_starGiftAuctionStateFinished) starGiftAuctionState;
+            return true;
+        }
+        return false;
+    }
+
+    public final long b(int i) {
+        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
+        if (tL_starGiftAuctionState != null && (arrayList = tL_starGiftAuctionState.bid_levels) != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i2);
+                i2++;
+                TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
+                if (i <= tL_AuctionBidLevel2.pos) {
+                    return tL_AuctionBidLevel2.amount;
+                }
+            }
+            return e();
+        }
+        return e();
+    }
+
+    public final int c(int i, long j) {
+        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
+        if (tL_starGiftAuctionState != null && (arrayList = tL_starGiftAuctionState.bid_levels) != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            int i3 = 0;
+            while (i3 < size) {
+                TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i3);
+                i3++;
+                TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
+                long j2 = tL_AuctionBidLevel2.amount;
+                if (j <= j2 && (j != j2 || i > tL_AuctionBidLevel2.date)) {
+                    i2 = tL_AuctionBidLevel2.pos;
+                } else {
+                    return tL_AuctionBidLevel2.pos;
+                }
+            }
+            return i2 + 1;
+        }
+        return -1;
+    }
+
+    public final int d() {
+        TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
+        if (tL_StarGiftAuctionUserState.returned) {
+            return 3;
+        }
+        if (tL_StarGiftAuctionUserState.bid_amount == 0) {
+            return 4;
+        }
+        if (this.i <= this.d.gifts_per_round) {
+            return 1;
+        }
+        return 2;
+    }
+
+    public final long e() {
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
+        if (tL_starGiftAuctionState != null) {
+            long j = this.e.min_bid_amount;
+            if (j > 0) {
+                return Math.max(tL_starGiftAuctionState.min_bid_amount, j);
+            }
+        }
+        long j2 = this.e.min_bid_amount;
+        if (j2 > 0) {
+            return j2;
+        }
+        if (tL_starGiftAuctionState == null) {
+            return 0L;
+        }
+        return tL_starGiftAuctionState.min_bid_amount;
+    }
+
+    public final boolean f() {
+        if (this.g != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean g(int i) {
+        if (this.d.auction_start_date > i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void h() {
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
+        int i = -1;
+        if (tL_starGiftAuctionState != null) {
+            if (tL_starGiftAuctionState.top_bidders != null) {
+                long e = wkc.h(this.a).e();
+                for (int i2 = 0; i2 < this.f.top_bidders.size(); i2++) {
+                    if (e == this.f.top_bidders.get(i2).longValue()) {
+                        i = i2 + 1;
+                        break;
+                    }
+                }
+            }
+            TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
+            long j = tL_StarGiftAuctionUserState.bid_amount;
+            if (j > 0 && !tL_StarGiftAuctionUserState.returned) {
+                i = c(tL_StarGiftAuctionUserState.bid_date, j);
+            }
+        }
+        this.i = i;
     }
 }

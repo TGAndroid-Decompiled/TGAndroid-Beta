@@ -1,23 +1,19 @@
 package defpackage;
-public final class sfb implements to3 {
-    public final zfb a;
-    public final int b;
-    public final tfb c;
-    public final long d;
-    public final long e;
-    public final long f;
 
-    public sfb(zfb zfbVar, int i, tfb tfbVar, long j, long j2, long j3) {
-        this.a = zfbVar;
-        this.b = i;
-        this.c = tfbVar;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class sfb {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    @Override
-    public final void a(java.lang.String r36, int[] r37, boolean r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sfb.a(java.lang.String, int[], boolean):void");
+    public static sfb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        ?? obj = new Object();
+        obj.a = tL_storyAlbum.album_id;
+        obj.b = tL_storyAlbum.title;
+        obj.c = tL_storyAlbum.icon_photo;
+        obj.d = tL_storyAlbum.icon_video;
+        return obj;
     }
 }

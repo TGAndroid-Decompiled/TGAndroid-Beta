@@ -1,48 +1,68 @@
 package defpackage;
+public final class un4 {
+    public boolean c;
+    public int e;
+    public long h;
+    public final sn4 i;
+    public tn4 a = new tn4();
+    public tn4 b = new tn4();
+    public long d = -9223372036854775807L;
+    public float f = -1.0f;
+    public float g = -1.0f;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-public final class un4 extends View {
-    public final byte a;
-    public final yn4 b;
-
-    public un4(yn4 yn4Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = yn4Var;
+    public un4(sn4 sn4Var) {
+        this.i = sn4Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        yn4 yn4Var = this.b;
-        switch (b) {
-            case 0:
-                yn4Var.q.reset();
-                yn4Var.b(canvas, true);
-                return;
-            default:
-                Matrix matrix = yn4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + am.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                yn4Var.b(canvas, false);
-                return;
+    public final long a() {
+        if (this.a.a()) {
+            tn4 tn4Var = this.a;
+            long j = tn4Var.e;
+            if (j == 0) {
+                return 0L;
+            }
+            return tn4Var.f / j;
         }
+        return -9223372036854775807L;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
+    public final void b(long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.un4.b(long):void");
+    }
+
+    public final void c() {
+        float f;
+        float f2;
+        boolean a = this.a.a();
+        if (a) {
+            tn4 tn4Var = this.a;
+            long j = tn4Var.e;
+            long j2 = 0;
+            if (j != 0) {
+                j2 = tn4Var.f / j;
+            }
+            f = (float) (1.0E9d / j2);
+        } else {
+            f = this.f;
+        }
+        float f3 = this.g;
+        if (f != f3) {
+            if (f != -1.0f) {
+                if (f3 != -1.0f) {
+                    if (a && this.a.f >= 5000000000L) {
+                        f2 = 0.1f;
+                    } else {
+                        f2 = 1.0f;
+                    }
+                    if (Math.abs(f - f3) < f2) {
+                        return;
+                    }
+                }
+            } else if (this.e < 30) {
                 return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+            }
+            this.g = f;
+            this.i.h(f);
         }
     }
 }

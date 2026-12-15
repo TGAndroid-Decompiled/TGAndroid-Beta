@@ -46,8 +46,8 @@ public final class iw0 extends WebViewClient {
             tLObject.a = Utilities.c.nextLong();
             uw0Var.e.b = System.currentTimeMillis();
             uw0Var.e.c = zw0.r(uw0Var.getUrl());
-            uw0Var.e.d = v6d.a(uw0Var);
-            e3e.c(uw0Var.e);
+            uw0Var.e.d = q8d.a(uw0Var);
+            w4e.c(uw0Var.e);
         }
         uw0Var.b("doUpdateVisitedHistory " + str + " " + z);
         zw0 zw0Var = uw0Var.R;
@@ -63,7 +63,7 @@ public final class iw0 extends WebViewClient {
         uw0 uw0Var = this.e;
         uw0Var.b("onPageCommitVisible " + str);
         boolean z = this.c;
-        if (z && !a8d.a("DOCUMENT_START_SCRIPT") && (zw0Var = uw0Var.R) != null) {
+        if (z && !v9d.a("DOCUMENT_START_SCRIPT") && (zw0Var = uw0Var.R) != null) {
             boolean z2 = zw0.R0;
             if (zw0Var.o()) {
                 uw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -71,13 +71,13 @@ public final class iw0 extends WebViewClient {
         }
         if (!z) {
             uw0Var.O = true;
-            String y2 = am.y2(null, 2131624360);
+            String y2 = bm.y2(null, 2131624360);
             boolean z3 = o21.a;
             uw0Var.c(y2.replace("$DEBUG$", "true"));
-            uw0Var.c(am.y2(null, 2131624361));
+            uw0Var.c(bm.y2(null, 2131624361));
         } else {
             uw0Var.O = true;
-            String y22 = am.y2(null, 2131624359);
+            String y22 = bm.y2(null, 2131624359);
             boolean z4 = o21.a;
             uw0Var.c(y22.replace("$DEBUG$", "true"));
         }
@@ -91,7 +91,7 @@ public final class iw0 extends WebViewClient {
         uw0Var.b = true;
         uw0Var.b("onPageFinished");
         boolean z = this.c;
-        if (z && !a8d.a("DOCUMENT_START_SCRIPT") && (zw0Var = uw0Var.R) != null) {
+        if (z && !v9d.a("DOCUMENT_START_SCRIPT") && (zw0Var = uw0Var.R) != null) {
             boolean z2 = zw0.R0;
             if (zw0Var.o()) {
                 uw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -105,13 +105,13 @@ public final class iw0 extends WebViewClient {
         }
         if (!z) {
             uw0Var.O = true;
-            String y2 = am.y2(null, 2131624360);
+            String y2 = bm.y2(null, 2131624360);
             boolean z3 = o21.a;
             uw0Var.c(y2.replace("$DEBUG$", "true"));
-            uw0Var.c(am.y2(null, 2131624361));
+            uw0Var.c(bm.y2(null, 2131624361));
         } else {
             uw0Var.O = true;
-            String y22 = am.y2(null, 2131624359);
+            String y22 = bm.y2(null, 2131624359);
             boolean z4 = o21.a;
             uw0Var.c(y22.replace("$DEBUG$", "true"));
         }
@@ -136,7 +136,7 @@ public final class iw0 extends WebViewClient {
         uw0 uw0Var = this.e;
         uw0Var.b("onReceivedError: " + webResourceError.getErrorCode() + " " + ((Object) webResourceError.getDescription()));
         if (uw0Var.R != null && (webResourceRequest == null || webResourceRequest.isForMainFrame())) {
-            am.r(this.b);
+            bm.r(this.b);
             String str = null;
             uw0Var.r = null;
             uw0Var.s = false;
@@ -191,7 +191,7 @@ public final class iw0 extends WebViewClient {
         uw0Var.b(sb2);
         if (uw0Var.R != null) {
             if ((webResourceRequest == null || webResourceRequest.isForMainFrame()) && webResourceResponse != null && TextUtils.isEmpty(webResourceResponse.getMimeType())) {
-                am.r(this.b);
+                bm.r(this.b);
                 uw0Var.r = null;
                 uw0Var.s = false;
                 uw0Var.w = false;
@@ -236,7 +236,7 @@ public final class iw0 extends WebViewClient {
 
     @Override
     public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        ewb ewbVar;
+        rxb rxbVar;
         Integer valueOf;
         Boolean valueOf2;
         int i = Build.VERSION.SDK_INT;
@@ -261,26 +261,26 @@ public final class iw0 extends WebViewClient {
             uw0Var.b("onRenderProcessGone");
         }
         try {
-            if (!am.N1(uw0Var.getContext())) {
+            if (!bm.N1(uw0Var.getContext())) {
                 return true;
             }
             Context context = uw0Var.getContext();
             zw0 zw0Var = uw0Var.R;
             if (zw0Var == null) {
-                ewbVar = null;
+                rxbVar = null;
             } else {
-                ewbVar = zw0Var.e;
+                rxbVar = zw0Var.e;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ewbVar, context);
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.S = jh6.M0(2131752063, null);
-            ceVar.U = am.Q2(jh6.M0(2131752064, null), -1, 0, new hw0(this, (byte) 2), null);
-            alertDialog$Builder.j(jh6.M0(2131747489, null), null);
-            ceVar.setOnDismissListener(new o1(this, (byte) 7));
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = fi6.M0(2131752063, null);
+            deVar.U = bm.Q2(fi6.M0(2131752064, null), -1, 0, new hw0(this, (byte) 2), null);
+            alertDialog$Builder.j(fi6.M0(2131747473, null), null);
+            deVar.setOnDismissListener(new o1(this, (byte) 7));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return false;
         }
     }
@@ -334,7 +334,7 @@ public final class iw0 extends WebViewClient {
                                 if (next != null && !"unsafe-none".equals(next.toLowerCase()) && !"same-site".equals(next.toLowerCase())) {
                                     uw0Var.b("<!> dangerous header CORS policy: " + key + ": " + next + " from " + webResourceRequest.getMethod() + " " + webResourceRequest.getUrl());
                                     uw0Var.F = true;
-                                    am.f3(new hw0(this, (byte) 1));
+                                    bm.f3(new hw0(this, (byte) 1));
                                     break;
                                 }
                             }
@@ -359,7 +359,7 @@ public final class iw0 extends WebViewClient {
             } catch (Exception e2) {
                 e = e2;
                 httpURLConnection2 = httpURLConnection;
-                lf4.g(e, true);
+                zf4.g(e, true);
                 if (httpURLConnection2 != null) {
                     httpURLConnection2.disconnect();
                 }
@@ -421,7 +421,7 @@ public final class iw0 extends WebViewClient {
                             return true;
                         }
                     } catch (Exception e) {
-                        lf4.g(e, true);
+                        zf4.g(e, true);
                     }
                 }
                 if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
@@ -432,7 +432,7 @@ public final class iw0 extends WebViewClient {
             }
             if (uw0Var.R != null && v11.g(parse, false, null)) {
                 if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
-                    if (li7.s1(uw0Var.R.N).M3 != null && li7.s1(uw0Var.R.N).M3.contains(parse.getScheme())) {
+                    if (ij7.s1(uw0Var.R.N).M3 != null && ij7.s1(uw0Var.R.N).M3.contains(parse.getScheme())) {
                         zw0 zw0Var = uw0Var.R;
                         if (uw0Var.f != null) {
                             cw0 cw0Var4 = zw0Var.c;

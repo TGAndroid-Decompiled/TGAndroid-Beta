@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class cz5 extends c4 {
-    public static final Parcelable.Creator<cz5> CREATOR = new qdf((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class cz5 implements jc6 {
+    public final dz5 a;
+
+    public cz5(dz5 dz5Var) {
+        this.a = dz5Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.h(parcel, 2, this.a);
-        i7f.l(parcel, 4, this.b);
-        i7f.l(parcel, 5, this.c);
-        i7f.h(parcel, 6, this.d);
-        boolean z = this.e;
-        i7f.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        i7f.l(parcel, 8, this.f);
-        i7f.s(parcel, r);
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        yg1 yg1Var = this.a.a.c.Z1;
+        if (yg1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            ih1 ih1Var = yg1Var.a;
+            tL_channelAdminLogEvent.user_id = wkc.h(ih1Var.getAccountInstance().a).n;
+            i = ((e) ih1Var).currentAccount;
+            if (new xa7(i, tL_channelAdminLogEvent, ih1Var.p0, ih1Var.o0, ih1Var.f, ih1Var.U, true).U != bc2.y) {
+                ih1Var.P0();
+                ih1Var.F.f();
+                ih1Var.Z0();
+            }
+        }
+    }
+
+    @Override
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void c(TLObject tLObject) {
     }
 }

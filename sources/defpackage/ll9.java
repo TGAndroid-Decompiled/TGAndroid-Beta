@@ -1,30 +1,36 @@
 package defpackage;
 
-import android.content.res.Resources;
-import j$.util.Objects;
-public final class ll9 {
-    public final Resources a;
-    public final Resources.Theme b;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ll9 extends LinearLayout {
+    public final TextView a;
 
-    public ll9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    public ll9(Context context, rxb rxbVar) {
+        super(context);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new ab9(2131624318, bm.M(130.0f), bm.M(130.0f)));
+        addView(mf0Var, x2f.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        xyb.X(textView, vxb.u6, rxbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, x2f.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
         }
-        if (obj != null && ll9.class == obj.getClass()) {
-            ll9 ll9Var = (ll9) obj;
-            if (this.a.equals(ll9Var.a) && Objects.equals(this.b, ll9Var.b)) {
-                return true;
-            }
-        }
-        return false;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

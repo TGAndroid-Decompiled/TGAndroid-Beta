@@ -1,3 +1,3 @@
 package defpackage;
-public interface lsf extends qsf {
+public abstract class lsf {
 }

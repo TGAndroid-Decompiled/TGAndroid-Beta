@@ -1,319 +1,62 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
-public final class s85 {
-    public static final long[] l = {4000, 10000, 30000, 60000, 120000};
-    public static final s85[] m = new s85[4];
-    public final int a;
-    public TL_wallet.walletStakingInfo b;
-    public long c;
-    public TL_wallet.walletStakingInfo e;
-    public int i;
-    public int j;
-    public boolean k;
-    public int d = -1;
-    public int f = -1;
-    public final l85 g = new Runnable(this) {
-        public final s85 b;
+public final class s85 implements jmc {
+    public final byte a;
+    public final a b;
 
-        {
-            this.b = this;
-        }
-
-        @Override
-        public final void run() {
-            byte b = r2;
-            s85 s85Var = this.b;
-            switch (b) {
-                case 0:
-                    if (s85Var.f >= 0) {
-                        s85Var.g(true);
-                        int i = s85Var.f + 1;
-                        s85Var.f = i;
-                        if (i >= 5) {
-                            s85Var.m();
-                            return;
-                        } else {
-                            am.g3(s85Var.g, s85.l[i]);
-                            return;
-                        }
-                    }
-                    return;
-                default:
-                    s85Var.i = 0;
-                    s85Var.g(true);
-                    c.D(s85Var.a).M();
-                    return;
-            }
-        }
-    };
-    public final l85 h = new Runnable(this) {
-        public final s85 b;
-
-        {
-            this.b = this;
-        }
-
-        @Override
-        public final void run() {
-            byte b = r2;
-            s85 s85Var = this.b;
-            switch (b) {
-                case 0:
-                    if (s85Var.f >= 0) {
-                        s85Var.g(true);
-                        int i = s85Var.f + 1;
-                        s85Var.f = i;
-                        if (i >= 5) {
-                            s85Var.m();
-                            return;
-                        } else {
-                            am.g3(s85Var.g, s85.l[i]);
-                            return;
-                        }
-                    }
-                    return;
-                default:
-                    s85Var.i = 0;
-                    s85Var.g(true);
-                    c.D(s85Var.a).M();
-                    return;
-            }
-        }
-    };
-
-    public s85(int i) {
-        this.a = i;
-        TL_wallet.walletStakingInfo walletstakinginfo = null;
-        try {
-            String string = i().getString("info", null);
-            if (!TextUtils.isEmpty(string)) {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                TL_wallet.walletStakingInfo TLdeserialize = TL_wallet.walletStakingInfo.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                serializedData.cleanup();
-                walletstakinginfo = TLdeserialize;
-            }
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-        this.b = walletstakinginfo;
-        this.j = i().getInt("no_pending_since", 0);
+    public s85(a aVar, byte b) {
+        this.a = b;
+        this.b = aVar;
     }
 
-    public static String a(int i) {
-        int max = Math.max(0, i);
-        int i2 = max / 3600;
-        int i3 = (max / 60) % 60;
-        int i4 = max % 60;
-        if (i2 > 0) {
-            return String.format(Locale.US, "%d:%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
-        }
-        return String.format(Locale.US, "%d:%02d", Integer.valueOf(i3), Integer.valueOf(i4));
-    }
-
-    public static s85 c(int i) {
-        s85 s85Var;
-        s85[] s85VarArr = m;
-        s85 s85Var2 = s85VarArr[i];
-        if (s85Var2 == null) {
-            synchronized (s85.class) {
-                s85Var = s85VarArr[i];
-                if (s85Var == null) {
-                    s85Var = new s85(i);
-                    s85VarArr[i] = s85Var;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        a aVar = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
+                String str2 = (String) obj2;
+                c cVar = aVar.d;
+                if (importedWalletProof == null) {
+                    if (str2 != null) {
+                        str = str2;
+                    }
+                    c.m("disable backup: failed to prove challenge: ".concat(str));
+                    return;
                 }
-            }
-            return s85Var;
-        }
-        return s85Var2;
-    }
-
-    public final TL_wallet.walletStakingInfo b() {
-        if (e()) {
-            return this.b;
-        }
-        return null;
-    }
-
-    public final boolean d(TL_wallet.walletTransaction wallettransaction) {
-        TL_wallet.walletStakingInfo b;
-        if (wallettransaction != null) {
-            TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-            if ((walletTransactionPeer instanceof TL_wallet.walletTransactionPeerStaking) && (((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer).action instanceof TL_wallet.walletStakingActionWithdrawPending) && (b = b()) != null && b.pending_ton > 0 && wallettransaction.date >= this.j) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (li7.s1(this.a).n4.A0.f && c.D(this.a).P()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean f() {
-        if (!this.k && this.f < 0 && !c.D(this.a).J()) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void g(boolean z) {
-        if (e() && this.d < 0) {
-            if (z || this.b == null || SystemClock.elapsedRealtime() - this.c >= 60000) {
-                this.d = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_wallet.getStakingInfo(), new sc((byte) 0), new qx4(this, (byte) 6));
-            }
-        }
-    }
-
-    public final void h(TL_wallet.walletStakingInfo walletstakinginfo) {
-        l85 l85Var = this.g;
-        am.r(l85Var);
-        this.e = walletstakinginfo;
-        this.f = 0;
-        am.g3(l85Var, l[0]);
-        ru7.f(this.a).k(ru7.g4, new Object[0]);
-    }
-
-    public final SharedPreferences i() {
-        return kq1.m(new StringBuilder("wallet_staking_"), this.a, a.b, 0);
-    }
-
-    public final void j(final TLMethod tLMethod, final boolean z, final q85 q85Var, final o85 o85Var, final p85 p85Var, final e3d e3dVar) {
-        int i = this.a;
-        if (z) {
-            if (f()) {
-                e3dVar.a("WALLET_STAKING_BUSY");
+                TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
+                disablebackup.new_public_key = aVar.c;
+                TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
+                disablebackup.proof = walletownershipproof;
+                walletownershipproof.signature = importedWalletProof.signature;
+                walletownershipproof.timestamp = importedWalletProof.timestamp;
+                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new tc((byte) 0), new s85(aVar, (byte) 1));
                 return;
-            } else {
-                this.k = true;
-                ru7.f(i).k(ru7.g4, new Object[0]);
-            }
-        }
-        final t75 t75Var = new t75(this, e3dVar, (byte) 1);
-        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new sc((byte) 0), new qkc() {
-            @Override
-            public final void a(Object obj, Object obj2) {
-                String str;
-                TL_wallet.walletStakingPrepared walletstakingprepared = (TL_wallet.walletStakingPrepared) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                s85 s85Var = s85.this;
-                q85 q85Var2 = q85Var;
-                o85 o85Var2 = o85Var;
-                p85 p85Var2 = p85Var;
-                t75 t75Var2 = t75Var;
-                if (tL_error == null) {
-                    if (walletstakingprepared == null) {
-                        str = "NULL_RESPONSE";
-                    } else {
-                        String mo23a = q85Var2.mo23a(walletstakingprepared);
-                        if (mo23a != null) {
-                            lf4.d("wallet staking: prepared value " + walletstakingprepared.value + " refused");
-                            t75Var2.a(mo23a);
-                            return;
-                        }
-                        c D = c.D(s85Var.a);
-                        if (D.I()) {
-                            t75Var2.a("WALLET_STAKING_TRANSFER_PENDING");
-                            return;
-                        } else if (walletstakingprepared.value + 5000000 > D.A()) {
-                            t75Var2.a("WALLET_STAKING_BALANCE_LOW");
-                            return;
-                        } else {
-                            e85 e85Var = new e85(walletstakingprepared.destination, walletstakingprepared.value, walletstakingprepared.body, null, 3);
-                            TL_wallet.WalletStakingAction run = o85Var2.run();
-                            long a = p85Var2.a(walletstakingprepared);
-                            e85Var.k = run;
-                            e85Var.l = a;
-                            TL_wallet.walletStakingInfo walletstakinginfo = s85Var.b;
-                            D.s0(e85Var, t75Var2, new qd(s85Var, walletstakinginfo, D, (byte) 21), new ci4(s85Var, walletstakinginfo, (byte) 22));
-                            return;
-                        }
+            default:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                ?? r5 = (TLRPC.TL_error) obj2;
+                c cVar2 = aVar.d;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
+                    if (r5 != 0) {
+                        str = r5;
                     }
-                } else {
-                    str = tL_error.text;
+                    sb.append((Object) str);
+                    c.m(sb.toString());
+                    return;
                 }
-                if (z && "WALLET_STAKING_POOL_UNREACHABLE".equals(str)) {
-                    am.g3(new ze7(s85Var, tLMethod, q85Var2, o85Var2, p85Var2, e3dVar, (byte) 11), 1500L);
-                } else {
-                    t75Var2.a(str);
-                }
-            }
-        });
-    }
-
-    public final int k() {
-        int i;
-        TL_wallet.walletStakingInfo b = b();
-        if (b == null || (i = b.round_closes_at) <= 0) {
-            return 0;
+                cVar2.D0(walletState);
+                cVar2.c0();
+                bm.g3(new cp3((byte) 9), 1000L);
+                return;
         }
-        return Math.max(0, i - ConnectionsManager.getInstance(this.a).getCurrentTime());
-    }
-
-    public final void l(TL_wallet.walletStakingInfo walletstakinginfo) {
-        long j;
-        TL_wallet.walletStakingInfo walletstakinginfo2;
-        int i;
-        TL_wallet.walletStakingInfo walletstakinginfo3 = this.b;
-        if (walletstakinginfo3 != null) {
-            j = walletstakinginfo3.pending_ton;
-        } else {
-            j = 0;
-        }
-        this.b = walletstakinginfo;
-        this.c = SystemClock.elapsedRealtime();
-        int i2 = this.a;
-        if (walletstakinginfo == null) {
-            i().edit().remove("info").apply();
-        } else {
-            SerializedData serializedData = new SerializedData(walletstakinginfo.getObjectSize());
-            walletstakinginfo.serializeToStream(serializedData);
-            i().edit().putString("info", Utilities.f(serializedData.toByteArray())).apply();
-            serializedData.cleanup();
-            if (walletstakinginfo.pending_ton <= 0 && this.f < 0) {
-                this.j = Math.max(this.j, ConnectionsManager.getInstance(i2).getCurrentTime() - 150);
-                i().edit().putInt("no_pending_since", this.j).apply();
-            }
-        }
-        if (walletstakinginfo != null && j > 0 && walletstakinginfo.pending_ton < j) {
-            c.D(i2).M();
-        }
-        TL_wallet.walletStakingInfo walletstakinginfo4 = this.b;
-        l85 l85Var = this.h;
-        if (walletstakinginfo4 != null && walletstakinginfo4.pending_ton > 0 && (i = walletstakinginfo4.round_closes_at) > 0) {
-            if (this.i != i) {
-                this.i = i;
-                am.r(l85Var);
-                am.g3(l85Var, (k() * 1000) + 30000);
-            }
-        } else {
-            am.r(l85Var);
-            this.i = 0;
-        }
-        if (this.f >= 0 && ((walletstakinginfo2 = this.e) == null || walletstakinginfo == null ? walletstakinginfo2 != walletstakinginfo : !(Math.abs(walletstakinginfo2.staked - walletstakinginfo.staked) < 10000000 && walletstakinginfo2.pending_ton == walletstakinginfo.pending_ton && Math.abs(walletstakinginfo2.available - walletstakinginfo.available) < 10000000))) {
-            m();
-        }
-        ru7.f(i2).k(ru7.g4, new Object[0]);
-    }
-
-    public final void m() {
-        am.r(this.g);
-        this.f = -1;
-        this.e = null;
-        ru7.f(this.a).k(ru7.g4, new Object[0]);
     }
 }

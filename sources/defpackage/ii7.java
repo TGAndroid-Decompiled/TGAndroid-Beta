@@ -2,8 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class ii7 {
-    public ArrayList a;
-    public Integer b;
-    public long c;
-    public boolean d;
+    public boolean a;
+    public final ArrayList b = new ArrayList();
+    public int c;
 }

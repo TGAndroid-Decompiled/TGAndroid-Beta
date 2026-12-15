@@ -1,60 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class eyb extends AnimatorListenerAdapter {
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+public final class eyb implements lf9, vd {
     public final byte a;
-    public final zyb b;
+    public final ThemeActivity b;
 
-    public eyb(zyb zybVar, byte b) {
+    public eyb(ThemeActivity themeActivity, byte b) {
         this.a = b;
-        this.b = zybVar;
+        this.b = themeActivity;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        zyb zybVar = this.b;
+        ThemeActivity themeActivity = this.b;
         switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                zybVar.z0.invalidate();
-                zybVar.y0[1].setVisibility(8);
-                zybVar.e2 = null;
-                return;
             case 1:
-                zybVar.D0 = null;
-                return;
-            case 2:
-                if (zybVar.F0.getTag() == null) {
-                    zybVar.F0.setVisibility(4);
-                }
-                zybVar.J0 = null;
-                return;
-            case 3:
-                if (zybVar.G0.getTag() == null) {
-                    zybVar.G0.setVisibility(4);
-                }
-                zybVar.K0 = null;
-                return;
-            case 4:
-                pi1 pi1Var = zybVar.j2;
-                if (pi1Var != null) {
-                    if (pi1Var.getParent() != null) {
-                        ((ViewGroup) zybVar.j2.getParent()).removeView(zybVar.j2);
-                    }
-                    zybVar.j2 = null;
-                }
-                zybVar.l2 = null;
-                super.onAnimationEnd(animator);
+                dk.T(themeActivity, 0, null, null);
                 return;
             default:
-                if (!zybVar.r1.b()) {
-                    zybVar.T1.setVisibility(8);
-                    return;
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
                 }
                 return;
         }
+    }
+
+    @Override
+    public final int run() {
+        return this.b.B0();
     }
 }

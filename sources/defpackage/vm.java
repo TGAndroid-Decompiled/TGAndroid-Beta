@@ -1,37 +1,36 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
-public final class vm implements xm {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public an d;
-    public Rect e;
-    public pm f;
-    public wx3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vm extends AnimatorListenerAdapter {
+    public final byte a;
+    public final bn b;
 
-    public vm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public vm(bn bnVar, byte b) {
+        this.a = b;
+        this.b = bnVar;
     }
 
     @Override
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
-        }
-        if (this.b && view.getParent() != null) {
-            ((View) view.getParent()).invalidate();
-        } else {
-            view.invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bn bnVar = this.b;
+        switch (b) {
+            case 0:
+                bn.e(bnVar);
+                bn.f();
+                return;
+            case 1:
+                bn.e(bnVar);
+                if (bn.a(bnVar) != null) {
+                    bn.a(bnVar).run();
+                    bn.d(bnVar);
+                    return;
+                }
+                return;
+            default:
+                bn.b(bnVar);
+                return;
         }
     }
 }

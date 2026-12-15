@@ -1,78 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.DashPathEffect;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.widget.FrameLayout;
-public abstract class o64 extends FrameLayout {
-    public final Paint a;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class o64 extends View {
+    public tv9 a;
     public final Paint b;
     public final Paint c;
-    public int d;
-    public final fn e;
-    public boolean f;
-    public final p64 h;
+    public final Paint d;
+    public final RectF e;
+    public final Drawable f;
+    public final String h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
 
-    public o64(p64 p64Var, Context context) {
-        super(context);
-        this.h = p64Var;
+    public o64(Activity activity) {
+        super(activity);
+        this.b = new Paint(1);
         Paint paint = new Paint(1);
-        this.a = paint;
+        this.c = paint;
         Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.e = new fn(this, 0L, 250L, r63.h);
-        this.f = true;
-        setWillNotDraw(false);
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(am.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setPathEffect(new DashPathEffect(new float[]{am.M(10.0f), am.M(10.0f)}, 0.5f));
-        paint.setShadowLayer(am.O(0.75f), 0.0f, 0.0f, 1342177280);
-        paint2.setColor(-15033089);
-        paint3.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(am.O(2.66f));
-        paint3.setShadowLayer(am.O(0.75f), 0.0f, 0.0f, 1342177280);
-    }
-
-    public int a(float f, float f2) {
-        float M = am.M(19.5f);
-        float M2 = am.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float y = kq1.y(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
-            return 2;
-        }
-        return 0;
-    }
-
-    public final void b() {
-        p64 p64Var = this.h;
-        vd9 selectionBounds = p64Var.getSelectionBounds();
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        layoutParams.leftMargin = (int) selectionBounds.a;
-        layoutParams.topMargin = (int) selectionBounds.b;
-        layoutParams.width = (int) selectionBounds.c;
-        layoutParams.height = (int) selectionBounds.d;
-        setLayoutParams(layoutParams);
-        setRotation(p64Var.getRotation());
-    }
-
-    public float getShowAlpha() {
-        return this.e.d(this.f);
+        this.d = paint2;
+        this.e = new RectF();
+        this.n = -761748;
+        this.r = bm.M(26.0f);
+        this.s = 255;
+        this.w = 0;
+        Drawable mutate = getContext().getDrawable(2131230921).mutate();
+        this.f = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        paint.setTextSize(bm.M(18.0f));
+        paint.setTypeface(bm.o());
+        Paint.Align align = Paint.Align.CENTER;
+        paint.setTextAlign(align);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setTextSize(bm.M(18.0f));
+        paint2.setTypeface(bm.o());
+        paint2.setTextAlign(align);
+        paint2.setColor(-16777216);
+        setLayerType(2, null);
+        setClickable(true);
+        this.h = fi6.M0(2131752000, null);
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o64.onTouchEvent(android.view.MotionEvent):boolean");
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        tv9 tv9Var = this.a;
+        if (tv9Var != null) {
+            tv9Var.setState(getDrawableState());
+        }
+    }
+
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        tv9 tv9Var = this.a;
+        if (tv9Var != null) {
+            tv9Var.jumpToCurrentState();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        int i = this.n;
+        Paint paint = this.b;
+        paint.setColor(i);
+        RectF rectF = this.e;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        float f = this.r;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        Drawable drawable = this.f;
+        drawable.setBounds((int) (width - (drawable.getIntrinsicWidth() / 2.0f)), (int) (height - (drawable.getIntrinsicHeight() / 2)), (int) ((drawable.getIntrinsicWidth() / 2) + width), (int) ((drawable.getIntrinsicHeight() / 2) + height));
+        drawable.setAlpha(this.s);
+        drawable.draw(canvas);
+        int i2 = this.w;
+        Paint paint2 = this.c;
+        paint2.setAlpha(i2);
+        Paint paint3 = this.d;
+        paint3.setAlpha((this.w / 255) * 38);
+        String str = this.h;
+        canvas.drawText(str, width, bm.M(6.0f) + height, paint2);
+        canvas.drawText(str, width, height + bm.M(6.0f), paint3);
+        if (this.a == null) {
+            tv9 V = vxb.V(vxb.v0(null, vxb.c6, false), 8, 8);
+            this.a = V;
+            V.setCallback(this);
+        }
+        this.a.setBounds(0, 0, getWidth(), getHeight());
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.a != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

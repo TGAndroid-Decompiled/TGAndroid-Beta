@@ -1,3 +1,3 @@
 package defpackage;
-public final class c03 extends Error {
+public interface c03 {
 }

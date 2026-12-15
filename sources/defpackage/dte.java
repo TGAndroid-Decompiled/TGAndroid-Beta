@@ -1,17 +1,105 @@
 package defpackage;
-public final class dte implements fy7 {
-    public static final dte a = new Object();
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class dte extends yue {
+    public final w0e a;
+    public final int b;
+
+    public dte(w0e w0eVar) {
+        w0eVar.getClass();
+        this.a = w0eVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            w0e w0eVar2 = this.a;
+            if (i >= w0eVar2.s) {
+                break;
+            }
+            int a = ((yue) w0eVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
+            }
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 <= 8) {
+            return;
+        }
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final int a() {
+        return this.b;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        w0e w0eVar = this.a;
+        int i = w0eVar.s;
+        yue yueVar = (yue) obj;
+        int zza = yueVar.zza();
+        int c = yue.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - yueVar.zza();
         }
-        throw new ClassCastException();
+        w0e w0eVar2 = ((dte) yueVar).a;
+        int i2 = w0eVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((yue) w0eVar.get(i3)).compareTo((yue) w0eVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || dte.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((dte) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(yue.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        w0e w0eVar = this.a;
+        if (w0eVar.isEmpty()) {
+            return "[]";
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = w0eVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((yue) w0eVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(rrd.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(rrd.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            f57.a(e);
+            return null;
+        }
     }
 }

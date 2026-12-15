@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class icb implements vkc, wkc {
-    public final StickersActivity a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class icb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final jcb b;
 
-    @Override
-    public final Boolean h(ggc ggcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (ggcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.s0((xbb) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public icb(jcb jcbVar, byte b) {
+        this.a = b;
+        this.b = jcbVar;
     }
 
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.m0((ggc) obj, (View) obj2);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jcb jcbVar = this.b;
+        switch (b) {
+            case 0:
+                jcbVar.E = 1.0f;
+                jcbVar.invalidate();
+                jcbVar.H = null;
+                return;
+            case 1:
+                jcbVar.m(((Float) jcbVar.w.getAnimatedValue()).floatValue());
+                jcbVar.w = null;
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                jcbVar.G = null;
+                return;
+        }
     }
 }

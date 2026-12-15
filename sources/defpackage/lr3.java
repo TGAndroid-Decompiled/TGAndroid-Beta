@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-public final class lr3 {
-    public final DisplayCutout a;
+import java.util.concurrent.Executor;
+public final class lr3 implements Executor {
+    public static final lr3 a;
+    public static final lr3[] b;
 
-    public lr3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new lr3[]{r0};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lr3.class == obj.getClass()) {
-            return this.a.equals(((lr3) obj).a);
-        }
-        return false;
+    public static lr3 valueOf(String str) {
+        return (lr3) Enum.valueOf(lr3.class, str);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public static lr3[] values() {
+        return (lr3[]) b.clone();
     }
 
+    @Override
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
     public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
+        return "DirectExecutor";
     }
 }

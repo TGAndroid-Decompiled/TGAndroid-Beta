@@ -1,41 +1,36 @@
 package defpackage;
-public final class cb0 extends ja4 {
-    public final Integer a;
 
-    public cb0(Integer num) {
-        this.a = num;
+import java.util.Arrays;
+public final class cb0 extends ba4 {
+    public final byte[] a;
+    public final byte[] b;
+
+    public cb0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ja4)) {
-            return false;
-        }
-        Integer num = this.a;
-        cb0 cb0Var = (cb0) ((ja4) obj);
-        if (num == null) {
-            if (cb0Var.a == null) {
-                return true;
+        if (obj instanceof ba4) {
+            ba4 ba4Var = (ba4) obj;
+            boolean z = ba4Var instanceof cb0;
+            if (Arrays.equals(this.a, ((cb0) ba4Var).a)) {
+                if (Arrays.equals(this.b, ((cb0) ba4Var).b)) {
+                    return true;
+                }
             }
-            return false;
         }
-        return num.equals(cb0Var.a);
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        return 1000003 ^ hashCode;
+        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
     }
 }

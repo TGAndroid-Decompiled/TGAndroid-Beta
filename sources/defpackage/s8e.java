@@ -1,17 +1,16 @@
 package defpackage;
-public final class s8e implements fy7 {
-    public static final s8e a = new Object();
+public final class s8e extends x43 {
+    public final wm7 b;
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)));
+    public s8e(wm7 wm7Var) {
+        super((byte) 4);
+        this.b = wm7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        ytf b = guf.b();
+        wm7 wm7Var = this.b;
+        return new b2f(wm7Var, (ynb) obj, b, new bza(wm7Var.b(), (byte) 27));
     }
 }

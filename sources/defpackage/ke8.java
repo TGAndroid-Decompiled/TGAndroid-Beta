@@ -1,29 +1,64 @@
 package defpackage;
-public final class ke8 implements nu7 {
-    public final int a;
-    public final xkc b;
-    public final nu7[] c;
 
-    public ke8(int i, xkc xkcVar, nu7[] nu7VarArr) {
-        this.a = i;
-        this.b = xkcVar;
-        this.c = nu7VarArr;
+import org.telegram.messenger.ImageReceiver;
+public final class ke8 implements Runnable {
+    public final byte a;
+    public final gmb b;
+
+    public ke8(gmb gmbVar, byte b) {
+        this.a = b;
+        this.b = gmbVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ru7.u5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                xkc xkcVar = this.b;
-                if (xkcVar != null) {
-                    xkcVar.a(iArr);
+    public final void run() {
+        byte b = this.a;
+        gmb gmbVar = this.b;
+        switch (b) {
+            case 0:
+                gmbVar.U();
+                return;
+            case 1:
+                gmbVar.d0 = true;
+                gmbVar.k(true);
+                return;
+            case 2:
+                if (gmbVar.G != null) {
+                    vlb vlbVar = gmbVar.w;
+                    if (vlbVar != null) {
+                        zo5.c = true;
+                        vlbVar.setLayerType(2, null);
+                    }
+                    gmbVar.G.addListener(new plb(gmbVar, (byte) 0));
+                    gmbVar.G.setDuration(320L);
+                    gmbVar.G.setInterpolator(f73.h);
+                    gmbVar.G.start();
+                    return;
                 }
-                ru7.e().n(this.c[0], i3);
-            }
+                return;
+            case 3:
+                gmbVar.w0 = null;
+                gmbVar.U();
+                return;
+            case 4:
+                gmbVar.P(true);
+                return;
+            case 5:
+                gmbVar.W();
+                dmb dmbVar = gmbVar.t0;
+                ImageReceiver imageReceiver = dmbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(false, true);
+                }
+                ImageReceiver imageReceiver2 = dmbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.v0(false, true);
+                    return;
+                }
+                return;
+            default:
+                gmbVar.i();
+                return;
         }
     }
 }

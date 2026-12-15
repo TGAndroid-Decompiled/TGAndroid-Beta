@@ -1,193 +1,285 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.TreeSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class v23 implements Runnable {
-    public final boolean[] E;
-    public final xkc F;
-    public final vy0 G;
-    public final t23 H;
-    public final ewb I;
-    public final rtb J;
-    public final Context K;
-    public final boolean[] a;
-    public final int[] b;
-    public final jw3 c;
-    public final TreeSet d;
-    public final String[] e;
-    public final u23 f;
-    public final jw3 h;
-    public final int[] n;
-    public final ou6 r;
-    public final l61 s;
-    public final boolean w;
-    public final int x;
-    public final TLRPC.User y;
-
-    public v23(boolean[] zArr, int[] iArr, jw3 jw3Var, TreeSet treeSet, String[] strArr, u23 u23Var, jw3 jw3Var2, int[] iArr2, ou6 ou6Var, l61 l61Var, boolean z, int i, TLRPC.User user, boolean[] zArr2, xkc xkcVar, vy0 vy0Var, t23 t23Var, ewb ewbVar, rtb rtbVar, Context context) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = jw3Var;
-        this.d = treeSet;
-        this.e = strArr;
-        this.f = u23Var;
-        this.h = jw3Var2;
-        this.n = iArr2;
-        this.r = ou6Var;
-        this.s = l61Var;
-        this.w = z;
-        this.x = i;
-        this.y = user;
-        this.E = zArr2;
-        this.F = xkcVar;
-        this.G = vy0Var;
-        this.H = t23Var;
-        this.I = ewbVar;
-        this.J = rtbVar;
-        this.K = context;
-    }
+import android.view.MenuItem;
+import java.io.File;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class v23 implements Comparator {
+    public final byte a;
 
     @Override
-    public final void run() {
-        final jw3 jw3Var = this.h;
-        iw3 iw3Var = jw3Var.d;
-        final boolean[] zArr = this.a;
-        if (!zArr[0]) {
-            final int[] iArr = this.b;
-            if (iArr[0] < 0) {
-                final jw3 jw3Var2 = this.c;
-                String charSequence = jw3Var2.getText().toString();
-                StringBuilder r = ah4.r(charSequence);
-                String str = "bot";
-                boolean a = y23.a(charSequence, "bot");
-                final TreeSet treeSet = this.d;
-                r.append((a || y23.c(charSequence, treeSet) != null) ? "" : "");
-                String sb = r.toString();
-                final String[] strArr = this.e;
-                if (!TextUtils.equals(strArr[0], sb)) {
-                    this.f.run();
-                    return;
-                }
-                String trim = iw3Var.getText().toString().trim();
-                boolean isEmpty = TextUtils.isEmpty(trim);
-                final int[] iArr2 = this.n;
-                if (isEmpty) {
-                    int i = -iArr2[0];
-                    iArr2[0] = i;
-                    am.D3(i, jw3Var, null);
-                    return;
-                }
-                this.r.run();
-                final l61 l61Var = this.s;
-                l61Var.setLoading(true);
-                l61Var.setEnabled(false);
-                iw3Var.setEnabled(false);
-                jw3Var2.d.setEnabled(false);
-                final TL_bots.createBot createbot = new TL_bots.createBot();
-                createbot.via_deeplink = this.w;
-                createbot.username = strArr[0];
-                createbot.name = trim;
-                final int i2 = this.x;
-                li7 s1 = li7.s1(i2);
-                final TLRPC.User user = this.y;
-                createbot.manager_id = s1.q1(user);
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                sc scVar = new sc((byte) 0);
-                final boolean[] zArr2 = this.E;
-                final xkc xkcVar = this.F;
-                final vy0 vy0Var = this.G;
-                final t23 t23Var = this.H;
-                final ewb ewbVar = this.I;
-                final rtb rtbVar = this.J;
-                final Context context = this.K;
-                iArr[0] = connectionsManager.sendRequestTyped(createbot, scVar, new qkc() {
-                    @Override
-                    public final void a(Object obj, Object obj2) {
-                        String r2;
-                        String a0;
-                        TLRPC.User user2 = (TLRPC.User) obj;
-                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                        if (!zArr[0]) {
-                            iArr[0] = -1;
-                            l61 l61Var2 = l61Var;
-                            l61Var2.setLoading(false);
-                            l61Var2.setEnabled(true);
-                            jw3Var.d.setEnabled(true);
-                            jw3Var2.d.setEnabled(true);
-                            int i3 = i2;
-                            vy0 vy0Var2 = vy0Var;
-                            if (user2 != null) {
-                                zArr2[0] = true;
-                                li7.s1(i3).j4(user2, false, false);
-                                ArrayList arrayList = new ArrayList();
-                                arrayList.add(user2);
-                                zk7.a0(i3).o1(arrayList, null, false, false);
-                                xkcVar.a(user2);
-                                vy0Var2.dismiss();
-                            } else if (tL_error != null) {
-                                String str2 = createbot.username;
-                                String str3 = tL_error.text;
-                                TreeSet treeSet2 = treeSet;
-                                t23 t23Var2 = t23Var;
-                                ewb ewbVar2 = ewbVar;
-                                CharSequence d = y23.d(i3, str2, treeSet2, str3, t23Var2, ewbVar2);
-                                if (d != null) {
-                                    strArr[0] = null;
-                                    l61Var2.setEnabled(false);
-                                    rtb rtbVar2 = rtbVar;
-                                    rtbVar2.setText(d);
-                                    hxb.X(rtbVar2.getTextView(), jwb.q7, ewbVar2);
-                                    int[] iArr3 = iArr2;
-                                    int i4 = -iArr3[0];
-                                    iArr3[0] = i4;
-                                    am.D3(i4, rtbVar2, null);
-                                } else if ("BOT_CREATE_LIMIT_EXCEEDED".equalsIgnoreCase(tL_error.text)) {
-                                    fs fsVar = li7.s1(i3).n4;
-                                    boolean p = djc.h(i3).p();
-                                    m41 m41Var = new m41(vy0Var2.E, ewbVar2);
-                                    String M0 = jh6.M0(2131751694, null);
-                                    if (p) {
-                                        a0 = jh6.a0(null, null, 2131751697, Integer.valueOf(fsVar.Z.f()));
-                                    } else {
-                                        a0 = jh6.a0(null, null, 2131751696, Integer.valueOf(fsVar.Z.f()), Integer.valueOf(fsVar.Y.f()));
-                                    }
-                                    SpannableStringBuilder N2 = am.N2(a0, jwb.w0(jwb.vj, ewbVar2), new iy0(vy0Var2, (byte) 3));
-                                    gx2 gx2Var = new gx2(vy0Var2, context, (byte) 8);
-                                    int t = am.t(N2, "@BotFather");
-                                    if (t >= 0) {
-                                        N2.setSpan(new r1((Object) ewbVar2, (Runnable) gx2Var, (byte) 6), t, t + 10, 33);
-                                    }
-                                    e41 I = m41Var.I(2131624012, M0, N2);
-                                    I.j = 8000;
-                                    I.j();
-                                } else {
-                                    String str4 = tL_error.text;
-                                    if (str4 != null && str4.startsWith("FLOOD_WAIT_")) {
-                                        new m41(vy0Var2.E, ewbVar2).I(2131624012, jh6.M0(2131751694, null), jh6.a0(null, null, 2131751695, jh6.z(Integer.parseInt(tL_error.text.substring(11))))).j();
-                                    } else if ("MANAGER_PERMISSION_MISSING".equalsIgnoreCase(tL_error.text)) {
-                                        TLRPC.User user3 = user;
-                                        if (!TextUtils.isEmpty(rjc.p(user3))) {
-                                            r2 = "@" + rjc.p(user3);
-                                        } else {
-                                            r2 = rjc.r(user3);
-                                        }
-                                        new m41(vy0Var2.E, ewbVar2).Q(2131624012, 36, am.O2(jwb.w0(jwb.vj, ewbVar2), jh6.a0(null, null, 2131751689, r2))).j();
-                                    } else {
-                                        zr8.u(vy0Var2.E, ewbVar2, tL_error, false);
-                                    }
-                                }
-                                am.w1(vy0Var2.getCurrentFocus());
-                            }
+    public final int compare(Object obj, Object obj2) {
+        long[] jArr;
+        long[] jArr2;
+        long j;
+        long j2;
+        long j3;
+        n28 n28Var;
+        n28 a;
+        int i;
+        int i2;
+        int i3;
+        int i4 = -1;
+        switch (this.a) {
+            case 0:
+                return ((File) obj2).getName().compareTo(((File) obj).getName());
+            case 1:
+                String name = ((File) obj).getName();
+                byte b = w23.f;
+                return name.substring(0, b).compareTo(((File) obj2).getName().substring(0, b));
+            case 2:
+                ht3 ht3Var = (ht3) obj;
+                ht3 ht3Var2 = (ht3) obj2;
+                int x = it3.x(8);
+                int i5 = 0;
+                boolean z = false;
+                boolean z2 = false;
+                while (true) {
+                    int[] iArr = ht3Var.a;
+                    jArr = ht3Var.b;
+                    if (i5 < iArr.length) {
+                        int i6 = iArr[i5];
+                        z = z;
+                        if ((i6 & 4) != 0) {
+                            z = true;
+                        }
+                        z2 = z2;
+                        if ((i6 & 8) != 0) {
+                            z2 = true;
+                        }
+                        if (!z || !z2) {
+                            i5++;
+                            z = z;
+                            z2 = z2;
                         }
                     }
-                }, 1024);
-            }
+                }
+                int i7 = 0;
+                boolean z3 = false;
+                boolean z4 = false;
+                while (true) {
+                    int[] iArr2 = ht3Var2.a;
+                    jArr2 = ht3Var2.b;
+                    if (i7 < iArr2.length) {
+                        int i8 = iArr2[i7];
+                        z3 = z3;
+                        if ((i8 & 4) != 0) {
+                            z3 = true;
+                        }
+                        z4 = z4;
+                        if ((i8 & 8) != 0) {
+                            z4 = true;
+                        }
+                        if (!z3 || !z4) {
+                            i7++;
+                            z3 = z3;
+                            z4 = z4;
+                        }
+                    }
+                }
+                long j4 = 0;
+                if (z) {
+                    j = jArr[1];
+                } else {
+                    j = 0;
+                }
+                if (z2) {
+                    j2 = jArr[x];
+                } else {
+                    j2 = 0;
+                }
+                long j5 = j + j2 + (ht3Var.e ? 1L : 0L);
+                if (z3) {
+                    j3 = jArr2[1];
+                } else {
+                    j3 = 0;
+                }
+                if (z4) {
+                    j4 = jArr2[x];
+                }
+                int i9 = (j5 > (j3 + j4 + (ht3Var2.e ? 1L : 0L)) ? 1 : (j5 == (j3 + j4 + (ht3Var2.e ? 1L : 0L)) ? 0 : -1));
+                if (i9 > 0) {
+                    return 1;
+                }
+                if (i9 >= 0) {
+                    return 0;
+                }
+                return -1;
+            case 3:
+                return Long.compare(((rb3) obj2).c, ((rb3) obj).c);
+            case 4:
+                Integer num = (Integer) obj;
+                Integer num2 = (Integer) obj2;
+                if (num.intValue() == -1) {
+                    if (num2.intValue() != -1) {
+                        return -1;
+                    }
+                    return 0;
+                } else if (num2.intValue() == -1) {
+                    return 1;
+                } else {
+                    return num.intValue() - num2.intValue();
+                }
+            case 5:
+                return Integer.compare(((zf3) ((List) obj).get(0)).f, ((zf3) ((List) obj2).get(0)).f);
+            case 6:
+                List list = (List) obj;
+                List list2 = (List) obj2;
+                return yr2.f(gg3.c((gg3) Collections.max(list, new v23((byte) 9)), (gg3) Collections.max(list2, new v23((byte) 9)))).a(list.size(), list2.size()).b((gg3) Collections.max(list, new v23((byte) 10)), (gg3) Collections.max(list2, new v23((byte) 10)), new v23((byte) 10)).e();
+            case 7:
+                return ((yf3) Collections.max((List) obj)).compareTo((yf3) Collections.max((List) obj2));
+            case 8:
+                return ((dg3) ((List) obj).get(0)).compareTo((dg3) ((List) obj2).get(0));
+            case 9:
+                return gg3.c((gg3) obj, (gg3) obj2);
+            case 10:
+                gg3 gg3Var = (gg3) obj;
+                gg3 gg3Var2 = (gg3) obj2;
+                boolean z5 = gg3Var.e;
+                int i10 = gg3Var.s;
+                if (z5 && gg3Var.n) {
+                    a = hg3.l;
+                    n28Var = a;
+                } else {
+                    n28 n28Var2 = hg3.l;
+                    n28Var = n28Var2;
+                    a = n28Var2.a();
+                }
+                boolean z6 = gg3Var.f.F;
+                as2 as2Var = as2.a;
+                if (z6) {
+                    as2Var = as2Var.b(Integer.valueOf(i10), Integer.valueOf(gg3Var2.s), n28Var.a());
+                }
+                as2 b2 = as2Var.c(gg3Var.P, gg3Var2.P).b(Integer.valueOf(gg3Var.w), Integer.valueOf(gg3Var2.w), a);
+                if (gg3Var.L && gg3Var.N) {
+                    b2 = b2.a(gg3Var.O, gg3Var2.O);
+                }
+                return b2.c(gg3Var.M, gg3Var2.M).b(Integer.valueOf(i10), Integer.valueOf(gg3Var2.s), a).e();
+            case 11:
+                i = ((jj3) obj2).b;
+                i2 = ((jj3) obj).b;
+                break;
+            case 12:
+                int i11 = (wkc.h(((Integer) obj).intValue()).Z > wkc.h(((Integer) obj2).intValue()).Z ? 1 : (wkc.h(((Integer) obj).intValue()).Z == wkc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
+                if (i11 > 0) {
+                    return 1;
+                }
+                if (i11 < 0) {
+                    return -1;
+                }
+                return 0;
+            case 13:
+                int i12 = ((ko3) obj).b;
+                int i13 = ((ko3) obj2).b;
+                if (i12 < i13) {
+                    return 1;
+                }
+                if (i12 > i13) {
+                    return -1;
+                }
+                return 0;
+            case 14:
+                Integer num3 = 0;
+                HashMap hashMap = oy3.h;
+                Integer num4 = (Integer) hashMap.get((String) obj);
+                Integer num5 = (Integer) hashMap.get((String) obj2);
+                if (num4 == null) {
+                    num4 = num3;
+                }
+                if (num5 != null) {
+                    num3 = num5;
+                }
+                if (num4.intValue() > num3.intValue()) {
+                    return -1;
+                }
+                if (num4.intValue() < num3.intValue()) {
+                    return 1;
+                }
+                return 0;
+            case 15:
+                ud9 ud9Var = (ud9) obj2;
+                String str = ((ud9) obj).f;
+                if (str != null && str.equals("❤")) {
+                    i3 = -1;
+                } else {
+                    i3 = 0;
+                }
+                String str2 = ud9Var.f;
+                return i3 - ((str2 == null || !str2.equals("❤")) ? 0 : 0);
+            case 16:
+                return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
+            case 17:
+                int i14 = (((cf4) obj).a > ((cf4) obj2).a ? 1 : (((cf4) obj).a == ((cf4) obj2).a ? 0 : -1));
+                if (i14 > 0) {
+                    return 1;
+                }
+                if (i14 < 0) {
+                    return -1;
+                }
+                return 0;
+            case 18:
+                return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
+            case 19:
+                List list3 = gq4.r;
+                return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
+            case 20:
+                byte[] bArr = (byte[]) obj;
+                byte[] bArr2 = (byte[]) obj2;
+                if (bArr.length != bArr2.length) {
+                    return bArr.length - bArr2.length;
+                }
+                for (int i15 = 0; i15 < bArr.length; i15++) {
+                    byte b3 = bArr[i15];
+                    byte b4 = bArr2[i15];
+                    if (b3 != b4) {
+                        return b3 - b4;
+                    }
+                }
+                return 0;
+            case 21:
+                return ix4.a((ix4) obj, (ix4) obj2);
+            case 22:
+                return Long.compare(((ix4) obj).b(), ((ix4) obj2).b());
+            case 23:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                int compare = Integer.compare(((Integer) entry2.getValue()).intValue(), ((Integer) entry.getValue()).intValue());
+                if (compare == 0) {
+                    return Long.compare(((Long) entry2.getKey()).longValue(), ((Long) entry.getKey()).longValue());
+                }
+                return compare;
+            case 24:
+                return Integer.compare(((v85) obj2).b, ((v85) obj).b);
+            case 25:
+                return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
+            case 26:
+                return ((en5) obj).a.compareTo(((en5) obj2).a);
+            case 27:
+                int i16 = ((yx2) obj).l;
+                int i17 = ((yx2) obj2).l;
+                if (i16 > i17) {
+                    return -1;
+                }
+                if (i16 < i17) {
+                    return 1;
+                }
+                return 0;
+            case 28:
+                i = ((eg6) obj2).c;
+                i2 = ((eg6) obj).c;
+                break;
+            default:
+                return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);
         }
+        return i - i2;
+    }
+
+    public v23(byte b) {
+        this.a = b;
     }
 }

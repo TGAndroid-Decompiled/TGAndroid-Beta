@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class q implements l9d, z8d {
+public final class q implements gbd, uad {
     public final byte a;
     public final Object b;
     public final int c;

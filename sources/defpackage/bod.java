@@ -1,34 +1,26 @@
 package defpackage;
-public abstract class bod {
-    public static final Class a;
-    public static final boolean b;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+import android.content.Context;
+public final class bod implements et2, sv3 {
+    @Override
+    public final Object H(mo2 mo2Var) {
+        return new m84(mo2Var.e(ym7.class));
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    @Override
+    public final ae0 a(Context context, String str, rv3 rv3Var) {
+        ae0 ae0Var = new ae0();
+        int a = rv3Var.a(context, str, true);
+        ae0Var.b = a;
+        if (a != 0) {
+            ae0Var.c = 1;
+            return ae0Var;
         }
-        return false;
+        int b = rv3Var.b(context, str);
+        ae0Var.a = b;
+        if (b != 0) {
+            ae0Var.c = -1;
+        }
+        return ae0Var;
     }
 }

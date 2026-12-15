@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class xb3 extends Exception {
+
+import android.view.MotionEvent;
+import android.view.View;
+public final class xb3 implements View.OnTouchListener {
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        return true;
+    }
 }

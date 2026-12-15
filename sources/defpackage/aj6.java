@@ -1,46 +1,23 @@
 package defpackage;
 
-import android.location.Location;
-import java.io.Serializable;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-public final class aj6 implements Runnable {
+import android.text.InputFilter;
+import android.text.Spanned;
+public final class aj6 implements InputFilter {
     public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Serializable d;
-    public final Object e;
-    public final Object f;
-
-    public aj6(zk7 zk7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 2;
-        this.c = zk7Var;
-        this.d = str;
-        this.b = i;
-        this.e = objArr;
-        this.f = countDownLatch;
-    }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aj6.run():void");
-    }
-
-    public aj6(zg0 zg0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
-        this.a = b;
-        this.c = zg0Var;
-        this.d = serializable;
-        this.e = obj;
-        this.b = i;
-        this.f = serializable2;
-    }
-
-    public aj6(Locale locale, Location location, int i, Locale locale2, qi6 qi6Var) {
-        this.a = (byte) 0;
-        this.c = locale;
-        this.e = location;
-        this.b = i;
-        this.d = locale2;
-        this.f = qi6Var;
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
+                }
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+        }
     }
 }

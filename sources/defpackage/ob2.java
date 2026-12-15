@@ -1,56 +1,75 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ob2 implements me9 {
-    public final qb2 a;
+import java.util.ArrayList;
+public final class ob2 extends fvb {
+    public final ub2 E;
+    public ValueAnimator x;
+    public int y;
 
-    public ob2(qb2 qb2Var) {
-        this.a = qb2Var;
+    public ob2(ub2 ub2Var, Context context, rxb rxbVar) {
+        super(12, rxbVar, context);
+        this.E = ub2Var;
+        this.y = -1;
     }
 
     @Override
-    public final void d(int i, View view) {
-        TLRPC.TL_username tL_username;
-        int i2;
-        int i3;
-        int i4;
-        qb2 qb2Var = this.a;
-        rb2 rb2Var = qb2Var.j3;
-        if ((view instanceof ag1) && (tL_username = ((ag1) view).w) != null) {
-            if (tL_username.editable) {
-                if (rb2Var.fragmentView instanceof ScrollView) {
-                    rb2Var.a.smoothScrollTo(0, rb2Var.E.getTop() - am.M(128.0f));
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.y != -1) {
+            ub2 ub2Var = this.E;
+            if (ub2Var.n != null) {
+                ArrayList arrayList = new ArrayList();
+                boolean z2 = false;
+                for (int i5 = 0; i5 < ub2Var.n.getChildCount(); i5++) {
+                    View childAt = ub2Var.n.getChildAt(i5);
+                    if (z2) {
+                        arrayList.add(childAt);
+                    } else if (childAt == this) {
+                        z2 = true;
+                    }
                 }
-                rb2Var.b.requestFocus();
-                am.H3(rb2Var.b);
-                return;
+                float height = this.y - getHeight();
+                ValueAnimator valueAnimator = this.x;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new yn1(arrayList, height, (byte) 4));
+                this.x.setInterpolator(f73.h);
+                this.x.setDuration(350L);
+                this.x.start();
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rb2Var.getResourceProvider(), qb2Var.getContext());
-            if (tL_username.active) {
-                i2 = 2131743238;
-            } else {
-                i2 = 2131743245;
-            }
-            String M0 = jh6.M0(i2, null);
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.S = M0;
-            if (tL_username.active) {
-                i3 = 2131743237;
-            } else {
-                i3 = 2131743244;
-            }
-            ceVar.U = jh6.M0(i3, null);
-            if (tL_username.active) {
-                i4 = 2131749055;
-            } else {
-                i4 = 2131745003;
-            }
-            alertDialog$Builder.j(jh6.M0(i4, null), new bf(this, tL_username, view, (byte) 27));
-            alertDialog$Builder.g(jh6.M0(2131752564, null), new p32((byte) 9));
-            alertDialog$Builder.o();
         }
+        this.y = getHeight();
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence) {
+        String str;
+        if (charSequence != 0) {
+            charSequence = bm.V2(charSequence.toString());
+            int indexOf = charSequence.toString().indexOf(10);
+            ub2 ub2Var = this.E;
+            if (indexOf >= 0) {
+                charSequence.replace(indexOf, indexOf + 1, " ");
+                charSequence.setSpan(new cs4(vxb.j7, ub2.a0(ub2Var)), 0, indexOf, 33);
+            }
+            whc[] whcVarArr = (whc[]) charSequence.getSpans(0, charSequence.length(), whc.class);
+            n7 n7Var = ub2Var.b;
+            if (n7Var != null && n7Var.getText() != null) {
+                str = ub2Var.b.getText().toString();
+            } else {
+                str = "";
+            }
+            for (int i = 0; i < whcVarArr.length; i++) {
+                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(whcVarArr[i]), charSequence.getSpanEnd(whcVarArr[i]), 33);
+                charSequence.removeSpan(whcVarArr[i]);
+            }
+        }
+        super.setText(charSequence);
     }
 }

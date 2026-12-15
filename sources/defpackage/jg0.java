@@ -1,36 +1,87 @@
 package defpackage;
-public final class jg0 {
-    public static final jg0 a;
-    public static final jg0 b;
-    public static final jg0 c;
-    public static final jg0 d;
-    public static final jg0[] e;
 
-    static {
-        ?? r0 = new Enum("AZTEC", 0);
-        a = r0;
-        Enum r1 = new Enum("CODABAR", 1);
-        Enum r3 = new Enum("CODE_39", 2);
-        Enum r5 = new Enum("CODE_93", 3);
-        ?? r7 = new Enum("CODE_128", 4);
-        b = r7;
-        Enum r9 = new Enum("DATA_MATRIX", 5);
-        Enum r11 = new Enum("EAN_8", 6);
-        Enum r13 = new Enum("EAN_13", 7);
-        Enum r15 = new Enum("ITF", 8);
-        Enum r2 = new Enum("MAXICODE", 9);
-        ?? r4 = new Enum("PDF_417", 10);
-        c = r4;
-        ?? r6 = new Enum("QR_CODE", 11);
-        d = r6;
-        e = new jg0[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, new Enum("RSS_14", 12), new Enum("RSS_EXPANDED", 13), new Enum("UPC_A", 14), new Enum("UPC_E", 15), new Enum("UPC_EAN_EXTENSION", 16)};
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+public final class jg0 extends x43 {
+    public final tqd b;
+
+    public jg0(tqd tqdVar) {
+        super((byte) 2);
+        this.b = tqdVar;
     }
 
-    public static jg0 valueOf(String str) {
-        return (jg0) Enum.valueOf(jg0.class, str);
+    @Override
+    public final void d() {
+        super.d();
+        this.b.l();
     }
 
-    public static jg0[] values() {
-        return (jg0[]) e.clone();
+    public final SparseArray h(jp3 jp3Var) {
+        ig0[] ig0VarArr;
+        if (jp3Var != null) {
+            bsf b = bsf.b(jp3Var);
+            Bitmap bitmap = (Bitmap) jp3Var.d;
+            tqd tqdVar = this.b;
+            if (bitmap != null) {
+                if (!tqdVar.k()) {
+                    ig0VarArr = new ig0[0];
+                } else {
+                    try {
+                        ez7 ez7Var = new ez7(bitmap);
+                        fkf fkfVar = (fkf) tqdVar.m();
+                        z6f.h(fkfVar);
+                        Parcel a = fkfVar.a();
+                        int i = l2e.a;
+                        a.writeStrongBinder(ez7Var);
+                        l2e.a(a, b);
+                        Parcel S = fkfVar.S(a, 2);
+                        ig0[] ig0VarArr2 = (ig0[]) S.createTypedArray(ig0.CREATOR);
+                        S.recycle();
+                        ig0VarArr = ig0VarArr2;
+                    } catch (RemoteException e) {
+                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
+                        ig0VarArr = new ig0[0];
+                    }
+                }
+                if (ig0VarArr == null) {
+                    ei6.j("Internal barcode detector error; check logcat output.");
+                    return null;
+                }
+            } else {
+                ByteBuffer u = jp3Var.u();
+                z6f.h(u);
+                if (!tqdVar.k()) {
+                    ig0VarArr = new ig0[0];
+                } else {
+                    try {
+                        ez7 ez7Var2 = new ez7(u);
+                        fkf fkfVar2 = (fkf) tqdVar.m();
+                        z6f.h(fkfVar2);
+                        Parcel a2 = fkfVar2.a();
+                        int i2 = l2e.a;
+                        a2.writeStrongBinder(ez7Var2);
+                        l2e.a(a2, b);
+                        Parcel S2 = fkfVar2.S(a2, 1);
+                        ig0[] ig0VarArr3 = (ig0[]) S2.createTypedArray(ig0.CREATOR);
+                        S2.recycle();
+                        ig0VarArr = ig0VarArr3;
+                    } catch (RemoteException e2) {
+                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
+                        ig0VarArr = new ig0[0];
+                    }
+                }
+            }
+            SparseArray sparseArray = new SparseArray(ig0VarArr.length);
+            for (ig0 ig0Var : ig0VarArr) {
+                sparseArray.append(ig0Var.b.hashCode(), ig0Var);
+            }
+            return sparseArray;
+        }
+        ei6.j("No frame supplied.");
+        return null;
     }
 }

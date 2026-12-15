@@ -1,73 +1,146 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class wj1 implements Runnable {
-    public final byte a;
-    public final sk1 b;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class wj1 extends ng0 {
+    public su5 i;
+    public su5 j;
 
-    public wj1(sk1 sk1Var, byte b) {
-        this.a = b;
-        this.b = sk1Var;
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        su5 su5Var = this.j;
+        su5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i4 = 0; i4 < su5Var.b; i4++) {
+                int u = (gmc.u(this.b.c) * su5Var.b(i4)) + position;
+                int i5 = this.b.c;
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 21) {
+                                if (i5 != 22) {
+                                    if (i5 != 268435456) {
+                                        if (i5 != 1342177280) {
+                                            if (i5 != 1610612736) {
+                                                if (i5 != 1879048192) {
+                                                    if (i5 != 1895825408) {
+                                                        if (i5 != 1912602624) {
+                                                            oad.d(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(u));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(u));
+                            }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            if (order == byteOrder) {
+                                i = u;
+                            } else {
+                                i = u + 2;
+                            }
+                            byte b = byteBuffer.get(i);
+                            byte b2 = byteBuffer.get(u + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                u += 2;
+                            }
+                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
+                            boolean z2 = true;
+                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            a7f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            if (l.remaining() < 3) {
+                                z2 = false;
+                            }
+                            a7f.f(z2);
+                            if (l.order() == byteOrder) {
+                                i2 = (i6 & 16711680) >> 16;
+                            } else {
+                                i2 = i6 & 255;
+                            }
+                            byte b3 = (byte) i2;
+                            byte b4 = (byte) ((65280 & i6) >> 8);
+                            if (l.order() == byteOrder) {
+                                i3 = i6 & 255;
+                            } else {
+                                i3 = (i6 & 16711680) >> 16;
+                            }
+                            l.put(b3).put(b4).put((byte) i3);
+                        }
+                        l.putFloat(byteBuffer.getFloat(u));
+                    } else {
+                        l.put(byteBuffer.get(u));
+                    }
+                }
+                l.putShort(byteBuffer.getShort(u));
+            }
+            position += this.b.d;
+        }
+        byteBuffer.position(limit);
+        l.flip();
     }
 
     @Override
-    public final void run() {
+    public final s30 h(s30 s30Var) {
         boolean z;
-        byte b = this.a;
-        boolean z2 = false;
-        sk1 sk1Var = this.b;
-        switch (b) {
-            case 0:
-                v11.u(sk1Var.getContext(), jh6.M0(2131748131, null));
-                return;
-            case 1:
-                v11.u(sk1Var.getContext(), jh6.M0(2131748097, null));
-                return;
-            case 2:
-                whc whcVar = sk1Var.X0;
-                if (whcVar != null) {
-                    boolean z3 = sk1Var.f0;
-                    if (sk1Var.R0 != -1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    rhc rhcVar = whcVar.h3;
-                    if (z == sk1Var.a1.a()) {
-                        z2 = true;
-                    }
-                    rhcVar.O(z2);
-                    if (z3 && sk1Var.R0 != -1) {
-                        sk1Var.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                sk1Var.k1 = sk1Var.j1;
-                return;
-            case 4:
-                sk1Var.J0.setLoading(false);
-                return;
-            case 5:
-                sk1Var.Y0.setVisibility(8);
-                return;
-            case 6:
-                sk1Var.Y0.setVisibility(8);
-                return;
-            default:
-                int i = sk1Var.o0;
-                am.r(sk1Var.s1);
-                if (sk1Var.j1 != sk1Var.k1) {
-                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = li7.s1(i).h1(-sk1Var.p0);
-                    tL_channels_restrictSponsoredMessages.restricted = sk1Var.j1;
-                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new ak1(sk1Var, (byte) 0));
-                    return;
-                }
-                return;
+        boolean z2;
+        int i = s30Var.c;
+        su5 su5Var = this.i;
+        if (su5Var == null) {
+            return s30.e;
         }
+        int i2 = s30Var.b;
+        if (gmc.N(i)) {
+            int i3 = su5Var.b;
+            if (i2 != i3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            for (int i4 = 0; i4 < i3; i4++) {
+                int b = su5Var.b(i4);
+                if (b < i2) {
+                    if (b != i4) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    z |= z2;
+                } else {
+                    throw new v30("Channel map (" + su5Var + ") trying to access non-existent input channel.", s30Var);
+                }
+            }
+            if (z) {
+                return new s30(s30Var.a, i3, i);
+            }
+            return s30.e;
+        }
+        throw new v30(s30Var);
+    }
+
+    @Override
+    public final void i() {
+        this.j = this.i;
+    }
+
+    @Override
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

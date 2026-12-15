@@ -1,11 +1,11 @@
 package defpackage;
-public enum w4c extends a5c {
+public enum w4c extends t6c {
     public w4c() {
-        super("ScriptData", 5);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        a5c.d(k2cVar, rl1Var, this, a5c.G);
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        t6c.b(d4cVar, ul1Var, t6c.L);
     }
 }

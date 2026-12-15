@@ -1,211 +1,49 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class nm2 extends EditTextBoldCursor {
-    public static final hua e2;
-    public static final hua f2;
-    public static final hua g2;
-    public static final hua h2;
-    public float N1;
-    public float O1;
-    public float P1;
-    public float Q1;
-    public zxa R1;
-    public zxa S1;
-    public zxa T1;
-    public zxa U1;
-    public boolean V1;
-    public float W1;
-    public float X1;
-    public boolean Y1;
-    public Bitmap Z1;
-    public Canvas a2;
-    public ValueAnimator b2;
-    public ValueAnimator c2;
-    public boolean d2;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class nm2 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    static {
-        hua huaVar = new hua(new p32((byte) 17), new p32((byte) 18));
-        huaVar.c = 100.0f;
-        e2 = huaVar;
-        hua huaVar2 = new hua(new p32((byte) 19), new p32((byte) 20));
-        huaVar2.c = 100.0f;
-        f2 = huaVar2;
-        hua huaVar3 = new hua(new p32((byte) 21), new p32((byte) 22));
-        huaVar3.c = 100.0f;
-        g2 = huaVar3;
-        hua huaVar4 = new hua(new p32((byte) 23), new p32((byte) 24));
-        huaVar4.c = 100.0f;
-        h2 = huaVar4;
-    }
-
-    public static void D(zxa zxaVar, float f) {
-        aya ayaVar = zxaVar.m;
-        if (ayaVar != null && f == ((float) ayaVar.i)) {
-            return;
-        }
-        zxaVar.d();
-        aya ayaVar2 = new aya(f);
-        ayaVar2.b(400.0f);
-        ayaVar2.a(1.0f);
-        ayaVar2.i = f;
-        zxaVar.m = ayaVar2;
-        zxaVar.h();
-    }
-
-    public final void B(float f) {
-        D(this.S1, f * 100.0f);
-    }
-
-    public final void C(float f) {
-        D(this.R1, f * 100.0f);
-    }
-
-    public final void E(float f) {
-        D(this.T1, f * 100.0f);
-        zxa zxaVar = this.U1;
-        zxaVar.d();
-        if (f != 0.0f) {
-            aya l = kq1.l(1.0f, 500.0f, 0.75f);
-            l.i = 100.0d;
-            zxaVar.m = l;
-            zxaVar.b = 100.0f;
-            zxaVar.c = true;
-            zxaVar.a = 4000.0f;
-            zxaVar.h();
-            return;
-        }
-        this.Q1 = 1.0f;
-    }
-
-    public final void F() {
-        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
-            Bitmap bitmap = this.Z1;
-            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.Z1.getWidth() != getMeasuredWidth()) {
-                Bitmap bitmap2 = this.Z1;
-                if (bitmap2 != null) {
-                    bitmap2.recycle();
-                }
-                this.Z1 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                this.a2 = new Canvas(this.Z1);
-            }
-            this.Z1.eraseColor(0);
-            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
-            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
-            this.a2.save();
-            this.a2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
-            staticLayout.draw(this.a2);
-            this.a2.restore();
-            this.X1 = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.c2 = ofFloat;
-            ofFloat.addUpdateListener(new h02(this, (byte) 13));
-            this.c2.setDuration(220L);
-            this.c2.start();
-        }
-    }
-
-    public float getErrorProgress() {
-        return this.O1;
-    }
-
-    public float getFocusedProgress() {
-        return this.N1;
-    }
-
-    public float getSuccessProgress() {
-        return this.P1;
-    }
-
-    public float getSuccessScaleProgress() {
-        return this.Q1;
+    public nm2(wm2 wm2Var, long j, tm2 tm2Var, int i, int i2, boolean z, vt4 vt4Var) {
+        this.f = wm2Var;
+        this.d = j;
+        this.h = tm2Var;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
+        this.n = vt4Var;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.R1.d();
-        this.S1.d();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nm2.run():void");
     }
 
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        if (!isFocused()) {
-            m();
-        }
+    public nm2(my6 my6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = my6Var;
+        this.b = z;
+        this.h = arrayList;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.n = runnable;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zl2 zl2Var;
-        ClipDescription primaryClipDescription;
-        String str;
-        int i;
-        if (motionEvent.getAction() == 0) {
-            this.d2 = true;
-            motionEvent.getX();
-            motionEvent.getY();
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (getParent() instanceof zl2) {
-                zl2Var = (zl2) getParent();
-            } else {
-                zl2Var = null;
-            }
-            if (motionEvent.getAction() == 1 && this.d2) {
-                if (isFocused() && zl2Var != null) {
-                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
-                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
-                        return false;
-                    }
-                    primaryClipDescription.hasMimeType("text/plain");
-                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
-                    if (itemAt != null && itemAt.getText() != null) {
-                        str = itemAt.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    try {
-                        i = Integer.parseInt(str);
-                    } catch (Exception unused) {
-                        i = -1;
-                    }
-                    if (i > 0) {
-                        startActionMode(new mm2(this, (byte) 0));
-                    }
-                } else {
-                    requestFocus();
-                }
-                setSelection(0);
-                if (this.V1) {
-                    am.H3(this);
-                }
-            }
-            this.d2 = false;
-        }
-        return this.d2;
-    }
-
-    @Override
-    public final boolean requestFocus(int i, Rect rect) {
-        ((ViewGroup) getParent()).invalidate();
-        return super.requestFocus(i, rect);
-    }
-
-    public void setShowSoftInputOnFocusCompat(boolean z) {
-        this.V1 = z;
-        setShowSoftInputOnFocus(z);
+    public nm2(mx7 mx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = mx7Var;
+        this.h = longSparseIntArray;
+        this.n = arrayList;
+        this.d = j;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
     }
 }

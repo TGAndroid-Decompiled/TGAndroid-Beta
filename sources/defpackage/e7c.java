@@ -1,15 +1,36 @@
 package defpackage;
-public final class e7c extends pf9 {
-    public int a;
-    public int b;
-    public final z7c c;
 
-    public e7c(z7c z7cVar) {
-        this.c = z7cVar;
+import androidx.appcompat.widget.Toolbar;
+public final class e7c implements Runnable {
+    public final byte a;
+    public final Toolbar b;
+
+    public e7c(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
     @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e7c.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public final void run() {
+        l87 l87Var;
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                g7c g7cVar = toolbar.f0;
+                if (g7cVar == null) {
+                    l87Var = null;
+                } else {
+                    l87Var = g7cVar.b;
+                }
+                if (l87Var != null) {
+                    l87Var.collapseActionView();
+                    return;
+                }
+                return;
+            default:
+                toolbar.m();
+                return;
+        }
     }
 }

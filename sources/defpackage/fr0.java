@@ -11,16 +11,16 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.a;
 public final class fr0 extends zg0 {
     public static volatile fr0[] f = new fr0[4];
-    public final ou9 a;
-    public final ou9 b;
+    public final vv9 a;
+    public final vv9 b;
     public final Set c;
     public final LongSparseArray d;
     public final SharedPreferences e;
 
     public fr0(int i) {
         super(i);
-        this.a = new ou9((byte) 13);
-        this.b = new ou9((byte) 13);
+        this.a = new vv9((byte) 12);
+        this.b = new vv9((byte) 12);
         this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
         this.d = new LongSparseArray();
         Context context = a.b;
@@ -47,9 +47,9 @@ public final class fr0 extends zg0 {
 
     public static boolean d(int i, long j) {
         if (j > 0) {
-            return rjc.w(li7.s1(i).X1(Long.valueOf(j)));
+            return klc.w(ij7.s1(i).X1(Long.valueOf(j)));
         }
-        li7.s1(i).M0(Long.valueOf(-j));
+        ij7.s1(i).M0(Long.valueOf(-j));
         return false;
     }
 
@@ -58,11 +58,11 @@ public final class fr0 extends zg0 {
     }
 
     public final boolean c(int i, long j) {
-        LongSparseArray z = this.a.z(j, i);
-        if (z != null && z.size() > 0) {
-            int size = z.size();
+        LongSparseArray y = this.a.y(j, i);
+        if (y != null && y.size() > 0) {
+            int size = y.size();
             for (int i2 = 0; i2 < size; i2++) {
-                if (!((ar0) z.valueAt(i2)).e) {
+                if (!((ar0) y.valueAt(i2)).e) {
                     return true;
                 }
             }
@@ -76,51 +76,51 @@ public final class fr0 extends zg0 {
 
     public final void f(long j, int i, long j2) {
         long j3 = i;
-        ar0 ar0Var = (ar0) this.a.H(j, j3, j2);
+        ar0 ar0Var = (ar0) this.a.K(j, j3, j2);
         if (ar0Var == null) {
             return;
         }
-        getNotificationCenter().k(ru7.Q5, new br0(j, ar0Var.b, j3));
+        getNotificationCenter().k(ov7.Q5, new br0(j, ar0Var.b, j3));
     }
 
     public final void g(int i, long j) {
         LongSparseArray longSparseArray = this.d;
-        List<sk7> list = (List) longSparseArray.get(j);
+        List<pl7> list = (List) longSparseArray.get(j);
         if (list != null) {
             longSparseArray.remove(j);
-            for (sk7 sk7Var : list) {
-                sk7Var.a(i);
+            for (pl7 pl7Var : list) {
+                pl7Var.a(i);
             }
         }
     }
 
     public final void h(int i, long j) {
         long j2;
-        ou9 ou9Var;
+        vv9 vv9Var;
         long j3 = i;
-        ou9 ou9Var2 = this.a;
+        vv9 vv9Var2 = this.a;
         long j4 = j;
-        LongSparseArray z = ou9Var2.z(j4, j3);
-        if (z != null) {
-            int size = z.size();
+        LongSparseArray y = vv9Var2.y(j4, j3);
+        if (y != null) {
+            int size = y.size();
             int i2 = 0;
             while (i2 < size) {
-                ar0 ar0Var = (ar0) z.valueAt(i2);
+                ar0 ar0Var = (ar0) y.valueAt(i2);
                 if (ar0Var.e) {
                     long j5 = j3;
-                    getNotificationCenter().k(ru7.Q5, new br0(j4, ar0Var.b, j5));
-                    ou9Var = ou9Var2;
-                    ou9Var.H(j, j5, ar0Var.a);
+                    getNotificationCenter().k(ov7.Q5, new br0(j4, ar0Var.b, j5));
+                    vv9Var = vv9Var2;
+                    vv9Var.K(j, j5, ar0Var.a);
                     j2 = j5;
                     i2--;
                     size--;
                 } else {
                     j2 = j3;
-                    ou9Var = ou9Var2;
+                    vv9Var = vv9Var2;
                 }
                 i2++;
                 j4 = j;
-                ou9Var2 = ou9Var;
+                vv9Var2 = vv9Var;
                 j3 = j2;
             }
         }

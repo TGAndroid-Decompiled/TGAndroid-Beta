@@ -1,46 +1,37 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class yob extends h2 {
-    public static final fj4 f;
-    public static final fj4 h;
-    public long[] e;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+public final class yob {
+    public final rxb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final uha i;
 
-    static {
-        bb4 bb4Var = new bb4(yob.class, "SyncSampleBox.java");
-        bb4Var.e(bb4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = bb4Var.e(bb4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = bb4Var.e(bb4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
+    public yob(rxb rxbVar, uha uhaVar) {
+        this.a = rxbVar;
+        this.i = uhaVar;
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = l4e.a(cze.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = cze.g(byteBuffer);
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(fi6.M0(2131743901, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
         }
+        sb.append(fi6.M0(i, null));
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        mga b = bb4.b(f, this, this);
-        xj9.a().getClass();
-        xj9.b(b);
-        return gp9.l(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
+    public final void a(defpackage.xa7 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yob.a(xa7):void");
     }
 }

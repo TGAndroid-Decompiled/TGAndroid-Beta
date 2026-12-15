@@ -1,101 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
-public final class ynb extends ActionMode {
-    public final Context a;
-    public final h9 b;
+import java.util.Arrays;
+public final class ynb {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
 
-    public ynb(Context context, h9 h9Var) {
-        this.a = context;
-        this.b = h9Var;
+    public ynb(r10 r10Var) {
+        this.a = r10Var.a;
+        this.b = r10Var.b;
+        this.c = r10Var.c;
     }
 
-    @Override
-    public final void finish() {
-        this.b.b();
+    public final urf a() {
+        mo2 mo2Var = new mo2((byte) 22, false);
+        Boolean bool = Boolean.FALSE;
+        mo2Var.b = bool;
+        mo2Var.c = Boolean.valueOf(this.a);
+        mo2Var.d = Boolean.valueOf(this.b);
+        mo2Var.e = bool;
+        mo2Var.f = Boolean.valueOf(this.c);
+        return new urf(mo2Var);
     }
 
-    @Override
-    public final View getCustomView() {
-        return this.b.c();
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ynb) {
+                ynb ynbVar = (ynb) obj;
+                if (this.a == ynbVar.a && this.b == ynbVar.b && this.c == ynbVar.c && x5f.a(null, null)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final Menu getMenu() {
-        return new k87(this.a, this.b.d());
-    }
-
-    @Override
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.b.o(i);
+    public final int hashCode() {
+        Boolean valueOf = Boolean.valueOf(this.a);
+        Boolean valueOf2 = Boolean.valueOf(this.b);
+        Boolean valueOf3 = Boolean.valueOf(this.c);
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
     }
 }

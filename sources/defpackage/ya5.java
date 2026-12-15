@@ -1,25 +1,51 @@
 package defpackage;
 
-import android.os.SystemClock;
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
 public final class ya5 {
-    public final hq7 a;
-    public final wa5 b;
-    public final long c = SystemClock.uptimeMillis();
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Runnable g;
-    public t23 h;
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final bb5 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public ya5(hq7 hq7Var, wa5 wa5Var) {
-        this.a = hq7Var;
-        this.b = wa5Var;
-    }
-
-    public final boolean a() {
-        if (SystemClock.uptimeMillis() - this.c < 700) {
-            return true;
+    public ya5(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        bb5 bb5Var;
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        if (optInt < 0 && jSONObject.has("transaction")) {
+            bb5Var = new bb5(jSONObject.getJSONObject("transaction"));
+        } else {
+            bb5Var = null;
         }
-        return false;
+        this.f = bb5Var;
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
+        }
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

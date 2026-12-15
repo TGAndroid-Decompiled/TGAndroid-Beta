@@ -1,83 +1,49 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class mxb {
-    public final String a;
-    public final String b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class mxb extends Drawable {
+    public final RectF a = new RectF();
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final float f;
 
-    public mxb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public mxb(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
-    public static boolean a(mxb mxbVar, mxb mxbVar2) {
-        if (mxbVar == mxbVar2) {
-            return true;
-        }
-        if (mxbVar != null && mxbVar2 != null) {
-            return mxbVar.equals(mxbVar2);
-        }
-        return false;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, vxb.z);
     }
 
-    public static mxb c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new mxb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
-        }
-        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
-            return null;
-        }
-        return new mxb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+    @Override
+    public final int getOpacity() {
+        return 0;
     }
 
-    public static mxb d(String str) {
-        return new mxb(str, null);
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public final boolean b() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        String replace;
-        if (obj instanceof mxb) {
-            mxb mxbVar = (mxb) obj;
-            String str = null;
-            String str2 = this.a;
-            if (str2 == null) {
-                replace = null;
-            } else {
-                replace = str2.replace("️", "");
-            }
-            String str3 = mxbVar.a;
-            if (str3 != null) {
-                str = str3.replace("️", "");
-            }
-            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, mxbVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.replace("️", "").hashCode();
-        } else {
-            i = 0;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i ^ i2;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,125 +1,109 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.util.Log;
-public final class b98 {
-    public char a;
-    public final float[] b;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class b98 implements RequestDelegate {
+    public final byte a;
+    public final e98 b;
 
-    public b98(b98 b98Var) {
-        this.a = b98Var.a;
-        float[] fArr = b98Var.b;
-        this.b = o4f.b(fArr.length, fArr);
+    public b98(e98 e98Var, byte b) {
+        this.a = b;
+        this.b = e98Var;
     }
 
-    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
-        double d;
-        double d2;
-        boolean z3;
-        double radians = Math.toRadians(f7);
-        double cos = Math.cos(radians);
-        double sin = Math.sin(radians);
-        double d3 = f;
-        double d4 = f2;
-        double d5 = f5;
-        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
-        double d7 = f6;
-        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
-        double d9 = f4;
-        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
-        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
-        double d12 = d6 - d10;
-        double d13 = d8 - d11;
-        double d14 = (d6 + d10) / 2.0d;
-        double d15 = (d8 + d11) / 2.0d;
-        double d16 = (d13 * d13) + (d12 * d12);
-        if (d16 == 0.0d) {
-            Log.w("PathParser", " Points are coincident");
-            return;
+    @Override
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final e98 e98Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (r3) {
+                            case 0:
+                                e98 e98Var2 = e98Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) e98Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new b98(e98Var2, (byte) 3), 8);
+                                    return;
+                                }
+                                Utilities.e.b(new cj7(e98Var2, e98Var2.b, e98Var2.d, (byte) 28));
+                                return;
+                            default:
+                                e98 e98Var3 = e98Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                o98 o98Var = e98Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) o98Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new b98(e98Var3, (byte) 4), 8);
+                                    return;
+                                }
+                                if (o98Var.E == null) {
+                                    o98Var.E = new TL_account.authorizationForm();
+                                }
+                                e98Var3.a();
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                bm.f3(new c98(e98Var, tLObject, tL_error));
+                return;
+            case 2:
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (r3) {
+                            case 0:
+                                e98 e98Var2 = e98Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) e98Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new b98(e98Var2, (byte) 3), 8);
+                                    return;
+                                }
+                                Utilities.e.b(new cj7(e98Var2, e98Var2.b, e98Var2.d, (byte) 28));
+                                return;
+                            default:
+                                e98 e98Var3 = e98Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                o98 o98Var = e98Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) o98Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new b98(e98Var3, (byte) 4), 8);
+                                    return;
+                                }
+                                if (o98Var.E == null) {
+                                    o98Var.E = new TL_account.authorizationForm();
+                                }
+                                e98Var3.a();
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                bm.f3(new c98(e98Var, tL_error, tLObject, (byte) 1));
+                return;
+            default:
+                bm.f3(new c98(e98Var, tL_error, tLObject, (byte) 2));
+                return;
         }
-        double d17 = (1.0d / d16) - 0.25d;
-        if (d17 < 0.0d) {
-            Log.w("PathParser", "Points are too far apart " + d16);
-            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
-            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
-            return;
-        }
-        double sqrt2 = Math.sqrt(d17);
-        double d18 = sqrt2 * d12;
-        double d19 = sqrt2 * d13;
-        if (z == z2) {
-            d = d14 - d19;
-            d2 = d15 + d18;
-        } else {
-            d = d14 + d19;
-            d2 = d15 - d18;
-        }
-        double atan2 = Math.atan2(d8 - d2, d6 - d);
-        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
-        int i = (atan22 > 0.0d ? 1 : (atan22 == 0.0d ? 0 : -1));
-        if (i >= 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (z2 != z3) {
-            if (i > 0) {
-                atan22 -= 6.283185307179586d;
-            } else {
-                atan22 += 6.283185307179586d;
-            }
-        }
-        double d20 = d * d5;
-        double d21 = d2 * d7;
-        double d22 = (d20 * cos) - (d21 * sin);
-        double d23 = (d21 * cos) + (d20 * sin);
-        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
-        double cos2 = Math.cos(radians);
-        double sin2 = Math.sin(radians);
-        double cos3 = Math.cos(atan2);
-        double sin3 = Math.sin(atan2);
-        double d24 = -d5;
-        double d25 = d24 * cos2;
-        double d26 = d7 * sin2;
-        double d27 = (d25 * sin3) - (d26 * cos3);
-        double d28 = d24 * sin2;
-        double d29 = d7 * cos2;
-        double d30 = atan22 / ceil;
-        double d31 = (cos3 * d29) + (sin3 * d28);
-        double d32 = d3;
-        double d33 = d4;
-        int i2 = 0;
-        double d34 = atan2;
-        while (i2 < ceil) {
-            double d35 = d34 + d30;
-            double sin4 = Math.sin(d35);
-            double cos4 = Math.cos(d35);
-            int i3 = ceil;
-            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
-            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
-            double d38 = (d25 * sin4) - (d26 * cos4);
-            double d39 = (cos4 * d29) + (sin4 * d28);
-            double d40 = d35 - d34;
-            double tan = Math.tan(d40 / 2.0d);
-            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
-            double d41 = (d31 * sqrt3) + d33;
-            path.rLineTo(0.0f, 0.0f);
-            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) d41, (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
-            i2++;
-            d33 = d37;
-            cos2 = cos2;
-            d28 = d28;
-            d34 = d35;
-            d31 = d39;
-            d32 = d36;
-            ceil = i3;
-            d27 = d38;
-            d30 = d30;
-        }
-    }
-
-    public b98(char c, float[] fArr) {
-        this.a = c;
-        this.b = fArr;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class hs0 extends uqa {
+public final class hs0 extends dsa {
     public final ps0 w3;
 
     public hs0(ps0 ps0Var, Context context) {
@@ -30,15 +30,15 @@ public final class hs0 extends uqa {
         ps0 ps0Var = this.w3;
         ms0 ms0Var = ps0Var.K;
         if (ps0Var.b) {
-            xpa xpaVar = ps0Var.r;
+            fra fraVar = ps0Var.r;
             int i4 = 0;
-            for (int i5 = 0; i5 < xpaVar.getChildCount(); i5++) {
-                int bottom2 = xpaVar.getChildAt(i5).getBottom() - xpaVar.getPaddingTop();
+            for (int i5 = 0; i5 < fraVar.getChildCount(); i5++) {
+                int bottom2 = fraVar.getChildAt(i5).getBottom() - fraVar.getPaddingTop();
                 if (bottom2 > i4) {
                     i4 = bottom2;
                 }
             }
-            f = am.U1(f, i4, ps0Var.c);
+            f = bm.U1(f, i4, ps0Var.c);
         }
         if (ps0Var.w.b() <= 0) {
             i = 8;
@@ -63,7 +63,7 @@ public final class hs0 extends uqa {
     }
 
     @Override
-    public final ge9 getMovingAdapter() {
+    public final if9 getMovingAdapter() {
         ps0 ps0Var = this.w3;
         if (ps0Var.H.E == 0 && !ps0Var.a0.H.F1) {
             return ps0Var.w;
@@ -72,12 +72,12 @@ public final class hs0 extends uqa {
     }
 
     @Override
-    public final ge9 getSupportingAdapter() {
+    public final if9 getSupportingAdapter() {
         return this.w3.x;
     }
 
     @Override
-    public final xpa getSupportingListView() {
+    public final fra getSupportingListView() {
         return this.w3.r;
     }
 }

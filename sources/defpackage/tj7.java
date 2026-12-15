@@ -1,64 +1,25 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
 public final class tj7 implements Runnable {
-    public final byte a;
-    public final zk7 b;
-    public final ArrayList c;
-    public final ArrayList d;
+    public final wl7 a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final ArrayList e;
+    public final int f;
 
-    public tj7(zk7 zk7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
-        this.a = b;
-        this.b = zk7Var;
-        this.c = arrayList;
-        this.d = arrayList2;
+    public tj7(wl7 wl7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
+        this.a = wl7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.e = arrayList;
+        this.f = i3;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.c;
-        zk7 zk7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!arrayList2.isEmpty()) {
-                    zk7Var.getMessagesController().k4(arrayList2, true);
-                }
-                if (!arrayList.isEmpty()) {
-                    zk7Var.getMessagesController().d4(arrayList, true);
-                    return;
-                }
-                return;
-            default:
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = zk7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                        int size = arrayList2.size();
-                        for (int i = 0; i < size; i++) {
-                            sQLitePreparedStatement.requery();
-                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
-                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
-                            sQLitePreparedStatement.step();
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    } catch (Exception e) {
-                        zk7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tj7.run():void");
     }
 }

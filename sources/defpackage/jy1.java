@@ -7,8 +7,8 @@ public final class jy1 extends i02 {
     public final ChatActivityEnterView A0;
     public final byte z0 = 0;
 
-    public jy1(ChatActivityEnterView chatActivityEnterView, Context context, ewb ewbVar) {
-        super(2131231508, ewbVar, context, true);
+    public jy1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar) {
+        super(2131231508, rxbVar, context, true);
         this.A0 = chatActivityEnterView;
     }
 
@@ -41,8 +41,8 @@ public final class jy1 extends i02 {
     public final boolean f() {
         switch (this.z0) {
             case 0:
-                dc7 dc7Var = this.A0.M0;
-                if ((dc7Var != null && !dc7Var.u0) || this.w > 0) {
+                yc7 yc7Var = this.A0.M0;
+                if ((yc7Var != null && !yc7Var.u0) || this.w > 0) {
                     return true;
                 }
                 return false;
@@ -66,7 +66,7 @@ public final class jy1 extends i02 {
         switch (this.z0) {
             case 0:
                 super.setAlpha(f);
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 this.A0.p2();
                 return;
             default:
@@ -75,8 +75,8 @@ public final class jy1 extends i02 {
         }
     }
 
-    public jy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, ewb ewbVar) {
-        super(i, ewbVar, activity, true);
+    public jy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, rxb rxbVar) {
+        super(i, rxbVar, activity, true);
         this.A0 = chatActivityEnterView;
     }
 }

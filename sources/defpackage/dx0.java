@@ -17,7 +17,7 @@ public final class dx0 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 fy0Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fy0Var.i();
+                fy0Var.h();
                 return;
             default:
                 fy0Var.F.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());

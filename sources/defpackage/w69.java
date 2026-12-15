@@ -1,128 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class w69 extends View {
-    public final int a;
-    public pm b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+import java.util.LinkedHashMap;
+public abstract class w69 {
+    public static final LinkedHashMap a;
 
-    public w69(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
-    }
-
-    public String getKey() {
-        return this.f;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pm pmVar = this.b;
-        if (pmVar != null) {
-            pmVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pm pmVar = this.b;
-        if (pmVar != null) {
-            pmVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        gm gmVar;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = ah4.A(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            pm pmVar = this.b;
-            if (pmVar == null || (gmVar = pmVar.k) == null || !gmVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            pm pmVar2 = this.b;
-            if (pmVar2 != null) {
-                float f5 = width / 2.0f;
-                pmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                c79.b(canvas, this.b);
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-        } else if (j == this.d && this.b != null) {
-        } else {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = pm.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
-        }
+    static {
+        c68[] c68VarArr = {new c68(n74.UNKNOWN_ERR, new i1((byte) 26)), new c68(n74.ABORT_ERR, new i1((byte) 0)), new c68(n74.ATTESTATION_NOT_PRIVATE_ERR, new i1((byte) 16)), new c68(n74.CONSTRAINT_ERR, new i1((byte) 1)), new c68(n74.DATA_ERR, new i1((byte) 3)), new c68(n74.INVALID_STATE_ERR, new i1((byte) 10)), new c68(n74.ENCODING_ERR, new i1((byte) 4)), new c68(n74.NETWORK_ERR, new i1((byte) 12)), new c68(n74.NOT_ALLOWED_ERR, new i1((byte) 14)), new c68(n74.NOT_SUPPORTED_ERR, new i1((byte) 17)), new c68(n74.SECURITY_ERR, new i1((byte) 22)), new c68(n74.TIMEOUT_ERR, new i1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(lr6.b(12));
+        lr6.d(linkedHashMap, c68VarArr);
+        a = linkedHashMap;
     }
 }

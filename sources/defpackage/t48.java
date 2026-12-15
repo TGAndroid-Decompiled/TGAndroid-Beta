@@ -1,28 +1,26 @@
 package defpackage;
 public final class t48 implements Runnable {
     public final byte a;
-    public final x48 b;
+    public final o58 b;
+    public final ky9 c;
 
-    public t48(x48 x48Var, byte b) {
+    public t48(o58 o58Var, ky9 ky9Var, byte b) {
         this.a = b;
-        this.b = x48Var;
+        this.b = o58Var;
+        this.c = ky9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        x48 x48Var = this.b;
+        ky9 ky9Var = this.c;
+        o58 o58Var = this.b;
         switch (b) {
             case 0:
-                x48Var.c = null;
-                q79 q79Var = x48Var.a;
-                if (q79Var != null) {
-                    q79Var.V();
-                    return;
-                }
+                o58Var.x0(ky9Var, true);
                 return;
             default:
-                x48Var.b();
+                o58Var.v0(ky9Var);
                 return;
         }
     }

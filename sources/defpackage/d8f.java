@@ -1,17 +1,10 @@
 package defpackage;
-public final class d8f implements fy7 {
-    public static final d8f a = new Object();
-
-    static {
-        gwb.y(gwb.p(wvd.class, new rtd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+public abstract class d8f {
+    public static px5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            px5 px5Var = px5.d;
+            return px5.d;
         }
-        throw new ClassCastException();
+        return new px5(i, i2 - 1, 1);
     }
 }

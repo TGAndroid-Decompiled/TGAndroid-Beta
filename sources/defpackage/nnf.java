@@ -1,19 +1,19 @@
 package defpackage;
-public final class nnf extends isf {
+public final class nnf extends buf {
     private static final nnf zzb;
     private int zzd;
-    private long zze;
+    private int zze;
     private long zzf;
-    private qsf zzg = euf.d;
+    private int zzg;
 
     static {
-        nnf nnfVar = new nnf();
-        zzb = nnfVar;
-        isf.e(nnf.class, nnfVar);
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(nnf.class, bufVar);
     }
 
     @Override
-    public final Object h(int i, isf isfVar) {
+    public final Object h(int i, buf bufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +24,11 @@ public final class nnf extends isf {
                         }
                         return zzb;
                     }
-                    return new hsf(zzb);
+                    return new auf(zzb);
                 }
-                return new nnf();
+                return new buf();
             }
-            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", qnf.class});
+            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", en7.s, "zzf", "zzg", ktf.h});
         }
         return (byte) 1;
     }

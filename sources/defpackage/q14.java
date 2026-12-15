@@ -1,37 +1,18 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
-public final class q14 implements TransformationMethod {
-    public final TransformationMethod a;
-
-    public q14(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+public final class q14 extends tt8 {
+    @Override
+    public final void invalidate() {
+        if (yo5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (yo5.b(this)) {
+            return;
         }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence != null && rz3.a().b() == 1) {
-            rz3 a = rz3.a();
-            a.getClass();
-            return a.e(0, charSequence.length(), charSequence);
-        }
-        return charSequence;
-    }
-
-    @Override
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

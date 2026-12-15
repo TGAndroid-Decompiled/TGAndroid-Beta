@@ -1,17 +1,35 @@
 package defpackage;
-public final class ete implements fy7 {
-    public static final ete a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, new rtd(1)));
-    }
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+public abstract class ete {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        throw new ClassCastException();
+        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
+            Boolean bool2 = b;
+            if (bool2 == null) {
+                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+                b = bool2;
+            }
+            if (bool2.booleanValue()) {
+                if (!u6f.a() || Build.VERSION.SDK_INT >= 30) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

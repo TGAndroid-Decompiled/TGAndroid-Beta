@@ -1,22 +1,43 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-public interface rnc {
-    void onError(tnc tncVar, Exception exc);
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
+public final class rnc extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    void onRenderedFirstFrame();
+    public rnc(Drawable.ConstantState constantState) {
+        this.a = constantState;
+    }
 
-    void onRenderedFirstFrame(nk nkVar);
+    @Override
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
 
-    void onSeekFinished(nk nkVar);
+    @Override
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
 
-    void onSeekStarted(nk nkVar);
+    @Override
+    public final Drawable newDrawable() {
+        snc sncVar = new snc();
+        sncVar.b = (VectorDrawable) this.a.newDrawable();
+        return sncVar;
+    }
 
-    void onStateChanged(boolean z, int i);
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        snc sncVar = new snc();
+        sncVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return sncVar;
+    }
 
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
-
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    @Override
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        snc sncVar = new snc();
+        sncVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return sncVar;
+    }
 }

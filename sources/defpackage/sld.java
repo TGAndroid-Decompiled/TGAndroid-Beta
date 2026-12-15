@@ -1,50 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class sld extends hkd {
-    public static final sld w = new sld(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public sld(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class sld extends w55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof rkd) {
+            return (rkd) queryLocalInterface;
+        }
+        return new rkd(iBinder);
     }
 
     @Override
-    public final Object get(int i) {
-        kjf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final int i() {
+        return 12600000;
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
     @Override
-    public final int q() {
-        return this.s;
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
     @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final boolean x() {
+        return true;
     }
 }

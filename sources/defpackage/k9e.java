@@ -1,17 +1,8 @@
 package defpackage;
-public final class k9e implements fy7 {
-    public static final k9e a = new Object();
-
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class k9e {
+    public static gs2 a() {
+        ?? d26Var = new d26(true);
+        d26Var.y(null);
+        return d26Var;
     }
 }

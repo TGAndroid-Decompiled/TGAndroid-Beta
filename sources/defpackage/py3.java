@@ -1,217 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.util.SparseArray;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class py3 extends ye9 {
-    public static final int r3 = 0;
-    public n17 g3;
-    public boolean h3;
-    public float i3;
-    public float j3;
-    public boolean k3;
-    public final SparseArray l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final ArrayList o3;
-    public final ArrayList p3;
-    public final PorterDuffColorFilter q3;
+public final class py3 implements Runnable {
+    public final int a;
+    public final int b;
+    public final sy3 c;
 
-    public py3(Context context) {
-        super(context, null);
-        this.k3 = false;
-        this.l3 = new SparseArray();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.p3 = new ArrayList();
-        this.q3 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void G1(int i, int i2) {
-        int i3;
-        if (this.g3 != null && (getLayoutManager() instanceof gb5)) {
-            gb5 gb5Var = (gb5) getLayoutManager();
-            View m = gb5Var.m(i);
-            int K0 = gb5Var.K0();
-            if ((m == null && Math.abs(i - K0) > gb5Var.J * 9.0f) || !uma.c()) {
-                n17 n17Var = this.g3;
-                if (gb5Var.K0() < i) {
-                    i3 = 0;
-                } else {
-                    i3 = 1;
-                }
-                n17Var.b = i3;
-                this.g3.c(i, i2, false);
-                return;
-            }
-            my3 my3Var = new my3((byte) 0, getContext(), this);
-            my3Var.a = i;
-            my3Var.p = i2;
-            gb5Var.v0(my3Var);
-        }
+    public py3(sy3 sy3Var, int i, int i2) {
+        this.c = sy3Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ny3 ny3Var;
-        int top;
-        if (getVisibility() != 0) {
-            return;
-        }
-        int saveCount = canvas.getSaveCount();
-        canvas.save();
-        canvas.clipRect(0.0f, this.i3, getWidth(), this.j3);
-        if (!this.h3) {
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        Rect rect = this.F1;
-        if (!rect.isEmpty()) {
-            this.C1.setBounds(rect);
-            canvas.save();
-            tv2 tv2Var = this.n2;
-            if (tv2Var != null) {
-                tv2Var.accept(canvas);
-            }
-            this.C1.draw(canvas);
-            canvas.restore();
-        }
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            sparseArray = this.l3;
-            int size = sparseArray.size();
-            arrayList = this.m3;
-            if (i2 >= size) {
-                break;
-            }
-            ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i2);
-            arrayList3.clear();
-            arrayList.add(arrayList3);
-            i2++;
-        }
-        sparseArray.clear();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt instanceof oy3) {
-                oy3 oy3Var = (oy3) childAt;
-                if (oy3Var.getY() < this.j3 && oy3Var.getY() + oy3Var.getHeight() > this.i3) {
-                    if (this.k3) {
-                        top = (int) oy3Var.getY();
-                    } else {
-                        top = oy3Var.getTop();
-                    }
-                    ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
-                    if (arrayList4 == null) {
-                        if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) ah4.l(1, arrayList);
-                        } else {
-                            arrayList4 = new ArrayList();
-                        }
-                        sparseArray.put(top, arrayList4);
-                    }
-                    arrayList4.add(oy3Var);
-                }
-            }
-        }
-        ArrayList arrayList5 = this.p3;
-        arrayList5.clear();
-        ArrayList arrayList6 = this.o3;
-        arrayList5.addAll(arrayList6);
-        arrayList6.clear();
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getWidth(), getHeight() - getPaddingBottom());
-        long currentTimeMillis = System.currentTimeMillis();
-        int i4 = 0;
-        while (true) {
-            int size2 = sparseArray.size();
-            arrayList2 = this.n3;
-            if (i4 >= size2) {
-                break;
-            }
-            ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i4);
-            oy3 oy3Var2 = (oy3) arrayList7.get(i);
-            int S = RecyclerView.S(oy3Var2);
+    public final void run() {
+        yd2 yd2Var;
+        gw1 gw1Var;
+        sy3 sy3Var = this.c;
+        es1 es1Var = sy3Var.I;
+        if (sy3Var.n) {
+            int i = 0;
             while (true) {
-                if (i < arrayList5.size()) {
-                    if (((ny3) arrayList5.get(i)).N == S) {
-                        ny3Var = (ny3) arrayList5.get(i);
-                        arrayList5.remove(i);
-                        break;
+                if (i < es1Var.getChildCount()) {
+                    View childAt = es1Var.getChildAt(i);
+                    if (childAt instanceof yd2) {
+                        yd2Var = (yd2) childAt;
+                        String W1 = yd2Var.getMessageObject().W1();
+                        if (W1 == null) {
+                            W1 = yd2Var.getMessageObject().k.message;
+                        }
+                        if (yd2Var.getPhotoImage().E() && W1 != null && yd2Var.getMessageObject().f1() == this.a) {
+                            break;
+                        }
                     }
                     i++;
                 } else {
-                    ny3Var = null;
+                    yd2Var = null;
                     break;
                 }
             }
-            if (ny3Var == null) {
-                if (!arrayList2.isEmpty()) {
-                    ny3Var = (ny3) ah4.l(1, arrayList2);
-                } else {
-                    ny3Var = new ny3(this);
-                    ny3Var.l(7);
+            if (yd2Var != null && (gw1Var = sy3Var.a) != null) {
+                gw1Var.fb(yd2Var);
+                String W12 = yd2Var.getMessageObject().W1();
+                if (!i04.a(W12) && !"🍑".equals(W12) && !"⚰".equals(W12) && !yd2Var.getMessageObject().X3() && !yd2Var.getMessageObject().H2()) {
+                    try {
+                        yd2Var.performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
                 }
-                ny3Var.N = S;
-                ny3Var.e();
+                sy3Var.n(yd2Var, this.b, false, true);
             }
-            arrayList6.add(ny3Var);
-            ny3Var.P = arrayList7;
-            canvas.save();
-            canvas.translate(oy3Var2.getLeft(), oy3Var2.getY());
-            ny3Var.O = oy3Var2.getLeft();
-            int measuredWidth = getMeasuredWidth() - (oy3Var2.getLeft() << 1);
-            int measuredHeight = oy3Var2.getMeasuredHeight();
-            if (measuredWidth > 0 && measuredHeight > 0) {
-                ny3Var.a(canvas, currentTimeMillis, measuredWidth, measuredHeight, getAlpha());
-            }
-            canvas.restore();
-            i4++;
-            i = 0;
-        }
-        for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-            if (arrayList2.size() < 3) {
-                arrayList2.add((ny3) arrayList5.get(i5));
-                ((ny3) arrayList5.get(i5)).P = null;
-                ((ny3) arrayList5.get(i5)).k();
-            } else {
-                ((ny3) arrayList5.get(i5)).f();
-            }
-        }
-        arrayList5.clear();
-        for (int i6 = 0; i6 < getChildCount(); i6++) {
-            View childAt2 = getChildAt(i6);
-            if (childAt2 != null && !(childAt2 instanceof oy3) && childAt2.getY() <= getHeight() - getPaddingBottom() && childAt2.getY() + childAt2.getHeight() >= getPaddingTop()) {
-                canvas.save();
-                canvas.translate((int) childAt2.getX(), (int) childAt2.getY());
-                childAt2.draw(canvas);
-                canvas.restore();
-            }
-        }
-        canvas.restore();
-        canvas.restoreToCount(saveCount);
-    }
-
-    @Override
-    public final void setLayoutManager(kf9 kf9Var) {
-        super.setLayoutManager(kf9Var);
-        this.g3 = null;
-        if (kf9Var instanceof pa6) {
-            n17 n17Var = new n17(this, (pa6) kf9Var);
-            this.g3 = n17Var;
-            n17Var.i = new ly3(this, (byte) 0);
-            n17Var.h = new lw3(this, (byte) 3);
         }
     }
 }

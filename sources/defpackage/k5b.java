@@ -1,49 +1,71 @@
 package defpackage;
-public final class k5b implements Runnable {
-    public final byte a;
-    public final m5b b;
+public final class k5b implements qmc {
+    public final byte a = 1;
+    public final a7b b;
+    public final int c;
+    public final qmc d;
+    public final boolean[] e;
+    public final qmc f;
 
-    public k5b(m5b m5bVar, byte b) {
-        this.a = b;
-        this.b = m5bVar;
+    public k5b(a7b a7bVar, int i, qmc qmcVar, boolean[] zArr, qmc qmcVar2) {
+        this.b = a7bVar;
+        this.c = i;
+        this.d = qmcVar;
+        this.e = zArr;
+        this.f = qmcVar2;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        m5b m5bVar = this.b;
+        String str = "failed";
+        qmc qmcVar = this.f;
+        boolean[] zArr = this.e;
+        qmc qmcVar2 = this.d;
+        int i = this.c;
+        a7b a7bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                m5bVar.b();
-                return;
-            case 1:
-                m5bVar.a();
+                zArr[0] = true;
+                if (i > 0) {
+                    a7bVar.P();
+                }
+                if (qmcVar2 != null) {
+                    if (bool.booleanValue()) {
+                        str = "paid";
+                    }
+                    qmcVar2.a(str);
+                }
+                if (qmcVar != null) {
+                    qmcVar.a(Boolean.TRUE);
+                    return;
+                }
                 return;
             default:
-                e41 e41Var = m5bVar.d;
-                o5b o5bVar = m5bVar.q;
-                k5b k5bVar = m5bVar.p;
-                ca7 ca7Var = m5bVar.b;
-                if (!m5bVar.l) {
-                    m5bVar.l = true;
-                    ca7Var.f((int) m5bVar.k, m5bVar.c(), true);
-                    long j = o5bVar.g;
-                    int i = o5bVar.a;
-                    o5bVar.g = j + m5bVar.k;
-                    ru7.f(i).k(225, new Object[0]);
-                    m5bVar.k = 0L;
-                    ru7.f(i).k(106, Long.valueOf(ca7.B0(ca7Var.k)), Integer.valueOf(ca7Var.f1()), ca7Var.k.reactions);
+                if (i > 0) {
+                    a7bVar.P();
                 }
-                if (!m5bVar.m) {
-                    m5bVar.m = true;
-                    m5bVar.f.b = 5000L;
-                    am.r(k5bVar);
-                    am.g3(k5bVar, 5000L);
-                    e41Var.k(true);
-                    e41Var.w = k5bVar;
+                if (qmcVar2 != null) {
+                    qmcVar2.a(Boolean.TRUE);
                 }
-                m5bVar.e.b.setText(m5bVar.d());
+                zArr[0] = true;
+                if (qmcVar != null) {
+                    if (bool.booleanValue()) {
+                        str = "paid";
+                    }
+                    qmcVar.a(str);
+                    return;
+                }
                 return;
         }
+    }
+
+    public k5b(a7b a7bVar, boolean[] zArr, int i, qmc qmcVar, qmc qmcVar2) {
+        this.b = a7bVar;
+        this.e = zArr;
+        this.c = i;
+        this.d = qmcVar;
+        this.f = qmcVar2;
     }
 }

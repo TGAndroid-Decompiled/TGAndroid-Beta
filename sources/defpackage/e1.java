@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.os.Looper;
-public final class e1 implements qr4 {
+public final class e1 implements ds4 {
     public final Thread c;
-    public final uc d;
+    public final vc d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -12,17 +12,17 @@ public final class e1 implements qr4 {
     public volatile int h = -1;
     public final d1 b = new d1(this, Looper.getMainLooper(), (byte) 0);
 
-    public e1(uc ucVar) {
+    public e1(vc vcVar) {
         boolean z;
-        this.d = ucVar;
-        ss ssVar = ss.f;
-        if (ssVar.a > 0) {
+        this.d = vcVar;
+        ts tsVar = ts.f;
+        if (tsVar.a > 0) {
             z = true;
         } else {
             z = false;
         }
         this.e = z;
-        ssVar.d.add(this);
+        tsVar.d.add(this);
         Thread thread = new Thread(new c1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();

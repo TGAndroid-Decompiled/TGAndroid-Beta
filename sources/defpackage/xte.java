@@ -1,17 +1,12 @@
 package defpackage;
-public final class xte implements fy7 {
-    public static final xte a = new Object();
-
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+public abstract class xte {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof l43) {
+            return new l43(i1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof sz4) {
+            return new sz4(i1Var, str);
+        }
+        throw new Exception();
     }
 }

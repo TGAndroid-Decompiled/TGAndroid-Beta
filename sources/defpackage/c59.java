@@ -1,241 +1,88 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class c59 extends FrameLayout {
-    public int E;
-    public boolean F;
-    public r63 G;
-    public ox7 H;
-    public ox7 I;
-    public xh6 J;
-    public z49 K;
-    public TextView L;
-    public boolean M;
-    public TLRPC.User N;
-    public int O;
-    public boolean P;
-    public y49 Q;
-    public yh6 R;
-    public VelocityTracker a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public AnimatorSet h;
-    public Rect n;
-    public boolean r;
-    public AnimatorSet s;
-    public x49 w;
-    public boolean x;
-    public int y;
+import java.io.IOException;
+public final class c59 implements u1a {
+    public final int a;
+    public final boolean b;
+    public final e59 c;
 
-    public final void a() {
-        x49 x49Var = this.w;
-        if (this.r) {
+    public c59(e59 e59Var, int i, boolean z) {
+        this.c = e59Var;
+        this.a = i;
+        this.b = z;
+    }
+
+    @Override
+    public final int a() {
+        if (this.b) {
+            return 4;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void b() {
+        int i = this.a;
+        e59 e59Var = this.c;
+        e59Var.M[i].C();
+        s37 s37Var = e59Var.y;
+        int v3 = e59Var.d.v3(e59Var.W);
+        IOException iOException = (IOException) s37Var.d;
+        if (iOException == null) {
+            dh6 dh6Var = (dh6) s37Var.c;
+            if (dh6Var != null) {
+                if (v3 == Integer.MIN_VALUE) {
+                    v3 = dh6Var.a;
+                }
+                IOException iOException2 = dh6Var.e;
+                if (iOException2 != null && dh6Var.f > v3) {
+                    throw iOException2;
+                }
+                return;
+            }
             return;
         }
-        this.r = true;
-        AnimatorSet animatorSet = this.s;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.s = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.s = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(x49Var, View.TRANSLATION_Y, am.M(10.0f) + x49Var.getMeasuredHeight()));
-        if (this.F) {
-            float measuredHeight = x49Var.getMeasuredHeight();
-            this.s.setDuration(Math.max(60, (int) (((measuredHeight - x49Var.getTranslationY()) * 250.0f) / measuredHeight)));
-            this.F = false;
-        } else {
-            this.s.setDuration(250L);
-        }
-        this.s.setInterpolator(r63.f);
-        this.s.addListener(new a59(this, (byte) 2));
-        ru7.e().k(ru7.l1, 512);
-        this.s.start();
-    }
-
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        float translationY;
-        x49 x49Var = this.w;
-        if (!this.r) {
-            if (motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
-                this.b = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                this.c = y;
-                if (y >= x49Var.getTop() && this.b >= x49Var.getLeft() && this.b <= x49Var.getRight()) {
-                    this.d = motionEvent.getPointerId(0);
-                    this.e = true;
-                    AnimatorSet animatorSet = this.h;
-                    if (animatorSet != null) {
-                        animatorSet.cancel();
-                        this.h = null;
-                    }
-                    VelocityTracker velocityTracker = this.a;
-                    if (velocityTracker != null) {
-                        velocityTracker.clear();
-                    }
-                } else {
-                    requestDisallowInterceptTouchEvent(true);
-                    a();
-                    return true;
-                }
-            } else {
-                float f = 0.0f;
-                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
-                    if (this.a == null) {
-                        this.a = VelocityTracker.obtain();
-                    }
-                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
-                    float y2 = ((int) motionEvent.getY()) - this.c;
-                    this.a.addMovement(motionEvent);
-                    if (this.e && !this.f && y2 > 0.0f && y2 / 3.0f > Math.abs(abs) && Math.abs(y2) >= this.E) {
-                        this.c = (int) motionEvent.getY();
-                        this.e = false;
-                        this.f = true;
-                        requestDisallowInterceptTouchEvent(true);
-                    } else if (this.f) {
-                        float translationY2 = x49Var.getTranslationY() + y2;
-                        if (translationY2 >= 0.0f) {
-                            f = translationY2;
-                        }
-                        x49Var.setTranslationY(f);
-                        this.c = (int) motionEvent.getY();
-                    }
-                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-                    VelocityTracker velocityTracker2 = this.a;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.a = velocityTracker2;
-                    }
-                    velocityTracker2.computeCurrentVelocity(1000);
-                    float translationY3 = x49Var.getTranslationY();
-                    if (!this.f && translationY3 == 0.0f) {
-                        this.e = false;
-                        this.f = false;
-                    } else {
-                        float xVelocity = this.a.getXVelocity();
-                        float yVelocity = this.a.getYVelocity();
-                        if ((x49Var.getTranslationY() < am.c1(false, 0.8f) && (yVelocity < 3500.0f || Math.abs(yVelocity) < Math.abs(xVelocity))) || (yVelocity < 0.0f && Math.abs(yVelocity) >= 3500.0f)) {
-                            AnimatorSet animatorSet2 = new AnimatorSet();
-                            this.h = animatorSet2;
-                            animatorSet2.playTogether(ObjectAnimator.ofFloat(x49Var, View.TRANSLATION_Y, 0.0f));
-                            this.h.setDuration((int) ((Math.max(0.0f, translationY) / am.c1(false, 0.8f)) * 150.0f));
-                            this.h.setInterpolator(r63.g);
-                            this.h.addListener(new a59(this, (byte) 0));
-                            ru7.e().k(ru7.l1, 512);
-                            this.h.start();
-                        } else {
-                            this.F = true;
-                            a();
-                        }
-                        this.f = false;
-                    }
-                    VelocityTracker velocityTracker3 = this.a;
-                    if (velocityTracker3 != null) {
-                        velocityTracker3.recycle();
-                        this.a = null;
-                    }
-                    this.d = -1;
-                }
-            }
-            if ((!z && this.e) || this.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void c(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c59.c(boolean):void");
+        throw iOException;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.r) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public View getCustomView() {
-        return this.Q;
-    }
-
-    public boolean getRadiusSet() {
-        return this.M;
-    }
-
-    public float getValue() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c59.getValue():float");
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.r || b(motionEvent, true)) {
+    public final boolean j() {
+        e59 e59Var = this.c;
+        if (!e59Var.F() && e59Var.M[this.a].A(e59Var.j0)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void onLayout(boolean r9, int r10, int r11, int r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c59.onLayout(boolean, int, int, int, int):void");
+    public final int o(long j) {
+        e59 e59Var = this.c;
+        if (e59Var.F()) {
+            return 0;
+        }
+        int i = this.a;
+        e59Var.y(i);
+        s1a s1aVar = e59Var.M[i];
+        int x = s1aVar.x(j, e59Var.j0);
+        s1aVar.L(x);
+        if (x == 0) {
+            e59Var.A(i);
+        }
+        return x;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        c59 c59Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        getRootView();
-        getWindowVisibleDisplayFrame(this.n);
-        setMeasuredDimension(size, size2);
-        x49 x49Var = this.w;
-        x49Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-        int childCount = getChildCount();
-        int i3 = 0;
-        while (i3 < childCount) {
-            View childAt = this.getChildAt(i3);
-            if (childAt.getVisibility() != 8 && childAt != x49Var) {
-                c59Var = this;
-                c59Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
-            } else {
-                c59Var = this;
-            }
-            i3++;
-            this = c59Var;
+    public final int t(oq4 oq4Var, nc3 nc3Var, int i) {
+        e59 e59Var = this.c;
+        if (e59Var.F()) {
+            return -3;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.r && !b(motionEvent, false)) {
-            return false;
+        int i2 = this.a;
+        e59Var.y(i2);
+        int F = e59Var.M[i2].F(oq4Var, nc3Var, i, e59Var.j0);
+        if (F == -3) {
+            e59Var.A(i2);
         }
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        if (this.e && !this.f) {
-            onTouchEvent(null);
-        }
-        super.requestDisallowInterceptTouchEvent(z);
+        return F;
     }
 }

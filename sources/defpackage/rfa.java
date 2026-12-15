@@ -1,43 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class rfa extends LinearLayout {
-    public final bua a;
-    public final TextView b;
-    public final TextView c;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rfa implements Runnable {
+    public final byte a = 0;
+    public final nga b;
+    public final boolean c;
+    public final TLRPC.TL_error d;
+    public final TLRPC.Message e;
+    public final TLObject f;
+    public final xa7 h;
+    public final HashMap n;
+    public final String r;
+    public final TLObject s;
 
-    public rfa(Context context, ewb ewbVar) {
-        super(context);
-        setLayoutParams(new lf9(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int M = am.M(14.0f);
-        int i = M / 2;
-        setPadding(M, i, M, i);
-        bua buaVar = new bua(context);
-        this.a = buaVar;
-        addView(buaVar, b1f.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, b1f.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = jwb.E8;
-        hxb.X(textView, i2, ewbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        hxb.Y(textView2, hxb.g(i2, 102), ewbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public rfa(nga ngaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, xa7 xa7Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
+        this.b = ngaVar;
+        this.d = tL_error;
+        this.e = message;
+        this.f = tLObject;
+        this.h = xa7Var;
+        this.r = str;
+        this.n = hashMap;
+        this.c = z;
+        this.s = tLObject2;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rfa.run():void");
+    }
+
+    public rfa(nga ngaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, xa7 xa7Var, HashMap hashMap, String str, TLObject tLObject2) {
+        this.b = ngaVar;
+        this.c = z;
+        this.d = tL_error;
+        this.e = message;
+        this.f = tLObject;
+        this.h = xa7Var;
+        this.n = hashMap;
+        this.r = str;
+        this.s = tLObject2;
     }
 }

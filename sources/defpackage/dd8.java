@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class dd8 extends chb {
-    public final ukb I;
-    public final zd8 J;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class dd8 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStreamTrack.MediaType b;
 
-    public dd8(zd8 zd8Var, Context context, fd8 fd8Var, e83 e83Var, ukb ukbVar) {
-        super(context, fd8Var, e83Var);
-        this.J = zd8Var;
-        this.I = ukbVar;
+    public dd8(MediaStreamTrack.MediaType mediaType, byte b) {
+        this.a = b;
+        this.b = mediaType;
     }
 
     @Override
-    public final void b(boolean z) {
-        vd8 vd8Var = this.J.q1;
-        if (vd8Var != null) {
-            ukb ukbVar = ((lkb) vd8Var).d;
-            ukbVar.i1 = z;
-            ukbVar.U();
+    public final Object call(long j) {
+        byte b = this.a;
+        MediaStreamTrack.MediaType mediaType = this.b;
+        switch (b) {
+            case 0:
+                return PeerConnectionFactory.f(mediaType, j);
+            default:
+                return PeerConnectionFactory.b(mediaType, j);
         }
-    }
-
-    @Override
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
     }
 }

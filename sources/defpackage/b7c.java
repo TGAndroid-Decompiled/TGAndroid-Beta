@@ -1,76 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class b7c implements e6, wh7, v02, ty7, pe9 {
-    public final z7c a;
+public final class b7c extends zf9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public a7c e;
+    public int f;
+    public final c7c h;
 
-    public b7c(z7c z7cVar) {
-        this.a = z7cVar;
+    public b7c(c7c c7cVar) {
+        this.h = c7cVar;
     }
 
     @Override
-    public final kbd F0(View view, kbd kbdVar) {
-        int i = kbdVar.a.f(519).d;
-        z7c z7cVar = this.a;
-        z7cVar.h1 = i;
-        v7c v7cVar = z7cVar.s0;
-        if (v7cVar != null) {
-            v7cVar.setPadding(0, 0, 0, i);
+    public final boolean D(bh9 bh9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        hj5 hj5Var = (hj5) bh9Var.a;
+        String str2 = chat.title;
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
         }
-        d6c d6cVar = z7cVar.n;
-        if (d6cVar != null) {
-            ((TextView) d6cVar.d).setTranslationY((-z7cVar.h1) - z7cVar.g1);
-        }
-        z7cVar.h.setTranslationY(((-z7cVar.Y0) - z7cVar.h1) - z7cVar.g1);
-        z7cVar.D0();
-        return kbd.b;
+        hj5Var.e(chat, str2, str, z);
+        hj5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.L0(tL_error);
-    }
-
-    @Override
-    public final boolean mo14c(float f, float f2, int i, View view) {
-        return this.a.K0(view, f);
-    }
-
-    @Override
-    public final void e(boolean z, boolean z2) {
-        z7c z7cVar = this.a;
-        z7cVar.V0.j(z7cVar.S0.b(), z, z2);
-    }
-
-    @Override
-    public final void j(Canvas canvas, float f, Rect rect, Paint paint) {
-        if (uma.f()) {
-            z7c z7cVar = this.a;
-            if (z7cVar.j1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                z7cVar.j1.P(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(178);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
-                return;
-            }
-        }
-        canvas.drawRect(rect, paint);
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void n(float f) {
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        return new bh9(new hj5(viewGroup.getContext(), 1, 0, false));
     }
 }

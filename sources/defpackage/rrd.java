@@ -1,14 +1,18 @@
 package defpackage;
-public abstract class rrd {
-    public static final hb4 a;
-    public static final hb4 b;
-    public static final hb4[] c;
 
-    static {
-        hb4 hb4Var = new hb4("CLIENT_TELEMETRY", 1L);
-        a = hb4Var;
-        hb4 hb4Var2 = new hb4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = hb4Var2;
-        c = new hb4[]{hb4Var, hb4Var2};
+import j$.util.Objects;
+public final class rrd implements et2, fuf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
+        }
+        return obj.toString();
+    }
+
+    @Override
+    public final Object H(mo2 mo2Var) {
+        zk2 zk2Var = (zk2) mo2Var.a(zk2.class);
+        return new bm2((byte) 0);
     }
 }

@@ -1,48 +1,32 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
+import android.view.WindowManager;
 public final class cvc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final evc b;
+    public final fvc b;
 
-    public cvc(evc evcVar, byte b) {
+    public cvc(fvc fvcVar, byte b) {
         this.a = b;
-        this.b = evcVar;
+        this.b = fvcVar;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        evc evcVar = this.b;
+        fvc fvcVar = this.b;
         switch (b) {
             case 0:
-                evcVar.getClass();
-                evcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
-                evcVar.U.c();
-                return;
-            case 1:
-                evcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                evcVar.invalidate();
-                evcVar.U.c();
-                return;
-            case 2:
-                evcVar.getClass();
-                evcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
-                evcVar.U.c();
-                return;
-            case 3:
-                evcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
-                return;
-            case 4:
-                evcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = fvcVar.d;
+                layoutParams.x = (int) floatValue;
+                bm.Q3(fvcVar.c, fvcVar.a, layoutParams);
                 return;
             default:
-                evcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = fvcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                bm.Q3(fvcVar.c, fvcVar.a, layoutParams2);
                 return;
         }
     }

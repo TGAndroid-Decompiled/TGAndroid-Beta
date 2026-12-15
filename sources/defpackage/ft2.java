@@ -1,12 +1,9 @@
 package defpackage;
-public final class ft2 {
-    public final bi0 a;
-    public final dt2 b;
-    public final et2 c;
 
-    public ft2(bi0 bi0Var, dt2 dt2Var, et2 et2Var) {
-        this.a = bi0Var;
-        this.b = dt2Var;
-        this.c = et2Var;
-    }
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
+public interface ft2 {
+    public static final p32 q = new p32((byte) 29);
+
+    List e(ComponentRegistrar componentRegistrar);
 }

@@ -1,12 +1,23 @@
 package defpackage;
-public interface o0a {
-    int a();
 
-    void f();
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class o0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
 
-    boolean j();
+    public o0a(List list) {
+        this.a = list;
+    }
 
-    int n(long j);
+    @Override
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
 
-    int r(bq4 bq4Var, zb3 zb3Var, int i);
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
+    }
 }

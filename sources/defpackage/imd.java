@@ -1,26 +1,15 @@
 package defpackage;
+public final class imd {
+    public static final imd a;
+    public static final imd[] b;
 
-import android.content.Context;
-public final class imd implements ss2, ev3 {
-    @Override
-    public final zd0 a(Context context, String str, dv3 dv3Var) {
-        zd0 zd0Var = new zd0();
-        int a = dv3Var.a(context, str, true);
-        zd0Var.b = a;
-        if (a != 0) {
-            zd0Var.c = 1;
-            return zd0Var;
-        }
-        int b = dv3Var.b(context, str);
-        zd0Var.a = b;
-        if (b != 0) {
-            zd0Var.c = -1;
-        }
-        return zd0Var;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new imd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final Object d0(ao2 ao2Var) {
-        return new y74(ao2Var.c(bm7.class));
+    public static imd[] values() {
+        return (imd[]) b.clone();
     }
 }

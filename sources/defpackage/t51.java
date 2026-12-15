@@ -6,21 +6,21 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class t51 extends EditTextBoldCursor {
-    public final em N1;
+    public final fm N1;
     public int O1;
-    public final ho P1;
-    public final ewb Q1;
+    public final io P1;
+    public final rxb Q1;
 
-    public t51(Activity activity, ewb ewbVar) {
+    public t51(Activity activity, rxb rxbVar) {
         super(activity);
-        this.Q1 = ewbVar;
-        this.N1 = new em(this);
-        ho hoVar = new ho(false, true, true);
-        this.P1 = hoVar;
-        hoVar.n(0.2f, 160L, r63.h);
-        hoVar.w(am.M(15.33f));
-        hoVar.setCallback(this);
-        hoVar.b = 5;
+        this.Q1 = rxbVar;
+        this.N1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.P1 = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
     @Override
@@ -28,36 +28,36 @@ public final class t51 extends EditTextBoldCursor {
         int i;
         super.dispatchDraw(canvas);
         if (this.O1 < 0) {
-            i = jwb.p7;
+            i = vxb.j7;
         } else {
-            i = jwb.P5;
+            i = vxb.J5;
         }
-        int a = this.N1.a(jwb.w0(i, this.Q1), false);
-        ho hoVar = this.P1;
-        hoVar.u(a);
-        hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hoVar.draw(canvas);
+        int a = this.N1.a(vxb.u0(i, this.Q1), false);
+        io ioVar = this.P1;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(36.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
     }
 
     @Override
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         String valueOf;
         super.onTextChanged(charSequence, i, i2, i3);
-        ho hoVar = this.P1;
-        if (hoVar != null) {
+        io ioVar = this.P1;
+        if (ioVar != null) {
             this.O1 = 32 - charSequence.length();
-            hoVar.a();
+            ioVar.a();
             if (this.O1 > 4) {
                 valueOf = "";
             } else {
                 valueOf = String.valueOf(this.O1);
             }
-            hoVar.t(valueOf, true, true);
+            ioVar.t(valueOf, true, true);
         }
     }
 

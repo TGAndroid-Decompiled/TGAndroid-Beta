@@ -1,25 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class np4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final rp4 b;
+import java.util.ArrayList;
+public final class np4 implements nv3 {
+    public final ArrayList a;
+    public final h63 b;
 
-    public np4(rp4 rp4Var, byte b) {
-        this.a = b;
-        this.b = rp4Var;
+    public np4(h63 h63Var, ArrayList arrayList) {
+        this.b = h63Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ru7.f(djc.t0).d(new wk4(this, (byte) 7));
-                return;
-            default:
-                ru7.f(djc.t0).d(new wk4(this, (byte) 8));
-                return;
+    public final void a(jza jzaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = jzaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(jzaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

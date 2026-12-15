@@ -1,152 +1,122 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class yi1 extends FrameLayout implements bwb {
-    public final wa8 a;
-    public final xi1 b;
-    public final kua c;
-    public final TextView d;
-    public final TextView e;
-    public final LinearLayout f;
-    public final fj1 h;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class yi1 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    private final Path e;
+    private final Path f;
+    public boolean h;
+    public boolean n;
+    public final e61 r;
+    public boolean s;
+    public final gn w;
+    public final zi1 x;
 
-    public yi1(fj1 fj1Var, Activity activity) {
+    public yi1(zi1 zi1Var, Activity activity) {
         super(activity);
-        ewb ewbVar;
-        int i;
-        ewb ewbVar2;
-        float f;
-        float f2;
-        int i2;
-        int i3;
-        this.h = fj1Var;
-        Context context = getContext();
-        ewbVar = ((e) fj1Var).resourceProvider;
-        wa8 wa8Var = new wa8(context, ewbVar);
-        this.a = wa8Var;
-        wa8Var.setProgressToGradient(1.0f);
-        wa8Var.G = true;
-        addView(wa8Var, b1f.e(-1, -1, 119));
-        Context context2 = getContext();
-        i = ((e) fj1Var).currentAccount;
-        long j = fj1Var.a;
-        ewbVar2 = ((e) fj1Var).resourceProvider;
-        xi1 xi1Var = new xi1(this, context2, i, j, ewbVar2);
-        this.b = xi1Var;
-        boolean z = fj1Var.d;
-        if (z) {
-            f = 230.0f;
-        } else {
-            f = 190.0f;
-        }
-        float f3 = f;
-        if (z) {
-            f2 = 24.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        addView(xi1Var, b1f.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
-        if (fj1Var instanceof qh5) {
-            kua kuaVar = new kua(getContext());
-            this.c = kuaVar;
-            kuaVar.setGravity(19);
-            int i4 = jwb.A8;
-            kuaVar.setTextColor(fj1Var.getThemedColor(i4));
-            kuaVar.setTypeface(am.o());
-            kuaVar.l(jh6.M0(2131752526, null), false);
-            kuaVar.setAlpha(0.0f);
-            a();
-            addView(kuaVar, b1f.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
-            LinearLayout linearLayout = new LinearLayout(activity);
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            linearLayout.setBackground(jwb.g0(jwb.r1(0.065f, -16777216), -16777216));
-            linearLayout.setGravity(17);
-            linearLayout.setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
-            TextView textView = new TextView(activity);
-            this.d = textView;
-            textView.setTextSize(1, 12.0f);
-            textView.setTextColor(xi1Var.h.getTextColor());
-            TextView textView2 = new TextView(activity);
-            this.e = textView2;
-            textView2.setTextSize(1, 12.0f);
-            if (fj1Var.d && fj1Var.s == -1) {
-                i2 = fj1Var.getThemedColor(i4);
-            } else {
-                i2 = -1;
-            }
-            textView2.setTextColor(i2);
-            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = fj1Var.c;
-            if (tL_premium_boostsStatus != null) {
-                i3 = tL_premium_boostsStatus.boosts;
-            } else {
-                i3 = 0;
-            }
-            textView.setText(am.V2(jh6.G(i3, "BoostingGroupBoostCount", new Object[0])));
-            textView2.setText(jh6.M0(2131753340, null));
-            linearLayout.addView(textView);
-            linearLayout.addView(textView2, b1f.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, b1f.e(-1, -2, 80));
-        }
+        this.x = zi1Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Path();
+        this.f = new Path();
+        this.r = new e61(this);
+        this.w = new gn(this, 0L, 320L, f73.h);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a() {
+    public final void a(xi7 xi7Var) {
+        boolean o;
         boolean z;
-        int i;
-        float f;
-        int i2 = 0;
-        if (getResources().getConfiguration().orientation == 2) {
+        rxb rxbVar = this.x.a;
+        if (rxbVar != null) {
+            o = rxbVar.a();
+        } else {
+            o = vxb.I.o();
+        }
+        boolean z2 = false;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        if (o && xi7Var.g() != xi7Var.f() && xi7Var.i() == xi7Var.f()) {
+            paint2.setColor(xi7Var.e(1, rxbVar));
+            paint.setColor(xi7Var.e(0, rxbVar));
+        } else {
+            paint2.setColor(xi7Var.e(0, rxbVar));
+            paint.setColor(xi7Var.e(1, rxbVar));
+        }
+        this.d.setColor(xi7Var.e(2, rxbVar));
+        if (xi7Var.g() != xi7Var.f()) {
             z = true;
         } else {
             z = false;
         }
-        if (!am.R1() && z) {
-            i = 18;
-        } else {
-            i = 20;
+        this.h = z;
+        if (xi7Var.i() != xi7Var.f()) {
+            z2 = true;
         }
-        kua kuaVar = this.c;
-        kuaVar.setTextSize(i);
-        if (am.R1()) {
-            f = -2.0f;
-        } else {
-            if (z) {
-                i2 = 4;
-            }
-            f = i2;
-        }
-        kuaVar.setTranslationY(am.M(f));
+        this.n = z2;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.A8));
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float a = this.r.a(0.05f);
+        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        canvas.save();
+        canvas.clipPath(this.e);
+        canvas.drawPaint(this.b);
+        if (this.h) {
+            canvas.drawPath(this.f, this.c);
+        }
+        canvas.restore();
+        if (this.n) {
+            canvas.save();
+            RectF rectF = bm.P;
+            rectF.set((getMeasuredWidth() - bm.M(12.4f)) / 2.0f, (getMeasuredHeight() - bm.M(12.4f)) / 2.0f, (bm.M(12.4f) + getMeasuredWidth()) / 2.0f, (bm.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.d);
+            canvas.restore();
+        }
+        float d = this.w.d(this.s);
+        if (d > 0.0f) {
+            float O = bm.O(2.0f);
+            Paint paint = this.a;
+            paint.setStrokeWidth(O);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.U1((paint.getStrokeWidth() * 0.5f) + bm.M(20.0f), bm.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
+        }
+        canvas.restore();
     }
 
     @Override
-    public final void updateColors() {
-        int themedColor;
-        kua kuaVar = this.c;
-        if (kuaVar != null) {
-            fj1 fj1Var = this.h;
-            int i = -1;
-            if (fj1Var.d && fj1Var.s != -1) {
-                themedColor = -1;
-            } else {
-                themedColor = fj1Var.getThemedColor(jwb.A8);
-            }
-            kuaVar.setTextColor(themedColor);
-            if (fj1Var.d && fj1Var.s == -1) {
-                i = fj1Var.getThemedColor(jwb.A8);
-            }
-            this.e.setTextColor(i);
-        }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(56.0f), bm.M(56.0f));
+        this.e.rewind();
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.M(20.0f), Path.Direction.CW);
+        this.f.rewind();
+        this.f.moveTo(getMeasuredWidth(), 0.0f);
+        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
+        this.f.lineTo(0.0f, getMeasuredHeight());
+        this.f.close();
+    }
+
+    @Override
+    public final void setBackgroundColor(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
     }
 }

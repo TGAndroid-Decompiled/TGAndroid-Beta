@@ -1,27 +1,18 @@
 package defpackage;
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
-public final class l59 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final byte a;
-    public final e b;
+import java.util.HashMap;
+public abstract class l59 {
+    public static final t59 a;
 
-    public l59(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-    }
-
-    @Override
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((p59) eVar).d0();
-                return;
-            default:
-                ((x2d) eVar).l0(true);
-                return;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(l59.class, s80.a);
+        hashMap2.remove(l59.class);
+        hashMap.put(bm7.class, r80.a);
+        hashMap2.remove(bm7.class);
+        hashMap.put(am7.class, q80.a);
+        hashMap2.remove(am7.class);
+        a = new t59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

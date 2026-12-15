@@ -1,18 +1,27 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class l25 extends rca {
-    public final a35 q2;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class l25 extends yhc {
+    public static final int b = 0;
 
-    public l25(a35 a35Var, Context context, int i, TL_stars.StarGift starGift, long j, g25 g25Var, boolean z, boolean z2) {
-        super(context, i, starGift, null, j, g25Var, z, z2);
-        this.q2 = a35Var;
+    static {
+        yhc.h(new yhc());
     }
 
     @Override
-    public final m41 U0() {
-        a35 a35Var = this.q2;
-        return new m41(a35Var.c, a35Var.H0);
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        zba zbaVar = (zba) view;
+        TLRPC.Chat chat = (TLRPC.Chat) zhcVar.H;
+        zbaVar.h(chat.participants_count, chat);
+        zbaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        zba zbaVar = new zba(context, false, false, rxbVar, false);
+        zbaVar.setCellBackgroundVisible(false);
+        return zbaVar;
     }
 }

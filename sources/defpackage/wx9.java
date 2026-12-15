@@ -1,32 +1,25 @@
 package defpackage;
-public final class wx9 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final Runnable c;
+public final class wx9 {
+    public static final wx9 a;
+    public static final wx9 b;
+    public static final wx9 c;
+    public static final wx9[] d;
 
-    public wx9(int[] iArr, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = iArr;
-        this.c = runnable;
+    static {
+        ?? r0 = new Enum("HIGH", 0);
+        a = r0;
+        ?? r1 = new Enum("MEDIUM", 1);
+        b = r1;
+        ?? r3 = new Enum("LOW", 2);
+        c = r3;
+        d = new wx9[]{r0, r1, r3};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new wx9(iArr, runnable, (byte) 1));
-                return;
-            default:
-                int i = iArr[0] - 1;
-                iArr[0] = i;
-                if (i == 0 && runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public static wx9 valueOf(String str) {
+        return (wx9) Enum.valueOf(wx9.class, str);
+    }
+
+    public static wx9[] values() {
+        return (wx9[]) d.clone();
     }
 }

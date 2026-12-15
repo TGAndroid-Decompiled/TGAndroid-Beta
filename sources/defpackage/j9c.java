@@ -1,49 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class j9c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+import android.app.Activity;
+import android.view.View;
+import java.util.HashMap;
+public final class j9c extends View {
+    public final HashMap a;
+    public final k9c b;
 
-    public j9c(Context context) {
-        this.a = j10.e(context, 2131231912);
+    public j9c(k9c k9cVar, Activity activity) {
+        super(activity);
+        this.b = k9cVar;
+        this.a = new HashMap();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.b;
-        canvas.drawRoundRect(this.c, am.M(10.0f), am.M(10.0f), paint);
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - am.M(12.0f);
-        int centerY = rect.centerY() - am.M(12.0f);
-        this.a.setBounds(centerX, centerY, am.M(24.0f) + centerX, am.M(24.0f) + centerY);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        float f;
+        int M;
+        boolean z;
+        int i5;
+        s9c s9cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M2 = bm.M(64.0f);
+        int i6 = 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < s9cVar.b.size(); i8++) {
+            if (s9cVar.b.get(i8) != null && ((l9c) s9cVar.b.get(i8)).c != null) {
+                String str = ((l9c) s9cVar.b.get(i8)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    int i9 = 50;
+                    if (!fi6.a0) {
+                        if (s9cVar.isInPreviewMode()) {
+                            i5 = 11;
+                        } else {
+                            i5 = 50;
+                        }
+                        f = i5 + 4;
+                    } else {
+                        f = 18.0f;
+                    }
+                    int M3 = size - bm.M(f);
+                    if (!fi6.a0) {
+                        M = bm.M(22.0f);
+                    } else {
+                        if (s9cVar.isInPreviewMode()) {
+                            i9 = 11;
+                        }
+                        M = bm.M(i9 + 13);
+                    }
+                    if (vxb.y0[0].measureText(str) <= (M3 - M) - ((int) Math.ceil(vxb.F0.measureText("00:00")))) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    hashMap.put(str, bool);
+                }
+                if (!bool.booleanValue()) {
+                    i4 = 20;
+                } else {
+                    i4 = 0;
+                }
+                int M4 = bm.M(i4 + 64);
+                if (((l9c) s9cVar.b.get(i8)).c.id == 1) {
+                    M2 = M4;
+                }
+                if (((l9c) s9cVar.b.get(i8)).c.hidden) {
+                    i6++;
+                }
+                i7 += M4;
+            }
+        }
+        if (i6 > 0) {
+            i3 = (((s9cVar.O.getMeasuredHeight() - s9cVar.O.getPaddingTop()) - s9cVar.O.getPaddingBottom()) - i7) + M2;
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
     }
 }

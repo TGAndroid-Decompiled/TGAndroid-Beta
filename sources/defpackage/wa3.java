@@ -1,28 +1,20 @@
 package defpackage;
-public final class wa3 {
-    public static final i23 b = new Object();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final lw2 e = new lw2((byte) 16);
-    public final oj9 a;
+public final class wa3 extends rz2 {
+    public jb3 a;
+    public gq7 b;
+    public Object c;
+    public final jb3 d;
+    public int e;
 
-    public wa3(oj9 oj9Var) {
-        this.a = oj9Var;
+    public wa3(jb3 jb3Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = jb3Var;
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
-        }
-        ih6.i("Invalid input received");
-        return null;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.b(this);
     }
 }

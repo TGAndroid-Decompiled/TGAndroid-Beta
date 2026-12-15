@@ -1,43 +1,46 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class ro1 implements View.OnClickListener {
+public final class ro1 implements View.OnLongClickListener {
     public final byte a;
-    public final uz5 b;
+    public final gw1 b;
 
-    public ro1(uz5 uz5Var, uc ucVar) {
-        this.a = (byte) 1;
-        this.b = uz5Var;
+    public ro1(gw1 gw1Var, byte b) {
+        this.a = b;
+        this.b = gw1Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final boolean onLongClick(View view) {
+        xa7 xa7Var;
+        xa7 xa7Var2;
         byte b = this.a;
-        uz5 uz5Var = this.b;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                uz5Var.s();
-                return;
+                return gw1Var.J9();
             case 1:
-                if (uz5Var.Q) {
-                    uz5Var.v();
-                    return;
+                gw1 gw1Var2 = this.b;
+                byte b2 = gw1Var2.pc;
+                if (b2 == 1 && (xa7Var2 = gw1Var2.H5) != null) {
+                    gw1Var2.k(xa7Var2.f1(), 0, true, 0, true, 0);
+                    return true;
+                } else if (gw1Var2.x5 == null || b2 != 2 || (xa7Var = gw1Var2.F5) == null) {
+                    return false;
+                } else {
+                    gw1Var2.k(xa7Var.f1(), 0, true, 0, true, 0);
+                    return true;
                 }
-                return;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                uz5Var.s();
-                return;
             default:
-                uz5Var.s();
-                return;
+                xa7 xa7Var3 = gw1Var.v5;
+                if (xa7Var3 == null) {
+                    return false;
+                }
+                if (!bm.g(xa7Var3.T0)) {
+                    return true;
+                }
+                new m41(x21.a(gw1Var.getParentActivity()), gw1Var.Ga).k(false).j();
+                return true;
         }
-    }
-
-    public ro1(uz5 uz5Var, byte b) {
-        this.a = b;
-        this.b = uz5Var;
     }
 }

@@ -1,327 +1,186 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ubc extends FrameLayout {
-    public final ImageView a;
-    public final ny0 b;
-    public final xwb c;
-    public final TextView d;
-    public final sbc e;
-    public final View f;
-    public final View h;
-    public final xbc n;
+import java.nio.ByteBuffer;
+import java.util.Date;
+public final class ubc extends h2 {
+    public static final vl4 F;
+    public static final vl4 G;
+    public static final vl4 H;
+    public static final vl4 I;
+    public static final vl4 J;
+    public static final vl4 K;
+    public static final vl4 L;
+    public static final vl4 M;
+    public static final vl4 N;
+    public static final vl4 O;
+    public static final vl4 P;
+    public static final vl4 Q;
+    public static final vl4 R;
+    public static final vl4 S;
+    public static final vl4 T;
+    public static final vl4 U;
+    public static final vl4 V;
+    public static final vl4 W;
+    public static final vl4 X;
+    public static final vl4 Y;
+    public static final vl4 Z;
+    public static final vl4 a0;
+    public static final vl4 b0;
+    public static final vl4 c0;
+    public double E;
+    public Date e;
+    public Date f;
+    public long h;
+    public long n;
+    public int r;
+    public int s;
+    public float w;
+    public es6 x;
+    public double y;
 
-    public ubc(xbc xbcVar, Context context) {
-        super(context);
-        int i;
-        int i2;
-        this.n = xbcVar;
-        View view = new View(context);
-        this.f = view;
-        int i3 = jwb.h5;
-        ewb ewbVar = xbcVar.H0;
-        String str = xbcVar.p1;
-        hxb.h(i3, ewbVar, view);
-        addView(view, b1f.d(-1, 44.0f, 55, 0.0f, 12.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231246);
-        int i4 = jwb.j5;
-        ewb ewbVar2 = xbcVar.H0;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        hxb.s(imageView, i4, ewbVar2, mode);
-        int i5 = jwb.i6;
-        pg0 f0 = jwb.f0(jwb.w0(i5, xbcVar.H0), 1, -1);
-        dxb M = hxb.M(i5);
-        ewb ewbVar3 = xbcVar.H0;
-        imageView.setBackground(f0);
-        hxb.j(imageView, f0, null, M, ewbVar3);
-        imageView.setAlpha(0.0f);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final ubc b;
+    static {
+        pb4 pb4Var = new pb4(ubc.class, "TrackHeaderBox.java");
+        F = pb4Var.e(pb4Var.d("getCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
+        G = pb4Var.e(pb4Var.d("getModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
+        O = pb4Var.e(pb4Var.d("getContent", "com.coremedia.iso.boxes.TrackHeaderBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
+        P = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.lang.String"));
+        Q = pb4Var.e(pb4Var.d("setCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "creationTime", "void"));
+        R = pb4Var.e(pb4Var.d("setModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "modificationTime", "void"));
+        S = pb4Var.e(pb4Var.d("setTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "trackId", "void"));
+        T = pb4Var.e(pb4Var.d("setDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "duration", "void"));
+        U = pb4Var.e(pb4Var.d("setLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "layer", "void"));
+        V = pb4Var.e(pb4Var.d("setAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "alternateGroup", "void"));
+        W = pb4Var.e(pb4Var.d("setVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "float", "volume", "void"));
+        X = pb4Var.e(pb4Var.d("setMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
+        H = pb4Var.e(pb4Var.d("getTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
+        Y = pb4Var.e(pb4Var.d("setWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "width", "void"));
+        Z = pb4Var.e(pb4Var.d("setHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "height", "void"));
+        pb4Var.e(pb4Var.d("isEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        pb4Var.e(pb4Var.d("isInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        pb4Var.e(pb4Var.d("isInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        pb4Var.e(pb4Var.d("isInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        a0 = pb4Var.e(pb4Var.d("setEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "enabled", "void"));
+        b0 = pb4Var.e(pb4Var.d("setInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inMovie", "void"));
+        c0 = pb4Var.e(pb4Var.d("setInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPreview", "void"));
+        pb4Var.e(pb4Var.d("setInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPoster", "void"));
+        I = pb4Var.e(pb4Var.d("getDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
+        J = pb4Var.e(pb4Var.d("getLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
+        K = pb4Var.e(pb4Var.d("getAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
+        L = pb4Var.e(pb4Var.d("getVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "float"));
+        pb4Var.e(pb4Var.d("getMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
+        M = pb4Var.e(pb4Var.d("getWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
+        N = pb4Var.e(pb4Var.d("getHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                int measuredHeight;
-                boolean z;
-                String str2;
-                byte b = r2;
-                ubc ubcVar = this.b;
-                switch (b) {
-                    case 0:
-                        ubcVar.n.dismiss();
-                        return;
-                    default:
-                        sbc sbcVar = ubcVar.e;
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(ubcVar.getContext(), null);
-                        Drawable mutate = ubcVar.getContext().getDrawable(2131232590).mutate();
-                        int i6 = jwb.G8;
-                        xbc xbcVar2 = ubcVar.n;
-                        hxb.x(ubcVar, mutate, i6, xbcVar2.H0, PorterDuff.Mode.MULTIPLY);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
-                        Runnable[] runnableArr = new Runnable[1];
-                        List list = hdc.O;
-                        ArrayList arrayList = new ArrayList(jh6.D0().N.values());
-                        int i7 = 0;
-                        while (i7 < arrayList.size()) {
-                            gh6 gh6Var = (gh6) arrayList.get(i7);
-                            if (gh6Var == null || (((str2 = gh6Var.c) != null && str2.endsWith("_raw")) || !"remote".equals(gh6Var.d))) {
-                                arrayList.remove(i7);
-                                i7--;
-                            }
-                            i7++;
-                        }
-                        Collections.sort(arrayList, new z46(jh6.D0().B, (byte) 1));
-                        boolean z2 = true;
-                        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                            gh6 gh6Var2 = (gh6) arrayList.get(i8);
-                            if (!gh6Var2.f.equals(xbcVar2.p1) && "remote".equals(gh6Var2.d)) {
-                                TextUtils.equals(xbcVar2.q1, gh6Var2.f);
-                                Context context2 = ubcVar.getContext();
-                                if (i8 == arrayList.size() - 1) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                c8 c8Var = new c8(2, xbcVar2.H0, context2, z2, z);
-                                c8Var.setText(xbc.A0(xbc.F0(gh6Var2.f, null, null, false)));
-                                c8Var.setChecked(TextUtils.equals(xbcVar2.q1, gh6Var2.f));
-                                c8Var.setOnClickListener(new n15(ubcVar, runnableArr, gh6Var2, (byte) 24));
-                                actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-                                z2 = false;
-                            }
-                        }
-                        o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-                        runnableArr[0] = new up1(o8Var, (byte) 1);
-                        o8Var.e = true;
-                        o8Var.c = (short) 220;
-                        o8Var.setOutsideTouchable(true);
-                        o8Var.setClippingEnabled(true);
-                        o8Var.setAnimationStyle(2131755192);
-                        o8Var.setFocusable(true);
-                        int[] iArr = new int[2];
-                        sbcVar.getLocationInWindow(iArr);
-                        Point point = am.q;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(point.x, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(point.y, Integer.MIN_VALUE));
-                        int measuredHeight2 = actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-                        int i9 = iArr[1];
-                        if (i9 > (point.y * 0.9f) - measuredHeight2) {
-                            measuredHeight = am.M(8.0f) + (i9 - measuredHeight2);
-                        } else {
-                            measuredHeight = (sbcVar.getMeasuredHeight() + i9) - am.M(8.0f);
-                        }
-                        o8Var.showAtLocation(xbcVar2.b, 51, iArr[0] - am.M(8.0f), measuredHeight);
-                        return;
-                }
-            }
-        });
-        addView(imageView, b1f.d(54, 54.0f, 48, 1.0f, 1.0f, 1.0f, 1.0f));
-        ny0 ny0Var = new ny0((byte) 8, context, this);
-        this.b = ny0Var;
-        hxb.X(ny0Var, i4, xbcVar.H0);
-        ny0Var.setTextSize(1, 20.0f);
-        ny0Var.setTypeface(am.o());
-        ny0Var.setText(jh6.M0(2131753752, null));
-        ny0Var.setPivotX(0.0f);
-        ny0Var.setPivotY(0.0f);
-        addView(ny0Var, b1f.d(-1, -2.0f, 55, 22.0f, 20.0f, 22.0f, 0.0f));
-        xwb xwbVar = new xwb((byte) 20, context, this);
-        this.c = xwbVar;
-        if (jh6.a0) {
-            xwbVar.setGravity(5);
-        }
-        xwbVar.setPivotX(0.0f);
-        xwbVar.setPivotY(0.0f);
-        if (!TextUtils.isEmpty(str) && !"und".equals(str)) {
-            TextView textView = new TextView(context);
-            this.d = textView;
-            textView.setLines(1);
-            hxb.X(textView, jwb.Ej, xbcVar.H0);
-            textView.setTextSize(1, 14.0f);
-            textView.setText(xbc.A0(xbc.F0(str, null, null, false)));
-            textView.setPadding(0, am.M(2.0f), 0, am.M(2.0f));
-        }
-        ImageView k = ah4.k(context, 2131232708);
-        int i6 = jwb.Ej;
-        hxb.s(k, i6, xbcVar.H0, mode);
-        if (jh6.a0) {
-            k.setScaleX(-1.0f);
-        }
-        sbc sbcVar = new sbc(this, context);
-        this.e = sbcVar;
-        if (jh6.a0) {
-            sbcVar.setGravity(5);
-        }
-        sbcVar.b(0.25f, 350L, r63.h);
-        hxb.U(sbcVar, i6, xbcVar.H0);
-        sbcVar.setTextSize(am.M(14.0f));
-        sbcVar.setText(xbc.A0(xbc.F0(xbcVar.q1, null, null, false)));
-        sbcVar.setPadding(am.M(4.0f), am.M(2.0f), am.M(4.0f), am.M(2.0f));
-        sbcVar.setOnClickListener(new View.OnClickListener(this) {
-            public final ubc b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                int measuredHeight;
-                boolean z;
-                String str2;
-                byte b = r2;
-                ubc ubcVar = this.b;
-                switch (b) {
-                    case 0:
-                        ubcVar.n.dismiss();
-                        return;
-                    default:
-                        sbc sbcVar2 = ubcVar.e;
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(ubcVar.getContext(), null);
-                        Drawable mutate = ubcVar.getContext().getDrawable(2131232590).mutate();
-                        int i62 = jwb.G8;
-                        xbc xbcVar2 = ubcVar.n;
-                        hxb.x(ubcVar, mutate, i62, xbcVar2.H0, PorterDuff.Mode.MULTIPLY);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
-                        Runnable[] runnableArr = new Runnable[1];
-                        List list = hdc.O;
-                        ArrayList arrayList = new ArrayList(jh6.D0().N.values());
-                        int i7 = 0;
-                        while (i7 < arrayList.size()) {
-                            gh6 gh6Var = (gh6) arrayList.get(i7);
-                            if (gh6Var == null || (((str2 = gh6Var.c) != null && str2.endsWith("_raw")) || !"remote".equals(gh6Var.d))) {
-                                arrayList.remove(i7);
-                                i7--;
-                            }
-                            i7++;
-                        }
-                        Collections.sort(arrayList, new z46(jh6.D0().B, (byte) 1));
-                        boolean z2 = true;
-                        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                            gh6 gh6Var2 = (gh6) arrayList.get(i8);
-                            if (!gh6Var2.f.equals(xbcVar2.p1) && "remote".equals(gh6Var2.d)) {
-                                TextUtils.equals(xbcVar2.q1, gh6Var2.f);
-                                Context context2 = ubcVar.getContext();
-                                if (i8 == arrayList.size() - 1) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                c8 c8Var = new c8(2, xbcVar2.H0, context2, z2, z);
-                                c8Var.setText(xbc.A0(xbc.F0(gh6Var2.f, null, null, false)));
-                                c8Var.setChecked(TextUtils.equals(xbcVar2.q1, gh6Var2.f));
-                                c8Var.setOnClickListener(new n15(ubcVar, runnableArr, gh6Var2, (byte) 24));
-                                actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-                                z2 = false;
-                            }
-                        }
-                        o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-                        runnableArr[0] = new up1(o8Var, (byte) 1);
-                        o8Var.e = true;
-                        o8Var.c = (short) 220;
-                        o8Var.setOutsideTouchable(true);
-                        o8Var.setClippingEnabled(true);
-                        o8Var.setAnimationStyle(2131755192);
-                        o8Var.setFocusable(true);
-                        int[] iArr = new int[2];
-                        sbcVar2.getLocationInWindow(iArr);
-                        Point point = am.q;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(point.x, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(point.y, Integer.MIN_VALUE));
-                        int measuredHeight2 = actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-                        int i9 = iArr[1];
-                        if (i9 > (point.y * 0.9f) - measuredHeight2) {
-                            measuredHeight = am.M(8.0f) + (i9 - measuredHeight2);
-                        } else {
-                            measuredHeight = (sbcVar2.getMeasuredHeight() + i9) - am.M(8.0f);
-                        }
-                        o8Var.showAtLocation(xbcVar2.b, 51, iArr[0] - am.M(8.0f), measuredHeight);
-                        return;
-                }
-            }
-        });
-        boolean z = jh6.a0;
-        TextView textView2 = this.d;
-        if (z) {
-            if (textView2 != null) {
-                i2 = 3;
-            } else {
-                i2 = 0;
-            }
-            xwbVar.addView(sbcVar, b1f.t(-2, -2, 16, 0, 0, i2, 0));
-            if (this.d != null) {
-                xwbVar.addView(k, b1f.t(-2, -2, 16, 0, 1, 0, 0));
-                xwbVar.addView(this.d, b1f.t(-2, -2, 16, 4, 0, 0, 0));
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = pse.b(w0f.h(byteBuffer));
+            this.f = pse.b(w0f.h(byteBuffer));
+            this.h = w0f.g(byteBuffer);
+            w0f.g(byteBuffer);
+            long j = byteBuffer.getLong();
+            this.n = j;
+            if (j < -1) {
+                im4.j("The tracks duration is bigger than Long.MAX_VALUE");
+                return;
             }
         } else {
-            if (textView2 != null) {
-                xwbVar.addView(textView2, b1f.t(-2, -2, 16, 0, 0, 4, 0));
-                xwbVar.addView(k, b1f.t(-2, -2, 16, 0, 1, 0, 0));
-            }
-            if (this.d != null) {
-                i = 3;
-            } else {
-                i = 0;
-            }
-            xwbVar.addView(sbcVar, b1f.t(-2, -2, 16, i, 0, 0, 0));
+            this.e = pse.b(w0f.g(byteBuffer));
+            this.f = pse.b(w0f.g(byteBuffer));
+            this.h = w0f.g(byteBuffer);
+            w0f.g(byteBuffer);
+            this.n = w0f.g(byteBuffer);
         }
-        addView(xwbVar, b1f.d(-1, -2.0f, 55, 22.0f, 43.0f, 22.0f, 0.0f));
-        View view2 = new View(context);
-        this.h = view2;
-        hxb.h(jwb.V5, xbcVar.H0, view2);
-        view2.setAlpha(0.0f);
-        addView(view2, b1f.d(-1, am.h1() / am.O(1.0f), 55, 0.0f, 56.0f, 0.0f, 0.0f));
+        w0f.g(byteBuffer);
+        w0f.g(byteBuffer);
+        this.r = w0f.f(byteBuffer);
+        this.s = w0f.f(byteBuffer);
+        this.w = w0f.e(byteBuffer);
+        w0f.f(byteBuffer);
+        this.x = es6.a(byteBuffer);
+        this.y = w0f.d(byteBuffer);
+        this.E = w0f.d(byteBuffer);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(78.0f), 1073741824));
+    public final void getContent(ByteBuffer byteBuffer) {
+        wha c = pb4.c(O, this, this, byteBuffer);
+        yk9.a().getClass();
+        yk9.b(c);
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(pse.a(date));
+            byteBuffer.putLong(pse.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt(0);
+            byteBuffer.putLong(this.n);
+        } else {
+            byteBuffer.putInt((int) pse.a(date));
+            byteBuffer.putInt((int) pse.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt(0);
+            byteBuffer.putInt((int) this.n);
+        }
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(0);
+        x0f.d(this.r, byteBuffer);
+        x0f.d(this.s, byteBuffer);
+        x0f.c(byteBuffer, this.w);
+        x0f.d(0, byteBuffer);
+        this.x.b(byteBuffer);
+        x0f.b(byteBuffer, this.y);
+        x0f.b(byteBuffer, this.E);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        float a = i2f.a((f - am.m) / am.M(64.0f), 0.0f, 1.0f);
-        if (!this.n.E0()) {
-            a = 1.0f;
+    public final long getContentSize() {
+        long j;
+        if (e() == 1) {
+            j = 36;
+        } else {
+            j = 24;
         }
-        float interpolation = r63.g.getInterpolation(a);
-        float U1 = am.U1(0.85f, 1.0f, interpolation);
-        ny0 ny0Var = this.b;
-        ny0Var.setScaleX(U1);
-        ny0Var.setScaleY(am.U1(0.85f, 1.0f, interpolation));
-        ny0Var.setTranslationY(am.U1(am.O(-12.0f), 0.0f, interpolation));
-        boolean z = jh6.a0;
-        xwb xwbVar = this.c;
-        if (!z) {
-            ny0Var.setTranslationX(am.U1(am.O(50.0f), 0.0f, interpolation));
-            xwbVar.setTranslationX(am.U1(am.O(50.0f), 0.0f, interpolation));
-        }
-        xwbVar.setTranslationY(am.U1(am.O(-22.0f), 0.0f, interpolation));
-        float U12 = am.U1(0.0f, am.O(-25.0f), interpolation);
-        ImageView imageView = this.a;
-        imageView.setTranslationX(U12);
-        float f2 = 1.0f - interpolation;
-        imageView.setAlpha(f2);
-        float U13 = am.U1(0.0f, am.O(22.0f), interpolation);
-        View view = this.h;
-        view.setTranslationY(U13);
-        view.setAlpha(f2);
+        return j + 60;
+    }
+
+    public final String toString() {
+        wha b = pb4.b(P, this, this);
+        yk9.a().getClass();
+        yk9.b(b);
+        StringBuilder sb = new StringBuilder("TrackHeaderBox[creationTime=");
+        ds1.s(pb4.b(F, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        ds1.s(pb4.b(G, this, this));
+        sb.append(this.f);
+        sb.append(";trackId=");
+        ds1.s(pb4.b(H, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        ds1.s(pb4.b(I, this, this));
+        sb.append(this.n);
+        sb.append(";layer=");
+        ds1.s(pb4.b(J, this, this));
+        sb.append(this.r);
+        sb.append(";alternateGroup=");
+        ds1.s(pb4.b(K, this, this));
+        sb.append(this.s);
+        sb.append(";volume=");
+        ds1.s(pb4.b(L, this, this));
+        sb.append(this.w);
+        sb.append(";matrix=");
+        sb.append(this.x);
+        sb.append(";width=");
+        ds1.s(pb4.b(M, this, this));
+        sb.append(this.y);
+        sb.append(";height=");
+        ds1.s(pb4.b(N, this, this));
+        sb.append(this.E);
+        sb.append("]");
+        return sb.toString();
     }
 }

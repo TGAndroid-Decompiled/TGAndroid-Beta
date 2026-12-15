@@ -1,25 +1,42 @@
 package defpackage;
-public final class h0d implements av3 {
-    public final byte a;
-    public final m0d b;
 
-    public h0d(m0d m0dVar, byte b) {
-        this.a = b;
-        this.b = m0dVar;
+import android.content.Context;
+import android.widget.TextView;
+public final class h0d extends TextView {
+    public final koc a;
+    public final j95 b;
+
+    public h0d(Context context, j95 j95Var) {
+        super(context);
+        this.b = j95Var;
+        this.a = new koc(this, (byte) 25);
+    }
+
+    public final void a() {
+        String M0;
+        koc kocVar = this.a;
+        removeCallbacks(kocVar);
+        int k = this.b.k();
+        if (k > 0) {
+            M0 = fi6.a0(null, null, 2131742490, j95.a(k));
+        } else {
+            M0 = fi6.M0(2131742489, null);
+        }
+        setText(M0);
+        if (k > 0 && isAttachedToWindow()) {
+            postDelayed(kocVar, 1000L);
+        }
     }
 
     @Override
-    public final void a(zxa zxaVar, float f, float f2) {
-        byte b = this.a;
-        m0d m0dVar = this.b;
-        switch (b) {
-            case 0:
-                m0dVar.c.setScaleX(f);
-                m0dVar.c.setScaleY(f);
-                return;
-            default:
-                m0dVar.Q = f2;
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

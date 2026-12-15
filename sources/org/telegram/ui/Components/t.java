@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class t implements o4d {
+public final class t implements h6d {
     public final ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
@@ -17,11 +17,11 @@ public final class t implements o4d {
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i < themeEditorView.e.size()) {
-                jxb jxbVar = (jxb) themeEditorView.e.get(i);
-                int x0 = jwb.x0(jxbVar.i, jxbVar.e, false);
-                jxbVar.h = x0;
+                zyb zybVar = (zyb) themeEditorView.e.get(i);
+                int v0 = vxb.v0(zybVar.i, zybVar.e, false);
+                zybVar.h = v0;
                 if (i == 0) {
-                    themeEditorView.n.h1.c(x0);
+                    themeEditorView.n.h1.c(v0);
                 }
                 i++;
             } else {
@@ -35,32 +35,32 @@ public final class t implements o4d {
 
     @Override
     public final void b(File file, Bitmap bitmap, boolean z) {
-        iwb iwbVar = this.a.o;
-        jwb.jm.delete(jwb.Ee);
-        jwb.jm.delete(jwb.Fe);
-        jwb.jm.delete(jwb.Ge);
-        jwb.jm.delete(jwb.He);
-        jwb.jm.delete(jwb.Ie);
-        jwb.g0 = null;
-        iwbVar.v(null);
+        uxb uxbVar = this.a.o;
+        vxb.dm.delete(vxb.ye);
+        vxb.dm.delete(vxb.ze);
+        vxb.dm.delete(vxb.Ae);
+        vxb.dm.delete(vxb.Be);
+        vxb.dm.delete(vxb.Ce);
+        vxb.e0 = null;
+        uxbVar.v(null);
         if (bitmap != null) {
-            jwb.e0 = new BitmapDrawable(bitmap);
-            jwb.x1(iwbVar, false, false, false);
-            int[] q = am.q(jwb.e0);
+            vxb.c0 = new BitmapDrawable(bitmap);
+            vxb.v1(uxbVar, false, false, false);
+            int[] q = bm.q(vxb.c0);
             int i = q[0];
-            jwb.b0 = i;
-            jwb.W = i;
+            vxb.Z = i;
+            vxb.W = i;
             int i2 = q[1];
-            jwb.c0 = i2;
-            jwb.a0 = i2;
-            jwb.h();
-            jwb.g(jwb.d0);
-            ru7.e().k(ru7.E4, new Object[0]);
+            vxb.a0 = i2;
+            vxb.Y = i2;
+            vxb.h();
+            vxb.g(vxb.b0);
+            ov7.e().k(ov7.E4, new Object[0]);
             return;
         }
-        jwb.e0 = null;
-        jwb.d0 = null;
-        jwb.x1(iwbVar, false, false, false);
-        jwb.u1(true);
+        vxb.c0 = null;
+        vxb.b0 = null;
+        vxb.v1(uxbVar, false, false, false);
+        vxb.s1(true);
     }
 }

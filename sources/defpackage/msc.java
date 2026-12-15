@@ -1,19 +1,30 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class msc implements RendererCommon.RendererEvents {
-    public final vsc a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class msc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final vsc d;
 
-    public msc(vsc vscVar) {
-        this.a = vscVar;
+    public msc(vsc vscVar, View view, float f) {
+        this.d = vscVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        am.f3(new jnc(this, (byte) 8));
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
     }
 
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
+        }
     }
 }

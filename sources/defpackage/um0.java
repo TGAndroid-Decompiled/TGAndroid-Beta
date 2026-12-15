@@ -1,12 +1,12 @@
 package defpackage;
 public interface um0 extends jm0 {
-    float B0();
+    float O();
 
-    float W();
+    float T();
 
-    float e0();
+    float W0();
 
-    float i1();
+    float i0();
 
-    float l0();
+    float r0();
 }

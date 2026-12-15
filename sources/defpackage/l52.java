@@ -19,41 +19,41 @@ public final class l52 implements InputFilter {
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((u52) obj).k0(charSequence, i, i2, spanned, i3, i4);
+                return ((u52) obj).l0(charSequence, i, i2, spanned, i3, i4);
             case 1:
-                pn9 pn9Var = (pn9) obj;
-                if (!pn9Var.n2 || pn9Var.j2) {
+                vo9 vo9Var = (vo9) obj;
+                if (!vo9Var.n2 || vo9Var.j2) {
                     return null;
                 }
-                on9 on9Var = pn9Var.f2;
-                if (on9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                    on9Var.G(charSequence.subSequence(i, i2));
+                uo9 uo9Var = vo9Var.f2;
+                if (uo9Var != null && charSequence != null && i2 > i && i3 == i4) {
+                    uo9Var.U0(charSequence.subSequence(i, i2));
                 }
                 return spanned.subSequence(i3, i4);
             case 2:
-                ddb ddbVar = (ddb) obj;
+                peb pebVar = (peb) obj;
                 if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(ddbVar.getText()) || i3 == 0) {
+                    if (TextUtils.isEmpty(pebVar.getText()) || i3 == 0) {
                         return "";
                     }
                     return charSequence;
                 }
                 return charSequence;
             default:
-                p2d p2dVar = (p2d) obj;
+                j4d j4dVar = (j4d) obj;
                 String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
                 int i5 = 9;
                 BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (p2dVar.l0) {
-                    BigDecimal k0 = p2dVar.k0();
+                if (j4dVar.l0) {
+                    BigDecimal k0 = j4dVar.k0();
                     valueOf = valueOf.multiply(k0);
-                    i5 = p2d.j0(k0);
+                    i5 = j4d.j0(k0);
                 }
                 int max = Math.max(str.indexOf(46), str.indexOf(44));
                 if (max >= 0 && (str.length() - max) - 1 > i5) {
                     return spanned.subSequence(i3, i4);
                 }
-                if (p2d.v0(str).compareTo(valueOf) > 0) {
+                if (j4d.v0(str).compareTo(valueOf) > 0) {
                     return spanned.subSequence(i3, i4);
                 }
                 if (i == i2) {

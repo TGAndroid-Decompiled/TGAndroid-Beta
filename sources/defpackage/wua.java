@@ -1,11 +1,24 @@
 package defpackage;
-public final class wua {
-    public float a;
-    public float b;
-    public boolean c;
+public final class wua implements Runnable {
+    public final byte a;
+    public final sva b;
 
-    public wua(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public wua(sva svaVar, byte b) {
+        this.a = b;
+        this.b = svaVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sva svaVar = this.b;
+        switch (b) {
+            case 0:
+                svaVar.setVisibility(8);
+                return;
+            default:
+                svaVar.setVisibility(8);
+                return;
+        }
     }
 }

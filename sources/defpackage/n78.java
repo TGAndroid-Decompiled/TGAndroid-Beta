@@ -1,85 +1,93 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class n78 implements TextWatcher {
-    public final byte a;
-    public final EditTextBoldCursor b;
-    public final String c;
-    public final m88 d;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class n78 extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
 
-    public n78(m88 m88Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
-        this.a = b;
-        this.d = m88Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+    public n78(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231195);
+        addView(imageView, x2f.e(-1, -1, 119));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 26.0f);
+        textView.setGravity(17);
+        addView(textView, x2f.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTypeface(bm.o());
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(Integer.MAX_VALUE);
+        textView2.setGravity(17);
+        addView(textView2, x2f.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        byte b = this.a;
-        String str = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        m88 m88Var = this.d;
-        switch (b) {
-            case 0:
-                m88Var.Q0(editTextBoldCursor, str, editable, false);
-                return;
-            case 1:
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    if (i < editable.length()) {
-                        char charAt = editable.charAt(i);
-                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (z && !m88Var.v0) {
-                    editTextBoldCursor.setErrorText(jh6.M0(2131747107, null));
-                    return;
-                }
-                m88Var.u0[intValue] = z;
-                m88Var.Q0(editTextBoldCursor, str, editable, false);
-                return;
-            default:
-                m88Var.Q0(editTextBoldCursor, str, editable, false);
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    public void setImage(int i) {
+        ImageView imageView = this.a;
+        imageView.setVisibility(0);
+        this.b.setVisibility(8);
+        this.c.setVisibility(8);
+        imageView.setImageResource(i);
+    }
+
+    public void setNum(int i) {
+        String str;
+        this.a.setVisibility(8);
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        TextView textView2 = this.c;
+        textView2.setVisibility(0);
+        textView.setText(String.valueOf(i));
+        if (i != 0) {
+            switch (i) {
+                case 2:
+                    str = "ABC";
+                    break;
+                case 3:
+                    str = "DEF";
+                    break;
+                case 4:
+                    str = "GHI";
+                    break;
+                case 5:
+                    str = "JKL";
+                    break;
+                case 6:
+                    str = "MNO";
+                    break;
+                case 7:
+                    str = "PQRS";
+                    break;
+                case 8:
+                    str = "TUV";
+                    break;
+                case 9:
+                    str = "WXYZ";
+                    break;
+                default:
+                    str = "";
+                    break;
+            }
+        } else {
+            str = "+";
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+        textView2.setText(str);
     }
 }

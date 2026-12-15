@@ -1,62 +1,74 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.os.Bundle;
-import android.text.TextPaint;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.Locale;
-public final class ro4 extends FrameLayout {
-    public l6a a;
-    public float b;
-    public float c;
-    public float d;
-    public ro e;
-    public String f;
-    public TextPaint h;
-    public int n;
+public abstract class ro4 extends n7a {
+    public final boolean d;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public ro4(boolean z) {
+        this.d = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.h;
-        textPaint.setColor(jwb.x0(null, jwb.G6, false));
-        canvas.drawText(this.f, am.M(24.0f), am.M(24.0f), textPaint);
-        textPaint.setColor(jwb.x0(null, jwb.I6, false));
-        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
-        canvas.drawText(format, (getMeasuredWidth() - am.M(8.0f)) - textPaint.measureText(format), this.a.getY() + am.M(23.0f), textPaint);
+    public final boolean a() {
+        if (k() > j()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    public final boolean b() {
+        if (k() < i()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.n != size) {
-            l6a l6aVar = this.a;
-            float floatValue = ((Float) this.e.get(null)).floatValue();
-            float f = this.b;
-            l6aVar.setProgress((floatValue - f) / (this.c - f));
-            this.n = size;
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
         }
     }
 
     @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
         }
-        return true;
+        if (i == s4.j.a()) {
+            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+            return true;
+        }
+        return false;
     }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

@@ -1,9 +1,14 @@
 package defpackage;
-public final class vb7 extends ec9 {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setPivotX(getMeasuredWidth());
-        setPivotY(getMeasuredHeight());
+
+import android.graphics.RectF;
+public final class vb7 {
+    public final byte a;
+    public final mub b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+
+    public vb7(int i, String str) {
+        this.a = i;
+        this.b = new mub(str, 14.0f, bm.o());
     }
 }

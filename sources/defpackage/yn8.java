@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.media.metrics.LogSessionId;
-public final class yn8 {
-    public LogSessionId a;
+import android.media.MediaRouter;
+public final class yn8 extends b27 {
+    public final MediaRouter.RouteInfo a;
 
-    public yn8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    public yn8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        g5f.p(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

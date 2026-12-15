@@ -1,6 +1,6 @@
 package defpackage;
+public interface jvf {
+    yvf zzb(Class cls);
 
-import java.io.Serializable;
-public final class jvf extends cvf implements Serializable, xqd {
-    public transient kr2 c;
+    boolean zzc(Class cls);
 }

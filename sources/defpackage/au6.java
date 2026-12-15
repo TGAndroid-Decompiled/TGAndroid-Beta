@@ -1,7 +1,10 @@
 package defpackage;
+
+import org.telegram.messenger.MediaController;
 public final class au6 {
-    public ca7 a;
-    public wmc b;
-    public int c;
-    public boolean d;
+    public final MediaController a;
+
+    public au6(MediaController mediaController) {
+        this.a = mediaController;
+    }
 }

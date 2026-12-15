@@ -1,30 +1,16 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
-public final class q6d implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+import java.io.File;
+public final class q6d {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
 
-    public q6d(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override
-    public final int getType() {
-        return 1;
+    public q6d(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
     }
 }

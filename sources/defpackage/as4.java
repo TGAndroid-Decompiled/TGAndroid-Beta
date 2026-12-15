@@ -1,156 +1,84 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.StaticLayout;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 public final class as4 {
-    public final td2 a;
-    public final e61 d;
-    public int f;
-    public pg0 g;
-    public pg6 h;
-    public final Path b = new Path();
-    public final Rect c = new Rect();
-    public final RectF e = new RectF();
+    public final byte a;
+    public final List b;
+    public final boolean c;
 
-    public as4(td2 td2Var) {
-        this.a = td2Var;
-        this.d = new e61(td2Var, 0.8f, 1.4f);
-    }
-
-    public final void a(Canvas canvas, boolean z) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        pg0 pg0Var = this.g;
-        Rect rect = this.c;
-        if (pg0Var != null) {
-            pg0Var.setBounds(rect);
-            this.g.draw(canvas);
-        }
-        pg6 pg6Var = this.h;
-        if (z) {
-            if (pg6Var == null) {
-                pg6 pg6Var2 = new pg6();
-                this.h = pg6Var2;
-                pg6Var2.D = true;
-            } else if (pg6Var.c() || this.h.d()) {
-                pg6 pg6Var3 = this.h;
-                pg6Var3.b = -1L;
-                pg6Var3.c = -1L;
-            }
-        } else if (pg6Var != null && !pg6Var.d() && !this.h.c()) {
-            this.h.a();
-        }
-        canvas.restore();
-        pg6 pg6Var4 = this.h;
-        if (pg6Var4 != null && !pg6Var4.c()) {
-            this.h.l(this.b);
-            this.h.g(jwb.r1(0.7f, this.f), jwb.r1(1.3f, this.f), jwb.r1(1.5f, this.f), jwb.r1(2.0f, this.f));
-            this.h.setBounds(rect);
-            canvas.save();
-            this.h.draw(canvas);
-            canvas.restore();
-            this.a.invalidate();
-        }
-    }
-
-    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
-        float B;
-        float f;
-        float M;
-        int M2 = am.M(4.0f) + (((int) jwb.X2.getTextSize()) << 1);
-        float max = Math.max(0, Math.min(6, uma.T0) - 1);
-        float min = Math.min(9, uma.T0);
-        float min2 = Math.min(3, uma.T0);
-        float f2 = -am.M(j10.B(min, 9.0f, 2.66f, 4.0f));
-        float f3 = -am.M(3.0f);
-        float M3 = am.M(5.0f) + M2;
-        float lineWidth = staticLayoutArr[0].getLineWidth(0) + am.M(B);
-        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + am.M(B);
-        this.b.rewind();
-        if (!z) {
-            max = uma.T0 / 2.0f;
-        }
-        float M4 = am.M(max) << 1;
-        RectF rectF = this.e;
-        rectF.set(f2, f3, f2 + M4, M4 + f3);
-        this.b.arcTo(rectF, 180.0f, 90.0f);
-        float f4 = lineWidth - lineWidth2;
-        float f5 = min2 + min;
-        if (Math.abs(f4) < am.M(f5)) {
-            f = Math.max(lineWidth, lineWidth2);
+    public as4(ArrayList arrayList, boolean z) {
+        this.a = (byte) 1;
+        if (arrayList.isEmpty()) {
+            this.b = Collections.EMPTY_LIST;
         } else {
-            f = lineWidth;
+            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
         }
-        if (Math.abs(f4) > am.M(f5)) {
-            float M5 = am.M(min2) << 1;
-            if (lineWidth < lineWidth2) {
-                float A = ah4.A(M3, f3, 0.45f, f3);
-                M = am.M(min) << 1;
-                rectF.set(f - M, f3, f, f3 + M);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(lineWidth, A - M5, M5 + lineWidth, A);
-                this.b.arcTo(rectF, 180.0f, -90.0f);
-                float f6 = lineWidth2 - (M3 - A);
-                rectF.set(f6, A, lineWidth2, M3);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(f6, A, lineWidth2, M3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            } else {
-                float A2 = ah4.A(M3, f3, 0.55f, f3);
-                float f7 = A2 - f3;
-                rectF.set(f - f7, f3, f, A2);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                M = am.M(min) << 1;
-                rectF.set(lineWidth - f7, f3, lineWidth, A2);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-                rectF.set(lineWidth2, A2, lineWidth2 + M5, M5 + A2);
-                this.b.arcTo(rectF, 270.0f, -90.0f);
-                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            }
-        } else {
-            M = am.M(min) << 1;
-            float f8 = f - M;
-            rectF.set(f8, f3, f, f3 + M);
-            this.b.arcTo(rectF, 270.0f, 90.0f);
-            rectF.set(f8, M3 - M, f, M3);
-            this.b.arcTo(rectF, 0.0f, 90.0f);
-        }
-        rectF.set(f2, M3 - M, M + f2, M3);
-        this.b.arcTo(rectF, 90.0f, 90.0f);
-        this.b.close();
-        this.c.set((int) f2, (int) f3, (int) Math.max(lineWidth, lineWidth2), (int) M3);
+        this.c = z;
     }
 
-    public final void c(int i) {
-        if (this.f != i) {
-            pg0 pg0Var = this.g;
-            if (pg0Var == null) {
-                this.g = jwb.f0(i, 2, -1);
-            } else {
-                jwb.H1(pg0Var, i, true);
+    public static as4 a(Bundle bundle) {
+        f17 f17Var;
+        if (bundle == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
+        if (parcelableArrayList != null) {
+            for (int i = 0; i < parcelableArrayList.size(); i++) {
+                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
+                if (bundle2 != null) {
+                    f17Var = new f17(bundle2);
+                } else {
+                    f17Var = null;
+                }
+                arrayList.add(f17Var);
             }
-            this.g.setCallback(this.a);
-            this.f = i;
+        }
+        return new as4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
+                List list = this.b;
+                sb.append(Arrays.toString(list.toArray()));
+                sb.append(", isValid=");
+                int size = list.size();
+                boolean z = false;
+                int i = 0;
+                while (true) {
+                    if (i < size) {
+                        f17 f17Var = (f17) list.get(i);
+                        if (f17Var != null && f17Var.e()) {
+                            i++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                sb.append(z);
+                sb.append(" }");
+                return sb.toString();
+            default:
+                return super.toString();
         }
     }
 
-    public final void d(boolean z) {
-        pg0 pg0Var;
-        Rect rect = this.c;
-        float centerX = rect.centerX();
-        float centerY = rect.centerY();
-        this.d.c(z);
-        if (z && (pg0Var = this.g) != null) {
-            pg0Var.setHotspot(centerX, centerY);
-        }
-        pg0 pg0Var2 = this.g;
-        if (pg0Var2 != null) {
-            pg0Var2.setState(z ? new int[]{16842910, 16842919} : new int[0]);
-        }
-        this.a.invalidate();
+    public as4() {
+        this.a = (byte) 0;
+        this.c = true;
+        this.b = Collections.singletonList(null);
+    }
+
+    public as4(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.c = false;
+        this.b = arrayList;
     }
 }

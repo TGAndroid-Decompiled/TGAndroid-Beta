@@ -1,17 +1,21 @@
 package defpackage;
-public final class epe implements fy7 {
-    public static final epe a = new Object();
-
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+public abstract class epe {
+    public static nme a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return nme.NEVER;
+                    }
+                    return nme.FAST_IF_RADIO_AWAKE;
+                }
+                return nme.UNMETERED_OR_DAILY;
+            }
+            return nme.UNMETERED_ONLY;
         }
-        throw new ClassCastException();
+        return nme.DEFAULT;
     }
 }

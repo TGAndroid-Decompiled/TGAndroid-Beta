@@ -1,29 +1,27 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class uv9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+import org.json.JSONObject;
+public abstract class uv9 {
+    public static final ul4 a;
 
-    public uv9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
+    static {
+        f36 f36Var = new f36();
+        x80 x80Var = x80.a;
+        f36Var.a(uv9.class, x80Var);
+        f36Var.a(tb0.class, x80Var);
+        a = new ul4(f36Var, (byte) 12);
     }
 
-    public uv9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    public static tb0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
+        }
+        return new tb0(string, string2, string3, string4, j);
     }
 }

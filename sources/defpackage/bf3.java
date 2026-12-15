@@ -1,206 +1,161 @@
 package defpackage;
 
+import android.graphics.SurfaceTexture;
 import android.util.Log;
-import android.view.ViewGroup;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class bf3 {
-    public final ViewGroup a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public boolean d;
-    public boolean e;
+import org.telegram.ui.LaunchActivity;
+public final class bf3 implements xs6 {
+    public static bf3 h;
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    public bf3(ViewGroup viewGroup) {
-        viewGroup.getClass();
-        this.a = viewGroup;
-        this.b = new ArrayList();
+    public bf3() {
         this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new sqb(this);
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        if (st4.K(2)) {
-            Log.v("FragmentManager", "Collecting Effects");
+    public static bf3 c() {
+        bf3 bf3Var = h;
+        if (bf3Var == null) {
+            bf3 bf3Var2 = new bf3();
+            h = bf3Var2;
+            return bf3Var2;
         }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            ListIterator listIterator = arrayList.listIterator(arrayList.size());
-            if (!listIterator.hasPrevious()) {
-                if (st4.K(2)) {
-                    Log.v("FragmentManager", "Executing operations from null to null");
-                }
-                if (!arrayList.isEmpty()) {
-                    twa twaVar = (twa) j10.g(1, arrayList);
-                    throw null;
-                }
-                throw new NoSuchElementException("List is empty.");
-            }
-            twa twaVar2 = (twa) listIterator.previous();
-            throw null;
-        }
-        twa twaVar3 = (twa) it.next();
-        throw null;
+        return bf3Var;
     }
 
-    public final void b() {
-        if (!this.a.isAttachedToWindow()) {
-            c();
-            this.e = false;
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = new ArrayList(this.c);
-            this.c.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                twa twaVar = (twa) obj;
-                if (this.b.isEmpty()) {
-                    twaVar.getClass();
-                } else {
-                    throw null;
-                }
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                twa twaVar2 = (twa) obj2;
-                if (this.d) {
-                    if (st4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + twaVar2);
-                    }
-                    twaVar2.b();
-                    throw null;
-                }
-                if (st4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + twaVar2);
-                }
-                twaVar2.a(this.a);
-                this.d = false;
-                this.c.add(twaVar2);
-            }
-            if (!this.b.isEmpty()) {
-                e();
-                ArrayList arrayList2 = new ArrayList(this.b);
-                if (arrayList2.isEmpty()) {
-                    return;
-                }
-                this.b.clear();
-                this.c.addAll(arrayList2);
-                if (st4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
-                }
-                a(arrayList2, this.e);
-                throw null;
-            }
-        }
+    public static void h(String str) {
+        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
     }
 
-    public final void c() {
-        String str;
-        String str2;
-        if (st4.K(2)) {
-            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+    public final dn8 a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        for (int i = 0; i < arrayList.size(); i++) {
+            dn8 dn8Var = (dn8) arrayList.get(i);
+            if (dn8Var.g()) {
+                return dn8Var;
+            }
         }
-        boolean isAttachedToWindow = this.a.isAttachedToWindow();
-        synchronized (this.b) {
-            e();
-            d(this.b);
-            ArrayList arrayList = new ArrayList(this.c);
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((twa) obj).getClass();
+        return null;
+    }
+
+    @Override
+    public final void b(fo8 fo8Var) {
+        xs6 xs6Var = (xs6) this.f;
+        if (xs6Var != null) {
+            xs6Var.b(fo8Var);
+            fo8Var = ((xs6) this.f).e();
+        }
+        ((gh2) this.c).b(fo8Var);
+    }
+
+    public final void d() {
+        ((sqb) this.e).j();
+    }
+
+    @Override
+    public final fo8 e() {
+        xs6 xs6Var = (xs6) this.f;
+        if (xs6Var != null) {
+            return xs6Var.e();
+        }
+        return (fo8) ((gh2) this.c).e;
+    }
+
+    @Override
+    public final long f() {
+        if (this.a) {
+            return ((gh2) this.c).f();
+        }
+        xs6 xs6Var = (xs6) this.f;
+        xs6Var.getClass();
+        return xs6Var.f();
+    }
+
+    @Override
+    public final boolean g() {
+        if (this.a) {
+            return false;
+        }
+        xs6 xs6Var = (xs6) this.f;
+        xs6Var.getClass();
+        return xs6Var.g();
+    }
+
+    public final void i(ei0 ei0Var) {
+        xs6 xs6Var;
+        xs6 k = ei0Var.k();
+        if (k != null && k != (xs6Var = (xs6) this.f)) {
+            if (xs6Var == null) {
+                this.f = k;
+                this.e = ei0Var;
+                k.b((fo8) ((gh2) this.c).e);
+                return;
             }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                twa twaVar = (twa) obj2;
-                if (st4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str2 = "";
-                    } else {
-                        str2 = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + twaVar);
-                }
-                twaVar.a(this.a);
-            }
-            ArrayList arrayList2 = new ArrayList(this.b);
-            int size3 = arrayList2.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList2.get(i4);
-                i4++;
-                ((twa) obj3).getClass();
-            }
-            int size4 = arrayList2.size();
-            while (i < size4) {
-                Object obj4 = arrayList2.get(i);
-                i++;
-                twa twaVar2 = (twa) obj4;
-                if (st4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str = "";
-                    } else {
-                        str = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + twaVar2);
-                }
-                twaVar2.a(this.a);
-            }
+            throw new a94(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
         }
     }
 
-    public final void d(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
-            ArrayList arrayList2 = new ArrayList();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((twa) obj).getClass();
-                yn2.d(null, arrayList2);
-            }
-            List k = sn2.k(sn2.m(arrayList2));
-            int size2 = k.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                swa swaVar = (swa) k.get(i2);
-                swaVar.getClass();
-                ViewGroup viewGroup = this.a;
-                viewGroup.getClass();
-                if (!swaVar.a) {
-                    swaVar.c(viewGroup);
-                }
-                swaVar.a = true;
-            }
-            return;
+    public final void j(dn8 dn8Var, int i) {
+        h("dismissed, prevState=" + i);
+        ((ArrayList) this.c).remove(dn8Var);
+        sqb sqbVar = (sqb) this.e;
+        if (dn8Var == sqbVar.e) {
+            sqbVar.e = null;
         }
-        twa twaVar = (twa) arrayList.get(0);
-        throw null;
+        if (dn8Var == sqbVar.f) {
+            en8 en8Var = sqbVar.g;
+            View view = sqbVar.h;
+            sqbVar.f = null;
+            sqbVar.g = null;
+            sqbVar.h = null;
+            vqb vqbVar = sqbVar.c;
+            if (vqbVar != null) {
+                vqbVar.a(null, null);
+            }
+            if (en8Var != null) {
+                SurfaceTexture surfaceTexture = en8Var.a;
+                en8Var.a = null;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                }
+            }
+            if (view != null) {
+                dn8Var.a.s0(view);
+            }
+            LaunchActivity launchActivity = sqbVar.b;
+            if (launchActivity != null && sqbVar.i && bm.I1(launchActivity)) {
+                sqbVar.b.moveTaskToBack(false);
+            }
+            sqbVar.i = false;
+            r86 r86Var = sqbVar.d;
+            if (r86Var != null) {
+                r86Var.b(false);
+            }
+        }
+        d();
     }
 
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((twa) obj).getClass();
-        }
+    public final dn8 k(an8 an8Var) {
+        dn8 dn8Var = new dn8(this, an8Var);
+        ((ArrayList) this.c).add(dn8Var);
+        h("register " + an8Var);
+        d();
+        return dn8Var;
+    }
+
+    public bf3(y94 y94Var, pqb pqbVar) {
+        this.d = y94Var;
+        ?? obj = new Object();
+        obj.d = pqbVar;
+        obj.e = fo8.d;
+        this.c = obj;
+        this.a = true;
     }
 }

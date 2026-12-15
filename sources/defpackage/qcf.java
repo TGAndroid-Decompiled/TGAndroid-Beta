@@ -1,47 +1,24 @@
 package defpackage;
-public abstract class qcf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+
+import java.util.Arrays;
+public final class qcf {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ih6.i(gp9.k(i2, "negative size: "));
-                return;
-            }
-            a = scf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = scf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        if (!(obj instanceof qcf)) {
+            return false;
         }
-        throw new IndexOutOfBoundsException(a);
+        qcf qcfVar = (qcf) obj;
+        if (x5f.a(null, null) && x5f.a(this.a, qcfVar.a) && x5f.a(null, null)) {
+            return true;
+        }
+        return false;
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = scf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return scf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return scf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ih6.i(gp9.k(i2, "negative size: "));
-        return null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

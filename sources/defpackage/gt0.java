@@ -20,12 +20,12 @@ public final class gt0 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public gt0(int i, ce ceVar, Context context, long j, ewb ewbVar, kv0 kv0Var, p pVar) {
+    public gt0(int i, de deVar, Context context, long j, rxb rxbVar, kv0 kv0Var, p pVar) {
         this.b = i;
-        this.d = ceVar;
+        this.d = deVar;
         this.e = context;
         this.c = j;
-        this.f = ewbVar;
+        this.f = rxbVar;
         this.g = kv0Var;
         this.h = pVar;
     }
@@ -41,59 +41,59 @@ public final class gt0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                am.f3(new jt0(tLObject, this.b, (ce) obj5, (Context) obj3, this.c, (ewb) obj4, (kv0) obj2, (p) obj));
+                bm.f3(new jt0(tLObject, this.b, (de) obj5, (Context) obj3, this.c, (rxb) obj4, (kv0) obj2, (p) obj));
                 return;
             case 1:
-                am.f3(new jt0(this.b, tL_error, (zt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (f00) obj2, (e) obj, this.c));
+                bm.f3(new jt0(this.b, tL_error, (zt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (g00) obj2, (e) obj, this.c));
                 return;
             case 2:
-                xe5 xe5Var = (xe5) obj5;
+                sf5 sf5Var = (sf5) obj5;
                 HashSet hashSet = (HashSet) obj3;
                 AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                te2 te2Var = (te2) obj2;
+                ze2 ze2Var = (ze2) obj2;
                 String str = (String) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 long j = this.c;
                 if (z) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    li7.s1(xe5Var.a).Z3(updates, false);
-                    am.f3(new sg2(xe5Var, updates, j, (byte) 24));
+                    ij7.s1(sf5Var.a).Z3(updates, false);
+                    bm.f3(new bh2(sf5Var, updates, j, (byte) 24));
                 } else {
-                    xe5Var.getClass();
+                    sf5Var.getClass();
                     if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
                         hashSet.add(Long.valueOf(j));
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    am.f3(new tb5(xe5Var, hashSet, te2Var, str, (byte) 1));
+                    bm.f3(new eb5(sf5Var, hashSet, ze2Var, str, (byte) 2));
                     return;
                 }
                 return;
             case 3:
                 String str2 = LaunchActivity.D1;
-                am.f3(new jt0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
+                bm.f3(new jt0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
                 return;
             default:
                 Activity activity = (Activity) obj5;
-                ewb ewbVar = (ewb) obj4;
+                rxb rxbVar = (rxb) obj4;
                 byte[] bArr = (byte[]) obj3;
-                hw1 hw1Var = (hw1) obj2;
-                ca7 ca7Var = (ca7) obj;
+                gw1 gw1Var = (gw1) obj2;
+                xa7 xa7Var = (xa7) obj;
                 if (tLObject != null) {
                     if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        am.f3(new av6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, ewbVar, this.c, bArr, hw1Var, ca7Var, (byte) 4));
+                        bm.f3(new vv6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, rxbVar, this.c, bArr, gw1Var, xa7Var, (byte) 4));
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        am.g3(new zi9(hw1Var, activity, ewbVar, ca7Var, (byte) 0), 200L);
+                        bm.g3(new bk9(gw1Var, activity, rxbVar, xa7Var, (byte) 0), 200L);
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        am.g3(new dn1(hw1Var, i, ca7Var), 200L);
+                        bm.g3(new cn1(gw1Var, i, xa7Var), 200L);
                         return;
                     } else {
                         return;
                     }
                 } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    am.g3(new zi9(hw1Var, activity, ewbVar, ca7Var, (byte) 1), 200L);
+                    bm.g3(new bk9(gw1Var, activity, rxbVar, xa7Var, (byte) 1), 200L);
                     return;
                 } else {
                     return;
@@ -101,33 +101,33 @@ public final class gt0 implements RequestDelegate {
         }
     }
 
-    public gt0(int i, zt0 zt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, f00 f00Var, e eVar, long j) {
+    public gt0(int i, zt0 zt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, g00 g00Var, e eVar, long j) {
         this.b = i;
         this.d = zt0Var;
         this.e = tL_inputCheckPasswordSRP;
         this.f = twoStepVerificationActivity;
-        this.g = f00Var;
+        this.g = g00Var;
         this.h = eVar;
         this.c = j;
     }
 
-    public gt0(xe5 xe5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, te2 te2Var, String str) {
-        this.d = xe5Var;
+    public gt0(sf5 sf5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ze2 ze2Var, String str) {
+        this.d = sf5Var;
         this.c = j;
         this.e = hashSet;
         this.f = atomicInteger;
         this.b = i;
-        this.g = te2Var;
+        this.g = ze2Var;
         this.h = str;
     }
 
-    public gt0(Activity activity, ewb ewbVar, long j, byte[] bArr, hw1 hw1Var, ca7 ca7Var, int i) {
+    public gt0(Activity activity, rxb rxbVar, long j, byte[] bArr, gw1 gw1Var, xa7 xa7Var, int i) {
         this.d = activity;
-        this.f = ewbVar;
+        this.f = rxbVar;
         this.c = j;
         this.e = bArr;
-        this.g = hw1Var;
-        this.h = ca7Var;
+        this.g = gw1Var;
+        this.h = xa7Var;
         this.b = i;
     }
 

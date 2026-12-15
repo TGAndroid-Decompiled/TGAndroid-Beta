@@ -1,48 +1,28 @@
 package defpackage;
-
-import java.util.Map;
-import java.util.Set;
-public abstract class cvf implements xqd {
-    public transient ldf a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            jvf jvfVar = (jvf) this;
-            e3 e3Var2 = new e3(jvfVar, jvfVar.c, (byte) 1);
-            this.b = e3Var2;
-            return e3Var2;
+public final class cvf extends evf {
+    @Override
+    public final void a(long j, Object obj) {
+        rsf rsfVar = (rsf) ((juf) mwf.g(obj, j));
+        if (rsfVar.a) {
+            rsfVar.a = false;
         }
-        return e3Var;
     }
 
-    public final Set b() {
-        ldf ldfVar = this.a;
-        if (ldfVar == null) {
-            jvf jvfVar = (jvf) this;
-            ldf ldfVar2 = new ldf(jvfVar, jvfVar.c);
-            this.a = ldfVar2;
-            return ldfVar2;
+    @Override
+    public final void b(long j, Object obj, Object obj2) {
+        juf jufVar = (juf) mwf.g(obj, j);
+        juf jufVar2 = (juf) mwf.g(obj2, j);
+        int size = jufVar.size();
+        int size2 = jufVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((rsf) jufVar).a) {
+                jufVar = jufVar.zzg(size2 + size);
+            }
+            jufVar.addAll(jufVar2);
         }
-        return ldfVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (size > 0) {
+            jufVar2 = jufVar;
         }
-        if (!(obj instanceof xqd)) {
-            return false;
-        }
-        return a().equals(((cvf) ((xqd) obj)).a());
-    }
-
-    public final int hashCode() {
-        return ((kr2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((kr2) ((e3) a()).d).toString();
+        mwf.i(obj, j, jufVar2);
     }
 }

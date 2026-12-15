@@ -1,18 +1,21 @@
 package defpackage;
-public final class a4a {
-    public sc9 a;
-    public int b;
-    public String c;
-    public int d;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof a4a) {
-            a4a a4aVar = (a4a) obj;
-            if (this.b == a4aVar.b && this.a.h == a4aVar.a.h && this.d == a4aVar.d) {
-                return true;
-            }
-            return false;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class a4a extends Activity {
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
         }
-        return false;
+        finish();
     }
 }

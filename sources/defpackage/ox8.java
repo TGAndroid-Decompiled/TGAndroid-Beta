@@ -1,37 +1,115 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class ox8 implements Runnable {
-    public final byte a;
-    public final TLRPC.User b;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class ox8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public ox8(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public ox8(String str) {
+        ArrayList arrayList;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString("type");
+        this.d = optString2;
+        if (!TextUtils.isEmpty(optString)) {
+            if (!TextUtils.isEmpty(optString2)) {
+                this.e = jSONObject.optString("title");
+                jSONObject.optString("name");
+                jSONObject.optString("description");
+                jSONObject.optString("packageDisplayName");
+                jSONObject.optString("iconUrl");
+                this.f = jSONObject.optString("skuDetailsToken");
+                this.g = jSONObject.optString("serializedDocid");
+                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+                if (optJSONArray != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < optJSONArray.length(); i++) {
+                        arrayList2.add(new nx8(optJSONArray.getJSONObject(i)));
+                    }
+                    this.h = arrayList2;
+                } else {
+                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
+                        arrayList = null;
+                    } else {
+                        arrayList = new ArrayList();
+                    }
+                    this.h = arrayList;
+                }
+                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+                ArrayList arrayList3 = new ArrayList();
+                if (optJSONArray2 != null) {
+                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                        arrayList3.add(new lx8(optJSONArray2.getJSONObject(i2)));
+                    }
+                    this.i = arrayList3;
+                    return;
+                } else if (optJSONObject != null) {
+                    arrayList3.add(new lx8(optJSONObject));
+                    this.i = arrayList3;
+                    return;
+                } else {
+                    this.i = null;
+                    return;
+                }
+            }
+            ei6.j("Product type cannot be empty.");
+            throw null;
+        }
+        ei6.j("Product id cannot be empty.");
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                am.g("@" + rjc.p(user));
-                return;
-            case 1:
-                st8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                st8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            default:
-                st8.b1(new ArrayList(Arrays.asList(user)));
-                return;
+    public final lx8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return (lx8) arrayList.get(0);
         }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ox8)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((ox8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        a37.u(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

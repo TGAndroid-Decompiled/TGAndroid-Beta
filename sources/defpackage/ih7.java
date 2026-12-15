@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class ih7 extends k81 {
-    public final li7 e;
+public final class ih7 implements pl7 {
+    public final ij7 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final TLRPC.InputPeer e;
+    public final long f;
 
-    public ih7(li7 li7Var) {
-        this.e = li7Var;
+    public ih7(ij7 ij7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = ij7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
     @Override
-    public final boolean b(Object obj) {
-        Integer num = (Integer) obj;
-        return true;
-    }
-
-    @Override
-    public final void e(int i, Object obj, qkc qkcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new eh7(i, (f) qkcVar, (byte) 1));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, j81 j81Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new fh7(j81Var, (byte) 1));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        zk7.a0(i).a.b(new t23(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 28));
-    }
-
-    @Override
-    public final void h(int i, long j) {
-        SharedPreferences.Editor edit = this.e.a4.edit();
-        edit.putLong("effects_last_" + i, j).apply();
+    public final void a(int i) {
+        ij7 ij7Var = this.a;
+        long e = ij7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            ij7Var.F1().b();
+        }
+        ij7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        ij7Var.H(1);
     }
 }

@@ -1,92 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class vt8 extends FrameLayout {
-    public float a;
-    public final ut8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final is8 w;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class vt8 implements cd6 {
+    public final byte a;
+    public final wz0 b;
 
-    public vt8(is8 is8Var, Context context) {
-        super(context);
-        this.w = is8Var;
-        this.f = true;
-        ut8 ut8Var = new ut8(this, context);
-        this.b = ut8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(ut8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(ut8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
-        setClipChildren(false);
-        addView(ut8Var, b1f.e(-1, -2, 21));
+    public vt8(wz0 wz0Var, byte b) {
+        this.a = b;
+        this.b = wz0Var;
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
-        float f;
-        boolean z4 = this.e;
-        ut8 ut8Var = this.b;
-        float f2 = 0.0f;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                if (z2) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
+    @Override
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        wz0 wz0Var = this.b;
+        switch (b) {
+            case 0:
+                bu8 bu8Var = (bu8) wz0Var;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(bu8Var.t2);
+                zv0 zv0Var = new zv0(bu8Var, (byte) 10);
+                e eVar = bu8Var.k2;
+                if (eVar != null) {
+                    zv0Var.setParentFragment(eVar);
                 }
-                this.h = f;
-            }
-            ut8Var.invalidate();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                if (z) {
-                    f2 = 1.0f;
+                new yt8(bu8Var, zv0Var, bu8Var.getContext(), bu8Var.H0, arrayList).show();
+                return;
+            default:
+                aec aecVar = (aec) wz0Var;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(aecVar.b);
+                    return;
                 }
-                this.n = f2;
-            }
-            ut8Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.t3 * 0.6f);
-        ut8 ut8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = ut8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = ut8Var.getLayoutParams();
-        int M = i3 - am.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

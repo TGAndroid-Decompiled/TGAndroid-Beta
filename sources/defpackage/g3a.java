@@ -1,183 +1,164 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class g3a {
-    public f3a a;
-    public ArrayList k;
-    public ArrayList l;
-    public String n;
-    public final boolean o;
-    public ArrayList q;
-    public HashMap r;
-    public final ArrayList b = new ArrayList();
-    public String c = null;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final vn6 f = new vn6();
-    public final ArrayList g = new ArrayList();
-    public final vn6 h = new vn6();
-    public final vn6 i = new vn6();
-    public final ArrayList j = new ArrayList();
-    public final int m = djc.t0;
-    public boolean p = true;
-    public boolean s = false;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class g3a extends Dialog {
+    public static final int P = 0;
+    public ViewGroup E;
+    public Drawable F;
+    public rm0 G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public ValueAnimator O;
+    public final Context a;
+    public final rxb b;
+    public Bitmap c;
+    public BitmapShader d;
+    public Paint e;
+    public Matrix f;
+    public final f55 h;
+    public final tm0 n;
+    public float r;
+    public final q86 s;
+    public final jwa w;
+    public q06 x;
+    public FrameLayout y;
 
-    public g3a(boolean z) {
-        this.o = z;
+    public g3a(Context context, rxb rxbVar) {
+        super(context, 2131755352);
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.N = false;
+        this.a = context;
+        this.b = rxbVar;
+        q86 q86Var = new q86((byte) 18, context, this);
+        this.s = q86Var;
+        q86Var.setOnClickListener(new mu8(this, (byte) 15));
+        jwa jwaVar = new jwa(context, null);
+        this.w = jwaVar;
+        jwaVar.setClipToPadding(false);
+        q86Var.addView(jwaVar, x2f.e(-1, -1, 119));
+        f55 f55Var = new f55();
+        this.h = f55Var;
+        tm0 tm0Var = new tm0(f55Var, f55Var, f55Var);
+        this.n = tm0Var;
+        tm0Var.h = new ysc(q86Var);
+        tm0Var.i = q86Var;
+        fv8 fv8Var = new fv8(this, (byte) 11);
+        WeakHashMap weakHashMap = jrc.a;
+        brc.i(q86Var, fv8Var);
     }
 
-    public final void a(CharSequence charSequence) {
-        if (charSequence != null) {
-            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
-            boolean z = false;
-            while (matcher.find()) {
-                int start = matcher.start();
-                int end = matcher.end();
-                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
-                    start++;
-                }
-                String charSequence2 = charSequence.subSequence(start, end).toString();
-                if (this.r == null) {
-                    this.r = new HashMap();
-                    this.q = new ArrayList();
-                }
-                e3a e3aVar = (e3a) this.r.get(charSequence2);
-                if (e3aVar == 0) {
-                    e3aVar = new Object();
-                    e3aVar.a = charSequence2;
-                    this.r.put(charSequence2, e3aVar);
-                } else {
-                    this.q.remove((Object) e3aVar);
-                }
-                e3aVar.b = (int) (System.currentTimeMillis() / 1000);
-                this.q.add(0, e3aVar);
-                z = true;
-            }
-            if (z) {
-                zk7.a0(this.m).a.b(new nx9(this, this.q, (byte) 6));
-            }
+    public static void d(jmc jmcVar) {
+        bm.m2(new kq9(jmcVar, (byte) 2), 15.0f);
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.O;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.O = ofFloat;
+        ofFloat.addUpdateListener(new b29(this, (byte) 19));
+        this.O.addListener(new nx(this, z, runnable, (byte) 11));
+        this.O.setInterpolator(f73.h);
+        this.O.setDuration(350L);
+        this.O.start();
     }
 
     public final void b() {
-        this.e.clear();
-        this.f.b();
-        this.d.clear();
+        super.dismiss();
     }
 
     public final void c() {
-        this.q = new ArrayList();
-        this.r = new HashMap();
-        zk7.a0(this.m).a.b(new d3a(this, (byte) 1));
+        super.dismiss();
     }
 
-    public boolean d(TLObject tLObject) {
-        return true;
-    }
-
-    public final boolean e() {
-        if (this.b.size() > 0) {
-            return true;
+    @Override
+    public final void dismiss() {
+        if (this.N) {
+            return;
         }
-        return false;
+        this.N = true;
+        a(new ln1(this, (byte) 3), false);
+        this.s.invalidate();
     }
 
-    public final void f(ArrayList arrayList, ArrayList arrayList2) {
-        int size;
-        int size2;
-        Object obj;
-        TLRPC.Chat chat;
-        this.k = arrayList;
-        this.l = arrayList2;
-        vn6 vn6Var = this.f;
-        if (vn6Var.m() != 0) {
-            if (arrayList == null) {
-                if (arrayList2 != null) {
-                    size = 0;
-                } else {
-                    return;
-                }
-            } else {
-                size = arrayList.size();
-            }
-            if (arrayList2 == null) {
-                size2 = 0;
-            } else {
-                size2 = arrayList2.size();
-            }
-            int i = size2 + size;
-            for (int i2 = 0; i2 < i; i2++) {
-                if (i2 < size) {
-                    obj = arrayList.get(i2);
-                } else {
-                    obj = arrayList2.get(i2 - size);
-                }
-                if (obj instanceof xn3) {
-                    obj = ((xn3) obj).a;
-                }
-                if (obj instanceof ula) {
-                    obj = ((ula) obj).b;
-                }
-                boolean z = obj instanceof TLRPC.User;
-                ArrayList arrayList3 = this.d;
-                ArrayList arrayList4 = this.e;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    TLRPC.User user2 = (TLRPC.User) vn6Var.f(user.id);
-                    if (user2 != null) {
-                        arrayList4.remove(user2);
-                        arrayList3.remove(user2);
-                        vn6Var.l(user2.id);
-                    }
-                    long j = user.id;
-                    vn6 vn6Var2 = this.h;
-                    TLObject tLObject = (TLObject) vn6Var2.f(j);
-                    if (tLObject != null) {
-                        this.g.remove(tLObject);
-                        vn6Var2.l(user.id);
-                    }
-                    long j2 = user.id;
-                    vn6 vn6Var3 = this.i;
-                    Object f = vn6Var3.f(j2);
-                    if (f != null) {
-                        this.j.remove(f);
-                        vn6Var3.l(user.id);
-                    }
-                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) vn6Var.f(-((TLRPC.Chat) obj).id)) != null) {
-                    arrayList4.remove(chat);
-                    arrayList3.remove(chat);
-                    vn6Var.l(-chat.id);
-                }
-            }
+    public final void e(q06 q06Var) {
+        int i = vxb.y8;
+        rxb rxbVar = this.b;
+        q06Var.W(vxb.p1(0.06f, vxb.u0(i, rxbVar)));
+        q06Var.T(this.n, g4e.k(rxbVar), false);
+        this.x = q06Var;
+        this.E = q06Var.H;
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        this.y = frameLayout;
+        frameLayout.addView(this.E, x2f.c(-2.0f, -2));
+        this.w.addView(this.y, x2f.c(-2.0f, -2));
+    }
+
+    public final void f(defpackage.yd2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g3a.f(yd2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
+    }
+
+    @Override
+    public final boolean isShowing() {
+        return !this.N;
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        q86 q86Var = this.s;
+        setContentView(q86Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        attributes.softInputMode = 16;
+        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
+        bm.m(attributes);
+        window.setAttributes(attributes);
+        q86Var.setSystemUiVisibility(256);
+        bm.m3(q86Var, !vxb.I.o());
+    }
+
+    @Override
+    public final void show() {
+        if (!bm.N1(getContext())) {
+            return;
         }
-    }
-
-    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
-        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
-    }
-
-    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g3a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
-    }
-
-    public final void i() {
-        vn6 vn6Var = this.f;
-        if (vn6Var.m() != 0) {
-            vn6 vn6Var2 = this.h;
-            int m = vn6Var2.m();
-            for (int i = 0; i < m; i++) {
-                TLRPC.User user = (TLRPC.User) vn6Var.f(vn6Var2.j(i));
-                if (user != null) {
-                    this.e.remove(user);
-                    this.d.remove(user);
-                    vn6Var.l(user.id);
-                }
-            }
-        }
+        super.show();
+        d(new cr8(this, (byte) 16));
+        a(null, true);
     }
 }

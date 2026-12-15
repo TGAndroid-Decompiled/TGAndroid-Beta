@@ -1,37 +1,39 @@
 package defpackage;
-public final class kn9 implements Runnable {
-    public final byte a;
-    public final pn9 b;
 
-    public kn9(pn9 pn9Var, byte b) {
-        this.a = b;
-        this.b = pn9Var;
+import java.io.Serializable;
+public final class kn9 extends n28 implements Serializable {
+    public final n28 a;
+
+    public kn9(n28 n28Var) {
+        this.a = n28Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pn9 pn9Var = this.b;
-        switch (b) {
-            case 0:
-                qq9 qq9Var = pn9Var.M2;
-                if (qq9Var != null && pn9Var.g2 != null) {
-                    pn9Var.N2 = true;
-                    qq9Var.b().a.m(false);
-                    try {
-                        pn9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((ap9) pn9Var.g2).a(pn9Var, pn9Var.M2, true);
-                    return;
-                }
-                return;
-            case 1:
-                pn9Var.L();
-                return;
-            default:
-                pn9Var.Q();
-                return;
+    public final n28 a() {
+        return this.a;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof kn9) {
+            return this.a.equals(((kn9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

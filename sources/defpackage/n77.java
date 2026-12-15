@@ -1,65 +1,61 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-public final class n77 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, f87 {
-    public m77 a;
-    public de b;
-    public ed6 c;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class n77 implements Comparator {
+    public final ArrayList a;
+    public final ArrayList b;
 
-    @Override
-    public final boolean K(m77 m77Var) {
-        return false;
+    public n77(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override
-    public final void e(m77 m77Var, boolean z) {
-        de deVar;
-        if ((z || m77Var == this.a) && (deVar = this.b) != null) {
-            deVar.dismiss();
-        }
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        m77 m77Var = this.a;
-        ed6 ed6Var = this.c;
-        dd6 dd6Var = ed6Var.f;
-        if (dd6Var == null) {
-            dd6Var = new dd6(ed6Var);
-            ed6Var.f = dd6Var;
-        }
-        m77Var.q(dd6Var.getItem(i), null, 0);
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.e(this.a, true);
-    }
-
-    @Override
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        m77 m77Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
+    public final int a(s77 s77Var) {
+        TLRPC.Document document = s77Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i < Math.min(20, arrayList2.size())) {
+                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                            return (arrayList2.size() - i) + 1000000;
+                        }
+                        i++;
+                    } else {
+                        return -1;
+                    }
                 }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                m77Var.c(true);
-                dialogInterface.dismiss();
-                return true;
+            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                return i2 + 2000000;
+            } else {
+                i2++;
             }
         }
-        return m77Var.performShortcut(i, keyEvent, 0);
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        s77 s77Var = (s77) obj;
+        s77 s77Var2 = (s77) obj2;
+        boolean M2 = xa7.M2(s77Var.a, true);
+        if (M2 == xa7.M2(s77Var2.a, true)) {
+            int a = a(s77Var);
+            int a2 = a(s77Var2);
+            if (a <= a2) {
+                if (a >= a2) {
+                    return 0;
+                }
+            } else {
+                return -1;
+            }
+        } else if (M2) {
+            return -1;
+        }
+        return 1;
     }
 }

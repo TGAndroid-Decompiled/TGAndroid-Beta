@@ -1,82 +1,106 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class hd9 implements qkc {
-    public final byte a;
-    public final md9 b;
+import org.telegram.ui.ActionBar.e;
+public final class hd9 extends zf9 {
+    public final Context c;
+    public final ld9 d;
 
-    public hd9(md9 md9Var, byte b) {
-        this.a = b;
-        this.b = md9Var;
+    public hd9(ld9 ld9Var, Context context) {
+        this.d = ld9Var;
+        this.c = context;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        boolean z = false;
-        md9 md9Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                rhc rhcVar = (rhc) obj2;
-                arrayList.clear();
-                ArrayList arrayList2 = md9Var.j;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj3 = arrayList2.get(i);
-                    i++;
-                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
-                    long n = fi3.n(messagePeerVote.peer);
-                    TLObject b2 = li7.s1(md9Var.a).b2(n);
-                    int i2 = messagePeerVote.date;
-                    vz vzVar = new vz(md9Var, n, (byte) 5);
-                    int i3 = jd9.b;
-                    ggc L = ggc.L(jd9.class);
-                    L.H = b2;
-                    L.C = n;
-                    L.A = i2;
-                    L.E = vzVar;
-                    arrayList.add(L);
-                }
-                if (!md9Var.h) {
-                    if (arrayList2.isEmpty()) {
-                        int i4 = kd9.b;
-                        arrayList.add(ggc.L(kd9.class));
-                        arrayList.add(ggc.L(kd9.class));
-                        arrayList.add(ggc.L(kd9.class));
-                        arrayList.add(ggc.L(kd9.class));
-                        arrayList.add(ggc.L(kd9.class));
-                        return;
-                    }
-                    int i5 = ld9.b;
-                    arrayList.add(ggc.L(ld9.class));
-                    return;
-                }
-                return;
-            default:
-                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                int i6 = md9Var.a;
-                md9Var.i = false;
-                if (tL_messages_votesList != null) {
-                    li7.s1(i6).k4(tL_messages_votesList.users, false);
-                    li7.s1(i6).d4(tL_messages_votesList.chats, false);
-                    String str = tL_messages_votesList.next_offset;
-                    md9Var.g = str;
-                    if (str == null) {
-                        z = true;
-                    }
-                    md9Var.h = z;
-                    md9Var.j.addAll(tL_messages_votesList.votes);
-                    md9Var.e.run();
-                    return;
-                }
-                md9Var.g = null;
-                md9Var.h = true;
-                return;
+    public final boolean D(bh9 bh9Var) {
+        int i = bh9Var.f;
+        if (i != 3 && i != 2) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        int i;
+        ld9 ld9Var = this.d;
+        int i2 = ld9Var.f;
+        if (ld9Var.e < 0) {
+            i = ld9Var.getMediaDataController().h.size();
+        } else {
+            i = 0;
+        }
+        return i2 + i + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        ld9 ld9Var = this.d;
+        if (i == ld9Var.c) {
+            return 2;
+        }
+        if (i == ld9Var.e) {
+            return 3;
+        }
+        if (i != b() - 1) {
+            return 1;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        int i2;
+        int i3;
+        if (d(i) != 1) {
+            return;
+        }
+        ld9 ld9Var = this.d;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ld9Var.getMediaDataController().h.get(i - ld9Var.d);
+        String str = tL_availableReaction.reaction;
+        i2 = ((e) ld9Var).currentAccount;
+        boolean contains = str.contains(my6.d0(i2).S());
+        i3 = ((e) ld9Var).currentAccount;
+        ((gc0) bh9Var.a).a(tL_availableReaction, contains, i3);
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        dr5 dr5Var;
+        kd9 kd9Var;
+        ld9 ld9Var = this.d;
+        Context context = this.c;
+        if (i == 0) {
+            dr5Var = ((e) ld9Var).parentLayout;
+            u0c u0cVar = new u0c(context, dr5Var, 2);
+            u0cVar.setImportantForAccessibility(4);
+            u0cVar.y = ld9Var;
+            kd9Var = u0cVar;
+        } else if (i != 2) {
+            if (i != 3) {
+                if (i != 4) {
+                    kd9Var = new gc0(context, true, true);
+                } else {
+                    View n82Var = new n82(context, (byte) 22);
+                    n82Var.setTag(-33024);
+                    kd9Var = n82Var;
+                }
+            } else {
+                kd9 kd9Var2 = new kd9(ld9Var, context);
+                kd9Var2.a(false);
+                kd9Var = kd9Var2;
+            }
+        } else {
+            fvb fvbVar = new fvb(context);
+            fvbVar.setText(fi6.M0(2131751311, null));
+            kd9Var = fvbVar;
+        }
+        return new bh9(kd9Var);
     }
 }

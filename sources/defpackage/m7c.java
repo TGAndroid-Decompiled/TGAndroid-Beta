@@ -1,27 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class m7c extends x7c {
-    public final z7c q3;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class m7c extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public vtb d;
 
-    public m7c(z7c z7cVar, Context context) {
-        super(z7cVar, context);
-        this.q3 = z7cVar;
-    }
-
-    @Override
-    public final boolean X0() {
-        ArrayList arrayList = this.q3.b;
-        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((s7c) arrayList.get(0)).c == null || ((s7c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
-            return false;
+    public final void a() {
+        if (this.a == null) {
+            return;
         }
-        return true;
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i3 += view2.getTop();
+            i2 += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
+        if (width >= 0) {
+            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
+                i = (view.getMeasuredWidth() - getMeasuredWidth()) - bm.M(16.0f);
+            } else {
+                i = width;
+            }
+        }
+        setTranslationX(i);
+        setTranslationY(i3 - getMeasuredHeight());
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        this.q3.A0();
+        a();
     }
 }

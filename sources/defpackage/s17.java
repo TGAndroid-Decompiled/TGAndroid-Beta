@@ -1,15 +1,12 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-public final class s17 {
-    public byte a = 1;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public Bundle e;
+import android.view.View;
+import android.widget.TextView;
+public final class s17 extends bh9 {
+    public final TextView v;
 
-    public s17() {
-        this.b = Build.VERSION.SDK_INT >= 30;
+    public s17(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(2131296525);
     }
 }

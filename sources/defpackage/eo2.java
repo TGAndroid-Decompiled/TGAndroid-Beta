@@ -1,72 +1,227 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.p;
-public final class eo2 extends EditTextBoldCursor {
-    public final byte N1;
-    public final int O1;
-    public final p P1;
-
-    public eo2(p pVar, Context context, int i, byte b) {
-        super(context);
-        this.N1 = b;
-        this.P1 = pVar;
-        this.O1 = i;
-    }
-
-    @Override
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.N1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = am.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Set;
+public abstract class eo2 extends ko2 {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, qv4 qv4Var) {
+        iterable.getClass();
+        sb.append(charSequence2);
+        int i = 0;
+        for (Object obj : iterable) {
+            i++;
+            if (i > 1) {
+                sb.append(charSequence);
+            }
+            zmb.a(sb, obj, qv4Var);
         }
+        sb.append(charSequence3);
     }
 
-    @Override
-    public final void invalidate() {
-        switch (this.N1) {
-            case 1:
-                super.invalidate();
-                this.P1.F[this.O1 - 1].invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public static String f(Iterable iterable, String str, String str2, String str3, qv4 qv4Var, int i) {
+        String str4;
+        String str5;
+        if ((i & 1) != 0) {
+            str = ", ";
         }
+        String str6 = str;
+        if ((i & 2) != 0) {
+            str4 = "";
+        } else {
+            str4 = str2;
+        }
+        if ((i & 4) != 0) {
+            str5 = "";
+        } else {
+            str5 = str3;
+        }
+        if ((i & 32) != 0) {
+            qv4Var = null;
+        }
+        iterable.getClass();
+        StringBuilder sb = new StringBuilder();
+        e(iterable, sb, str6, str4, str5, "...", qv4Var);
+        return sb.toString();
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.O1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        am.H3(editTextBoldCursorArr[i]);
+    public static List g(Iterable iterable, int i) {
+        Object next;
+        iterable.getClass();
+        if (i >= 0) {
+            v54 v54Var = v54.a;
+            if (i == 0) {
+                return v54Var;
+            }
+            if (iterable instanceof Collection) {
+                if (i >= ((Collection) iterable).size()) {
+                    return k(iterable);
+                }
+                if (i == 1) {
+                    if (iterable instanceof List) {
+                        List list = (List) iterable;
+                        if (!list.isEmpty()) {
+                            next = list.get(0);
+                        } else {
+                            throw new NoSuchElementException("List is empty.");
+                        }
                     } else {
-                        editTextBoldCursorArr[i].requestFocus();
+                        Iterator it = iterable.iterator();
+                        if (it.hasNext()) {
+                            next = it.next();
+                        } else {
+                            throw new NoSuchElementException("Collection is empty.");
+                        }
                     }
+                    return fo2.a(next);
                 }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
+            }
+            ArrayList arrayList = new ArrayList(i);
+            int i2 = 0;
+            for (Object obj : iterable) {
+                arrayList.add(obj);
+                i2++;
+                if (i2 == i) {
+                    break;
                 }
-                if (!isFocused()) {
-                    requestFocus();
-                    return false;
+            }
+            int size = arrayList.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return arrayList;
                 }
-                am.H3(this);
-                return super.onTouchEvent(motionEvent);
+                return fo2.a(arrayList.get(0));
+            }
+            return v54Var;
         }
+        gja.j(go4.n(i, "Requested element count ", " is less than zero."));
+        return null;
+    }
+
+    public static byte[] h(ArrayList arrayList) {
+        byte[] bArr = new byte[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            bArr[i] = ((Number) obj).byteValue();
+            i++;
+        }
+        return bArr;
+    }
+
+    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
+        iterable.getClass();
+        for (Object obj : iterable) {
+            abstractCollection.add(obj);
+        }
+    }
+
+    public static int[] j(ArrayList arrayList) {
+        int[] iArr = new int[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            iArr[i] = ((Number) obj).intValue();
+            i++;
+        }
+        return iArr;
+    }
+
+    public static List k(Iterable iterable) {
+        ArrayList arrayList;
+        Object next;
+        iterable.getClass();
+        boolean z = iterable instanceof Collection;
+        v54 v54Var = v54.a;
+        if (z) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new ArrayList(collection);
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                return fo2.a(next);
+            }
+            return v54Var;
+        }
+        if (z) {
+            arrayList = new ArrayList((Collection) iterable);
+        } else {
+            arrayList = new ArrayList();
+            i(iterable, arrayList);
+        }
+        int size2 = arrayList.size();
+        if (size2 != 0) {
+            if (size2 != 1) {
+                return arrayList;
+            }
+            return fo2.a(arrayList.get(0));
+        }
+        return v54Var;
+    }
+
+    public static long[] l(Collection collection) {
+        collection.getClass();
+        long[] jArr = new long[collection.size()];
+        Iterator it = collection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            jArr[i] = ((Number) it.next()).longValue();
+            i++;
+        }
+        return jArr;
+    }
+
+    public static Set m(Iterable iterable) {
+        Object next;
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(lr6.b(collection.size()));
+                    i(iterable, linkedHashSet);
+                    return linkedHashSet;
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                Set singleton = Collections.singleton(next);
+                singleton.getClass();
+                return singleton;
+            }
+        } else {
+            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+            i(iterable, linkedHashSet2);
+            int size2 = linkedHashSet2.size();
+            if (size2 != 0) {
+                if (size2 != 1) {
+                    return linkedHashSet2;
+                }
+                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
+                singleton2.getClass();
+                return singleton2;
+            }
+        }
+        return y54.a;
     }
 }

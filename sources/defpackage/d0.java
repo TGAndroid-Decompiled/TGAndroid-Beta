@@ -7,7 +7,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
-public final class d0 implements qkc {
+public final class d0 implements jmc {
     public final byte a;
     public final int b;
     public final Object c;
@@ -38,83 +38,83 @@ public final class d0 implements qkc {
                 return;
             default:
                 ArrayList arrayList = (ArrayList) obj;
-                rhc rhcVar = (rhc) obj2;
-                hzc hzcVar = (hzc) ((ko0) obj3).c;
+                kjc kjcVar = (kjc) obj2;
+                z0d z0dVar = (z0d) ((ko0) obj3).c;
                 if (i == 0) {
-                    rhcVar.V();
-                    b bVar = hzcVar.L0;
+                    kjcVar.V();
+                    b bVar = z0dVar.L0;
                     if (bVar != null && !bVar.c.isEmpty()) {
                         z = true;
                     } else {
                         z = false;
                     }
                     if (z) {
-                        for (int i2 = 0; i2 < hzcVar.L0.c.size(); i2++) {
-                            arrayList.add(pac.i((TL_wallet.walletTransaction) hzcVar.L0.c.get(i2), hzcVar.L0.a));
+                        for (int i2 = 0; i2 < z0dVar.L0.c.size(); i2++) {
+                            arrayList.add(icc.i((TL_wallet.walletTransaction) z0dVar.L0.c.get(i2), z0dVar.L0.a));
                         }
                     }
-                    b bVar2 = hzcVar.L0;
+                    b bVar2 = z0dVar.L0;
                     if (bVar2 != null && (bVar2.l || !bVar2.i)) {
-                        arrayList.add(ggc.q(-1, 37));
-                        arrayList.add(ggc.q(-2, 37));
-                        arrayList.add(ggc.q(-3, 37));
+                        arrayList.add(zhc.q(-1, 37));
+                        arrayList.add(zhc.q(-2, 37));
+                        arrayList.add(zhc.q(-3, 37));
                     }
-                    rhcVar.U();
+                    kjcVar.U();
                     if (z) {
-                        long f = hzcVar.getMessagesController().n4.y0.f();
+                        long f = z0dVar.getMessagesController().n4.y0.f();
                         if (f > 0) {
-                            arrayList.add(ggc.D(jh6.V(null, null, 2131742667, c.w(f, false))));
+                            arrayList.add(zhc.E(fi6.V(null, null, 2131742650, c.w(f, false))));
                             return;
                         }
                         return;
                     }
                     return;
                 }
-                b85 b85Var = hzcVar.M0;
-                if (b85Var != null) {
-                    ArrayList arrayList2 = b85Var.a;
+                r85 r85Var = z0dVar.M0;
+                if (r85Var != null) {
+                    ArrayList arrayList2 = r85Var.a;
                     int size = arrayList2.size();
                     int i3 = 0;
                     while (i3 < size) {
                         Object obj4 = arrayList2.get(i3);
                         i3++;
                         TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj4;
-                        if (hzcVar.q0.isEmpty() || ((str = nftitem.name) != null && str.toLowerCase(Locale.ROOT).contains(hzcVar.q0))) {
+                        if (z0dVar.q0.isEmpty() || ((str = nftitem.name) != null && str.toLowerCase(Locale.ROOT).contains(z0dVar.q0))) {
                             if (nftitem.gift != null) {
-                                k1d k1dVar = hzcVar.p0;
-                                int i4 = x0d.b;
-                                ggc L = ggc.L(x0d.class);
-                                L.v = 1;
-                                L.H = nftitem;
-                                L.I = k1dVar;
-                                arrayList.add(L);
+                                e3d e3dVar = z0dVar.p0;
+                                int i4 = r2d.b;
+                                zhc M = zhc.M(r2d.class);
+                                M.v = 1;
+                                M.H = nftitem;
+                                M.I = e3dVar;
+                                arrayList.add(M);
                             } else {
-                                int i5 = on2.b;
-                                ggc L2 = ggc.L(on2.class);
-                                L2.H = nftitem;
-                                L2.v = 1;
-                                arrayList.add(L2);
+                                int i5 = ao2.b;
+                                zhc M2 = zhc.M(ao2.class);
+                                M2.H = nftitem;
+                                M2.v = 1;
+                                arrayList.add(M2);
                             }
                         }
                     }
-                    if (arrayList.isEmpty() && !hzcVar.q0.isEmpty()) {
-                        b85 b85Var2 = hzcVar.M0;
-                        if (!b85Var2.i && b85Var2.g) {
-                            arrayList.add(ggc.s(jh6.M0(2131747829, null)));
+                    if (arrayList.isEmpty() && !z0dVar.q0.isEmpty()) {
+                        r85 r85Var2 = z0dVar.M0;
+                        if (!r85Var2.i && r85Var2.g) {
+                            arrayList.add(zhc.s(fi6.M0(2131747813, null)));
                         }
                     }
-                    b85 b85Var3 = hzcVar.M0;
-                    if (b85Var3.i) {
+                    r85 r85Var3 = z0dVar.M0;
+                    if (r85Var3.i) {
                         for (int i6 = 0; i6 < 3; i6++) {
-                            int i7 = qn2.b;
-                            ggc L3 = ggc.L(qn2.class);
-                            L3.v = 1;
-                            L3.d = (-1) - i6;
-                            arrayList.add(L3);
+                            int i7 = co2.b;
+                            zhc M3 = zhc.M(co2.class);
+                            M3.v = 1;
+                            M3.d = (-1) - i6;
+                            arrayList.add(M3);
                         }
                         return;
-                    } else if (b85Var3.m != null) {
-                        arrayList.add(ggc.e(-10001, jh6.M0(2131745707, null)));
+                    } else if (r85Var3.m != null) {
+                        arrayList.add(zhc.e(-10001, fi6.M0(2131745691, null)));
                         return;
                     } else {
                         return;

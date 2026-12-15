@@ -1,56 +1,67 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class fpa implements ViewTreeObserver.OnPreDrawListener {
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class fpa implements Runnable {
     public final byte a;
-    public final int b;
-    public final KeyEvent.Callback c;
+    public final de[] b;
+    public final int c;
+    public final int d;
 
-    public fpa(KeyEvent.Callback callback, int i, byte b) {
+    public fpa(de[] deVarArr, int i, int i2, byte b) {
         this.a = b;
-        this.c = callback;
-        this.b = i;
+        this.b = deVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
+        final int i = this.d;
+        final int i2 = this.c;
+        de[] deVarArr = this.b;
         switch (b) {
             case 0:
-                era eraVar = (era) callback;
-                eraVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                eraVar.P(i);
-                return true;
-            default:
-                ekc ekcVar = (ekc) callback;
-                k3a k3aVar = ekcVar.j1;
-                k3aVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = k3aVar.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = k3aVar.getChildAt(i2);
-                    k3aVar.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= i) {
-                        if (S == 1 && k3aVar.getAdapter() == ekcVar.k1 && (childAt instanceof ab5)) {
-                            childAt = ((ab5) childAt).getTextView();
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
                         }
-                        childAt.setAlpha(0.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay((int) ((Math.min(k3aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / k3aVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
+                    });
+                    deVarArr[0].show();
+                    return;
                 }
-                animatorSet.start();
-                return true;
+                return;
+            default:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    return;
+                }
+                return;
         }
     }
 }

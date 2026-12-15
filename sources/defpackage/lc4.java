@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class lc4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+import android.text.TextUtils;
+public final class lc4 {
+    public boolean a = true;
+    public byte b = 0;
+    public String c = "Ad";
+    public boolean d = true;
 
-    public lc4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public final boolean equals(Object obj) {
+        if (obj instanceof lc4) {
+            lc4 lc4Var = (lc4) obj;
+            if (this.a == lc4Var.a && this.b == lc4Var.b && this.d == lc4Var.d && TextUtils.equals(this.c, lc4Var.c)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
-        }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+    public final int hashCode() {
+        int i = this.b * 7;
+        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
     }
 }

@@ -1,19 +1,6 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ced extends idd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            ndd.b(parcel);
-            b((Bundle) ndd.a(parcel));
-            return true;
-        }
-        return false;
-    }
-
-    public abstract void b(Bundle bundle);
+import java.util.EnumMap;
+public interface ced {
+    bl0 i(String str, kg0 kg0Var, EnumMap enumMap);
 }

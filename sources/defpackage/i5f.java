@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class i5f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    public static void a() {
+        for (int i = 0; i < 4; i++) {
+            ij7.s1(i).a4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
+            bm.f3(new ox0(i, (byte) 6));
         }
-        t8d.i(str);
     }
 }

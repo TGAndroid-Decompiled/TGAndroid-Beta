@@ -2,571 +2,179 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.os.Build;
-import android.os.Looper;
 import android.text.Editable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Stack;
-public abstract class mw3 extends EditText {
-    public static Boolean a0;
-    public int E;
-    public wm F;
-    public PorterDuffColorFilter G;
-    public boolean H;
-    public Layout I;
-    public int J;
-    public final kw3 K;
-    public final Rect L;
-    public boolean M;
-    public int N;
-    public Integer O;
-    public float P;
-    public final boolean Q;
-    public vt7 R;
-    public int S;
-    public int T;
-    public boolean[] U;
-    public boolean V;
-    public boolean W;
-    public final ArrayList a;
-    public final Stack b;
-    public ArrayList c;
-    public boolean d;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public abstract class mw3 extends FrameLayout implements oxb {
+    public boolean E;
+    public boolean a;
+    public final jw3 b;
+    public final rxb c;
+    public final int d;
     public boolean e;
-    public final xl0 f;
+    public int f;
     public boolean h;
-    private Path n;
-    public int r;
-    public int s;
-    public float w;
-    public float x;
-    public boolean y;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final fm w;
+    public int x;
+    public final io y;
 
-    public mw3(Context context) {
-        super(context, null, 0, 2131755179);
-        String str;
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        this.b = new Stack();
-        this.c = new ArrayList();
-        boolean z = true;
-        this.e = true;
-        this.n = new Path();
-        this.H = true;
-        this.I = null;
-        this.K = new kw3(this, (byte) 2);
-        this.L = new Rect();
-        Boolean bool = a0;
-        if (bool == null) {
-            String str2 = Build.MANUFACTURER;
-            if ((str2 != null && (str2.toLowerCase().contains("honor") || str2.toLowerCase().contains("huawei") || str2.toLowerCase().contains("alps") || str2.toLowerCase().contains("vivo") || str2.toLowerCase().contains("oppo") || str2.toLowerCase().contains("oneplus") || str2.toLowerCase().contains("realme"))) || ((str = Build.MODEL) != null && str.toLowerCase().contains("mediapad"))) {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            a0 = bool;
+    public mw3(Context context, jwa jwaVar, String str, boolean z, int i, rxb rxbVar) {
+        super(context);
+        int i2;
+        this.f = -1;
+        this.r = true;
+        io ioVar = new io(false, true, true);
+        this.y = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.b = 5;
+        this.d = i;
+        jw3 jw3Var = new jw3(this, context, jwaVar, rxbVar, z);
+        this.b = jw3Var;
+        vw3 editText = jw3Var.getEditText();
+        editText.setDelegate(new r37(this, editText, (byte) 22));
+        jw3Var.setWillNotDraw(false);
+        this.w = new fm(jw3Var);
+        ioVar.setCallback(jw3Var);
+        editText.setTextSize(1, 17.0f);
+        xyb.D(editText, vxb.B6, rxbVar);
+        int i3 = vxb.A6;
+        xyb.X(editText, i3, rxbVar);
+        editText.setBackground(null);
+        if (z) {
+            editText.setMaxLines(5);
+            editText.setSingleLine(false);
+        } else {
+            editText.setMaxLines(1);
+            editText.setSingleLine(true);
         }
-        this.Q = bool.booleanValue();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            this.f = new xl0(this, arrayList, new lw3(this, (byte) 0));
+        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), bm.M(0.0f), editText.getPaddingBottom());
+        editText.setGravity((fi6.a0 ? 5 : 3) | 48);
+        if (z) {
+            i2 = 131072;
+        } else {
+            i2 = 0;
+        }
+        editText.setInputType(i2 | 573441);
+        editText.setRawInputType(573441);
+        editText.setHint(str);
+        xyb.l(editText, 30, i3, rxbVar);
+        this.c = rxbVar;
+        editText.setCursorSize(bm.M(19.0f));
+        editText.setCursorWidth(1.5f);
+        editText.addTextChangedListener(new kw3(this, i, editText, z));
+        editText.setOnFocusChangeListener(new lw3(this, (byte) 0));
+        addView(jw3Var, x2f.e(-1, -1, 48));
+        c();
+    }
+
+    public int a() {
+        return qm.f();
+    }
+
+    public final void c() {
+        int i;
+        String valueOf;
+        jw3 jw3Var = this.b;
+        if (jw3Var != null && jw3Var.getEditText() != null) {
+            this.x = this.d - getText().length();
+            if ((TextUtils.isEmpty(getText()) && !this.e) || ((this.h && !this.n) || ((i = this.f) != -1 && this.x > i))) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.x);
+            }
+            this.y.t(valueOf, true, true);
         }
     }
 
-    public final void d() {
-        CharSequence charSequence;
-        cvb[] cvbVarArr;
-        int i;
-        int i2;
-        if (getLayout() != null) {
-            charSequence = getLayout().getText();
-        } else {
-            charSequence = null;
-        }
-        boolean z = charSequence instanceof Spannable;
-        kw3 kw3Var = this.K;
-        boolean z2 = false;
-        if (z) {
-            Spannable spannable = (Spannable) charSequence;
-            for (cvb cvbVar : (cvb[]) spannable.getSpans(0, spannable.length(), cvb.class)) {
-                int spanStart = spannable.getSpanStart(cvbVar);
-                int spanEnd = spannable.getSpanEnd(cvbVar);
-                if (cvbVar.b() && ((spanStart > (i = this.r) && spanEnd < this.s) || ((i > spanStart && i < spanEnd) || ((i2 = this.s) > spanStart && i2 < spanEnd)))) {
-                    removeCallbacks(kw3Var);
-                    this.y = false;
-                    z2 = true;
-                    break;
-                }
-            }
-        }
-        if (this.d && !z2 && !this.y) {
-            this.y = true;
-            postDelayed(kw3Var, 10000L);
-        }
+    public CharSequence getText() {
+        return this.b.getText();
     }
 
     @Override
-    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        p99 p99Var;
-        boolean z3;
-        xl0 xl0Var;
-        int paddingTop = getPaddingTop() - getScrollY();
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            z = false;
-        } else {
-            int size = arrayList.size();
-            z = false;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                l99 l99Var = (l99) obj;
-                if4 if4Var = l99Var.e.K;
-                if (l99Var.b() && l99Var.g.contains(motionEvent.getX(), motionEvent.getY() - paddingTop)) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (motionEvent.getAction() == 0) {
-                    if (if4Var != null) {
-                        if4Var.d(z2);
-                    }
-                } else if (motionEvent.getAction() == 1) {
-                    if (if4Var != null && if4Var.c && z2) {
-                        l99Var.e.e = !p99Var.e;
-                        g(true);
-                        z = true;
-                    }
-                    if (if4Var != null) {
-                        if4Var.d(false);
-                    }
-                } else if (motionEvent.getAction() == 3 && if4Var != null) {
-                    if4Var.d(false);
-                }
-                if ((if4Var != null && if4Var.c) || z) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-        }
-        if (!z) {
-            if (this.e && (xl0Var = this.f) != null && ((GestureDetector) ((dd3) xl0Var.d).b).onTouchEvent(motionEvent)) {
-                if (motionEvent.getActionMasked() == 1) {
-                    MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    super.dispatchTouchEvent(obtain);
-                    obtain.recycle();
-                }
-                z3 = true;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.E) {
+            if (fi6.a0) {
+                M = 0.0f;
             } else {
-                z3 = false;
+                M = bm.M(22.0f);
             }
-            if (!super.dispatchTouchEvent(motionEvent) && !z3) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public int e() {
-        return pm.f();
-    }
-
-    public final void f() {
-        cvb[] cvbVarArr;
-        Editable text = getText();
-        if (text != null) {
-            for (cvb cvbVar : (cvb[]) text.getSpans(0, text.length(), cvb.class)) {
-                if (cvbVar.b()) {
-                    boolean z = this.d;
-                    bvb bvbVar = cvbVar.b;
-                    if (z) {
-                        bvbVar.a |= 512;
-                    } else {
-                        bvbVar.a &= -513;
-                    }
-                }
-            }
-        }
-        h();
-    }
-
-    public final void g(boolean z) {
-        int i;
-        if (this.V) {
-            this.W = true;
-            return;
-        }
-        int i2 = 0;
-        if (getLayout() != null && getLayout().getText() != null) {
-            i = getLayout().getText().length();
-        } else {
-            i = 0;
-        }
-        if (z || this.S != i) {
-            this.T = 2;
-            this.S = i;
-        }
-        if (this.T > 0) {
-            boolean[] zArr = this.U;
-            if (zArr == null) {
-                zArr = new boolean[1];
-                this.U = zArr;
-            }
-            zArr[0] = false;
-            this.W = false;
-            this.V = true;
-            this.c = p99.f(this, getLayout(), this.c, this.U);
-            if (this.W) {
-                this.c = p99.f(this, getLayout(), this.c, this.U);
-            }
-            this.V = false;
-            this.W = false;
-            if (this.U[0]) {
-                float textSize = getTextSize();
-                setTextSize(0, 1.0f + textSize);
-                setTextSize(0, textSize);
-            }
-            this.T--;
-            if (getLayout() != null && getLayout().getText() != null) {
-                i2 = getLayout().getText().length();
-            }
-            this.S = i2;
-        }
-    }
-
-    public float getOffsetY() {
-        return this.P;
-    }
-
-    public CharSequence getTextToUse() {
-        Editable text = getText();
-        if (text == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(text);
-        n99[] n99VarArr = (n99[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), n99.class);
-        for (int length = n99VarArr.length - 1; length >= 0; length--) {
-            n99 n99Var = n99VarArr[length];
-            int spanStart = spannableStringBuilder.getSpanStart(n99Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(n99Var);
-            spannableStringBuilder.removeSpan(n99Var);
-            spannableStringBuilder.delete(spanStart, spanEnd);
-        }
-        return spannableStringBuilder;
-    }
-
-    public final void h() {
-        mw3 mw3Var;
-        wm wmVar;
-        wm wmVar2;
-        ArrayList arrayList = this.a;
-        if (arrayList == null) {
-            return;
-        }
-        Stack stack = this.b;
-        stack.addAll(arrayList);
-        arrayList.clear();
-        if (this.d) {
-            invalidate();
-            return;
-        }
-        Layout layout = getLayout();
-        if (layout != null && (layout.getText() instanceof Spannable)) {
-            if (this.H && (wmVar2 = this.F) != null) {
-                ArrayList arrayList2 = wmVar2.a;
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    ((vm) arrayList2.get(i)).d.recordPositions = false;
-                }
-            }
-            ArrayList arrayList3 = this.c;
-            short s = qxa.A;
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            Layout layout2 = getLayout();
-            if (measuredWidth <= 0) {
-                measuredWidth = -2;
-            }
-            int i2 = measuredWidth;
-            mw3Var = this;
-            qxa.a(mw3Var, layout2, 0, i2, (Spanned) getText(), stack, arrayList, arrayList3);
-            if (mw3Var.H && (wmVar = mw3Var.F) != null) {
-                ArrayList arrayList4 = wmVar.a;
-                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                    ((vm) arrayList4.get(i3)).d.recordPositions = true;
-                }
-            }
-        } else {
-            mw3Var = this;
-        }
-        mw3Var.invalidate();
-    }
-
-    public final void i(qxa qxaVar, float f, float f2) {
-        if (!this.d) {
-            this.w = f;
-            this.x = f2;
-            this.y = false;
-            removeCallbacks(this.K);
-            j(true, false);
-            qxaVar.q = new kw3(this, (byte) 0);
-            float sqrt = (float) Math.sqrt(Math.pow(getHeight(), 2.0d) + Math.pow(getWidth(), 2.0d));
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((qxa) obj).j(f, f2, sqrt, false);
-            }
-        }
-    }
-
-    public final void j(boolean z, boolean z2) {
-        cvb[] cvbVarArr;
-        this.d = z;
-        Editable text = getText();
-        if (text != null) {
-            for (cvb cvbVar : (cvb[]) text.getSpans(0, text.length(), cvb.class)) {
-                if (cvbVar.b()) {
-                    bvb bvbVar = cvbVar.b;
-                    if (z) {
-                        bvbVar.a |= 512;
-                    } else {
-                        bvbVar.a &= -513;
-                    }
-                }
-            }
-        }
-        this.h = true;
-        setText(text, TextView.BufferType.EDITABLE);
-        setSelection(this.r, this.s);
-        this.h = false;
-        if (z2) {
-            h();
-        }
-    }
-
-    public final void k(boolean z) {
-        int i;
-        if (this.H) {
-            if (getLayout() != null && getLayout().getText() != null) {
-                i = getLayout().getText().length();
+            if (fi6.a0) {
+                i = bm.M(22.0f);
             } else {
                 i = 0;
             }
-            if (!z && this.I == getLayout() && this.J == i) {
-                return;
-            }
-            this.F = an.update(e(), this, this.F, getLayout());
-            this.I = getLayout();
-            this.J = i;
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, vxb.h0);
         }
     }
 
     @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        k(true);
-        g(false);
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.K);
-        an.release(this, this.F);
+    public void setDivider(boolean z) {
+        this.E = z;
+        setWillNotDraw(!z);
     }
 
-    @Override
-    public void onDraw(Canvas canvas) {
-        int color;
-        canvas.save();
-        if (this.M && getScrollY() != 0) {
-            canvas.clipRect(-am.M(3.0f), (getScrollY() - super.getExtendedPaddingTop()) - this.P, getMeasuredWidth(), ((getScrollY() + getMeasuredHeight()) + super.getExtendedPaddingBottom()) - this.P);
-        }
-        int paddingLeft = getPaddingLeft();
-        ArrayList arrayList = this.a;
-        int i = 0;
-        if (!arrayList.isEmpty()) {
-            this.n.rewind();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                Rect bounds = ((qxa) obj).getBounds();
-                this.n.addRect(bounds.left + paddingLeft, bounds.top, bounds.right + paddingLeft, bounds.bottom, Path.Direction.CW);
-            }
-            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
-        }
-        g(false);
-        for (int i3 = 0; i3 < this.c.size(); i3++) {
-            int width = getWidth();
-            int i4 = this.E;
-            getPaint();
-            ((l99) this.c.get(i3)).a(canvas, width, i4);
-        }
-        k(false);
-        boolean z = this.Q;
-        if (z) {
-            vt7 vt7Var = this.R;
-            vt7 vt7Var2 = vt7Var;
-            if (vt7Var == null) {
-                ?? canvas2 = new Canvas();
-                this.R = canvas2;
-                vt7Var2 = canvas2;
-            }
-            vt7Var2.a = canvas;
-            super.onDraw(vt7Var2);
-        } else {
-            super.onDraw(canvas);
-        }
-        if (this.H && this.F != null) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), 0.0f);
-            an.drawAnimatedEmojis(canvas, getLayout(), this.F, 0.0f, arrayList, computeVerticalScrollOffset() - am.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, this.G);
-            canvas.restore();
-        }
-        canvas.restore();
-        if (!arrayList.isEmpty()) {
-            if (((qxa) arrayList.get(0)).f()) {
-                canvas.save();
-                canvas.clipPath(this.n);
-                this.n.rewind();
-                ((qxa) arrayList.get(0)).e(this.n);
-                canvas.clipPath(this.n);
-                canvas.translate(0.0f, -getPaddingTop());
-                if (z) {
-                    vt7 vt7Var3 = this.R;
-                    vt7 vt7Var4 = vt7Var3;
-                    if (vt7Var3 == null) {
-                        ?? canvas3 = new Canvas();
-                        this.R = canvas3;
-                        vt7Var4 = canvas3;
-                    }
-                    vt7Var4.a = canvas;
-                    super.onDraw(vt7Var4);
-                } else {
-                    super.onDraw(canvas);
-                }
-                canvas.restore();
-            }
-            int width2 = getWidth();
-            int measuredHeight = getMeasuredHeight();
-            Rect rect = this.L;
-            rect.set(0, (int) ((getScrollY() - super.getExtendedPaddingTop()) - this.P), width2, (int) (((getScrollY() + measuredHeight) + super.getExtendedPaddingBottom()) - this.P));
-            canvas.save();
-            canvas.clipRect(rect);
-            canvas.translate(paddingLeft, 0.0f);
-            int size2 = arrayList.size();
-            while (i < size2) {
-                Object obj2 = arrayList.get(i);
-                i++;
-                qxa qxaVar = (qxa) obj2;
-                Rect bounds2 = qxaVar.getBounds();
-                int i5 = rect.top;
-                int i6 = bounds2.bottom;
-                if ((i5 <= i6 && rect.bottom >= bounds2.top) || (bounds2.top <= rect.bottom && i6 >= i5)) {
-                    if (qxaVar.y) {
-                        color = this.E;
-                    } else {
-                        color = getPaint().getColor();
-                    }
-                    qxaVar.h(color);
-                    qxaVar.draw(canvas);
-                }
-            }
-            canvas.restore();
-        }
+    public void setEmojiViewCacheType(int i) {
+        this.b.setEmojiViewCacheType(i);
     }
 
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        g(false);
+    public void setShowLimitOnFocus(boolean z) {
+        this.h = z;
     }
 
-    @Override
-    public void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (this.h) {
-            return;
-        }
-        this.r = i;
-        this.s = i2;
-        d();
-    }
-
-    @Override
-    public void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        f();
-    }
-
-    @Override
-    public void onTextChanged(java.lang.CharSequence r7, int r8, int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mw3.onTextChanged(java.lang.CharSequence, int, int, int):void");
-    }
-
-    public void setClipToPadding(boolean z) {
-        this.M = z;
-    }
-
-    public void setEmojiColor(Integer num) {
-        int intValue;
-        this.O = num;
-        if (num == null) {
-            intValue = this.N;
-        } else {
-            intValue = num.intValue();
-        }
-        this.G = new PorterDuffColorFilter(intValue, PorterDuff.Mode.SRC_IN);
-        invalidate();
-    }
-
-    public void setOffsetY(float f) {
-        this.P = f;
-        invalidate();
-    }
-
-    public void setShouldRevealSpoilersByTouch(boolean z) {
+    public void setShowLimitWhenEmpty(boolean z) {
         this.e = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.f = i;
+        c();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a = true;
+        jw3 jw3Var = this.b;
+        jw3Var.setText(charSequence);
+        jw3Var.setSelection(jw3Var.getText().length());
+        this.a = false;
     }
 
     @Override
-    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        if (!this.h) {
-            this.d = false;
-            Stack stack = this.b;
-            if (stack != null) {
-                stack.clear();
+    public final void updateColors() {
+        jw3 jw3Var = this.b;
+        if (jw3Var != null) {
+            try {
+                if (jw3Var.getEditText() != null) {
+                    jw3Var.getEditText().setCursorColor(vxb.u0(vxb.A6, this.c));
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
         }
-        super.setText(charSequence, bufferType);
     }
 
     @Override
-    public void setTextColor(int i) {
-        this.N = i;
-        super.setTextColor(i);
-        Integer num = this.O;
-        if (num != null) {
-            i = num.intValue();
-        }
-        this.G = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
     }
 }

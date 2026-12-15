@@ -22,15 +22,15 @@ public final class kl0 implements Runnable {
     public final Object n;
     public final Object r;
 
-    public kl0(int i, File file, String str, ce ceVar, boolean[] zArr, String str2, xkc xkcVar, boolean[] zArr2) {
+    public kl0(int i, File file, String str, de deVar, boolean[] zArr, String str2, qmc qmcVar, boolean[] zArr2) {
         this.a = (byte) 3;
         this.b = i;
         this.c = file;
         this.d = str;
-        this.e = ceVar;
+        this.e = deVar;
         this.f = zArr;
         this.h = str2;
-        this.n = xkcVar;
+        this.n = qmcVar;
         this.r = zArr2;
     }
 
@@ -39,12 +39,12 @@ public final class kl0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kl0.run():void");
     }
 
-    public kl0(ol0 ol0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, st5 st5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+    public kl0(ol0 ol0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, nu5 nu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
         this.a = (byte) 0;
         this.c = ol0Var;
         this.d = atomicBoolean;
         this.e = bitmap;
-        this.f = st5Var;
+        this.f = nu5Var;
         this.b = i;
         this.h = randomAccessFile;
         this.n = arrayList;
@@ -63,10 +63,10 @@ public final class kl0 implements Runnable {
         this.r = obj7;
     }
 
-    public kl0(ExternalActionActivity externalActionActivity, ce ceVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
+    public kl0(ExternalActionActivity externalActionActivity, de deVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
         this.a = (byte) 1;
         this.c = externalActionActivity;
-        this.d = ceVar;
+        this.d = deVar;
         this.e = tLObject;
         this.b = i;
         this.f = authorizationform;
@@ -75,12 +75,12 @@ public final class kl0 implements Runnable {
         this.r = str2;
     }
 
-    public kl0(Runnable[] runnableArr, TextView[] textViewArr, int i, ewb ewbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+    public kl0(Runnable[] runnableArr, TextView[] textViewArr, int i, rxb rxbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
         this.a = (byte) 5;
         this.c = runnableArr;
         this.d = textViewArr;
         this.b = i;
-        this.e = ewbVar;
+        this.e = rxbVar;
         this.f = wallettransaction;
         this.h = strArr;
         this.n = zArr;

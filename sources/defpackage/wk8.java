@@ -1,133 +1,144 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
-public final class wk8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final PhotoViewer s;
+import org.telegram.ui.SecretMediaViewer;
+public final class wk8 extends jl8 {
+    public final byte p0;
+    public final kv7 q0;
 
-    public wk8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(am.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = jh6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = jh6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new ee6(this, (byte) 1));
+    public wk8(kv7 kv7Var, Context context, ml8 ml8Var, FrameLayout frameLayout, byte b) {
+        super(context, ml8Var, frameLayout);
+        this.p0 = b;
+        this.q0 = kv7Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        if (this.s.g8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.g8)) - (((this.s.g8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.g8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.g8)) - (this.d << 1)) - (this.e << 1);
+    public final boolean D() {
+        switch (this.p0) {
+            case 0:
+                return !((PhotoViewer) this.q0).s;
+            default:
+                return super.D();
         }
-        int M = am.M(6.0f) + (getMeasuredHeight() / 2);
-        for (int i2 = 0; i2 < this.s.g8; i2++) {
-            int i3 = this.e;
-            int i4 = this.f + (this.d << 1);
-            int i5 = this.c;
-            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
-            int i7 = this.s.f8;
-            Paint paint = this.a;
-            if (i2 <= i7) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            float f2 = i6;
-            float f3 = M;
-            if (i2 == this.s.f8) {
-                i = am.M(6.0f);
-            } else {
-                i = this.c / 2;
-            }
-            canvas.drawCircle(f2, f3, i, this.a);
-            if (i2 != 0) {
-                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
-                float f4 = 0.0f;
-                if (i2 == this.s.f8 + 1) {
-                    f = am.O(2.0f);
-                } else {
-                    f = 0.0f;
-                }
-                if (i2 == this.s.f8) {
-                    f4 = am.O(2.0f);
-                }
-                canvas.drawRect(f + i8, M - am.M(1.0f), (i8 + this.f) - f4, am.M(2.0f) + M, this.a);
-            }
-        }
-        canvas.drawText(this.h, this.e, M - am.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - am.M(16.0f), this.b);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = am.M(8.0f);
-        this.d = am.M(2.0f);
-        this.e = am.M(18.0f);
+    public final void E() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.K && getScrollY() <= 0) {
+                    bm.g3(secretMediaViewer.q1, 3000L);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.f8;
-            getParent().requestDisallowInterceptTouchEvent(true);
+    public final void F() {
+        switch (this.p0) {
+            case 1:
+                bm.r(((SecretMediaViewer) this.q0).q1);
+                return;
+            default:
+                return;
         }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.g8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = i5 / 2;
-                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
-                int i8 = (i3 / 2) + i6 + i4;
-                if (x > i7 - i8 && x < i7 + i8) {
-                    if (this.s.f8 != i) {
-                        this.s.f8 = i;
-                        this.s.O();
-                        invalidate();
-                        return true;
+    }
+
+    @Override
+    public final void G() {
+        boolean z;
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.J0 == null) {
+                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                } else {
-                    i++;
+                    secretMediaViewer.l(z, true);
+                    return;
                 }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.f8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
+                return;
+            default:
+                return;
         }
-        return true;
+    }
+
+    @Override
+    public final void invalidate() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        switch (this.p0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                yj8[] yj8VarArr = photoViewer.X0;
+                ImageView[] imageViewArr = photoViewer.y3;
+                if (photoViewer.K) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.R1.getTranslationY();
+                    float f = 0.0f;
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (!z) {
+                        int b = yj8VarArr[0].b() + yj8VarArr[0].j;
+                        if (D()) {
+                            i = bm.m;
+                        } else {
+                            i = 0;
+                        }
+                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - bm.M(12.0f);
+                        if (top > bm.M(32.0f) + ((int) imageViewArr[0].getY())) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (top > b) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2 = z3;
+                    }
+                    if (photoViewer.z3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new x38(this, (byte) 15)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    yj8 yj8Var = yj8VarArr[0];
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    yj8Var.e(2, f, true);
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 }

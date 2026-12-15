@@ -1,39 +1,73 @@
 package defpackage;
 
-import android.view.View;
-public final class pl8 implements View.OnClickListener {
-    public final byte a;
-    public final ql8 b;
-    public final Runnable c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class pl8 extends ImageView {
+    public static final int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public mpc e;
+    public final f73 f;
+    public ValueAnimator h;
+    public final PhotoViewer n;
 
-    public pl8(ql8 ql8Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = ql8Var;
-        this.c = runnable;
+    public pl8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = f73.i;
+        setAlpha(0.0f);
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        ql8 ql8Var = this.b;
-        switch (b) {
-            case 0:
-                zta ztaVar = ql8Var.d;
-                if (ztaVar.I) {
-                    ql8Var.I = runnable;
-                    ztaVar.a(true);
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        mpc mpcVar = photoViewer.G2;
+        if (mpcVar != null && mpcVar.U() != -9223372036854775807L) {
+            long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
+            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
+            if (max2 <= 0.0f) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
+                }
+                setAlpha(0.0f);
+                return;
+            }
+            boolean c0 = photoViewer.G2.c0();
+            ValueAnimator valueAnimator2 = this.h;
+            if (c0) {
+                if (valueAnimator2 == null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new qf6(this, (byte) 18));
+                    this.h.setDuration(max);
+                    this.h.setInterpolator(this.f);
+                    this.h.start();
+                    setAlpha(max2);
                     return;
                 }
                 return;
-            default:
-                zta ztaVar2 = ql8Var.d;
-                if (ztaVar2.I) {
-                    ql8Var.I = runnable;
-                    ztaVar2.a(true);
-                    return;
-                }
-                return;
+            }
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
+            return;
         }
+        ValueAnimator valueAnimator3 = this.h;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+            this.h = null;
+        }
+        setAlpha(0.0f);
     }
 }

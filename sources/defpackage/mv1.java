@@ -1,24 +1,27 @@
 package defpackage;
-public final class mv1 implements zh7 {
-    public final nr1 a;
-    public final hw1 b;
-    public final rv1 c;
+public final class mv1 extends u11 {
+    public final yd2 d;
+    public final qv1 e;
 
-    public mv1(rv1 rv1Var, nr1 nr1Var, hw1 hw1Var) {
-        this.c = rv1Var;
-        this.a = nr1Var;
-        this.b = hw1Var;
+    public mv1(qv1 qv1Var, yd2 yd2Var) {
+        this.e = qv1Var;
+        this.d = yd2Var;
     }
 
     @Override
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    public final void c(boolean z) {
+        if (!z) {
+            bm.g3(new iq1(this.e.a, (byte) 8), 250L);
+        }
     }
 
     @Override
-    public final void m(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    public final void d() {
+        gw1 gw1Var = this.e.a;
+        yd2 yd2Var = this.d;
+        gw1Var.xc = yd2Var.getMessageObject().f1();
+        gw1Var.yc = 2;
+        gw1Var.zc = null;
+        yd2Var.invalidate();
     }
 }

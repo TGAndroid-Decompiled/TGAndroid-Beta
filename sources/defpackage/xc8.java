@@ -1,55 +1,30 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class xc8 implements x42 {
-    public final zd8 a;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class xc8 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final boolean c;
 
-    public xc8(zd8 zd8Var) {
-        this.a = zd8Var;
+    public xc8(PeerConnection peerConnection, boolean z, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.j0.f;
-            if (eVar.getParentActivity() == null) {
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setAudioRecording$11(z);
                 return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            lf4.g(e, true);
+            default:
+                peerConnection.lambda$setAudioPlayout$10(z);
+                return;
         }
-    }
-
-    @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        boolean z3;
-        zd8 zd8Var = this.a;
-        TL_stories.StoryItem storyItem = zd8Var.o1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            accountInstance = zd8Var.getAccountInstance();
-            ifa.U(i, zd8Var.b1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-            if (j2 <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            zd8Var.U(z3);
-        }
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

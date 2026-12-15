@@ -1,15 +1,28 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class m16 extends pf9 {
-    public final p16 a;
+import java.nio.ByteBuffer;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.YuvConverter;
+public final class m16 implements Runnable {
+    public final byte a;
+    public final ByteBuffer b;
 
-    public m16(p16 p16Var) {
-        this.a = p16Var;
+    public m16(ByteBuffer byteBuffer, byte b) {
+        this.a = b;
+        this.b = byteBuffer;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.C0();
+    public final void run() {
+        byte b = this.a;
+        ByteBuffer byteBuffer = this.b;
+        switch (b) {
+            case 0:
+                JavaI420Buffer.a(byteBuffer);
+                return;
+            default:
+                YuvConverter.a(byteBuffer);
+                return;
+        }
     }
 }

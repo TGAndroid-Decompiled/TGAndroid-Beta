@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class d2 implements oz2 {
-    public final pz2 a;
+public abstract class d2 implements b03 {
+    public final c03 a;
 
-    public d2(pz2 pz2Var) {
-        this.a = pz2Var;
+    public d2(c03 c03Var) {
+        this.a = c03Var;
     }
 
     @Override
-    public final Object fold(Object obj, rv4 rv4Var) {
-        return rv4Var.invoke(obj, this);
+    public final Object fold(Object obj, ew4 ew4Var) {
+        return ew4Var.invoke(obj, this);
     }
 
     @Override
-    public oz2 get(pz2 pz2Var) {
-        return pme.a(this, pz2Var);
+    public b03 get(c03 c03Var) {
+        return noe.a(this, c03Var);
     }
 
     @Override
-    public final pz2 getKey() {
+    public final c03 getKey() {
         return this.a;
     }
 
     @Override
-    public qz2 minusKey(pz2 pz2Var) {
-        return pme.b(this, pz2Var);
+    public d03 minusKey(c03 c03Var) {
+        return noe.b(this, c03Var);
     }
 
     @Override
-    public final qz2 plus(qz2 qz2Var) {
-        return pme.c(this, qz2Var);
+    public final d03 plus(d03 d03Var) {
+        return noe.c(this, d03Var);
     }
 }

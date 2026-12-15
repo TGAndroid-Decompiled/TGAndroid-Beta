@@ -1,113 +1,239 @@
 package defpackage;
 
-import java.lang.reflect.Array;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-public abstract class sb3 {
-    public static final Object[] a = new Object[0];
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class sb3 extends ag9 {
+    public static final int y3 = 0;
+    public boolean g3;
+    public int h3;
+    public final lb6 i3;
+    public final qb3 j3;
+    public final ArrayList k3;
+    public final ArrayList l3;
+    public final float[] m3;
+    public final int[] n3;
+    public final ArrayList o3;
+    public rb3[] p3;
+    public rb3[] q3;
+    public final boolean[] r3;
+    public long s3;
+    public long t3;
+    public long u3;
+    public boolean v3;
+    public pb3 w3;
+    public final vb3 x3;
 
-    public static final String a(Object obj) {
-        return Integer.toHexString(System.identityHashCode(obj));
+    public sb3(vb3 vb3Var, Activity activity) {
+        super(activity, null);
+        j45 j45Var;
+        this.x3 = vb3Var;
+        this.g3 = false;
+        this.h3 = 0;
+        this.k3 = new ArrayList();
+        this.l3 = new ArrayList();
+        this.m3 = new float[7];
+        this.n3 = new int[7];
+        this.o3 = new ArrayList();
+        this.r3 = new boolean[7];
+        j45Var = ((e) vb3Var).glassEngine;
+        j45Var.b(this);
+        setClipToPadding(false);
+        setCaptureSectionsDecoratorAllowed(true);
+        lb6 lb6Var = new lb6();
+        this.i3 = lb6Var;
+        setLayoutManager(lb6Var);
+        qb3 qb3Var = new qb3(this, (byte) 0);
+        this.j3 = qb3Var;
+        setAdapter(qb3Var);
+        y1();
+        setOnItemClickListener(new u(this, (byte) 19));
+        ve3 ve3Var = new ve3();
+        ve3Var.n(220L);
+        ve3Var.o(f73.h);
+        ve3Var.C = false;
+        ve3Var.m = false;
+        setItemAnimator(ve3Var);
+        oh0.i(this, vb3Var.h, vb3Var.n, bm.M(42.0f) + a.getCurrentActionBarHeight(), 0);
     }
 
-    public static final Object[] b(Collection collection) {
-        int size = collection.size();
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                Object[] objArr = new Object[size];
-                int i = 0;
-                while (true) {
-                    int i2 = i + 1;
-                    objArr[i] = it.next();
-                    if (i2 >= objArr.length) {
-                        if (!it.hasNext()) {
-                            return objArr;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr = Arrays.copyOf(objArr, i3);
-                    } else if (!it.hasNext()) {
-                        return Arrays.copyOf(objArr, i2);
-                    }
-                    i = i2;
-                }
+    public final long G1(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6 = this.h3;
+        vb3 vb3Var = this.x3;
+        if (i6 == 1 || i6 == 2 || i6 == 3) {
+            i2 = ((e) vb3Var).currentAccount;
+            return tbb.c(i2).d(this.h3 - 1, i);
+        }
+        i3 = ((e) vb3Var).currentAccount;
+        long d = tbb.c(i3).d(0, i);
+        i4 = ((e) vb3Var).currentAccount;
+        i5 = ((e) vb3Var).currentAccount;
+        return tbb.c(i5).d(2, i) + tbb.c(i4).d(1, i) + d;
+    }
+
+    public final long H1() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = this.h3;
+        vb3 vb3Var = this.x3;
+        if (i5 == 1 || i5 == 2 || i5 == 3) {
+            i = ((e) vb3Var).currentAccount;
+            return tbb.c(i).h[this.h3 - 1];
+        }
+        i2 = ((e) vb3Var).currentAccount;
+        long j = tbb.c(i2).h[0];
+        i3 = ((e) vb3Var).currentAccount;
+        long j2 = tbb.c(i3).h[1];
+        i4 = ((e) vb3Var).currentAccount;
+        long[] jArr = {j, j2, tbb.c(i4).h[2]};
+        long j3 = Long.MAX_VALUE;
+        for (int i6 = 0; i6 < 3; i6++) {
+            long j4 = jArr[i6];
+            if (j3 > j4) {
+                j3 = j4;
             }
         }
-        return a;
+        return j3;
     }
 
-    public static final Object[] c(Collection collection, Object[] objArr) {
-        Object[] objArr2;
-        int size = collection.size();
-        int i = 0;
-        if (size == 0) {
-            if (objArr.length > 0) {
-                objArr[0] = null;
-                return objArr;
-            }
-        } else {
-            Iterator it = collection.iterator();
-            if (!it.hasNext()) {
-                if (objArr.length > 0) {
-                    objArr[0] = null;
-                }
-            } else {
-                if (size <= objArr.length) {
-                    objArr2 = objArr;
+    public final long I1(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6 = this.h3;
+        vb3 vb3Var = this.x3;
+        if (i6 == 1 || i6 == 2 || i6 == 3) {
+            i2 = ((e) vb3Var).currentAccount;
+            return tbb.c(i2).e(this.h3 - 1, i);
+        }
+        i3 = ((e) vb3Var).currentAccount;
+        long e = tbb.c(i3).e(0, i);
+        i4 = ((e) vb3Var).currentAccount;
+        i5 = ((e) vb3Var).currentAccount;
+        return tbb.c(i5).e(2, i) + tbb.c(i4).e(1, i) + e;
+    }
+
+    public final void J1() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        this.s3 = G1(6) + I1(6);
+        this.t3 = G1(6);
+        this.u3 = I1(6);
+        if (this.p3 == null) {
+            this.p3 = new rb3[7];
+        }
+        if (this.q3 == null) {
+            this.q3 = new rb3[7];
+        }
+        int i14 = 0;
+        while (true) {
+            int[] iArr = vb3.y;
+            int length = iArr.length;
+            float[] fArr = this.m3;
+            if (i14 < length) {
+                int i15 = iArr[i14];
+                long G1 = G1(i15) + I1(i15);
+                rb3[] rb3VarArr = this.q3;
+                rb3[] rb3VarArr2 = this.p3;
+                long G12 = G1(iArr[i14]);
+                long I1 = I1(iArr[i14]);
+                int i16 = iArr[i14];
+                int i17 = this.h3;
+                vb3 vb3Var = this.x3;
+                if (i17 != 1 && i17 != 2) {
+                    i = 2;
+                    if (i17 != 3) {
+                        i11 = ((e) vb3Var).currentAccount;
+                        int i18 = tbb.c(i11).f[0][i16];
+                        i12 = ((e) vb3Var).currentAccount;
+                        int i19 = tbb.c(i12).f[1][i16] + i18;
+                        i13 = ((e) vb3Var).currentAccount;
+                        i3 = tbb.c(i13).f[2][i16] + i19;
+                        i4 = iArr[i14];
+                        i5 = this.h3;
+                        if (i5 != 1 || i5 == i || i5 == 3) {
+                            i6 = ((e) vb3Var).currentAccount;
+                            i7 = tbb.c(i6).e[this.h3 - 1][i4];
+                        } else {
+                            i8 = ((e) vb3Var).currentAccount;
+                            int i20 = tbb.c(i8).e[0][i4];
+                            i9 = ((e) vb3Var).currentAccount;
+                            int i21 = tbb.c(i9).e[1][i4] + i20;
+                            i10 = ((e) vb3Var).currentAccount;
+                            i7 = tbb.c(i10).e[2][i4] + i21;
+                        }
+                        ?? obj = new Object();
+                        obj.d = i14;
+                        obj.c = G1;
+                        obj.b = true;
+                        obj.e = G12;
+                        obj.g = i3;
+                        obj.f = I1;
+                        obj.h = i7;
+                        rb3VarArr2[i14] = obj;
+                        rb3VarArr[i14] = obj;
+                        fArr[i14] = ((float) G1) / ((float) this.s3);
+                        i14++;
+                    }
                 } else {
-                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
-                    newInstance.getClass();
-                    objArr2 = (Object[]) newInstance;
+                    i = 2;
                 }
-                while (true) {
-                    int i2 = i + 1;
-                    objArr2[i] = it.next();
-                    if (i2 >= objArr2.length) {
-                        if (!it.hasNext()) {
-                            return objArr2;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr2 = Arrays.copyOf(objArr2, i3);
-                    } else if (!it.hasNext()) {
-                        if (objArr2 == objArr) {
-                            objArr[i2] = null;
-                            return objArr;
-                        }
-                        return Arrays.copyOf(objArr2, i2);
-                    }
-                    i = i2;
+                i2 = ((e) vb3Var).currentAccount;
+                i3 = tbb.c(i2).f[this.h3 - 1][i16];
+                i4 = iArr[i14];
+                i5 = this.h3;
+                if (i5 != 1) {
                 }
+                i6 = ((e) vb3Var).currentAccount;
+                i7 = tbb.c(i6).e[this.h3 - 1][i4];
+                ?? obj2 = new Object();
+                obj2.d = i14;
+                obj2.c = G1;
+                obj2.b = true;
+                obj2.e = G12;
+                obj2.g = i3;
+                obj2.f = I1;
+                obj2.h = i7;
+                rb3VarArr2[i14] = obj2;
+                rb3VarArr[i14] = obj2;
+                fArr[i14] = ((float) G1) / ((float) this.s3);
+                i14++;
+            } else {
+                Arrays.sort(this.p3, new v23((byte) 3));
+                bm.d3(fArr, this.n3);
+                Arrays.fill(this.r3, true);
+                return;
             }
         }
-        return objArr;
     }
 
-    public static final String d(dz2 dz2Var) {
-        Object ul9Var;
-        if (dz2Var instanceof hr3) {
-            return ((hr3) dz2Var).toString();
-        }
-        try {
-            ul9Var = dz2Var + '@' + a(dz2Var);
-        } catch (Throwable th) {
-            ul9Var = new ul9(th);
-        }
-        if (vl9.a(ul9Var) != null) {
-            ul9Var = dz2Var.getClass().getName() + '@' + a(dz2Var);
-        }
-        return (String) ul9Var;
+    public final void K1(boolean r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb3.K1(boolean):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

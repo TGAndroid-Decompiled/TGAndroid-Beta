@@ -1,16 +1,17 @@
 package defpackage;
+public final class q5f implements cz7 {
+    public static final q5f a = new Object();
 
-import java.util.Arrays;
-public final class q5f extends j0f {
-    public final byte[] c;
-
-    public q5f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final byte[] T() {
-        return this.c;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

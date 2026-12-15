@@ -1,100 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class ff5 extends FrameLayout implements bwb {
-    public lf0 a;
-    public kua b;
-    public kua c;
-    public ImageView d;
-    public zc0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import org.telegram.ui.LaunchActivity;
+public final class ff5 extends Dialog {
+    public final ls1 a;
+    public final wb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
     public boolean r;
-    public int s;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        jwb.H1(imageView.getDrawable(), i2 & 620756991, true);
+    public ff5(LaunchActivity launchActivity, wb wbVar) {
+        super(launchActivity, 2131755352);
+        this.f = new Matrix();
+        this.b = wbVar;
+        wbVar.setVisibility(4);
+        bm.m2(new j85(this, wbVar, (byte) 7), 14.0f);
+        ls1 ls1Var = new ls1(this, launchActivity, wbVar);
+        this.a = ls1Var;
+        ls1Var.setOnClickListener(new vh3(this, (byte) 29));
+    }
+
+    public final void a(float f, ef5 ef5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new kd4(this, (byte) 15));
+        this.n.addListener(new jo4(this, f, ef5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(f73.h);
+        this.n.start();
+    }
+
+    public final void b() {
+        super.dismiss();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M;
-        int i;
+    public final void dismiss() {
         if (this.r) {
-            if (jh6.a0) {
-                M = 0.0f;
-            } else {
-                M = am.M(68.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (jh6.a0) {
-                i = am.M(68.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+            return;
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(58.0f), 1073741824));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        int x0;
+        this.r = true;
+        a(0.0f, new ef5(this, (byte) 0));
         try {
-            this.h.setColor(jwb.x0(null, jwb.Vg, false));
-            if (this.d != null && this.c != null && (x0 = jwb.x0(null, this.n, false)) != this.s) {
-                this.s = x0;
-                a(this.n, x0);
-            }
-            invalidate();
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = o21.a;
+        attributes.flags = i | (-2013060864);
+        bm.i2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        bm.g3(new ef5(this, (byte) 1), 16L);
     }
 }

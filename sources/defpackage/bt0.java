@@ -76,9 +76,9 @@ public final class bt0 implements SensorEventListener {
         ft0 ft0Var = this.d;
         switch (b) {
             case 0:
-                tz tzVar = ft0Var.m;
-                if (tzVar != null) {
-                    am.r(tzVar);
+                uz uzVar = ft0Var.m;
+                if (uzVar != null) {
+                    bm.r(uzVar);
                     ft0Var.m = null;
                 }
                 if (!ft0Var.l && ft0Var.k != null) {
@@ -86,9 +86,9 @@ public final class bt0 implements SensorEventListener {
                     this.c = sensorEvent.values;
                     long j = ft0Var.c;
                     if (currentTimeMillis < j) {
-                        tz tzVar2 = new tz(this, (byte) 28);
-                        ft0Var.m = tzVar2;
-                        am.g3(tzVar2, j - currentTimeMillis);
+                        uz uzVar2 = new uz(this, (byte) 28);
+                        ft0Var.m = uzVar2;
+                        bm.g3(uzVar2, j - currentTimeMillis);
                         return;
                     }
                     c();
@@ -96,9 +96,9 @@ public final class bt0 implements SensorEventListener {
                 }
                 return;
             default:
-                tz tzVar3 = ft0Var.o;
-                if (tzVar3 != null) {
-                    am.r(tzVar3);
+                uz uzVar3 = ft0Var.o;
+                if (uzVar3 != null) {
+                    bm.r(uzVar3);
                     ft0Var.o = null;
                 }
                 if (!ft0Var.l && ft0Var.k != null) {
@@ -111,9 +111,9 @@ public final class bt0 implements SensorEventListener {
                     long currentTimeMillis2 = System.currentTimeMillis() - this.b;
                     long j2 = ft0Var.e;
                     if (currentTimeMillis2 < j2) {
-                        tz tzVar4 = new tz(this, (byte) 29);
-                        ft0Var.o = tzVar4;
-                        am.g3(tzVar4, j2 - currentTimeMillis2);
+                        uz uzVar4 = new uz(this, (byte) 29);
+                        ft0Var.o = uzVar4;
+                        bm.g3(uzVar4, j2 - currentTimeMillis2);
                         return;
                     }
                     c();

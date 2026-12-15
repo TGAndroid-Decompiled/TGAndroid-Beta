@@ -1,13 +1,18 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class tb4 extends vh0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+import java.util.HashMap;
+public final class tb4 extends i1a {
+    public final HashMap e = new HashMap();
 
-    public tb4(int r22, defpackage.ewb r23, android.content.Context r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tb4.<init>(int, ewb, android.content.Context):void");
+    @Override
+    public final f1a h(Object obj) {
+        return (f1a) this.e.get(obj);
+    }
+
+    @Override
+    public final Object i(Object obj) {
+        Object i = super.i(obj);
+        this.e.remove(obj);
+        return i;
     }
 }

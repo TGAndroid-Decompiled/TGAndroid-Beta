@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class vz1 implements uk8 {
+public final class vz1 implements ul8 {
     public boolean a;
     public final Object b;
     public final Object c;
-    public final vt6 d;
+    public final qu6 d;
     public final xz1 e;
 
-    public vz1(xz1 xz1Var, Object obj, Object obj2, vt6 vt6Var) {
+    public vz1(xz1 xz1Var, Object obj, Object obj2, qu6 qu6Var) {
         this.e = xz1Var;
         this.b = obj;
         this.c = obj2;
-        this.d = vt6Var;
+        this.d = qu6Var;
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class vz1 implements uk8 {
     }
 
     @Override
-    public final int D(int i, wmc wmcVar) {
+    public final int D(int i, qoc qocVar) {
         return 0;
     }
 
@@ -54,12 +54,12 @@ public final class vz1 implements uk8 {
     }
 
     @Override
-    public final void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
         this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
     }
 
     @Override
-    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public final class vz1 implements uk8 {
     }
 
     @Override
-    public final ca7 V() {
+    public final xa7 V() {
         return null;
     }
 
@@ -140,16 +140,16 @@ public final class vz1 implements uk8 {
 
     @Override
     public final void e() {
-        uc1 uc1Var;
-        ed1 d0 = PhotoViewer.r0().d0();
-        if (d0 != null && (uc1Var = d0.f) != null) {
-            pw3 pw3Var = uc1Var.a;
-            pw3Var.requestFocus();
-            uw3 uw3Var = uc1Var.Q;
-            if (uw3Var != null) {
-                ((b32) ((xhd) uw3Var).a).w(pw3Var);
+        xc1 xc1Var;
+        hd1 d0 = PhotoViewer.r0().d0();
+        if (d0 != null && (xc1Var = d0.f) != null) {
+            cx3 cx3Var = xc1Var.a;
+            cx3Var.requestFocus();
+            ix3 ix3Var = xc1Var.Q;
+            if (ix3Var != null) {
+                ((b32) ((rjd) ix3Var).a).v(cx3Var);
             } else {
-                am.H3(pw3Var);
+                bm.H3(cx3Var);
             }
         }
     }
@@ -165,7 +165,7 @@ public final class vz1 implements uk8 {
     }
 
     @Override
-    public final ys5 k(int i) {
+    public final tt5 k(int i) {
         return null;
     }
 
@@ -254,7 +254,7 @@ public final class vz1 implements uk8 {
     }
 
     @Override
-    public final void Y(hw1 hw1Var) {
+    public final void Y(gw1 gw1Var) {
     }
 
     @Override
@@ -266,7 +266,7 @@ public final class vz1 implements uk8 {
     }
 
     @Override
-    public final void c(wmc wmcVar) {
+    public final void c(qoc qocVar) {
     }
 
     @Override

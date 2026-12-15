@@ -1,90 +1,202 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
-public final class pr6 implements q6a {
-    public final qj2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
+import org.telegram.tgnet.tl.TL_iv;
+public final class pr6 extends z0e {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    public pr6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        qj2 qj2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list != null && !list.isEmpty()) {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                or6 or6Var = (or6) list.get(i4);
-                jArr3[i4] = or6Var.a;
-                jArr[i4] = or6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                hod.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            qj2Var = new qj2(iArr, jArr, jArr2, jArr3);
+    public pr6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
+    }
+
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        if (textconcat.texts.isEmpty()) {
+            return new TL_iv.textEmpty();
+        }
+        if (textconcat.texts.size() == 1) {
+            return textconcat.texts.get(0);
+        }
+        return textconcat;
+    }
+
+    @Override
+    public final void a(tl0 tl0Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(tl0Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void b(p21 p21Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(p21Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void c(im2 im2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = sr6.l(im2Var.h);
+        w(textfixed);
+    }
+
+    @Override
+    public final void d(b83 b83Var) {
+        if (b83Var instanceof qmb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(b83Var);
+            w(textstrike);
+        } else if (b83Var instanceof h16) {
+            w(sr6.h(((h16) b83Var).g));
         } else {
-            qj2Var = null;
+            v(b83Var);
         }
-        this.a = qj2Var;
     }
 
     @Override
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        if (list != null && !list.isEmpty()) {
-            return true;
+    public final void e(n54 n54Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(n54Var);
+        w(textitalic);
+    }
+
+    @Override
+    public final void i(ls5 ls5Var) {
+        w(y(ls5Var));
+    }
+
+    @Override
+    public final void k(qd6 qd6Var) {
+        if (qd6Var instanceof e16) {
+            if (!this.c.texts.isEmpty()) {
+                w(sr6.l("\n"));
+            }
+            w(sr6.h(((e16) qd6Var).g));
+            w(sr6.l("\n"));
+            return;
         }
-        return false;
+        v(qd6Var);
     }
 
     @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final p6a f(long j) {
-        qj2 qj2Var = this.a;
-        if (qj2Var != null) {
-            return qj2Var.f(j);
+    public final void l(xd6 xd6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
-        s6a s6aVar = s6a.c;
-        return new p6a(s6aVar, s6aVar);
+        this.a = i + 1;
+        try {
+            v(xd6Var);
+        } finally {
+            this.a--;
+        }
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public final void m(m28 m28Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(m28Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void n(l68 l68Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(sr6.l("\n\n"));
+        }
+        v(l68Var);
+    }
+
+    @Override
+    public final void o(nub nubVar) {
+        w(sr6.l(nubVar.g));
+    }
+
+    @Override
+    public final void q(im2 im2Var) {
+        w(sr6.l(im2Var.h));
+    }
+
+    @Override
+    public final void r(n54 n54Var) {
+        w(sr6.l("\n"));
+    }
+
+    @Override
+    public final void s(ls5 ls5Var) {
+        String str = ls5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(ls5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+        } else if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(ls5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+        } else {
+            TL_iv.RichText texturl = new TL_iv.textUrl();
+            texturl.text = y(ls5Var);
+            texturl.url = trim;
+            w(texturl);
+        }
+    }
+
+    @Override
+    public final void t(n54 n54Var) {
+        String str;
+        if (this.b instanceof TL_iv.pageBlockBlockquote) {
+            str = "\n";
+        } else {
+            str = " ";
+        }
+        w(sr6.l(str));
+    }
+
+    @Override
+    public final void u(n54 n54Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(n54Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(pp6 pp6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(pp6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

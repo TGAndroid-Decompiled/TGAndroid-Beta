@@ -1,3 +1,10 @@
 package defpackage;
-public final class jz extends Exception {
+
+import org.telegram.messenger.ImageReceiver;
+public interface jz {
+    void a(db9 db9Var);
+
+    void b(ImageReceiver imageReceiver);
+
+    void c(ImageReceiver imageReceiver);
 }

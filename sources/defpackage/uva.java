@@ -1,65 +1,86 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class uva implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final sva d;
+import android.net.Uri;
+public final class uva extends a2c {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final ohf o;
+    public final hz6 p;
+    public final bz6 q;
 
-    public uva(sva svaVar) {
-        this.d = svaVar;
+    static {
+        uy6 uy6Var = new uy6();
+        uy6Var.a = "SinglePeriodTimeline";
+        uy6Var.b = Uri.EMPTY;
+        uy6Var.a();
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
-        }
-        return it;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        sva svaVar = this.d;
-        if (i < svaVar.a.size() || (!svaVar.b.isEmpty() && a().hasNext())) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        sva svaVar = this.d;
-        if (i < svaVar.a.size()) {
-            return (Map.Entry) svaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
+    public uva(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, ohf ohfVar, hz6 hz6Var, bz6 bz6Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = ohfVar;
+        hz6Var.getClass();
+        this.p = hz6Var;
+        this.q = bz6Var;
     }
 
     @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = sva.f;
-            sva svaVar = this.d;
-            svaVar.c();
-            if (this.a < svaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                svaVar.i(i2);
-                return;
-            }
-            a().remove();
-            return;
+    public final int b(Object obj) {
+        if (r != obj) {
+            return -1;
         }
-        xpb.d("remove() was called before next()");
+        return 0;
+    }
+
+    @Override
+    public final x1c f(int i, x1c x1cVar, boolean z) {
+        Object obj;
+        a7f.j(i, 1);
+        if (z) {
+            obj = r;
+        } else {
+            obj = null;
+        }
+        Object obj2 = obj;
+        ha haVar = ha.c;
+        x1cVar.h(null, obj2, 0, this.h, -this.j, false);
+        return x1cVar;
+    }
+
+    @Override
+    public final int h() {
+        return 1;
+    }
+
+    @Override
+    public final Object l(int i) {
+        a7f.j(i, 1);
+        return r;
+    }
+
+    @Override
+    public final defpackage.z1c m(int r25, defpackage.z1c r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uva.m(int, z1c, long):z1c");
+    }
+
+    @Override
+    public final int o() {
+        return 1;
     }
 }

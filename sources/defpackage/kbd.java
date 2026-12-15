@@ -1,124 +1,384 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Objects;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import org.json.JSONObject;
+import org.telegram.utils.twidget.b;
+import org.telegram.utils.twidget.z;
 public final class kbd {
-    public static final kbd b;
-    public final hbd a;
+    public long A;
+    public int B;
+    public long C;
+    public final String a;
+    public final String b;
+    public final Context c;
+    public oef d;
+    public z e;
+    public tbd f;
+    public pbd g;
+    public int h;
+    public int i;
+    public int j;
+    public boolean k;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public int q;
+    public String r;
+    public String s;
+    public String t;
+    public volatile String w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public String u = "{}";
+    public String v = "{}";
+    public boolean l = false;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            b = gbd.s;
-        } else if (i >= 30) {
-            b = fbd.r;
+    public kbd(Context context, String str, String str2) {
+        this.c = context.getApplicationContext();
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final void a() {
+        z zVar;
+        boolean z;
+        if (this.n || z.a()) {
+            return;
+        }
+        this.n = true;
+        z zVar2 = this.e;
+        if (zVar2 != null) {
+            zVar2.I = true;
+            return;
+        }
+        String str = this.r;
+        if (str == null && this.s == null && this.t == null) {
+            zVar = new z(this.c, this.b, vbd.d(this.l), null, null);
         } else {
-            b = hbd.b;
+            Context context = this.c;
+            String str2 = this.b;
+            if (str == null) {
+                str = vbd.d(this.l);
+            }
+            zVar = new z(context, str2, str, this.s, this.t);
+        }
+        String str3 = "{\"data\":" + this.u + ",\"context\":" + this.v + "}";
+        boolean z2 = false;
+        if (str3 != null) {
+            zVar.j = str3;
+            try {
+                JSONObject optJSONObject = new JSONObject(str3).optJSONObject("context");
+                if (optJSONObject != null && "profile".equals(optJSONObject.optString("surface"))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                zVar.e0 = z;
+                zVar.d = new yad(optJSONObject);
+            } catch (Exception unused) {
+                zVar.d = new yad(null);
+            }
+        }
+        zVar.f(this.w);
+        zVar.z = this.A;
+        zVar.R = this;
+        zVar.T = this;
+        if (this.m && !this.o) {
+            z2 = true;
+        }
+        zVar.g(z2);
+        this.e = zVar;
+        this.p++;
+        qbd.a.execute(new hmc(zVar, this.i, (byte) 9));
+    }
+
+    public final void b(int i, String str, long j) {
+        boolean z;
+        byte[] bytes;
+        z zVar = this.e;
+        if (zVar != null) {
+            yad yadVar = zVar.d;
+            if (i == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            synchronized (yadVar) {
+                if (yadVar.j && z) {
+                    yadVar.h = SystemClock.elapsedRealtime();
+                }
+                yadVar.j = false;
+                yadVar.i = false;
+            }
+            long j2 = zVar.v;
+            if (!zVar.A && j2 != 0) {
+                b bVar = zVar.c;
+                if (str == null) {
+                    bytes = null;
+                } else {
+                    bytes = str.getBytes(StandardCharsets.UTF_8);
+                }
+                bVar.a(j2, j, i, bytes);
+            }
         }
     }
 
-    public kbd(WindowInsets windowInsets) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            this.a = new gbd(this, windowInsets);
-        } else if (i >= 30) {
-            this.a = new fbd(this, windowInsets);
-        } else if (i >= 29) {
-            this.a = new ebd(this, windowInsets);
-        } else if (i >= 28) {
-            this.a = new dbd(this, windowInsets);
+    public final void c() {
+        int i;
+        z zVar = this.e;
+        if (zVar != null && !zVar.A && zVar.v != 0 && !zVar.K) {
+            tbd tbdVar = zVar.N;
+            if (tbdVar == null || (((i = zVar.M) != 0 && Math.abs(tbdVar.d - i) > 1) || !tbdVar.a())) {
+                zVar.K = true;
+                zVar.c.g(zVar.v);
+            }
+        }
+    }
+
+    public final tbd d() {
+        tbd tbdVar;
+        z zVar = this.e;
+        if (zVar == null) {
+            tbdVar = null;
         } else {
-            this.a = new cbd(this, windowInsets);
+            tbdVar = zVar.N;
         }
-    }
-
-    public static xv5 e(xv5 xv5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, xv5Var.a - i);
-        int max2 = Math.max(0, xv5Var.b - i2);
-        int max3 = Math.max(0, xv5Var.c - i3);
-        int max4 = Math.max(0, xv5Var.d - i4);
-        if (max == i && max2 == i2 && max3 == i3 && max4 == i4) {
-            return xv5Var;
+        if (tbdVar != null && (this.f == null || zVar.B)) {
+            return tbdVar;
         }
-        return xv5.b(max, max2, max3, max4);
-    }
-
-    public static kbd h(View view, WindowInsets windowInsets) {
-        windowInsets.getClass();
-        kbd kbdVar = new kbd(windowInsets);
-        if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = qpc.a;
-            kbd a = jpc.a(view);
-            hbd hbdVar = kbdVar.a;
-            hbdVar.r(a);
-            hbdVar.d(view.getRootView());
-            hbdVar.t(view.getWindowSystemUiVisibility());
+        tbd tbdVar2 = this.f;
+        if (tbdVar2 != null && Math.abs(tbdVar2.d - this.i) <= 1) {
+            return this.f;
         }
-        return kbdVar;
-    }
-
-    public final int a() {
-        return this.a.k().d;
-    }
-
-    public final int b() {
-        return this.a.k().a;
-    }
-
-    public final int c() {
-        return this.a.k().c;
-    }
-
-    public final int d() {
-        return this.a.k().b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (tbdVar != null) {
+            return tbdVar;
         }
-        if (!(obj instanceof kbd)) {
+        return this.f;
+    }
+
+    public final boolean e() {
+        tbd tbdVar;
+        z zVar = this.e;
+        if (zVar != null && (tbdVar = zVar.N) != null) {
+            if (tbdVar.h || zVar.F) {
+                return true;
+            }
             return false;
         }
-        return Objects.equals(this.a, ((kbd) obj).a);
+        return false;
     }
 
-    public final kbd f(int i, int i2, int i3, int i4) {
-        abd wadVar;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 34) {
-            wadVar = new zad(this);
-        } else if (i5 >= 30) {
-            wadVar = new yad(this);
-        } else if (i5 >= 29) {
-            wadVar = new xad(this);
+    public final boolean f() {
+        z zVar;
+        tbd tbdVar;
+        if (this.q != this.p && (zVar = this.e) != null && (tbdVar = zVar.N) != null) {
+            if (tbdVar.h || zVar.F) {
+                this.q = this.p;
+                if (this.d != null) {
+                    ebd.b();
+                    bbd g = ebd.g(this);
+                    if (g != null) {
+                        ebd.s(g);
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void g(String str) {
+        if (this.d != null) {
+            zf4.d("widget " + this.a + ": " + str);
+        }
+        pbd pbdVar = this.g;
+        if (pbdVar != null) {
+            pbdVar.a.h();
+        }
+    }
+
+    public final void h(z zVar) {
+        tbd tbdVar;
+        Object[] objArr;
+        bbd g;
+        pbd pbdVar;
+        if (zVar == this.e && (tbdVar = zVar.N) != null) {
+            if (this.f == null || zVar.B) {
+                this.f = null;
+                this.j = tbdVar.d;
+                boolean z = tbdVar.i;
+                boolean z2 = false;
+                if (z != this.k) {
+                    objArr = 1;
+                } else {
+                    objArr = null;
+                }
+                this.k = z;
+                int max = Math.max(1, tbdVar.e);
+                if (max != this.h) {
+                    z2 = true;
+                }
+                this.h = max;
+                pbd pbdVar2 = this.g;
+                if (pbdVar2 != null) {
+                    obd obdVar = pbdVar2.a;
+                    if (z2) {
+                        obdVar.j();
+                    }
+                    obdVar.h();
+                }
+                if ((z2 || objArr != null) && this.d != null && (g = ebd.g(this)) != null && this.h > 0) {
+                    int e = ebd.e(this.j);
+                    int max2 = Math.max(50, Math.min(600, ebd.e(this.h)));
+                    boolean z3 = this.k;
+                    if (e > 0 && g.f == 0 && !g.k && !g.o && ebd.k(g.a()).a(e, max2, z3)) {
+                        wl7 a0 = wl7.a0(g.b);
+                        a0.a.b(new pj7(a0, g.c, g.d, e, max2, z3 ? 1 : 0, (byte) 2));
+                    }
+                    gv9 gv9Var = g.w;
+                    if (gv9Var != null) {
+                        gv9Var.q0("frame off screen");
+                    }
+                }
+                if (f() && !z2 && (pbdVar = this.g) != null) {
+                    obd obdVar2 = pbdVar.a;
+                    obdVar2.j();
+                    obdVar2.h();
+                }
+            }
+        }
+    }
+
+    public final void i(String str) {
+        if (str != null && !str.equals(this.u)) {
+            this.u = str;
+            z zVar = this.e;
+            if (zVar != null) {
+                long j = zVar.v;
+                if (!zVar.A && j != 0) {
+                    zVar.c.c(j, str.getBytes(StandardCharsets.UTF_8));
+                }
+            }
+        }
+    }
+
+    public final synchronized void j(float f, float f2, boolean z) {
+        boolean z2;
+        if (f > 0.0f) {
+            z2 = true;
         } else {
-            wadVar = new wad(this);
+            z2 = false;
         }
-        wadVar.h(xv5.b(i, i2, i3, i4));
-        return wadVar.b();
+        if (!z) {
+            if (this.x && z2 == this.y) {
+                return;
+            }
+        }
+        this.x = z;
+        this.y = z2;
+        String format = String.format(Locale.US, "{\"top\":0,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":%.2f}", Float.valueOf(f), Float.valueOf(f2));
+        if (format.equals(this.w)) {
+            return;
+        }
+        this.w = format;
+        bm.f3(new jbd(this, (byte) 0));
     }
 
-    public final WindowInsets g() {
-        hbd hbdVar = this.a;
-        if (hbdVar instanceof bbd) {
-            return ((bbd) hbdVar).c;
+    public final void k(String str) {
+        if (str != null && !str.equals(this.r)) {
+            this.r = str;
+            this.l = str.contains("\"dark\"");
+            z zVar = this.e;
+            if (zVar != null && !zVar.A && str != null && !str.equals(zVar.H)) {
+                zVar.H = str;
+                str.contains("\"dark\"");
+                long j = zVar.v;
+                if (j != 0) {
+                    zVar.c.i(j, str.getBytes(StandardCharsets.UTF_8));
+                }
+            }
         }
-        return null;
     }
 
-    public final int hashCode() {
-        hbd hbdVar = this.a;
-        if (hbdVar == null) {
-            return 0;
+    public final void l(boolean z) {
+        boolean z2;
+        this.m = z;
+        z zVar = this.e;
+        if (zVar != null) {
+            if (z && !this.o) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            zVar.g(z2);
         }
-        return hbdVar.hashCode();
     }
 
-    public kbd() {
-        this.a = new hbd(this);
+    public final void m(int i) {
+        if (i > 0 && i != this.i) {
+            this.i = i;
+            z zVar = this.e;
+            if (zVar != null && i > 0 && i != zVar.M && !zVar.A) {
+                zVar.M = i;
+                long j = zVar.v;
+                if (j != 0) {
+                    zVar.c.m(j, i / zVar.l);
+                }
+            }
+        }
+    }
+
+    public final void n() {
+        this.n = false;
+        if (this.e != null) {
+            tbd d = d();
+            if (d != null) {
+                this.f = d;
+            }
+            z zVar = this.e;
+            if (!zVar.A) {
+                zVar.A = true;
+                zVar.R = null;
+                zVar.a.removeCallbacks(zVar.W);
+                zVar.a.removeCallbacks(zVar.V);
+                zVar.a.removeCallbacks(zVar.X);
+                zVar.a.removeCallbacks(zVar.b0);
+                if (zVar.J) {
+                    Choreographer.getInstance().removeFrameCallback(zVar.Y);
+                }
+                zVar.J = false;
+                synchronized (zVar.s) {
+                    tbd tbdVar = zVar.O;
+                    if (tbdVar != null) {
+                        tbdVar.a.b();
+                    }
+                    zVar.O = null;
+                    zVar.P = null;
+                }
+                long j = zVar.v;
+                zVar.v = 0L;
+                if (j != 0) {
+                    qbd.a.execute(new d0b(zVar, j, (byte) 9));
+                }
+            }
+            this.e = null;
+            if (this.z) {
+                this.z = false;
+                oef oefVar = this.d;
+                if (oefVar != null) {
+                    oefVar.getClass();
+                    ebd.F();
+                }
+            }
+        }
     }
 }

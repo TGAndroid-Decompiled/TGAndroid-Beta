@@ -1,32 +1,51 @@
 package defpackage;
-public abstract class yl9 {
-    public final float a;
-    public final float b;
+public final class yl9 implements Runnable {
+    public final byte a;
+    public final cm9 b;
 
-    public yl9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public yl9(cm9 cm9Var, byte b) {
+        this.a = b;
+        this.b = cm9Var;
     }
 
-    public static float a(yl9 yl9Var, yl9 yl9Var2) {
-        return e2f.a(yl9Var.a, yl9Var.b, yl9Var2.a, yl9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yl9) {
-            yl9 yl9Var = (yl9) obj;
-            if (this.a == yl9Var.a && this.b == yl9Var.b) {
-                return true;
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cm9 cm9Var = this.b;
+        switch (b) {
+            case 0:
+                ul9 ul9Var = cm9Var.c;
+                if (!ul9Var.k.isEmpty()) {
+                    ul9Var.k.clear();
+                    ul9Var.r();
+                    return;
+                }
+                return;
+            case 1:
+                ul9 ul9Var2 = cm9Var.c;
+                if (!ul9Var2.l.isEmpty()) {
+                    ul9Var2.l.clear();
+                    ul9Var2.r();
+                    return;
+                }
+                return;
+            case 2:
+                ul9 ul9Var3 = cm9Var.c;
+                if (!ul9Var3.m.isEmpty()) {
+                    ul9Var3.m.clear();
+                    ul9Var3.r();
+                    return;
+                }
+                return;
+            case 3:
+                cm9Var.c.w(tl9.b);
+                return;
+            case 4:
+                cm9Var.c.w(tl9.d);
+                return;
+            default:
+                cm9Var.c.w(tl9.e);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
     }
 }

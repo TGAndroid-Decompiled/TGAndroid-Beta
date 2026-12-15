@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class agb extends fgc {
-    public static final int c = 0;
-    public ws2 b;
+import android.view.ViewTreeObserver;
+import android.widget.TextView;
+public final class agb implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final TextView a;
+    public final ulb b;
+    public final TextView c;
+    public final jn9 d;
 
-    static {
-        fgc.h(new fgc());
+    public agb(jn9 jn9Var, TextView textView, ulb ulbVar, TextView textView2) {
+        this.d = jn9Var;
+        this.a = textView;
+        this.b = ulbVar;
+        this.c = textView2;
     }
 
     @Override
-    public final void a(ye9 ye9Var, View view, ggc ggcVar) {
-        boolean z;
-        hra hraVar = (hra) view;
-        if (ggcVar != null && ggcVar.h) {
-            z = true;
-        } else {
-            z = false;
+    public final void onGlobalLayout() {
+        int[] iArr = new int[2];
+        TextView textView = this.a;
+        textView.getLocationOnScreen(iArr);
+        int M = bm.M(24.0f) + iArr[1];
+        int measuredHeight = this.b.getMeasuredHeight();
+        jn9 jn9Var = this.d;
+        if (M > measuredHeight) {
+            textView.setLayoutParams(x2f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(x2f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            jn9Var.requestLayout();
         }
-        hraVar.l(z, false);
-    }
-
-    @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        hra hraVar = (hra) view;
-        hraVar.k(ggcVar.w, (ca7) ggcVar.H, false);
-        hraVar.i(ggcVar.e, false);
-        hraVar.l(ggcVar.h, false);
-    }
-
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        if (this.b == null) {
-            this.b = new ws2(context, ewbVar);
-        }
-        hra hraVar = new hra(context, this.b, i);
-        hraVar.x0 = true;
-        hraVar.e0 = true;
-        return hraVar;
-    }
-
-    @Override
-    public final boolean e(ggc ggcVar, ggc ggcVar2) {
-        if (ggcVar.r == ggcVar2.r && ggcVar.e == ggcVar2.e && ggcVar.C == ggcVar2.C) {
-            return true;
-        }
-        return false;
+        jn9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
     }
 }

@@ -1,125 +1,74 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class c1c {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
+public abstract class c1c {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final int[] b = {-16842910};
+    public static final int[] c = {16842908};
+    public static final int[] d = {16842919};
+    public static final int[] e = {16842912};
+    public static final int[] f = new int[0];
+    public static final int[] g = new int[1];
 
-    public c1c(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new Object());
+    public static void a(Context context, View view) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(va9.j);
+        try {
+            if (!obtainStyledAttributes.hasValue(117)) {
+                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
+            }
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        b1c b1cVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            b1c b1cVar2 = (b1c) arrayList.get(i2);
-            paint.setAlpha((int) (b1cVar2.f * 255.0f * f2));
-            canvas.drawPoint(b1cVar2.a, b1cVar2.b, paint);
+    public static int b(Context context, int i) {
+        ColorStateList d2 = d(context, i);
+        if (d2 != null && d2.isStateful()) {
+            return d2.getColorForState(b, d2.getDefaultColor());
         }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (!arrayList2.isEmpty()) {
-                arrayList2.remove(i);
-                b1cVar = (b1c) arrayList2.get(i);
-            } else {
-                b1cVar = new Object();
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                b1cVar.a = am.U1(this.g, centerX, f3);
-                b1cVar.b = am.U1(this.h, centerY, f3);
-            } else {
-                b1cVar.a = centerX;
-                b1cVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            b1cVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double d4 = nextInt;
-            b1c b1cVar3 = b1cVar;
-            b1cVar3.d = (float) zr8.d(d4, d2, Math.sin(nextInt) * d3);
-            b1cVar3.f = 1.0f;
-            b1cVar3.h = 0.0f;
-            if (this.b) {
-                b1cVar3.g = secureRandom.nextInt(200) + 600;
-                b1cVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                b1cVar3.g = secureRandom.nextInt(100) + 400;
-                b1cVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(b1cVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
+        ThreadLocal threadLocal = a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
         }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            b1c b1cVar4 = (b1c) arrayList.get(i4);
-            float f4 = b1cVar4.h;
-            float f5 = b1cVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(b1cVar4);
-                }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                b1cVar4.f = 1.0f - am.F.getInterpolation(f4 / f5);
-                float f6 = b1cVar4.a;
-                float f7 = b1cVar4.c;
-                float f8 = b1cVar4.e;
-                float f9 = (float) min;
-                b1cVar4.a = xz6.d(f7 * f8, f9, 200.0f, f6);
-                b1cVar4.b = (((b1cVar4.d * f8) * f9) / 200.0f) + b1cVar4.b;
-                b1cVar4.h += f9;
-            }
-            i4++;
-        }
-        this.a = elapsedRealtime;
+        context.getTheme().resolveAttribute(16842803, typedValue, true);
+        float f2 = typedValue.getFloat();
+        int c2 = c(context, i);
+        return hp2.o(c2, Math.round(Color.alpha(c2) * f2));
     }
 
-    public c1c() {
-        this(40);
+    public static int c(Context context, int i) {
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            return obtainStyledAttributes.getColor(0, 0);
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
+    }
+
+    public static ColorStateList d(Context context, int i) {
+        ColorStateList colorStateList;
+        int resourceId;
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = td.e(context, resourceId)) == null) {
+                colorStateList = obtainStyledAttributes.getColorStateList(0);
+            }
+            return colorStateList;
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
     }
 }

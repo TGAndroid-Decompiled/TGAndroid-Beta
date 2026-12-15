@@ -1,42 +1,63 @@
 package defpackage;
-public final class gs1 implements Runnable {
-    public final byte a;
-    public final hs1 b;
+public final class gs1 extends cd2 {
+    public Runnable W;
+    public final gw1 X;
 
-    public gs1(hs1 hs1Var, byte b) {
-        this.a = b;
-        this.b = hs1Var;
+    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, rxb rxbVar) {
+        super(gw1Var2, es1Var, rxbVar);
+        this.X = gw1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hs1 hs1Var = this.b;
-        switch (b) {
-            case 0:
-                hs1Var.W = null;
-                hw1 hw1Var = hs1Var.X;
-                if (hw1Var.ka != -1) {
-                    hw1Var.getNotificationCenter().j(hw1Var.ka);
-                    hw1Var.ka = -1;
-                }
-                if (o21.a) {
-                    lf4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            default:
-                hs1Var.W = null;
-                hw1 hw1Var2 = hs1Var.X;
-                if (hw1Var2.ka != -1) {
-                    hw1Var2.getNotificationCenter().j(hw1Var2.ka);
-                    hw1Var2.ka = -1;
-                }
-                if (o21.a) {
-                    lf4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
+    public final void F() {
+        gw1 gw1Var = this.X;
+        if (gw1Var.ja == -1) {
+            gw1Var.ja = gw1Var.getNotificationCenter().p(gw1.Vd, gw1Var.ja, false);
         }
+    }
+
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.W = null;
+        }
+        fs1 fs1Var = new fs1(this, (byte) 1);
+        this.W = fs1Var;
+        bm.f3(fs1Var);
+    }
+
+    @Override
+    public final void V() {
+        gw1 gw1Var = this.X;
+        gw1Var.ja = gw1Var.getNotificationCenter().p(gw1.Vd, gw1Var.ja, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.W = null;
+        }
+        if (o21.a) {
+            zf4.b("chatItemAnimator disable notifications");
+        }
+        p1 p1Var = gw1Var.a0.getAdjustPanLayoutHelper().h;
+        bm.r(p1Var);
+        p1Var.run();
+        ly1 ly1Var = gw1Var.a0.M4;
+        bm.r(ly1Var);
+        ly1Var.run();
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            bm.r(runnable);
+        }
+        fs1 fs1Var = new fs1(this, (byte) 0);
+        this.W = fs1Var;
+        bm.f3(fs1Var);
     }
 }

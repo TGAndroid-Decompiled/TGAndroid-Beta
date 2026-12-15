@@ -1,3 +1,5 @@
 package defpackage;
-public final class skd extends tcd implements dld {
+
+import android.os.IInterface;
+public interface skd extends IInterface {
 }

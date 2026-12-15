@@ -1,14 +1,19 @@
 package defpackage;
-public final class bga extends u2 {
-    public final int n;
-    public final yha r;
 
-    public bga(int i, yha yhaVar) {
-        this.n = i;
-        this.r = yhaVar;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bga implements RequestDelegate {
+    public final TLRPC.TL_messages_initHistoryImport a;
+    public final ega b;
+
+    public bga(ega egaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
+        this.b = egaVar;
+        this.a = tL_messages_initHistoryImport;
     }
 
-    public final void o() {
-        super.l(this.r);
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new cy8(this, tLObject, this.a, tL_error, (byte) 19));
     }
 }

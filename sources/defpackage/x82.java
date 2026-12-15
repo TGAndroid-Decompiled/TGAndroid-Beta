@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class x82 extends te9 {
+public final class x82 extends vf9 {
     public final ArrayList r;
     public final int s;
     public final Context w;
@@ -14,10 +14,10 @@ public final class x82 extends te9 {
         this.x = a92Var;
         ArrayList arrayList = new ArrayList();
         this.r = arrayList;
-        int i = djc.t0;
+        int i = wkc.t0;
         this.s = i;
         this.w = context;
-        arrayList.addAll(z89.f(i).e());
+        arrayList.addAll(aa9.f(i).e());
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class x82 extends te9 {
     }
 
     @Override
-    public final void G(ye9 ye9Var, float f, int[] iArr) {
+    public final void G(ag9 ag9Var, float f, int[] iArr) {
         iArr[0] = 0;
         iArr[1] = 0;
     }
@@ -56,7 +56,7 @@ public final class x82 extends te9 {
     }
 
     @Override
-    public final boolean V(int i, int i2, zf9 zf9Var) {
+    public final boolean V(int i, int i2, bh9 bh9Var) {
         if (i != 0 && i != 2 && i2 < this.r.size()) {
             return true;
         }
@@ -64,18 +64,18 @@ public final class x82 extends te9 {
     }
 
     @Override
-    public final void W(int i, int i2, zf9 zf9Var) {
-        if (zf9Var.f == 0) {
-            u89 u89Var = (u89) zf9Var.a;
+    public final void W(int i, int i2, bh9 bh9Var) {
+        if (bh9Var.f == 0) {
+            v99 v99Var = (v99) bh9Var.a;
             Object O = O(i, i2);
             boolean z = true;
             if (i == 1 && i2 == M(i) - 1) {
                 z = false;
             }
-            if (O instanceof y89) {
-                y89 y89Var = (y89) O;
-                u89Var.a(y89Var, null, z);
-                u89Var.d.a(this.x.N.contains(Integer.valueOf(y89Var.a)), false);
+            if (O instanceof z99) {
+                z99 z99Var = (z99) O;
+                v99Var.a(z99Var, null, z);
+                v99Var.d.a(this.x.N.contains(Integer.valueOf(z99Var.a)), false);
             }
         }
     }
@@ -84,27 +84,27 @@ public final class x82 extends te9 {
     public final void f() {
         ArrayList arrayList = this.r;
         arrayList.clear();
-        arrayList.addAll(z89.f(this.s).e());
+        arrayList.addAll(aa9.f(this.s).e());
         X(false);
-        this.x.d0();
+        this.x.e0();
     }
 
     @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View u89Var;
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View v99Var;
         Context context = this.w;
         if (i != 0) {
             if (i != 1) {
-                u89Var = new View(context);
-                u89Var.setTag(-33024);
+                v99Var = new View(context);
+                v99Var.setTag(-33024);
             } else {
-                u89Var = new View(context);
-                u89Var.setLayoutParams(new lf9(-1, am.M(56.0f)));
-                u89Var.setTag(-33024);
+                v99Var = new View(context);
+                v99Var.setLayoutParams(new ng9(-1, bm.M(56.0f)));
+                v99Var.setTag(-33024);
             }
         } else {
-            u89Var = new u89(this.x.c, context, false);
+            v99Var = new v99(this.x.c, context, false);
         }
-        return new zf9(u89Var);
+        return new bh9(v99Var);
     }
 }

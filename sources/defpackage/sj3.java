@@ -1,109 +1,161 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class sj3 implements ko5 {
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Process;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.UndoView;
+public final class sj3 implements pf9, qf9, mk4, vd, f45, sz7, g45, xna, df9 {
     public final byte a;
-    public final e b;
-    public final FrameLayout c;
-    public final Object d;
+    public final nm3 b;
 
-    public sj3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+    public sj3(nm3 nm3Var, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = frameLayout;
-        this.d = obj;
+        this.b = nm3Var;
     }
 
     @Override
-    public final void a(anb anbVar, RectF rectF) {
-        byte b = this.a;
-        anbVar.b = true;
+    public final boolean c(int i, View view) {
+        this.b.O3(i);
+        return false;
     }
 
     @Override
-    public final void f(Canvas canvas, RectF rectF) {
-        int i;
-        Canvas canvas2;
-        RectF rectF2;
-        byte b = this.a;
-        Object obj = this.d;
-        FrameLayout frameLayout = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                am3 am3Var = (am3) eVar;
-                tl3 tl3Var = (tl3) frameLayout;
-                PointF pointF = (PointF) obj;
-                hl3 hl3Var = am3Var.D0;
-                int i2 = 0;
-                if (hl3Var != null) {
-                    i = (int) (hl3Var.getAlpha() * 255.0f);
-                } else {
-                    i = 0;
-                }
-                zl3[] zl3VarArr = am3Var.f0;
-                int length = zl3VarArr.length;
-                while (i2 < length) {
-                    zl3 zl3Var = zl3VarArr[i2];
-                    if (zl3Var != null && zl3Var.getVisibility() == 0 && zl3Var.getAlpha() > 0.0f) {
-                        float t3 = am3Var.t3();
-                        if (zl3Var.G != null && t3 > 0.0f) {
-                            if (frc.b(zl3Var.a, tl3Var, pointF)) {
-                                canvas.save();
-                                canvas.clipRect(rectF);
-                                canvas.translate(pointF.x, pointF.y);
-                                zl3Var.a.dispatchDraw(canvas);
-                                canvas.restore();
-                            } else {
-                                return;
-                            }
-                        } else {
-                            wl3 wl3Var = zl3Var.a;
-                            canvas2 = canvas;
-                            rectF2 = rectF;
-                            em0.b(wl3Var, canvas2, rectF2, wl3Var, tl3Var, 255 - i);
-                            i2++;
-                            canvas = canvas2;
-                            rectF = rectF2;
-                        }
-                    }
-                    canvas2 = canvas;
-                    rectF2 = rectF;
-                    i2++;
-                    canvas = canvas2;
-                    rectF = rectF2;
-                }
-                Canvas canvas3 = canvas;
-                RectF rectF3 = rectF;
-                hl3 hl3Var2 = am3Var.D0;
-                if (hl3Var2 != null && hl3Var2.getVisibility() == 0 && am3Var.D0.getAlpha() > 0.0f) {
-                    hl3 hl3Var3 = am3Var.D0;
-                    em0.b(hl3Var3, canvas3, rectF3, hl3Var3, tl3Var, i);
-                    return;
-                }
-                return;
-            default:
-                cab cabVar = (cab) eVar;
-                ee eeVar = (ee) obj;
-                c9b c9bVar = cabVar.T;
-                if (c9bVar != null) {
-                    em0.a(c9bVar, canvas, rectF, c9bVar, frameLayout);
-                }
-                ci1 ci1Var = cabVar.j0;
-                if (ci1Var != null) {
-                    ye9 ye9Var = ci1Var.G;
-                    em0.a(ye9Var, canvas, rectF, ye9Var, frameLayout);
-                }
-                sk1 sk1Var = cabVar.k0;
-                if (sk1Var != null && sk1Var.getParent() == cabVar.i0 && cabVar.k0.getVisibility() == 0) {
-                    cabVar.k0.d(canvas, rectF, eeVar);
-                    return;
-                }
-                return;
+    public final void e() {
+        nm3 nm3Var = this.b;
+        nm3Var.R = true;
+        nm3Var.fragmentView.invalidate();
+    }
+
+    public final void f(int i) {
+        vk3 vk3Var = this.b.D1;
+        if (vk3Var == null) {
+            return;
         }
+        if (i == 0) {
+            vk3Var.Q0(true);
+        } else {
+            vk3Var.l2(true, false);
+        }
+    }
+
+    @Override
+    public final void g(float r5, float r6, int r7, android.view.View r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj3.g(float, float, int, android.view.View):void");
+    }
+
+    @Override
+    public final int h() {
+        return this.b.getThemedColor(vxb.X5);
+    }
+
+    public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        this.b.u5(z, arrayList, arrayList2, z2, true);
+    }
+
+    @Override
+    public final void l(View view, float f, float f2) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        nm3 nm3Var = this.b;
+        switch (b) {
+            case 5:
+                nm3Var.h4();
+                return;
+            case 6:
+            case 7:
+            default:
+                nm3Var.getMessagesController().g2();
+                nm3Var.A3(false);
+                return;
+            case 8:
+                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
+                intent.setPackage("com.miui.securitycenter");
+                intent.putExtra("extra_package_uid", Process.myUid());
+                intent.putExtra("extra_pkgname", a.b.getPackageName());
+                try {
+                    try {
+                        nm3Var.getParentActivity().startActivity(intent);
+                        return;
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        nm3Var.getParentActivity().startActivity(intent2);
+                        return;
+                    }
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 9:
+                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
+                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                try {
+                    nm3Var.getParentActivity().startActivity(intent3);
+                    return;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void q(int i) {
+        this.b.D3(i);
+    }
+
+    @Override
+    public final edd r1(View view, edd eddVar) {
+        UndoView[] undoViewArr;
+        nm3 nm3Var = this.b;
+        nm3Var.w.j(eddVar);
+        sw5 I0 = bm.I0(eddVar, false);
+        nm3Var.l4 = I0.b;
+        nm3Var.m4 = I0.d;
+        int i = eddVar.a.f(8).d;
+        if (nm3Var.n4 != i) {
+            nm3Var.n4 = i;
+            nm3Var.fragmentView.requestLayout();
+        }
+        nm3Var.G0.setPadding(0, nm3Var.l4, 0, 0);
+        nm3Var.v5();
+        for (UndoView undoView : nm3Var.z0) {
+            if (undoView != null) {
+                int i2 = nm3Var.m4 + nm3Var.o4;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
+                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                    marginLayoutParams.bottomMargin = i2;
+                    undoView.setLayoutParams(marginLayoutParams);
+                }
+            }
+        }
+        fl3 fl3Var = nm3Var.H3;
+        if (fl3Var != null) {
+            jrc.b(fl3Var, eddVar);
+        }
+        return edd.b;
+    }
+
+    @Override
+    public final boolean z(View view) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(View view, float f, float f2) {
+    }
+
+    private final void b(View view, float f, float f2) {
+    }
+
+    private final void d(View view, float f, float f2) {
     }
 }

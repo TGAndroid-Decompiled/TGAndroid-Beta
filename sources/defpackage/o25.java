@@ -2,38 +2,50 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class o25 extends d3b {
-    public final byte y3 = 0;
-    public final wz0 z3;
+public final class o25 extends yhc {
+    public static final int b = 0;
 
-    public o25(a35 a35Var, Context context, int i, long j, ewb ewbVar) {
-        super(context, i, j, ewbVar, null);
-        this.z3 = a35Var;
+    static {
+        yhc.h(new yhc());
     }
 
     @Override
-    public final int K() {
-        switch (this.y3) {
-            case 1:
-                return ((d3b) this.z3).K();
-            default:
-                return super.K();
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        int i;
+        zba zbaVar = (zba) view;
+        lp2 lp2Var = zhcVar.l;
+        CharSequence charSequence = zhcVar.m;
+        CharSequence charSequence2 = zhcVar.n;
+        zbaVar.x.setVisibility(8);
+        zbaVar.I = null;
+        zbaVar.J = null;
+        mf0 mf0Var = zbaVar.c;
+        mf0Var.setRoundRadius(bm.M(20.0f));
+        mf0Var.setImageDrawable(lp2Var);
+        og0 og0Var = zbaVar.d;
+        og0Var.k(charSequence);
+        boolean[] zArr = zbaVar.s;
+        zArr[0] = false;
+        zbaVar.setSubtitle(charSequence2);
+        sva svaVar = zbaVar.e;
+        if (zArr[0]) {
+            i = vxb.h5;
+        } else {
+            i = vxb.l5;
         }
+        xyb.W(svaVar, i, zbaVar.a);
+        yi2 yi2Var = zbaVar.w;
+        if (yi2Var != null) {
+            yi2Var.setAlpha(1.0f);
+        }
+        og0Var.i(null);
+        zbaVar.setDivider(z);
     }
 
     @Override
-    public final m41 j() {
-        switch (this.y3) {
-            case 0:
-                a35 a35Var = (a35) this.z3;
-                return new m41(a35Var.c, a35Var.H0);
-            default:
-                return super.j();
-        }
-    }
-
-    public o25(d3b d3bVar, Context context, int i, long j, ewb ewbVar, View view) {
-        super(context, i, j, ewbVar, view);
-        this.z3 = d3bVar;
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        zba zbaVar = new zba(context, false, false, rxbVar, false);
+        zbaVar.setCellBackgroundVisible(false);
+        return zbaVar;
     }
 }

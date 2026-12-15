@@ -1,6 +1,18 @@
 package defpackage;
-public @interface wvd {
-    int zza();
 
-    qvd zzb() default qvd.a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class wvd {
+    public static final int a = 0;
+
+    static {
+        wvd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

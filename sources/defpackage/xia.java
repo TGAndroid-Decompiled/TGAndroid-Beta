@@ -1,54 +1,51 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class xia extends wia implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+public final class xia {
+    public static final xia a = new Object();
+    public static final ul4 b;
+
+    static {
+        f36 f36Var = new f36();
+        f36Var.a(wia.class, d90.a);
+        f36Var.a(cja.class, e90.a);
+        f36Var.a(o93.class, b90.a);
+        f36Var.a(rs.class, a90.a);
+        f36Var.a(sk.class, z80.a);
+        f36Var.a(dx8.class, c90.a);
+        f36Var.d = true;
+        b = new ul4(f36Var, (byte) 12);
     }
 
-    @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        gr8 gr8Var = this.b;
-        gr8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (gr8Var.apply(next)) {
-                return next;
-            }
+    public static rs a(gm4 gm4Var) {
+        String valueOf;
+        gm4Var.a();
+        Context context = gm4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            valueOf = String.valueOf(packageInfo.getLongVersionCode());
+        } else {
+            valueOf = String.valueOf(packageInfo.versionCode);
         }
-        pb5.n();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new wia(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
+        String str = valueOf;
+        gm4Var.a();
+        String str2 = gm4Var.c.b;
+        str2.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = str;
         }
-    }
-
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new wia(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new wia(((SortedSet) this.a).tailSet(obj), this.b);
+        Build.MANUFACTURER.getClass();
+        gm4Var.a();
+        dx8 g = t4.g(context);
+        gm4Var.a();
+        return new rs(str2, new sk(packageName, str3, str, g, t4.d(context)));
     }
 }

@@ -1,15 +1,15 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class au1 extends nk8 {
-    public final hw1 a;
+public final class au1 extends ol8 {
+    public final gw1 a;
 
-    public au1(hw1 hw1Var) {
-        this.a = hw1Var;
+    public au1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     @Override
-    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.d7(ca7Var, fileLocation, i, z, false);
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.b7(xa7Var, fileLocation, i, z, false);
     }
 }

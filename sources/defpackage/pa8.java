@@ -1,35 +1,64 @@
 package defpackage;
-public final class pa8 implements xkc {
-    public final byte a;
-    public final sb8 b;
 
-    public pa8(sb8 sb8Var, byte b) {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
+public final class pa8 implements Runnable {
+    public final byte a;
+    public final p b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+
+    public pa8(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = sb8Var;
+        this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        sb8 sb8Var = this.b;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                rs1 rs1Var = sb8Var.J;
-                if (rs1Var != null) {
-                    rs1Var.C(num.intValue());
+                pVar.f0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.b0 = password;
+                    if (!TwoStepVerificationActivity.c0(password, false)) {
+                        dk.u0(pVar.getParentActivity(), fi6.M0(2131743378, null), true);
+                        return;
+                    }
+                    TLRPC.PaymentForm paymentForm = pVar.D0;
+                    if (paymentForm != null && pVar.b0.has_password) {
+                        paymentForm.password_missing = false;
+                        paymentForm.can_save_credentials = true;
+                        pVar.R0();
+                    }
+                    TwoStepVerificationActivity.g0(pVar.b0);
+                    p pVar2 = pVar.g0;
+                    if (pVar2 != null) {
+                        pVar2.J0(pVar.b0);
+                    }
+                    if (!pVar.b0.has_password && pVar.e0 == null) {
+                        ka8 ka8Var = new ka8(pVar, (byte) 1);
+                        pVar.e0 = ka8Var;
+                        bm.g3(ka8Var, 5000L);
+                        return;
+                    }
                     return;
                 }
                 return;
+            case 1:
+                pVar.x0(tLObject, tL_error);
+                return;
             default:
-                sb8Var.r = false;
-                sb8Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    sb8Var.B0();
-                    sb8Var.finishFragment();
-                    sb8Var.J0();
-                    return;
-                }
+                pVar.A0(tLObject, tL_error);
                 return;
         }
     }

@@ -1,63 +1,24 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class lha {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import java.util.List;
+public interface lha {
+    String a();
 
-    static {
-        String str = nkc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
+    boolean c();
 
-    public lha(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
-        }
-        g5f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
+    int d(String str);
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
+    n9f e();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lha)) {
-            return false;
-        }
-        lha lhaVar = (lha) obj;
-        if (this.a == lhaVar.a && Objects.equals(this.b, lhaVar.b)) {
-            return true;
-        }
-        return false;
-    }
+    int f();
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
+    String g(int i);
 
-    public lha(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
-    }
+    List getAnnotations();
+
+    List h(int i);
+
+    lha i(int i);
+
+    boolean isInline();
 }

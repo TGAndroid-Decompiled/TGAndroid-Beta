@@ -1,152 +1,165 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class fc0 extends FrameLayout {
-    public final kua a;
-    public final lf0 b;
-    public final Switch c;
-    public final mi2 d;
-    public final View e;
-    public TLRPC.TL_availableReaction f;
-    public final boolean h;
-    public boolean n;
+import java.util.Locale;
+public final class fc0 {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public fc0(Context context, boolean z, boolean z2) {
-        super(context);
-        this.h = z2;
-        kua kuaVar = new kua(context);
-        this.a = kuaVar;
-        ru7.i(kuaVar);
-        hxb.W(kuaVar, jwb.G6, null);
-        kuaVar.setTextSize(16);
-        kuaVar.setTypeface(am.o());
-        kuaVar.setMaxLines(1);
-        kuaVar.setMaxLines(1);
-        kuaVar.setGravity(b1f.y() | 16);
-        addView(kuaVar, b1f.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
-        lf0 lf0Var = new lf0(context);
-        this.b = lf0Var;
-        lf0Var.setAspectFit(true);
-        lf0Var.setLayerNum(1);
-        addView(lf0Var, b1f.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
+    public fc0(int i, int i2, int i3, int i4, String str) {
+        this.a = i;
+        this.e = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public static String a(int i, int i2, int i3, boolean z) {
+        String str;
+        StringBuilder l = ms9.l(i, "av01.", ".");
+        Object[] objArr = {Integer.valueOf(i2)};
+        String str2 = gmc.a;
+        Locale locale = Locale.US;
+        l.append(String.format(locale, "%02d", objArr));
         if (z) {
-            mi2 mi2Var = new mi2(26, null, context);
-            this.d = mi2Var;
-            mi2Var.setDrawUnchecked(false);
-            mi2Var.b(-1, -1, jwb.h7);
-            mi2Var.setDrawBackgroundAsArc(-1);
-            addView(mi2Var, b1f.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            str = "H";
         } else {
-            Switch r14 = new Switch(context, null);
-            this.c = r14;
-            r14.d(jwb.M6, jwb.N6, jwb.Q6, jwb.R6);
-            addView(r14, b1f.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            str = "M";
         }
-        View view = new View(context);
-        this.e = view;
-        view.setBackground(jwb.M0(false));
-        addView(view, b1f.c(-1.0f, -1));
-        setWillNotDraw(false);
+        l.append(str);
+        l.append(".");
+        l.append(String.format(locale, "%02d", Integer.valueOf(i3)));
+        return l.toString();
     }
 
-    public final void a(TLRPC.TL_availableReaction tL_availableReaction, boolean z, int i) {
-        boolean z2;
-        TLRPC.TL_availableReaction tL_availableReaction2 = this.f;
-        boolean z3 = true;
-        if (tL_availableReaction2 != null && tL_availableReaction.reaction.equals(tL_availableReaction2.reaction)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.f = tL_availableReaction;
-        String str = tL_availableReaction.title;
-        kua kuaVar = this.a;
-        kuaVar.l(j10.f(kuaVar, str, false, null, 0), false);
-        this.b.o(vs5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", ur3.f(tL_availableReaction.static_icon, jwb.a7, 1.0f, null), tL_availableReaction);
-        if (!this.h || !tL_availableReaction.premium || djc.h(i).p()) {
-            z3 = false;
-        }
-        this.n = z3;
-        if (z3) {
-            Drawable drawable = getContext().getDrawable(2131232500);
-            hxb.x(this, drawable, jwb.Ji, null, PorterDuff.Mode.MULTIPLY);
-            kuaVar.i(drawable);
-        } else {
-            kuaVar.i(null);
-        }
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, z2);
-        }
-        mi2 mi2Var = this.d;
-        if (mi2Var != null) {
-            mi2Var.a(z, z2);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float strokeWidth = jwb.j0.getStrokeWidth();
-        int M = am.M(81.0f);
-        int i = 0;
-        if (jh6.a0) {
-            i = M;
-            M = 0;
-        }
-        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, jwb.j0);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(true);
-        boolean z = false;
-        mi2 mi2Var = this.d;
-        Switch r3 = this.c;
-        if (r3 != null) {
-            accessibilityNodeInfo.setCheckable(true);
-            if (r3 != null) {
-                z = r3.h;
-            } else if (mi2Var != null) {
-                z = mi2Var.a.q;
+    public static fc0 b(byte[] bArr) {
+        int i;
+        int f;
+        int f2;
+        int i2;
+        int i3;
+        try {
+            nf1 nf1Var = new nf1(bArr.length, bArr);
+            nf1Var.m();
+            int f3 = nf1Var.f(7);
+            if (f3 != 1) {
+                zpd.f("Av1Config", "Unsupported av1C version: " + f3);
+                return null;
             }
-            accessibilityNodeInfo.setChecked(z);
-            accessibilityNodeInfo.setClassName("android.widget.Switch");
-        } else {
-            if (r3 != null) {
-                z = r3.h;
-            } else if (mi2Var != null) {
-                z = mi2Var.a.q;
+            int f4 = nf1Var.f(3);
+            int f5 = nf1Var.f(5);
+            boolean e = nf1Var.e();
+            boolean e2 = nf1Var.e();
+            boolean e3 = nf1Var.e();
+            if (e2) {
+                if (e3) {
+                    i3 = 12;
+                } else {
+                    i3 = 10;
+                }
+                i = i3;
+            } else {
+                i = 8;
             }
-            if (z) {
-                accessibilityNodeInfo.setSelected(true);
+            nf1Var.n(13);
+            String a = a(f4, f5, i, e);
+            if (nf1Var.b() <= 0) {
+                return new fc0(i, a);
             }
+            nf1Var.m();
+            int f6 = nf1Var.f(4);
+            if (f6 != 1) {
+                zpd.e("Av1Config", "Unsupported obu_type: " + f6);
+                return new fc0(i, a);
+            } else if (nf1Var.e()) {
+                zpd.e("Av1Config", "Unsupported obu_extension_flag");
+                return new fc0(i, a);
+            } else {
+                boolean e4 = nf1Var.e();
+                nf1Var.m();
+                if (e4 && nf1Var.f(8) > 127) {
+                    zpd.e("Av1Config", "Excessive obu_size");
+                    return new fc0(i, a);
+                }
+                int f7 = nf1Var.f(3);
+                nf1Var.m();
+                if (nf1Var.e()) {
+                    zpd.e("Av1Config", "Unsupported reduced_still_picture_header");
+                    return new fc0(i, a);
+                } else if (nf1Var.e()) {
+                    zpd.e("Av1Config", "Unsupported timing_info_present_flag");
+                    return new fc0(i, a);
+                } else if (nf1Var.e()) {
+                    zpd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
+                    return new fc0(i, a);
+                } else {
+                    int f8 = nf1Var.f(5);
+                    boolean z = false;
+                    for (int i4 = 0; i4 <= f8; i4++) {
+                        nf1Var.n(12);
+                        if (nf1Var.f(5) > 7) {
+                            nf1Var.m();
+                        }
+                    }
+                    int f9 = nf1Var.f(4);
+                    int f10 = nf1Var.f(4);
+                    nf1Var.n(f9 + 1);
+                    nf1Var.n(f10 + 1);
+                    if (nf1Var.e()) {
+                        nf1Var.n(7);
+                    }
+                    nf1Var.n(7);
+                    boolean e5 = nf1Var.e();
+                    if (e5) {
+                        nf1Var.n(2);
+                    }
+                    if (nf1Var.e()) {
+                        f = 2;
+                    } else {
+                        f = nf1Var.f(1);
+                    }
+                    if (f > 0 && !nf1Var.e()) {
+                        nf1Var.n(1);
+                    }
+                    if (e5) {
+                        nf1Var.n(3);
+                    }
+                    nf1Var.n(3);
+                    boolean e6 = nf1Var.e();
+                    if (f7 == 2 && e6) {
+                        nf1Var.m();
+                    }
+                    if (f7 != 1 && nf1Var.e()) {
+                        z = true;
+                    }
+                    if (!nf1Var.e()) {
+                        return new fc0(i, a);
+                    }
+                    int f11 = nf1Var.f(8);
+                    int f12 = nf1Var.f(8);
+                    int f13 = nf1Var.f(8);
+                    if (!z && f11 == 1 && f12 == 13 && f13 == 0) {
+                        f2 = 1;
+                    } else {
+                        f2 = nf1Var.f(1);
+                    }
+                    int f14 = no2.f(f11);
+                    if (f2 == 1) {
+                        i2 = 1;
+                    } else {
+                        i2 = 2;
+                    }
+                    return new fc0(i, f14, i2, no2.g(f12), a);
+                }
+            }
+        } catch (RuntimeException e7) {
+            throw s68.a("Error parsing AV1 config", e7);
         }
-        accessibilityNodeInfo.setContentDescription(this.a.getText());
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (jwb.j0.getStrokeWidth() + am.M(58.0f)), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, false);
-        }
-        mi2 mi2Var = this.d;
-        if (mi2Var != null) {
-            mi2Var.a(z, false);
-        }
+    public fc0(int i, String str) {
+        this(i, -1, -1, -1, str);
     }
 }

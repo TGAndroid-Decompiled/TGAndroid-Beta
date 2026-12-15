@@ -1,46 +1,202 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.os.Build;
+import java.util.Arrays;
 public final class sha {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final a93 e;
-    public final String f;
-    public final String g;
+    public final rha[] a = new rha[zs8.G(3).length];
+    public final Rect b;
+    public final Rect c;
+    public final PorterDuffXfermode d;
+    public final f55 e;
+    public int f;
+    public int g;
+    public Bitmap h;
+    public float i;
+    public int j;
 
-    public sha(String str, String str2, int i, long j, a93 a93Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = a93Var;
-        this.f = str3;
-        this.g = str4;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof sha) {
-                sha shaVar = (sha) obj;
-                if (!fx5.a(this.a, shaVar.a) || !fx5.a(this.b, shaVar.b) || this.c != shaVar.c || this.d != shaVar.d || !this.e.equals(shaVar.e) || !this.f.equals(shaVar.f) || !fx5.a(this.g, shaVar.g)) {
-                    return false;
-                }
-                return true;
+    public sha() {
+        int i = 0;
+        while (true) {
+            rha[] rhaVarArr = this.a;
+            if (i < rhaVarArr.length) {
+                rhaVarArr[i] = new rha();
+                i++;
+            } else {
+                this.b = new Rect();
+                this.c = new Rect();
+                this.d = new PorterDuffXfermode(PorterDuff.Mode.SRC);
+                this.e = new f55();
+                this.f = 120;
+                this.i = 1.0f;
+                un7.o0.put(new qha(this), Boolean.TRUE);
+                return;
             }
-            return false;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + ku2.i((this.e.hashCode() + ((((ku2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    public static boolean d(rha rhaVar) {
+        Bitmap bitmap;
+        if (rhaVar.j && (bitmap = rhaVar.i) != null && !bitmap.isRecycled()) {
+            return true;
+        }
+        return false;
     }
 
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    public final void a(int i, Paint paint, float f, float f2, float f3, float f4, float f5) {
+        f55 f55Var;
+        float f6;
+        int i2;
+        rha i3 = i(i);
+        boolean d = d(i3);
+        f55 f55Var2 = i3.b;
+        g55 g55Var = i3.c;
+        g55 g55Var2 = i3.d;
+        if (!d) {
+            if (i3 != this.a[2] && (i2 = this.g) != 0) {
+                g55Var2.a(hp2.k(i2, g55Var.b));
+                f55Var = g55Var2;
+            } else {
+                f55Var = g55Var;
+            }
+        } else {
+            b(i3);
+            f55Var = f55Var2;
+        }
+        if (f55Var == f55Var2) {
+            f6 = i3.k * f5;
+        } else {
+            f6 = f5;
+        }
+        f55Var.t(paint, f, f2, f3, f4, f6);
+    }
+
+    public final void b(rha rhaVar) {
+        Bitmap bitmap;
+        Bitmap bitmap2;
+        Bitmap bitmap3 = rhaVar.i;
+        Paint paint = rhaVar.e;
+        int generationId = bitmap3.getGenerationId();
+        int i = rhaVar.l;
+        int i2 = this.j;
+        if (i != i2 || rhaVar.m != generationId || rhaVar.n == null) {
+            rhaVar.l = i2;
+            rhaVar.m = generationId;
+            float min = Math.min(1.0f, this.f / Math.max(bitmap3.getWidth(), bitmap3.getHeight()));
+            int max = Math.max(1, Math.round(bitmap3.getWidth() * min));
+            int max2 = Math.max(1, Math.round(bitmap3.getHeight() * min));
+            Bitmap bitmap4 = rhaVar.n;
+            if (bitmap4 == null || bitmap4.getWidth() != max || rhaVar.n.getHeight() != max2) {
+                rhaVar.n = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                rhaVar.o = new Canvas(rhaVar.n);
+                rhaVar.b.c(rhaVar.n);
+            }
+            Rect rect = this.c;
+            rect.set(0, 0, max, max2);
+            paint.setAlpha(255);
+            paint.setXfermode(this.d);
+            Bitmap bitmap5 = this.h;
+            if (bitmap5 != null && !bitmap5.isRecycled() && ((bitmap2 = this.h) == null || Build.VERSION.SDK_INT < 26 || bitmap2.getConfig() != Bitmap.Config.HARDWARE)) {
+                bitmap = this.h;
+            } else {
+                bitmap = null;
+            }
+            Rect rect2 = this.b;
+            if (bitmap != null) {
+                rect2.set(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                rhaVar.o.drawBitmap(bitmap, rect2, rect, paint);
+                paint.setXfermode(null);
+                paint.setAlpha(Math.round(this.i * 255.0f));
+            }
+            rect2.set(0, 0, bitmap3.getWidth(), bitmap3.getHeight());
+            rhaVar.o.drawBitmap(bitmap3, rect2, rect, paint);
+            paint.setXfermode(null);
+            int i3 = this.g;
+            if (i3 != 0 && rhaVar != this.a[2]) {
+                rhaVar.o.drawColor(i3);
+            }
+        }
+    }
+
+    public final Paint c(int i) {
+        Paint paint = i(i).f;
+        Point point = bm.q;
+        a(i, paint, point.x, point.y, 0.0f, 0.0f, 1.0f);
+        return paint;
+    }
+
+    public final boolean e() {
+        return d(this.a[0]);
+    }
+
+    public final void f(int i, ColorMatrix colorMatrix, int i2) {
+        float[] fArr;
+        float[] fArr2;
+        boolean z;
+        rha i3 = i(i);
+        ColorMatrixColorFilter colorMatrixColorFilter = null;
+        if (colorMatrix != null) {
+            fArr = colorMatrix.getArray();
+        } else {
+            fArr = null;
+        }
+        i3.k = i2 / 255.0f;
+        if (Arrays.equals(fArr, i3.a)) {
+            return;
+        }
+        if (fArr != null) {
+            fArr2 = (float[]) fArr.clone();
+        } else {
+            fArr2 = null;
+        }
+        i3.a = fArr2;
+        if (colorMatrix != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i3.j = z;
+        Paint paint = i3.e;
+        if (colorMatrix != null) {
+            colorMatrixColorFilter = new ColorMatrixColorFilter(colorMatrix);
+        }
+        paint.setColorFilter(colorMatrixColorFilter);
+        i3.l = -1;
+    }
+
+    public final void g(int i, Bitmap bitmap, e55 e55Var) {
+        rha i2 = i(i);
+        i2.h = e55Var;
+        f55 f55Var = i2.b;
+        if (e55Var == null) {
+            e55Var = f55.x;
+        }
+        f55Var.d = e55Var;
+        if (i2.g != bitmap) {
+            i2.g = bitmap;
+            if (bitmap != null && Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
+                bitmap = bitmap.copy(Bitmap.Config.ARGB_8888, false);
+            }
+            i2.i = bitmap;
+            i2.l = -1;
+        }
+    }
+
+    public final void h(Bitmap bitmap, e55 e55Var) {
+        for (int i : zs8.G(3)) {
+            g(i, bitmap, e55Var);
+        }
+    }
+
+    public final rha i(int i) {
+        return this.a[zs8.F(i)];
     }
 }

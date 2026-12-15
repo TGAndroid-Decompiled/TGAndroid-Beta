@@ -1,7 +1,9 @@
 package defpackage;
-public final class l00 extends rca {
+
+import android.view.MotionEvent;
+public final class l00 extends h35 {
     @Override
-    public final m41 U0() {
-        return new m41(this.c, this.H0);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

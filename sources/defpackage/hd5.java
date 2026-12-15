@@ -1,20 +1,10 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class hd5 extends Paint {
-    public final xe5 a;
-
-    public hd5(xe5 xe5Var) {
-        this.a = xe5Var;
-    }
-
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+public final class hd5 extends View {
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
     }
 }

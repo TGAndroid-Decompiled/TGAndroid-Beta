@@ -1,38 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class hs3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+import org.telegram.tgnet.TLRPC;
+public final class hs3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final uxb c;
+    public final txb d;
 
-    public hs3(Context context, ewb ewbVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(am.M(6.0f), 0, am.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ku2.s(textView, 1, 15.0f);
-        hxb.X(textView, jwb.G6, ewbVar);
-        addView(textView, b1f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        hxb.X(textView2, jwb.y6, ewbVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, b1f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, ewbVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, b1f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
-    }
-
-    public final void a(gs3 gs3Var) {
-        this.a.setText(gs3Var.a);
-        this.b.setText(gs3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(gs3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(gs3Var.c)));
+    public hs3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        uxb O0 = vxb.O0(vxb.o0(themeSettings));
+        this.c = O0;
+        O0.getClass();
+        txb txbVar = new txb();
+        uxb.g(txbVar, themeSettings);
+        txbVar.b = O0;
+        this.d = txbVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper instanceof TLRPC.TL_wallPaper) {
+            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+            this.b = document;
+            this.id = document.id;
+            this.access_hash = document.access_hash;
+            this.file_reference = document.file_reference;
+            this.user_id = document.user_id;
+            this.date = document.date;
+            this.file_name = document.file_name;
+            this.mime_type = document.mime_type;
+            this.size = document.size;
+            this.thumbs = document.thumbs;
+            this.version = document.version;
+            this.dc_id = document.dc_id;
+            this.key = document.key;
+            this.iv = document.iv;
+            this.attributes = document.attributes;
+            return;
+        }
+        this.id = -2147483648L;
+        this.dc_id = Integer.MIN_VALUE;
     }
 }

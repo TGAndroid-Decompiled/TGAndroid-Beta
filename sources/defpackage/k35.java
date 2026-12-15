@@ -1,113 +1,246 @@
 package defpackage;
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
-public final class k35 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public class k35 extends cs2 {
+    public mub c;
+    public mub d;
+    public final gn e;
+    private Path f;
+    private final Path h;
+    public final Paint n;
+    public final Paint r;
+    public final float s;
+    public r9b w;
+    public boolean x;
+    public int y;
 
-    public k35(int i) {
-        em1.n();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        em1.n();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(ez.o());
-        em1.n();
-        this.g = new RenderNode("glass-frosted-" + i);
-        em1.n();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(m35.v));
-        em1.n();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public k35(View view, float f) {
+        super(view);
+        this.e = new gn(new il4(this, (byte) 22), 320L, f73.h, 0);
+        this.f = new Path();
+        this.h = new Path();
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        this.y = -1;
+        Path path = this.f;
+        this.s = f;
+        d(path, f, false);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        ((Paint) this.b).setColor(-698031);
+        ((Paint) this.b).setPathEffect(new CornerPathEffect(bm.M(2.33f)));
+        paint2.setColor(0);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    public final RenderNode a(int i) {
-        int F = zr8.F(i);
-        if (F != 0) {
-            if (F != 1) {
-                if (F != 2) {
-                    if (F == 3) {
-                        return this.i;
-                    }
-                    ih6.i("Unknown source index: ".concat(ah4.B(i)));
-                    return null;
+    public static void d(Path path, float f, final boolean z) {
+        rmc rmcVar = new rmc() {
+            @Override
+            public final Object a(Object obj) {
+                float floatValue;
+                Float f2 = (Float) obj;
+                if (z) {
+                    floatValue = 48.0f - f2.floatValue();
+                } else {
+                    floatValue = f2.floatValue();
                 }
-                return this.g;
+                return Float.valueOf(floatValue);
             }
-            return this.f;
-        }
-        return this.e;
+        };
+        path.rewind();
+        float f2 = f * 24.5f;
+        path.moveTo(go4.i((Float) rmcVar.a(Float.valueOf(46.83f)), f), bm.M(f2));
+        path.lineTo(go4.i((Float) rmcVar.a(Float.valueOf(23.5f)), f), bm.M(1.17f * f));
+        path.cubicTo(go4.i((Float) rmcVar.a(Float.valueOf(22.75f)), f), bm.M(0.42f * f), go4.i((Float) rmcVar.a(Float.valueOf(21.73f)), f), 0.0f, go4.i((Float) rmcVar.a(Float.valueOf(20.68f)), f), 0.0f);
+        float f3 = f * 0.05f;
+        path.cubicTo(go4.i((Float) rmcVar.a(Float.valueOf(19.62f)), f), 0.0f, go4.i((Float) rmcVar.a(Float.valueOf(2.73f)), f), bm.M(f3), go4.i((Float) rmcVar.a(Float.valueOf(1.55f)), f), bm.M(f3));
+        path.cubicTo(go4.i((Float) rmcVar.a(Float.valueOf(0.36f)), f), bm.M(f3), go4.i((Float) rmcVar.a(Float.valueOf(-0.23f)), f), bm.M(1.4885f * f), go4.i((Float) rmcVar.a(Float.valueOf(0.6f)), f), bm.M(2.32f * f));
+        path.lineTo(go4.i((Float) rmcVar.a(Float.valueOf(45.72f)), f), bm.M(47.44f * f));
+        Float valueOf = Float.valueOf(48.0f);
+        path.cubicTo(go4.i((Float) rmcVar.a(Float.valueOf(46.56f)), f), bm.M(48.28f * f), go4.i((Float) rmcVar.a(valueOf), f), bm.M(47.68f * f), go4.i((Float) rmcVar.a(valueOf), f), bm.M(46.5f * f));
+        path.cubicTo(go4.i((Float) rmcVar.a(valueOf), f), bm.M(45.31f * f), go4.i((Float) rmcVar.a(valueOf), f), bm.M(28.38f * f), go4.i((Float) rmcVar.a(valueOf), f), bm.M(27.32f * f));
+        path.cubicTo(go4.i((Float) rmcVar.a(valueOf), f), bm.M(26.26f * f), go4.i((Float) rmcVar.a(Float.valueOf(47.5f)), f), bm.M(25.24f * f), go4.i((Float) rmcVar.a(Float.valueOf(46.82f)), f), bm.M(f2));
+        path.close();
     }
 
-    public final void b(int i, int i2, int i3) {
-        float max;
-        float f = 0.0f;
-        if (this.o != i) {
-            this.o = i;
-            float O = am.O(7.0f);
-            if (O <= 0.0f) {
-                max = 0.0f;
+    public final void c(Canvas canvas, mub mubVar, float f) {
+        float f2;
+        float f3;
+        canvas.save();
+        canvas.translate(f, f);
+        float width = getBounds().width() / 2.0f;
+        float f4 = 6.0f;
+        if (this.x) {
+            f2 = -7.0f;
+        } else {
+            f2 = 6.0f;
+        }
+        float M = width + bm.M(f2);
+        float height = getBounds().height() / 2.0f;
+        if (this.x) {
+            f4 = 5.0f;
+        }
+        float M2 = height - bm.M(f4);
+        if (this.x) {
+            f3 = -45.0f;
+        } else {
+            f3 = 45.0f;
+        }
+        canvas.rotate(f3, M, M2);
+        float min = Math.min(1.0f, bm.M(40.0f) / mubVar.c);
+        canvas.scale(min, min, M, M2);
+        mubVar.c(M - (mubVar.j() / 2.0f), M2 + bm.M(1.0f), 1.0f, this.y, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        canvas.save();
+        canvas.translate(getBounds().right - bm.M(48.0f), getBounds().top);
+        Paint paint = this.r;
+        if (paint.getAlpha() > 0) {
+            paint.setStrokeWidth(bm.M(1.33f) << 1);
+            canvas.drawPath(this.f, paint);
+        }
+        canvas.drawPath(this.f, (Paint) this.b);
+        r9b r9bVar = this.w;
+        float f = this.s;
+        if (r9bVar != null) {
+            float f2 = f * 48.0f;
+            canvas2 = canvas;
+            canvas2.saveLayer(0.0f, 0.0f, bm.M(f2), bm.M(f2), null);
+            this.w.f(0, 0, bm.M(48.0f), bm.M(48.0f));
+            this.w.d();
+            this.w.a(canvas2, -1);
+            this.h.set(this.f);
+            this.h.toggleInverseFillType();
+            canvas2.drawPath(this.h, this.n);
+            canvas2.restore();
+            invalidateSelf();
+        } else {
+            canvas2 = canvas;
+        }
+        if (this.c != null) {
+            gn gnVar = this.e;
+            float e = gnVar.e(false, 1.0f);
+            if (!gnVar.i) {
+                this.d = null;
+            }
+            canvas2.save();
+            if (this.d != null && gnVar.i) {
+                canvas2.clipPath(this.f);
+                float M = bm.M(f * 64.0f);
+                c(canvas2, this.d, M * e);
+                c(canvas2, this.c, (1.0f - e) * (-M));
             } else {
-                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+                c(canvas2, this.c, 0.0f);
             }
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+            canvas2.restore();
         }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = am.O(36.0f);
-            if (O2 > 0.0f) {
-                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
-            }
-            this.t = f;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f2 = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
-        }
-        this.q = i3;
+        canvas2.restore();
     }
 
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = m35.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, boolean z, boolean z2) {
+        boolean z3;
+        float f;
+        float f2;
+        float f3;
+        Paint paint = (Paint) this.b;
+        if (stargiftattributebackdrop == null) {
+            paint.setShader(null);
+            return;
+        }
+        if (this.x) {
+            z3 = !z;
+        } else {
+            z3 = z;
+        }
+        float M = bm.M(48.0f);
+        float M2 = bm.M(48.0f);
+        int i = stargiftattributebackdrop.center_color | (-16777216);
+        float f4 = -0.1f;
+        float f5 = 0.05f;
+        if (z3) {
+            f = -0.15f;
+            f2 = 0.07f;
+        } else {
+            f = -0.1f;
+            f2 = 0.05f;
+        }
+        float f6 = 0.125f;
+        float f7 = 0.0f;
+        if (z2) {
+            f3 = 0.125f;
+        } else {
+            f3 = 0.0f;
+        }
+        int a = vxb.a(f2, f - f3, i);
+        int i2 = stargiftattributebackdrop.edge_color | (-16777216);
+        if (z3) {
+            f4 = -0.15f;
+            f5 = 0.07f;
+        }
+        if (!z2) {
+            f6 = 0.0f;
+        }
+        int[] iArr = {a, vxb.a(f5, f4 - f6, i2)};
+        float f8 = 1.0f;
+        if (!z3) {
+            f7 = 1.0f;
+            f8 = 0.0f;
+        }
+        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f8, f7}, Shader.TileMode.CLAMP));
+    }
+
+    public final void f(int i) {
+        Paint paint = (Paint) this.b;
+        paint.setShader(null);
+        paint.setColor(i);
+    }
+
+    public final void g() {
+        Path path = this.f;
+        this.x = true;
+        d(path, this.s, true);
+    }
+
+    public final void h(int i, String str, boolean z) {
+        Typeface typeface = null;
+        this.d = null;
+        this.e.e(true, 1.0f);
+        float f = i;
+        if (z) {
+            typeface = bm.o();
+        }
+        this.c = new mub(str, f, typeface);
+        invalidateSelf();
+    }
+
+    public final void i(int i, String str) {
+        mub mubVar = this.c;
+        if (mubVar == null) {
+            h(i, str, true);
+        } else if (TextUtils.equals(mubVar.i(), str)) {
+        } else {
+            this.d = this.c;
+            this.c = new mub(str, i, bm.o());
+            this.e.e(true, 0.0f);
+            invalidateSelf();
         }
     }
 }

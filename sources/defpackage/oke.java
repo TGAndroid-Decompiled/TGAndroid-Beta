@@ -1,26 +1,46 @@
 package defpackage;
-public final class oke extends zke {
-    public oke(java.lang.String r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oke.<init>(java.lang.String, java.lang.String):void");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class oke extends c4 {
+    public static final Parcelable.Creator<oke> CREATOR = new xde((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
+
+    public oke(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return o40.l(sb, obj, "]");
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        hef.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            cke ckeVar = this.a;
-            char[] cArr = ckeVar.b;
-            char[] cArr2 = ckeVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
-        }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.c(parcel, 4, this.c);
+        c9f.l(parcel, 5, this.d);
+        c9f.s(parcel, r);
     }
 }

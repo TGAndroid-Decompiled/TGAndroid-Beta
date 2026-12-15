@@ -1,58 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-public final class a9d extends c9d {
-    public final RenderNode e;
-    public Bitmap f;
-    public Paint g;
-    public Rect h;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class a9d extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final b9d e;
 
-    public a9d(int i, int i2, int i3, int i4, String str) {
-        super(i, i2, i3, i4);
-        RenderNode renderNode = new RenderNode(str);
-        this.e = renderNode;
-        renderNode.setPosition(i, i2, i3, i4);
+    public a9d(b9d b9dVar, String str) {
+        this.e = b9dVar;
+        this.a = str;
     }
 
     @Override
-    public final Canvas a() {
-        return this.e.beginRecording(this.c - this.a, this.d - this.b);
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a9d.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final void b() {
-        this.e.discardDisplayList();
-    }
-
-    @Override
-    public final void c(android.graphics.Canvas r28, float r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a9d.c(android.graphics.Canvas, float):void");
-    }
-
-    @Override
-    public final void d() {
-        this.e.endRecording();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.e.hasDisplayList();
-    }
-
-    @Override
-    public final void f() {
-        boolean z;
-        long j = this.c - this.a;
-        long j2 = this.d - this.b;
-        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
-            z = true;
-        } else {
-            z = false;
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        b9d b9dVar = this.e;
+        if (str != null) {
+            if (o21.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                ms9.r(strArr[0], sb);
+            }
+            b9dVar.x = true;
+            b9dVar.y = strArr[0];
+            String str2 = strArr[1];
+            b9dVar.E = str2;
+            if (str2.equals("hls")) {
+                b9dVar.I = true;
+            }
+            if (b9dVar.s) {
+                b9dVar.i();
+            }
+            b9dVar.j(false, true);
+            b9dVar.g0.d(true, true);
+        } else if (!isCancelled()) {
+            b9dVar.h();
         }
-        this.e.setUseCompositingLayer(z, null);
     }
 }

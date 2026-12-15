@@ -1,713 +1,197 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
 import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicReference;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.messenger.MusicPlayerService;
 import org.telegram.messenger.a;
-public final class z97 implements fo7 {
-    public float E;
-    public ca7 F;
-    public int G;
-    public e61 H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public String L;
-    public ysb M;
-    public int N;
-    public boolean O;
-    public int P;
-    public Drawable Q;
-    public ysb R;
-    public int S;
-    public pg0 T;
-    public Paint U;
-    public boolean V;
-    public Paint W;
-    public boolean a;
-    public boolean b;
-    public int c;
-    public StaticLayout e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public byte x;
-    public final AtomicReference d = new AtomicReference();
-    public final ArrayList y = new ArrayList();
+import org.telegram.messenger.video.OldVideoPlayerRewinder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class z97 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public static String b(String str) {
-        if (str == null) {
-            return null;
-        }
-        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
-        replaceAll.getClass();
-        char c = 65535;
-        switch (replaceAll.hashCode()) {
-            case -1886433663:
-                if (replaceAll.equals("actionscript")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -1408289185:
-                if (replaceAll.equals("aspnet")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -1395746259:
-                if (replaceAll.equals("bbcode")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case -1351281305:
-                if (replaceAll.equals("csharp")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case -1265393852:
-                if (replaceAll.equals("fsharp")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case -1081245651:
-                if (replaceAll.equals("matlab")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case -973197092:
-                if (replaceAll.equals("python")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case -522285947:
-                if (replaceAll.equals("typescript")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 114:
-                if (replaceAll.equals("r")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 3184:
-                if (replaceAll.equals("cs")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 3401:
-                if (replaceAll.equals("js")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-            case 3479:
-                if (replaceAll.equals("md")) {
-                    c = 11;
-                    break;
-                }
-                break;
-            case 3593:
-                if (replaceAll.equals("py")) {
-                    c = '\f';
-                    break;
-                }
-                break;
-            case 3632:
-                if (replaceAll.equals("rb")) {
-                    c = '\r';
-                    break;
-                }
-                break;
-            case 3704:
-                if (replaceAll.equals("tl")) {
-                    c = 14;
-                    break;
-                }
-                break;
-            case 3711:
-                if (replaceAll.equals("ts")) {
-                    c = 15;
-                    break;
-                }
-                break;
-            case 96891:
-                if (replaceAll.equals("asm")) {
-                    c = 16;
-                    break;
-                }
-                break;
-            case 98723:
-                if (replaceAll.equals("cpp")) {
-                    c = 17;
-                    break;
-                }
-                break;
-            case 98819:
-                if (replaceAll.equals("css")) {
-                    c = 18;
-                    break;
-                }
-                break;
-            case 98822:
-                if (replaceAll.equals("csv")) {
-                    c = 19;
-                    break;
-                }
-                break;
-            case 104420:
-                if (replaceAll.equals("ini")) {
-                    c = 20;
-                    break;
-                }
-                break;
-            case 105551:
-                if (replaceAll.equals("jsx")) {
-                    c = 21;
-                    break;
-                }
-                break;
-            case 110968:
-                if (replaceAll.equals("php")) {
-                    c = 22;
-                    break;
-                }
-                break;
-            case 112080:
-                if (replaceAll.equals("qml")) {
-                    c = 23;
-                    break;
-                }
-                break;
-            case 114126:
-                if (replaceAll.equals("sql")) {
-                    c = 24;
-                    break;
-                }
-                break;
-            case 114922:
-                if (replaceAll.equals("tlb")) {
-                    c = 25;
-                    break;
-                }
-                break;
-            case 115161:
-                if (replaceAll.equals("tsx")) {
-                    c = 26;
-                    break;
-                }
-                break;
-            case 118807:
-                if (replaceAll.equals("xml")) {
-                    c = 27;
-                    break;
-                }
-                break;
-            case 119768:
-                if (replaceAll.equals("yml")) {
-                    c = 28;
-                    break;
-                }
-                break;
-            case 3154628:
-                if (replaceAll.equals("func")) {
-                    c = 29;
-                    break;
-                }
-                break;
-            case 3175934:
-                if (replaceAll.equals("glsl")) {
-                    c = 30;
-                    break;
-                }
-                break;
-            case 3205725:
-                if (replaceAll.equals("hlsl")) {
-                    c = 31;
-                    break;
-                }
-                break;
-            case 3213227:
-                if (replaceAll.equals("html")) {
-                    c = ' ';
-                    break;
-                }
-                break;
-            case 3213448:
-                if (replaceAll.equals("http")) {
-                    c = '!';
-                    break;
-                }
-                break;
-            case 3271912:
-                if (replaceAll.equals("json")) {
-                    c = '\"';
-                    break;
-                }
-                break;
-            case 3318169:
-                if (replaceAll.equals("less")) {
-                    c = '#';
-                    break;
-                }
-                break;
-            case 3373901:
-                if (replaceAll.equals("nasm")) {
-                    c = '$';
-                    break;
-                }
-                break;
-            case 3404364:
-                if (replaceAll.equals("objc")) {
-                    c = '%';
-                    break;
-                }
-                break;
-            case 3511770:
-                if (replaceAll.equals("ruby")) {
-                    c = '&';
-                    break;
-                }
-                break;
-            case 3522862:
-                if (replaceAll.equals("sass")) {
-                    c = '\'';
-                    break;
-                }
-                break;
-            case 3524784:
-                if (replaceAll.equals("scss")) {
-                    c = '(';
-                    break;
-                }
-                break;
-            case 3561037:
-                if (replaceAll.equals("tl-b")) {
-                    c = ')';
-                    break;
-                }
-                break;
-            case 3642020:
-                if (replaceAll.equals("wasm")) {
-                    c = '*';
-                    break;
-                }
-                break;
-            case 3701415:
-                if (replaceAll.equals("yaml")) {
-                    c = '+';
-                    break;
-                }
-                break;
-            case 94833107:
-                if (replaceAll.equals("cobol")) {
-                    c = ',';
-                    break;
-                }
-                break;
-            case 101429325:
-                if (replaceAll.equals("json5")) {
-                    c = '-';
-                    break;
-                }
-                break;
-            case 101429384:
-                if (replaceAll.equals("jsonp")) {
-                    c = '.';
-                    break;
-                }
-                break;
-            case 112003953:
-                if (replaceAll.equals("vbnet")) {
-                    c = '/';
-                    break;
-                }
-                break;
-            case 188995949:
-                if (replaceAll.equals("javascript")) {
-                    c = '0';
-                    break;
-                }
-                break;
-            case 213985633:
-                if (replaceAll.equals("autohotkey")) {
-                    c = '1';
-                    break;
-                }
-                break;
-            case 246938863:
-                if (replaceAll.equals("markdown")) {
-                    c = '2';
-                    break;
-                }
-                break;
-            case 499384161:
-                if (replaceAll.equals("visual-basic")) {
-                    c = '3';
-                    break;
-                }
-                break;
-            case 1064174568:
-                if (replaceAll.equals("gdscript")) {
-                    c = '4';
-                    break;
-                }
-                break;
-            case 1067478602:
-                if (replaceAll.equals("objectivec")) {
-                    c = '5';
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return "ActionScript";
-            case 1:
-                return "ASP.NET";
-            case 2:
-                return "BBCode";
-            case 3:
-            case '\t':
-                return "C#";
-            case 4:
-                return "F#";
-            case 5:
-            case '\b':
-            case 14:
-            case 16:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 26:
-            case 27:
-            case 28:
-            case 30:
-            case 31:
-            case ' ':
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '\'':
-            case '(':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-                return str.toUpperCase();
-            case 6:
-            case '\f':
-                return "Python";
-            case 7:
-            case 15:
-                return "TypeScript";
-            case '\n':
-            case '0':
-                return "JavaScript";
-            case 11:
-            case '2':
-                return "Markdown";
-            case '\r':
-            case '&':
-                return "Ruby";
-            case 17:
-                return "C++";
-            case 25:
-            case ')':
-                return "TL-B";
-            case 29:
-                return "FunC";
-            case '%':
-            case '5':
-                return "Objective-C";
-            case '/':
-                return "VB.NET";
-            case '1':
-                return "AutoHotKey";
-            case '3':
-                return "Visual Basic";
-            case '4':
-                return "GDScript";
-            default:
-                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
-        }
+    public z97(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final Layout a() {
-        return this.e;
-    }
-
-    public final int c() {
-        float f;
-        if (this.V) {
-            f = 28.0f;
-        } else {
-            f = 15.0f;
-        }
-        return am.M(f);
-    }
-
-    public final float d(ae2 ae2Var) {
-        boolean h;
-        float f;
-        if (ae2Var.f3) {
-            HashSet hashSet = ae2Var.e3;
-            h = true;
-            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
-                h = false;
-            }
-        } else {
-            h = h();
-        }
-        float f2 = 0.0f;
-        if (h) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (h()) {
-            f2 = 1.0f;
-        }
-        return am.U1(f, f2, ae2Var.L1);
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final View f() {
-        return null;
-    }
-
-    @Override
-    public final String g() {
-        return null;
-    }
-
-    public final boolean h() {
-        HashSet hashSet;
-        ca7 ca7Var = this.F;
-        if (ca7Var != null && (hashSet = ca7Var.K0) != null && hashSet.contains(Integer.valueOf(this.c))) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int i() {
-        float f;
-        if (this.M != null) {
-            f = 32.0f;
-        } else {
-            f = 12.0f;
-        }
-        return am.M(f);
-    }
-
-    public final int j() {
-        StaticLayout staticLayout;
-        if (this.M == null && (staticLayout = this.e) != null && staticLayout.getLineCount() != 0) {
-            return Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (am.M(18.0f) / 2.0f));
-        }
-        return am.M(8.0f) + (-i());
-    }
-
-    public final void k(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
-        int i3;
-        Canvas canvas2;
-        int i4;
-        float f3;
-        float f4;
-        Paint paint = this.W;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.W = paint;
-        }
-        paint.setColor(jwb.r1(f2, i));
-        RectF rectF = am.P;
-        rectF.set(0.0f, -i(), f, am.M(12.0f) + this.w);
-        canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), this.W);
-        if (this.O) {
-            i3 = am.M(28.0f);
-        } else {
-            i3 = 0;
-        }
-        ysb ysbVar = this.M;
-        if (ysbVar != null) {
-            ysbVar.p = xz6.x(26.0f, (int) f, i3);
-            canvas2 = canvas;
-            i4 = i2;
-            f3 = f2;
-            ysbVar.c(am.M(14.0f), am.M(17.0f) + (-i()), f3, i4, canvas2);
-        } else {
-            canvas2 = canvas;
-            i4 = i2;
-            f3 = f2;
-        }
-        if (this.O) {
-            if (this.P != i4) {
-                Drawable drawable = this.Q;
-                this.P = i4;
-                drawable.setColorFilter(new PorterDuffColorFilter(i4, PorterDuff.Mode.SRC_IN));
-            }
-            Drawable drawable2 = this.Q;
-            float f5 = f3 * 255.0f;
-            if (z) {
-                f4 = 0.5f;
-            } else {
-                f4 = 1.0f;
-            }
-            drawable2.setAlpha((int) (f5 * f4));
-            int M = ((int) f) - am.M(10.0f);
-            int j = j();
-            this.Q.setBounds(M - am.M(18.0f), j, M, am.M(18.0f) + j);
-            this.Q.draw(canvas2);
-        }
-    }
-
-    public final int l(ae2 ae2Var) {
-        boolean z = this.K;
-        int i = this.w;
-        if (!z) {
-            return i;
-        }
-        return am.X1(d(ae2Var), i, this.G);
-    }
-
-    public final boolean m(float f, float f2, float f3) {
-        if (this.O && f >= f3 - am.M(38.0f) && f <= f3 && f2 >= (-i())) {
-            if (f2 <= am.M(26.0f) + j()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean n() {
-        byte b = this.x;
-        if ((b & 1) != 0 && (b & 2) == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void o(int i, String str, boolean z) {
-        boolean z2;
-        if (i >= 75 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.O = z2;
-        int i2 = 5;
-        if (z2) {
-            this.R = new ysb(jh6.M0(2131751724, null).toUpperCase(), uma.R0 - 3, am.o());
-            Drawable e = j10.e(a.b, 2131232113);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = jwb.a0(this.S, 0, 0, Math.min(5, uma.T0), 0);
-            this.U = new Paint(1);
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.L = null;
-            this.M = null;
-            return;
-        }
-        this.L = str;
-        String b = b(str);
-        int i3 = uma.R0 - 1;
-        qu8 qu8Var = lm2.a;
-        if (i <= 120) {
-            if (i > 50) {
-                i2 = 3;
-            } else {
-                i2 = 2;
-            }
-        }
-        ysb ysbVar = new ysb(b, i3 - (i2 / 2), am.o());
-        this.M = ysbVar;
-        this.N = am.M(4.0f) + ((int) (ysbVar.a.getTextSize() * 1.714f));
-    }
-
-    public final void p(String str, boolean z) {
-        this.V = true;
-        this.O = !z;
-        if (!z) {
-            Drawable e = j10.e(a.b, 2131232113);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = jwb.a0(this.S, 0, 0, Math.min(5, uma.T0), 0);
-        }
-        ysb ysbVar = null;
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        this.L = str;
-        if (str != null) {
-            ysbVar = new ysb(str, Math.max(8, uma.R0 - 4), null);
-        }
-        this.M = ysbVar;
-        this.N = 0;
-    }
-
-    public final float q(ArrayList arrayList) {
-        z97 z97Var;
+    public final void run() {
         int i;
-        if (arrayList == null) {
-            return 0.0f;
+        String d;
+        TelephonyManager telephonyManager;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                f58 f58Var = (f58) obj;
+                f58Var.z0 = true;
+                f58Var.s();
+                return;
+            case 1:
+                ((sb7) ((ea7) obj).T).n.f();
+                return;
+            case 2:
+                ((bc7) obj).a();
+                return;
+            case 3:
+                bm.H3(((ld7) obj).l1);
+                return;
+            case 4:
+                ((oo1) obj).run();
+                return;
+            case 5:
+                mfb mfbVar = ((mj7) obj).E;
+                if (mfbVar != null) {
+                    mfbVar.p(3, true);
+                    return;
+                }
+                return;
+            case 6:
+                ((ah2) obj).a(null);
+                return;
+            case 7:
+                ((wn7) obj).invalidateSelf();
+                return;
+            case 8:
+                jkb jkbVar = (jkb) obj;
+                if (jkbVar.J) {
+                    jkbVar.J = false;
+                    jkbVar.invalidate();
+                    return;
+                }
+                return;
+            case 9:
+                ((MusicPlayerService) obj).stopSelf();
+                return;
+            case 10:
+                ((dq7) obj).invalidateSelf();
+                return;
+            case 11:
+                tr7 tr7Var = (tr7) obj;
+                fd3 fd3Var = (fd3) tr7Var.a.get();
+                if (fd3Var != null) {
+                    int h = tr7Var.c.h();
+                    gd3 gd3Var = fd3Var.a;
+                    synchronized (gd3Var) {
+                        int i2 = gd3Var.n;
+                        if (i2 == 0 || gd3Var.e) {
+                            if (i2 != h || gd3Var.o == null) {
+                                gd3Var.n = h;
+                                if (h != 1 && h != 0 && h != 8) {
+                                    if (gd3Var.o == null) {
+                                        Context context = gd3Var.a;
+                                        String str = gmc.a;
+                                        if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
+                                            String networkCountryIso = telephonyManager.getNetworkCountryIso();
+                                            if (!TextUtils.isEmpty(networkCountryIso)) {
+                                                d = f2e.d(networkCountryIso);
+                                                gd3Var.o = d;
+                                            }
+                                        }
+                                        d = f2e.d(Locale.getDefault().getCountry());
+                                        gd3Var.o = d;
+                                    }
+                                    gd3Var.l = gd3Var.c(h);
+                                    gd3Var.d.getClass();
+                                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                                    if (gd3Var.g > 0) {
+                                        i = (int) (elapsedRealtime - gd3Var.h);
+                                    } else {
+                                        i = 0;
+                                    }
+                                    gd3Var.e(gd3Var.i, i, gd3Var.l);
+                                    gd3Var.h = elapsedRealtime;
+                                    gd3Var.i = 0L;
+                                    gd3Var.k = 0L;
+                                    gd3Var.j = 0L;
+                                    twa twaVar = gd3Var.f;
+                                    twaVar.a.clear();
+                                    twaVar.c = -1;
+                                    twaVar.d = 0;
+                                    twaVar.e = 0;
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case 12:
+                bm.H3(((bs7) ((pd3) obj).b).F1);
+                return;
+            case 13:
+                ((ht7) obj).requestLayout();
+                return;
+            case 14:
+                ((ViewGroup) obj).setVisibility(8);
+                return;
+            case 15:
+                ((ft7) obj).k.setVisibility(4);
+                return;
+            case 16:
+                ((am3) obj).jumpDrawablesToCurrentState();
+                return;
+            case 17:
+                pt7 pt7Var = (pt7) obj;
+                pt7Var.y = null;
+                pt7Var.g0(true);
+                return;
+            case 18:
+                ((ut7) obj).a(Boolean.FALSE);
+                return;
+            case 19:
+                ((dd6) obj).setLoading(null);
+                return;
+            case 20:
+                ((pu7) obj).c();
+                return;
+            case 21:
+                ((tv0) obj).a("");
+                return;
+            case 22:
+                try {
+                    a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 23:
+                ((NotificationsSettingsActivity) obj).B0();
+                return;
+            case 24:
+                ov7.f(((ay7) obj).a).k(45, new Object[0]);
+                return;
+            case 25:
+                ((ea2) obj).Y();
+                return;
+            case 26:
+                OldVideoPlayerRewinder.a((OldVideoPlayerRewinder) obj);
+                return;
+            case 27:
+                ((v18) obj).run();
+                return;
+            case 28:
+                EditTextBoldCursor editTextBoldCursor = ((y18) obj).j1;
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
+                return;
+            default:
+                e28 e28Var = (e28) obj;
+                e28Var.a.h3.O(true);
+                e28Var.b0(true);
+                return;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size() && (z97Var = (z97) arrayList.get(i3)) != this; i3++) {
-            int i4 = z97Var.f;
-            if (z97Var.K && z97Var.h()) {
-                i = z97Var.G;
-            } else {
-                i = z97Var.w;
-            }
-            i2 += i + i4 + z97Var.h;
-        }
-        return i2;
-    }
-
-    public final float r(ArrayList arrayList, ae2 ae2Var) {
-        z97 z97Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (z97Var = (z97) arrayList.get(i2)) != this; i2++) {
-            i += z97Var.l(ae2Var) + z97Var.f + z97Var.h;
-        }
-        return i;
     }
 }

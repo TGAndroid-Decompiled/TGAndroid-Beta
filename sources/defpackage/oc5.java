@@ -1,20 +1,48 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class oc5 extends UndoView {
-    public final xe5 k0;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class oc5 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
 
-    public oc5(xe5 xe5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = xe5Var;
+    public oc5(fi6 fi6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = fi6Var;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.k0.p2 != null) {
-            return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                bm.f3(new wt1((sf5) obj, tLObject, this.c, this.b, (byte) 5));
+                return;
+            case 1:
+                fi6 fi6Var = (fi6) obj;
+                if (tLObject instanceof Vector) {
+                    bm.f3(new wt1(fi6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
+                    return;
+                }
+                return;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                return;
         }
-        super.k(j, i, obj, obj2, runnable, runnable2);
+    }
+
+    public oc5(kv7 kv7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = kv7Var;
+        this.c = i;
+        this.b = z;
     }
 }

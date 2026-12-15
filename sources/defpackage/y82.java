@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class y82 extends xe9 {
+public final class y82 extends zf9 {
     public final Context c;
     public final ArrayList d = new ArrayList();
     public String e;
@@ -16,8 +16,8 @@ public final class y82 extends xe9 {
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        if (zf9Var.f == 0) {
+    public final boolean D(bh9 bh9Var) {
+        if (bh9Var.f == 0) {
             return true;
         }
         return false;
@@ -42,30 +42,30 @@ public final class y82 extends xe9 {
     @Override
     public final void f() {
         super.f();
-        this.f.d0();
+        this.f.e0();
     }
 
     @Override
-    public final void t(defpackage.zf9 r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y82.t(zf9, int):void");
+    public final void t(defpackage.bh9 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y82.t(bh9, int):void");
     }
 
     @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View u89Var;
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View v99Var;
         Context context = this.c;
         if (i != 0) {
             if (i != 1) {
-                u89Var = new View(context);
-                u89Var.setTag(-33024);
+                v99Var = new View(context);
+                v99Var.setTag(-33024);
             } else {
-                u89Var = new View(context);
-                u89Var.setLayoutParams(new lf9(-1, am.M(56.0f)));
-                u89Var.setTag(-33024);
+                v99Var = new View(context);
+                v99Var.setLayoutParams(new ng9(-1, bm.M(56.0f)));
+                v99Var.setTag(-33024);
             }
         } else {
-            u89Var = new u89(this.f.c, context, false);
+            v99Var = new v99(this.f.c, context, false);
         }
-        return new zf9(u89Var);
+        return new bh9(v99Var);
     }
 }

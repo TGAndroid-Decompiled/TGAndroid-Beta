@@ -1,18 +1,19 @@
 package defpackage;
+public final class vi9 extends rz2 {
+    public gq7 a;
+    public Object b;
+    public final wi9 c;
+    public int d;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class vi9 extends FrameLayout {
-    public View a;
-    public TextView b;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(80.0f), 1073741824));
+    public vi9(wi9 wi9Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.c = wi9Var;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

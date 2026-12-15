@@ -1,274 +1,192 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.BubbleActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public abstract class nd4 {
-    public static final w64 a = new w64((byte) 1);
-    public static long b;
-    public static long c;
-    public static final HashMap d;
-    public static final dr3 e;
-    public static final HashMap f;
-    public static final jj2 g;
-    public static qd4 h;
-    public static String i;
-    public static final oj2 j;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class nd4 extends TextView implements oxb {
+    public om a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public ValueAnimator e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public int s;
+    public final sd4 w;
 
-    static {
-        ss ssVar = ss.f;
-        if (ssVar != null) {
-            ssVar.d.add(new Object());
-        }
-        d = new HashMap();
-        e = new dr3("feedEvents", true);
-        f = new HashMap();
-        g = new jj2((byte) 27, false);
-        j = new oj2((byte) 1);
+    public nd4(sd4 sd4Var, Context context) {
+        super(context);
+        this.w = sd4Var;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new RectF();
+        this.h = -1.0f;
+        int M = bm.M(14.0f);
+        int p1 = vxb.p1(0.25f, vxb.u0(vxb.h6, sd4Var.a));
+        setForeground(vxb.g0(M, M, M, M, 0, p1, p1));
     }
 
-    public static void a(ArrayList arrayList) {
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            int[] iArr = (int[]) obj;
-            ConnectionsManager.getInstance(iArr[0]).cancelRequest(iArr[1], false);
+    public final void a(boolean z, boolean z2) {
+        if (z2 && isSelected() == z) {
+            return;
+        }
+        setSelected(z);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.f = f;
+            b();
+            invalidate();
+            return;
+        }
+        float f2 = this.f;
+        if (z) {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.setDuration(280L);
+        this.e.setInterpolator(f73.h);
+        this.e.addUpdateListener(new kd4(this, (byte) 2));
+        this.e.start();
+    }
+
+    public final void b() {
+        this.r = true;
+        int i = vxb.h6;
+        rxb rxbVar = this.w.a;
+        int f = hp2.f(this.f, vxb.u0(i, rxbVar), vxb.u0(vxb.Bi, rxbVar));
+        if (getCurrentTextColor() != f) {
+            setTextColor(f);
         }
     }
 
-    public static boolean b(e eVar) {
-        if (eVar.getVisibleDialog() != null && eVar.getVisibleDialog().isShowing()) {
-            return true;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        om omVar = this.a;
+        if (omVar != null) {
+            omVar.a();
         }
-        return false;
     }
 
-    public static void c(int i2, qd4 qd4Var, String str) {
-        qd4 qd4Var2;
-        if (str != null) {
-            qd4Var2 = qd4Var;
+    @Override
+    public final void onDetachedFromWindow() {
+        float f;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (isSelected()) {
+            f = 1.0f;
         } else {
-            qd4Var2 = null;
+            f = 0.0f;
         }
-        h = qd4Var2;
-        i = str;
-        String i3 = i(i2);
-        qd4 a2 = qd4.a(qd4Var.b());
-        if (i3 != null) {
-            e.postRunnable(new gd4(i3, a2, (byte) 1));
+        this.f = f;
+        b();
+        om omVar = this.a;
+        if (omVar != null) {
+            omVar.b();
         }
+        super.onDetachedFromWindow();
     }
 
-    public static boolean d(ye9 ye9Var) {
-        if (ye9Var != null && ye9Var.isShown() && ye9Var.getWidth() > 0) {
-            float f2 = 1.0f;
-            ye9 ye9Var2 = ye9Var;
-            while (ye9Var2 != 0) {
-                f2 *= ye9Var2.getAlpha();
-                if (ye9Var2.getParent() instanceof View) {
-                    ye9Var2 = (View) ye9Var2.getParent();
-                } else {
-                    ye9Var2 = 0;
-                }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i = vxb.h6;
+        rxb rxbVar = this.w.a;
+        int u0 = vxb.u0(i, rxbVar);
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.c.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.c.addRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), direction);
+        canvas.save();
+        canvas.clipPath(this.c);
+        int p1 = vxb.p1(0.1f, u0);
+        Paint paint = this.b;
+        paint.setColor(p1);
+        canvas.drawRect(rectF, paint);
+        if (this.f > 0.0f) {
+            float f2 = this.h;
+            if (f2 < 0.0f) {
+                f2 = getWidth() / 2.0f;
             }
-            int[] iArr = new int[2];
-            ye9Var.getLocationInWindow(iArr);
-            if (f2 >= 0.5f) {
-                if (Math.min(ye9Var.getWidth() + iArr[0], ye9Var.getRootView().getWidth()) - Math.max(iArr[0], 0) >= ye9Var.getWidth() / 2.0f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean e(e eVar) {
-        Activity parentActivity;
-        iq5 parentLayout;
-        LaunchActivity launchActivity;
-        ActionBarLayout actionBarLayout;
-        iq5 iq5Var = null;
-        if (eVar == null) {
-            parentActivity = null;
-        } else {
-            parentActivity = eVar.getParentActivity();
-        }
-        if (parentActivity instanceof BubbleActivity) {
-            if (a.E) {
-                return false;
-            }
-        } else if (a.x) {
-            return false;
-        }
-        if (eVar == null) {
-            parentLayout = null;
-        } else {
-            parentLayout = eVar.getParentLayout();
-        }
-        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-            launchActivity = (LaunchActivity) eVar.getParentActivity();
-        } else {
-            launchActivity = null;
-        }
-        if (launchActivity != null) {
-            actionBarLayout = launchActivity.q0;
-        } else {
-            actionBarLayout = null;
-        }
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.Q;
-            if (!arrayList.isEmpty()) {
-                iq5Var = (iq5) j10.g(1, arrayList);
-            }
-        }
-        if (parentLayout != null && parentLayout.getSafeLastFragment() == eVar && !e.hasSheets(eVar) && !b(eVar) && !uma.B) {
-            if (actionBarLayout == null || actionBarLayout == parentLayout || actionBarLayout.getLastFragment() == null) {
-                if (iq5Var == null || iq5Var == parentLayout) {
-                    if (!PhotoViewer.C0() || !PhotoViewer.r0().V0()) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static String f(ca7 ca7Var) {
-        if (!ca7Var.t4() && !ca7Var.K2()) {
-            if (ca7Var.h4()) {
-                return "round";
-            }
-            if (ca7.u3(ca7Var.k)) {
-                return "gif";
-            }
-            if (ca7.L4(ca7Var.k)) {
-                return "video";
-            }
-            if (ca7.R4(ca7Var.k)) {
-                return "voice";
-            }
-            if (ca7Var.F0() != null) {
-                return "document";
-            }
-            return "photo";
-        }
-        return null;
-    }
-
-    public static int g(int i2) {
-        return ConnectionsManager.getInstance(i2).getCurrentTime();
-    }
-
-    public static sd4 h(String str) {
-        HashMap hashMap = f;
-        if (hashMap.get(str) == null) {
-            hashMap.put(str, new sd4(new ld4(str)));
-        }
-        return (sd4) hashMap.get(str);
-    }
-
-    public static String i(int i2) {
-        String str;
-        djc h2 = djc.h(i2);
-        if (h2.o()) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(h2.e());
-            if (ConnectionsManager.getInstance(i2).isTestBackend()) {
-                str = "t";
+            if (this.h < 0.0f) {
+                f = getHeight() / 2.0f;
             } else {
-                str = "";
+                f = this.n;
             }
-            sb.append(str);
-            return sb.toString();
+            this.c.rewind();
+            this.c.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
+            canvas.clipPath(this.c);
+            paint.setColor(vxb.u0(vxb.xi, rxbVar));
+            canvas.drawRect(rectF, paint);
         }
-        return null;
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
-    public static TLRPC.InputPeer j(int i2, long j2, long j3, long j4, int i3) {
-        TLRPC.Chat M0;
-        TLRPC.InputPeer inputPeer;
-        if (j3 != 0) {
-            M0 = null;
-        } else {
-            M0 = li7.s1(i2).M0(Long.valueOf(-j2));
-        }
-        if (M0 != null && !M0.min) {
-            long j5 = M0.access_hash;
-            if (j5 != 0) {
-                j3 = j5;
-            }
-        }
-        if (j3 != 0) {
-            TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
-            tL_inputPeerChannel.channel_id = -j2;
-            tL_inputPeerChannel.access_hash = j3;
-            return tL_inputPeerChannel;
-        }
-        if (j4 != 0) {
-            inputPeer = li7.s1(i2).j1(j4);
-        } else {
-            inputPeer = null;
-        }
-        if (inputPeer == null || (inputPeer instanceof TLRPC.TL_inputPeerEmpty)) {
-            return null;
-        }
-        TLRPC.TL_inputPeerChannelFromMessage tL_inputPeerChannelFromMessage = new TLRPC.TL_inputPeerChannelFromMessage();
-        tL_inputPeerChannelFromMessage.peer = inputPeer;
-        tL_inputPeerChannelFromMessage.msg_id = i3;
-        tL_inputPeerChannelFromMessage.channel_id = -j2;
-        return tL_inputPeerChannelFromMessage;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(isSelected());
     }
 
-    public static int k(String str, int i2, TLMethod tLMethod, RequestDelegate requestDelegate, int i3) {
-        if (str == null || !str.equals(i(i2))) {
-            return 0;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.h = motionEvent.getX();
+            this.n = motionEvent.getY();
         }
-        int[] iArr = {0};
-        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new wg7(i2, iArr, requestDelegate, (byte) 5), null, null, 2, Integer.MAX_VALUE, 1, true);
-        iArr[0] = sendRequestSync;
-        j.a.add(new int[]{i2, sendRequestSync, i3});
-        return iArr[0];
+        return super.onTouchEvent(motionEvent);
     }
 
-    public static e l(e eVar) {
-        LaunchActivity launchActivity;
-        ActionBarLayout actionBarLayout;
-        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-            launchActivity = (LaunchActivity) eVar.getParentActivity();
-        } else {
-            launchActivity = null;
-        }
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.Q;
-            if (!arrayList.isEmpty()) {
-                return ((iq5) j10.g(1, arrayList)).getLastFragment();
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.r) {
+                b();
             }
-            actionBarLayout = launchActivity.q0;
-        } else {
-            actionBarLayout = null;
+            int p1 = vxb.p1(0.25f, vxb.u0(vxb.h6, this.w.a));
+            if (p1 != this.s) {
+                this.s = p1;
+                vxb.F1(getForeground(), p1, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        if (actionBarLayout != null && actionBarLayout.getLastFragment() != null) {
-            return actionBarLayout.getLastFragment();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        if (eVar == null || eVar.getParentLayout() == null) {
-            return null;
-        }
-        return eVar.getParentLayout().getSafeLastFragment();
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

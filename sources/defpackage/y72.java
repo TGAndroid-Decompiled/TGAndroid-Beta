@@ -17,13 +17,13 @@ public final class y72 implements Runnable {
         v82 v82Var = this.b;
         switch (b) {
             case 0:
-                v82Var.v0(i, null);
+                v82Var.w0(i, null);
                 return;
             case 1:
-                v82Var.r0(i);
+                v82Var.s0(i);
                 return;
             default:
-                v82Var.v0(i, null);
+                v82Var.w0(i, null);
                 return;
         }
     }

@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Canvas;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class qx1 implements xkc {
+public final class qx1 implements qmc {
     public final byte a;
     public final ChatActivityEnterView b;
 
@@ -18,7 +18,7 @@ public final class qx1 implements xkc {
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 chatActivityEnterView.w0((Canvas) obj, false);
                 return;
             case 1:
@@ -26,7 +26,7 @@ public final class qx1 implements xkc {
                 return;
             default:
                 CharSequence charSequence = (CharSequence) obj;
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 chatActivityEnterView.F0.setText(charSequence);
                 chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
                 return;

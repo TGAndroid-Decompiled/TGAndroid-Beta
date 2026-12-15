@@ -1,287 +1,105 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class cba implements oe9 {
-    public final ukb a;
-    public final qba b;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class cba extends wz0 implements kv7 {
+    public final int O1;
+    public final r6b P1;
+    public final HashSet Q1;
+    public final ma4 R1;
+    public final FrameLayout S1;
+    public final o61 T1;
+    public q06 U1;
+    public final g55 V1;
+    public final g55 W1;
+    public kjc X1;
+    public sw5 Y1;
+    public boolean Z1;
+    public int a2;
 
-    public cba(qba qbaVar, ukb ukbVar) {
-        this.b = qbaVar;
-        this.a = ukbVar;
+    public cba(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.u71 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cba.<init>(org.telegram.ui.ActionBar.e, long, int, u71):void");
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final li7 s1;
-        final TLRPC.User X1;
-        boolean z;
-        boolean z2;
-        String str;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        TLRPC.InputStickerSet c;
-        qba qbaVar = this.b;
-        e83 e83Var = qbaVar.s;
-        int i2 = qbaVar.w;
-        if (view instanceof bb9) {
-            final bb9 bb9Var = (bb9) view;
-            ukb ukbVar = this.a;
-            if (ukbVar.w != null && (storyView = ((jba) qbaVar.x.c.get(i)).b) != null && (X1 = (s1 = li7.s1(i2)).X1(Long.valueOf(storyView.user_id))) != null) {
-                if (s1.z0.indexOfKey(X1.id) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!X1.contact && px2.r(i2).g0.get(Long.valueOf(X1.id)) == null) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                boolean b = qbaVar.b(storyView);
-                boolean M = s1.O1().M(storyView);
-                boolean D = rjc.D(X1);
-                if (TextUtils.isEmpty(X1.first_name)) {
-                    if (TextUtils.isEmpty(X1.last_name)) {
-                        str = "";
-                    } else {
-                        str = X1.last_name;
-                    }
-                } else {
-                    str = X1.first_name;
-                }
-                int indexOf = str.indexOf(" ");
-                if (indexOf > 2) {
-                    str = str.substring(0, indexOf);
-                }
-                if (!D) {
-                    uz5 I = uz5.I(ukbVar.w, e83Var, view);
-                    I.i = (byte) 3;
-                    I.j = true;
-                    I.Z(new ColorDrawable(jwb.w0(jwb.h5, e83Var)));
-                    I.s = (short) 133;
-                    if (b && !M && !z && !D) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    final String str2 = str;
-                    I.l(2131232398, jh6.a0(null, null, 2131744235, str), new Runnable(this) {
-                        public final cba b;
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, false, new cr8(this, (byte) 20), this.H0);
+        this.X1 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
+    }
 
-                        {
-                            this.b = this;
-                        }
+    @Override
+    public final CharSequence E0() {
+        return fi6.M0(2131750198, null);
+    }
 
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            bb9 bb9Var2 = bb9Var;
-                            String str3 = str2;
-                            TLRPC.User user = X1;
-                            li7 li7Var = s1;
-                            cba cbaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    li7Var.O1().m0(user.id, true, true);
-                                    qba qbaVar2 = cbaVar.b;
-                                    new m41(qbaVar2, qbaVar2.s).Q(2131624051, 36, jh6.a0(null, null, 2131744236, str3)).j();
-                                    if (qbaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                                default:
-                                    li7Var.O1().m0(user.id, false, true);
-                                    qba qbaVar3 = cbaVar.b;
-                                    new m41(qbaVar3, qbaVar3.s).Q(2131623990, 36, jh6.a0(null, null, 2131744034, str3)).j();
-                                    if (qbaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z3);
-                    I.H();
-                    I.u();
-                    if (M && !z && !D) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    I.l(2131232233, jh6.a0(null, null, 2131744035, str2), new Runnable(this) {
-                        public final cba b;
+    public final void T0() {
+        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        sw5 sw5Var = this.Y1;
+        int i = sw5Var.a;
+        int i2 = this.s0;
+        int i3 = sw5Var.d;
+        this.S1.setPadding(i + i2, 0, sw5Var.c + i2, i3);
+    }
 
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            bb9 bb9Var2 = bb9Var;
-                            String str3 = str2;
-                            TLRPC.User user = X1;
-                            li7 li7Var = s1;
-                            cba cbaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    li7Var.O1().m0(user.id, true, true);
-                                    qba qbaVar2 = cbaVar.b;
-                                    new m41(qbaVar2, qbaVar2.s).Q(2131624051, 36, jh6.a0(null, null, 2131744236, str3)).j();
-                                    if (qbaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                                default:
-                                    li7Var.O1().m0(user.id, false, true);
-                                    qba qbaVar3 = cbaVar.b;
-                                    new m41(qbaVar3, qbaVar3.s).Q(2131623990, 36, jh6.a0(null, null, 2131744034, str3)).j();
-                                    if (qbaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z4);
-                    I.H();
-                    I.u();
-                    if (!z2 && !z && !D) {
-                        z5 = true;
-                    } else {
-                        z5 = false;
-                    }
-                    I.m(2131232425, new Runnable(this) {
-                        public final cba b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            bb9 bb9Var2 = bb9Var;
-                            TLRPC.User user = X1;
-                            li7 li7Var = s1;
-                            cba cbaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    li7Var.u(user.id);
-                                    qba qbaVar2 = cbaVar.b;
-                                    new m41(qbaVar2, qbaVar2.s).e(true).j();
-                                    if (qbaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                                default:
-                                    li7Var.O1().m0(user.id, false, true);
-                                    li7Var.u5(null, user.id);
-                                    qba qbaVar3 = cbaVar.b;
-                                    new m41(qbaVar3, qbaVar3.s).e(false).j();
-                                    if (qbaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, jh6.M0(2131753678, null), z5, true);
-                    if (!z2 && z && !D) {
-                        z6 = true;
-                    } else {
-                        z6 = false;
-                    }
-                    I.l(2131232077, jh6.M0(2131743485, null), new Runnable(this) {
-                        public final cba b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            bb9 bb9Var2 = bb9Var;
-                            TLRPC.User user = X1;
-                            li7 li7Var = s1;
-                            cba cbaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    li7Var.u(user.id);
-                                    qba qbaVar2 = cbaVar.b;
-                                    new m41(qbaVar2, qbaVar2.s).e(true).j();
-                                    if (qbaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                                default:
-                                    li7Var.O1().m0(user.id, false, true);
-                                    li7Var.u5(null, user.id);
-                                    qba qbaVar3 = cbaVar.b;
-                                    new m41(qbaVar3, qbaVar3.s).e(false).j();
-                                    if (qbaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    bb9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z6);
-                    if (z2 && !D) {
-                        z7 = true;
-                    } else {
-                        z7 = false;
-                    }
-                    I.m(2131232425, new w78(this, X1, str2, bb9Var, storyView, (byte) 20), jh6.M0(2131744260, null), z7, true);
-                    TLRPC.Reaction reaction = storyView.reaction;
-                    if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (c = pm.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) != null) {
-                        I.k();
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.add(c);
-                        x87 x87Var = new x87(qbaVar.w, 3, e83Var, qbaVar.getContext(), arrayList);
-                        x87Var.setOnClickListener(new n15(this, arrayList, I, (byte) 21));
-                        I.q(x87Var);
-                        z8 = true;
-                    } else {
-                        z8 = false;
-                    }
-                    if (I.A() <= 0 && !z8) {
-                        return false;
-                    }
-                    I.c0();
-                    try {
-                        qbaVar.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
+    public final boolean U0() {
+        ag9 ag9Var = this.j1;
+        if (ag9Var != null && ag9Var.H) {
+            for (int i = 0; i < ag9Var.getChildCount(); i++) {
+                if (ag9Var.getChildAt(i) instanceof oo4) {
                     return true;
                 }
-                return false;
             }
-            return false;
         }
         return false;
+    }
+
+    @Override
+    public final edd V(edd eddVar) {
+        this.Y1 = bm.I0(eddVar, false);
+        T0();
+        return edd.b;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        kjc kjcVar;
+        if (i == ov7.J3 && (kjcVar = this.X1) != null) {
+            kjcVar.O(true);
+            if (U0()) {
+                this.P1.a();
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        ov7.f(this.a).n(this, ov7.J3);
+        super.dismiss();
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            g55 g55Var = this.V1;
+            if (g55Var != null) {
+                g55Var.a(vxb.u0(vxb.X5, this.H0));
+            }
+            g55 g55Var2 = this.W1;
+            if (g55Var2 != null) {
+                g55Var2.a(vxb.u0(vxb.U6, this.H0));
+            }
+            int u0 = vxb.u0(vxb.U6, this.H0);
+            if (this.Z1 && u0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements bwb {
+public class RadialProgressView extends View implements oxb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements bwb {
     public boolean I;
     public float J;
     public boolean K;
-    public final ewb L;
+    public final rxb L;
     public int M;
     public int N;
     public long a;
@@ -34,22 +34,22 @@ public class RadialProgressView extends View implements bwb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, ewb ewbVar) {
+    public RadialProgressView(Context context, rxb rxbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = jwb.h6;
+        int i = vxb.b6;
         this.M = i;
-        this.L = ewbVar;
-        this.y = am.M(40.0f);
-        this.r = jwb.w0(i, ewbVar);
+        this.L = rxbVar;
+        this.y = bm.M(40.0f);
+        this.r = vxb.u0(i, rxbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(am.M(3.0f));
+        paint.setStrokeWidth(bm.M(3.0f));
         paint.setColor(this.r);
         this.N = this.r;
     }
@@ -157,7 +157,7 @@ public class RadialProgressView extends View implements bwb {
                     this.H = f9;
                     this.G = 0;
                 } else {
-                    this.H = (am.F.getInterpolation(f12 / 200.0f) * f11) + f10;
+                    this.H = (bm.F.getInterpolation(f12 / 200.0f) * f11) + f10;
                 }
             }
             this.c = Math.max(4.0f, this.H * 360.0f);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements bwb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(jwb.w0(i, this.L));
+        setProgressColor(vxb.u0(i, this.L));
         this.N = this.r;
     }
 
@@ -231,7 +231,7 @@ public class RadialProgressView extends View implements bwb {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(am.M(f));
+        this.x.setStrokeWidth(bm.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
@@ -244,12 +244,12 @@ public class RadialProgressView extends View implements bwb {
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int w0 = jwb.w0(this.M, this.L);
-                    this.N = w0;
-                    if (w0 != this.r) {
+                    int u0 = vxb.u0(this.M, this.L);
+                    this.N = u0;
+                    if (u0 != this.r) {
                         int alpha = paint.getAlpha();
-                        setProgressColor(w0);
-                        this.N = w0;
+                        setProgressColor(u0);
+                        this.N = u0;
                         if (this.h) {
                             paint.setAlpha(alpha);
                         }
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements bwb {
                     }
                 }
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
         }
     }

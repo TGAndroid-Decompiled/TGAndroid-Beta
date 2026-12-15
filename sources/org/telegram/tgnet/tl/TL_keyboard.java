@@ -136,12 +136,12 @@ public class TL_keyboard {
 
         @Override
         public final byte[] getData() {
-            return gp9.a(this);
+            return ms9.a(this);
         }
 
         @Override
         public final String getUrl() {
-            return gp9.b(this);
+            return ms9.b(this);
         }
     }
 
@@ -173,7 +173,7 @@ public class TL_keyboard {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.buttons = Vector.deserialize(inputSerializedData, new vpb((byte) 18), z);
+            this.buttons = Vector.deserialize(inputSerializedData, new grb((byte) 21), z);
         }
 
         @Override
@@ -313,12 +313,12 @@ public class TL_keyboard {
 
         @Override
         public final byte[] getData() {
-            return gp9.a(this);
+            return ms9.a(this);
         }
 
         @Override
         public final String getUrl() {
-            return gp9.b(this);
+            return ms9.b(this);
         }
     }
 
@@ -502,7 +502,7 @@ public class TL_keyboard {
             this.same_peer = TLObject.hasFlag(readInt32, 1);
             this.query = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.peer_types = Vector.deserialize(inputSerializedData, new spb((byte) 14), z);
+                this.peer_types = Vector.deserialize(inputSerializedData, new drb((byte) 17), z);
             }
         }
 
@@ -1071,7 +1071,7 @@ public class TL_keyboard {
             this.text = inputSerializedData.readString(z);
             this.mType.query = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.mType.peer_types = Vector.deserialize(inputSerializedData, new spb((byte) 14), z);
+                this.mType.peer_types = Vector.deserialize(inputSerializedData, new drb((byte) 17), z);
             }
             TL_inlineButtonTypeSwitchInline tL_inlineButtonTypeSwitchInline = this.mType;
             tL_inlineButtonTypeSwitchInline.flags = TLObject.setFlag(tL_inlineButtonTypeSwitchInline.flags, 1, tL_inlineButtonTypeSwitchInline.same_peer);
@@ -1340,7 +1340,7 @@ public class TL_keyboard {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.buttons = Vector.deserialize(inputSerializedData, new vpb((byte) 19), z);
+            this.buttons = Vector.deserialize(inputSerializedData, new grb((byte) 22), z);
         }
 
         @Override
@@ -2059,7 +2059,7 @@ public class TL_keyboard {
             this.text = inputSerializedData.readString(z);
             this.mType.query = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.mType.peer_types = Vector.deserialize(inputSerializedData, new spb((byte) 14), z);
+                this.mType.peer_types = Vector.deserialize(inputSerializedData, new drb((byte) 17), z);
             }
             TL_inlineButtonTypeSwitchInline tL_inlineButtonTypeSwitchInline = this.mType;
             tL_inlineButtonTypeSwitchInline.flags = TLObject.setFlag(tL_inlineButtonTypeSwitchInline.flags, 1, tL_inlineButtonTypeSwitchInline.same_peer);
@@ -2312,7 +2312,7 @@ public class TL_keyboard {
 
         @Override
         public final byte[] getData() {
-            return gp9.a(this);
+            return ms9.a(this);
         }
 
         @Override
@@ -2326,7 +2326,7 @@ public class TL_keyboard {
 
         @Override
         public final String getUrl() {
-            return gp9.b(this);
+            return ms9.b(this);
         }
 
         @Override

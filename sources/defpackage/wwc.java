@@ -1,20 +1,49 @@
 package defpackage;
-public final class wwc {
-    public final short a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
 
-    public wwc(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = bArr;
+import android.animation.ValueAnimator;
+public final class wwc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ywc b;
+
+    public wwc(ywc ywcVar, byte b) {
+        this.a = b;
+        this.b = ywcVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ywc ywcVar = this.b;
+        switch (b) {
+            case 0:
+                ywcVar.getClass();
+                ywcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                ywcVar.U.c();
+                return;
+            case 1:
+                ywcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ywcVar.invalidate();
+                ywcVar.U.c();
+                return;
+            case 2:
+                ywcVar.getClass();
+                ywcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                ywcVar.U.c();
+                return;
+            case 3:
+                ywcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                return;
+            case 4:
+                ywcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                return;
+            default:
+                ywcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                return;
+        }
     }
 }

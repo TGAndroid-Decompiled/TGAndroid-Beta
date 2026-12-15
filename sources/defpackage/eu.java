@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
 import org.telegram.ui.o;
-public final class eu implements ValueAnimator.AnimatorUpdateListener {
+public final class eu implements Runnable {
     public final byte a;
     public final o b;
+    public final String c;
 
-    public eu(o oVar, byte b) {
+    public eu(o oVar, String str, byte b) {
         this.a = b;
         this.b = oVar;
+        this.c = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
+        String str = this.c;
         o oVar = this.b;
         switch (b) {
             case 0:
-                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                gu0 gu0Var = oVar.i0.c0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                gu0Var.setText(str);
+                gu0 gu0Var2 = oVar.i0.c0;
+                gu0Var2.setSelection(gu0Var2.getText().length());
+                bm.H3(oVar.i0.c0);
                 return;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * am.M(51.0f)) + oVar.q0);
+                v11.o(oVar.M, str, false, null);
                 return;
         }
     }

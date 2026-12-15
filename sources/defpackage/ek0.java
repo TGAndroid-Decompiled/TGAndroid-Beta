@@ -1,5 +1,5 @@
 package defpackage;
-public final class ek0 implements iy7 {
+public final class ek0 implements fz7 {
     public final byte a;
     public final lk0 b;
 
@@ -9,7 +9,7 @@ public final class ek0 implements iy7 {
     }
 
     @Override
-    public final void W(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek0.W(java.lang.Object):void");
+    public final void A2(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek0.A2(java.lang.Object):void");
     }
 }

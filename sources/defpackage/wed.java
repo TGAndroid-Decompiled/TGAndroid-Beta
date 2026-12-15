@@ -1,22 +1,94 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class wed extends oed {
-    public final WeakReference c;
+import java.util.Iterator;
+import java.util.Set;
+public final class wed extends red implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final wed x;
+    public transient ved n;
+    public final transient Object[] r;
+    public final transient Object[] s;
 
-    public wed(yed yedVar) {
-        super((byte) 1);
-        this.c = new WeakReference(yedVar);
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new wed(objArr, objArr);
+    }
+
+    public wed(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
     }
 
     @Override
-    public final void U(rgd rgdVar) {
-        yed yedVar = (yed) this.c.get();
-        if (yedVar == null) {
-            return;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
         }
-        ued uedVar = new ued(this, yedVar, yedVar, rgdVar);
-        zed zedVar = yedVar.a.e;
-        zedVar.sendMessage(zedVar.obtainMessage(1, uedVar));
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final int i() {
+        return 0;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        ved vedVar = this.n;
+        if (vedVar == null) {
+            sed sedVar = ued.n;
+            vedVar = ved.s;
+            this.n = vedVar;
+        }
+        return vedVar.listIterator(0);
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

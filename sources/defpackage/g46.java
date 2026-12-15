@@ -1,32 +1,36 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class g46 extends m28 {
-    private Path p3;
-    public final vj8 q3;
-
-    public g46(vj8 vj8Var, Context context) {
-        super(context);
-        this.q3 = vj8Var;
-        this.p3 = new Path();
-    }
+public final class g46 implements Comparable {
+    public static final g46 b = new g46();
+    public final int a = 131594;
 
     @Override
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        vj8 vj8Var = this.q3;
-        barView = vj8Var.getBarView();
-        RectF rectF = am.P;
-        rectF.set(am.X1(vj8Var.n1, barView.getLeft() - getLeft(), 0), am.X1(vj8Var.n1, barView.getTop() - getTop(), 0), am.X1(vj8Var.n1, barView.getRight() - getLeft(), getWidth()), am.X1(vj8Var.n1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, am.M(32.0f), am.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    public final int compareTo(Object obj) {
+        g46 g46Var = (g46) obj;
+        g46Var.getClass();
+        return this.a - g46Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        g46 g46Var;
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof g46) {
+            g46Var = (g46) obj;
+        } else {
+            g46Var = null;
+        }
+        if (g46Var != null && this.a == g46Var.a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "2.2.10";
     }
 }

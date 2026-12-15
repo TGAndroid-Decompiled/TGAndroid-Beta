@@ -18,10 +18,10 @@ public final class mx1 implements Runnable {
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 e02 e02Var = chatActivityEnterView.O3;
                 if (e02Var != null) {
-                    e02Var.m(0.0f);
+                    e02Var.j(0.0f);
                 }
                 chatActivityEnterView.requestLayout();
                 return;
@@ -30,34 +30,34 @@ public final class mx1 implements Runnable {
                 chatActivityEnterView.o2();
                 return;
             case 2:
-                int i2 = ChatActivityEnterView.W7;
-                am.E2(chatActivityEnterView.O);
+                int i2 = ChatActivityEnterView.U7;
+                bm.E2(chatActivityEnterView.O);
                 return;
             case 3:
-                int i3 = ChatActivityEnterView.W7;
+                int i3 = ChatActivityEnterView.U7;
                 if (!chatActivityEnterView.Y2 && !chatActivityEnterView.N2 && chatActivityEnterView.Q3 != null) {
                     chatActivityEnterView.D0().t();
                     return;
                 }
                 return;
             case 4:
-                int i4 = ChatActivityEnterView.W7;
+                int i4 = ChatActivityEnterView.U7;
                 chatActivityEnterView.a4 = false;
                 chatActivityEnterView.o1();
                 return;
             case 5:
-                int i5 = ChatActivityEnterView.W7;
-                m41.b0(chatActivityEnterView.E3).T(jh6.M0(2131752686, null)).j();
+                int i5 = ChatActivityEnterView.U7;
+                m41.b0(chatActivityEnterView.E3).T(fi6.M0(2131752686, null)).j();
                 return;
             case 6:
-                int i6 = ChatActivityEnterView.W7;
-                if (chatActivityEnterView.j7 != 0 && !chatActivityEnterView.u1()) {
+                int i6 = ChatActivityEnterView.U7;
+                if (chatActivityEnterView.h7 != 0 && !chatActivityEnterView.u1()) {
                     chatActivityEnterView.Q(true);
                     return;
                 }
                 return;
             case 7:
-                int i7 = ChatActivityEnterView.W7;
+                int i7 = ChatActivityEnterView.U7;
                 az1 az1Var = chatActivityEnterView.F0;
                 if (az1Var != null) {
                     az1Var.setText("");
@@ -65,7 +65,7 @@ public final class mx1 implements Runnable {
                 }
                 return;
             case 8:
-                int i8 = ChatActivityEnterView.W7;
+                int i8 = ChatActivityEnterView.U7;
                 az1 az1Var2 = chatActivityEnterView.F0;
                 if (az1Var2 != null) {
                     az1Var2.setText("");
@@ -73,106 +73,106 @@ public final class mx1 implements Runnable {
                 chatActivityEnterView.Q(true);
                 return;
             case 9:
-                int i9 = ChatActivityEnterView.W7;
-                hw1 hw1Var = chatActivityEnterView.E3;
-                if (hw1Var == null || hw1Var.isLastFragment()) {
+                int i9 = ChatActivityEnterView.U7;
+                gw1 gw1Var = chatActivityEnterView.E3;
+                if (gw1Var == null || gw1Var.isLastFragment()) {
                     chatActivityEnterView.V();
                 }
-                chatActivityEnterView.h7 = null;
+                chatActivityEnterView.f7 = null;
                 return;
             case 10:
-                int i10 = ChatActivityEnterView.W7;
-                dc7 dc7Var = chatActivityEnterView.M0;
-                if (dc7Var != null) {
-                    dc7Var.f(false);
+                int i10 = ChatActivityEnterView.U7;
+                yc7 yc7Var = chatActivityEnterView.M0;
+                if (yc7Var != null) {
+                    yc7Var.f(false);
                     chatActivityEnterView.M0 = null;
                 }
-                am.g3(new uw1(chatActivityEnterView, (byte) 1), 120L);
+                bm.g3(new uw1(chatActivityEnterView, (byte) 1), 120L);
                 return;
             case 11:
-                int i11 = ChatActivityEnterView.W7;
-                ck.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new ny1(chatActivityEnterView), chatActivityEnterView.K4);
+                int i11 = ChatActivityEnterView.U7;
+                dk.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new ny1(chatActivityEnterView), chatActivityEnterView.K4);
                 return;
             case 12:
-                int i12 = ChatActivityEnterView.W7;
+                int i12 = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 chatActivityEnterView2.E1(true, 2147483646, 0, 0L, true);
-                dc7 dc7Var2 = chatActivityEnterView2.M0;
-                if (dc7Var2 != null) {
-                    dc7Var2.f(false);
+                yc7 yc7Var2 = chatActivityEnterView2.M0;
+                if (yc7Var2 != null) {
+                    yc7Var2.f(false);
                     chatActivityEnterView2.M0 = null;
                     return;
                 }
                 return;
             case 13:
-                int i13 = ChatActivityEnterView.W7;
-                dc7 dc7Var3 = chatActivityEnterView.M0;
-                if (dc7Var3 != null) {
-                    dc7Var3.f(false);
+                int i13 = ChatActivityEnterView.U7;
+                yc7 yc7Var3 = chatActivityEnterView.M0;
+                if (yc7Var3 != null) {
+                    yc7Var3.f(false);
                     chatActivityEnterView.M0 = null;
                 }
-                am.g3(new uw1(chatActivityEnterView, (byte) 6), 600L);
+                bm.g3(new uw1(chatActivityEnterView, (byte) 6), 600L);
                 return;
             case 14:
-                int i14 = ChatActivityEnterView.W7;
-                dc7 dc7Var4 = chatActivityEnterView.M0;
-                if (dc7Var4 != null) {
-                    dc7Var4.f(false);
+                int i14 = ChatActivityEnterView.U7;
+                yc7 yc7Var4 = chatActivityEnterView.M0;
+                if (yc7Var4 != null) {
+                    yc7Var4.f(false);
                     chatActivityEnterView.M0 = null;
                 }
-                pc.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
+                qc.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
                 chatActivityEnterView.o2();
-                am.g3(new uw1(chatActivityEnterView, (byte) 2), 320L);
+                bm.g3(new uw1(chatActivityEnterView, (byte) 2), 320L);
                 return;
             case 15:
-                int i15 = ChatActivityEnterView.W7;
-                hw1 hw1Var2 = chatActivityEnterView.E3;
+                int i15 = ChatActivityEnterView.U7;
+                gw1 gw1Var2 = chatActivityEnterView.E3;
                 TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
-                if (richMessage != null && chatActivityEnterView.F0 != null && hw1Var2 != null) {
-                    li7.s1(chatActivityEnterView.R);
+                if (richMessage != null && chatActivityEnterView.F0 != null && gw1Var2 != null) {
+                    ij7.s1(chatActivityEnterView.R);
                     boolean z = o21.a;
-                    ko9 ko9Var = new ko9(richMessage);
-                    ko9Var.e = true;
-                    ko9Var.setResourceProvider(chatActivityEnterView.K4);
-                    ko9Var.K = hw1Var2;
-                    ko9Var.s = hw1Var2.U;
-                    ko9Var.w = hw1Var2.a0;
-                    ko9Var.M = new mx1(chatActivityEnterView, (byte) 21);
-                    ko9Var.L = new mx1(chatActivityEnterView, (byte) 22);
-                    hw1Var2.presentFragment(ko9Var);
+                    pp9 pp9Var = new pp9(richMessage);
+                    pp9Var.e = true;
+                    pp9Var.setResourceProvider(chatActivityEnterView.K4);
+                    pp9Var.K = gw1Var2;
+                    pp9Var.s = gw1Var2.U;
+                    pp9Var.w = gw1Var2.a0;
+                    pp9Var.M = new mx1(chatActivityEnterView, (byte) 21);
+                    pp9Var.L = new mx1(chatActivityEnterView, (byte) 22);
+                    gw1Var2.presentFragment(pp9Var);
                     return;
                 }
                 return;
             case 16:
-                int i16 = ChatActivityEnterView.W7;
-                hw1 hw1Var3 = chatActivityEnterView.E3;
-                if (hw1Var3 != null) {
-                    hw1Var3.showDialog(new os8((e) hw1Var3, 43, true));
+                int i16 = ChatActivityEnterView.U7;
+                gw1 gw1Var3 = chatActivityEnterView.E3;
+                if (gw1Var3 != null) {
+                    gw1Var3.showDialog(new ot8((e) gw1Var3, 43, true));
                     return;
                 }
                 return;
             case 17:
-                int i17 = ChatActivityEnterView.W7;
+                int i17 = ChatActivityEnterView.U7;
                 if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3) {
                     chatActivityEnterView.Q(true);
                     return;
                 }
                 return;
             case 18:
-                int i18 = ChatActivityEnterView.W7;
+                int i18 = ChatActivityEnterView.U7;
                 chatActivityEnterView.l2(true, true);
                 chatActivityEnterView.W = null;
                 return;
             case 19:
-                int i19 = ChatActivityEnterView.W7;
+                int i19 = ChatActivityEnterView.U7;
                 chatActivityEnterView.r1();
                 return;
             case 20:
-                int i20 = ChatActivityEnterView.W7;
+                int i20 = ChatActivityEnterView.U7;
                 chatActivityEnterView.z0(false);
                 return;
             case 21:
-                int i21 = ChatActivityEnterView.W7;
+                int i21 = ChatActivityEnterView.U7;
                 az1 az1Var3 = chatActivityEnterView.F0;
                 if (az1Var3 != null) {
                     az1Var3.setText("");
@@ -180,7 +180,7 @@ public final class mx1 implements Runnable {
                 }
                 return;
             case 22:
-                int i22 = ChatActivityEnterView.W7;
+                int i22 = ChatActivityEnterView.U7;
                 az1 az1Var4 = chatActivityEnterView.F0;
                 if (az1Var4 != null) {
                     az1Var4.setText("");
@@ -188,19 +188,19 @@ public final class mx1 implements Runnable {
                 chatActivityEnterView.Q(true);
                 return;
             case 24:
-                int i23 = ChatActivityEnterView.W7;
+                int i23 = ChatActivityEnterView.U7;
                 chatActivityEnterView.removeView(chatActivityEnterView.M);
                 return;
             case 25:
-                int i24 = ChatActivityEnterView.W7;
-                chatActivityEnterView.H();
+                int i24 = ChatActivityEnterView.U7;
+                chatActivityEnterView.I();
                 return;
             case 26:
-                int i25 = ChatActivityEnterView.W7;
+                int i25 = ChatActivityEnterView.U7;
                 chatActivityEnterView.m();
                 return;
             default:
-                int i26 = ChatActivityEnterView.W7;
+                int i26 = ChatActivityEnterView.U7;
                 chatActivityEnterView.s0();
                 return;
         }

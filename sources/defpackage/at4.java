@@ -1,66 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.Components.FragmentContextView;
-public final class at4 extends j30 {
-    public final byte E;
-    public final Context F;
-    public final FragmentContextView G;
-
-    public at4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = fragmentContextView;
-        this.F = context2;
-    }
-
-    @Override
-    public final TextView a() {
-        byte b = this.E;
-        FragmentContextView fragmentContextView = this.G;
-        Context context = this.F;
-        switch (b) {
-            case 0:
-                TextView textView = new TextView(context);
-                textView.setMaxLines(1);
-                textView.setLines(1);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setTextSize(1, 15.0f);
-                textView.setGravity(19);
-                ewb ewbVar = fragmentContextView.q0;
-                int i = fragmentContextView.U;
-                if (i != 0 && i != 2) {
-                    if (i == 4) {
-                        textView.setGravity(51);
-                        hxb.X(textView, jwb.t7, ewbVar);
-                        textView.setTypeface(am.o());
-                        textView.setTextSize(1, 15.0f);
-                    } else if (i == 1 || i == 3) {
-                        textView.setGravity(19);
-                        hxb.X(textView, jwb.A7, ewbVar);
-                        textView.setTypeface(am.o());
-                        textView.setTextSize(1, 14.0f);
-                    }
-                } else {
-                    textView.setGravity(19);
-                    textView.setTypeface(Typeface.DEFAULT);
-                    textView.setTextSize(1, 15.0f);
-                }
-                return textView;
-            default:
-                TextView textView2 = new TextView(context);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(3);
-                textView2.setTextSize(1, 13.0f);
-                hxb.X(textView2, jwb.x7, fragmentContextView.q0);
-                return textView2;
-        }
-    }
+import android.view.View;
+public final class at4 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public View i;
 }

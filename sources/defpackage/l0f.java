@@ -1,13 +1,14 @@
 package defpackage;
-public final class l0f {
-    public final byte a;
-    public final Object b;
+public abstract class l0f {
+    public static final c0f a = new Object();
+    public static final c0f b;
 
-    public l0f(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i) {
+    static {
+        c0f c0fVar = null;
+        try {
+            c0fVar = (c0f) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = c0fVar;
     }
 }

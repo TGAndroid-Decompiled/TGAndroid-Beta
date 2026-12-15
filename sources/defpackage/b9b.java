@@ -1,60 +1,27 @@
 package defpackage;
+public final class b9b implements Runnable {
+    public final long a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class b9b extends uqc {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final cab e;
-
-    public b9b(cab cabVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = cabVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public b9b(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     @Override
-    public final View d(int i) {
-        cab cabVar = this.e;
-        if (cabVar.o0) {
-            return cabVar.j0;
+    public final void run() {
+        long j = this.a;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i != 0) {
+            tu0.g(i2).p(i3, j);
+        } else {
+            a7b.v(i2, this.d).W(i3);
         }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return cabVar.j0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return cabVar.k0;
-        }
-        return this.d;
-    }
-
-    @Override
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
     }
 }

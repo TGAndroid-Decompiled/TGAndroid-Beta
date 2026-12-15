@@ -1,50 +1,34 @@
 package defpackage;
-public final class d1f implements r7f {
-    public static final d1f b = new d1f((byte) 0);
-    public final byte a;
+public final class d1f extends jhe {
+    private static final d1f zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
-    public d1f(byte b2) {
-        this.a = b2;
+    static {
+        ?? jheVar = new jhe();
+        zzb = jheVar;
+        jhe.k(d1f.class, jheVar);
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return a1f.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final faf zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!a1f.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
                     }
-                    throw new IllegalArgumentException(str2);
+                    return new lfe(zzb);
                 }
-                try {
-                    return (faf) a1f.f(cls.asSubclass(a1f.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+                return new jhe();
+            }
+            return new bqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
+        return (byte) 1;
     }
 }

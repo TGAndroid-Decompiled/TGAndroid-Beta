@@ -1,55 +1,7 @@
 package defpackage;
-
-import android.text.InputFilter;
-import android.widget.TextView;
-public final class k14 extends cte {
-    public final j14 a;
-
-    public k14(TextView textView) {
-        this.a = new j14(textView);
-    }
-
-    @Override
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        boolean z;
-        if (rz3.j != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z) {
-            return inputFilterArr;
-        }
-        return this.a.a(inputFilterArr);
-    }
-
-    @Override
-    public final void b(boolean z) {
-        boolean z2;
-        if (rz3.j != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z2) {
-            return;
-        }
-        this.a.b(z);
-    }
-
-    @Override
-    public final void c(boolean z) {
-        boolean z2;
-        if (rz3.j != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        j14 j14Var = this.a;
-        if (!z2) {
-            j14Var.c = z;
-        } else {
-            j14Var.c(z);
-        }
-    }
+public final class k14 {
+    public String a;
+    public float b;
+    public float c;
+    public boolean d;
 }

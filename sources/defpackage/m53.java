@@ -1,41 +1,39 @@
 package defpackage;
+public final class m53 implements Runnable {
+    public final byte a;
+    public final p53 b;
+    public final Throwable c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class m53 extends c4 {
-    public static final Parcelable.Creator<m53> CREATOR = new bnd((byte) 0);
-    public final String a;
-    public final String b;
-
-    public m53(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof m53)) {
-            return false;
-        }
-        m53 m53Var = (m53) obj;
-        if (d4f.a(this.a, m53Var.a) && d4f.a(this.b, m53Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public m53(p53 p53Var, Throwable th, byte b) {
+        this.a = b;
+        this.b = p53Var;
+        this.c = th;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.l(parcel, 2, this.b);
-        i7f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        Throwable th = this.c;
+        p53 p53Var = this.b;
+        switch (b) {
+            case 0:
+                a53 a53Var = p53Var.f;
+                if (a53Var != null) {
+                    a53Var.M(new l43(new i1((byte) 26), th.getMessage()));
+                    return;
+                } else {
+                    by5.e("callback");
+                    throw null;
+                }
+            default:
+                a53 a53Var2 = p53Var.f;
+                if (a53Var2 != null) {
+                    a53Var2.M(new n33(th.getMessage(), (byte) 2));
+                    return;
+                } else {
+                    by5.e("callback");
+                    throw null;
+                }
+        }
     }
 }

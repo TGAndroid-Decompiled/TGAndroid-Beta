@@ -25,7 +25,7 @@ public final class d30 extends FrameLayout {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        setTag(2131296353, new cz(this, (byte) 1));
+        setTag(2131296353, new dz(this, (byte) 1));
     }
 
     @Override
@@ -51,17 +51,17 @@ public final class d30 extends FrameLayout {
                 e30Var.setVisibility(8);
             }
         } else if (x20Var.getVisibility() == 0) {
-            int M = am.M(13.0f);
+            int M = bm.M(13.0f);
             int translationY = (int) (x20Var.getTranslationY() + ((p30Var.p2 - p30Var.r0) - M));
             if (z) {
-                translationY = (translationY - a.getCurrentActionBarHeight()) + am.M(10.0f);
+                translationY = (translationY - a.getCurrentActionBarHeight()) + bm.M(10.0f);
             }
-            int M2 = am.M(20.0f) + translationY;
-            int M3 = am.M(15.0f) + getMeasuredHeight();
+            int M2 = bm.M(20.0f) + translationY;
+            int M3 = bm.M(15.0f) + getMeasuredHeight();
             int i = p30Var.r0;
             int i2 = M3 + i;
             if (!z && i + translationY < a.getCurrentActionBarHeight()) {
-                float M4 = am.M(4.0f) + M;
+                float M4 = bm.M(4.0f) + M;
                 f = Math.min(1.0f, ((a.getCurrentActionBarHeight() - translationY) - p30Var.r0) / M4);
                 int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * f);
                 translationY -= currentActionBarHeight;
@@ -72,7 +72,7 @@ public final class d30 extends FrameLayout {
                 f = 0.0f;
                 f2 = 1.0f;
             }
-            int i3 = (int) ((1.0f - f) * am.m);
+            int i3 = (int) ((1.0f - f) * bm.m);
             int i4 = translationY + i3;
             int i5 = M2 + i3;
             p30Var.q0.setBounds(0, i4, getMeasuredWidth(), i2);
@@ -80,27 +80,27 @@ public final class d30 extends FrameLayout {
             RectF rectF = this.a;
             if (!z && f2 != 1.0f) {
                 f3 = 20.0f;
-                jwb.s0.setColor(jwb.w0(jwb.h5, p30Var.H0));
+                vxb.q0.setColor(vxb.u0(vxb.b5, p30Var.H0));
                 f4 = 4.0f;
-                rectF.set(p30Var.s0, p30Var.r0 + i4, getMeasuredWidth() - p30Var.s0, am.M(24.0f) + p30Var.r0 + i4);
-                canvas.drawRoundRect(rectF, am.M(12.0f) * f2, am.M(12.0f) * f2, jwb.s0);
+                rectF.set(p30Var.s0, p30Var.r0 + i4, getMeasuredWidth() - p30Var.s0, bm.M(24.0f) + p30Var.r0 + i4);
+                canvas.drawRoundRect(rectF, bm.M(12.0f) * f2, bm.M(12.0f) * f2, vxb.q0);
             } else {
                 f3 = 20.0f;
                 f4 = 4.0f;
             }
             if (!z && f2 != 0.0f) {
-                int M5 = am.M(36.0f);
-                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, am.M(f4) + i5);
-                int w0 = jwb.w0(jwb.xj, p30Var.H0);
-                int alpha = Color.alpha(w0);
-                jwb.s0.setColor(w0);
-                jwb.s0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, am.M(2.0f), am.M(2.0f), jwb.s0);
+                int M5 = bm.M(36.0f);
+                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, bm.M(f4) + i5);
+                int u0 = vxb.u0(vxb.rj, p30Var.H0);
+                int alpha = Color.alpha(u0);
+                vxb.q0.setColor(u0);
+                vxb.q0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), vxb.q0);
             }
             if (z) {
                 e30Var.setVisibility(0);
-                int i6 = (i4 - am.m) - p30Var.r0;
-                float max = Math.max(0.0f, ah4.A(1.0f, p30Var.G2, am.M(6.0f), am.M(f3) + i6) - e30Var.getTop());
+                int i6 = (i4 - bm.m) - p30Var.r0;
+                float max = Math.max(0.0f, go4.z(1.0f, p30Var.G2, bm.M(6.0f), bm.M(f3) + i6) - e30Var.getTop());
                 e30Var.setTranslationY(max);
                 p30Var.j1.setTranslationY(max);
             }
@@ -149,8 +149,8 @@ public final class d30 extends FrameLayout {
         s20Var.setVisibility(i3);
         p30Var.k1.setVisibility(s20Var.getVisibility());
         int paddingTop = size - getPaddingTop();
-        ((FrameLayout.LayoutParams) x20Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + am.m;
-        ((FrameLayout.LayoutParams) p30Var.j1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + am.m;
+        ((FrameLayout.LayoutParams) x20Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + bm.m;
+        ((FrameLayout.LayoutParams) p30Var.j1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + bm.m;
         ((FrameLayout.LayoutParams) s20Var2.getLayoutParams()).topMargin = -getPaddingTop();
         int i6 = 52;
         if (!p30Var.D0() && !p30Var.o2) {
@@ -158,31 +158,31 @@ public final class d30 extends FrameLayout {
         } else {
             i4 = 0;
         }
-        int M2 = am.M(179 + i4);
+        int M2 = bm.M(179 + i4);
         if (p30Var.m2.size() > 1) {
-            M2 += (am.M(56.0f) * p30Var.m2.size()) + p30Var.r0;
+            M2 += (bm.M(56.0f) * p30Var.m2.size()) + p30Var.r0;
         }
         if (!p30Var.m1 && !p30Var.d) {
             if (M2 >= paddingTop) {
                 M2 = (int) ((paddingTop / 5) * 3.5f);
             }
-            M = am.M(8.0f) + (paddingTop - M2);
+            M = bm.M(8.0f) + (paddingTop - M2);
             if (!p30Var.D0() && !p30Var.o2) {
                 i5 = 52;
             } else {
                 i5 = 0;
             }
-            if (M > paddingTop - am.M(i5 + 329)) {
+            if (M > paddingTop - bm.M(i5 + 329)) {
                 if (p30Var.D0() || p30Var.o2) {
                     i6 = 0;
                 }
-                M = paddingTop - am.M(i6 + 329);
+                M = paddingTop - bm.M(i6 + 329);
             }
             if (M < 0) {
                 M = 0;
             }
         } else {
-            M = am.M(8.0f);
+            M = bm.M(8.0f);
         }
         if (p30Var.k2) {
             M = 0;

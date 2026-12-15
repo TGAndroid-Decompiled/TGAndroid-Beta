@@ -1,34 +1,47 @@
 package defpackage;
-public final class au2 extends zt2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
 
-    public final bu2 u(nu2 nu2Var) {
-        boolean z;
-        double d = this.d;
-        if (d >= this.e && d <= this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r(z, Double.valueOf(d));
-        bu2 bu2Var = new bu2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(nu2Var, bu2Var);
-        return bu2Var;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class au2 extends n28 implements Serializable {
+    public final Comparator[] a;
+
+    public au2(p61 p61Var, p61 p61Var2) {
+        this.a = new Comparator[]{p61Var, p61Var2};
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-            return;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
-        throw new IllegalArgumentException("precision " + d);
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof au2) {
+            return Arrays.equals(this.a, ((au2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return o40.l(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

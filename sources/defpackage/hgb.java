@@ -1,50 +1,49 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class hgb implements igb, h4d {
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+public final class hgb implements Runnable {
     public final byte a;
-    public final File b;
+    public final jgb b;
+    public final long c;
+    public final int d;
 
-    public hgb(File file, byte b) {
+    public hgb(jgb jgbVar, long j, int i, byte b) {
         this.a = b;
-        this.b = file;
+        this.b = jgbVar;
+        this.c = j;
+        this.d = i;
     }
 
     @Override
-    public final InputStream a() {
+    public final void run() {
         byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
-        }
-    }
-
-    @Override
-    public final Bitmap k(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
+        int i = this.d;
+        long j = this.c;
+        jgb jgbVar = this.b;
         switch (b) {
             case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
+                wl7 wl7Var = jgbVar.b;
+                SQLiteDatabase sQLiteDatabase = wl7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    wl7Var.p(th, true);
+                    return;
+                }
             default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
+                wl7 wl7Var2 = jgbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = wl7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    return;
+                } catch (Throwable th2) {
+                    wl7Var2.p(th2, true);
+                    return;
+                }
         }
     }
 }

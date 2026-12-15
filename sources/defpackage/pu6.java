@@ -1,107 +1,36 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pu6 implements RequestDelegate {
+import java.util.ArrayList;
+public final class pu6 implements Runnable {
     public final byte a;
-    public final rx6 b;
-    public final SharedPreferences c;
+    public final qu6 b;
 
-    public pu6(rx6 rx6Var, SharedPreferences sharedPreferences, byte b) {
+    public pu6(qu6 qu6Var, byte b) {
         this.a = b;
-        this.b = rx6Var;
-        this.c = sharedPreferences;
+        this.b = qu6Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final rx6 rx6Var = this.b;
+        qu6 qu6Var = this.b;
         switch (b) {
             case 0:
-                am.f3(new tb5(this.b, tL_error, tLObject, this.c, (byte) 25));
-                return;
-            case 1:
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        rx6 rx6Var2 = rx6Var;
-                        switch (b2) {
-                            case 0:
-                                rx6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    rx6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    rx6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                qu6Var.d();
+                bm.f3(new pu6(qu6Var, (byte) 1));
                 return;
             default:
-                rx6Var.getClass();
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        rx6 rx6Var2 = rx6Var;
-                        switch (b2) {
-                            case 0:
-                                rx6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    rx6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    rx6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
+                qu6Var.X = false;
+                qu6Var.Y = false;
+                qu6Var.Z = null;
+                ArrayList arrayList = qu6Var.a0;
+                qu6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
                     }
-                });
+                    return;
+                }
                 return;
         }
     }

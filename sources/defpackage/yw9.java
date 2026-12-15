@@ -1,4 +1,3 @@
 package defpackage;
-public interface yw9 {
-    void a(int i);
+public final class yw9 extends xw9 {
 }

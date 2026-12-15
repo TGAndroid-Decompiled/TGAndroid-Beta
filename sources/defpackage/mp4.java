@@ -1,21 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
-public final class mp4 extends ImageButton {
-    public final rp4 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class mp4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final rp4 b;
 
-    public mp4(rp4 rp4Var, Context context) {
-        super(context);
-        this.a = rp4Var;
+    public mp4(rp4 rp4Var, byte b) {
+        this.a = b;
+        this.b = rp4Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rp4 rp4Var = this.b;
+        switch (b) {
+            case 0:
+                rp4Var.a.c(false, true);
+                return;
+            default:
+                rp4Var.y = null;
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

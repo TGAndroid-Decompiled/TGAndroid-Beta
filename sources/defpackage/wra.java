@@ -1,91 +1,115 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
-public final class wra {
-    public final uia a;
-    public final rha b;
-    public final qha c;
-    public final b0c d;
-    public final v93 e;
-    public final dw8 f;
-    public final qz2 g;
-    public gha h;
-    public boolean i;
-    public boolean j;
-    public String k;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
+public final class wra extends zf9 {
+    public final Context c;
+    public final int d;
+    public final rxb e;
+    public final ura f;
+    public final ArrayList h = new ArrayList(10);
+    public final ArrayList n = new ArrayList();
+    public qpa r;
+    public final nsa s;
 
-    public wra(uia uiaVar, rha rhaVar, qha qhaVar, b0c b0cVar, v93 v93Var, dw8 dw8Var, qz2 qz2Var) {
-        uiaVar.getClass();
-        rhaVar.getClass();
-        qhaVar.getClass();
-        b0cVar.getClass();
-        v93Var.getClass();
-        dw8Var.getClass();
-        qz2Var.getClass();
-        this.a = uiaVar;
-        this.b = rhaVar;
-        this.c = qhaVar;
-        this.d = b0cVar;
-        this.e = v93Var;
-        this.f = dw8Var;
-        this.g = qz2Var;
-        this.k = "";
-        q3e.b(nne.a(qz2Var), new sra(this, null, (byte) 0));
+    public wra(nsa nsaVar, Context context, int i, rxb rxbVar) {
+        this.s = nsaVar;
+        this.c = context;
+        this.d = i;
+        this.e = rxbVar;
+        this.f = new ura(this, i, rxbVar);
+        E();
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        q3e.b(nne.a(this.g), new sra(this, null, (byte) 1));
+    @Override
+    public final boolean D(bh9 bh9Var) {
+        return false;
     }
 
-    public final void b() {
-        this.i = true;
-        gha ghaVar = this.h;
-        if (ghaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (ghaVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(ghaVar) && !c(ghaVar)) {
-                return;
+    public final void E() {
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        ArrayList c = this.s.w1[8].c();
+        int i = 0;
+        for (int i2 = 0; i2 < c.size(); i2++) {
+            xa7 xa7Var = (xa7) c.get(i2);
+            if (xa7Var.X != i) {
+                int i3 = xa7Var.k.date;
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                long j = i3;
+                tL_message.message = fi6.u(j, false);
+                tL_message.id = 0;
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(j * 1000);
+                calendar.set(11, 0);
+                calendar.set(12, 0);
+                calendar.set(13, 0);
+                calendar.set(14, 0);
+                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
+                xa7 xa7Var2 = new xa7(this.d, tL_message, false, false);
+                xa7Var2.D = 10;
+                xa7Var2.U = bc2.b;
+                xa7Var2.l0 = true;
+                arrayList.add(xa7Var2);
+                i = xa7Var.X;
             }
-            q3e.b(nne.a(this.g), new om4(this, ghaVar, null, (byte) 1));
-        } else {
-            fx5.e("localSessionData");
-            throw null;
+            arrayList.add(xa7Var);
         }
     }
 
-    public final boolean c(gha ghaVar) {
-        Map map = ghaVar.c;
-        boolean z = true;
-        dw8 dw8Var = this.f;
-        if (map != null) {
-            dw8Var.getClass();
-            bw8 bw8Var = (bw8) map.get(dw8Var.a());
-            if (bw8Var != null && bw8Var.a == dw8Var.c && fx5.a(bw8Var.b, (String) dw8Var.d.getValue())) {
-                z = false;
+    @Override
+    public final int b() {
+        return this.n.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                return bc2.c((xa7) arrayList.get(i)).ordinal();
             }
-            if (z) {
-                Log.d("FirebaseSessions", "Process " + dw8Var.a() + " is stale");
-            }
-            return z;
         }
-        Log.d("FirebaseSessions", "No process data for " + dw8Var.a());
-        return true;
+        bc2 bc2Var = bc2.a;
+        return 0;
     }
 
-    public final boolean d(defpackage.gha r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wra.d(gha):boolean");
+    @Override
+    public final void f() {
+        E();
+        super.f();
     }
 
-    public final java.lang.Object e(java.lang.String r6, defpackage.tra r7, defpackage.dz2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wra.e(java.lang.String, tra, dz2):java.lang.Object");
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                xa7 xa7Var = (xa7) arrayList.get(i);
+                bc2 bc2Var = bc2.M[bh9Var.f];
+                bc2 bc2Var2 = bc2.a;
+                View view = bh9Var.a;
+                if (bc2Var == bc2Var2) {
+                    ((yd2) view).A3(xa7Var, null, false, false, false, false);
+                } else {
+                    ((lm1) view).setMessageObject(xa7Var);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        bc2 bc2Var = bc2.M[i];
+        if (bc2Var == bc2.a) {
+            vra vraVar = new vra(this.c, this.d, false, null, this.e);
+            vraVar.setDelegate(this.f);
+            return new bh9(vraVar);
+        }
+        return new bh9(lm1.D(this.c, bc2Var, false, this.e));
     }
 }

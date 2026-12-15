@@ -31,9 +31,9 @@ public final class hh0 implements Runnable {
                 eVar.closeOpenMenuOverlay(true);
                 return;
             case 1:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 if (eVar != 0) {
-                    new os8(eVar, 11, false).show();
+                    new ot8(eVar, 11, false).show();
                     return;
                 } else if (eVar.getContext() instanceof LaunchActivity) {
                     ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
@@ -45,7 +45,7 @@ public final class hh0 implements Runnable {
                 eVar.presentFragment(new StickersActivity(0, null));
                 return;
             case 3:
-                eVar.presentFragment(new hzc());
+                eVar.presentFragment(new z0d());
                 return;
             case 4:
                 ?? obj = new Object();
@@ -54,7 +54,7 @@ public final class hh0 implements Runnable {
                 return;
             case 5:
                 ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.U0 = true;
+                themeActivity.Y0 = true;
                 eVar.presentFragment(themeActivity);
                 return;
             case 6:
@@ -62,7 +62,7 @@ public final class hh0 implements Runnable {
                     PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
                     premiumPreviewFragment.q0 = true;
                     premiumPreviewFragment.getMediaDataController().U0(false);
-                    premiumPreviewFragment.a.C0(0);
+                    premiumPreviewFragment.a.D0(0);
                 } else {
                     PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
                     premiumPreviewFragment2.q0 = true;
@@ -124,7 +124,7 @@ public final class hh0 implements Runnable {
             case 20:
             case 25:
             default:
-                gp9.o(0, eVar);
+                ms9.n(0, eVar);
                 return;
             case 21:
                 eVar.presentFragment(new WallpapersListActivity(0));
@@ -140,7 +140,7 @@ public final class hh0 implements Runnable {
                 return;
             case 26:
             case 27:
-                gp9.o(3, eVar);
+                ms9.n(3, eVar);
                 return;
             case 28:
                 eVar.presentFragment(new NotificationsSettingsActivity());

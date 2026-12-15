@@ -1,19 +1,41 @@
 package defpackage;
-public final class d13 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public d13(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+import android.view.View;
+import android.view.WindowInsets;
+public final class d13 implements nu4, sz7 {
+    public final i13 a;
+
+    public d13(i13 i13Var) {
+        this.a = i13Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d13.run():void");
+    public final void a(int i) {
+        int min = Math.min(i, bm.M(144.0f));
+        if (i > 0) {
+            min -= bm.M(8.0f);
+        }
+        i13 i13Var = this.a;
+        if (i13Var.c2 != min) {
+            i13Var.c2 = min;
+            i13Var.O1.a(min);
+            i13Var.Y1.postOnAnimation(new pe2(i13Var, (byte) 20));
+        }
+    }
+
+    @Override
+    public final edd r1(View view, edd eddVar) {
+        boolean z;
+        WindowInsets g = eddVar.g();
+        i13 i13Var = this.a;
+        i13Var.m0(g);
+        on0 on0Var = i13Var.P1;
+        if (eddVar.a.f(8).d > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        on0Var.a(z, true);
+        return edd.b;
     }
 }

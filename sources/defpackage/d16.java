@@ -1,30 +1,26 @@
 package defpackage;
-public final class d16 extends tl9 implements rv4 {
-    public yt7 b;
-    public wi2 c;
-    public byte d;
-    public Object e;
-    public final h16 f;
+public abstract class d16 {
+    public static final Integer a;
 
-    public d16(dz2 dz2Var, h16 h16Var) {
-        super(2, dz2Var);
-        this.f = h16Var;
-    }
-
-    @Override
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        d16 d16Var = new d16(dz2Var, this.f);
-        d16Var.e = obj;
-        return d16Var;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((d16) create((yfa) obj, (dz2) obj2)).invokeSuspend(mhc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d16.invokeSuspend(java.lang.Object):java.lang.Object");
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

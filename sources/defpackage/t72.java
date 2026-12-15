@@ -15,10 +15,10 @@ public final class t72 {
     public float q;
     public float r;
     public float s;
-    public ysb u;
+    public mub u;
     public long v;
-    public final b97 x;
-    public final a97 y;
+    public final w97 x;
+    public final v97 y;
     public final u72 z;
     public float a = 0.0f;
     public int b = 0;
@@ -28,32 +28,32 @@ public final class t72 {
     public float f = 0.0f;
     public float g = 0.0f;
     public final ArrayList h = new ArrayList();
-    public final r63 j = r63.j;
-    public final int l = am.M(4.0f);
-    public final int m = am.M(2.0f) / 2;
+    public final f73 j = f73.j;
+    public final int l = bm.M(4.0f);
+    public final int m = bm.M(2.0f) / 2;
     public final RectF t = new RectF();
     public final Paint w = new Paint(1);
 
     public t72(u72 u72Var) {
         Drawable drawable;
         this.z = u72Var;
-        ewb ewbVar = u72Var.Q.J;
-        if (ewbVar != null) {
-            drawable = ewbVar.getDrawable("drawableMsgOutMedia");
+        rxb rxbVar = u72Var.Q.J;
+        if (rxbVar != null) {
+            drawable = rxbVar.getDrawable("drawableMsgOutMedia");
         } else {
             drawable = null;
         }
-        this.x = (b97) (drawable == null ? jwb.Q0("drawableMsgOutMedia") : drawable);
-        this.y = new a97();
+        this.x = (w97) (drawable == null ? vxb.P0("drawableMsgOutMedia") : drawable);
+        this.y = new v97();
     }
 
     public final float a() {
         v72 v72Var = this.z.Q;
-        float d0 = v72.d0(v72Var);
+        float e0 = v72.e0(v72Var);
         float f = this.g;
         float f2 = this.e;
         float min = Math.min(1.0f, ((float) (SystemClock.elapsedRealtime() - this.c)) / 200.0f);
-        return v72Var.getPreviewScale() * am.U1(f, f2, this.j.getInterpolation(min)) * d0;
+        return v72Var.getPreviewScale() * bm.U1(f, f2, this.j.getInterpolation(min)) * e0;
     }
 
     public final void b(p72 p72Var, boolean z) {
@@ -70,8 +70,8 @@ public final class t72 {
         long j3 = 200;
         if (j2 < 200) {
             float f = ((float) j2) / 200.0f;
-            this.g = am.U1(this.g, this.e, f);
-            this.f = am.U1(this.f, this.d, f);
+            this.g = bm.U1(this.g, this.e, f);
+            this.f = bm.U1(this.f, this.d, f);
         } else {
             this.g = this.e;
             this.f = this.d;
@@ -94,11 +94,11 @@ public final class t72 {
             if (i >= size) {
                 break;
             }
-            vt6 vt6Var = (vt6) arrayList2.get(i);
-            u97 u97Var = (u97) hashMap.get(vt6Var);
+            qu6 qu6Var = (qu6) arrayList2.get(i);
+            pa7 pa7Var = (pa7) hashMap.get(qu6Var);
             long j4 = j3;
             int i2 = i;
-            this.i = Math.max(this.i, vt6Var.N);
+            this.i = Math.max(this.i, qu6Var.N);
             int size2 = arrayList.size();
             int i3 = 0;
             while (true) {
@@ -106,7 +106,7 @@ public final class t72 {
                     break;
                 }
                 s72 s72Var2 = (s72) arrayList.get(i3);
-                if (s72Var2.b == vt6Var) {
+                if (s72Var2.b == qu6Var) {
                     s72Var = s72Var2;
                     break;
                 }
@@ -114,11 +114,11 @@ public final class t72 {
             }
             if (s72Var == null) {
                 s72 s72Var3 = new s72(this);
-                s72Var3.f(vt6Var);
-                s72Var3.d(p72Var, u97Var, z);
+                s72Var3.f(qu6Var);
+                s72Var3.d(p72Var, pa7Var, z);
                 arrayList.add(s72Var3);
             } else {
-                s72Var.d(p72Var, u97Var, z);
+                s72Var.d(p72Var, pa7Var, z);
             }
             i = i2 + 1;
             j3 = j4;
@@ -130,9 +130,9 @@ public final class t72 {
             s72 s72Var4 = (s72) arrayList.get(i4);
             if (!hashMap.containsKey(s72Var4.b)) {
                 if (s72Var4.k <= 0.0f && s72Var4.h + j5 <= elapsedRealtime) {
-                    pxa pxaVar = s72Var4.s;
-                    if (pxaVar != null) {
-                        pxaVar.b(s72Var4.O.z);
+                    yya yyaVar = s72Var4.s;
+                    if (yyaVar != null) {
+                        yyaVar.b(s72Var4.O.z);
                         s72Var4.s = null;
                     }
                     arrayList.remove(i4);

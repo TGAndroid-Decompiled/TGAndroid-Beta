@@ -1,91 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class nf6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final fn d;
-    public boolean e;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+public final class nf6 implements pf9, kmc {
+    public final pd8 a;
 
-    public nf6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new fn(this, 0L, 320L, r63.h);
-        n7f.a(this);
-        this.a = context.getResources().getDrawable(2131231755).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
+    public nf6(pd8 pd8Var) {
+        this.a = pd8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
+    @Override
+    public final Object f(Integer num, Object obj) {
+        Long l = (Long) num;
+        return this.a.f((Long) obj);
+    }
+
+    @Override
+    public final void g(float f, float f2, int i, View view) {
+        long j;
+        int i2;
+        int i3;
+        int i4;
+        pd8 pd8Var = this.a;
+        cv cvVar = pd8Var.c;
+        ArrayList arrayList = pd8Var.r;
+        eg6 eg6Var = ((cg6) view).f;
+        int i5 = pd8Var.O;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            j = 0;
+            if (i7 >= eg6Var.f.size()) {
+                break;
+            }
+            dg6 dg6Var = (dg6) eg6Var.f.get(i7);
+            long j2 = dg6Var.g;
+            if (j2 > 0 && currentTime - dg6Var.d <= lm5.b(i5, (int) j2, 0)) {
+                hashSet.add(Integer.valueOf(dg6Var.a));
+            }
+            i7++;
+        }
+        ng6 ng6Var = pd8Var.Q;
+        if (ng6Var != null) {
+            j = ng6Var.m();
+        }
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 < arrayList.size()) {
+                dg6 dg6Var2 = (dg6) arrayList.get(i8);
+                if (dg6Var2.b || !dg6Var2.e || dg6Var2.g >= j) {
+                    if (!hashSet.contains(Integer.valueOf(dg6Var2.a)) || (pd8Var.x == eg6Var.b && (i4 = pd8Var.y) != 0 && dg6Var2.a >= i4)) {
+                        i9++;
+                    }
+                }
+                i8++;
+            } else {
+                i3 = -1;
+                break;
+            }
+        }
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                dg6 dg6Var3 = (dg6) arrayList.get(i6);
+                if (dg6Var3.b || !dg6Var3.e || dg6Var3.g >= j) {
+                    if (hashSet.contains(Integer.valueOf(dg6Var3.a))) {
+                        i2 = dg6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
             return;
         }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
+        pd8Var.x = eg6Var.b;
+        pd8Var.y = i2;
+        pd8Var.E = true;
+        kg9 itemAnimator = cvVar.getItemAnimator();
+        cvVar.setItemAnimator(null);
+        pd8Var.d.h1(i9, cvVar.getHeight() / 2, true);
+        pd8Var.e.g(i9);
+        cvVar.setItemAnimator(itemAnimator);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            Paint paint = this.c;
-            paint.setStrokeWidth(am.M(4.0f));
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - am.M(4.0f), height2 - am.M(4.0f), am.U1(width3 - am.M(4.0f), am.M(4.0f) + width2, d), am.U1(height2 - am.M(4.0f), am.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + am.M(4.0f), height + am.M(4.0f), am.U1(am.M(4.0f) + width2, width3 - am.M(4.0f), d), am.U1(am.M(4.0f) + height, height2 - am.M(4.0f), d), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (i > 0) {
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(am.M(2.0f));
-            if (this.e) {
-                canvas2.drawLine(width3, height2, am.U1(width3, width2, d), am.U1(height2, height, d), paint2);
-                return;
-            }
-            canvas.drawLine(width2, height, am.U1(width2, width3, d), am.U1(height, height2, d), paint2);
-        }
+    public final boolean z(View view) {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(45.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(45.0f), 1073741824));
+    public final void l(View view, float f, float f2) {
     }
 }

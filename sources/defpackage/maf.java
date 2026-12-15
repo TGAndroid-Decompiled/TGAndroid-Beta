@@ -1,26 +1,17 @@
 package defpackage;
+public final class maf implements cz7 {
+    public static final maf a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class maf implements dbf {
-    public final ArrayList a;
-
-    public maf(Context context, u9f u9fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        u9fVar.getClass();
-        arrayList.add(new hcf(context, u9fVar));
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
     }
 
     @Override
-    public final void a(ny nyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((dbf) obj).a(nyVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

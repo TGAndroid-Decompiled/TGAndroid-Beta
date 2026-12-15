@@ -1,44 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class sid extends xuf {
-    public final transient vkd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class sid extends c4 {
+    public static final Parcelable.Creator<sid> CREATOR = new igd((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    public sid(vkd vkdVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = vkdVar;
-        this.n = objArr;
-        this.r = true;
+    public sid(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9f.k(parcel, 2, this.b, i);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9f.k(parcel, 4, this.d, i);
+        c9f.s(parcel, r);
     }
 }

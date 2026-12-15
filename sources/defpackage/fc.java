@@ -1,23 +1,510 @@
 package defpackage;
 
-import android.graphics.RuntimeShader;
-public abstract class fc {
-    public static RuntimeShader a() {
-        return new RuntimeShader("uniform float2 uSize;\nuniform float2 uOrigin;\nuniform float uRadius;\nuniform float uTime;\nuniform float uIntensity;\nuniform float uSweep;\nuniform float uDark;\nuniform float uHalo;\nuniform float uDp;\nuniform float uLevel;\nuniform float uPulse;  // speech pulse: −1 = none, else 0..1 progress of a bright wave along the outline\nuniform float uPulseAng;\nuniform float3 uL0;  // light palette anchors (sea glass by default, derived from the chat theme)\nuniform float3 uL1;\nuniform float3 uL2;\nuniform float3 uLHi;\nuniform float uHaloW;  // Day constructor: halo width ×, halo strength ×, white lift, rim width ×, rim brightness ×\nuniform float uHaloS;\nuniform float uLift;\nuniform float uRimW;\nuniform float uRimB;\nuniform float3 uRim;\nuniform float uThin;  // [DICT-NIGHT-THIN] 1 = a one-line field, 0 = two lines and taller (eased with the height)\nuniform float uNStroke;  // [VOICE-FIELD-GLOW-TUNE] Night only: rim stroke ×, glow (halo + inner band) ×, saturation ×\nuniform float uNGlow;\nuniform float uNSat;\nuniform float uHue;  // [DICT-NIGHT-HUE] Night: the theme's hue offset from the stock blue, in turns (0 = stock)\nfloat3 hueShift(float3 c, float h) {  // [DICT-NIGHT-HUE] rotate the hue, keep saturation / value (HSV)\n    float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), d = mx - mn;\n    if (d < 0.0001) return c;\n    float hh = mx == c.r ? (c.g - c.b) / d : (mx == c.g ? 2.0 + (c.b - c.r) / d : 4.0 + (c.r - c.g) / d);\n    hh = fract(hh / 6.0 + h);\n    float3 k = clamp(abs(fract(hh + float3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);\n    return mx * mix(float3(1.0), k, d / mx);\n}\nfloat sdRound(float2 p, float2 b, float r) {\n    float2 q = abs(p) - b + r;\n    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\n// [DICT-NIGHT-SEAM] the rim hot spots / hue at an angle (the same formulas as below, reusable for blending)\nfloat hotAt(float a, float t) {\n    float h = 0.5 + 0.5 * sin(a * 2.0 + t * 1.15) * sin(a * 3.0 - t * 0.73 + 1.7);\n    h = smoothstep(0.15, 1.0, h);\n    return clamp(h * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n}\nhalf4 main(float2 fc) {\n    float2 hs = uSize * 0.5;\n    float2 c = uOrigin + hs;\n    float2 p = fc - c;\n    float d = sdRound(p, hs, uRadius);\n    float t = uTime;  // (wave speed is applied to uTime on the CPU)\n    float2 uv = (fc - uOrigin) / max(uSize.y, 1.0);\n    float ang = atan(p.y / max(hs.y, 1.0), p.x / max(hs.x, 1.0));\n    // hot spots travelling around the rim\n    float hot = 0.5 + 0.5 * sin(ang * 2.0 + t * 1.15) * sin(ang * 3.0 - t * 0.73 + 1.7);\n    hot = smoothstep(0.15, 1.0, hot);\n    hot = clamp(hot * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n    // palette\n    float3 cA = mix(uL0, float3(0.12, 0.40, 1.0), uDark);\n    float3 cB = mix(uL1, float3(0.22, 0.86, 1.0), uDark);\n    float3 cC = mix(uL2, float3(0.43, 0.33, 1.0), uDark);\n    // [DICT-DAY-STILL] user 11-11, Day: the hues don't travel around the field — each side keeps its own wallpaper tone\n    // (the colour clock runs in Night only; the halo's wave / pulse still move)\n    float tc = t * uDark;\n    float3 col = mix(cA, cB, 0.5 + 0.5 * sin(ang * 1.0 + tc * 0.9));\n    col = mix(col, cC, 0.5 + 0.5 * sin(ang * 2.0 - tc * 0.6 + uv.x * 1.3));\n    float dO = max(d, 0.0), dI = min(d, 0.0);\n    // [DICT-DAY-OUTSIDE] user 11-11, Day: the glow lives outside the field (a stronger, cleaner halo, half the white\n    // lift), the inside is clean white with only a thin light rim. [DICT-AA] user 11-11: both sides are computed and blended over ~1.4 dp across the edge (was a hard\n    // if/else at d = 0: jagged, unsmoothed pixels along the field border in Day)\n    float aO = 0.0; float3 cO = col;\n    {\n        // Light: a tighter, richer halo (no milky haze over the page); Dark unchanged\n        float hw = mix(uHaloW, 1.0, uDark), hsx = mix(uHaloS, 1.0, uDark);\n        float wav = 1.0 + (1.0 - uDark) * 0.40 * sin(ang * 3.0 + t * 1.3) * sin(ang * 2.0 - t * 0.8 + 1.1);  // [DICT-DAY-WAVE] Day: the halo's reach waves along the outline\n        float halo = exp(-dO / (uHalo * mix(0.22, 0.36, uDark) * hw * wav)) * (mix(0.58, 0.22, uDark) + mix(0.42, 0.78, uDark) * hot);  // Light: emits outward\n        halo *= 1.0 - smoothstep(uHalo * 0.7 * hw, uHalo * hw, dO);\n        aO = clamp(halo * mix(1.0 + 0.35 * uLevel, 0.85, uDark) * hsx, 0.0, 1.0);  // [DICT-DAY-VOICE] Day: calmer at rest, brighter with the voice\n        // Day: a soft white LIFT halo underneath the coloured one (separates the field from busy wallpaper)\n        float lift = (1.0 - uDark) * 0.5 * uLift * exp(-dO / (uHalo * 0.32 * hw)) * (1.0 - smoothstep(uHalo * 0.8 * hw, uHalo * 1.1 * hw, dO));\n        cO = (cO * aO + float3(1.0) * lift * (1.0 - aO)) / max(aO + lift * (1.0 - aO), 0.0001);\n        aO = aO + lift * (1.0 - aO);\n        // [DICT-DAY-BORDER] user 11-11, Day: one gradient glow around the field with a small neat DARKENED border right on\n        // the edge (the glow's own hue, deeper) — the field keeps its full size, the boundary still reads crisp\n        float qb = dO / (0.6 * uDp);\n        float bline = (1.0 - uDark) * exp(-qb * qb) * 0.26;\n        float3 bc = mix(col, uRim, 0.5) * 0.72;\n        cO = (cO * aO + bc * bline) / max(aO + bline, 0.0001);\n        aO = min(1.0, aO + bline);\n        aO *= mix(1.0, uNGlow, uDark);  // [VOICE-FIELD-GLOW-TUNE]\n    }\n    float aI = 0.0; float3 cI = col;\n    // [DICT-NIGHT-SEAM] user 11-12, Night: the angle from the field's centre flips from the top edge's to the bottom\n    // edge's across its middle line, so the hues / hot spots met there in a hard seam. Away from the rim the inside now\n    // blends the top and bottom edges' values smoothly across the middle (right at the rim: the true angle, so it still\n    // meets the outer halo exactly). Day unchanged.\n    {\n        float mI = smoothstep(0.0, 9.0 * uDp, -dI) * uDark * 0.55;  // user 11-12: a middle ground — keep most of the original aurora, only soften the seam\n        if (mI > 0.0) {\n            float wy = smoothstep(-0.35 * hs.y, 0.35 * hs.y, p.y);\n            float aN = atan(-1.0, p.x / max(hs.x, 1.0)), aS = atan(1.0, p.x / max(hs.x, 1.0));\n            float hb = mix(hotAt(aN, t), hotAt(aS, t), wy);\n            float3 cN = mix(mix(cA, cB, 0.5 + 0.5 * sin(aN + tc * 0.9)), cC, 0.5 + 0.5 * sin(aN * 2.0 - tc * 0.6 + uv.x * 1.3));\n            float3 cS = mix(mix(cA, cB, 0.5 + 0.5 * sin(aS + tc * 0.9)), cC, 0.5 + 0.5 * sin(aS * 2.0 - tc * 0.6 + uv.x * 1.3));\n            hot = mix(hot, hb, mI);\n            col = mix(col, mix(cN, cS, wy), mI);\n        }\n    }\n    {\n        float rim = exp(dI / (mix(0.9 * uRimW, 1.4, uDark) * uDp)) * (mix(0.62, 0.45, uDark) + mix(0.38, 0.55, uDark) * hot) * mix(uRimB, 1.0, uDark);\n        // [DICT-NIGHT-THIN] user 11-12: the inner band also counts the OPPOSITE edge (top + bottom bands add up smoothly) — with\n        // the nearest edge only, the two bands met in a hard crease along the middle of a short field\n        float band = (exp(dI / (11.0 * uDp)) + exp(-(2.0 * hs.y + dI) / (11.0 * uDp))) * (0.25 + 0.75 * hot);\n        float n = sin(uv.x * 3.1 + t * 0.8 + sin(uv.y * 4.0 - t * 0.5) * 1.2) * sin(uv.y * 5.0 - t * 0.6 + sin(uv.x * 2.3 + t * 0.4) * 1.4);\n        n = 0.5 + 0.5 * n; n = n * n;\n        // Light is RIM-LED: a crisp luminous rim + a second, slightly wider rim glow; the interior stays clean white\n        // glass (only a ≤ 5.5 % tint that fades inward from the rim — no flowing blobs over the text). Dark unchanged.\n        float inner = n * mix(0.0, 0.20, uDark) * (0.7 + 0.5 * uLevel);  // Light: a clean inside, no flows\n        float rim2 = exp(dI / (mix(1.8, 2.2, uDark) * uDp)) * (0.5 + 0.5 * hot);\n        // [DICT-NIGHT-THIN] Night, one-line field: the inside glow + the clouds calmer (they crowd its middle); back to full\n        // as the field grows to two lines, following its height (no step)\n        float thinK = 1.0 - 0.45 * uThin * uDark;\n        aI = rim * mix(0.22, 0.95, uDark) * mix(1.0, uNStroke, uDark) + rim2 * mix(0.02, 0.0, uDark) + (band * mix(0.0, 0.42, uDark) * mix(1.0, uNGlow, uDark) + inner) * thinK;  // [VOICE-FIELD-GLOW-TUNE] × // Light: no inward smear\n        cI = mix(col, mix(uLHi, float3(0.86, 0.95, 1.0), uDark), clamp(rim, 0.0, 1.0) * mix(0.12, 0.55, uDark));\n        cI = mix(cI, uRim, (1.0 - uDark) * clamp(rim * 1.2, 0.0, 1.0) * 0.85);  // Day: the rim in its own, deeper colour\n        // Light: a brighter, cleaner field — a luminous white fill under the vivid flows (away from the rim)\n        float wf = (1.0 - uDark) * 0.55 * (1.0 - clamp(rim * 1.3 + rim2 * 0.6, 0.0, 1.0));\n        cI = (cI * aI + float3(1.0) * wf) / max(aI + wf, 0.0001);\n        aI += wf;\n        // Light: a crisp, bright inner rim line ~1.7 dp inside the edge (pale tint) — the boundary reads clearly\n        float ql = (dI + 1.4 * uDp) / (0.6 * uDp);\n        float hl = (1.0 - uDark) * exp(-ql * ql) * 0.6;\n        float3 hlc = mix(uLHi, float3(1.0), 0.35);\n        cI = (cI * aI + hlc * hl) / max(aI + hl, 0.0001);\n        aI = min(1.0, aI + hl);\n    }\n    float kx = smoothstep(-0.7 * uDp, 0.7 * uDp, d);\n    float a = mix(aI, aO, kx);\n    float3 outc = (cI * aI * (1.0 - kx) + cO * aO * kx) / max(a, 0.0001);\n    if (uPulse >= 0.0) {\n        // a lighter wave (~30 % of the perimeter, soft falloff) travels ~0.6 turn along the border, blooming, then fades\n        float head = uPulseAng + uPulse * 3.77;\n        float da = abs(mod(ang - head + 3.14159, 6.28318) - 3.14159);\n        float seg = exp(-da * da / 0.8) * sin(uPulse * 3.14159);\n        // confined to the rim stroke: a gentle brightening along the outline, no bloom outside it\n        float edge = exp(-abs(d) / (1.6 * uDp));\n        float pa = seg * edge * 0.38;\n        outc = mix(outc, mix(uLHi, float3(0.80, 0.93, 1.0), uDark), clamp(pa / max(a + pa, 0.0001), 0.0, 1.0));\n        a += pa;\n    }\n    if (uSweep >= 0.0) {\n        // the iPhone \"Enhancing…\" band: slanted (top leads), cyan-white core, blue edges, a purple haze trailing behind\n        float x = (fc.x - uOrigin.x) / max(uSize.x, 1.0);\n        float pos = mix(-0.35, 1.35, uSweep);\n        float k = (x - pos + (fc.y - c.y) / max(uSize.x, 1.0) * 0.9) / 0.15;\n        float core = exp(-k * k * 1.6);\n        float body = exp(-k * k * 0.22);\n        float trail = k < 0.0 ? exp(k * 0.32) * (1.0 - exp(-k * k * 0.5)) : 0.0;\n        float inside = 1.0 - smoothstep(-1.0, 1.0, d);\n        float near = exp(-max(d, 0.0) / (uHalo * 0.3));\n        float m = inside * mix(0.22, 1.0, uDark) + 0.6 * near * (1.0 - inside);\n        float3 cBand = mix(uL0, float3(0.18, 0.55, 1.0), uDark);\n        float3 cCore = mix(uLHi, float3(0.62, 0.95, 1.0), uDark);\n        float3 cTrail = mix(uL2, float3(0.42, 0.30, 0.95), uDark);\n        float aB = body * 0.30 * m, aC = core * mix(0.30, 0.34, uDark) * m, aT = trail * mix(0.20, 0.26, uDark) * m;\n        float sa = aB + aC + aT;\n        float3 sc = (cBand * aB + cCore * aC + cTrail * aT) / max(sa, 0.0001);\n        outc = mix(outc, sc, clamp(sa / max(a + sa, 0.0001), 0.0, 1.0));\n        a += sa;\n    }\n    if (uDark > 0.5 && uHue != 0.0) outc = hueShift(clamp(outc, 0.0, 1.0), uHue);  // [DICT-NIGHT-HUE]\n    if (uDark > 0.5 && uNSat != 1.0) { float lu = dot(outc, float3(0.299, 0.587, 0.114)); outc = clamp(mix(float3(lu), outc, uNSat), 0.0, 1.0); }  // [VOICE-FIELD-GLOW-TUNE]\n    a = clamp(a * uIntensity, 0.0, 1.0);\n    return half4(half3(outc * a), half(a));\n}\n");
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class fc extends f75 implements kv7 {
+    public final long S;
+    public FrameLayout T;
+    public ex4 U;
+    public LinearLayout V;
+    public xb W;
+    public dd6 X;
+    public boolean Z;
+    public TL_payments.starRefProgram a0;
+    public TL_payments.starRefProgram b0;
+    public boolean e0;
+    public zb f0;
+    public final sb Y = new sb(this, (byte) 1);
+    public String[] c0 = null;
+    public final List d0 = Arrays.asList(1, 3, 6, 12, 24, 36, 0);
+
+    public fc(long j) {
+        this.S = j;
+        this.N = true;
+        this.M = bm.M(60.0f);
     }
 
-    public static RuntimeShader b(String str) {
-        return new RuntimeShader(str);
+    public static String K0(int i) {
+        float f = i / 10.0f;
+        if (((int) f) == f) {
+            Locale locale = Locale.US;
+            return ds1.q(i / 10, "%");
+        }
+        return String.format(Locale.US, "%.1f%%", Float.valueOf(f));
     }
 
-    public static void c() {
+    public final void D0(boolean z) {
+        e eVar;
+        if (getParentLayout() != null && getParentLayout().getFragmentStack() != null) {
+            dr5 parentLayout = getParentLayout();
+            List fragmentStack = parentLayout.getFragmentStack();
+            int size = fragmentStack.size() - 1;
+            while (true) {
+                if (size > 0) {
+                    eVar = (e) fragmentStack.get(size);
+                    if ((eVar instanceof ProfileActivity) && ((ProfileActivity) eVar).a() == this.S) {
+                        break;
+                    }
+                    size--;
+                } else {
+                    size = -1;
+                    eVar = null;
+                    break;
+                }
+            }
+            if (eVar != null) {
+                for (int size2 = fragmentStack.size() - 1; size2 > size; size2--) {
+                    ((ActionBarLayout) parentLayout).b0((e) fragmentStack.get(size2), false);
+                }
+                finishFragment();
+            } else {
+                finishFragment();
+                eVar = parentLayout.getBackgroundFragment();
+            }
+        } else {
+            finishFragment();
+            eVar = null;
+        }
+        if (eVar != null) {
+            if (z) {
+                m41.b0(eVar).I(2131624081, fi6.M0(2131754324, null), bm.V2(fi6.M0(2131754325, null))).j();
+            } else {
+                m41.b0(eVar).I(2131623990, fi6.M0(2131754310, null), fi6.M0(2131754311, null)).j();
+            }
+        }
     }
 
-    public static RuntimeShader d() {
-        return new RuntimeShader("uniform shader content;\nuniform shader alphaMask;\nuniform shader overlay;\nuniform float4 background_color_premultiplied;\nuniform float2 shader_offset;\nhalf4 main(float2 coord) {\n    half4 source = content.eval(coord);\n    half4 background = half4(background_color_premultiplied);\n    half4 base = source + background * (1.0 - source.a);\n    float2 shaderCoord = coord + shader_offset;\n    base *= alphaMask.eval(shaderCoord).a;\n    half4 top = overlay.eval(shaderCoord);\n    return top + base * (1.0 - top.a);\n}");
+    public final void E0(ArrayList arrayList, kjc kjcVar) {
+        int i;
+        if (getParentActivity() == null) {
+            return;
+        }
+        zhc zhcVar = new zhc(-2);
+        zhcVar.c = (wb) super.p0(getParentActivity());
+        arrayList.add(zhcVar);
+        arrayList.add(dc.i(2131231818, fi6.M0(2131753138, null), fi6.M0(2131753139, null)));
+        arrayList.add(dc.i(2131232098, fi6.M0(2131753136, null), fi6.M0(2131753137, null)));
+        arrayList.add(dc.i(2131231814, fi6.M0(2131753134, null), fi6.M0(2131753135, null)));
+        arrayList.add(zhc.D(1, null));
+        arrayList.add(zhc.v(fi6.M0(2131754329, null)));
+        int f = getMessagesController().n4.M2.f();
+        int i2 = this.b0.commission_permille;
+        int f2 = getMessagesController().n4.N2.f();
+        vb vbVar = new vb((byte) 0);
+        rb rbVar = new rb(this, (byte) 1);
+        zhc zhcVar2 = new zhc(15);
+        zhcVar2.A = i2;
+        zhcVar2.D = rbVar;
+        nwa nwaVar = new nwa();
+        nwaVar.a = f;
+        nwaVar.b = f2;
+        nwaVar.e = new jpa(vbVar, (byte) 3);
+        zhcVar2.H = nwaVar;
+        zhcVar2.C = -1L;
+        TL_payments.starRefProgram starrefprogram = this.a0;
+        if (starrefprogram == null) {
+            i = -1;
+        } else {
+            i = starrefprogram.commission_permille;
+        }
+        zhcVar2.C = i;
+        arrayList.add(zhcVar2);
+        arrayList.add(zhc.E(fi6.M0(2131754328, null)));
+        arrayList.add(zhc.v(fi6.M0(2131754327, null)));
+        String[] strArr = this.c0;
+        List list = this.d0;
+        if (strArr == null) {
+            this.c0 = new String[list.size()];
+            for (int i3 = 0; i3 < list.size(); i3++) {
+                int intValue = ((Integer) list.get(i3)).intValue();
+                if (intValue == 0) {
+                    this.c0[i3] = fi6.M0(2131748919, null);
+                } else if (intValue >= 12 && intValue % 12 == 0) {
+                    this.c0[i3] = fi6.G(intValue / 12, "YearsShort", new Object[0]);
+                } else {
+                    this.c0[i3] = fi6.G(intValue, "MonthsShort", new Object[0]);
+                }
+            }
+        }
+        String[] strArr2 = this.c0;
+        int indexOf = list.indexOf(Integer.valueOf(this.b0.duration_months));
+        rb rbVar2 = new rb(this, (byte) 2);
+        zhc zhcVar3 = new zhc(14);
+        zhcVar3.q = strArr2;
+        zhcVar3.A = indexOf;
+        zhcVar3.D = rbVar2;
+        zhcVar3.C = -1L;
+        TL_payments.starRefProgram starrefprogram2 = this.a0;
+        if (starrefprogram2 != null) {
+            if (starrefprogram2.duration_months <= 0) {
+                zhcVar3.C = list.size() - 1;
+            } else {
+                int size = list.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        break;
+                    }
+                    if (((Integer) list.get(size)).intValue() > 0 && ((Integer) list.get(size)).intValue() <= this.a0.duration_months) {
+                        zhcVar3.C = size;
+                        break;
+                    }
+                    size--;
+                }
+            }
+        }
+        arrayList.add(zhcVar3);
+        arrayList.add(zhc.E(fi6.M0(2131754326, null)));
+        arrayList.add(bc.i(2, getThemedColor(vxb.dk), fi6.M0(2131754322, null), fi6.M0(2131754323, null)));
+        arrayList.add(zhc.D(3, null));
+        if (!this.Z && this.b0.end_date == 0) {
+            zhc e = zhc.e(4, fi6.M0(2131754309, null));
+            e.s = true;
+            arrayList.add(e);
+            arrayList.add(zhc.D(5, null));
+        }
+        arrayList.add(zhc.D(6, null));
+        arrayList.add(zhc.D(7, null));
     }
 
-    public static RuntimeShader e(String str) {
-        return new RuntimeShader(str);
+    public final TL_payments.starRefProgram F0() {
+        TL_payments.starRefProgram starrefprogram = new TL_payments.starRefProgram();
+        starrefprogram.commission_permille = Utilities.j(50, getMessagesController().n4.N2.f(), getMessagesController().n4.M2.f());
+        starrefprogram.duration_months = 1;
+        return starrefprogram;
+    }
+
+    public final void G0(de deVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        deVar.dismiss();
+        if (tLObject instanceof TL_payments.starRefProgram) {
+            TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) tLObject;
+            ij7 messagesController = getMessagesController();
+            long j = this.S;
+            TLRPC.UserFull Y1 = messagesController.Y1(j);
+            if (Y1 != null) {
+                Y1.starref_program = starrefprogram;
+                getMessagesStorage().o2(Y1, false);
+                ov7.f(this.currentAccount).k(ov7.G0, Long.valueOf(j), Y1);
+            }
+            D0(false);
+        } else if (tL_error != null) {
+            m41.e0(tL_error);
+        }
+    }
+
+    public final void H0(Context context) {
+        String G;
+        int i;
+        int i2;
+        if (!this.W.e0) {
+            return;
+        }
+        FrameLayout frameLayout = new FrameLayout(context);
+        ctb ctbVar = new ctb(context, this.resourceProvider);
+        sb sbVar = new sb(this, (byte) 2);
+        ctbVar.g(fi6.M0(2131754329, null), K0(this.b0.commission_permille), null, null);
+        String M0 = fi6.M0(2131754327, null);
+        int i3 = this.b0.duration_months;
+        if (i3 <= 0) {
+            G = fi6.M0(2131748919, null);
+        } else if (i3 >= 12 && i3 % 12 == 0) {
+            G = fi6.G(i3 / 12, "Years", new Object[0]);
+        } else {
+            G = fi6.G(i3, "Months", new Object[0]);
+        }
+        ctbVar.g(M0, G, null, null);
+        frameLayout.addView(ctbVar, x2f.d(-1, -2.0f, 119, 24.0f, 0.0f, 24.0f, 0.0f));
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, context);
+        String M02 = fi6.M0(2131754332, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M02;
+        if (this.Z) {
+            i = 2131754315;
+        } else {
+            i = 2131754301;
+        }
+        deVar.U = fi6.M0(i, null);
+        alertDialog$Builder.n(frameLayout);
+        if (this.Z) {
+            i2 = 2131754316;
+        } else {
+            i2 = 2131754302;
+        }
+        alertDialog$Builder.j(fi6.M0(i2, null), new m0(sbVar, (byte) 7));
+        alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+        alertDialog$Builder.o();
+    }
+
+    public final void I0(int i) {
+        zb zbVar = this.f0;
+        if (zbVar != null) {
+            int i2 = zbVar.G(i).d;
+            if (i2 == 4) {
+                LinearLayout linearLayout = new LinearLayout(getParentActivity());
+                linearLayout.setOrientation(1);
+                linearLayout.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+                TextView textView = new TextView(getParentActivity());
+                textView.setTextSize(1, 16.0f);
+                int i3 = vxb.A6;
+                xyb.X(textView, i3, this.resourceProvider);
+                textView.setText(bm.V2(fi6.M0(2131754307, null)));
+                linearLayout.addView(textView, x2f.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
+                ac acVar = new ac(getParentActivity(), (byte) 0);
+                acVar.setPadding(bm.M(15.0f), 0, 0, 0);
+                acVar.setTextSize(1, 16.0f);
+                xyb.X(acVar, i3, this.resourceProvider);
+                acVar.setText(bm.V2(fi6.M0(2131754306, null)));
+                linearLayout.addView(acVar, x2f.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
+                ac acVar2 = new ac(getParentActivity(), (byte) 0);
+                acVar2.setPadding(bm.M(15.0f), 0, 0, 0);
+                acVar2.setTextSize(1, 16.0f);
+                xyb.X(acVar2, i3, this.resourceProvider);
+                acVar2.setText(bm.V2(fi6.M0(2131754305, null)));
+                linearLayout.addView(acVar2, x2f.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
+                ac acVar3 = new ac(getParentActivity(), (byte) 0);
+                acVar3.setPadding(bm.M(15.0f), 0, 0, 0);
+                acVar3.setTextSize(1, 16.0f);
+                xyb.X(acVar3, i3, this.resourceProvider);
+                acVar3.setText(bm.V2(fi6.M0(2131754304, null)));
+                linearLayout.addView(acVar3, x2f.k(0.0f, 0.0f, 0.0f, 10.0f, -1, -2));
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
+                alertDialog$Builder.a.S = fi6.M0(2131754332, null);
+                alertDialog$Builder.n(linearLayout);
+                alertDialog$Builder.j(fi6.M0(2131754308, null), new m0(this, (byte) 6));
+                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                alertDialog$Builder.c(-1);
+                alertDialog$Builder.o();
+            } else if (i2 == 2) {
+                presentFragment(new vob(this.S));
+            }
+        }
+    }
+
+    public final void J0(de deVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        deVar.dismiss();
+        if (tLObject instanceof TL_payments.starRefProgram) {
+            TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) tLObject;
+            ij7 messagesController = getMessagesController();
+            long j = this.S;
+            TLRPC.UserFull Y1 = messagesController.Y1(j);
+            if (Y1 != null) {
+                TL_payments.starRefProgram starrefprogram2 = this.b0;
+                starrefprogram2.flags |= 2;
+                int currentTime = getConnectionsManager().getCurrentTime();
+                if (getConnectionsManager().isTestBackend()) {
+                    i = 300;
+                } else {
+                    i = 86400;
+                }
+                starrefprogram2.end_date = currentTime + i;
+                Y1.starref_program = starrefprogram;
+                getMessagesStorage().o2(Y1, false);
+                ov7.f(this.currentAccount).k(ov7.G0, Long.valueOf(j), Y1);
+            }
+            D0(true);
+        } else if (tL_error != null) {
+            m41.e0(tL_error);
+        }
+    }
+
+    public final void L0(boolean z) {
+        int i;
+        int i2;
+        xb xbVar = this.W;
+        if (!this.Z && this.b0.end_date == 0) {
+            i = 2131754303;
+        } else {
+            i = 2131754317;
+        }
+        xbVar.i(fi6.M0(i, null), z, true);
+        sb sbVar = this.Y;
+        bm.r(sbVar);
+        sbVar.run();
+        dd6 dd6Var = this.X;
+        if (!this.Z && this.b0.end_date == 0) {
+            i2 = 2131754300;
+        } else {
+            i2 = 2131754313;
+        }
+        dd6Var.setText(bm.Q2(fi6.M0(i2, null), -1, 0, new sb(this, (byte) 0), null));
+        M0();
+        zb zbVar = this.f0;
+        if (zbVar != null) {
+            zbVar.O(z);
+        }
+    }
+
+    public final void M0() {
+        boolean z;
+        TL_payments.starRefProgram starrefprogram;
+        xb xbVar = this.W;
+        TL_payments.starRefProgram starrefprogram2 = this.b0;
+        if (starrefprogram2.end_date == 0 && ((starrefprogram = this.a0) == null || starrefprogram.commission_permille != starrefprogram2.commission_permille || starrefprogram.duration_months != starrefprogram2.duration_months)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        xbVar.setEnabled(z);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        this.H = false;
+        this.F = bm.M(238.0f);
+        xyb.h(vxb.c5, null, new wb((byte) 0, context, this));
+        super.createView(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.T = frameLayout;
+        frameLayout.setClickable(true);
+        ex4 ex4Var = new ex4(context, 1, 3);
+        this.U = ex4Var;
+        uw4 uw4Var = ex4Var.b;
+        uw4Var.z = vxb.Ok;
+        uw4Var.A = vxb.Pk;
+        uw4Var.b();
+        this.U.setStarParticlesView(this.e);
+        this.T.addView(this.U, x2f.d(190, 190.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        k0(fi6.M0(2131753130, null), fi6.M0(2131753131, null), this.T, null);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.V = linearLayout;
+        linearLayout.setOrientation(1);
+        xyb.h(vxb.X5, getResourceProvider(), this.V);
+        View view = new View(context);
+        xyb.h(vxb.X6, getResourceProvider(), view);
+        this.V.addView(view, new LinearLayout.LayoutParams(x2f.z(-1.0f), x2f.z(1.0f / bm.p)));
+        xb xbVar = new xb(context, true, this.resourceProvider, (byte) 0);
+        xbVar.setRoundRadius(24);
+        this.W = xbVar;
+        xbVar.i(fi6.M0(2131754317, null), false, true);
+        this.W.setOnClickListener(new t(this, context, (byte) 7));
+        this.V.addView(this.W, x2f.k(10.0f, 10.0f, 10.0f, 7.0f, -1, 48));
+        dd6 dd6Var = new dd6(context, this.resourceProvider);
+        this.X = dd6Var;
+        xyb.X(dd6Var, vxb.t6, getResourceProvider());
+        xyb.G(this.X, vxb.Rc, getResourceProvider());
+        this.X.setTextSize(1, 12.0f);
+        this.X.setGravity(17);
+        this.V.addView(this.X, x2f.k(32.0f, 1.0f, 32.0f, 8.0f, -1, -2));
+        L0(false);
+        ((FrameLayout) this.fragmentView).addView(this.V, x2f.e(-1, -2, 87));
+        this.c.setPadding(0, 0, 0, bm.M(84.0f));
+        this.c.setOnItemClickListener(new u(this, (byte) 2));
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.c.setItemAnimator(ve3Var);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final int getNavigationBarColor() {
+        return getThemedColor(vxb.X5);
+    }
+
+    @Override
+    public final fg9 l0() {
+        zb zbVar = new zb(this, this.c, getParentActivity(), this.currentAccount, this.classGuid, new c(this, (byte) 7), getResourceProvider(), (byte) 0);
+        this.f0 = zbVar;
+        return zbVar;
+    }
+
+    @Override
+    public final w4b n0() {
+        yb ybVar = new yb(getParentActivity(), (byte) 0);
+        ybVar.c();
+        return ybVar;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.e0 = true;
+        this.Z = true;
+        this.b0 = F0();
+        this.a0 = null;
+        ij7 messagesController = getMessagesController();
+        long j = this.S;
+        TLRPC.UserFull Y1 = messagesController.Y1(j);
+        if (Y1 != null) {
+            this.Z = false;
+            TL_payments.starRefProgram starrefprogram = Y1.starref_program;
+            this.b0 = starrefprogram;
+            if (starrefprogram == null) {
+                this.Z = true;
+                this.b0 = F0();
+                this.a0 = null;
+            } else {
+                TL_payments.starRefProgram starrefprogram2 = new TL_payments.starRefProgram();
+                this.a0 = starrefprogram2;
+                TL_payments.starRefProgram starrefprogram3 = this.b0;
+                starrefprogram2.commission_permille = starrefprogram3.commission_permille;
+                starrefprogram2.duration_months = starrefprogram3.duration_months;
+            }
+        } else {
+            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
+            if (X1 != null) {
+                getMessagesController().f3(X1, getClassGuid(), true, new rb(this, (byte) 0));
+            }
+        }
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        this.e0 = false;
+        bm.r(this.Y);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.c.setPadding(0, 0, 0, bm.M(84.0f) + i4);
+        this.c.setClipToPadding(false);
+        this.V.setPadding(0, 0, 0, i4);
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        ex4 ex4Var = this.U;
+        if (ex4Var != null) {
+            ex4Var.setPaused(true);
+            this.U.setDialogVisible(true);
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        ex4 ex4Var = this.U;
+        if (ex4Var != null) {
+            ex4Var.setPaused(false);
+            this.U.setDialogVisible(false);
+        }
+    }
+
+    @Override
+    public final View p0(Context context) {
+        throw null;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 }

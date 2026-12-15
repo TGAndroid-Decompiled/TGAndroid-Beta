@@ -1,11 +1,7 @@
 package defpackage;
-public final class xqb {
-    public final drb a;
-    public final frb b;
-    public boolean c = true;
 
-    public xqb(drb drbVar, frb frbVar) {
-        this.a = drbVar;
-        this.b = frbVar;
-    }
+import android.content.BroadcastReceiver;
+public abstract class xqb extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

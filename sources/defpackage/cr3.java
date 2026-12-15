@@ -1,91 +1,86 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-public final class cr3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+public final class cr3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
+    public int c;
 
-    public cr3(String str) {
-        setName(str);
-        start();
-    }
-
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    if (((br3) this.c.get(size)).b == runnable) {
-                        this.c.remove(size);
-                    }
-                }
-                return;
-            }
-            this.a.removeCallbacks(runnable);
-        }
-    }
-
-    public final void b(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        c(runnable, 0L);
-    }
-
-    public final boolean c(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            if (j <= 0) {
-                return handler.post(runnable);
-            }
-            return handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                arrayList.add(new br3(0, max, runnable));
-                return true;
-            }
-            return this.a.postAtTime(runnable, max);
-        }
+    public cr3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new Object());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                br3 br3Var = (br3) this.c.get(i);
-                boolean z = br3Var.a;
-                if (!z) {
-                    handler.postAtTime(br3Var.b, br3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(br3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, br3Var.c);
-                }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        float f3;
+        cr3 cr3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        paint.setColor(cr3Var.b);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
             }
-            this.c = null;
-            this.a = handler;
+            float f5 = f4;
+            float d = a37.d((float) ((uptimeMillis - cr3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
+            if (d > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = d - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float min = 1.0f - Math.min(1.0f, d * 1.6f);
+                float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
+                if (!(charSequence2 instanceof Spanned)) {
+                    f2 = alpha;
+                    f3 = 1.0f;
+                } else {
+                    f2 = alpha;
+                    ar3[] ar3VarArr = (ar3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, ar3.class);
+                    int length = ar3VarArr.length;
+                    int i8 = 0;
+                    float f8 = 1.0f;
+                    while (i8 < length) {
+                        ar3[] ar3VarArr2 = ar3VarArr;
+                        f8 *= ar3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        ar3VarArr = ar3VarArr2;
+                    }
+                    f3 = f8;
+                }
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
+            } else {
+                f4 = f5;
+            }
+            cr3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
+        paint.setColor(color);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        Looper.loop();
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

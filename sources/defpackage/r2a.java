@@ -1,154 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
-public final class r2a {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+import android.app.Application;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.List;
+public abstract class r2a {
+    public static final List a = fo2.b(Application.class, i2a.class);
+    public static final List b = fo2.a(i2a.class);
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
-            while (true) {
-                float y = kq1.y(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - y;
-                f = 3.0f * y * f6;
-                f2 = y * y * y;
-                float z = gwb.z(y, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(z - f4) < 1.0E-5d) {
-                    break;
-                } else if (z > f4) {
-                    f5 = y;
-                } else {
-                    f3 = y;
-                }
+    public static final Constructor a(Class cls, List list) {
+        list.getClass();
+        Constructor<?>[] constructors = cls.getConstructors();
+        constructors.getClass();
+        for (Constructor<?> constructor : constructors) {
+            Class<?>[] parameterTypes = constructor.getParameterTypes();
+            parameterTypes.getClass();
+            List h = st.h(parameterTypes);
+            if (list.equals(h)) {
+                return constructor;
             }
-            w[i] = f + f2;
-        }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
-    }
-
-    public r2a(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float A;
-        float f2 = f * 8.0f;
-        if (f2 < 1.0f) {
-            A = f2 - (1.0f - ((float) Math.exp(-f2)));
-        } else {
-            A = ah4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
-        }
-        return A * x;
-    }
-
-    public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        float interpolation;
-        if (this.q) {
-            return false;
-        }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis < i) {
-            boolean z = this.a;
-            if (z) {
-                if (z) {
-                    float f = currentAnimationTimeMillis / i;
-                    int i2 = (int) (f * 100.0f);
-                    float f2 = i2 / 100.0f;
-                    int i3 = i2 + 1;
-                    float[] fArr = w;
-                    float f3 = fArr[i2];
-                    float A = ah4.A(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
-                    int i4 = this.b;
-                    int round = Math.round((this.d - i4) * A) + i4;
-                    this.j = round;
-                    int min = Math.min(round, this.g);
-                    this.j = min;
-                    this.j = Math.max(min, this.f);
-                    int i5 = this.c;
-                    int round2 = Math.round(A * (this.e - i5)) + i5;
-                    this.k = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.k = min2;
-                    int max = Math.max(min2, this.h);
-                    this.k = max;
-                    if (this.j == this.d && max == this.e) {
-                        this.q = true;
-                    }
-                }
-                return true;
+            if (list.size() == h.size() && h.containsAll(list)) {
+                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
             }
-            float f4 = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            if (decelerateInterpolator == null) {
-                interpolation = e(f4);
-            } else {
-                interpolation = decelerateInterpolator.getInterpolation(f4);
-            }
-            this.j = Math.round(this.o * interpolation) + this.b;
-            this.k = Math.round(interpolation * this.p) + this.c;
-            return true;
         }
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-        return true;
+        return null;
     }
 
-    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r2a.c(int, int, int, int, int, int, int, int):void");
-    }
-
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+    public static final orc b(Class cls, Constructor constructor, Object... objArr) {
+        try {
+            return (orc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
+        } catch (IllegalAccessException e) {
+            dy9.d("Failed to access ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
+        } catch (InvocationTargetException e3) {
+            gfc.h("An exception happened in constructor of " + cls, e3.getCause());
+            return null;
+        }
     }
 }

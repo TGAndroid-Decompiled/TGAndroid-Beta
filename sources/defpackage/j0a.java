@@ -1,33 +1,12 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class j0a extends b2 {
-    public j0a() {
-        super("stsd");
+public final class j0a extends rt6 {
+    @Override
+    public final boolean V0(dt6 dt6Var) {
+        return false;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        dze.f(0, allocate);
-        dze.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 8 + b;
-        if (b + 16 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
+    public final boolean W0(dt6 dt6Var) {
+        return false;
     }
 }

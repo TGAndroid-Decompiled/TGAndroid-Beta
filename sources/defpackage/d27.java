@@ -1,49 +1,63 @@
 package defpackage;
 
 import android.os.Bundle;
-import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 public final class d27 {
-    public final x37 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final c27 e;
-    public final Bundle f;
+    public static final d27 c = new d27(new Bundle(), null);
+    public final Bundle a;
+    public List b;
 
-    public d27(x37 x37Var, int i, int i2, boolean z, c27 c27Var, Bundle bundle) {
-        this.a = x37Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = c27Var;
-        this.f = bundle;
+    public d27(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
+    }
+
+    public static d27 b(Bundle bundle) {
+        if (bundle == null) {
+            return null;
+        }
+        return new d27(bundle, null);
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
+            }
+        }
+    }
+
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
+    }
+
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof d27)) {
-            return false;
+        if (obj instanceof d27) {
+            d27 d27Var = (d27) obj;
+            a();
+            d27Var.a();
+            return this.b.equals(d27Var.b);
         }
-        if (this == obj) {
-            return true;
-        }
-        d27 d27Var = (d27) obj;
-        c27 c27Var = d27Var.e;
-        c27 c27Var2 = this.e;
-        if (c27Var2 == null && c27Var == null) {
-            return this.a.equals(d27Var.a);
-        }
-        return Objects.equals(c27Var2, c27Var);
+        return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.e, this.a);
+        a();
+        return this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        x37 x37Var = this.a;
-        sb.append(x37Var.a.a);
-        sb.append(", uid=");
-        return gp9.l(sb, x37Var.a.c, "}");
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

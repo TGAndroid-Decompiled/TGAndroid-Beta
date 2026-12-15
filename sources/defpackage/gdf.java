@@ -1,11 +1,21 @@
 package defpackage;
-public abstract class gdf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                t8d.i(gp9.k(i2, "at index "));
+
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+public final class gdf {
+    public final ne4 a;
+    public final AtomicLong b;
+
+    public gdf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new a65(context, ne4.o, new gub("mlkit:vision"), z55.c);
                 return;
-            }
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new a65(context, ne4.o, new gub("mlkit:natural_language"), z55.c);
+                return;
         }
     }
 }

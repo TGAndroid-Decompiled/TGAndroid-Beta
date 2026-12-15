@@ -1,26 +1,26 @@
 package defpackage;
-public final class in4 extends hr {
-    public static final in4 e;
 
-    static {
-        int[] iArr = new int[288];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
-        }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
-        }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new hr(iArr);
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class in4 extends rz2 {
+    public LinkedHashMap a;
+    public Iterator b;
+    public lja c;
+    public LinkedHashMap d;
+    public Object e;
+    public Object f;
+    public final jn4 h;
+    public int n;
+
+    public in4(jn4 jn4Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.h = jn4Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        return this.h.b(this);
     }
 }

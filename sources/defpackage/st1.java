@@ -8,16 +8,16 @@ public final class st1 extends UndoView {
     public final byte k0 = 0;
     public final Object l0;
 
-    public st1(hw1 hw1Var, Activity activity, hw1 hw1Var2, ewb ewbVar) {
-        super(activity, hw1Var2, true, ewbVar);
-        this.l0 = hw1Var;
+    public st1(gw1 gw1Var, Activity activity, gw1 gw1Var2, rxb rxbVar) {
+        super(activity, gw1Var2, true, rxbVar);
+        this.l0 = gw1Var;
     }
 
     @Override
     public final void b(CharacterStyle characterStyle) {
         switch (this.k0) {
             case 0:
-                ((hw1) this.l0).n6(characterStyle, false, null, null);
+                ((gw1) this.l0).l6(characterStyle, false, null, null);
                 return;
             default:
                 return;
@@ -29,7 +29,7 @@ public final class st1 extends UndoView {
         switch (this.k0) {
             case 1:
                 super.invalidate();
-                ((tc5) this.l0).invalidate();
+                ((od5) this.l0).invalidate();
                 return;
             default:
                 super.invalidate();
@@ -43,9 +43,9 @@ public final class st1 extends UndoView {
         int i2;
         switch (this.k0) {
             case 0:
-                qs1 qs1Var = ((hw1) this.l0).m2;
+                qs1 qs1Var = ((gw1) this.l0).m2;
                 if (qs1Var != null && (((i2 = qs1Var.U) == 1 || i2 == 3) && qs1Var.T)) {
-                    f = am.M(qs1Var.getStyleHeight());
+                    f = bm.M(qs1Var.getStyleHeight());
                 } else {
                     f = 0.0f;
                 }
@@ -58,8 +58,8 @@ public final class st1 extends UndoView {
         }
     }
 
-    public st1(tc5 tc5Var, LaunchActivity launchActivity) {
+    public st1(od5 od5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.l0 = tc5Var;
+        this.l0 = od5Var;
     }
 }

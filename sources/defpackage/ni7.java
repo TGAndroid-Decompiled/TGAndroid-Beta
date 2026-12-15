@@ -1,21 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ni7 extends fgc {
-    public static final int b = 0;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+public final class ni7 {
+    public static int q = 10;
+    public int a;
+    public String b;
+    public int d;
+    public volatile int e;
+    public int f;
+    public int g;
+    public int m;
+    public boolean n;
+    public final int o;
+    public boolean p;
+    public ArrayList c = new ArrayList();
+    public ArrayList h = new ArrayList();
+    public ArrayList i = new ArrayList();
+    public final LongSparseIntArray j = new LongSparseIntArray();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
 
-    static {
-        fgc.h(new fgc());
+    public ni7() {
+        int i = q;
+        q = i + 1;
+        this.o = i;
     }
 
-    @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ((oi7) view).a((aeb) ggcVar.H);
+    public final boolean a(k5 k5Var, long j) {
+        TLRPC.Dialog dialog = (TLRPC.Dialog) ij7.s1(k5Var.a).T.f(j);
+        if (dialog == null) {
+            return false;
+        }
+        return b(k5Var, j, dialog, false);
     }
 
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new oi7(context, ewbVar);
+    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ni7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
+    }
+
+    public final boolean c() {
+        int i = this.g;
+        int i2 = ij7.w5;
+        if ((i & 512) > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.a == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean e() {
+        if (c()) {
+            int i = this.g;
+            int i2 = ij7.w5;
+            if ((i & 1024) > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

@@ -1,17 +1,31 @@
 package defpackage;
-public final class yse implements fy7 {
-    public static final yse a = new Object();
-
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
+public abstract class yse {
+    public static final Object a(long j, qz2 qz2Var) {
+        if (j > 0) {
+            jc1 jc1Var = new jc1(1, t0f.a(qz2Var));
+            jc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jc1Var.e).b(j, jc1Var);
+            }
+            Object q = jc1Var.q();
+            if (q == m03.a) {
+                return q;
+            }
+        }
+        return fjc.a;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public static final rg3 b(d03 d03Var) {
+        rg3 rg3Var;
+        b03 b03Var = d03Var.get(bm2.b);
+        if (b03Var instanceof rg3) {
+            rg3Var = (rg3) b03Var;
+        } else {
+            rg3Var = null;
         }
-        throw new ClassCastException();
+        if (rg3Var == null) {
+            return xd3.a;
+        }
+        return rg3Var;
     }
 }

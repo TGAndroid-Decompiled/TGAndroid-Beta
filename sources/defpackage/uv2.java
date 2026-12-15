@@ -1,30 +1,47 @@
 package defpackage;
+
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
 public final class uv2 implements Runnable {
     public final byte a;
-    public final gw2 b;
+    public final Runnable b;
 
-    public uv2(gw2 gw2Var, byte b) {
+    public uv2(Runnable runnable, byte b) {
         this.a = b;
-        this.b = gw2Var;
+        this.b = runnable;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        gw2 gw2Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                gw2Var.f0();
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
                 return;
             case 1:
-                if (gw2Var.K) {
-                    gw2Var.d.d.requestFocus();
-                    am.H3(gw2Var.d.d);
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
                     return;
                 }
                 return;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                return;
+            case 4:
+                bm.r(runnable);
+                bm.f3(runnable);
+                return;
+            case 5:
+                bm.r(runnable);
+                bm.f3(runnable);
+                return;
             default:
-                gw2Var.presentFragment(hw1.ha(gw2Var.I), true);
+                bm.r(runnable);
+                bm.f3(runnable);
                 return;
         }
     }

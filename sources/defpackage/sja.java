@@ -1,7 +1,29 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.a;
-public abstract class sja {
-    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
+import org.telegram.ui.SessionsActivity;
+public final class sja implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
+
+    public sja(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.q0(z);
+                return;
+            default:
+                sessionsActivity.q0(z);
+                return;
+        }
+    }
 }

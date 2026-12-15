@@ -1,55 +1,92 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class sd0 implements rc6, eh3 {
-    public final ImageReceiver a;
-    public final zc0 b;
-    public long c;
-    public boolean d;
-    public final td0 e;
+import org.telegram.tgnet.TLObject;
+public class sd0 extends View {
+    public final rd0 a;
+    public rt8 b;
+    public mub c;
+    public Paint d;
 
-    public sd0(td0 td0Var, View view) {
-        this.e = td0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(td0Var.e / 2);
-        zc0 zc0Var = new zc0((ewb) null);
-        this.b = zc0Var;
-        zc0Var.s(am.M(22.0f));
+    public sd0(Context context, boolean z) {
+        super(context);
+        this.a = new rd0(this, z);
+    }
+
+    public final void a(boolean z) {
+        this.a.a(z, true);
+    }
+
+    public final void b(int i, int i2, TLObject tLObject) {
+        this.a.j(i, i2, tLObject);
     }
 
     @Override
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.e();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.f();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        if (this.c != null) {
+            RectF rectF = bm.P;
+            rectF.set(getWidth() - bm.M(22.0f), getHeight() - bm.M(22.0f), getWidth() - bm.M(0.0f), getHeight() - bm.M(0.0f));
+            this.b.e(rectF);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + bm.M(1.33f), this.d);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
+            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
         }
-        this.c = 0L;
     }
 
     @Override
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
-        }
-        return -this.e.f;
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int measuredWidth = getMeasuredWidth();
+        rd0 rd0Var = this.a;
+        rd0Var.p = measuredWidth;
+        rd0Var.o = getMeasuredHeight();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sd0) || this.c != ((sd0) obj).c) {
-            return false;
-        }
-        return true;
+    public void setAvatarsTextSize(int i) {
+        this.a.h(i);
     }
 
-    @Override
-    public final int getHeight() {
-        return this.e.e;
+    public void setCentered(boolean z) {
+        this.a.l = z;
     }
 
-    @Override
-    public final int getWidth() {
-        return this.e.e;
+    public void setCount(int i) {
+        this.a.i(i);
+    }
+
+    public void setDelegate(Runnable runnable) {
+        this.a.j = runnable;
+    }
+
+    public void setSize(int i) {
+        this.a.s = i;
+    }
+
+    public void setStepFactor(float f) {
+        this.a.t = f;
+    }
+
+    public void setStyle(int i) {
+        rd0 rd0Var = this.a;
+        rd0Var.k = i;
+        rd0Var.d();
     }
 }

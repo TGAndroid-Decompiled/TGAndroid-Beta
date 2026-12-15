@@ -1,71 +1,51 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.p;
-public final class fa8 extends WebView {
-    public final byte a = 1;
-    public final Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public class fa8 extends c4 {
+    public static final Parcelable.Creator<fa8> CREATOR = new xwe((byte) 7);
+    public final int a;
+    public final Float b;
 
-    public fa8(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
+    public fa8(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        z6f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof fa8)) {
+            return false;
+        }
+        fa8 fa8Var = (fa8) obj;
+        if (this.a == fa8Var.a && x5f.a(this.b, fa8Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                am.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                am.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public fa8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.e(parcel, 3, this.b);
+        c9f.s(parcel, r);
     }
 }

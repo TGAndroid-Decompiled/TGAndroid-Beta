@@ -1,18 +1,18 @@
 package defpackage;
-public final class i90 extends as2 {
-    public final db0 a;
+public final class i90 extends rl2 {
+    public final f90 a;
 
-    public i90(db0 db0Var) {
-        zr2 zr2Var = zr2.a;
-        this.a = db0Var;
+    public i90(f90 f90Var) {
+        this.a = f90Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof as2) {
-                if (this.a.equals(((i90) ((as2) obj)).a)) {
-                    Object obj2 = zr2.a;
-                    if (obj2.equals(obj2)) {
+            if (obj instanceof rl2) {
+                rl2 rl2Var = (rl2) obj;
+                Object obj2 = ql2.a;
+                if (obj2.equals(obj2)) {
+                    if (this.a.equals(((i90) rl2Var).a)) {
                         return true;
                     }
                     return false;
@@ -25,10 +25,10 @@ public final class i90 extends as2 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ zr2.a.hashCode();
+        return ((ql2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + zr2.a + "}";
+        return "ClientInfo{clientType=" + ql2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

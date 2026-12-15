@@ -1,29 +1,58 @@
 package defpackage;
-public final class amd extends ir2 {
-    public final byte f;
-    public final kr2 h;
+public final class amd extends kmd {
+    public final transient kmd r;
 
-    public amd(kr2 kr2Var, byte b) {
-        super(kr2Var, (char) 0);
-        this.f = b;
-        this.h = kr2Var;
+    public amd(kmd kmdVar) {
+        super((byte) 3);
+        this.r = kmdVar;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        kr2 kr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = kr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new and(kr2Var, i);
-            default:
-                Object[] objArr2 = kr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        kmd kmdVar = this.r;
+        xjf.a(i, kmdVar.size());
+        return kmdVar.get((kmdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        kmd kmdVar = this.r;
+        int lastIndexOf = kmdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
+        return (kmdVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        kmd kmdVar = this.r;
+        int indexOf = kmdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (kmdVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final kmd y() {
+        return this.r;
+    }
+
+    @Override
+    public final kmd subList(int i, int i2) {
+        kmd kmdVar = this.r;
+        xjf.b(i, i2, kmdVar.size());
+        return kmdVar.subList(kmdVar.size() - i2, kmdVar.size() - i).y();
     }
 }

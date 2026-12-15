@@ -6,7 +6,7 @@ public final class y10 {
     public boolean d;
     public boolean e;
     public int f;
-    public x00 g;
+    public y00 g;
     public int h;
     public int i;
     public boolean j;

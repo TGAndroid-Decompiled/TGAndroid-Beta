@@ -1,14 +1,45 @@
 package defpackage;
-public final class dxb {
-    public final int a;
-    public final int b;
-    public final byte c;
-    public final float d;
 
-    public dxb(int i, int i2, float f, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.view.View;
+import java.util.ArrayList;
+public final class dxb {
+    public final View a;
+    public final ArrayList b;
+    public final Runnable c;
+    public Runnable d;
+    public final Bitmap e;
+    public final Matrix f;
+    public float g;
+
+    public dxb(View view, Runnable runnable) {
+        this.g = 1.0f;
+        this.a = view;
+        this.b = null;
+        this.c = null;
+        this.d = runnable;
+        this.e = null;
+        this.f = null;
+    }
+
+    public dxb(ArrayList arrayList, ip1 ip1Var) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = arrayList;
+        this.c = null;
+        this.d = ip1Var;
+        this.e = null;
+        this.f = null;
+    }
+
+    public dxb(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = null;
+        this.c = runnable;
+        this.d = runnable2;
+        this.f = matrix;
+        this.e = bitmap;
     }
 }

@@ -1,15 +1,16 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-public final class xq7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final cy2 c;
+import java.io.IOException;
+public final class xq7 extends Exception {
+    public final int a;
 
-    public xq7(cy2 cy2Var, rc3 rc3Var, Executor executor) {
-        this.c = cy2Var;
-        this.a = new WeakReference(rc3Var);
-        this.b = executor;
+    public xq7(String str) {
+        super(str);
+        this.a = 13;
+    }
+
+    public xq7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

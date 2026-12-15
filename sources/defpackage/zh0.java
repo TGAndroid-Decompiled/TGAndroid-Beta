@@ -1,12 +1,12 @@
 package defpackage;
-public abstract class zh0 extends as6 {
+public abstract class zh0 extends vs6 {
     public int[] E;
     public final long w;
     public final long x;
-    public jj2 y;
+    public vj2 y;
 
-    public zh0(o93 o93Var, u93 u93Var, sr4 sr4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(o93Var, u93Var, sr4Var, i, obj, j, j2, j5, null);
+    public zh0(ca3 ca3Var, ia3 ia3Var, fs4 fs4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(ca3Var, ia3Var, fs4Var, i, obj, j, j2, j5, null);
         this.w = j3;
         this.x = j4;
     }

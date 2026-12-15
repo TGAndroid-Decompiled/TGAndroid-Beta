@@ -1,31 +1,24 @@
 package defpackage;
+public enum p5f implements gzd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class p5f extends bkd {
-    public final byte c;
-    public final TaskCompletionSource d;
-
-    public p5f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    p5f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                return;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                return;
-            default:
-                taskCompletionSource.setResult(bundle);
-                return;
-        }
+    public final int zza() {
+        return this.a;
     }
 }

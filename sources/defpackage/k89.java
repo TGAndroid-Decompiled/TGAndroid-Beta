@@ -1,53 +1,24 @@
 package defpackage;
-public class k89 {
-    public static final k89 d = new k89(0, 0, (byte) 0);
-    public final byte a;
-    public int b;
-    public int c;
 
-    public k89(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+public final class k89 implements vd {
+    public final s89 a;
+
+    public k89(s89 s89Var) {
+        this.a = s89Var;
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
-            }
-            return 11;
-        }
-        return 10;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(k89.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return gp9.l(sb, this.c, "]");
-            default:
-                return super.toString();
+    @Override
+    public final void o(de deVar, int i) {
+        s89 s89Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            s89Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 }

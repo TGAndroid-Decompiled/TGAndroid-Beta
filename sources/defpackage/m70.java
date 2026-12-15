@@ -1,23 +1,26 @@
 package defpackage;
-public final class m70 implements fy7 {
+public final class m70 implements cz7 {
     public static final m70 a = new Object();
-    public static final be4 b = be4.c("threads");
-    public static final be4 c = be4.c("exception");
-    public static final be4 d = be4.c("appExitInfo");
-    public static final be4 e = be4.c("profilingManagerInfo");
-    public static final be4 f = be4.c("signal");
-    public static final be4 g = be4.c("binaries");
+    public static final pe4 b = pe4.c("baseAddress");
+    public static final pe4 c = pe4.c("size");
+    public static final pe4 d = pe4.c("name");
+    public static final pe4 e = pe4.c("uuid");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        u13 u13Var = (u13) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((ea0) u13Var).a);
-        ea0 ea0Var = (ea0) u13Var;
-        gy7Var.a(c, ea0Var.b);
-        gy7Var.a(d, ea0Var.c);
-        gy7Var.a(e, ea0Var.d);
-        gy7Var.a(f, ea0Var.e);
-        gy7Var.a(g, ea0Var.f);
+        byte[] bArr;
+        b23 b23Var = (b23) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.g(b, ((ga0) b23Var).a);
+        ga0 ga0Var = (ga0) b23Var;
+        dz7Var.g(c, ga0Var.b);
+        dz7Var.a(d, ga0Var.c);
+        String str = ga0Var.d;
+        if (str != null) {
+            bArr = str.getBytes(s23.a);
+        } else {
+            bArr = null;
+        }
+        dz7Var.a(e, bArr);
     }
 }

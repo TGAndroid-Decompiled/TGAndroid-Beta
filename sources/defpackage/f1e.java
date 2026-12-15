@@ -1,16 +1,17 @@
 package defpackage;
+public final class f1e implements cz7 {
+    public static final f1e a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class f1e extends vod implements q6e {
-    public static q6e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof q6e) {
-            return (q6e) queryLocalInterface;
-        }
-        return new yud(iBinder);
+        throw new ClassCastException();
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
-public final class cha {
-    public final v26 serializer() {
-        return bha.a;
-    }
+
+import java.util.Iterator;
+public interface cha {
+    Iterator iterator();
 }

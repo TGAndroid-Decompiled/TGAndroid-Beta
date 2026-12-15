@@ -1,12 +1,19 @@
 package defpackage;
-public final class tv9 extends zd0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
 
-    public tv9(boolean r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tv9.<init>(boolean, boolean):void");
+import android.graphics.Canvas;
+import android.graphics.drawable.RippleDrawable;
+public final class tv9 extends RippleDrawable {
+    @Override
+    public final void draw(Canvas canvas) {
+        int save = canvas.save();
+        try {
+            try {
+                super.draw(canvas);
+            } catch (Exception e) {
+                zf4.e("probably forgot to put setCallback", e);
+            }
+        } finally {
+            canvas.restoreToCount(save);
+        }
     }
 }

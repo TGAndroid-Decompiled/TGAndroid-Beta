@@ -3,7 +3,7 @@ package defpackage;
 import android.content.DialogInterface;
 import java.lang.ref.WeakReference;
 public final class vk0 implements DialogInterface.OnClickListener {
-    public final byte a = 1;
+    public final byte a = 0;
     public final Object b;
 
     public vk0(wk0 wk0Var) {
@@ -23,12 +23,12 @@ public final class vk0 implements DialogInterface.OnClickListener {
                 }
                 return;
             default:
-                ((kl4) obj).D0.e(true);
+                ((yl4) obj).D0.e(true);
                 return;
         }
     }
 
-    public vk0(kl4 kl4Var) {
-        this.b = kl4Var;
+    public vk0(yl4 yl4Var) {
+        this.b = yl4Var;
     }
 }

@@ -1,34 +1,33 @@
 package defpackage;
+public final class e5a extends rte {
+    public final i5a a;
 
-import org.telegram.tgnet.TLRPC;
-public final class e5a implements Runnable {
-    public final byte a;
-    public final l5a b;
-    public final TLRPC.EncryptedChat c;
-
-    public e5a(l5a l5aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = l5aVar;
-        this.c = encryptedChat;
+    public e5a(i5a i5aVar) {
+        this.a = i5aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        l5a l5aVar = this.b;
-        switch (b) {
-            case 0:
-                l5aVar.getNotificationCenter().k(38, encryptedChat);
-                l5aVar.w(encryptedChat, null);
-                return;
-            case 1:
-                l5aVar.getNotificationCenter().k(38, encryptedChat);
-                l5aVar.w(encryptedChat, null);
-                return;
-            default:
-                l5aVar.getNotificationCenter().k(38, encryptedChat);
-                return;
+    public final boolean a(int i, int i2) {
+        i5a i5aVar = this.a;
+        return ((f5a) i5aVar.n.get(i)).equals(i5aVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        i5a i5aVar = this.a;
+        if (((f5a) i5aVar.n.get(i)).a.h == ((f5a) i5aVar.r.get(i2)).a.h) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

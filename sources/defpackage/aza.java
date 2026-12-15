@@ -1,32 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-public final class aza extends wz0 {
-    public sm3 O1;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
+public final class aza implements Runnable {
+    public final byte a;
+    public final cza b;
+    public final int c;
 
-    public aza(Context context) {
-        super(context, null, true, false, null);
-        F();
-        this.u1 = true;
-        this.t1 = true;
-        O0();
-        ye9 ye9Var = this.j1;
-        int i = this.s0;
-        ye9Var.setPadding(i, 0, i, 0);
-        this.j1.j(new ao7(this, (byte) 27));
-        this.j1.setOnItemClickListener(new cb9(this, (byte) 11));
+    public aza(cza czaVar, int i, byte b) {
+        this.a = b;
+        this.b = czaVar;
+        this.c = i;
     }
 
     @Override
-    public final xe9 B0(ye9 ye9Var) {
-        sm3 sm3Var = new sm3(ye9Var, getContext(), this.a, 0, true, this.H0);
-        this.O1 = sm3Var;
-        sm3Var.r = false;
-        return sm3Var;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return jh6.M0(2131745477, null);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        cza czaVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = czaVar.k;
+                bza[] bzaVarArr = czaVar.c;
+                if (bzaVarArr[i] == null) {
+                    bzaVarArr[i] = new bza(i2);
+                }
+                Bitmap bitmap = czaVar.e;
+                if (bitmap == null) {
+                    czaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    czaVar.f = new Canvas(czaVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                czaVar.a(czaVar.f);
+                Utilities.copyBitmaps(czaVar.e, (Bitmap) bzaVarArr[i].b);
+                bm.f3(new aza(czaVar, i, (byte) 1));
+                return;
+            default:
+                czaVar.d = i;
+                czaVar.g.setShader((BitmapShader) czaVar.c[i].c);
+                czaVar.j = false;
+                return;
+        }
     }
 }

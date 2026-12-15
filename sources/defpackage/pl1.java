@@ -1,46 +1,22 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class pl1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+public final class pl1 extends nl1 {
+    public final char a;
+    public final char b;
 
     public pl1(char c, char c2) {
-        boolean z;
-        this.a = c2;
-        if (fx5.b(c, c2) <= 0) {
-            z = true;
-        } else {
-            z = false;
+        this.a = c;
+        this.b = c2;
+    }
+
+    @Override
+    public final boolean b(char c) {
+        if (c != this.a && c != this.b) {
+            return false;
         }
-        this.b = z;
-        this.c = z ? c : c2;
+        return true;
     }
 
-    @Override
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.c;
-        if (i == this.a) {
-            if (this.b) {
-                this.b = false;
-            } else {
-                pb5.n();
-                return null;
-            }
-        } else {
-            this.c = i + 1;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final String toString() {
+        return "CharMatcher.anyOf(\"" + rl1.d(this.a) + rl1.d(this.b) + "\")";
     }
 }

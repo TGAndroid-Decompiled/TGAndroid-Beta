@@ -1,12 +1,22 @@
 package defpackage;
+public final class vu7 implements bs3, hj2 {
+    public static final vu7 a = new Object();
 
-import android.app.Notification;
-import android.app.PendingIntent;
-public abstract class vu7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
-        }
-        return mediaStyle;
+    @Override
+    public final boolean a(Throwable th) {
+        return false;
+    }
+
+    @Override
+    public final p16 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override
+    public final void dispose() {
     }
 }

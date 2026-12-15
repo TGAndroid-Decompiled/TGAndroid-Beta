@@ -1,183 +1,122 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-public final class s7b extends LinearLayout implements nu7 {
-    public final int a;
-    public final crc b;
-    public final r7b c;
-    public final FrameLayout d;
-    public final vsa e;
-    public final long f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class s7b implements View.OnClickListener {
+    public final byte a = 0;
+    public final int b;
+    public final boolean c;
+    public final rxb d;
+    public final long e;
+    public final KeyEvent.Callback f;
+    public final Object h;
+    public final Object n;
+    public final Context r;
+    public final Object s;
 
-    public s7b(Context context, int i, boolean z, long j, int i2, ewb ewbVar, vsa vsaVar) {
-        super(context);
-        crc bf9Var;
-        bf9 bf9Var2;
-        int i3;
-        this.e = vsaVar;
-        this.a = i;
-        this.f = j;
-        setOrientation(1);
-        if (vsaVar == null) {
-            bf9Var = new crc(context, null);
-        } else {
-            bf9Var = new bf9(context, ewbVar, vsaVar);
-        }
-        crc crcVar = bf9Var;
-        this.b = crcVar;
-        r7b r7bVar = new r7b(context, i, z, j, i2, ewbVar);
-        this.c = r7bVar;
-        if (vsaVar == null) {
-            bf9Var2 = null;
-        } else {
-            bf9Var2 = (bf9) crcVar;
-        }
-        r7bVar.g = bf9Var2;
-        crcVar.setAdapter(r7bVar);
-        if (vsaVar == null) {
-            i3 = 3;
-        } else {
-            i3 = -2;
-        }
-        View k = crcVar.k(i3, true);
-        View view = new View(context);
-        hxb.h(jwb.d7, ewbVar, view);
-        if (vsaVar == null) {
-            this.d = null;
-            addView(k, b1f.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(b1f.z(-1.0f), b1f.z(1.0f / am.p)));
-            setBackgroundColor(jwb.w0(jwb.h5, ewbVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
-            frameLayout.addView(k, b1f.e(-1, 48, 48));
-        }
-        addView(crcVar, b1f.o(-1, -1));
+    public s7b(o61 o61Var, int i, TL_stars.StarsSubscription starsSubscription, vy0[] vy0VarArr, long j, Activity activity, rxb rxbVar, boolean z, String str) {
+        this.f = o61Var;
+        this.b = i;
+        this.h = starsSubscription;
+        this.n = vy0VarArr;
+        this.e = j;
+        this.r = activity;
+        this.d = rxbVar;
+        this.c = z;
+        this.s = str;
     }
 
-    public final void a(boolean z) {
+    @Override
+    public final void onClick(View view) {
         int i;
-        crc crcVar = this.b;
-        vsa vsaVar = this.e;
-        r7b r7bVar = this.c;
-        if (vsaVar == null) {
-            r7bVar.i();
-            crcVar.l(z);
-            return;
-        }
-        ArrayList arrayList = r7bVar.i;
-        ArrayList arrayList2 = r7bVar.i;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            i2 |= 1 << ((ggc) arrayList.get(i3)).A;
-        }
-        View currentView = crcVar.getCurrentView();
-        if (currentView instanceof q7b) {
-            i = ((q7b) currentView).d;
-        } else {
-            i = 0;
-        }
-        r7bVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((ggc) arrayList2.get(i5)).A;
-        }
-        if (i2 != i4) {
-            crcVar.onTouchEvent(null);
-            int i6 = 0;
-            while (true) {
-                if (i6 < arrayList2.size()) {
-                    if (((ggc) arrayList2.get(i6)).A == i) {
-                        break;
+        String str;
+        byte b = this.a;
+        Object obj = this.s;
+        boolean z = this.c;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        KeyEvent.Callback callback = this.f;
+        switch (b) {
+            case 0:
+                o61 o61Var = (o61) callback;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj3;
+                vy0[] vy0VarArr = (vy0[]) obj2;
+                Activity activity = (Activity) this.r;
+                String str2 = (String) obj;
+                if (!o61Var.R) {
+                    int i2 = this.b;
+                    a7b v = a7b.v(i2, false);
+                    long j = this.e;
+                    g00 g00Var = new g00(o61Var, starsSubscription, i2, vy0VarArr, j, (byte) 11);
+                    if (v.f.amount < starsSubscription.pricing.amount) {
+                        long j2 = starsSubscription.pricing.amount;
+                        if (z) {
+                            i = 8;
+                        } else if (j < 0) {
+                            i = 2;
+                        } else {
+                            i = 7;
+                        }
+                        new v8b(activity, this.d, j2, i, str2, g00Var, j).show();
+                        return;
                     }
-                    i6++;
-                } else {
-                    i6 = 0;
-                    break;
+                    g00Var.run();
+                    return;
                 }
-            }
-            crcVar.setPosition(i6);
-            crcVar.I();
-            crcVar.l(false);
-            vsaVar.s();
-        } else if (!z) {
-            crcVar.l(false);
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ru7.C3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == ru7.G3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public ye9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (!(currentView instanceof q7b)) {
-            return null;
-        }
-        return ((q7b) currentView).a;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public crc getViewPager() {
-        return this.b;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        int i;
-        a(false);
-        ru7 f = ru7.f(this.a);
-        if (this.f == 0) {
-            i = ru7.C3;
-        } else {
-            i = ru7.G3;
-        }
-        f.b(this, i);
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        int i;
-        ru7 f = ru7.f(this.a);
-        if (this.f == 0) {
-            i = ru7.C3;
-        } else {
-            i = ru7.G3;
-        }
-        f.n(this, i);
-        super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(y35 y35Var) {
-        View[] viewPages;
-        if (y35Var != null) {
-            r7b r7bVar = this.c;
-            if (r7bVar.h != y35Var) {
-                r7bVar.h = y35Var;
-                crc crcVar = this.b;
-                y35Var.c(crcVar);
-                for (View view : crcVar.getViewPages()) {
-                    if (view instanceof q7b) {
-                        y35Var.b(((q7b) view).a);
+                return;
+            default:
+                x9b x9bVar = (x9b) callback;
+                xa7 xa7Var = (xa7) obj3;
+                gw1 gw1Var = (gw1) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (!x9bVar.J1) {
+                    long value = x9bVar.o1.getValue();
+                    if ((x9bVar.H1 != null || (xa7Var != null && gw1Var != null)) && x9bVar.N1 == null) {
+                        int i3 = this.b;
+                        if (ij7.s1(i3).x2()) {
+                            i5.b(i3);
+                            return;
+                        }
+                        a7b v2 = a7b.v(i3, false);
+                        qg7 qg7Var = new qg7(x9bVar, value, v2, xa7Var, gw1Var, (byte) 21);
+                        if (v2.e && v2.m().amount < value) {
+                            Context context = this.r;
+                            rxb rxbVar = this.d;
+                            long j3 = this.e;
+                            if (z) {
+                                new v8b(context, rxbVar, value, 17, ri3.r(i3, j3), qg7Var, j3).show();
+                                return;
+                            }
+                            if (chat == null) {
+                                str = "";
+                            } else {
+                                str = chat.title;
+                            }
+                            new v8b(context, rxbVar, value, 5, str, qg7Var, j3).show();
+                            return;
+                        }
+                        qg7Var.run();
+                        return;
                     }
+                    return;
                 }
-            }
+                return;
         }
+    }
+
+    public s7b(x9b x9bVar, xa7 xa7Var, gw1 gw1Var, int i, boolean z, Context context, rxb rxbVar, long j, TLRPC.Chat chat) {
+        this.f = x9bVar;
+        this.h = xa7Var;
+        this.n = gw1Var;
+        this.b = i;
+        this.c = z;
+        this.r = context;
+        this.d = rxbVar;
+        this.e = j;
+        this.s = chat;
     }
 }

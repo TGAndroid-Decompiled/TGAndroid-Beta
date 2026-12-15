@@ -1,46 +1,34 @@
 package defpackage;
-public final class kkd extends qkd {
-    public final transient int r;
-    public final transient int s;
-    public final qkd w;
 
-    public kkd(qkd qkdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = qkdVar;
-        this.r = i;
-        this.s = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kkd extends c4 {
+    public static final Parcelable.Creator<kkd> CREATOR = new tod((byte) 16);
+    public final String a;
+
+    public kkd(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof kkd)) {
+            return false;
+        }
+        return ef1.d(this.a, ((kkd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final Object get(int i) {
-        cif.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final qkd subList(int i, int i2) {
-        cif.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a);
+        c9f.s(parcel, r);
     }
 }

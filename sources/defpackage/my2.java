@@ -1,22 +1,33 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class my2 extends o8 {
-    public final ry2 p;
+import android.content.ClipData;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
+public final class my2 implements ny2 {
+    public final ContentInfo.Builder a;
 
-    public my2(ry2 ry2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.p = ry2Var;
+    public my2(ClipData clipData, int i) {
+        this.a = ly2.a(clipData, i);
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        vy2 vy2Var = this.p.a;
-        vy2Var.k = null;
-        vy2Var.K = false;
-        if (vy2Var.R) {
-            vy2Var.b();
-        }
+    public final ry2 build() {
+        return new ry2(new py2(this.a.build()));
+    }
+
+    @Override
+    public final void c(Uri uri) {
+        this.a.setLinkUri(uri);
+    }
+
+    @Override
+    public final void d(int i) {
+        this.a.setFlags(i);
+    }
+
+    @Override
+    public final void setExtras(Bundle bundle) {
+        this.a.setExtras(bundle);
     }
 }

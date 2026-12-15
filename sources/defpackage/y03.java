@@ -1,148 +1,183 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.os.ProfilingResult;
-import android.util.Log;
+import android.content.Context;
+import android.os.Build;
 import android.view.View;
-import j$.util.function.Consumer$CC;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.CopyOption;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.Path;
-import java.util.WeakHashMap;
-import java.util.function.Consumer;
-import org.telegram.messenger.FilesMigrationService;
-public final class y03 implements Consumer {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.text.Collator;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.a;
+public final class y03 extends vf9 {
+    public final Context r;
+    public final HashMap s = new HashMap();
+    public final ArrayList w = new ArrayList();
+    public final b13 x;
 
-    public y03(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        int i;
-        x69 x69Var;
-        float f;
-        float f2;
-        float[] fArr;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((b13) obj3).g((String) obj2, (ProfilingResult) obj);
-                return;
-            case 1:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) obj3;
-                Path path = (Path) obj;
-                boolean z = FilesMigrationService.c;
-                File file = new File((File) obj2, path.getFileName().toString());
-                if (Files.isDirectory(path, new LinkOption[0])) {
-                    filesMigrationService.c(path.toFile(), file);
-                    return;
+    public y03(b13 b13Var, Context context, ArrayList arrayList, boolean z) {
+        Comparator waVar;
+        Locale locale;
+        this.x = b13Var;
+        this.r = context;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                x03 x03Var = (x03) arrayList.get(i);
+                String upperCase = x03Var.a.substring(0, 1).toUpperCase();
+                ArrayList arrayList2 = (ArrayList) this.s.get(upperCase);
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                    this.s.put(upperCase, arrayList2);
+                    this.w.add(upperCase);
                 }
-                try {
-                    Files.move(path, file.toPath(), new CopyOption[0]);
-                } catch (Exception e) {
-                    lf4.g(e, false);
-                    try {
-                        path.toFile().delete();
-                    } catch (Exception e2) {
-                        lf4.g(e2, true);
+                arrayList2.add(x03Var);
+            }
+        } else {
+            try {
+                InputStream open = a.b.getResources().getAssets().open("countries.txt");
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    String[] split = readLine.split(";");
+                    ?? obj = new Object();
+                    obj.a = split[2];
+                    obj.c = split[0];
+                    String str = split[1];
+                    obj.d = str;
+                    if (!str.equals("FT") || !z) {
+                        String upperCase2 = obj.a.substring(0, 1).toUpperCase();
+                        ArrayList arrayList3 = (ArrayList) this.s.get(upperCase2);
+                        if (arrayList3 == null) {
+                            arrayList3 = new ArrayList();
+                            this.s.put(upperCase2, arrayList3);
+                            this.w.add(upperCase2);
+                        }
+                        arrayList3.add(obj);
                     }
                 }
-                filesMigrationService.b++;
-                if (System.currentTimeMillis() > 20 || filesMigrationService.b >= filesMigrationService.a - 1) {
-                    am.f3(new t23(filesMigrationService, filesMigrationService.b, (byte) 10));
-                    return;
-                }
-                return;
-            case 2:
-                r79 r79Var = (r79) obj3;
-                x69 x69Var2 = (x69) obj2;
-                Canvas canvas = (Canvas) obj;
-                y04 y04Var = r79Var.y;
-                RectF rectF = y04Var.N;
-                WeakHashMap weakHashMap = y04Var.O;
-                Paint paint = y04Var.c;
-                long currentTimeMillis = System.currentTimeMillis() - y04.g0;
-                while (i2 < x69Var2.getChildCount()) {
-                    View childAt = x69Var2.getChildAt(i2);
-                    if ((childAt instanceof w69) && childAt.getVisibility() == 0) {
-                        if (!weakHashMap.containsKey(childAt)) {
-                            weakHashMap.put(childAt, Boolean.TRUE);
-                            GradientDrawable gradientDrawable = new GradientDrawable();
-                            gradientDrawable.setColor(-1);
-                            gradientDrawable.setCornerRadius(am.M(10.0f));
-                            f2 = 2.5f;
-                            f = 10.0f;
-                            childAt.setBackground(new RippleDrawable(ColorStateList.valueOf(788529151), null, new InsetDrawable((Drawable) gradientDrawable, (int) am.O(2.5f))));
-                        } else {
-                            f = 10.0f;
-                            f2 = 2.5f;
-                        }
-                        String key = ((w69) childAt).getKey();
-                        if (key != null && (fArr = (float[]) y04Var.n.get(key)) != null) {
-                            float b2 = y04.b(fArr, currentTimeMillis);
-                            if (b2 > 0.004f) {
-                                float translationX = childAt.getTranslationX() + childAt.getLeft();
-                                float translationY = childAt.getTranslationY() + childAt.getTop();
-                                i = i2;
-                                float O = (int) am.O(f2);
-                                x69Var = x69Var2;
-                                rectF.set(translationX + O, translationY + O, (translationX + childAt.getWidth()) - O, (translationY + childAt.getHeight()) - O);
-                                if (!childAt.isPressed()) {
-                                    paint.setColor(788529151);
-                                    paint.setAlpha((int) (46.0f * b2));
-                                    canvas.drawRoundRect(rectF, am.M(f), am.M(f), paint);
-                                }
-                                i2 = i + 1;
-                                x69Var2 = x69Var;
-                            }
-                        }
-                    }
-                    i = i2;
-                    x69Var = x69Var2;
-                    i2 = i + 1;
-                    x69Var2 = x69Var;
-                }
-                if (!r79Var.d.J.isEmpty()) {
-                    r79Var.y.invalidate();
-                    return;
-                }
-                return;
-            default:
-                String str = (String) obj2;
-                k23 k23Var = ((xha) obj3).b;
-                s90 s90Var = new s90(new t90(((Integer) obj).intValue()));
-                try {
-                    k23.g.getClass();
-                    k23.g(k23Var.b.b(str, "profiling-manager-info"), i23.a.k(s90Var));
-                    return;
-                } catch (IOException e3) {
-                    Log.w("FirebaseCrashlytics", "Could not persist Profiling Manager info " + str, e3);
-                    return;
-                }
+                bufferedReader.close();
+                open.close();
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            if (fi6.D0().y != null) {
+                locale = fi6.D0().y;
+            } else {
+                locale = Locale.getDefault();
+            }
+            Collator collator = Collator.getInstance(locale);
+            Objects.requireNonNull(collator);
+            waVar = new to0(collator, (byte) 0);
+        } else {
+            waVar = new wa((byte) 9);
+        }
+        Collections.sort(this.w, waVar);
+        for (ArrayList arrayList4 : this.s.values()) {
+            Collections.sort(arrayList4, new uo0(waVar, (byte) 2));
         }
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+    @Override
+    public final String F(int i) {
+        int S = S(i);
+        ArrayList arrayList = this.w;
+        if (S == -1) {
+            S = arrayList.size() - 1;
+        }
+        return (String) arrayList.get(S);
+    }
+
+    @Override
+    public final void G(ag9 ag9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        ArrayList arrayList = this.w;
+        int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
+        if (i != arrayList.size() - 1) {
+            return size + 1;
+        }
+        return size;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final int R() {
+        return this.w.size();
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        return null;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, bh9 bh9Var) {
+        if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, bh9 bh9Var) {
+        if (bh9Var.f == 0) {
+            x03 x03Var = (x03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
+            nwb nwbVar = (nwb) bh9Var.a;
+            String str = null;
+            CharSequence m = oy3.m(b13.b0(x03Var), nwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            if (this.x.h) {
+                str = "+" + x03Var.c;
+            }
+            nwbVar.c(m, str, false, false);
+        }
+    }
+
+    @Override
+    public final x03 O(int i, int i2) {
+        if (i >= 0) {
+            ArrayList arrayList = this.w;
+            if (i < arrayList.size()) {
+                ArrayList arrayList2 = (ArrayList) this.s.get(arrayList.get(i));
+                if (i2 >= 0 && i2 < arrayList2.size()) {
+                    return (x03) arrayList2.get(i2);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View a0;
+        Context context = this.r;
+        if (i != 0) {
+            a0 = new es3(context, null);
+            a0.setPadding(bm.M(24.0f), bm.M(8.0f), bm.M(24.0f), bm.M(8.0f));
+        } else {
+            a0 = b13.a0(context);
+        }
+        return new bh9(a0);
     }
 }

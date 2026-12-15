@@ -1,75 +1,256 @@
 package defpackage;
 
-import android.util.Pair;
-public final class dm7 implements v6a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+import android.util.Log;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class dm7 {
+    public static final Charset b = Charset.forName("UTF-8");
+    public final eh4 a;
 
-    public dm7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? nkc.T(jArr2[jArr2.length - 1]) : j;
+    public dm7(eh4 eh4Var) {
+        this.a = eh4Var;
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        double d;
-        int f = nkc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public static HashMap a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        HashMap hashMap = new HashMap();
+        Iterator<String> keys = jSONObject.keys();
+        while (keys.hasNext()) {
+            String next = keys.next();
+            String str2 = null;
+            if (!jSONObject.isNull(next)) {
+                str2 = jSONObject.optString(next, null);
+            }
+            hashMap.put(next, str2);
         }
-        long j4 = jArr[i];
-        long j5 = jArr2[i];
-        if (j4 == j2) {
-            d = 0.0d;
+        return hashMap;
+    }
+
+    public static ArrayList b(String str) {
+        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            String string = jSONArray.getString(i);
+            try {
+                arrayList.add(uv9.a(string));
+            } catch (Exception e) {
+                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
+            }
+        }
+        return arrayList;
+    }
+
+    public static String e(List list) {
+        HashMap hashMap = new HashMap();
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < list.size(); i++) {
+            try {
+                jSONArray.put(new JSONObject(uv9.a.u(list.get(i))));
+            } catch (JSONException e) {
+                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
+            }
+        }
+        hashMap.put("rolloutsState", jSONArray);
+        return new JSONObject(hashMap).toString();
+    }
+
+    public static void f(File file) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
+        }
+    }
+
+    public static void g(File file, String str) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", go4.q("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
+        }
+    }
+
+    public final Map c(String str, boolean z) {
+        File b2;
+        FileInputStream fileInputStream;
+        Exception e;
+        eh4 eh4Var = this.a;
+        if (z) {
+            b2 = eh4Var.b(str, "internal-keys");
         } else {
-            d = (j - j2) / (j4 - j2);
+            b2 = eh4Var.b(str, "keys");
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
+        if (b2.exists() && b2.length() != 0) {
+            FileInputStream fileInputStream2 = null;
+            try {
+                fileInputStream = new FileInputStream(b2);
+                try {
+                    try {
+                        HashMap a = a(up2.l(fileInputStream));
+                        up2.b(fileInputStream, "Failed to close user metadata file.");
+                        return a;
+                    } catch (Exception e2) {
+                        e = e2;
+                        Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                        f(b2);
+                        up2.b(fileInputStream, "Failed to close user metadata file.");
+                        return Collections.EMPTY_MAP;
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    fileInputStream2 = fileInputStream;
+                    up2.b(fileInputStream2, "Failed to close user metadata file.");
+                    throw th;
+                }
+            } catch (Exception e3) {
+                fileInputStream = null;
+                e = e3;
+            } catch (Throwable th2) {
+                th = th2;
+                up2.b(fileInputStream2, "Failed to close user metadata file.");
+                throw th;
+            }
+        } else {
+            g(b2, "The file has a length of zero for session: " + str);
+            return Collections.EMPTY_MAP;
+        }
     }
 
-    @Override
-    public final long a() {
-        return -1L;
+    public final String d(String str) {
+        FileInputStream fileInputStream;
+        String str2;
+        File b2 = this.a.b(str, "user-data");
+        Closeable closeable = null;
+        if (b2.exists()) {
+            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
+            try {
+                if (r2 != 0) {
+                    try {
+                        fileInputStream = new FileInputStream(b2);
+                        try {
+                            JSONObject jSONObject = new JSONObject(up2.l(fileInputStream));
+                            if (!jSONObject.isNull("userId")) {
+                                str2 = jSONObject.optString("userId", null);
+                            } else {
+                                str2 = null;
+                            }
+                            String str3 = "Loaded userId " + str2 + " for session " + str;
+                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                                Log.d("FirebaseCrashlytics", str3, null);
+                            }
+                            up2.b(fileInputStream, "Failed to close user metadata file.");
+                            return str2;
+                        } catch (Exception e) {
+                            e = e;
+                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                            f(b2);
+                            up2.b(fileInputStream, "Failed to close user metadata file.");
+                            return null;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        fileInputStream = null;
+                    } catch (Throwable th) {
+                        th = th;
+                        up2.b(closeable, "Failed to close user metadata file.");
+                        throw th;
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                closeable = r2;
+            }
+        }
+        String j = o40.j("No userId set for session ", str);
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        f(b2);
+        return null;
     }
 
-    @Override
-    public final long b() {
-        return 0L;
+    public final void h(String str, Map map, boolean z) {
+        File b2;
+        BufferedWriter bufferedWriter;
+        Exception e;
+        eh4 eh4Var = this.a;
+        if (z) {
+            b2 = eh4Var.b(str, "internal-keys");
+        } else {
+            b2 = eh4Var.b(str, "keys");
+        }
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            String jSONObject = new JSONObject(map).toString();
+            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            try {
+                try {
+                    bufferedWriter.write(jSONObject);
+                    bufferedWriter.flush();
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
+                    f(b2);
+                    up2.b(bufferedWriter, "Failed to close key/value metadata file.");
+                }
+            } catch (Throwable th) {
+                th = th;
+                bufferedWriter2 = bufferedWriter;
+                up2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            bufferedWriter = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            up2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+            throw th;
+        }
+        up2.b(bufferedWriter, "Failed to close key/value metadata file.");
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final long e(long j) {
-        return nkc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override
-    public final p6a f(long j) {
-        Pair i = i(nkc.i0(nkc.j(j, 0L, this.c)), this.b, this.a);
-        s6a s6aVar = new s6a(nkc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new p6a(s6aVar, s6aVar);
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public final void i(String str, String str2) {
+        String obj;
+        BufferedWriter bufferedWriter;
+        File b2 = this.a.b(str, "user-data");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            try {
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("userId", str2);
+                obj = jSONObject.toString();
+                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            bufferedWriter.write(obj);
+            bufferedWriter.flush();
+            up2.b(bufferedWriter, "Failed to close user metadata file.");
+        } catch (Exception e2) {
+            e = e2;
+            bufferedWriter2 = bufferedWriter;
+            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
+            up2.b(bufferedWriter2, "Failed to close user metadata file.");
+        } catch (Throwable th2) {
+            th = th2;
+            bufferedWriter2 = bufferedWriter;
+            up2.b(bufferedWriter2, "Failed to close user metadata file.");
+            throw th;
+        }
     }
 }

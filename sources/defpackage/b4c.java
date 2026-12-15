@@ -1,48 +1,48 @@
 package defpackage;
-public enum b4c extends a5c {
-    public b4c() {
-        super("CommentEnd", 48);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class b4c extends c4 {
+    public static final Parcelable.Creator<b4c> CREATOR = new tod((byte) 9);
+    public final z3c a;
+    public final String b;
+
+    static {
+        new b4c("supported", null);
+        new b4c("not-supported", null);
+    }
+
+    public b4c(String str, String str2) {
+        z6f.h(str);
+        try {
+            this.a = z3c.a(str);
+            this.b = str2;
+        } catch (a4c e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof b4c)) {
+            return false;
+        }
+        b4c b4cVar = (b4c) obj;
+        if (!yff.a(this.a, b4cVar.a) || !yff.a(this.b, b4cVar.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        a2c a2cVar = k2cVar.n;
-        char d = rl1Var.d();
-        z3c z3cVar = a5c.k0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    v2c v2cVar = a5c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            k2cVar.m(this);
-                            StringBuilder sb = a2cVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            k2cVar.c = z3cVar;
-                            return;
-                        }
-                        k2cVar.l(this);
-                        k2cVar.i();
-                        k2cVar.c = v2cVar;
-                        return;
-                    }
-                    k2cVar.i();
-                    k2cVar.c = v2cVar;
-                    return;
-                }
-                k2cVar.m(this);
-                a2cVar.e.append('-');
-                return;
-            }
-            k2cVar.m(this);
-            k2cVar.c = a5c.n0;
-            return;
-        }
-        k2cVar.m(this);
-        StringBuilder sb2 = a2cVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        k2cVar.c = z3cVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.s(parcel, r);
     }
 }

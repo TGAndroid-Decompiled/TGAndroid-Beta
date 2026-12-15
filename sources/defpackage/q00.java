@@ -2,72 +2,42 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-public final class q00 extends z2b {
-    Path I0;
-    public final float[] J0;
-    public final short K0;
-    public final v00 L0;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class q00 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final w00 c;
 
-    public q00(v00 v00Var, Context context, ewb ewbVar, tz tzVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6, int i) {
-        super(context, ewbVar, tzVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
-        this.L0 = v00Var;
-        this.K0 = i;
-        this.I0 = new Path();
-        this.J0 = new float[8];
+    public q00(w00 w00Var, Context context) {
+        super(context);
+        this.c = w00Var;
+        this.a = new RectF();
+        this.b = new RectF();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.I0);
         super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b) {
-            return true;
+        w00 w00Var = this.c;
+        r00 r00Var = w00Var.R1;
+        FrameLayout frameLayout = r00Var.b;
+        RectF rectF = this.a;
+        if (ysc.c(frameLayout, this, rectF)) {
+            TextView textView = w00Var.S1;
+            RectF rectF2 = this.b;
+            if (ysc.c(textView, this, rectF2)) {
+                float M = rectF2.right - bm.M(32.0f);
+                float centerY = rectF2.centerY() - bm.M(16.0f);
+                if (!rectF.isEmpty()) {
+                    canvas.save();
+                    canvas.translate(M, centerY);
+                    canvas.scale(bm.M(32.0f) / rectF.width(), bm.M(32.0f) / rectF.height());
+                    r00Var.b.draw(canvas);
+                    canvas.restore();
+                }
+            }
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final int getFinalHeight() {
-        return am.M(this.K0);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return am.M(this.K0);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        s00 s00Var = this.L0.T1;
-        if (s00Var != null) {
-            s00Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void k(int i) {
-        this.L0.T1.setRibbonColor(i);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = am.M(12.0f);
-        float[] fArr = this.J0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.I0.rewind();
-        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
     }
 }

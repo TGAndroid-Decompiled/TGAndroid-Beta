@@ -1,97 +1,223 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class th1 extends FrameLayout {
-    public final int a;
-    public final ewb b;
-    public final lf0 c;
-    public final View d;
-    public final View e;
-    public final ImageView f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
+public final class th1 extends ClickableSpan {
+    public final byte a = 1;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public th1(int i, ewb ewbVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = ewbVar;
-        lf0 lf0Var = new lf0(context);
-        this.c = lf0Var;
-        lf0Var.setRoundRadius(am.M(46.0f));
-        addView(lf0Var, b1f.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
-        View view = new View(context);
-        this.d = view;
-        int M = am.M(11.0f);
-        int i2 = jwb.d6;
-        Drawable K = jwb.K(M, jwb.w0(i2, ewbVar));
-        dxb M2 = hxb.M(i2);
-        view.setBackground(K);
-        hxb.j(view, K, M2, null, ewbVar);
-        addView(view, b1f.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
-        View view2 = new View(context);
-        this.e = view2;
-        int M3 = am.M(9.665f);
-        int i3 = jwb.jk;
-        Drawable K2 = jwb.K(M3, jwb.w0(i3, ewbVar));
-        dxb M4 = hxb.M(i3);
-        view2.setBackground(K2);
-        hxb.j(view2, K2, M4, null, ewbVar);
-        addView(view2, b1f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleX(0.6f);
-        imageView.setScaleY(0.6f);
-        addView(imageView, b1f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, b1f.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setTypeface(am.o());
-        textView.setTextSize(1, 16.0f);
-        hxb.X(textView, jwb.G6, ewbVar);
-        ru7.i(textView);
-        TextView m = zr8.m(linearLayout, textView, b1f.t(-1, -2, 55, 6, 0, 24, 0), context);
-        this.n = m;
-        m.setMaxLines(1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setTextSize(1, 14.0f);
-        hxb.X(m, jwb.z6, ewbVar);
-        linearLayout.addView(m, b1f.t(-1, -2, 55, 6, 1, 24, 0));
-        ImageView imageView2 = new ImageView(context);
-        this.r = imageView2;
-        hxb.s(imageView2, jwb.M6, ewbVar, PorterDuff.Mode.SRC_IN);
-        imageView2.setImageResource(2131232069);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView2, b1f.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+    public th1(zh1 zh1Var, int i, ru0 ru0Var) {
+        this.d = zh1Var;
+        this.b = i;
+        this.c = ru0Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(am.M(72.0f), getHeight() - 1, getWidth(), getHeight(), jwb.j0);
+    public final void onClick(View view) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                final ru0 ru0Var = (ru0) this.c;
+                q06 K = q06.K((zh1) obj, view);
+                boolean z3 = true;
+                int i = this.b;
+                if (i == 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                K.h(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r2;
+                        ru0 ru0Var2 = ru0Var;
+                        switch (b2) {
+                            case 0:
+                                if (ru0Var2.g != 3) {
+                                    ru0Var2.g = 3;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (ru0Var2.g != 2) {
+                                    ru0Var2.g = 2;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (ru0Var2.g != 1) {
+                                    ru0Var2.g = 1;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, fi6.M0(2131752447, null), z);
+                if (i == 2) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                K.h(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r2;
+                        ru0 ru0Var2 = ru0Var;
+                        switch (b2) {
+                            case 0:
+                                if (ru0Var2.g != 3) {
+                                    ru0Var2.g = 3;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (ru0Var2.g != 2) {
+                                    ru0Var2.g = 2;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (ru0Var2.g != 1) {
+                                    ru0Var2.g = 1;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, fi6.M0(2131752445, null), z2);
+                if (i != 1) {
+                    z3 = false;
+                }
+                K.h(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r2;
+                        ru0 ru0Var2 = ru0Var;
+                        switch (b2) {
+                            case 0:
+                                if (ru0Var2.g != 3) {
+                                    ru0Var2.g = 3;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (ru0Var2.g != 2) {
+                                    ru0Var2.g = 2;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (ru0Var2.g != 1) {
+                                    ru0Var2.g = 1;
+                                    ru0Var2.c = 0;
+                                    ru0Var2.d = false;
+                                    ru0Var2.i = false;
+                                    ru0Var2.f = 0L;
+                                    ru0Var2.j = null;
+                                    ru0Var2.h = false;
+                                    ru0Var2.a();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, fi6.M0(2131752446, null), z3);
+                K.Y(5);
+                K.t = false;
+                K.s = (short) 0;
+                K.d0(bm.M(24.0f), -bm.M(24.0f));
+                K.c0();
+                return;
+            default:
+                Runnable runnable = (Runnable) obj;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(58.0f), 1073741824));
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
+                return;
+            default:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(vxb.u0(this.b, (rxb) this.c));
+                return;
+        }
+    }
+
+    public th1(int i, rxb rxbVar, Runnable runnable) {
+        this.b = i;
+        this.c = rxbVar;
+        this.d = runnable;
     }
 }

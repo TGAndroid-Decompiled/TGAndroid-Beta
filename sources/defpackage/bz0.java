@@ -19,31 +19,31 @@ public final class bz0 extends Dialog {
     public boolean e;
 
     public bz0(mz0 mz0Var) {
-        super(mz0Var.mo21d().getContext(), 2131755352);
+        super(mz0Var.mo22d().getContext(), 2131755352);
         Paint paint = new Paint(1);
         this.d = paint;
         this.a = mz0Var;
-        nz0 mo21d = mz0Var.mo21d();
+        nz0 mo22d = mz0Var.mo22d();
         zy0 zy0Var = new zy0(this, getContext());
         this.c = zy0Var;
-        paint.setColor(jwb.x0(null, jwb.a7, false));
-        az0 az0Var = new az0(mo21d);
+        paint.setColor(vxb.v0(null, vxb.U6, false));
+        az0 az0Var = new az0(mo22d);
         this.b = az0Var;
         setContentView(az0Var, new ViewGroup.LayoutParams(-1, -1));
-        az0Var.addView(zy0Var, b1f.e(-1, -2, 80));
+        az0Var.addView(zy0Var, x2f.e(-1, -2, 80));
         az0Var.setClipToPadding(false);
     }
 
     public static void a(mz0 mz0Var) {
         e S = LaunchActivity.S();
         if (S != null) {
-            if (am.R1() || mz0Var.h() || am.v1(S)) {
+            if (bm.R1() || mz0Var.i() || bm.v1(S)) {
                 bz0 bz0Var = new bz0(mz0Var);
                 if (mz0Var.k(bz0Var)) {
                     az0 az0Var = bz0Var.b;
                     View view = (View) az0Var.a;
-                    am.E2(view);
-                    az0Var.addView(view, b1f.e(-1, -1, 119));
+                    bm.E2(view);
+                    az0Var.addView(view, x2f.e(-1, -1, 119));
                 }
             }
         }
@@ -68,7 +68,7 @@ public final class bz0 extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
@@ -94,13 +94,13 @@ public final class bz0 extends Dialog {
         attributes.flags &= -3;
         attributes.softInputMode = 16;
         attributes.height = -1;
-        am.m(attributes);
+        bm.m(attributes);
         window.setAttributes(attributes);
         window.setStatusBarColor(0);
         az0 az0Var = this.b;
         az0Var.setFitsSystemWindows(true);
         az0Var.setSystemUiVisibility(1792);
         az0Var.setPadding(0, 0, 0, 0);
-        az0Var.setOnApplyWindowInsetsListener(new st((byte) 1));
+        az0Var.setOnApplyWindowInsetsListener(new tt((byte) 1));
     }
 }

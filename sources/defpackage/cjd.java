@@ -1,64 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class cjd extends c4 {
-    public static final Parcelable.Creator<cjd> CREATOR = new jid((byte) 10);
-    public double a;
-    public boolean b;
-    public int c;
-    public us d;
-    public int e;
-    public tnd f;
-    public double h;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public final class cjd implements Runnable {
+    public static final vi0 c = new vi0("RevokeAccessOperation", new String[0]);
+    public final String a;
+    public final xbb b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof cjd)) {
-            return false;
-        }
-        cjd cjdVar = (cjd) obj;
-        if (this.a == cjdVar.a && this.b == cjdVar.b && this.c == cjdVar.c && af1.d(this.d, cjdVar.d) && this.e == cjdVar.e) {
-            tnd tndVar = this.f;
-            if (af1.d(tndVar, tndVar) && this.h == cjdVar.h) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    public cjd(String str) {
+        z6f.f(str);
+        this.a = str;
+        this.b = new xbb(null, (byte) 0);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        double d = this.a;
-        i7f.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        i7f.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        i7f.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        i7f.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        i7f.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        i7f.s(parcel, r);
+    public final void run() {
+        vi0 vi0Var = c;
+        Status status = Status.h;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
+            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                status = Status.e;
+            } else {
+                Log.e(vi0Var.b, vi0Var.b("Unable to revoke access!", new Object[0]));
+            }
+            vi0Var.a("Response Code: " + responseCode, new Object[0]);
+        } catch (IOException e) {
+            Log.e(vi0Var.b, vi0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+        } catch (Exception e2) {
+            Log.e(vi0Var.b, vi0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+        }
+        this.b.a(status);
     }
 }

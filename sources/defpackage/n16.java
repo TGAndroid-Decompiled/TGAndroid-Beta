@@ -1,6 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface n16 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+public final class n16 {
+    public final JsReplyProxyBoundaryInterface a;
+
+    public n16(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
+        this.a = jsReplyProxyBoundaryInterface;
+    }
 }

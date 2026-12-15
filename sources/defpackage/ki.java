@@ -1,24 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-public final class ki extends lf0 {
-    final Path H;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class ki extends FrameLayout {
+    public final dj2[] a;
 
-    public ki(Context context) {
-        super(context);
-        this.H = new Path();
+    public ki(Activity activity, dj2[] dj2VarArr) {
+        super(activity);
+        this.a = dj2VarArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.H.rewind();
-        this.H.addCircle(am.M(54.0f), am.M(53.0f), am.M(14.0f), Path.Direction.CW);
-        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
-        super.onDraw(canvas);
-        canvas.restore();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        dj2[] dj2VarArr = this.a;
+        if (dj2VarArr[0] != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            setMeasuredDimension(measuredWidth, bm.M(7.0f) + dj2VarArr[0].getMeasuredHeight() + measuredHeight);
+        }
     }
 }

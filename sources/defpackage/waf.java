@@ -1,28 +1,22 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class waf implements Callable {
-    public final byte a;
-    public final jra b;
-
-    public waf(jra jraVar, byte b) {
-        this.a = b;
-        this.b = jraVar;
-    }
-
-    @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+public abstract class waf {
+    public static final Object a(Task task, tw5 tw5Var) {
+        if (task.isComplete()) {
+            Exception exception = task.getException();
+            if (exception == null) {
+                if (!task.isCanceled()) {
+                    return task.getResult();
+                }
+                throw new CancellationException("Task " + task + " was cancelled normally.");
+            }
+            throw exception;
         }
+        jc1 jc1Var = new jc1(1, t0f.a(tw5Var));
+        jc1Var.s();
+        task.addOnCompleteListener(kr3.b, new uz8(jc1Var, (byte) 18));
+        return jc1Var.q();
     }
 }

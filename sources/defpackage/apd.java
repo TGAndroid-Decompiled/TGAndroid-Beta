@@ -1,5 +1,4 @@
 package defpackage;
-public final class apd {
-    public final Object a = new Object();
-    public long b = Long.MIN_VALUE;
+public abstract class apd {
+    public static final iuf a = new iuf((byte) 19);
 }

@@ -1,83 +1,92 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
-public final class u75 implements Runnable {
+public final class u75 implements jmc {
     public final byte a;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final c b;
 
-    public u75(ms7 ms7Var, TLObject tLObject, is7 is7Var, int i, String str, boolean z) {
-        this.a = (byte) 1;
-        this.d = ms7Var;
-        this.e = tLObject;
-        this.f = is7Var;
-        this.b = i;
-        this.h = str;
-        this.c = z;
+    public u75(c cVar, byte b) {
+        this.a = b;
+        this.b = cVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u75.run():void");
-    }
-
-    public u75(vg8 vg8Var, String str, int i, TLObject tLObject, boolean z, TLRPC.User user) {
-        this.a = (byte) 2;
-        this.d = vg8Var;
-        this.e = str;
-        this.b = i;
-        this.f = tLObject;
-        this.c = z;
-        this.h = user;
-    }
-
-    public u75(cq9 cq9Var, Uri uri, boolean z, String str, int i, wl0 wl0Var) {
-        this.a = (byte) 3;
-        this.d = cq9Var;
-        this.e = uri;
-        this.c = z;
-        this.f = str;
-        this.b = i;
-        this.h = wl0Var;
-    }
-
-    public u75(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
-        this.a = (byte) 6;
-        this.d = activity;
-        this.b = i;
-        this.e = inputGroupCall;
-        this.c = z;
-        this.f = groupCall;
-        this.h = hashSet;
-    }
-
-    public u75(Object obj, TLObject tLObject, int i, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = tLObject;
-        this.b = i;
-        this.f = obj2;
-        this.h = obj3;
-        this.c = z;
-    }
-
-    public u75(c cVar, boolean z, g85 g85Var, TL_wallet.proofChallenge proofchallenge, int i, qkc qkcVar) {
-        this.a = (byte) 0;
-        this.d = cVar;
-        this.c = z;
-        this.e = g85Var;
-        this.f = proofchallenge;
-        this.b = i;
-        this.h = qkcVar;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.F = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.W();
+                    return;
+                }
+                return;
+            case 1:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    if (tL_error2 != null) {
+                        str = tL_error2.text;
+                    }
+                    sb.append(str);
+                    c.m(sb.toString());
+                    cVar.p0();
+                    return;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (walletState instanceof TL_wallet.TL_walletState) {
+                    TL_wallet.WalletState walletState2 = cVar.e;
+                    if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                        TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                        if (currentTimeMillis - cVar.k < 30000) {
+                            tL_walletState2.balance = tL_walletState.balance;
+                        } else {
+                            cVar.l = false;
+                        }
+                        cVar.e = walletState;
+                        cVar.Y();
+                        cVar.W();
+                        cVar.p0();
+                        return;
+                    }
+                }
+                cVar.l = false;
+                cVar.e = walletState;
+                cVar.Y();
+                cVar.W();
+                cVar.p0();
+                return;
+            default:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                cVar.E = -1;
+                if (updates == null) {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    if (tL_error3 != null) {
+                        str = tL_error3.text;
+                    }
+                    sb2.append(str);
+                    c.m(sb2.toString());
+                    return;
+                }
+                Utilities.d.b(new pi4(cVar, updates, (byte) 18));
+                return;
+        }
     }
 }

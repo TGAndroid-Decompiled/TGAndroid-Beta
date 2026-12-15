@@ -1,89 +1,88 @@
 package defpackage;
 
-import android.graphics.Paint;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
 public final class yg8 extends FrameLayout {
-    public wg8[] a;
-    public lt6[] b;
-    public int c;
-    public xg8 d;
-    public Paint e;
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
+    public int d;
+    public final int[] e;
 
-    public final void a(int i, lt6 lt6Var) {
-        this.b[i] = lt6Var;
-        wg8[] wg8VarArr = this.a;
-        if (lt6Var != null) {
-            vt6 vt6Var = lt6Var.d;
-            wg8 wg8Var = wg8VarArr[i];
-            lf0 lf0Var = wg8Var.a;
-            lf0Var.r();
-            if (vt6Var != null && vt6Var.I != null) {
-                lf0Var.s(vt6Var.J, vt6Var.K, true);
-                boolean z = vt6Var.b;
-                int i2 = vt6Var.C;
-                if (z) {
-                    StringBuilder m = gp9.m(i2, "vthumb://", ":");
-                    m.append(vt6Var.I);
-                    lf0Var.p(m.toString(), null, jwb.R4);
-                } else {
-                    StringBuilder m2 = gp9.m(i2, "thumb://", ":");
-                    m2.append(vt6Var.I);
-                    lf0Var.p(m2.toString(), null, jwb.R4);
-                }
-            } else {
-                lf0Var.setImageDrawable(jwb.R4);
-            }
-            wg8Var.b.setText(lt6Var.c);
-            wg8Var.c.setText(String.format("%d", Integer.valueOf(lt6Var.e.size())));
-            return;
+    public yg8(Context context) {
+        super(context);
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setGravity(5);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, x2f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(bm.M(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, x2f.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new zb7(this, (byte) 15));
         }
-        wg8VarArr[i].setVisibility(4);
+        addView(this.b, x2f.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
+    }
+
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        int i;
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = linearLayout.getChildAt(i2);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                if (this.d == iArr[intValue]) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                radioButton.a(z2, z);
+                if (intValue == 0) {
+                    i = -1;
+                } else {
+                    i = iArr[intValue];
+                }
+                radioButton.b(i, i);
+            }
+        }
+    }
+
+    public int getCurrentColor() {
+        return this.d;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int M;
-        View[] viewArr = this.a;
-        if (am.R1()) {
-            M = ((am.M(490.0f) - am.M(12.0f)) - (am.M(4.0f) * (this.c - 1))) / this.c;
-        } else {
-            M = ((am.q.x - am.M(12.0f)) - (am.M(4.0f) * (this.c - 1))) / this.c;
-        }
-        for (int i3 = 0; i3 < this.c; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = am.M(4.0f);
-            layoutParams.leftMargin = (am.M(4.0f) + M) * i3;
-            layoutParams.width = M;
-            layoutParams.height = M;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        super.onMeasure(i, zr8.B(4.0f, M, 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
     }
 
-    public void setAlbumsCount(int i) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            wg8[] wg8VarArr = this.a;
-            if (i3 < wg8VarArr.length) {
-                wg8 wg8Var = wg8VarArr[i3];
-                if (i3 < i) {
-                    i2 = 0;
-                } else {
-                    i2 = 4;
-                }
-                wg8Var.setVisibility(i2);
-                i3++;
-            } else {
-                this.c = i;
-                return;
-            }
-        }
-    }
-
-    public void setDelegate(xg8 xg8Var) {
-        this.d = xg8Var;
+    @Override
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

@@ -1,51 +1,46 @@
 package defpackage;
-public final class x9 {
-    public final byte a;
-    public final String b;
-    public final v9 c;
-    public final is2 d;
 
-    public x9(is2 is2Var, String str, v9 v9Var, byte b) {
-        this.a = b;
-        this.d = is2Var;
-        this.b = str;
-        this.c = v9Var;
+import android.os.Bundle;
+import java.util.HashMap;
+public final class x9 implements s96 {
+    public final String a;
+    public final u9 b;
+    public final w9 c;
+    public final us2 d;
+
+    public x9(us2 us2Var, String str, u9 u9Var, w9 w9Var) {
+        this.d = us2Var;
+        this.a = str;
+        this.b = u9Var;
+        this.c = w9Var;
     }
 
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        is2 is2Var = this.d;
-        v9 v9Var = this.c;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) is2Var.b.get(str);
-                if (num != null) {
-                    is2Var.d.add(str);
-                    try {
-                        is2Var.b(num.intValue(), v9Var, obj);
-                        return;
-                    } catch (Exception e) {
-                        is2Var.d.remove(str);
-                        throw e;
-                    }
-                }
-                ul4.k("Attempting to launch an unregistered ActivityResultLauncher with contract ", v9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
-                return;
-            default:
-                Integer num2 = (Integer) is2Var.b.get(str);
-                if (num2 != null) {
-                    is2Var.d.add(str);
-                    try {
-                        is2Var.b(num2.intValue(), v9Var, obj);
-                        return;
-                    } catch (Exception e2) {
-                        is2Var.d.remove(str);
-                        throw e2;
-                    }
-                }
-                ul4.k("Attempting to launch an unregistered ActivityResultLauncher with contract ", v9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
-                return;
+    @Override
+    public final void b(v96 v96Var, l96 l96Var) {
+        boolean equals = l96.ON_START.equals(l96Var);
+        String str = this.a;
+        us2 us2Var = this.d;
+        if (equals) {
+            HashMap hashMap = us2Var.e;
+            Bundle bundle = us2Var.g;
+            HashMap hashMap2 = us2Var.f;
+            u9 u9Var = this.b;
+            w9 w9Var = this.c;
+            hashMap.put(str, new z9(u9Var, w9Var));
+            if (hashMap2.containsKey(str)) {
+                Object obj = hashMap2.get(str);
+                hashMap2.remove(str);
+                u9Var.g(obj);
+            }
+            t9 t9Var = (t9) bundle.getParcelable(str);
+            if (t9Var != null) {
+                bundle.remove(str);
+                u9Var.g(w9Var.a(t9Var.b, t9Var.a));
+            }
+        } else if (l96.ON_STOP.equals(l96Var)) {
+            us2Var.e.remove(str);
+        } else if (l96.ON_DESTROY.equals(l96Var)) {
+            us2Var.e(str);
         }
     }
 }

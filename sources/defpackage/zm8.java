@@ -1,13 +1,14 @@
 package defpackage;
-
-import android.media.MediaRouter;
 public final class zm8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public l07 c;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final boolean d;
 
-    public zm8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+    public zm8(int i, int i2, String str, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = z;
     }
 }

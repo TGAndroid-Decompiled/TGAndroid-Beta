@@ -1,95 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class po8 extends View {
-    public final Drawable a;
-    public final on0 b;
-    public final byte c;
-    public qo8 d;
+import android.util.SparseBooleanArray;
+public final class po8 {
+    public static final fo4 b;
+    public static final fo4 c;
+    public final w41 a;
 
-    public po8(Context context, int i) {
-        super(context);
-        this.b = new on0(380L, this, r63.h);
-        this.c = i;
-        Drawable e = j10.e(context, 2131232515);
-        this.a = e;
-        hxb.x(this, e, jwb.o7, null, PorterDuff.Mode.SRC_IN);
+    static {
+        int[] iArr;
+        int[] iArr2;
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            a7f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        a7f.p(!false);
+        b = new fo4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            a7f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        a7f.p(!false);
+        c = new fo4(sparseBooleanArray2);
     }
 
-    public final void a(qo8 qo8Var, boolean z) {
-        boolean z2;
-        qo8 qo8Var2;
-        qo8 qo8Var3;
-        if (qo8Var != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.a(z2, z);
-        if (isAttachedToWindow() && (qo8Var3 = this.d) != null) {
-            qo8Var3.b();
-        }
-        this.d = qo8Var;
-        if (isAttachedToWindow() && (qo8Var2 = this.d) != null) {
-            qo8Var2.a(this);
-        }
+    public po8(qo8 qo8Var) {
+        w41 w41Var = new w41();
+        this.a = w41Var;
+        w41Var.c(qo8Var.a);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qo8 qo8Var = this.d;
-        if (qo8Var != null) {
-            qo8Var.a(this);
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
         }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        qo8 qo8Var = this.d;
-        if (qo8Var != null) {
-            qo8Var.b();
-        }
+    public final qo8 b() {
+        return new qo8(this.a.f());
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int M = am.M(f3);
-            canvas.save();
-            canvas.translate((getWidth() - M) / 2, (getHeight() - M) / 2);
-            canvas.scale(f, f, am.M(f3) / 2.0f, am.M(f3) / 2.0f);
-            qo8 qo8Var = this.d;
-            if (qo8Var != null) {
-                qo8Var.c(canvas, am.M(f3), am.M(f3));
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = am.M(24.0f);
-        int i5 = (i - M) / 2;
-        int i6 = (i2 - M) / 2;
-        this.a.setBounds(i5, i6, i5 + M, M + i6);
+    public po8() {
+        this.a = new w41();
     }
 }

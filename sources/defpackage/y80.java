@@ -1,24 +1,24 @@
 package defpackage;
+public final class y80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-import android.os.Build;
-public final class y80 implements fy7 {
-    public static final y80 a = new Object();
-    public static final be4 b = be4.c("packageName");
-    public static final be4 c = be4.c("versionName");
-    public static final be4 d = be4.c("appBuildVersion");
-    public static final be4 e = be4.c("deviceManufacturer");
-    public static final be4 f = be4.c("currentProcessDetails");
-    public static final be4 g = be4.c("appProcessDetails");
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        rk rkVar = (rk) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, rkVar.a);
-        gy7Var.a(c, rkVar.b);
-        gy7Var.a(d, rkVar.c);
-        gy7Var.a(e, Build.MANUFACTURER);
-        gy7Var.a(f, rkVar.d);
-        gy7Var.a(g, rkVar.e);
+    public final float a(long j) {
+        long j2 = this.d;
+        if (j < j2) {
+            return 0.0f;
+        }
+        long j3 = this.f;
+        if (j3 >= 0 && j >= j3) {
+            float f = this.g;
+            return (ke6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        }
+        return ke6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

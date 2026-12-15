@@ -1,17 +1,16 @@
 package defpackage;
-public final class cae implements fy7 {
-    public static final cae a = new Object();
+public interface cae {
+    Object a();
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, cqd cqdVar);
+
+    void d(dyd dydVar, dyd dydVar2);
+
+    int e(dyd dydVar);
+
+    boolean f(dyd dydVar, dyd dydVar2);
+
+    boolean g(Object obj);
 }

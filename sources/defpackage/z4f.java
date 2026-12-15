@@ -1,17 +1,18 @@
 package defpackage;
-public final class z4f implements fy7 {
-    public static final z4f a = new Object();
+public final class z4f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public z4f(n4f n4fVar) {
+        this.a = n4fVar.a;
+        this.b = n4fVar.b;
+        this.c = n4fVar.c;
+        this.d = n4fVar.d;
+        this.e = n4fVar.e;
+        this.f = n4fVar.f;
     }
 }

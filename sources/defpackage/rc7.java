@@ -1,202 +1,194 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-public final class rc7 implements Runnable {
-    public final byte a;
-    public final li7 b;
-    public final TLObject c;
+import org.telegram.ui.ActionBar.e;
+public final class rc7 implements fd9 {
+    public final e a;
+    public final yc7 b;
 
-    public rc7(li7 li7Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = li7Var;
-        this.c = tLObject;
+    public rc7(yc7 yc7Var, e eVar) {
+        this.b = yc7Var;
+        this.a = eVar;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        Set set;
-        boolean z2;
+    public final void m(View view, ud9 ud9Var, boolean z, boolean z2) {
         boolean z3;
-        byte b = this.a;
-        boolean z4 = true;
-        li7 li7Var = this.b;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                li7Var.n2 = false;
-                SharedPreferences.Editor edit = li7Var.Z3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                li7Var.getUserConfig().U = true;
-                li7Var.getUserConfig().u(false);
-                return;
-            case 1:
-                li7Var.M0 = false;
-                ArrayList arrayList = li7Var.O0;
-                arrayList.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList.addAll(((Vector) tLObject).objects);
+        byte b;
+        long j;
+        boolean z4;
+        TLRPC.TL_availableEffect Z0;
+        ud9 ud9Var2;
+        e eVar;
+        boolean z5;
+        boolean z6;
+        ud9 ud9Var3;
+        ud9 ud9Var4 = ud9Var;
+        if (ud9Var4 != null) {
+            yc7 yc7Var = this.b;
+            qc7 qc7Var = yc7Var.e0;
+            oc7 oc7Var = yc7Var.a0;
+            int i = yc7Var.c;
+            if (qc7Var != null) {
+                if (!wkc.h(i).p() && ud9Var4.d) {
+                    z3 = true;
+                } else {
+                    z3 = false;
                 }
-                li7Var.getNotificationCenter().k(190, new Object[0]);
-                return;
-            case 2:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = li7Var.Z3.edit();
-                    if (tL_reactionsNotifySettings.messages_notify_from != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    edit2.putBoolean("EnableReactionsMessages", z);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings.stories_notify_from == null) {
-                        z4 = false;
-                    }
-                    edit2.putBoolean("EnableReactionsStories", z4);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    li7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                    li7Var.getNotificationCenter().k(45, new Object[0]);
-                    return;
-                }
-                return;
-            case 3:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    li7Var.g5 = (TL_account.contentSettings) tLObject;
-                    li7Var.f5 = System.currentTimeMillis();
-                }
-                li7Var.d5 = false;
-                TL_account.contentSettings contentsettings = li7Var.g5;
-                if (contentsettings != null && (set = li7Var.N3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = li7Var.a4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", li7Var.N3).apply();
-                    }
-                }
-                ArrayList arrayList2 = li7Var.e5;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        ((xkc) obj).a(li7Var.g5);
-                    }
-                    li7Var.e5.clear();
-                    li7Var.e5 = null;
-                }
-                li7Var.getNotificationCenter().k(248, new Object[0]);
-                return;
-            case 4:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                li7Var.k4(tL_help_recentMeUrls.users, false);
-                li7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList3 = li7Var.s;
-                arrayList3.clear();
-                arrayList3.addAll(tL_help_recentMeUrls.urls);
-                li7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 5:
-                li7Var.m2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = li7Var.Z3.edit();
-                    if (tL_reactionsNotifySettings2.messages_notify_from != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsMessages", z2);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings2.stories_notify_from != null) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsStories", z3);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    li7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                }
-                if (li7Var.m2 == 0) {
-                    li7Var.getUserConfig().T = true;
-                    li7Var.getUserConfig().u(false);
-                    return;
-                }
-                return;
-            case 6:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        li7 li7Var2 = this.b;
-                        if (i2 < size2) {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    if (j2 != 0) {
-                                        j = -j2;
-                                    } else {
-                                        j = -peer.channel_id;
-                                    }
-                                }
-                                long j3 = j;
-                                li7Var2.getMessagesStorage().I1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) li7Var2.T.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        li7Var2.p2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
+                yd2 yd2Var = yc7Var.Q;
+                if (yd2Var != null) {
+                    xa7 messageObject = yd2Var.getMessageObject();
+                    if (messageObject != null) {
+                        TLRPC.Message message = messageObject.k;
+                        long j2 = message.effect;
+                        long j3 = ud9Var4.c;
+                        int i2 = (j3 > j2 ? 1 : (j3 == j2 ? 0 : -1));
+                        b = 4;
+                        int i3 = message.flags2;
+                        if (i2 == 0) {
+                            message.flags2 = i3 & (-5);
+                            message.effect = 0L;
+                            z5 = true;
                         } else {
-                            li7Var2.getUserConfig().x = true;
-                            li7Var2.getUserConfig().u(false);
-                            li7Var2.getNotificationCenter().k(2, 256);
-                            li7Var2.Y1 = false;
-                            return;
+                            message.flags2 = i3 | 4;
+                            message.effect = j3;
+                            z5 = false;
                         }
+                        if (!z3) {
+                            yd2 yd2Var2 = yc7Var.Q;
+                            sa7 j4 = yc7Var.j(messageObject);
+                            if (yc7Var.N.size() > 1) {
+                                z6 = true;
+                            } else {
+                                z6 = false;
+                            }
+                            yd2Var2.A3(messageObject, j4, z6, false, false, false);
+                            qc7 qc7Var2 = yc7Var.e0;
+                            if (z5) {
+                                ud9Var3 = null;
+                            } else {
+                                ud9Var3 = ud9Var4;
+                            }
+                            qc7Var2.setSelectedReactionAnimated(ud9Var3);
+                            if (yc7Var.e0.getReactionsWindow() != null && yc7Var.e0.getReactionsWindow().m != null) {
+                                v73 v73Var = yc7Var.e0.getReactionsWindow().m;
+                                if (z5) {
+                                    ud9Var4 = null;
+                                }
+                                v73Var.setSelectedReaction(ud9Var4);
+                                yc7Var.e0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        oc7Var.c();
+                        if (!z5) {
+                            oc7Var.n(yc7Var.Q, 0, false, false);
+                        }
+                        if (z3) {
+                            TLRPC.Message message2 = messageObject.k;
+                            message2.effect = j2;
+                            if (j2 == 0) {
+                                message2.flags2 &= -5;
+                            }
+                        }
+                        pc7 pc7Var = yc7Var.X;
+                        if (pc7Var != null) {
+                            pc7Var.setEffect(messageObject.k.effect);
+                        }
+                        yc7Var.m(messageObject.k.effect);
+                    } else {
+                        return;
                     }
                 } else {
-                    return;
+                    b = 4;
+                    if (yc7Var.l0 != null) {
+                        long j5 = ud9Var4.c;
+                        if (j5 == yc7Var.I) {
+                            yc7Var.I = 0L;
+                            z4 = true;
+                            j = 0;
+                        } else {
+                            yc7Var.I = j5;
+                            j = j5;
+                            z4 = false;
+                        }
+                        pc7 pc7Var2 = yc7Var.X;
+                        if (pc7Var2 != null) {
+                            pc7Var2.setEffect(j);
+                        }
+                        yc7Var.m(yc7Var.I);
+                        if (!z3) {
+                            if (yc7Var.I == 0) {
+                                Z0 = null;
+                            } else {
+                                Z0 = ij7.s1(i).Z0(yc7Var.I);
+                            }
+                            om omVar = yc7Var.J;
+                            if (omVar != null) {
+                                if (yc7Var.I != 0 && Z0 != null) {
+                                    omVar.g(oy3.g(Z0.emoticon), true);
+                                } else {
+                                    omVar.g(null, true);
+                                }
+                            }
+                            qc7 qc7Var3 = yc7Var.e0;
+                            if (z4) {
+                                ud9Var2 = null;
+                            } else {
+                                ud9Var2 = ud9Var4;
+                            }
+                            qc7Var3.setSelectedReactionAnimated(ud9Var2);
+                            if (yc7Var.e0.getReactionsWindow() != null && yc7Var.e0.getReactionsWindow().m != null) {
+                                v73 v73Var2 = yc7Var.e0.getReactionsWindow().m;
+                                if (z4) {
+                                    ud9Var4 = null;
+                                }
+                                v73Var2.setSelectedReaction(ud9Var4);
+                                yc7Var.e0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        oc7Var.c();
+                        if (!z4) {
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            long j6 = yc7Var.I;
+                            tL_message.effect = j6;
+                            if (j6 != 0) {
+                                tL_message.flags2 |= 4;
+                            }
+                            yc7Var.a0.d(null, 0, null, new xa7(i, tL_message, false, false), 0, false, false, 0.0f, 0.0f, true);
+                        }
+                    }
                 }
-                break;
-            default:
-                li7Var.Z3((TLRPC.Updates) tLObject, false);
-                return;
+                if (z3 && (eVar = this.a) != null) {
+                    new m41(yc7Var.G, yc7Var.b).Q(2131624214, 36, bm.Q2(fi6.M0(2131754238, null), -1, 2, new hh0(eVar, b), null)).j();
+                }
+                yc7Var.H.invalidate();
+            }
         }
+    }
+
+    @Override
+    public final boolean n() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,45 +1,37 @@
 package defpackage;
+
+import org.telegram.tgnet.TLObject;
 public final class vn1 implements Runnable {
     public final byte a;
-    public final hw1 b;
-    public final a2a c;
-    public final String d;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public vn1(hw1 hw1Var, a2a a2aVar, String str, byte b) {
+    public vn1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
         this.a = b;
-        this.b = hw1Var;
-        this.c = a2aVar;
-        this.d = str;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        a2a a2aVar = this.c;
-        hw1 hw1Var = this.b;
-        switch (b) {
-            case 0:
-                a2aVar.dismiss();
-                am.g(str);
-                m41.b0(hw1Var).i(jh6.M0(2131745993, null)).j();
-                return;
-            case 1:
-                hw1Var.getClass();
-                a2aVar.dismiss();
-                am.g(str);
-                m41.b0(hw1Var).i(jh6.M0(2131742771, null)).j();
-                return;
-            case 2:
-                a2aVar.dismiss();
-                am.g("@".concat(str));
-                m41.b0(hw1Var).i(jh6.M0(2131743239, null)).j();
-                return;
-            default:
-                a2aVar.dismiss();
-                am.g(str);
-                m41.b0(hw1Var).i(jh6.M0(2131752528, null)).j();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn1.run():void");
+    }
+
+    public vn1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = tLObject;
+        this.h = obj4;
+        this.b = j;
     }
 }

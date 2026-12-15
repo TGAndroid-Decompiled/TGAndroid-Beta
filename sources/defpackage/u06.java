@@ -1,53 +1,51 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class u06 extends CancellationException {
-    public final transient t06 a;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
+public final class u06 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a = true;
+    public final w06 b;
 
-    public u06(String str, Throwable th, t06 t06Var) {
-        super(str);
-        this.a = t06Var;
-        if (th != null) {
-            initCause(th);
-        }
+    public u06(w06 w06Var) {
+        this.b = w06Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof u06) {
-                u06 u06Var = (u06) obj;
-                if (!fx5.a(u06Var.getMessage(), getMessage()) || !fx5.a(u06Var.a, this.a) || !fx5.a(u06Var.getCause(), getCause())) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
         return true;
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
-        } else {
-            i = 0;
+    public final void onLongPress(MotionEvent motionEvent) {
+        bh9 V;
+        if (this.a) {
+            w06 w06Var = this.b;
+            View m = w06Var.m(motionEvent);
+            t06 t06Var = w06Var.y;
+            if (m != null && (V = w06Var.I.V(m)) != null) {
+                RecyclerView recyclerView = w06Var.I;
+                int f = t06Var.f(recyclerView, V);
+                WeakHashMap weakHashMap = jrc.a;
+                if ((t06Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
+                    int pointerId = motionEvent.getPointerId(0);
+                    int i = w06Var.x;
+                    if (pointerId == i) {
+                        int findPointerIndex = motionEvent.findPointerIndex(i);
+                        float x = motionEvent.getX(findPointerIndex);
+                        float y = motionEvent.getY(findPointerIndex);
+                        w06Var.d = x;
+                        w06Var.e = y;
+                        w06Var.r = 0.0f;
+                        w06Var.n = 0.0f;
+                        if (t06Var.l()) {
+                            w06Var.q(V, 2);
+                        }
+                    }
+                }
+            }
         }
-        return hashCode + i;
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
     }
 }

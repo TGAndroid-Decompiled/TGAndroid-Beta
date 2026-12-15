@@ -1,44 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
-public final class e87 extends kd6 implements p77 {
-    public static final Method U;
-    public ou9 T;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
+import java.util.ArrayList;
+public final class e87 extends BaseAdapter {
+    public final h87 a;
+    public int b = -1;
+    public boolean c;
+    public final boolean d;
+    public final LayoutInflater e;
+    public final int f;
 
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+    public e87(h87 h87Var, LayoutInflater layoutInflater, boolean z, int i) {
+        this.d = z;
+        this.e = layoutInflater;
+        this.a = h87Var;
+        this.f = i;
+        a();
+    }
+
+    public final void a() {
+        h87 h87Var = this.a;
+        l87 l87Var = h87Var.v;
+        if (l87Var != null) {
+            h87Var.i();
+            ArrayList arrayList = h87Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((l87) arrayList.get(i)) == l87Var) {
+                    this.b = i;
+                    return;
+                }
             }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
         }
+        this.b = -1;
     }
 
     @Override
-    public final void g(m77 m77Var, q77 q77Var) {
-        ou9 ou9Var = this.T;
-        if (ou9Var != null) {
-            ou9Var.g(m77Var, q77Var);
+    public final l87 getItem(int i) {
+        ArrayList l;
+        boolean z = this.d;
+        h87 h87Var = this.a;
+        if (z) {
+            h87Var.i();
+            l = h87Var.j;
+        } else {
+            l = h87Var.l();
         }
+        int i2 = this.b;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (l87) l.get(i);
     }
 
     @Override
-    public final void p(m77 m77Var, q77 q77Var) {
-        ou9 ou9Var = this.T;
-        if (ou9Var != null) {
-            ou9Var.p(m77Var, q77Var);
+    public final int getCount() {
+        ArrayList l;
+        boolean z = this.d;
+        h87 h87Var = this.a;
+        if (z) {
+            h87Var.i();
+            l = h87Var.j;
+        } else {
+            l = h87Var.l();
         }
+        if (this.b < 0) {
+            return l.size();
+        }
+        return l.size() - 1;
     }
 
     @Override
-    public final eu3 q(Context context, boolean z) {
-        d87 d87Var = new d87(context, z);
-        d87Var.setHoverListener(this);
-        return d87Var;
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        int i2;
+        boolean z = false;
+        if (view == null) {
+            view = this.e.inflate(this.f, viewGroup, false);
+        }
+        int i3 = getItem(i).b;
+        int i4 = i - 1;
+        if (i4 >= 0) {
+            i2 = getItem(i4).b;
+        } else {
+            i2 = i3;
+        }
+        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
+        if (this.a.m() && i3 != i2) {
+            z = true;
+        }
+        listMenuItemView.setGroupDividerEnabled(z);
+        d97 d97Var = (d97) view;
+        if (this.c) {
+            listMenuItemView.setForceShowIcon(true);
+        }
+        d97Var.a(getItem(i));
+        return view;
+    }
+
+    @Override
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

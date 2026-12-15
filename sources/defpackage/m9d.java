@@ -1,50 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegateTimestamp;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.utils.twidget.w;
-public final class m9d implements l9d, RequestDelegateTimestamp {
-    public final Object a;
-    public final Object b;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class m9d {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public m9d(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public m9d(String str) {
+        if (hbf.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
+        }
+        ei6.j("'name' is not a valid token.");
+        throw null;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error, long j) {
-        ArrayList<TL_phone.TL_groupCallStreamChannel> arrayList;
-        r11 r11Var = (r11) this.a;
-        m01 m01Var = (m01) this.b;
-        long j2 = 0;
-        if (tLObject instanceof TL_phone.groupCallStreamChannels) {
-            arrayList = ((TL_phone.groupCallStreamChannels) tLObject).channels;
-            if (!arrayList.isEmpty() && arrayList.get(0).last_timestamp_ms > 0) {
-                j2 = arrayList.get(0).last_timestamp_ms + 1000;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
             }
-        } else {
-            arrayList = null;
         }
-        r11Var.e.execute(new rf7(r11Var, arrayList, m01Var, j2, (byte) 3));
-    }
-
-    @Override
-    public final Object run() {
-        w wVar = (w) this.a;
-        byte[] bArr = (byte[]) this.b;
-        synchronized (wVar) {
-            if (bArr != null) {
-                if (wVar.d.size() + bArr.length <= 16777216) {
-                    wVar.d.write(bArr, 0, bArr.length);
-                }
-            }
-            wVar.d.reset();
-            throw new IllegalStateException("Widget engine: argument too large");
-        }
-        return null;
+        return sb.toString();
     }
 }

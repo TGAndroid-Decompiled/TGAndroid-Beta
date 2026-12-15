@@ -1,26 +1,11 @@
 package defpackage;
+public final class rl4 extends cn9 {
+    public final float c;
+    public final int d;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-public final class rl4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
-
-    public rl4(Context context) {
-        this.a = context;
-    }
-
-    @Override
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (sl4.k) {
-            Iterator it = ((ht) sl4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((sl4) it.next()).e();
-            }
-        }
-        this.a.unregisterReceiver(this);
+    public rl4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
     }
 }

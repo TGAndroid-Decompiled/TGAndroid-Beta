@@ -1,49 +1,54 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-public final class w8c extends BroadcastReceiver {
-    public x8c a;
-    public final x8c b;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class w8c extends lb6 {
+    public boolean I;
+    public final s9c J;
 
-    public w8c(x8c x8cVar, x8c x8cVar2) {
-        this.b = x8cVar;
-        this.a = x8cVar2;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
+    public w8c(s9c s9cVar) {
+        this.J = s9cVar;
     }
 
     @Override
-    public final synchronized void onReceive(Context context, Intent intent) {
-        boolean z;
-        x8c x8cVar = this.a;
-        if (x8cVar == null) {
+    public final void a0(yj2 yj2Var, yg9 yg9Var) {
+        boolean z = o21.a;
+        try {
+            super.a0(yj2Var, yg9Var);
+        } catch (IndexOutOfBoundsException e) {
+            zf4.g(e, true);
+            bm.f3(new vtb(this, (byte) 16));
+        }
+    }
+
+    @Override
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.J.O.getPaddingTop();
+        }
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r17, defpackage.yj2 r18, defpackage.yg9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w8c.n0(int, yj2, yg9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, yg9 yg9Var, int i) {
+        if (this.J.y > 0 && i == 1) {
+            super.u0(recyclerView, yg9Var, i);
             return;
         }
-        if (!x8cVar.d()) {
-            return;
-        }
-        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-        }
-        x8c x8cVar2 = this.a;
-        x8cVar2.d.e.schedule(x8cVar2, 0L, TimeUnit.SECONDS);
-        context.unregisterReceiver(this);
-        this.a = null;
+        nb6 nb6Var = new nb6(recyclerView.getContext(), 0);
+        nb6Var.a = i;
+        v0(nb6Var);
     }
 }

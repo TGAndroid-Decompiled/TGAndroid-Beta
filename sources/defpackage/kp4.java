@@ -1,44 +1,59 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-public final class kp4 extends Animation {
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class kp4 extends FrameLayout {
     public final byte a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final rp4 e;
+    public final rp4 b;
 
-    public kp4(rp4 rp4Var, float f, float f2, int i, byte b) {
+    public kp4(rp4 rp4Var, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.e = rp4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+        this.b = rp4Var;
     }
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        int i = this.d;
-        rp4 rp4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                float A = ah4.A(f2, f3, f, f3);
-                rp4Var.getClass();
-                rp4Var.i.setX(A + (rp4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                rp4Var.l.setAlpha(f4);
-                rp4Var.j.setAlpha(f4);
+                super.dispatchDraw(canvas);
+                rp4 rp4Var = this.b;
+                x7a x7aVar = rp4Var.J;
+                if (x7aVar != null && x7aVar.a()) {
+                    rp4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    rp4Var.J.draw(canvas);
+                    return;
+                }
                 return;
             default:
-                float A2 = ah4.A(f2, f3, f, f3);
-                rp4Var.getClass();
-                rp4Var.i.setX(A2 + (rp4Var.f.getWidth() - i));
-                rp4Var.l.setAlpha(f);
-                rp4Var.j.setAlpha(f);
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kp4.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                rp4 rp4Var = this.b;
+                toc tocVar = rp4Var.I;
+                if (tocVar.j) {
+                    tocVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    tocVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                rp4Var.b.p2(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
                 return;
         }
     }

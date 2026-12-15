@@ -1,36 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class ix8 implements View.OnClickListener {
-    public final byte a;
-    public final ProfileActivity b;
-    public final String c;
+import android.os.Handler;
+public final class ix8 implements v96 {
+    public static final ix8 r = new ix8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final x96 f = new x96(this);
+    public final dl8 h = new dl8(this, (byte) 18);
+    public final hx8 n = new hx8(this, (byte) 0);
 
-    public ix8(ProfileActivity profileActivity, String str, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(l96.ON_RESUME);
+                this.c = false;
+                return;
+            }
+            Handler handler = this.e;
+            handler.getClass();
+            handler.removeCallbacks(this.h);
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                Activity parentActivity = profileActivity.getParentActivity();
-                v11.u(parentActivity, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                return;
-            default:
-                RectF rectF2 = ProfileActivity.s7;
-                Activity parentActivity2 = profileActivity.getParentActivity();
-                v11.u(parentActivity2, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                return;
-        }
+    public final x96 m() {
+        return this.f;
     }
 }

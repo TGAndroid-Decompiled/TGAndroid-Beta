@@ -1,41 +1,45 @@
 package defpackage;
+public final class mgc {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class mgc extends URLSpan {
-    public final bvb a;
-    public boolean b;
-
-    public mgc(String str, bvb bvbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = bvbVar;
+    public mgc(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = ds1.q(i, "/");
+        }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
-    @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
         }
-        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
+        this.d = i;
+        this.e = this.a + this.d;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        bvb bvbVar = this.a;
-        if (bvbVar != null) {
-            bvbVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
         }
+        irb.b("generateNewId() must be called before retrieving ids.");
+    }
+
+    public mgc(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

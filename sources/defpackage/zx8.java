@@ -1,644 +1,126 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.ActivityManager;
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ConfigurationInfo;
 import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
+import android.os.Bundle;
 import android.view.View;
-import android.webkit.CookieManager;
-import android.webkit.WebStorage;
-import android.webkit.WebView;
-import android.widget.Toast;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class zx8 implements oe9 {
-    public int a = 0;
-    public final Context b;
-    public final ProfileActivity c;
+public final class zx8 implements View.OnClickListener {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public zx8(ProfileActivity profileActivity, Context context) {
-        this.c = profileActivity;
-        this.b = context;
-    }
-
-    public final void a(Context context, int i) {
-        int i2;
-        int i3;
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        String str5;
-        long j;
-        Long l;
-        int i4;
-        long j2;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11 = ru7.u1;
-        if (i == 0) {
-            this.c.getUserConfig().V = true;
-            this.c.getUserConfig().u(false);
-            ProfileActivity profileActivity = this.c;
-            RectF rectF = ProfileActivity.s7;
-            profileActivity.getContactsController().l();
-            return;
-        }
-        long j3 = 0;
-        if (i == 1) {
-            ProfileActivity profileActivity2 = this.c;
-            RectF rectF2 = ProfileActivity.s7;
-            profileActivity2.getContactsController().A(0L, false);
-        } else if (i == 2) {
-            ProfileActivity profileActivity3 = this.c;
-            RectF rectF3 = ProfileActivity.s7;
-            profileActivity3.getContactsController().K();
-        } else if (i == 3) {
-            this.c.getMessagesController().A0();
-        } else if (i == 4) {
-            o21.a = !o21.a;
-            a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
-            ProfileActivity profileActivity4 = this.c;
-            RectF rectF4 = ProfileActivity.s7;
-            profileActivity4.q4();
-            this.c.d.f();
-            if (o21.a) {
-                zr8.q(a.s, new StringBuilder("app start time = "));
-                try {
-                    lf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                }
-            }
-        } else if (i == 5) {
-            uma.u0 = !uma.u0;
-            SharedPreferences.Editor edit = li7.e1().edit();
-            edit.putBoolean("inappCamera", uma.u0);
-            edit.apply();
-        } else if (i == 6) {
-            zk7 messagesStorage = this.c.getMessagesStorage();
-            messagesStorage.a.b(new xi7(messagesStorage, (byte) 14));
-            DictationLid.b();
-            o3f.a();
-            uma.C(false);
-            xz6.i(xz6.i(xz6.i(xz6.i(xz6.i(xz6.i(xz6.i(xz6.i(xz6.i(li7.e1().edit().remove("archivehint").remove("proximityhint"), "archivehint_l", "searchpostsnew", "speedhint", "gifhint"), "reminderhint", "soundHint", "themehint", "bganimationhint"), "filterhint", "n_0", "storyprvhint", "storyhint"), "storyhint2", "storydualhint", "storysvddualhint", "stories_camera"), "dualcam", "dualmatrix", "dual_available", "archivehint"), "askNotificationsAfter", "askNotificationsDuration", "viewoncehint", "voicepausehint"), "taptostorysoundhint", "nothanos", "voiceoncehint", "savedhint"), "savedsearchhint", "savedsearchtaghint", "newppsms", "monetizationadshint"), "seekSpeedHintShowed", "unsupport_video/av01", "statusgiftpage", "multistorieshint").remove("trimvoicehint").remove("taptostoryhighlighthint").apply();
-            nxe.a();
-            i6 = ((e) this.c).currentAccount;
-            li7.s1(i6).b4.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
-            uma.I = 0;
-            uma.N = 0;
-            uma.Q = false;
-            uma.O = false;
-            uma.P = false;
-            uma.X0 = 3;
-            uma.Y0 = 3;
-            uma.Z0 = 3;
-            uma.q1 = 3;
-            uma.a0 = 2;
-            uma.P(2);
-            uma.G(false);
-            uma.F(false);
-            uma.B(false);
-            i7 = ((e) this.c).currentAccount;
-            yg2 e2 = yg2.e(i7);
-            e2.c = 0L;
-            e2.d = 0L;
-            e2.f().edit().clear().apply();
-            this.c.getNotificationCenter().k(i11, new Object[0]);
-            sl9.b0();
-            i8 = ((e) this.c).currentAccount;
-            le8.e(i8).a();
-            SharedPreferences sharedPreferences = this.c.getMessagesController().a4;
-            SharedPreferences.Editor edit2 = sharedPreferences.edit();
-            xz6.i(edit2, "peerColors", "profilePeerColors", "boostingappearance", "bizbothint").remove("movecaptionhint");
-            for (String str6 : sharedPreferences.getAll().keySet()) {
-                if (str6.contains("show_gift_for_") || str6.contains("bdayhint_") || str6.contains("bdayanim_") || str6.startsWith("ask_paid_message_") || str6.startsWith("topicssidetabs")) {
-                    edit2.remove(str6);
-                }
-            }
-            edit2.apply();
-            i9 = ((e) this.c).currentAccount;
-            SharedPreferences.Editor edit3 = li7.s1(i9).Z3.edit();
-            i10 = ((e) this.c).currentAccount;
-            for (String str7 : li7.s1(i10).Z3.getAll().keySet()) {
-                if (str7.startsWith("dialog_bar_botver")) {
-                    edit3.remove(str7);
-                }
-            }
-            edit3.apply();
-        } else if (i == 7) {
-            gtc.i(this.c.getParentActivity());
-        } else if (i == 9) {
-            ((LaunchActivity) this.c.getParentActivity()).A(true);
-        } else if (i == 10) {
-            zk7 messagesStorage2 = this.c.getMessagesStorage();
-            messagesStorage2.a.b(new qi7(messagesStorage2, -1, (byte) 3));
-        } else if (i == 11) {
-            uma.U = !uma.U;
-            SharedPreferences.Editor edit4 = li7.e1().edit();
-            edit4.putBoolean("disableVoiceAudioEffects", uma.U);
-            edit4.apply();
-        } else if (i == 12) {
-            uma.e1 = null;
-            uma.x();
-            ru7.e().k(ru7.V4, new Object[0]);
-        } else if (i == 13) {
-            Set set = this.c.getMessagesController().x3;
-            set.add("VALIDATE_PHONE_NUMBER");
-            set.add("VALIDATE_PASSWORD");
-            this.c.getNotificationCenter().k(i11, new Object[0]);
-        } else {
-            try {
-                if (i == 14) {
-                    a.b.deleteDatabase("webview.db");
-                    a.b.deleteDatabase("webviewCache.db");
-                    WebStorage.getInstance().deleteAllData();
-                    WebView webView = new WebView(a.b);
-                    webView.clearHistory();
-                    webView.destroy();
-                } else if (i == 15) {
-                    CookieManager cookieManager = CookieManager.getInstance();
-                    cookieManager.removeAllCookies(null);
-                    cookieManager.flush();
-                } else if (i == 16) {
-                    uma.J();
-                    Activity parentActivity = this.c.getParentActivity();
-                    if (uma.E0) {
-                        i5 = 2131751577;
-                    } else {
-                        i5 = 2131751578;
-                    }
-                    Toast.makeText(parentActivity, jh6.M0(i5, null), 0).show();
-                } else if (i == 17) {
-                    uma.V = !uma.V;
-                    SharedPreferences.Editor edit5 = li7.e1().edit();
-                    edit5.putBoolean("forceDisableTabletMode", uma.V);
-                    edit5.apply();
-                    Activity X = am.X(context);
-                    Intent launchIntentForPackage = X.getPackageManager().getLaunchIntentForPackage(X.getPackageName());
-                    X.finishAffinity();
-                    X.startActivity(launchIntentForPackage);
-                    System.exit(0);
-                } else if (i == 18) {
-                    xue.a((LaunchActivity) this.c.getParentActivity(), !uma.s1, true);
-                } else if (i == 19) {
-                    this.c.getMessagesController().a3(true);
-                    TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                    tL_help_dismissSuggestion.suggestion = "VALIDATE_PHONE_NUMBER";
-                    tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                    this.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new xx8(this, (byte) 0));
-                } else if (i == 20) {
-                    int i12 = ConnectionsManager.CPU_COUNT;
-                    int memoryClass = ((ActivityManager) a.b.getSystemService("activity")).getMemoryClass();
-                    StringBuilder sb = new StringBuilder();
-                    int i13 = 0;
-                    long j4 = 0;
-                    long j5 = 0;
-                    long j6 = 0;
-                    long j7 = 0;
-                    long j8 = 0;
-                    long j9 = 0;
-                    long j10 = 0;
-                    long j11 = 0;
-                    while (true) {
-                        j = j3;
-                        if (i13 >= i12) {
-                            break;
-                        }
-                        Long k1 = am.k1("/sys/devices/system/cpu/cpu" + i13 + "/cpufreq/cpuinfo_min_freq");
-                        Long k12 = am.k1("/sys/devices/system/cpu/cpu" + i13 + "/cpufreq/cpuinfo_cur_freq");
-                        Long k13 = am.k1("/sys/devices/system/cpu/cpu" + i13 + "/cpufreq/cpuinfo_max_freq");
-                        Long k14 = am.k1("/sys/devices/system/cpu/cpu" + i13 + "/cpu_capacity");
-                        sb.append("#");
-                        sb.append(i13);
-                        sb.append(" ");
-                        if (k1 != null) {
-                            sb.append("min=");
-                            long longValue = k1.longValue();
-                            i4 = i13;
-                            sb.append(longValue / 1000);
-                            sb.append(" ");
-                            j5++;
-                            j4 = (k1.longValue() / 1000) + j4;
-                        } else {
-                            i4 = i13;
-                        }
-                        if (k12 != null) {
-                            sb.append("cur=");
-                            j2 = j4;
-                            sb.append(k12.longValue() / 1000);
-                            sb.append(" ");
-                            j6 += k12.longValue() / 1000;
-                            j7++;
-                        } else {
-                            j2 = j4;
-                        }
-                        if (k13 != null) {
-                            sb.append("max=");
-                            sb.append(k13.longValue() / 1000);
-                            sb.append(" ");
-                            j8 = (k13.longValue() / 1000) + j8;
-                            j9++;
-                        }
-                        if (k14 != null) {
-                            sb.append("cpc=");
-                            sb.append(k14);
-                            sb.append(" ");
-                            j10 = k14.longValue() + j10;
-                            j11++;
-                        }
-                        sb.append("\n");
-                        i13 = i4 + 1;
-                        j3 = j;
-                        j4 = j2;
-                    }
-                    long j12 = j4;
-                    StringBuilder sb2 = new StringBuilder();
-                    sb2.append(Build.MANUFACTURER);
-                    sb2.append(", ");
-                    sb2.append(Build.MODEL);
-                    sb2.append(" (");
-                    sb2.append(Build.PRODUCT);
-                    sb2.append(", ");
-                    sb2.append(Build.DEVICE);
-                    sb2.append(")  (android ");
-                    int i14 = Build.VERSION.SDK_INT;
-                    sb2.append(i14);
-                    sb2.append(")\n");
-                    if (i14 >= 31) {
-                        sb2.append("SoC: ");
-                        sb2.append(Build.SOC_MANUFACTURER);
-                        sb2.append(", ");
-                        sb2.append(Build.SOC_MODEL);
-                        sb2.append("\n");
-                    }
-                    String l1 = am.l1("/sys/kernel/gpu/gpu_model");
-                    if (l1 != null) {
-                        sb2.append("GPU: ");
-                        sb2.append(l1);
-                        Long k15 = am.k1("/sys/kernel/gpu/gpu_min_clock");
-                        Long k16 = am.k1("/sys/kernel/gpu/gpu_mm_min_clock");
-                        Long k17 = am.k1("/sys/kernel/gpu/gpu_max_clock");
-                        if (k15 != null) {
-                            sb2.append(", min=");
-                            long longValue2 = k15.longValue();
-                            l = k16;
-                            sb2.append(longValue2 / 1000);
-                        } else {
-                            l = k16;
-                        }
-                        if (l != null) {
-                            sb2.append(", mmin=");
-                            sb2.append(l.longValue() / 1000);
-                        }
-                        if (k17 != null) {
-                            sb2.append(", max=");
-                            sb2.append(k17.longValue() / 1000);
-                        }
-                        sb2.append("\n");
-                    }
-                    ConfigurationInfo deviceConfigurationInfo = ((ActivityManager) a.b.getSystemService("activity")).getDeviceConfigurationInfo();
-                    sb2.append("GLES Version: ");
-                    sb2.append(deviceConfigurationInfo.getGlEsVersion());
-                    sb2.append("\nMemory: class=");
-                    sb2.append(am.j0(memoryClass << 20, false, false));
-                    ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
-                    ((ActivityManager) a.b.getSystemService("activity")).getMemoryInfo(memoryInfo);
-                    sb2.append(", total=");
-                    sb2.append(am.j0(memoryInfo.totalMem, false, false));
-                    sb2.append(", avail=");
-                    sb2.append(am.j0(memoryInfo.availMem, false, false));
-                    sb2.append(", low?=");
-                    sb2.append(memoryInfo.lowMemory);
-                    sb2.append(" (threshold=");
-                    sb2.append(am.j0(memoryInfo.threshold, false, false));
-                    sb2.append(")\nCurrent class: ");
-                    sb2.append(uma.w(uma.o()));
-                    sb2.append(", measured: ");
-                    sb2.append(uma.w(uma.u()));
-                    if (i14 >= 31) {
-                        sb2.append(", suggest=");
-                        sb2.append(Build.VERSION.MEDIA_PERFORMANCE_CLASS);
-                    }
-                    sb2.append("\n");
-                    sb2.append(i12);
-                    sb2.append(" CPUs");
-                    if (j5 > j) {
-                        sb2.append(", avgMinFreq=");
-                        sb2.append(j12 / j5);
-                    }
-                    if (j7 > j) {
-                        sb2.append(", avgCurFreq=");
-                        sb2.append(j6 / j7);
-                    }
-                    if (j9 > j) {
-                        sb2.append(", avgMaxFreq=");
-                        sb2.append(j8 / j9);
-                    }
-                    if (j11 > j) {
-                        sb2.append(", avgCapacity=");
-                        sb2.append(j10 / j11);
-                    }
-                    sb2.append("\n");
-                    sb2.append((CharSequence) sb);
-                    ProfileActivity.X2("video/avc", sb2);
-                    ProfileActivity.X2("video/hevc", sb2);
-                    ProfileActivity.X2("video/x-vnd.on2.vp8", sb2);
-                    ProfileActivity.X2("video/x-vnd.on2.vp9", sb2);
-                    this.c.showDialog(new yx8(this, this.c.getParentActivity(), sb2.toString()));
-                } else if (i == 21) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c.A0, this.c.getParentActivity());
-                    alertDialog$Builder.a.S = "Force performance class";
-                    int o = uma.o();
-                    int u = uma.u();
-                    if (o == 2) {
-                        str = "**HIGH**";
-                    } else {
-                        str = "HIGH";
-                    }
-                    String str8 = "";
-                    if (u != 2) {
-                        str2 = "";
-                    } else {
-                        str2 = " (measured)";
-                    }
-                    SpannableStringBuilder V2 = am.V2(str.concat(str2));
-                    if (o == 1) {
-                        str3 = "**AVERAGE**";
-                    } else {
-                        str3 = "AVERAGE";
-                    }
-                    if (u != 1) {
-                        str4 = "";
-                    } else {
-                        str4 = " (measured)";
-                    }
-                    SpannableStringBuilder V22 = am.V2(str3.concat(str4));
-                    if (o == 0) {
-                        str5 = "**LOW**";
-                    } else {
-                        str5 = "LOW";
-                    }
-                    if (u == 0) {
-                        str8 = " (measured)";
-                    }
-                    alertDialog$Builder.e(new CharSequence[]{V2, V22, am.V2(str5.concat(str8))}, new pb3(u, (byte) 1));
-                    zr8.y("Cancel", 2131752564, alertDialog$Builder, null);
-                } else if (i == 23) {
-                    boolean g0 = ku3.g0(this.c.getParentActivity());
-                    li7.e1().edit().putBoolean("dual_available", !g0).apply();
-                    Activity parentActivity2 = this.c.getParentActivity();
-                    if (!g0) {
-                        i3 = 2131751592;
-                    } else {
-                        i3 = 2131751594;
-                    }
-                    Toast.makeText(parentActivity2, jh6.M0(i3, null), 0).show();
-                } else if (i == 24) {
-                    uma.M();
-                    for (int i15 = 0; i15 < this.c.getParentLayout().getFragmentStack().size(); i15++) {
-                        ((e) this.c.getParentLayout().getFragmentStack().get(i15)).clearSheets();
-                    }
-                } else if (i == 25) {
-                    uma.L();
-                } else if (i == 26) {
-                    uma.K();
-                } else if (i == 27) {
-                    this.c.getMediaDataController().H0(false, true, null);
-                } else if (i == 29) {
-                    dq0.a();
-                    cs0.b();
-                    vq0.a();
-                    ika.c();
-                } else if (i == 30) {
-                    y50.a();
-                } else if (i == 32) {
-                    uma.I();
-                } else if (i == 33) {
-                    uma.M0 = !uma.M0;
-                    SharedPreferences.Editor edit6 = li7.e1().edit();
-                    edit6.putBoolean("debugVideoQualities", uma.M0);
-                    edit6.apply();
-                } else if (i == 34) {
-                    uma.Q0 = !uma.Q0;
-                    am.a = null;
-                    SharedPreferences.Editor edit7 = li7.e1().edit();
-                    edit7.putBoolean("useSystemBoldFont", uma.Q0);
-                    edit7.apply();
-                } else if (i == 35) {
-                    i2 = ((e) this.c).currentAccount;
-                    li7.s1(i2).a3(true);
-                } else if (i == 36) {
-                    uma.m = !uma.m;
-                    SharedPreferences.Editor edit8 = li7.e1().edit();
-                    edit8.putBoolean("forceForumTabs", uma.m);
-                    edit8.apply();
-                } else if (i == 37) {
-                    lf4.j();
-                    lf4.c(true);
-                }
-            } catch (Exception unused) {
-            }
-        }
+    public zx8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        TLRPC.ChatParticipant chatParticipant;
-        String str;
-        int i2;
-        int i3;
-        String str2;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        char c;
-        String str7;
-        String str8;
-        int i4;
-        ProfileActivity profileActivity = this.c;
-        if (i == profileActivity.A3) {
-            int i5 = this.a + 1;
-            this.a = i5;
-            if (i5 < 2) {
-                boolean z = o21.a;
-                try {
-                    Toast.makeText(profileActivity.getParentActivity(), jh6.M0(2131751584, "DebugMenuLongPress"), 0).show();
-                    return true;
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                    return true;
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.finishPreviewFragment();
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity.Q3();
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.s7;
+                TLRPC.UserFull userFull = profileActivity.w2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new u49(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
+                    return;
                 }
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-            String M0 = jh6.M0(2131751605, null);
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.S = M0;
-            String M02 = jh6.M0(2131751588, null);
-            String M03 = jh6.M0(2131751582, null);
-            String M04 = jh6.M0(2131751581, null);
-            String M05 = jh6.M0(2131751580, null);
-            boolean z2 = o21.a;
-            if (uma.u0) {
-                str = "DebugMenuDisableCamera";
-                i2 = 2131751599;
-            } else {
-                str = "DebugMenuEnableCamera";
-                i2 = 2131751591;
-            }
-            String M06 = jh6.M0(i2, str);
-            String M07 = jh6.M0(2131751602, "DebugMenuClearMediaCache");
-            String M08 = jh6.M0(2131751604, null);
-            a.t();
-            a.m();
-            String M09 = jh6.M0(2131751603, "DebugMenuCheckAppUpdate");
-            String M010 = jh6.M0(2131751583, "DebugMenuReadAllDialogs");
-            String M011 = jh6.M0(2131751600, null);
-            if (uma.E0) {
-                i3 = 2131751597;
-            } else {
-                i3 = 2131751589;
-            }
-            String M012 = jh6.M0(i3, null);
-            am.S1();
-            if (ku3.g0(profileActivity.getParentActivity())) {
-                str2 = "DebugMenuDualOff";
-            } else {
-                str2 = "DebugMenuDualOn";
-            }
-            String N0 = jh6.N0(str2);
-            if (uma.X) {
-                str3 = "back to TextureView in stories";
-            } else {
-                str3 = "use SurfaceView in stories";
-            }
-            if (!uma.Z) {
-                str4 = "Enable Invoice Payment";
-            } else {
-                str4 = "Disable Invoice Payment";
-            }
-            if (uma.r0) {
-                str5 = "Disabled adaptive browser colors";
-            } else {
-                str5 = "Enable adaptive browser colors";
-            }
-            if (uma.M0) {
-                str6 = "Disable video qualities debug";
-            } else {
-                str6 = "Enable video qualities debug";
-            }
-            if (Build.VERSION.SDK_INT >= 28) {
-                if (uma.Q0) {
-                    i4 = 2131751596;
-                } else {
-                    i4 = 2131751579;
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.E2();
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.s7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.f1);
+                bundle.putLong("user_id", profileActivity.e1);
+                profileActivity.presentFragment(new s89(bundle));
+                return;
+            case 5:
+                RectF rectF6 = ProfileActivity.s7;
+                profileActivity.U2();
+                return;
+            case 6:
+                RectF rectF7 = ProfileActivity.s7;
+                profileActivity.P3();
+                return;
+            case 7:
+                RectF rectF8 = ProfileActivity.s7;
+                profileActivity.P3();
+                return;
+            case 8:
+                RectF rectF9 = ProfileActivity.s7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof nm3) {
+                            nm3 nm3Var = (nm3) eVar;
+                            fl3 fl3Var = nm3Var.H3;
+                            if (fl3Var != null) {
+                                e fragment = fl3Var.getFragment();
+                                if ((fragment instanceof s9c) && (-((s9c) fragment).a) == profileActivity.a()) {
+                                    nm3Var.H3.a();
+                                }
+                            }
+                        } else if (eVar instanceof gw1) {
+                            if (((gw1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof s9c) {
+                            if ((-((s9c) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
                 }
-                c = 28;
-                str7 = jh6.M0(i4, null);
-            } else {
-                c = 28;
-                str7 = null;
-            }
-            if (!uma.m) {
-                str8 = "Force Forum Tabs";
-            } else {
-                str8 = "Do Not Force Forum Tabs";
-            }
-            String str9 = str8;
-            CharSequence[] charSequenceArr = new CharSequence[38];
-            charSequenceArr[0] = M02;
-            charSequenceArr[1] = M03;
-            charSequenceArr[2] = M04;
-            charSequenceArr[3] = M05;
-            charSequenceArr[4] = null;
-            charSequenceArr[5] = M06;
-            charSequenceArr[6] = M07;
-            charSequenceArr[7] = M08;
-            charSequenceArr[8] = null;
-            charSequenceArr[9] = M09;
-            charSequenceArr[10] = M010;
-            charSequenceArr[11] = null;
-            charSequenceArr[12] = null;
-            charSequenceArr[13] = null;
-            charSequenceArr[14] = null;
-            charSequenceArr[15] = M011;
-            charSequenceArr[16] = M012;
-            charSequenceArr[17] = null;
-            charSequenceArr[18] = null;
-            charSequenceArr[19] = null;
-            charSequenceArr[20] = null;
-            charSequenceArr[21] = null;
-            charSequenceArr[22] = null;
-            charSequenceArr[23] = N0;
-            charSequenceArr[24] = str3;
-            charSequenceArr[25] = null;
-            charSequenceArr[26] = str4;
-            charSequenceArr[27] = null;
-            charSequenceArr[c] = null;
-            charSequenceArr[29] = "Clear Mini Apps Permissions and Files";
-            charSequenceArr[30] = null;
-            charSequenceArr[31] = null;
-            charSequenceArr[32] = str5;
-            charSequenceArr[33] = str6;
-            charSequenceArr[34] = str7;
-            charSequenceArr[35] = "Reload app config";
-            charSequenceArr[36] = str9;
-            charSequenceArr[37] = "Make Memory Dump";
-            alertDialog$Builder.e(charSequenceArr, new hi(this, this.b, (byte) 9));
-            alertDialog$Builder.g(jh6.M0(2131752564, "Cancel"), null);
-            profileActivity.showDialog(ceVar);
-            return true;
-        } else if (i >= profileActivity.x4 && i < profileActivity.y4) {
-            boolean isEmpty = profileActivity.D2.isEmpty();
-            ArrayList arrayList = profileActivity.U4;
-            if (!isEmpty) {
-                chatParticipant = (TLRPC.ChatParticipant) arrayList.get(((Integer) profileActivity.D2.get(i - profileActivity.x4)).intValue());
-            } else {
-                chatParticipant = (TLRPC.ChatParticipant) arrayList.get(i - profileActivity.x4);
-            }
-            return profileActivity.g(chatParticipant, true, false, view);
-        } else if (i == profileActivity.V2) {
-            if (profileActivity.Z1(i, view)) {
-                return true;
-            }
-            TLRPC.UserFull userFull = profileActivity.w2;
-            if (userFull == null) {
-                return false;
-            }
-            try {
-                am.g(UserInfoActivity.e0(userFull.birthday));
-                m41.b0(profileActivity).i(jh6.M0(2131753702, null)).j();
-                return true;
-            } catch (Exception e2) {
-                lf4.g(e2, true);
-                return true;
-            }
-        } else if (i == profileActivity.I3) {
-            profileActivity.Y1(i, view);
-            return true;
-        } else if (profileActivity.Z1(i, view)) {
-            return true;
-        } else {
-            return profileActivity.r3(view.getWidth() / 2.0f, (int) (view.getHeight() * 0.75f), i, view);
+                profileActivity.J1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.f1);
+                HashSet hashSet = s9c.s1;
+                profileActivity.presentFragment(s9c.G0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                return;
+            case 9:
+                RectF rectF10 = ProfileActivity.s7;
+                profileActivity.L2();
+                return;
+            case 10:
+                RectF rectF11 = ProfileActivity.s7;
+                profileActivity.O3();
+                return;
+            case 11:
+                RectF rectF12 = ProfileActivity.s7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.j3();
+                    return;
+                }
+                return;
+            default:
+                RectF rectF13 = ProfileActivity.s7;
+                profileActivity.i3(view);
+                return;
         }
     }
 }

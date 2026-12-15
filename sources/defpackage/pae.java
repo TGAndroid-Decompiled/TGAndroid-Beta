@@ -1,23 +1,16 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pae extends c4 {
-    public static final Parcelable.Creator<pae> CREATOR = new g3e((byte) 28);
-    public final int a;
-    public final String b;
-
-    public pae(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
+public final class pae implements cz7 {
+    public static final pae a = new Object();
+    public static final pe4 b = new pe4("logEventKey", o40.o(c4c.q(szd.class, new kyd(1))));
+    public static final pe4 c = new pe4("eventCount", o40.o(c4c.q(szd.class, new kyd(2))));
+    public static final pe4 d = new pe4("inferenceDurationStats", o40.o(c4c.q(szd.class, new kyd(3))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.l(parcel, 3, this.b);
-        i7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        v4e v4eVar = (v4e) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, v4eVar.a);
+        dz7Var.a(c, v4eVar.b);
+        dz7Var.a(d, v4eVar.c);
     }
 }

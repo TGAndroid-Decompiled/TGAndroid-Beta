@@ -1,10 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface fpd {
-    ArrayList d(vv5 vv5Var);
+import android.content.Context;
+public final class fpd implements Runnable {
+    public final byte a;
+    public final bqd b;
 
-    void zzb();
+    public fpd(bqd bqdVar, byte b) {
+        this.a = b;
+        this.b = bqdVar;
+    }
 
-    void zzc();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        bqd bqdVar = this.b;
+        switch (b) {
+            case 0:
+                jgc jgcVar = bqdVar.e;
+                l27 l27Var = (l27) jgcVar.c;
+                if (l27Var == null) {
+                    l27Var = l27.d((Context) jgcVar.b);
+                    jgcVar.c = l27Var;
+                }
+                l27Var.h(bqdVar);
+                return;
+            default:
+                bqdVar.n();
+                return;
+        }
+    }
 }

@@ -1,26 +1,53 @@
 package defpackage;
-public final class a34 extends xp {
-    public final y44 c;
 
-    public a34(y44 y44Var) {
-        this.c = y44Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public final class a34 extends FrameLayout {
+    public final Paint a;
+    public final m54 b;
+
+    public a34(m54 m54Var, Context context) {
+        super(context);
+        this.b = m54Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final int i(int i) {
-        y44 y44Var = this.c;
-        i34 i34Var = y44Var.S;
-        z24 z24Var = y44Var.R;
-        df9 adapter = y44Var.Q.getAdapter();
-        y34 y34Var = y44Var.T;
-        if (adapter == y34Var) {
-            int d = y34Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return z24Var.J;
-            }
-        } else if ((y44Var.e0 && i == 0) || i == i34Var.d || i == i34Var.c || i == i34Var.f || i34Var.r.indexOfKey(i) >= 0 || i34Var.w.indexOfKey(i) >= 0) {
-            return z24Var.J;
+    public final void dispatchDraw(Canvas canvas) {
+        m54 m54Var = this.b;
+        z24 z24Var = m54Var.C0;
+        float M = bm.M(50.0f) * m54Var.u1.o();
+        if (M > getMeasuredHeight()) {
+            return;
         }
-        return 1;
+        canvas.save();
+        if (M != 0.0f) {
+            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
+        }
+        int y = m54Var.y(vxb.tf);
+        Paint paint = this.a;
+        paint.setColor(y);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), z24Var.getExpandedOffset() + bm.M(36.0f), paint);
+        super.dispatchDraw(canvas);
+        if (z24Var.s != null) {
+            canvas.save();
+            float f = z24Var.d0 - z24Var.e0;
+            float f2 = z24Var.w;
+            if (f2 > 0.0f) {
+                f = ((z24Var.s.getX() - z24Var.getScrollX()) * z24Var.w) + ((1.0f - f2) * f);
+            }
+            canvas.translate(f, 0.0f);
+            z24Var.s.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.b.Z();
     }
 }

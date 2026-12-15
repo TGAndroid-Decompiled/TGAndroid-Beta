@@ -1,3 +1,4 @@
 package defpackage;
-public interface dm4 {
+public final class dm4 {
+    public final gm4 a;
 }

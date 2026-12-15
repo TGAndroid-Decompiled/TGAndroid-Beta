@@ -1,30 +1,59 @@
 package defpackage;
+public abstract class v74 extends g03 {
+    public static final int f = 0;
+    public long c;
+    public boolean d;
+    public kt e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class v74 extends c4 {
-    public static final Parcelable.Creator<v74> CREATOR = new ytd((byte) 19);
-    public String a;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void f(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
         }
-        if (obj instanceof v74) {
-            return d4f.a(this.a, ((v74) obj).a);
+        long j3 = j2 - j;
+        this.c = j3;
+        if (j3 <= 0 && this.d) {
+            shutdown();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public final void g(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        this.c = j + j2;
+        if (!z) {
+            this.d = true;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public abstract long h();
+
+    public final boolean i() {
+        Object removeFirst;
+        kt ktVar = this.e;
+        if (ktVar == null) {
+            return false;
+        }
+        if (ktVar.isEmpty()) {
+            removeFirst = null;
+        } else {
+            removeFirst = ktVar.removeFirst();
+        }
+        xr3 xr3Var = (xr3) removeFirst;
+        if (xr3Var == null) {
+            return false;
+        }
+        xr3Var.run();
+        return true;
     }
+
+    public abstract void shutdown();
 }

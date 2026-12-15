@@ -1,98 +1,48 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class tk3 extends e9a {
-    public final u8a[] f2;
-    public final am3 g2;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.FragmentContextView;
+public final class tk3 extends FragmentContextView {
+    public final byte X0;
+    public final nm3 Y0;
 
-    public tk3(am3 am3Var, am3 am3Var2, Activity activity, Integer num, ewb ewbVar, u8a[] u8aVarArr) {
-        super(am3Var2, activity, true, num, 0, ewbVar);
-        this.g2 = am3Var;
-        this.f2 = u8aVarArr;
-    }
-
-    @Override
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique != null) {
-            i = ((e) this.g2).currentAccount;
-            if (o5b.v(i, false).k(tL_starGiftUnique.id) != null && li7.e1().getInt("statusgiftpage", 0) < 2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        int i3;
-        ewb ewbVar;
-        TLRPC.TL_emojiStatusEmpty tL_emojiStatusEmpty;
-        u8a[] u8aVarArr = this.f2;
-        am3 am3Var = this.g2;
-        if (l == null) {
-            tL_emojiStatusEmpty = new TLRPC.TL_emojiStatusEmpty();
-        } else if (tL_starGiftUnique != null) {
-            i = ((e) am3Var).currentAccount;
-            TL_stars.SavedStarGift k = o5b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && li7.e1().getInt("statusgiftpage", 0) < 2) {
-                li7.e1().edit().putInt("statusgiftpage", li7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) am3Var).currentAccount;
-                i3 = ((e) am3Var).currentAccount;
-                long e = djc.h(i3).e();
-                ewbVar = ((e) am3Var).resourceProvider;
-                d3b d3bVar = new d3b(context, i2, e, ewbVar, null);
-                d3bVar.k2(k, null);
-                d3bVar.q2();
-                d3bVar.show();
-                u8a u8aVar = u8aVarArr[0];
-                if (u8aVar != null) {
-                    am3Var.N0 = null;
-                    u8aVar.dismiss();
-                    return;
-                }
+    public tk3(nm3 nm3Var, Context context, nm3 nm3Var2, byte b) {
+        super(context, nm3Var2, true);
+        this.X0 = b;
+        switch (b) {
+            case 1:
+                this.Y0 = nm3Var;
+                super(context, nm3Var2, false);
                 return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            tL_emojiStatusEmpty = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                tL_emojiStatusEmpty = tL_inputEmojiStatusCollectible;
-            }
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            tL_emojiStatusEmpty = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                tL_emojiStatusEmpty = tL_emojiStatus;
-            }
+            default:
+                this.Y0 = nm3Var;
+                return;
         }
-        am3Var.getMessagesController().w5(tL_emojiStatusEmpty, tL_starGiftUnique);
-        if (l != null) {
-            xn xnVar = am3Var.G3;
-            ?? obj = new Object();
-            long longValue = l.longValue();
-            obj.g = longValue;
-            obj.h = longValue;
-            xnVar.a(obj);
-        }
-        u8a u8aVar2 = u8aVarArr[0];
-        if (u8aVar2 != null) {
-            am3Var.N0 = null;
-            u8aVar2.dismiss();
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        boolean z = false;
+        nm3 nm3Var = this.Y0;
+        switch (b) {
+            case 0:
+                qm3 qm3Var = nm3Var.L1;
+                FrameLayout frameLayout = nm3Var.I1;
+                if (i == 0) {
+                    z = true;
+                }
+                qm3Var.j(frameLayout, z, true);
+                return;
+            default:
+                qm3 qm3Var2 = nm3Var.L1;
+                FrameLayout frameLayout2 = nm3Var.K1;
+                if (i == 0) {
+                    z = true;
+                }
+                qm3Var2.j(frameLayout2, z, true);
+                return;
         }
     }
 }

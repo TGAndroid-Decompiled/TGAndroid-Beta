@@ -1,217 +1,177 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class bo2 {
-    public static final bo2 h = new bo2(1, 2, 3, null, -1, -1);
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
-    public final int f;
-    public int g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class bo2 extends FrameLayout implements oxb {
+    public final rxb a;
+    public final mf0 b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public Drawable h;
+    public ShapeDrawable n;
+    public int r;
 
-    static {
-        String str = nkc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
+    public bo2(Context context, rxb rxbVar) {
+        super(context);
+        this.a = rxbVar;
+        setWillNotDraw(false);
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.setRoundRadius(bm.M(8.0f));
+        addView(mf0Var, x2f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        addView(linearLayout, x2f.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(16);
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
+        linearLayout.addView(textView, x2f.o(-1, 20));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setIncludeFontPadding(false);
+        textView2.setGravity(16);
+        textView2.setTextSize(1, 14.0f);
+        linearLayout.addView(textView2, x2f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        updateColors();
     }
 
-    public bo2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = bArr;
-        this.e = i5;
-        this.f = i6;
-    }
-
-    public static String a(int i2) {
-        if (i2 != -1) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    return gp9.k(i2, "Undefined color range ");
-                }
-                return "Limited range";
-            }
-            return "Full range";
-        }
-        return "Unset color range";
-    }
-
-    public static String b(int i2) {
-        if (i2 != -1) {
-            if (i2 != 6) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        return gp9.k(i2, "Undefined color space ");
-                    }
-                    return "BT601";
-                }
-                return "BT709";
-            }
-            return "BT2020";
-        }
-        return "Unset color space";
-    }
-
-    public static String c(int i2) {
-        if (i2 != -1) {
-            if (i2 != 10) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        if (i2 != 3) {
-                            if (i2 != 6) {
-                                if (i2 != 7) {
-                                    return gp9.k(i2, "Undefined color transfer ");
-                                }
-                                return "HLG";
-                            }
-                            return "ST2084 PQ";
-                        }
-                        return "SDR SMPTE 170M";
-                    }
-                    return "sRGB";
-                }
-                return "Linear";
-            }
-            return "Gamma 2.2";
-        }
-        return "Unset color transfer";
-    }
-
-    public static boolean e(bo2 bo2Var) {
-        if (bo2Var == null) {
-            return true;
-        }
-        int i2 = bo2Var.a;
-        if (i2 == -1 || i2 == 1 || i2 == 2) {
-            int i3 = bo2Var.b;
-            if (i3 == -1 || i3 == 2) {
-                int i4 = bo2Var.c;
-                if ((i4 == -1 || i4 == 3) && bo2Var.d == null) {
-                    int i5 = bo2Var.f;
-                    if (i5 == -1 || i5 == 8) {
-                        int i6 = bo2Var.e;
-                        if (i6 == -1 || i6 == 8) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static int f(int i2) {
-        if (i2 == 1) {
-            return 1;
-        }
-        if (i2 == 9) {
-            return 6;
-        }
-        if (i2 != 4 && i2 != 5 && i2 != 6 && i2 != 7) {
-            return -1;
-        }
-        return 2;
-    }
-
-    public static int g(int i2) {
-        if (i2 != 1) {
-            if (i2 != 4) {
-                if (i2 != 13) {
-                    if (i2 == 16) {
-                        return 6;
-                    }
-                    if (i2 == 18) {
-                        return 7;
-                    }
-                    if (i2 != 6 && i2 != 7) {
-                        return -1;
-                    }
-                    return 3;
-                }
-                return 2;
-            }
-            return 10;
-        }
-        return 3;
-    }
-
-    public final boolean d() {
-        if (this.a != -1 && this.b != -1 && this.c != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && bo2.class == obj.getClass()) {
-            bo2 bo2Var = (bo2) obj;
-            if (this.a == bo2Var.a && this.b == bo2Var.b && this.c == bo2Var.c && Arrays.equals(this.d, bo2Var.d) && this.e == bo2Var.e && this.f == bo2Var.f) {
-                return true;
+    public static String b(TL_wallet.nftItem nftitem, String str) {
+        ArrayList<TL_wallet.nftAttribute> arrayList = nftitem.attributes;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_wallet.nftAttribute nftattribute = arrayList.get(i);
+            i++;
+            TL_wallet.nftAttribute nftattribute2 = nftattribute;
+            if (TextUtils.equals(nftattribute2.trait_type, str)) {
+                return nftattribute2.value;
             }
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        int i2 = this.g;
-        if (i2 == 0) {
-            int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
-            this.g = hashCode;
-            return hashCode;
+    public static qt5 c(TL_wallet.nftItem nftitem, boolean z) {
+        TLRPC.WebDocument webDocument;
+        if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
+            webDocument = nftitem.image_small;
         }
-        return i2;
+        if (webDocument == null) {
+            return null;
+        }
+        return qt5.p(b8d.c(webDocument));
     }
 
-    public final String toString() {
-        boolean z;
-        String str;
-        StringBuilder sb = new StringBuilder("ColorInfo(");
-        sb.append(b(this.a));
-        sb.append(", ");
-        sb.append(a(this.b));
-        sb.append(", ");
-        sb.append(c(this.c));
-        sb.append(", ");
-        if (this.d != null) {
-            z = true;
+    public void setGrid(boolean z) {
+        FrameLayout.LayoutParams d;
+        float f;
+        int i;
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        if (z) {
+            d = x2f.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
         } else {
-            z = false;
+            d = x2f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
         }
-        sb.append(z);
-        sb.append(", ");
-        String str2 = "NA";
-        int i2 = this.e;
-        if (i2 == -1) {
-            str = "NA";
+        mf0 mf0Var = this.b;
+        mf0Var.setLayoutParams(d);
+        if (z) {
+            f = 11.0f;
         } else {
-            str = kq1.p(i2, "bit Luma");
+            f = 8.0f;
         }
-        sb.append(str);
-        sb.append(", ");
-        int i3 = this.f;
-        if (i3 != -1) {
-            str2 = kq1.p(i3, "bit Chroma");
+        mf0Var.setRoundRadius(bm.M(f));
+        View view = (View) this.c.getParent();
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
         }
-        return j10.k(sb, str2, ")");
+        view.setVisibility(i);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(vxb.t6));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        int u0;
+        super.onDraw(canvas);
+        if (this.h != null && this.n != null && (u0 = vxb.u0(vxb.s6, this.a)) != this.r) {
+            this.r = u0;
+            this.h.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            vxb.A1(vxb.p1(0.1f, u0), this.n);
+            mf0 mf0Var = this.b;
+            if (mf0Var != null) {
+                mf0Var.invalidate();
+            }
+        }
+        if (this.e) {
+            if (fi6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(71.0f);
+            }
+            float f = M;
+            float height = getHeight() - 1;
+            int width = getWidth();
+            if (fi6.a0) {
+                i = bm.M(71.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f, height, width - i, getHeight(), vxb.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.f) {
+            f = 112.0f;
+        } else {
+            f = 58.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        setBackgroundColor(0);
+        int i = vxb.A6;
+        rxb rxbVar = this.a;
+        this.c.setTextColor(vxb.u0(i, rxbVar));
+        this.d.setTextColor(vxb.u0(vxb.t6, rxbVar));
     }
 }

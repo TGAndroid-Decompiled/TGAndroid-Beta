@@ -1,31 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class f38 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final m48 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class f38 extends TextView {
+    public final g38 a;
 
-    public f38(m48 m48Var, byte b) {
-        this.a = b;
-        this.b = m48Var;
+    public f38(g38 g38Var, Context context, int i) {
+        super(context);
+        this.a = g38Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        m48 m48Var = this.b;
-        switch (b) {
-            case 0:
-                m48Var.T1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                m48Var.T1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m48Var.B1 = floatValue;
-                m48Var.z1.setTransitionProgress(floatValue);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        g38 g38Var = this.a;
+        if (g38Var.e.getAdapter() instanceof g44) {
+            ((g44) g38Var.e.getAdapter()).getClass();
         }
+    }
+
+    @Override
+    public final void setSelected(boolean z) {
+        float f;
+        float f2;
+        super.setSelected(z);
+        Drawable background = getBackground();
+        g38 g38Var = this.a;
+        if (background != null) {
+            if (z) {
+                f2 = 0.1f;
+            } else {
+                f2 = 0.05f;
+            }
+            vxb.F1(background, g38Var.b(f2), true);
+        }
+        if (z) {
+            f = 0.8f;
+        } else {
+            f = 0.6f;
+        }
+        setTextColor(g38Var.b(f));
     }
 }

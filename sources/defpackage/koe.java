@@ -1,38 +1,17 @@
 package defpackage;
-public final class koe extends isf {
-    private static final koe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private kne zzi;
-    private int zzj;
+public final class koe implements cz7 {
+    public static final koe a = new Object();
 
     static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(koe.class, isfVar);
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
     }
 
     @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hsf(zzb);
-                }
-                return new isf();
-            }
-            return new fuf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", cl5.h, "zzg", "zzh", "zzi", "zzj", pl2.h});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

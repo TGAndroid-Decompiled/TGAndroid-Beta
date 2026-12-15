@@ -1,146 +1,61 @@
 package defpackage;
+public abstract class g03 extends d2 implements b03 {
+    public static final f03 b = new f03(bm2.b, new e03((byte) 0));
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class g03 extends Drawable {
-    public final byte a = 0;
-    public final TextPaint b;
-    public String c;
-    public final RectF d;
-    public float e;
-    public final Paint f;
-    public final Object g;
+    public g03() {
+        super(bm2.b);
+    }
 
-    public g03(uy9 uy9Var) {
-        this.g = uy9Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.f = new Paint(1);
-        String M0 = jh6.M0(2131743045, null);
-        this.c = M0;
-        this.d = new RectF();
-        textPaint.setTextSize(am.M(11.0f));
-        textPaint.setTypeface(am.o());
-        textPaint.setColor(-1);
-        this.e = textPaint.measureText(M0);
+    public void c(d03 d03Var, Runnable runnable) {
+        me3.d.c(d03Var, runnable);
+    }
+
+    public boolean d(d03 d03Var) {
+        return !(this instanceof nic);
+    }
+
+    public g03 e(int i) {
+        i3f.a(i);
+        return new ab6(this, i);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        Object obj = this.g;
-        Paint paint = this.f;
-        RectF rectF = this.d;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), (TextPaint) paint);
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(am.M(2.0f) + bounds.left, am.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + am.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + am.M(1.0f) + getBounds().top);
-                drawable.draw(canvas);
-                String str = this.c;
-                if (str != null) {
-                    canvas.drawText(str, am.M(16.5f) + bounds.left, am.M(13.0f) + bounds.top, textPaint);
-                    return;
-                }
-                return;
-            default:
-                Rect bounds2 = getBounds();
-                int i = bounds2.left;
-                int M = am.M(6.0f) + bounds2.left;
-                float f = this.e;
-                rectF.set(am.M(6.0f) + i, bounds2.top, gp9.w(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
-                uy9 uy9Var = (uy9) obj;
-                paint.setColor(vo2.f(uy9Var.x0, -12761513, -1163700));
-                canvas.drawRoundRect(rectF, am.M(9.0f), am.M(9.0f), paint);
-                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-                canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), ku2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
-                if (uy9Var.w0) {
-                    paint.setColor(-1163700);
-                    canvas.drawCircle(rectF.right + am.M(10.0f), rectF.centerY(), am.M(4.0f), paint);
-                    return;
-                }
-                return;
+    public final b03 get(c03 c03Var) {
+        b03 b03Var;
+        c03Var.getClass();
+        if (c03Var instanceof f03) {
+            f03 f03Var = (f03) c03Var;
+            c03 c03Var2 = this.a;
+            if ((c03Var2 != f03Var && f03Var.b != c03Var2) || (b03Var = (b03) f03Var.a.invoke(this)) == null) {
+                return null;
+            }
+            return b03Var;
+        } else if (bm2.b != c03Var) {
+            return null;
+        } else {
+            return this;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return am.M(18.0f);
-            default:
-                return am.M(18.0f);
+    public final d03 minusKey(c03 c03Var) {
+        c03Var.getClass();
+        if (c03Var instanceof f03) {
+            f03 f03Var = (f03) c03Var;
+            c03 c03Var2 = this.a;
+            if (c03Var2 != f03Var && f03Var.b != c03Var2) {
+                return this;
+            }
+            if (((b03) f03Var.a.invoke(this)) == null) {
+                return this;
+            }
+        } else if (bm2.b != c03Var) {
+            return this;
         }
+        return s54.a;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        int i;
-        switch (this.a) {
-            case 0:
-                return (int) (am.M(23.0f) + this.e);
-            default:
-                int w = gp9.w(16.0f, (int) Math.ceil(this.e), am.M(6.0f));
-                if (((uy9) this.g).w0) {
-                    i = am.M(14.0f);
-                } else {
-                    i = 0;
-                }
-                return w + i;
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -1;
-            default:
-                return -3;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    public g03(Context context) {
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        this.d = new RectF();
-        textPaint.setColor(-1);
-        textPaint.setTypeface(am.o());
-        textPaint.setTextSize(am.M(12.0f));
-        textPaint2.setColor(-6915073);
-        this.g = context.getDrawable(2131231936);
+    public String toString() {
+        return getClass().getSimpleName() + '@' + gc3.a(this);
     }
 }

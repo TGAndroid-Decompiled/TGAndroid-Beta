@@ -1,51 +1,17 @@
 package defpackage;
+public final class c7e implements cz7 {
+    public static final c7e a = new Object();
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-public final class c7e implements ServiceConnection {
-    public final int a;
-    public final rh0 b;
-
-    public c7e(rh0 rh0Var, int i) {
-        this.b = rh0Var;
-        this.a = i;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        vid vidVar;
-        rh0 rh0Var = this.b;
-        if (iBinder == null) {
-            rh0Var.z();
-            return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        synchronized (rh0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            if (queryLocalInterface != null && (queryLocalInterface instanceof vid)) {
-                vidVar = (vid) queryLocalInterface;
-            } else {
-                vidVar = new vid(iBinder);
-            }
-            rh0Var.n = vidVar;
-        }
-        rh0 rh0Var2 = this.b;
-        int i = this.a;
-        tje tjeVar = new tje(rh0Var2, 0, null);
-        hpd hpdVar = rh0Var2.k;
-        hpdVar.sendMessage(hpdVar.obtainMessage(7, i, -1, tjeVar));
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        rh0 rh0Var = this.b;
-        synchronized (rh0Var.m) {
-            rh0Var.n = null;
-        }
-        rh0 rh0Var2 = this.b;
-        int i = this.a;
-        hpd hpdVar = rh0Var2.k;
-        hpdVar.sendMessage(hpdVar.obtainMessage(6, i, 1));
+        throw new ClassCastException();
     }
 }

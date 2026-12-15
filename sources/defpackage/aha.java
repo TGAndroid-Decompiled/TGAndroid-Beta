@@ -1,32 +1,17 @@
 package defpackage;
+public final class aha implements iq4 {
+    public final kx8 a;
 
-import j$.util.Objects;
-import java.util.HashSet;
-public final class aha {
-    public static final aha b = new aha(new HashSet());
-    public static final String c;
-    public final nu5 a;
-
-    static {
-        String str = nkc.a;
-        c = "0";
+    public aha(kx8 kx8Var) {
+        this.a = kx8Var;
     }
 
-    public aha(HashSet hashSet) {
-        this.a = nu5.q(hashSet);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object c(Object obj, qz2 qz2Var) {
+        Object a = this.a.e.a(qz2Var, obj);
+        if (a == m03.a) {
+            return a;
         }
-        if (!(obj instanceof aha)) {
-            return false;
-        }
-        return this.a.equals(((aha) obj).a);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+        return fjc.a;
     }
 }

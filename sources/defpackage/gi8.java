@@ -1,76 +1,64 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.PhotoViewer;
-public final class gi8 implements vf8 {
-    public final PhotoViewer a;
-
-    public gi8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
-    }
-
-    public final void a() {
-        boolean z;
-        int i;
-        zfb zfbVar;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.p7 == null) {
-            return;
-        }
-        unc uncVar = photoViewer.l7;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class gi8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
         boolean z2 = false;
-        if (uncVar != null && (zfbVar = uncVar.b) != null && zfbVar.f != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z && uncVar.d) {
+        TLRPC.PhotoSize x = uf4.x(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize x2 = uf4.x(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
             z2 = true;
         }
-        photoViewer.p0.Q(126, z);
-        photoViewer.q7.a(z2, true);
-        c8 c8Var = photoViewer.p7;
-        if (z2) {
-            i = 2131743160;
-        } else {
-            i = 2131743161;
+        tL_userProfilePhoto.has_video = z2;
+        if (x != null) {
+            user.photo.photo_small = x.location;
         }
-        c8Var.setSubtext(jh6.M0(i, null));
-    }
-
-    public final void b(boolean z) {
-        float f;
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.W0.isClickable() != z2) {
-            photoViewer.W0.setClickable(z2);
-            photoViewer.W0.setVisibility(0);
-            photoViewer.W0.clearAnimation();
-            ViewPropertyAnimator animate = photoViewer.W0.animate();
-            if (!z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            animate.alpha(f).setInterpolator(r63.f).setDuration(150L).withEndAction(new cb8((byte) 1, photoViewer, z2));
+        if (x2 != null) {
+            user.photo.photo_big = x2.location;
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        tnc tncVar = photoViewer.G2;
-        if (tncVar == null) {
-            return;
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize x = uf4.x(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x2 = uf4.x(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize x3 = uf4.x(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x4 = uf4.x(photo2.sizes, 1000, false, null, false);
+        if (x3 != null && x != null) {
+            uf4.H(i);
+            File L = uf4.L(x3, null, true, true);
+            uf4.H(i);
+            uf4.L(x, null, true, true).renameTo(L);
+            StringBuilder sb = new StringBuilder();
+            sb.append(x.location.volume_id);
+            sb.append("_");
+            String k = ms9.k(sb, x.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(x3.location.volume_id);
+            sb2.append("_");
+            pt5.z().P(k, ms9.k(sb2, x3.location.local_id, "@50_50"), qt5.i(x, photo));
         }
-        tncVar.o0(((float) tncVar.U()) * photoViewer.D8);
-        photoViewer.G2.f0();
-        photoViewer.Z7.setProgress(photoViewer.D8);
-        photoViewer.m();
-        w48 w48Var = new w48(this, (byte) 26);
-        photoViewer.I2 = w48Var;
-        am.g3(w48Var, 860L);
+        if (x4 != null && x2 != null) {
+            uf4.H(i);
+            File L2 = uf4.L(x4, null, true, true);
+            uf4.H(i);
+            uf4.L(x2, null, true, true).renameTo(L2);
+            StringBuilder sb3 = new StringBuilder();
+            sb3.append(x2.location.volume_id);
+            sb3.append("_");
+            String k2 = ms9.k(sb3, x2.location.local_id, "@150_150");
+            StringBuilder sb4 = new StringBuilder();
+            sb4.append(x4.location.volume_id);
+            sb4.append("_");
+            pt5.z().P(k2, ms9.k(sb4, x4.location.local_id, "@150_150"), qt5.i(x2, photo));
+        }
     }
 }

@@ -1,14 +1,15 @@
 package defpackage;
-public final class mq4 extends ez2 {
-    public jg9 a;
-    public kq4 b;
-    public Object c;
-    public int d;
+public final class mq4 implements hq4 {
+    public final vv9 a;
+    public final sa3 b;
+
+    public mq4(vv9 vv9Var, sa3 sa3Var) {
+        this.a = vv9Var;
+        this.b = sa3Var;
+    }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= Integer.MIN_VALUE;
-        return wve.b(null, this);
+    public final java.lang.Object g(defpackage.iq4 r9, defpackage.qz2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mq4.g(iq4, qz2):java.lang.Object");
     }
 }

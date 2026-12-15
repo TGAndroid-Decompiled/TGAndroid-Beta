@@ -1,3 +1,4 @@
 package defpackage;
-public interface h1a {
+public abstract class h1a {
+    public abstract void a(f1a f1aVar);
 }

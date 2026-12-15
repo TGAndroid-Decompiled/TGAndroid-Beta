@@ -1,12 +1,6 @@
 package defpackage;
+public interface hc1 extends qz2 {
+    vk9 b(Object obj, gw4 gw4Var);
 
-import android.os.CancellationSignal;
-public abstract class hc1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
-    }
-
-    public static CancellationSignal b() {
-        return new CancellationSignal();
-    }
+    void e(Object obj);
 }

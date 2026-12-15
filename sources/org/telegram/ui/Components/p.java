@@ -23,7 +23,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Components.p;
-public class p extends FrameLayout implements bwb {
+public class p extends FrameLayout implements oxb {
     public AnimatorSet E;
     public final EditTextBoldCursor[] F;
     public final e7 G;
@@ -43,7 +43,7 @@ public class p extends FrameLayout implements bwb {
     public int U;
     public float V;
     public long W;
-    public final ho2 a;
+    public final to2 a;
     public float a0;
     public final Paint b;
     public float b0;
@@ -52,7 +52,7 @@ public class p extends FrameLayout implements bwb {
     public final Paint d;
     public float d0;
     public final Paint e;
-    public ewb e0;
+    public rxb e0;
     public final Drawable f;
     public int f0;
     public boolean h;
@@ -61,9 +61,9 @@ public class p extends FrameLayout implements bwb {
     public Bitmap s;
     public final ColorPicker$RadioButton[] w;
     public final FrameLayout x;
-    public final qi2 y;
+    public final cj2 y;
 
-    public p(Context context, boolean z, ho2 ho2Var) {
+    public p(Context context, boolean z, to2 to2Var) {
         super(context);
         boolean z2;
         this.n = new RectF();
@@ -77,7 +77,7 @@ public class p extends FrameLayout implements bwb {
         this.b0 = 1.0f;
         this.c0 = 0.0f;
         this.d0 = 1.0f;
-        this.a = ho2Var;
+        this.a = to2Var;
         this.F = new EditTextBoldCursor[2];
         setWillNotDraw(false);
         this.f = context.getResources().getDrawable(2131231606).mutate();
@@ -88,15 +88,15 @@ public class p extends FrameLayout implements bwb {
         this.e = paint;
         paint.setColor(301989888);
         setClipChildren(false);
-        qi2 qi2Var = new qi2(this, context);
-        this.y = qi2Var;
-        qi2Var.setOrientation(0);
-        addView(qi2Var, b1f.d(-1, 54.0f, 51, 27.0f, -6.0f, 17.0f, 0.0f));
-        qi2Var.setWillNotDraw(false);
+        cj2 cj2Var = new cj2(this, context);
+        this.y = cj2Var;
+        cj2Var.setOrientation(0);
+        addView(cj2Var, x2f.d(-1, 54.0f, 51, 27.0f, -6.0f, 17.0f, 0.0f));
+        cj2Var.setWillNotDraw(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.x = frameLayout;
         frameLayout.setClipChildren(false);
-        addView(frameLayout, b1f.d(174, 30.0f, 49, 72.0f, 1.0f, 0.0f, 0.0f));
+        addView(frameLayout, x2f.d(174, 30.0f, 49, 72.0f, 1.0f, 0.0f, 0.0f));
         for (int i = 0; i < 4; i++) {
             this.w[i] = new ColorPicker$RadioButton(context);
             ColorPicker$RadioButton colorPicker$RadioButton = this.w[i];
@@ -107,7 +107,7 @@ public class p extends FrameLayout implements bwb {
             }
             colorPicker$RadioButton.d = z2;
             colorPicker$RadioButton.b(false);
-            this.x.addView(this.w[i], b1f.d(30, 30.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.x.addView(this.w[i], x2f.d(30, 30.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.w[i].setOnClickListener(new View.OnClickListener(this) {
                 public final p b;
 
@@ -137,34 +137,34 @@ public class p extends FrameLayout implements bwb {
                 break;
             }
             if (i2 % 2 == 0) {
-                editTextBoldCursorArr[i2] = new eo2(this, context, i2, (byte) 0);
+                editTextBoldCursorArr[i2] = new qo2(this, context, i2, (byte) 0);
                 this.F[i2].setBackgroundDrawable(null);
                 this.F[i2].setText("#");
                 this.F[i2].setEnabled(false);
                 this.F[i2].setFocusable(false);
-                this.F[i2].setPadding(0, am.M(5.0f), 0, am.M(16.0f));
-                this.y.addView(this.F[i2], b1f.k(0.0f, 0.0f, 0.0f, 0.0f, -2, -1));
+                this.F[i2].setPadding(0, bm.M(5.0f), 0, bm.M(16.0f));
+                this.y.addView(this.F[i2], x2f.k(0.0f, 0.0f, 0.0f, 0.0f, -2, -1));
             } else {
-                editTextBoldCursorArr[i2] = new eo2(this, context, i2, (byte) 1);
+                editTextBoldCursorArr[i2] = new qo2(this, context, i2, (byte) 1);
                 this.F[i2].setBackgroundDrawable(null);
                 this.F[i2].setFilters(new InputFilter[]{new InputFilter.LengthFilter(6)});
                 this.F[i2].setHint("8BC6ED");
-                this.F[i2].setPadding(0, am.M(5.0f), 0, am.M(16.0f));
-                this.y.addView(this.F[i2], b1f.k(0.0f, 0.0f, 0.0f, 0.0f, 71, -1));
+                this.F[i2].setPadding(0, bm.M(5.0f), 0, bm.M(16.0f));
+                this.y.addView(this.F[i2], x2f.k(0.0f, 0.0f, 0.0f, 0.0f, 71, -1));
                 this.F[i2].addTextChangedListener(new o(this, i2));
-                this.F[i2].setOnEditorActionListener(new fi((byte) 1));
+                this.F[i2].setOnEditorActionListener(new gi((byte) 1));
             }
             this.F[i2].setTextSize(1, 16.0f);
-            hxb.D(this.F[i2], jwb.H6, this.e0);
+            xyb.D(this.F[i2], vxb.B6, this.e0);
             EditTextBoldCursor editTextBoldCursor = this.F[i2];
-            int i3 = jwb.G6;
-            hxb.X(editTextBoldCursor, i3, this.e0);
-            this.F[i2].setCursorColor(jwb.w0(i3, this.e0));
-            this.F[i2].setCursorSize(am.M(18.0f));
+            int i3 = vxb.A6;
+            xyb.X(editTextBoldCursor, i3, this.e0);
+            this.F[i2].setCursorColor(vxb.u0(i3, this.e0));
+            this.F[i2].setCursorSize(bm.M(18.0f));
             this.F[i2].setCursorWidth(1.5f);
             this.F[i2].setSingleLine(true);
             this.F[i2].setGravity(19);
-            this.F[i2].setHeaderHintColor(jwb.w0(jwb.L6, this.e0));
+            this.F[i2].setHeaderHintColor(vxb.u0(vxb.F6, this.e0));
             this.F[i2].setTransformHintToHeader(true);
             this.F[i2].setInputType(524416);
             this.F[i2].setImeOptions(268435462);
@@ -177,17 +177,17 @@ public class p extends FrameLayout implements bwb {
         }
         ImageView imageView = new ImageView(getContext());
         this.H = imageView;
-        int i4 = jwb.I5;
-        pg0 f0 = jwb.f0(jwb.w0(i4, this.e0), 1, -1);
-        dxb M = hxb.M(i4);
-        ewb ewbVar = this.e0;
-        imageView.setBackground(f0);
-        hxb.j(imageView, f0, null, M, ewbVar);
+        int i4 = vxb.C5;
+        tv9 c0 = vxb.c0(vxb.u0(i4, this.e0), 1, -1);
+        tyb M = xyb.M(i4);
+        rxb rxbVar = this.e0;
+        imageView.setBackground(c0);
+        xyb.j(imageView, c0, null, M, rxbVar);
         imageView.setImageResource(2131232052);
-        int i5 = jwb.G6;
-        ewb ewbVar2 = this.e0;
+        int i5 = vxb.A6;
+        rxb rxbVar2 = this.e0;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        hxb.s(imageView, i5, ewbVar2, mode);
+        xyb.s(imageView, i5, rxbVar2, mode);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setOnClickListener(new View.OnClickListener(this) {
@@ -209,7 +209,7 @@ public class p extends FrameLayout implements bwb {
                         Property property2 = View.SCALE_Y;
                         Property property3 = View.SCALE_X;
                         Property property4 = View.ALPHA;
-                        ho2 ho2Var2 = pVar.a;
+                        to2 to2Var2 = pVar.a;
                         e7 e7Var = pVar.G;
                         ImageView imageView2 = pVar.H;
                         ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
@@ -221,9 +221,9 @@ public class p extends FrameLayout implements bwb {
                                     colorPicker$RadioButton2.a(p.c(colorPicker$RadioButtonArr[0].e));
                                 }
                                 if (pVar.h) {
-                                    ho2Var2.c(colorPicker$RadioButtonArr[0].e, 0, true);
+                                    to2Var2.c(colorPicker$RadioButtonArr[0].e, 0, true);
                                 }
-                                ho2Var2.c(colorPicker$RadioButtonArr[1].e, 1, true);
+                                to2Var2.c(colorPicker$RadioButtonArr[1].e, 1, true);
                                 pVar.L = (byte) 2;
                             } else if (b2 == 2) {
                                 pVar.L = (byte) 3;
@@ -238,14 +238,14 @@ public class p extends FrameLayout implements bwb {
                                     }
                                     colorPicker$RadioButtonArr[2].a(Color.HSVToColor(255, fArr));
                                 }
-                                ho2Var2.c(colorPicker$RadioButtonArr[2].e, 2, true);
+                                to2Var2.c(colorPicker$RadioButtonArr[2].e, 2, true);
                             } else if (b2 == 3) {
                                 pVar.L = (byte) 4;
                                 ColorPicker$RadioButton colorPicker$RadioButton3 = colorPicker$RadioButtonArr[3];
                                 if (colorPicker$RadioButton3.e == 0) {
                                     colorPicker$RadioButton3.a(p.c(colorPicker$RadioButtonArr[2].e));
                                 }
-                                ho2Var2.c(colorPicker$RadioButtonArr[3].e, 3, true);
+                                to2Var2.c(colorPicker$RadioButtonArr[3].e, 3, true);
                             } else {
                                 return;
                             }
@@ -254,9 +254,9 @@ public class p extends FrameLayout implements bwb {
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property4, 1.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property3, 1.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property2, 1.0f));
-                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, kq1.j(pVar.L, 1, am.M(13.0f), (pVar.L - 1) * am.M(30.0f))));
+                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, ds1.l(pVar.L, 1, bm.M(13.0f), (pVar.L - 1) * bm.M(30.0f))));
                             } else {
-                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, kq1.j(pVar.L, 1, am.M(13.0f), (pVar.L - 1) * am.M(30.0f))));
+                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, ds1.l(pVar.L, 1, bm.M(13.0f), (pVar.L - 1) * bm.M(30.0f))));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property4, 0.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property3, 0.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property2, 0.0f));
@@ -276,8 +276,8 @@ public class p extends FrameLayout implements bwb {
                             pVar.g(pVar.getMeasuredWidth(), arrayList, false);
                             pVar.E.playTogether(arrayList);
                             pVar.E.setDuration(180L);
-                            pVar.E.setInterpolator(r63.g);
-                            pVar.E.addListener(new fo2(pVar, (byte) 0));
+                            pVar.E.setInterpolator(f73.g);
+                            pVar.E.addListener(new ro2(pVar, (byte) 0));
                             pVar.E.start();
                             return;
                         }
@@ -301,10 +301,10 @@ public class p extends FrameLayout implements bwb {
                                 arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, 0.0f));
                             } else if (b3 == 3) {
                                 pVar.L = (byte) 2;
-                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, am.M(13.0f) + am.M(30.0f)));
+                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, bm.M(13.0f) + bm.M(30.0f)));
                             } else if (b3 == 4) {
                                 pVar.L = (byte) 3;
-                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, (am.M(30.0f) << 1) + (am.M(13.0f) << 1)));
+                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, (bm.M(30.0f) << 1) + (bm.M(13.0f) << 1)));
                             } else {
                                 return;
                             }
@@ -334,7 +334,7 @@ public class p extends FrameLayout implements bwb {
                             }
                             for (int i9 = 0; i9 < colorPicker$RadioButtonArr2.length; i9++) {
                                 byte b4 = pVar.L;
-                                ho2 ho2Var3 = pVar.a;
+                                to2 to2Var3 = pVar.a;
                                 if (i9 < b4) {
                                     int i10 = colorPicker$RadioButtonArr2[i9].e;
                                     if (i9 == colorPicker$RadioButtonArr2.length - 1) {
@@ -342,22 +342,22 @@ public class p extends FrameLayout implements bwb {
                                     } else {
                                         z4 = false;
                                     }
-                                    ho2Var3.c(i10, i9, z4);
+                                    to2Var3.c(i10, i9, z4);
                                 } else {
                                     if (i9 == colorPicker$RadioButtonArr2.length - 1) {
                                         z3 = true;
                                     } else {
                                         z3 = false;
                                     }
-                                    ho2Var3.c(0, i9, z3);
+                                    to2Var3.c(0, i9, z3);
                                 }
                             }
                             pVar.E = new AnimatorSet();
                             pVar.g(pVar.getMeasuredWidth(), arrayList2, true);
                             pVar.E.playTogether(arrayList2);
                             pVar.E.setDuration(180L);
-                            pVar.E.setInterpolator(r63.g);
-                            pVar.E.addListener(new fo2(pVar, (byte) 1));
+                            pVar.E.setInterpolator(f73.g);
+                            pVar.E.addListener(new ro2(pVar, (byte) 1));
                             pVar.E.start();
                             return;
                         }
@@ -365,17 +365,17 @@ public class p extends FrameLayout implements bwb {
                 }
             }
         });
-        imageView.setContentDescription(jh6.M0(2131754479, null));
-        addView(imageView, b1f.d(30, 30.0f, 49, 36.0f, 1.0f, 0.0f, 0.0f));
+        imageView.setContentDescription(fi6.M0(2131754479, null));
+        addView(imageView, x2f.d(30, 30.0f, 49, 36.0f, 1.0f, 0.0f, 0.0f));
         e7 e7Var = new e7((byte) 1, getContext(), this);
         this.G = e7Var;
-        pg0 f02 = jwb.f0(jwb.w0(i4, this.e0), 1, -1);
-        dxb M2 = hxb.M(i4);
-        ewb ewbVar3 = this.e0;
-        e7Var.setBackground(f02);
-        hxb.j(e7Var, f02, null, M2, ewbVar3);
+        tv9 c02 = vxb.c0(vxb.u0(i4, this.e0), 1, -1);
+        tyb M2 = xyb.M(i4);
+        rxb rxbVar3 = this.e0;
+        e7Var.setBackground(c02);
+        xyb.j(e7Var, c02, null, M2, rxbVar3);
         e7Var.setImageResource(2131232106);
-        hxb.s(e7Var, i5, this.e0, mode);
+        xyb.s(e7Var, i5, this.e0, mode);
         e7Var.setAlpha(0.0f);
         e7Var.setScaleX(0.0f);
         e7Var.setScaleY(0.0f);
@@ -400,7 +400,7 @@ public class p extends FrameLayout implements bwb {
                         Property property2 = View.SCALE_Y;
                         Property property3 = View.SCALE_X;
                         Property property4 = View.ALPHA;
-                        ho2 ho2Var2 = pVar.a;
+                        to2 to2Var2 = pVar.a;
                         e7 e7Var2 = pVar.G;
                         ImageView imageView2 = pVar.H;
                         ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
@@ -412,9 +412,9 @@ public class p extends FrameLayout implements bwb {
                                     colorPicker$RadioButton2.a(p.c(colorPicker$RadioButtonArr[0].e));
                                 }
                                 if (pVar.h) {
-                                    ho2Var2.c(colorPicker$RadioButtonArr[0].e, 0, true);
+                                    to2Var2.c(colorPicker$RadioButtonArr[0].e, 0, true);
                                 }
-                                ho2Var2.c(colorPicker$RadioButtonArr[1].e, 1, true);
+                                to2Var2.c(colorPicker$RadioButtonArr[1].e, 1, true);
                                 pVar.L = (byte) 2;
                             } else if (b2 == 2) {
                                 pVar.L = (byte) 3;
@@ -429,14 +429,14 @@ public class p extends FrameLayout implements bwb {
                                     }
                                     colorPicker$RadioButtonArr[2].a(Color.HSVToColor(255, fArr));
                                 }
-                                ho2Var2.c(colorPicker$RadioButtonArr[2].e, 2, true);
+                                to2Var2.c(colorPicker$RadioButtonArr[2].e, 2, true);
                             } else if (b2 == 3) {
                                 pVar.L = (byte) 4;
                                 ColorPicker$RadioButton colorPicker$RadioButton3 = colorPicker$RadioButtonArr[3];
                                 if (colorPicker$RadioButton3.e == 0) {
                                     colorPicker$RadioButton3.a(p.c(colorPicker$RadioButtonArr[2].e));
                                 }
-                                ho2Var2.c(colorPicker$RadioButtonArr[3].e, 3, true);
+                                to2Var2.c(colorPicker$RadioButtonArr[3].e, 3, true);
                             } else {
                                 return;
                             }
@@ -445,9 +445,9 @@ public class p extends FrameLayout implements bwb {
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property4, 1.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property3, 1.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property2, 1.0f));
-                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, kq1.j(pVar.L, 1, am.M(13.0f), (pVar.L - 1) * am.M(30.0f))));
+                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, ds1.l(pVar.L, 1, bm.M(13.0f), (pVar.L - 1) * bm.M(30.0f))));
                             } else {
-                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, kq1.j(pVar.L, 1, am.M(13.0f), (pVar.L - 1) * am.M(30.0f))));
+                                arrayList.add(ObjectAnimator.ofFloat(imageView2, property, ds1.l(pVar.L, 1, bm.M(13.0f), (pVar.L - 1) * bm.M(30.0f))));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property4, 0.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property3, 0.0f));
                                 arrayList.add(ObjectAnimator.ofFloat(imageView2, property2, 0.0f));
@@ -467,8 +467,8 @@ public class p extends FrameLayout implements bwb {
                             pVar.g(pVar.getMeasuredWidth(), arrayList, false);
                             pVar.E.playTogether(arrayList);
                             pVar.E.setDuration(180L);
-                            pVar.E.setInterpolator(r63.g);
-                            pVar.E.addListener(new fo2(pVar, (byte) 0));
+                            pVar.E.setInterpolator(f73.g);
+                            pVar.E.addListener(new ro2(pVar, (byte) 0));
                             pVar.E.start();
                             return;
                         }
@@ -492,10 +492,10 @@ public class p extends FrameLayout implements bwb {
                                 arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, 0.0f));
                             } else if (b3 == 3) {
                                 pVar.L = (byte) 2;
-                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, am.M(13.0f) + am.M(30.0f)));
+                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, bm.M(13.0f) + bm.M(30.0f)));
                             } else if (b3 == 4) {
                                 pVar.L = (byte) 3;
-                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, (am.M(30.0f) << 1) + (am.M(13.0f) << 1)));
+                                arrayList2.add(ObjectAnimator.ofFloat(imageView3, property5, (bm.M(30.0f) << 1) + (bm.M(13.0f) << 1)));
                             } else {
                                 return;
                             }
@@ -525,7 +525,7 @@ public class p extends FrameLayout implements bwb {
                             }
                             for (int i9 = 0; i9 < colorPicker$RadioButtonArr2.length; i9++) {
                                 byte b4 = pVar.L;
-                                ho2 ho2Var3 = pVar.a;
+                                to2 to2Var3 = pVar.a;
                                 if (i9 < b4) {
                                     int i10 = colorPicker$RadioButtonArr2[i9].e;
                                     if (i9 == colorPicker$RadioButtonArr2.length - 1) {
@@ -533,22 +533,22 @@ public class p extends FrameLayout implements bwb {
                                     } else {
                                         z4 = false;
                                     }
-                                    ho2Var3.c(i10, i9, z4);
+                                    to2Var3.c(i10, i9, z4);
                                 } else {
                                     if (i9 == colorPicker$RadioButtonArr2.length - 1) {
                                         z3 = true;
                                     } else {
                                         z3 = false;
                                     }
-                                    ho2Var3.c(0, i9, z3);
+                                    to2Var3.c(0, i9, z3);
                                 }
                             }
                             pVar.E = new AnimatorSet();
                             pVar.g(pVar.getMeasuredWidth(), arrayList2, true);
                             pVar.E.playTogether(arrayList2);
                             pVar.E.setDuration(180L);
-                            pVar.E.setInterpolator(r63.g);
-                            pVar.E.addListener(new fo2(pVar, (byte) 1));
+                            pVar.E.setInterpolator(f73.g);
+                            pVar.E.addListener(new ro2(pVar, (byte) 1));
                             pVar.E.start();
                             return;
                         }
@@ -556,37 +556,37 @@ public class p extends FrameLayout implements bwb {
                 }
             }
         });
-        e7Var.setContentDescription(jh6.M0(2131752058, null));
-        addView(e7Var, b1f.d(30, 30.0f, 51, 97.0f, 1.0f, 0.0f, 0.0f));
+        e7Var.setContentDescription(fi6.M0(2131752058, null));
+        addView(e7Var, x2f.d(30, 30.0f, 51, 97.0f, 1.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.I = textView;
         textView.setTextSize(1, 15.0f);
-        textView.setTypeface(am.o());
+        textView.setTypeface(bm.o());
         textView.setGravity(17);
-        textView.setPadding(am.M(4.0f), 0, am.M(4.0f), 0);
-        hxb.X(textView, i5, this.e0);
-        addView(textView, b1f.d(-2, 36.0f, 53, 0.0f, 3.0f, 14.0f, 0.0f));
+        textView.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        xyb.X(textView, i5, this.e0);
+        addView(textView, x2f.d(-2, 36.0f, 53, 0.0f, 3.0f, 14.0f, 0.0f));
         textView.setOnClickListener(new f20((byte) 1));
         if (z) {
-            t7 t7Var = new t7(context, (s6) null, jwb.w0(i5, this.e0));
+            t7 t7Var = new t7(context, (s6) null, vxb.u0(i5, this.e0));
             this.J = t7Var;
             t7Var.setLongClickEnabled(false);
             t7Var.setIcon(2131231250);
-            t7Var.setContentDescription(jh6.M0(2131754834, null));
-            t7Var.e(1, 2131232126, jh6.M0(2131747455, null));
-            t7Var.e(2, 2131232373, jh6.M0(2131745076, null));
-            t7Var.e(3, 2131232118, jh6.M0(2131751445, null));
-            t7Var.setMenuYOffset(-am.M(80.0f));
+            t7Var.setContentDescription(fi6.M0(2131754834, null));
+            t7Var.e(1, 2131232126, fi6.M0(2131747439, null));
+            t7Var.e(2, 2131232373, fi6.M0(2131745060, null));
+            t7Var.e(3, 2131232118, fi6.M0(2131751445, null));
+            t7Var.setMenuYOffset(-bm.M(80.0f));
             t7Var.setSubMenuOpenSide(2);
-            t7Var.setDelegate(new bf1(this, (byte) 29));
-            t7Var.setAdditionalYOffset(am.M(72.0f));
-            t7Var.setTranslationX(am.M(6.0f));
-            pg0 f03 = jwb.f0(jwb.w0(i4, this.e0), 1, -1);
-            dxb M3 = hxb.M(i4);
-            ewb ewbVar4 = this.e0;
-            t7Var.setBackground(f03);
-            hxb.j(t7Var, f03, null, M3, ewbVar4);
-            addView(t7Var, b1f.d(30, 30.0f, 53, 0.0f, 2.0f, 10.0f, 0.0f));
+            t7Var.setDelegate(new ff1(this, (byte) 28));
+            t7Var.setAdditionalYOffset(bm.M(72.0f));
+            t7Var.setTranslationX(bm.M(6.0f));
+            tv9 c03 = vxb.c0(vxb.u0(i4, this.e0), 1, -1);
+            tyb M3 = xyb.M(i4);
+            rxb rxbVar4 = this.e0;
+            t7Var.setBackground(c03);
+            xyb.j(t7Var, c03, null, M3, rxbVar4);
+            addView(t7Var, x2f.d(30, 30.0f, 53, 0.0f, 2.0f, 10.0f, 0.0f));
             t7Var.setOnClickListener(new View.OnClickListener(this) {
                 public final p b;
 
@@ -653,7 +653,7 @@ public class p extends FrameLayout implements bwb {
         } else {
             f = 16.0f;
         }
-        int M = am.M(f);
+        int M = bm.M(f);
         Drawable drawable = this.f;
         drawable.setBounds(i - M, i2 - M, i + M, M + i2);
         drawable.draw(canvas);
@@ -666,14 +666,14 @@ public class p extends FrameLayout implements bwb {
         } else {
             f2 = 15.0f;
         }
-        canvas.drawCircle(f4, f5, am.M(f2), paint);
+        canvas.drawCircle(f4, f5, bm.M(f2), paint);
         paint.setColor(i3);
         if (z) {
             f3 = 9.0f;
         } else {
             f3 = 13.0f;
         }
-        canvas.drawCircle(f4, f5, am.M(f3), paint);
+        canvas.drawCircle(f4, f5, bm.M(f3), paint);
     }
 
     public final void d(View view) {
@@ -744,11 +744,11 @@ public class p extends FrameLayout implements bwb {
         if (i3 == 1) {
             imageView.setTranslationX(0.0f);
         } else if (i3 == 2) {
-            imageView.setTranslationX(am.M(13.0f) + am.M(30.0f));
+            imageView.setTranslationX(bm.M(13.0f) + bm.M(30.0f));
         } else if (i3 == 3) {
-            imageView.setTranslationX((am.M(30.0f) << 1) + (am.M(13.0f) << 1));
+            imageView.setTranslationX((bm.M(30.0f) << 1) + (bm.M(13.0f) << 1));
         } else {
-            imageView.setTranslationX(gp9.y(13.0f, 3, am.M(30.0f) * 3));
+            imageView.setTranslationX(ms9.x(13.0f, 3, bm.M(30.0f) * 3));
         }
         e7 e7Var = this.G;
         t7 t7Var = this.J;
@@ -791,15 +791,15 @@ public class p extends FrameLayout implements bwb {
         boolean z2;
         byte b = this.L;
         float f3 = 30.0f;
-        int y = gp9.y(13.0f, b - 1, am.M(30.0f) * b);
+        int x = ms9.x(13.0f, b - 1, bm.M(30.0f) * b);
         FrameLayout frameLayout = this.x;
-        int left = frameLayout.getLeft() + y;
+        int left = frameLayout.getLeft() + x;
         if (this.K == 1) {
             f = 50.0f;
         } else {
             f = 0.0f;
         }
-        int M = i - am.M(f);
+        int M = i - bm.M(f);
         if (left > M) {
             f2 = left - M;
         } else {
@@ -870,7 +870,7 @@ public class p extends FrameLayout implements bwb {
                     }
                     colorPicker$RadioButtonArr[i2].setTag(2131296463, null);
                 }
-                i3 = gp9.w(13.0f, am.M(f5), i3);
+                i3 = ms9.v(13.0f, bm.M(f5), i3);
                 i2++;
                 f3 = f5;
             } else {
@@ -916,7 +916,7 @@ public class p extends FrameLayout implements bwb {
         fArr[2] = 1.0f;
         int HSVToColor = Color.HSVToColor(fArr);
         fArr[2] = f3;
-        float B = am.B(HSVToColor);
+        float B = bm.B(HSVToColor);
         float max = Math.max(0.0f, Math.min(f / B, 1.0f));
         this.c0 = max;
         this.d0 = Math.max(max, Math.min(f2 / B, 1.0f));
@@ -932,7 +932,7 @@ public class p extends FrameLayout implements bwb {
     public final void onDraw(Canvas canvas) {
         float f;
         int i;
-        int M = am.M(45.0f);
+        int M = bm.M(45.0f);
         float f2 = M;
         canvas.drawBitmap(this.s, 0.0f, f2, (Paint) null);
         int height = this.s.getHeight() + M;
@@ -946,24 +946,24 @@ public class p extends FrameLayout implements bwb {
         fArr2[1] = fArr[1];
         fArr2[2] = 1.0f;
         int measuredWidth = (int) ((fArr[0] * getMeasuredWidth()) / 360.0f);
-        int A = (int) ah4.A(1.0f, fArr[1], this.s.getHeight(), f2);
+        int z = (int) go4.z(1.0f, fArr[1], this.s.getHeight(), f2);
         if (!this.R) {
-            int M2 = am.M(16.0f);
-            float interpolation = r63.g.getInterpolation(this.V);
+            int M2 = bm.M(16.0f);
+            float interpolation = f73.g.getInterpolation(this.V);
             if (measuredWidth < M2) {
                 measuredWidth = (int) (((M2 - measuredWidth) * interpolation) + measuredWidth);
             } else if (measuredWidth > getMeasuredWidth() - M2) {
                 measuredWidth = (int) (measuredWidth - ((measuredWidth - (getMeasuredWidth() - M2)) * interpolation));
             }
-            if (A < M + M2) {
-                A = (int) ((interpolation * (i - A)) + A);
-            } else if (A > (this.s.getHeight() + M) - M2) {
-                A = (int) (A - (interpolation * (A - ((this.s.getHeight() + M) - M2))));
+            if (z < M + M2) {
+                z = (int) ((interpolation * (i - z)) + z);
+            } else if (z > (this.s.getHeight() + M) - M2) {
+                z = (int) (z - (interpolation * (z - ((this.s.getHeight() + M) - M2))));
             }
         }
-        b(canvas, measuredWidth, A, Color.HSVToColor(fArr2), false);
+        b(canvas, measuredWidth, z, Color.HSVToColor(fArr2), false);
         RectF rectF = this.n;
-        rectF.set(am.M(22.0f), am.M(26.0f) + height, getMeasuredWidth() - am.M(22.0f), am.M(34.0f) + height);
+        rectF.set(bm.M(22.0f), bm.M(26.0f) + height, getMeasuredWidth() - bm.M(22.0f), bm.M(34.0f) + height);
         LinearGradient linearGradient = this.Q;
         Paint paint2 = this.c;
         if (linearGradient == null) {
@@ -977,7 +977,7 @@ public class p extends FrameLayout implements bwb {
             this.Q = linearGradient2;
             paint2.setShader(linearGradient2);
         }
-        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint2);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint2);
         if (this.c0 == this.d0) {
             f = 0.5f;
         } else {
@@ -1009,7 +1009,7 @@ public class p extends FrameLayout implements bwb {
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         if (this.N != i) {
             this.N = i;
-            int M = am.M(180.0f);
+            int M = bm.M(180.0f);
             Bitmap createBitmap = Bitmap.createBitmap(i, M, Bitmap.Config.ARGB_8888);
             float f = i;
             Shader.TileMode tileMode = Shader.TileMode.CLAMP;
@@ -1075,8 +1075,8 @@ public class p extends FrameLayout implements bwb {
         h();
     }
 
-    public void setResourcesProvider(ewb ewbVar) {
-        this.e0 = ewbVar;
+    public void setResourcesProvider(rxb rxbVar) {
+        this.e0 = rxbVar;
     }
 
     @Override
@@ -1084,16 +1084,16 @@ public class p extends FrameLayout implements bwb {
         t7 t7Var = this.J;
         if (t7Var != null) {
             try {
-                int w0 = jwb.w0(jwb.G6, this.e0);
-                if (w0 != this.f0) {
-                    this.f0 = w0;
-                    t7Var.setIconColor(w0);
+                int u0 = vxb.u0(vxb.A6, this.e0);
+                if (u0 != this.f0) {
+                    this.f0 = u0;
+                    t7Var.setIconColor(u0);
                 }
-                t7Var.O(jwb.w0(jwb.E8, this.e0), false);
-                t7Var.O(jwb.w0(jwb.F8, this.e0), true);
-                t7Var.I(jwb.w0(jwb.G8, this.e0));
+                t7Var.O(vxb.u0(vxb.y8, this.e0), false);
+                t7Var.O(vxb.u0(vxb.z8, this.e0), true);
+                t7Var.I(vxb.u0(vxb.A8, this.e0));
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
                 return;
             }
         }
@@ -1102,8 +1102,8 @@ public class p extends FrameLayout implements bwb {
             for (int i = 0; i < editTextBoldCursorArr.length; i++) {
                 EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[i];
                 if (editTextBoldCursor != null) {
-                    editTextBoldCursor.setCursorColor(jwb.w0(jwb.G6, this.e0));
-                    editTextBoldCursorArr[i].setHeaderHintColor(jwb.w0(jwb.L6, this.e0));
+                    editTextBoldCursor.setCursorColor(vxb.u0(vxb.A6, this.e0));
+                    editTextBoldCursorArr[i].setHeaderHintColor(vxb.u0(vxb.F6, this.e0));
                 }
             }
         }

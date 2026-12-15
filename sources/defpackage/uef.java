@@ -1,104 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class uef {
-    public static Context a;
-    public static x6e b;
-
-    public static x6e a(Context context) {
-        Class cls;
-        Class cls2;
-        x6e x6eVar;
-        f5f.h(context);
-        Log.d("uef", "preferredRenderer: null");
-        x6e x6eVar2 = b;
-        if (x6eVar2 == null) {
-            int i = f65.e;
-            int c = f65.c(context, 13400000);
-            if (c == 0) {
-                Log.i("uef", "Making Creator dynamically");
-                ClassLoader classLoader = b(context).getClassLoader();
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String k;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                k = "null";
+            } else {
                 try {
-                    f5f.h(classLoader);
-                    try {
-                        try {
-                            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl").newInstance();
-                            if (iBinder == null) {
-                                x6eVar = 0;
-                            } else {
-                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
-                                if (queryLocalInterface instanceof x6e) {
-                                    x6eVar = (x6e) queryLocalInterface;
-                                } else {
-                                    x6eVar = new tcd(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
-                                }
-                            }
-                            b = x6eVar;
-                            try {
-                                Context b2 = b(context);
-                                b2.getClass();
-                                hy7 hy7Var = new hy7(b2.getResources());
-                                Parcel R = x6eVar.R();
-                                iud.c(R, hy7Var);
-                                R.writeInt(12451000);
-                                x6eVar.V(R, 6);
-                                return b;
-                            } catch (RemoteException e) {
-                                t8d.j(e);
-                                return null;
-                            }
-                        } catch (InstantiationException unused) {
-                            throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(cls2.getName()));
-                        }
-                    } catch (IllegalAccessException unused2) {
-                        throw new IllegalStateException("Unable to call the default constructor of ".concat(cls.getName()));
-                    }
-                } catch (ClassNotFoundException unused3) {
-                    xpb.d("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
-                    return null;
+                    k = obj.toString();
+                } catch (Exception e) {
+                    String x = go4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
+                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
                 }
             }
-            throw new e65(c);
+            objArr[i2] = k;
+            i2++;
         }
-        return x6eVar2;
-    }
-
-    public static Context b(Context context) {
-        Context context2;
-        Context context3 = a;
-        if (context3 == null) {
-            context.getApplicationContext();
-            try {
-                context2 = fv3.c(context, fv3.b, "com.google.android.gms.maps_dynamite").a;
-            } catch (Exception e) {
-                try {
-                    if (!"com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
-                        try {
-                            Log.d("uef", "Attempting to load maps_dynamite again.");
-                            context2 = fv3.c(context, fv3.b, "com.google.android.gms.maps_dynamite").a;
-                        } catch (Exception e2) {
-                            Log.e("uef", "Failed to load maps module, use pre-Chimera", e2);
-                            int i = f65.e;
-                            context2 = context.createPackageContext("com.google.android.gms", 3);
-                        }
-                    } else {
-                        Log.e("uef", "Failed to load maps module, use pre-Chimera", e);
-                        int i2 = f65.e;
-                        context2 = context.createPackageContext("com.google.android.gms", 3);
-                    }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    context2 = null;
-                }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
-            a = context2;
-            return context2;
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        return context3;
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

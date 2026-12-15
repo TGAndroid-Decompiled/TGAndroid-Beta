@@ -1,3 +1,5 @@
 package defpackage;
-public interface m2f extends x2f {
+
+import java.util.RandomAccess;
+public abstract class m2f extends ute implements ebf, RandomAccess {
 }

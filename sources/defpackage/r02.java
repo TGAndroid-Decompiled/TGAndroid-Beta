@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public interface r02 {
-    bva D();
+    jwa D();
 
     boolean L();
 
@@ -14,15 +14,15 @@ public interface r02 {
 
     TLRPC.Chat f();
 
-    te2 getGroupCall();
+    ze2 getGroupCall();
 
-    TLRPC.User i();
+    TLRPC.User h();
 
     void k(int i, int i2, boolean z, int i3, boolean z2, int i4);
 
     boolean o();
 
-    aa2 r();
+    aa2 q();
 
     void s();
 }

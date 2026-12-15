@@ -1,46 +1,55 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class dp2 extends jr5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.util.regex.Pattern;
+public final class dp2 implements TextWatcher {
+    public final byte a;
+    public final Object b;
+    public Object c;
+    public final ViewGroup d;
 
-    public dp2(String str, String str2, String str3) {
-        super("COMM");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && dp2.class == obj.getClass()) {
-                dp2 dp2Var = (dp2) obj;
-                if (this.c.equals(dp2Var.c) && this.b.equals(dp2Var.b) && Objects.equals(this.d, dp2Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = ku2.i(ku2.i(527, 31, this.b), 31, this.c);
-        String str = this.d;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return i2 + i;
+    public dp2(ep2 ep2Var) {
+        this.a = (byte) 0;
+        this.d = ep2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
+    public final void afterTextChanged(android.text.Editable r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dp2.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public dp2(ImageView imageView, qw6 qw6Var, nl3 nl3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = qw6Var;
+        this.d = nl3Var;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

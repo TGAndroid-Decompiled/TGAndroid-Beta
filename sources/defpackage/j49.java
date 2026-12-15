@@ -1,18 +1,31 @@
 package defpackage;
 
-import java.util.HashMap;
-public abstract class j49 {
-    public static final r49 a;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class j49 implements Runnable {
+    public final byte a;
+    public final gz8 b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(j49.class, r80.a);
-        hashMap2.remove(j49.class);
-        hashMap.put(el7.class, q80.a);
-        hashMap2.remove(el7.class);
-        hashMap.put(dl7.class, p80.a);
-        hashMap2.remove(dl7.class);
-        a = new r49(new HashMap(hashMap), new HashMap(hashMap2));
+    public j49(gz8 gz8Var, byte b) {
+        this.a = b;
+        this.b = gz8Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gz8 gz8Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = gz8Var.v0;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.l3(false);
+                return;
+            default:
+                gz8Var.invalidate();
+                return;
+        }
     }
 }

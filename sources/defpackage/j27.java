@@ -1,390 +1,271 @@
 package defpackage;
 
-import android.content.Intent;
-import android.media.session.MediaSession;
+import android.content.ComponentName;
+import android.content.IntentFilter;
+import android.content.IntentSender;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.ResultReceiver;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.view.KeyEvent;
-import android.view.ViewConfiguration;
-import java.lang.ref.WeakReference;
-public abstract class j27 {
-    public final byte a;
-    public final Object b;
-    public boolean c;
-    public WeakReference d;
-    public final MediaSession.Callback e;
-    public Handler f;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class j27 {
+    public final i27 a;
+    public final String b;
+    public final String c;
+    public String d;
+    public String e;
+    public Uri f;
+    public boolean g;
+    public final boolean h;
+    public int i;
+    public boolean j;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public Bundle s;
+    public IntentSender t;
+    public f17 u;
+    public pt w;
+    public final ArrayList k = new ArrayList();
+    public int r = -1;
+    public ArrayList v = new ArrayList();
 
-    public j27(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Object();
-                this.e = new i27(this, (byte) 1);
-                this.d = new WeakReference(null);
-                return;
-            default:
-                this.b = new Object();
-                this.e = new i27(this, (byte) 0);
-                this.d = new WeakReference(null);
-                return;
+    public j27(i27 i27Var, String str, String str2, boolean z) {
+        this.a = i27Var;
+        this.b = str;
+        this.c = str2;
+        this.h = z;
+    }
+
+    public static a27 a() {
+        l27.b();
+        b27 b27Var = l27.c().e;
+        if (b27Var instanceof a27) {
+            return (a27) b27Var;
+        }
+        return null;
+    }
+
+    public final pd3 b(j27 j27Var) {
+        if (j27Var != null) {
+            String str = j27Var.c;
+            pt ptVar = this.w;
+            if (ptVar == null || !ptVar.containsKey(str)) {
+                return null;
+            }
+            return new pd3((z17) this.w.get(str), (byte) 23);
+        }
+        oad.f("route must not be null");
+        return null;
+    }
+
+    public final c27 c() {
+        l27.b();
+        return this.a.a;
+    }
+
+    public final boolean d() {
+        l27.b();
+        j27 j27Var = l27.c().v;
+        if (j27Var != null) {
+            if (j27Var != this && this.n != 3) {
+                if (!TextUtils.equals(((ComponentName) ((vl4) c().d).b).getPackageName(), "android") || !m("android.media.intent.category.LIVE_AUDIO") || m("android.media.intent.category.LIVE_VIDEO")) {
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+        irb.b("There is no default route.  The media router has not yet been fully initialized.");
+        return false;
+    }
+
+    public final boolean e() {
+        if (DesugarCollections.unmodifiableList(this.v).size() >= 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        if (this.u != null && this.g) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean g() {
+        l27.b();
+        if (l27.c().e() == this) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h(d27 d27Var) {
+        if (d27Var != null) {
+            l27.b();
+            d27Var.a();
+            if (!d27Var.b.isEmpty()) {
+                ArrayList arrayList = this.k;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        for (String str : d27Var.b) {
+                            if (intentFilter.hasCategory(str)) {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                }
+            }
+            return false;
+        }
+        ei6.j("selector must not be null");
+        return false;
+    }
+
+    public final int i(defpackage.f17 r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j27.i(f17):int");
+    }
+
+    public final void j(int i) {
+        b27 b27Var;
+        b27 b27Var2;
+        l27.b();
+        t55 c = l27.c();
+        int min = Math.min(this.q, Math.max(0, i));
+        HashMap hashMap = c.b;
+        if (this == c.d && (b27Var2 = c.e) != null) {
+            b27Var2.f(min);
+        } else if (!hashMap.isEmpty() && (b27Var = (b27) hashMap.get(this.c)) != null) {
+            b27Var.f(min);
         }
     }
 
-    private boolean j(Intent intent) {
-        m27 m27Var;
-        d1 d1Var;
-        KeyEvent keyEvent;
-        long j;
-        if (Build.VERSION.SDK_INT < 27) {
-            synchronized (this.b) {
-                m27Var = (m27) this.d.get();
-                d1Var = (d1) this.f;
+    public final void k(int i) {
+        b27 b27Var;
+        b27 b27Var2;
+        l27.b();
+        if (i != 0) {
+            t55 c = l27.c();
+            HashMap hashMap = c.b;
+            if (this == c.d && (b27Var2 = c.e) != null) {
+                b27Var2.i(i);
+            } else if (!hashMap.isEmpty() && (b27Var = (b27) hashMap.get(this.c)) != null) {
+                b27Var.i(i);
             }
-            if (m27Var != null && d1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
-                x37 c = m27Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    b(m27Var, d1Var);
-                    return false;
-                } else if (keyEvent.getRepeatCount() == 0) {
-                    if (this.c) {
-                        d1Var.removeMessages(1);
-                        this.c = false;
-                        jn8 jn8Var = m27Var.g;
-                        if (jn8Var == null) {
-                            j = 0;
-                        } else {
-                            j = jn8Var.e;
-                        }
-                        if ((j & 32) != 0) {
-                            S();
-                        }
-                        return true;
-                    }
-                    this.c = true;
-                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
-                    return true;
-                } else {
-                    b(m27Var, d1Var);
-                    return true;
-                }
+        }
+    }
+
+    public final void l() {
+        l27.b();
+        l27.c().i(this, 3);
+    }
+
+    public final boolean m(String str) {
+        l27.b();
+        ArrayList arrayList = this.k;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((IntentFilter) obj).hasCategory(str)) {
+                return true;
             }
         }
         return false;
     }
 
-    public void A(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void G(long j) {
-        byte b = this.a;
-    }
-
-    public void M(int i) {
-        byte b = this.a;
-    }
-
-    public void P(int i) {
-        byte b = this.a;
-    }
-
-    public void S() {
-        byte b = this.a;
-    }
-
-    public void V() {
-        byte b = this.a;
-    }
-
-    public void Y(long j) {
-        byte b = this.a;
-    }
-
-    public final void a(k27 k27Var, Handler handler) {
-        long j;
-        boolean z;
-        boolean z2;
-        if (this.c) {
-            boolean z3 = false;
-            this.c = false;
-            handler.removeMessages(1);
-            PlaybackStateCompat playbackStateCompat = k27Var.f;
-            if (playbackStateCompat == null) {
-                j = 0;
-            } else {
-                j = playbackStateCompat.e;
-            }
-            if (playbackStateCompat != null && playbackStateCompat.a == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((516 & j) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((j & 514) != 0) {
-                z3 = true;
-            }
-            if (z) {
-                if (z3) {
-                    k();
+    public final void n(ArrayList arrayList) {
+        this.v.clear();
+        pt ptVar = this.w;
+        int i = 0;
+        pt ptVar2 = ptVar;
+        if (ptVar == null) {
+            ?? ivaVar = new iva(0);
+            this.w = ivaVar;
+            ptVar2 = ivaVar;
+        }
+        ptVar2.clear();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            z17 z17Var = (z17) obj;
+            j27 a = this.a.a(z17Var.a.d());
+            if (a != null) {
+                this.w.put(a.c, z17Var);
+                int i2 = z17Var.b;
+                if (i2 == 2 || i2 == 3) {
+                    this.v.add(a);
                 }
-            } else if (z2) {
-                n();
             }
         }
+        l27.c().a.b(259, this);
     }
 
-    public final void b(m27 m27Var, Handler handler) {
-        long j;
-        boolean z;
-        boolean z2;
-        if (this.c) {
-            boolean z3 = false;
-            this.c = false;
-            handler.removeMessages(1);
-            jn8 jn8Var = m27Var.g;
-            if (jn8Var == null) {
-                j = 0;
-            } else {
-                j = jn8Var.e;
-            }
-            if (jn8Var != null && jn8Var.a == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((516 & j) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((j & 514) != 0) {
-                z3 = true;
-            }
-            if (z) {
-                if (z3) {
-                    k();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
+        sb.append(this.c);
+        sb.append(", name=");
+        sb.append(this.d);
+        sb.append(", description=");
+        sb.append(this.e);
+        sb.append(", iconUri=");
+        sb.append(this.f);
+        sb.append(", enabled=");
+        sb.append(this.g);
+        sb.append(", isSystemRoute=");
+        sb.append(this.h);
+        sb.append(", connectionState=");
+        sb.append(this.i);
+        sb.append(", canDisconnect=");
+        sb.append(this.j);
+        sb.append(", playbackType=");
+        sb.append(this.l);
+        sb.append(", playbackStream=");
+        sb.append(this.m);
+        sb.append(", deviceType=");
+        sb.append(this.n);
+        sb.append(", volumeHandling=");
+        sb.append(this.o);
+        sb.append(", volume=");
+        sb.append(this.p);
+        sb.append(", volumeMax=");
+        sb.append(this.q);
+        sb.append(", presentationDisplayId=");
+        sb.append(this.r);
+        sb.append(", extras=");
+        sb.append(this.s);
+        sb.append(", settingsIntent=");
+        sb.append(this.t);
+        sb.append(", providerPackageName=");
+        sb.append(((ComponentName) this.a.d.b).getPackageName());
+        if (e()) {
+            sb.append(", members=[");
+            int size = this.v.size();
+            for (int i = 0; i < size; i++) {
+                if (i > 0) {
+                    sb.append(", ");
                 }
-            } else if (z2) {
-                n();
+                if (this.v.get(i) != this) {
+                    sb.append(((j27) this.v.get(i)).c);
+                }
             }
+            sb.append(']');
         }
-    }
-
-    public final void c0(k27 k27Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(k27Var);
-            d1 d1Var = (d1) this.f;
-            d1 d1Var2 = null;
-            if (d1Var != null) {
-                d1Var.removeCallbacksAndMessages(null);
-            }
-            if (handler != null) {
-                d1Var2 = new d1(this, handler.getLooper(), (byte) 12);
-            }
-            this.f = d1Var2;
-        }
-    }
-
-    public final void d0(m27 m27Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(m27Var);
-            d1 d1Var = (d1) this.f;
-            if (d1Var != null) {
-                d1Var.removeCallbacksAndMessages(null);
-            }
-            this.f = new d1(this, handler.getLooper(), (byte) 11);
-        }
-    }
-
-    public boolean i(Intent intent) {
-        k27 k27Var;
-        d1 d1Var;
-        KeyEvent keyEvent;
-        long j;
-        switch (this.a) {
-            case 0:
-                return j(intent);
-            default:
-                if (Build.VERSION.SDK_INT >= 27) {
-                    return false;
-                }
-                synchronized (this.b) {
-                    k27Var = (k27) this.d.get();
-                    d1Var = (d1) this.f;
-                }
-                if (k27Var == null || d1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
-                    return false;
-                }
-                y37 c = k27Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    a(k27Var, d1Var);
-                    return false;
-                }
-                if (keyEvent.getRepeatCount() == 0) {
-                    if (this.c) {
-                        d1Var.removeMessages(1);
-                        this.c = false;
-                        PlaybackStateCompat playbackStateCompat = k27Var.f;
-                        if (playbackStateCompat == null) {
-                            j = 0;
-                        } else {
-                            j = playbackStateCompat.e;
-                        }
-                        if ((j & 32) != 0) {
-                            S();
-                        }
-                    } else {
-                        this.c = true;
-                        d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
-                    }
-                } else {
-                    a(k27Var, d1Var);
-                }
-                return true;
-        }
-    }
-
-    public void k() {
-        byte b = this.a;
-    }
-
-    public void n() {
-        byte b = this.a;
-    }
-
-    public void q(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void x(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private void T() {
-    }
-
-    private void U() {
-    }
-
-    private void W() {
-    }
-
-    private void X() {
-    }
-
-    private void l() {
-    }
-
-    private void m() {
-    }
-
-    private void o() {
-    }
-
-    private void p() {
-    }
-
-    public void F() {
-    }
-
-    public void b0() {
-    }
-
-    public void h() {
-    }
-
-    public void w() {
-    }
-
-    private void H(long j) {
-    }
-
-    private void I(long j) {
-    }
-
-    private void N(int i) {
-    }
-
-    private void O(int i) {
-    }
-
-    private void Q(int i) {
-    }
-
-    private void R(int i) {
-    }
-
-    private void Z(long j) {
-    }
-
-    private void a0(long j) {
-    }
-
-    public void E(ux6 ux6Var) {
-    }
-
-    public void J(float f) {
-    }
-
-    public void K(sa9 sa9Var) {
-    }
-
-    public void L(sa9 sa9Var) {
-    }
-
-    public void c(ux6 ux6Var) {
-    }
-
-    public void f(String str) {
-    }
-
-    public void t(String str) {
-    }
-
-    private void B(String str, Bundle bundle) {
-    }
-
-    private void C(String str, Bundle bundle) {
-    }
-
-    private void r(String str, Bundle bundle) {
-    }
-
-    private void s(String str, Bundle bundle) {
-    }
-
-    private void y(String str, Bundle bundle) {
-    }
-
-    private void z(String str, Bundle bundle) {
-    }
-
-    public void D(Uri uri, Bundle bundle) {
-    }
-
-    public void d(ux6 ux6Var, int i) {
-    }
-
-    public void g(String str, Bundle bundle) {
-    }
-
-    public void u(String str, Bundle bundle) {
-    }
-
-    public void v(Uri uri, Bundle bundle) {
-    }
-
-    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
+        sb.append(" }");
+        return sb.toString();
     }
 }

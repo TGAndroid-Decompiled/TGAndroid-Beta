@@ -1,88 +1,106 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class o5d implements Runnable {
-    public final li7 a;
-    public final TLRPC.User[] b;
-    public final double c;
-    public final double d;
-    public final int[] e;
-    public final ConnectionsManager f;
-    public final u62 h;
-    public final String n;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class o5d {
+    public static final Rect h = new Rect();
+    public un7 c;
+    public hx8 d;
+    public final g55 a = new g55();
+    public final f55 b = new f55();
+    public final s37 e = new s37(new gfc((byte) 15));
+    public final s37 f = new s37(new gfc((byte) 16));
+    public final s37 g = new s37(new gfc((byte) 17));
 
-    public o5d(li7 li7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, u62 u62Var, String str) {
-        this.a = li7Var;
-        this.b = userArr;
-        this.c = d;
-        this.d = d2;
-        this.e = iArr;
-        this.f = connectionsManager;
-        this.h = u62Var;
-        this.n = str;
+    public final int a(b55 b55Var) {
+        if (b55Var instanceof g55) {
+            return ((g55) b55Var).b;
+        }
+        if (b55Var instanceof f55) {
+            return ((Integer) this.f.H(((f55) b55Var).f)).intValue();
+        } else if (b55Var instanceof l55) {
+            return a(((l55) b55Var).a);
+        } else {
+            return 0;
+        }
     }
 
-    @Override
-    public final void run() {
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
-        tL_messages_getInlineBotResults.query = "";
-        tL_messages_getInlineBotResults.offset = "";
-        tL_messages_getInlineBotResults.flags |= 1;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
-        final double d = this.c;
-        tL_inputGeoPoint.lat = d;
-        final double d2 = this.d;
-        tL_inputGeoPoint._long = d2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        final int[] iArr = this.e;
-        final u62 u62Var = this.h;
-        final String str = this.n;
-        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() {
-            @Override
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final int[] iArr2 = iArr;
-                final u62 u62Var2 = u62Var;
-                final double d3 = d;
-                final double d4 = d2;
-                final String str2 = str;
-                am.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        iArr2[0] = 0;
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
-                        u62 u62Var3 = u62Var2;
-                        if (z) {
-                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
-                            if (!messages_botresults.results.isEmpty()) {
-                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
-                                String str3 = botInlineResult.title;
-                                try {
-                                    float parseFloat = Float.parseFloat(botInlineResult.description);
-                                    ?? tLObject3 = new TLObject();
-                                    tLObject3.a = d3;
-                                    tLObject3.b = d4;
-                                    tLObject3.c = str3;
-                                    tLObject3.d = parseFloat;
-                                    r5d.a = str2;
-                                    r5d.b = tLObject3;
-                                    u62Var3.a(tLObject3);
-                                    return;
-                                } catch (Exception unused) {
-                                    u62Var3.a(null);
-                                    return;
-                                }
-                            }
-                        }
-                        u62Var3.a(null);
-                    }
-                });
+    public final int b(b55 b55Var) {
+        if (b55Var instanceof g55) {
+            return ((g55) b55Var).b;
+        }
+        if (b55Var instanceof f55) {
+            return ((Integer) this.g.H(((f55) b55Var).f)).intValue();
+        } else if (b55Var instanceof l55) {
+            return b(((l55) b55Var).a);
+        } else {
+            return 0;
+        }
+    }
+
+    public final b55 c(Drawable drawable) {
+        boolean z = drawable instanceof ColorDrawable;
+        g55 g55Var = this.a;
+        if (z) {
+            g55Var.a(((ColorDrawable) drawable).getColor());
+            return g55Var;
+        }
+        boolean z2 = drawable instanceof un7;
+        e55 e55Var = f55.x;
+        f55 f55Var = this.b;
+        if (z2) {
+            un7 un7Var = (un7) drawable;
+            if (un7Var.s < 0) {
+                g55Var.a(-16777216);
+                return g55Var;
             }
-        });
+            f55Var.c(un7Var.h);
+            if (this.c != un7Var) {
+                this.c = un7Var;
+                int i = jwa.T;
+                this.d = new hx8(un7Var, (byte) 17);
+            }
+            e55 e55Var2 = this.d;
+            if (e55Var2 != null) {
+                e55Var = e55Var2;
+            }
+            f55Var.d = e55Var;
+            return f55Var;
+        }
+        boolean z3 = drawable instanceof BitmapDrawable;
+        s37 s37Var = this.e;
+        if (z3) {
+            f55Var.c((Bitmap) s37Var.H(((BitmapDrawable) drawable).getBitmap()));
+            f55Var.d = e55Var;
+            return f55Var;
+        } else if (drawable instanceof ba2) {
+            return c(((ba2) drawable).c(false));
+        } else {
+            if (drawable != null) {
+                Bitmap bitmap = f55Var.w;
+                if (bitmap != null && !bitmap.isRecycled() && f55Var.w.getWidth() == 120 && f55Var.w.getHeight() == 120) {
+                    f55Var.w.eraseColor(0);
+                } else {
+                    f55Var.w = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+                }
+                Canvas canvas = new Canvas(f55Var.w);
+                canvas.scale(1.0f, 1.3333334f);
+                Rect bounds = drawable.getBounds();
+                Rect rect = h;
+                rect.set(bounds);
+                drawable.setBounds(0, 0, 120, 160);
+                drawable.draw(canvas);
+                drawable.setBounds(rect);
+                f55Var.c(f55Var.w);
+                f55Var.w = null;
+                f55Var.c((Bitmap) s37Var.H(f55Var.f));
+                f55Var.d = e55Var;
+            }
+            return f55Var;
+        }
     }
 }

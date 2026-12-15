@@ -1,104 +1,59 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.net.Uri;
-import java.io.OutputStreamWriter;
-import org.telegram.messenger.GcmPushListenerService;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.SmsReceiver;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
 public final class vw2 implements Runnable {
     public final byte a;
-    public final String b;
+    public final ContactsActivity b;
 
-    public vw2(s8d s8dVar, String str) {
-        this.a = (byte) 9;
-        this.b = str;
+    public vw2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        float f;
+        int i;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
             case 0:
-                Uri parse = Uri.parse(this.b);
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
-                a.b.getContentResolver().update(parse, contentValues, null, null);
-                return;
-            case 1:
-                nd4.h(this.b).d(0L);
-                return;
-            case 2:
-                String str = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter = lf4.j().a;
-                    outputStreamWriter.write(lf4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
-                    lf4.j().a.flush();
-                    return;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return;
-                }
-            case 3:
-                String str2 = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter2 = lf4.j().a;
-                    outputStreamWriter2.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
-                    lf4.j().a.flush();
-                    return;
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                    return;
-                }
-            case 4:
-                String str3 = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter3 = lf4.j().a;
-                    outputStreamWriter3.write(lf4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
-                    lf4.j().a.flush();
-                    return;
-                } catch (Exception e3) {
-                    e3.printStackTrace();
-                    if (am.G1(e3)) {
-                        LaunchActivity.E(1);
-                        return;
-                    }
-                    return;
-                }
-            case 5:
-                String str4 = this.b;
-                int i = GcmPushListenerService.n;
-                if (o21.a) {
-                    lf4.b("Refreshed FCM token: " + str4);
-                }
-                a.v();
-                PushListenerController.sendRegistrationToServer(2, str4);
-                return;
-            case 6:
-                String str5 = this.b;
-                b95 b95Var = exe.b;
-                if (b95Var != null && str5.equals(b95Var.d)) {
-                    exe.b.c("STORAGE_CANCELED");
-                    exe.b.e();
-                    return;
-                }
-                return;
-            case 7:
-                String str6 = this.b;
-                int i2 = SmsReceiver.a;
-                ru7.e().k(263, str6);
-                return;
-            case 8:
-                am.g(this.b);
+                contactsActivity.f0 = null;
                 return;
             default:
-                throw null;
+                ob4 ob4Var = contactsActivity.a;
+                if (contactsActivity.r) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
+                }
+                ob4Var.c(f);
+                ax2 ax2Var = contactsActivity.b;
+                float f2 = ob4Var.f;
+                ArrayList arrayList = ax2Var.O;
+                ax2Var.M = f2;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((g96) arrayList.get(i2)).setLetterProgress(f2);
+                }
+                ax2 ax2Var2 = contactsActivity.b;
+                if (contactsActivity.r) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                ax2Var2.Y(i, false);
+                contactsActivity.d.A0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(f73.h).withEndAction(new vw2(contactsActivity, (byte) 0));
+                contactsActivity.f0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    ob4Var.e = (byte) 80;
+                    ob4Var.a(1.0f);
+                    return;
+                }
+                return;
         }
-    }
-
-    public vw2(String str, byte b) {
-        this.a = b;
-        this.b = str;
     }
 }

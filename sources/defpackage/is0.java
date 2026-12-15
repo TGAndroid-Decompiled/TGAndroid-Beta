@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class is0 extends jf9 {
+public final class is0 extends lg9 {
     public final byte a;
     public final ps0 b;
 
@@ -13,7 +13,7 @@ public final class is0 extends jf9 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -23,28 +23,28 @@ public final class is0 extends jf9 {
         ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                if (view instanceof hra) {
-                    hra hraVar = (hra) view;
+                if (view instanceof qsa) {
+                    qsa qsaVar = (qsa) view;
                     ps0Var.f.getClass();
-                    int S = RecyclerView.S(hraVar);
+                    int T = RecyclerView.T(qsaVar);
                     int i = ps0Var.h.J;
-                    if (S < i) {
+                    if (T < i) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    hraVar.b0 = z;
-                    int i2 = S % i;
+                    qsaVar.b0 = z;
+                    int i2 = T % i;
                     if (i2 == 0) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    hraVar.W = z2;
+                    qsaVar.W = z2;
                     if (i2 != i - 1) {
                         z5 = false;
                     }
-                    hraVar.a0 = z5;
+                    qsaVar.a0 = z5;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
@@ -57,28 +57,28 @@ public final class is0 extends jf9 {
                 rect.right = 0;
                 return;
             default:
-                if (view instanceof hra) {
-                    hra hraVar2 = (hra) view;
+                if (view instanceof qsa) {
+                    qsa qsaVar2 = (qsa) view;
                     ps0Var.r.getClass();
-                    int S2 = RecyclerView.S(hraVar2);
+                    int T2 = RecyclerView.T(qsaVar2);
                     int i3 = ps0Var.s.J;
-                    if (S2 < i3) {
+                    if (T2 < i3) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    hraVar2.b0 = z3;
-                    int i4 = S2 % i3;
+                    qsaVar2.b0 = z3;
+                    int i4 = T2 % i3;
                     if (i4 == 0) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    hraVar2.W = z4;
+                    qsaVar2.W = z4;
                     if (i4 != i3 - 1) {
                         z5 = false;
                     }
-                    hraVar2.a0 = z5;
+                    qsaVar2.a0 = z5;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;

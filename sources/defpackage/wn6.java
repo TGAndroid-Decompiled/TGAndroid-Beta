@@ -1,75 +1,63 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.function.LongSupplier;
-import org.telegram.tgnet.TLRPC;
-public abstract class wn6 extends cu2 {
-    public final LongSupplier d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public volatile boolean h;
-    public volatile long i;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+public final class wn6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xn6 b;
 
-    public wn6(String str, LongSupplier longSupplier, long j, long j2, int i) {
-        super(str);
-        this.d = longSupplier;
-        this.e = j;
-        this.f = j2;
-        this.g = i;
+    public wn6(xn6 xn6Var, byte b) {
+        this.a = b;
+        this.b = xn6Var;
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
-                long max = Math.max(this.e, Math.min(this.f, (long) d));
-                if (max != f()) {
-                    this.i = max;
-                    this.h = true;
-                    editor.putLong(e(), max);
-                    return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xn6 xn6Var = this.b;
+        switch (b) {
+            case 0:
+                if (bm.D1()) {
+                    xn6Var.h.requestFocus();
+                    return;
                 }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.g == 2 && this.h) {
-            long j = this.i;
-            this.h = false;
-            editor.remove(e());
-            if (j != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (sharedPreferences.contains(e())) {
-                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
-                this.h = true;
                 return;
-            }
-            this.h = false;
-        } catch (ClassCastException e) {
-            lf4.g(e, true);
-            this.h = false;
+            default:
+                if (xn6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) xn6Var.getParent()).removeView(xn6Var);
+                }
+                xn6Var.c.setVisibility(0);
+                return;
         }
     }
 
-    public final long f() {
-        if (this.h) {
-            return this.i;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                xn6 xn6Var = this.b;
+                xn6Var.c.setVisibility(8);
+                int measuredWidth = (int) (xn6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (xn6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(vxb.v0(null, vxb.X5, false));
+                xn6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
+                xn6Var.d.setBackground(new BitmapDrawable(xn6Var.getContext().getResources(), createBitmap));
+                xn6Var.d.setAlpha(0.0f);
+                xn6Var.d.setVisibility(0);
+                xn6Var.b.addView(xn6Var);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

@@ -1,54 +1,52 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class khc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class khc extends d6 {
+    public final mhc a;
 
-    public khc(String str) {
-        int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
-        } else {
-            i = 0;
-        }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
-        } else {
-            ih6.i("Product type cannot be empty.");
-            throw null;
-        }
+    public khc(mhc mhcVar) {
+        this.a = mhcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void b(int i) {
+        String M0;
+        dr5 dr5Var;
+        mhc mhcVar = this.a;
+        if (i == -1) {
+            if (mhcVar.J >= 0) {
+                dr5Var = ((e) mhcVar).parentLayout;
+                if (dr5Var.getFragmentStack().size() == 1) {
+                    mhcVar.I0();
+                    return;
+                }
+            }
+            mhcVar.finishFragment();
+        } else if (i == 2) {
+            mhcVar.D0();
+        } else if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mhcVar.getParentActivity());
+            TL_account.Password password = mhcVar.U;
+            if (password != null && password.has_password) {
+                M0 = fi6.M0(2131752561, null);
+            } else {
+                M0 = fi6.M0(2131752553, null);
+            }
+            String M02 = fi6.M0(2131752560, null);
+            String M03 = fi6.M0(2131754946, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.U = M0;
+            deVar.S = M02;
+            alertDialog$Builder.j(M03, new v2c(this, (byte) 4));
+            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            mhcVar.showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                xyb.X(textView, vxb.k7, null);
+            }
         }
-        if (!(obj instanceof khc)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((khc) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return gp9.l(sb, this.d, "}");
     }
 }

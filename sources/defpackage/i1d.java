@@ -1,44 +1,56 @@
 package defpackage;
-public final class i1d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
 
-    public i1d(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
+public final class i1d extends jo {
+    public final byte s;
+    public final l1d w;
+
+    public i1d(l1d l1dVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = l1dVar;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
+    public final void e(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    public final boolean b(float f) {
-        boolean z;
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = this.a;
-            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
-            this.c = f4;
-            this.a = (f4 * min) + f3;
-            f -= min;
+    public final void f(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        byte b = this.s;
+        l1d l1dVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = l1dVar.a();
+                if (c > 0.0f) {
+                    f = Math.min(1.0f, l1dVar.V / c);
+                } else {
+                    f = 1.0f;
+                }
+                float f2 = ((f - a) * l1dVar.U) + a;
+                l1dVar.b = f2;
+                int save = canvas.save();
+                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - l1dVar.U) * l1dVar.g0.e(false, l1dVar.e0);
+                io drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                l1dVar.c(e, new v2c(drawable, (byte) 17), new qxc(this, canvas, (byte) 12));
+                canvas.restoreToCount(save);
+                return;
+            default:
+                float e2 = (1.0f - l1dVar.U) * l1dVar.g0.e(false, l1dVar.e0);
+                io drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                l1dVar.c(e2, new v2c(drawable2, (byte) 17), new qxc(this, canvas, (byte) 13));
+                return;
         }
-        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

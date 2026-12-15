@@ -1,34 +1,43 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class mu5 extends tt5 {
-    @Override
-    public final ut5 a(Object obj) {
-        f(obj);
-        return this;
-    }
-
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
-    }
-
-    public final nu5 g() {
-        int i = this.b;
-        if (i != 0) {
-            Object[] objArr = this.a;
-            if (i != 1) {
-                nu5 p = nu5.p(i, objArr);
-                this.b = p.size();
-                this.c = true;
-                return p;
-            }
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            int i2 = nu5.c;
-            return new uua(obj);
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
+public abstract class mu5 extends av5 {
+    public static mu5 g(HashMap hashMap) {
+        int i;
+        Set entrySet = hashMap.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
+        } else {
+            i = 4;
         }
-        int i3 = nu5.c;
-        return kh9.s;
+        ?? kqVar = new kq(i);
+        kqVar.E(entrySet);
+        return kqVar.C();
+    }
+
+    @Override
+    public final qu5 f() {
+        ei9 ei9Var = ((ei9) this).n;
+        iv5 iv5Var = ei9Var.b;
+        if (iv5Var == null) {
+            ii9 d = ei9Var.d();
+            ei9Var.b = d;
+            return d;
+        }
+        return iv5Var;
+    }
+
+    @Override
+    public final Collection values() {
+        ei9 ei9Var = ((ei9) this).n;
+        iv5 iv5Var = ei9Var.b;
+        if (iv5Var == null) {
+            ii9 d = ei9Var.d();
+            ei9Var.b = d;
+            return d;
+        }
+        return iv5Var;
     }
 }

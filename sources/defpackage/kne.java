@@ -1,44 +1,162 @@
 package defpackage;
-public final class kne extends isf {
-    private static final kne zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
-
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(kne.class, isfVar);
-    }
+public final class kne implements cz7 {
+    public static final kne a = new Object();
+    public static final pe4 b = new pe4("systemInfo", o40.o(c4c.q(szd.class, new kyd(1))));
+    public static final pe4 c = new pe4("eventName", o40.o(c4c.q(szd.class, new kyd(2))));
+    public static final pe4 d = new pe4("isThickClient", o40.o(c4c.q(szd.class, new kyd(37))));
+    public static final pe4 e = new pe4("clientType", o40.o(c4c.q(szd.class, new kyd(61))));
+    public static final pe4 f = new pe4("modelDownloadLogEvent", o40.o(c4c.q(szd.class, new kyd(3))));
+    public static final pe4 g = new pe4("customModelLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(20))));
+    public static final pe4 h = new pe4("customModelInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(4))));
+    public static final pe4 i = new pe4("customModelCreateLogEvent", o40.o(c4c.q(szd.class, new kyd(29))));
+    public static final pe4 j = new pe4("onDeviceFaceDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(5))));
+    public static final pe4 k = new pe4("onDeviceFaceLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(59))));
+    public static final pe4 l = new pe4("onDeviceTextDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(6))));
+    public static final pe4 m = new pe4("onDeviceTextDetectionLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(79))));
+    public static final pe4 n = new pe4("onDeviceBarcodeDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(7))));
+    public static final pe4 o = new pe4("onDeviceBarcodeLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(58))));
+    public static final pe4 p = new pe4("onDeviceImageLabelCreateLogEvent", o40.o(c4c.q(szd.class, new kyd(48))));
+    public static final pe4 q = new pe4("onDeviceImageLabelLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(49))));
+    public static final pe4 r = new pe4("onDeviceImageLabelDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(18))));
+    public static final pe4 s = new pe4("onDeviceObjectCreateLogEvent", o40.o(c4c.q(szd.class, new kyd(26))));
+    public static final pe4 t = new pe4("onDeviceObjectLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(27))));
+    public static final pe4 u = new pe4("onDeviceObjectInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(28))));
+    public static final pe4 v = new pe4("onDevicePoseDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(44))));
+    public static final pe4 w = new pe4("onDeviceSegmentationLogEvent", o40.o(c4c.q(szd.class, new kyd(45))));
+    public static final pe4 x = new pe4("onDeviceSmartReplyLogEvent", o40.o(c4c.q(szd.class, new kyd(19))));
+    public static final pe4 y = new pe4("onDeviceLanguageIdentificationLogEvent", o40.o(c4c.q(szd.class, new kyd(21))));
+    public static final pe4 z = new pe4("onDeviceTranslationLogEvent", o40.o(c4c.q(szd.class, new kyd(22))));
+    public static final pe4 A = new pe4("cloudFaceDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(8))));
+    public static final pe4 B = new pe4("cloudCropHintDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(9))));
+    public static final pe4 C = new pe4("cloudDocumentTextDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(10))));
+    public static final pe4 D = new pe4("cloudImagePropertiesDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(11))));
+    public static final pe4 E = new pe4("cloudImageLabelDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(12))));
+    public static final pe4 F = new pe4("cloudLandmarkDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(13))));
+    public static final pe4 G = new pe4("cloudLogoDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(14))));
+    public static final pe4 H = new pe4("cloudSafeSearchDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(15))));
+    public static final pe4 I = new pe4("cloudTextDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(16))));
+    public static final pe4 J = new pe4("cloudWebSearchDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(17))));
+    public static final pe4 K = new pe4("automlImageLabelingCreateLogEvent", o40.o(c4c.q(szd.class, new kyd(23))));
+    public static final pe4 L = new pe4("automlImageLabelingLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(24))));
+    public static final pe4 M = new pe4("automlImageLabelingInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(25))));
+    public static final pe4 N = new pe4("isModelDownloadedLogEvent", o40.o(c4c.q(szd.class, new kyd(39))));
+    public static final pe4 O = new pe4("deleteModelLogEvent", o40.o(c4c.q(szd.class, new kyd(40))));
+    public static final pe4 P = new pe4("aggregatedAutomlImageLabelingInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(30))));
+    public static final pe4 Q = new pe4("aggregatedCustomModelInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(31))));
+    public static final pe4 R = new pe4("aggregatedOnDeviceFaceDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(32))));
+    public static final pe4 S = new pe4("aggregatedOnDeviceBarcodeDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(33))));
+    public static final pe4 T = new pe4("aggregatedOnDeviceImageLabelDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(34))));
+    public static final pe4 U = new pe4("aggregatedOnDeviceObjectInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(35))));
+    public static final pe4 V = new pe4("aggregatedOnDeviceTextDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(36))));
+    public static final pe4 W = new pe4("aggregatedOnDevicePoseDetectionLogEvent", o40.o(c4c.q(szd.class, new kyd(46))));
+    public static final pe4 X = new pe4("aggregatedOnDeviceSegmentationLogEvent", o40.o(c4c.q(szd.class, new kyd(47))));
+    public static final pe4 Y = new pe4("pipelineAccelerationInferenceEvents", o40.o(c4c.q(szd.class, new kyd(69))));
+    public static final pe4 Z = new pe4("remoteConfigLogEvent", o40.o(c4c.q(szd.class, new kyd(42))));
+    public static final pe4 a0 = new pe4("inputImageConstructionLogEvent", o40.o(c4c.q(szd.class, new kyd(50))));
+    public static final pe4 b0 = new pe4("leakedHandleEvent", o40.o(c4c.q(szd.class, new kyd(51))));
+    public static final pe4 c0 = new pe4("cameraSourceLogEvent", o40.o(c4c.q(szd.class, new kyd(52))));
+    public static final pe4 d0 = new pe4("imageLabelOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(53))));
+    public static final pe4 e0 = new pe4("languageIdentificationOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(54))));
+    public static final pe4 f0 = new pe4("faceDetectionOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(60))));
+    public static final pe4 g0 = new pe4("nlClassifierOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(55))));
+    public static final pe4 h0 = new pe4("nlClassifierClientLibraryLogEvent", o40.o(c4c.q(szd.class, new kyd(56))));
+    public static final pe4 i0 = new pe4("accelerationAllowlistLogEvent", o40.o(c4c.q(szd.class, new kyd(57))));
+    public static final pe4 j0 = new pe4("toxicityDetectionCreateEvent", o40.o(c4c.q(szd.class, new kyd(62))));
+    public static final pe4 k0 = new pe4("toxicityDetectionLoadEvent", o40.o(c4c.q(szd.class, new kyd(63))));
+    public static final pe4 l0 = new pe4("toxicityDetectionInferenceEvent", o40.o(c4c.q(szd.class, new kyd(64))));
+    public static final pe4 m0 = new pe4("barcodeDetectionOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(65))));
+    public static final pe4 n0 = new pe4("customImageLabelOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(66))));
+    public static final pe4 o0 = new pe4("codeScannerScanApiEvent", o40.o(c4c.q(szd.class, new kyd(67))));
+    public static final pe4 p0 = new pe4("codeScannerOptionalModuleEvent", o40.o(c4c.q(szd.class, new kyd(68))));
+    public static final pe4 q0 = new pe4("onDeviceExplicitContentCreateLogEvent", o40.o(c4c.q(szd.class, new kyd(70))));
+    public static final pe4 r0 = new pe4("onDeviceExplicitContentLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(71))));
+    public static final pe4 s0 = new pe4("onDeviceExplicitContentInferenceLogEvent", o40.o(c4c.q(szd.class, new kyd(72))));
+    public static final pe4 t0 = new pe4("aggregatedOnDeviceExplicitContentLogEvent", o40.o(c4c.q(szd.class, new kyd(73))));
+    public static final pe4 u0 = new pe4("onDeviceSelfieFaceCreateLogEvent", o40.o(c4c.q(szd.class, new kyd(74))));
+    public static final pe4 v0 = new pe4("onDeviceSelfieFaceLoadLogEvent", o40.o(c4c.q(szd.class, new kyd(75))));
+    public static final pe4 w0 = new pe4("onDeviceSelfieFaceLogEvent", o40.o(c4c.q(szd.class, new kyd(76))));
+    public static final pe4 x0 = new pe4("aggregatedOnDeviceSelfieFaceLogEvent", o40.o(c4c.q(szd.class, new kyd(77))));
+    public static final pe4 y0 = new pe4("smartReplyOptionalModuleLogEvent", o40.o(c4c.q(szd.class, new kyd(78))));
 
     @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hsf(zzb);
-                }
-                return new isf();
-            }
-            return new fuf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", wff.h, "zzh", cjf.h, "zzi", rje.e, "zzj", rrf.f, "zzk", psf.n, "zzl", hm7.f, "zzm", "zzn", "zzo", "zzp"});
-        }
-        return (byte) 1;
+    public final void a(Object obj, Object obj2) {
+        v8f v8fVar = (v8f) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, v8fVar.a);
+        dz7Var.a(c, v8fVar.b);
+        dz7Var.a(d, null);
+        dz7Var.a(e, v8fVar.c);
+        dz7Var.a(f, null);
+        dz7Var.a(g, null);
+        dz7Var.a(h, null);
+        dz7Var.a(i, null);
+        dz7Var.a(j, null);
+        dz7Var.a(k, null);
+        dz7Var.a(l, null);
+        dz7Var.a(m, null);
+        dz7Var.a(n, null);
+        dz7Var.a(o, null);
+        dz7Var.a(p, null);
+        dz7Var.a(q, v8fVar.d);
+        dz7Var.a(r, v8fVar.e);
+        dz7Var.a(s, null);
+        dz7Var.a(t, null);
+        dz7Var.a(u, null);
+        dz7Var.a(v, null);
+        dz7Var.a(w, null);
+        dz7Var.a(x, null);
+        dz7Var.a(y, null);
+        dz7Var.a(z, null);
+        dz7Var.a(A, null);
+        dz7Var.a(B, null);
+        dz7Var.a(C, null);
+        dz7Var.a(D, null);
+        dz7Var.a(E, null);
+        dz7Var.a(F, null);
+        dz7Var.a(G, null);
+        dz7Var.a(H, null);
+        dz7Var.a(I, null);
+        dz7Var.a(J, null);
+        dz7Var.a(K, null);
+        dz7Var.a(L, null);
+        dz7Var.a(M, null);
+        dz7Var.a(N, null);
+        dz7Var.a(O, null);
+        dz7Var.a(P, null);
+        dz7Var.a(Q, null);
+        dz7Var.a(R, null);
+        dz7Var.a(S, null);
+        dz7Var.a(T, v8fVar.f);
+        dz7Var.a(U, null);
+        dz7Var.a(V, null);
+        dz7Var.a(W, null);
+        dz7Var.a(X, null);
+        dz7Var.a(Y, null);
+        dz7Var.a(Z, null);
+        dz7Var.a(a0, null);
+        dz7Var.a(b0, null);
+        dz7Var.a(c0, null);
+        dz7Var.a(d0, null);
+        dz7Var.a(e0, null);
+        dz7Var.a(f0, null);
+        dz7Var.a(g0, null);
+        dz7Var.a(h0, null);
+        dz7Var.a(i0, null);
+        dz7Var.a(j0, null);
+        dz7Var.a(k0, null);
+        dz7Var.a(l0, null);
+        dz7Var.a(m0, null);
+        dz7Var.a(n0, null);
+        dz7Var.a(o0, null);
+        dz7Var.a(p0, null);
+        dz7Var.a(q0, null);
+        dz7Var.a(r0, null);
+        dz7Var.a(s0, null);
+        dz7Var.a(t0, null);
+        dz7Var.a(u0, null);
+        dz7Var.a(v0, null);
+        dz7Var.a(w0, null);
+        dz7Var.a(x0, null);
+        dz7Var.a(y0, null);
     }
 }

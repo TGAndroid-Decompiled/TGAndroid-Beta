@@ -1,37 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class pc7 {
-    public final hk a;
-    public final long b;
+import android.content.Context;
+public final class pc7 extends i02 {
+    public final boolean A0;
+    public final yc7 B0;
+    public final i02 z0;
 
-    public pc7(hk hkVar, long j) {
-        this.a = hkVar;
-        this.b = j;
+    public pc7(yc7 yc7Var, Context context, int i, rxb rxbVar, i02 i02Var, boolean z) {
+        super(i, rxbVar, context, false);
+        this.B0 = yc7Var;
+        this.z0 = i02Var;
+        this.A0 = z;
     }
 
-    public static pc7 a() {
-        return new pc7(hk.h(0L, ik.a), 0L);
+    @Override
+    public final boolean b() {
+        return this.z0.b();
     }
 
-    public static pc7 b(TLRPC.SuggestedPost suggestedPost) {
-        if (suggestedPost == null) {
-            return a();
-        }
-        return new pc7(hk.m(suggestedPost.price), suggestedPost.schedule_date);
+    @Override
+    public final boolean c() {
+        return this.z0.c();
     }
 
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        hk hkVar = this.a;
-        if (hkVar != null && !hkVar.l()) {
-            suggestedPost.price = hkVar.q();
+    @Override
+    public final boolean f() {
+        if (this.A0 && this.B0.u0 && this.w <= 0) {
+            return false;
         }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
-        }
-        return suggestedPost;
+        return true;
+    }
+
+    @Override
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override
+    public final boolean j() {
+        return this.z0.j();
     }
 }

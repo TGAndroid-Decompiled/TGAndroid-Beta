@@ -1,75 +1,57 @@
 package defpackage;
 
-import android.content.IntentFilter;
-import android.os.Bundle;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class k07 {
-    public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
+public final class k07 extends MediaRouter2$RouteCallback {
+    public final byte a;
+    public final m07 b;
 
-    public k07(String str, String str2) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        if (str != null) {
-            bundle.putString("id", str);
-            if (str2 != null) {
-                bundle.putString("name", str2);
+    public k07(m07 m07Var, byte b) {
+        this.a = b;
+        this.b = m07Var;
+    }
+
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
                 return;
-            } else {
-                t8d.i("name must not be null");
-                throw null;
-            }
-        }
-        t8d.i("id must not be null");
-        throw null;
-    }
-
-    public final void a(ArrayList arrayList) {
-        if (arrayList != null) {
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    IntentFilter intentFilter = (IntentFilter) obj;
-                    if (intentFilter != null) {
-                        ArrayList arrayList2 = this.c;
-                        if (!arrayList2.contains(intentFilter)) {
-                            arrayList2.add(intentFilter);
-                        }
-                    }
-                }
+            default:
+                super.onRoutesAdded(list);
                 return;
-            }
-            return;
         }
-        ih6.i("filters must not be null");
     }
 
-    public final l07 b() {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
-        Bundle bundle = this.a;
-        bundle.putParcelableArrayList("controlFilters", arrayList);
-        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
-        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
-        return new l07(bundle);
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesChanged(list);
+                return;
+        }
     }
 
-    public k07(l07 l07Var) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        this.a = new Bundle(l07Var.a);
-        this.b = l07Var.c();
-        this.c = l07Var.b();
-        this.d = l07Var.a();
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesRemoved(list);
+                return;
+        }
+    }
+
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesUpdated(list);
+                return;
+        }
     }
 }

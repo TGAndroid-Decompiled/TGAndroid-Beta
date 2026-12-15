@@ -1,149 +1,97 @@
 package defpackage;
 
-import android.os.StatFs;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.io.File;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Collections;
-public final class n71 implements Runnable {
-    public final byte a;
-    public final i81 b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class n71 extends oa {
+    public final p71 d;
 
-    public n71(i81 i81Var, byte b) {
-        this.a = b;
-        this.b = i81Var;
+    public n71(p71 p71Var) {
+        this.d = p71Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                i81 i81Var = this.b;
-                i81Var.resumeDelayedFragmentAnimation();
-                i81Var.L = false;
-                i81Var.B0(true);
-                i81Var.z0();
-                return;
-            case 1:
-                i81 i81Var2 = this.b;
-                i81Var2.getFileLoader().d.c();
-                m81 m81Var = new m81(false);
-                LongSparseArray longSparseArray = new LongSparseArray();
-                i81Var2.l0(gf4.k(4), 6, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(0), 0, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(100), 0, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(2), 1, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(101), 1, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(1), 4, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(6), 6, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(3), 2, longSparseArray, m81Var);
-                i81Var2.l0(gf4.k(5), 2, longSparseArray, m81Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                for (int i = 0; i < longSparseArray.size(); i++) {
-                    c81 c81Var = (c81) longSparseArray.valueAt(i);
-                    arrayList.add(c81Var);
-                    if (i81Var2.getMessagesController().b2(((c81) arrayList.get(i)).a) == null) {
-                        long j = c81Var.a;
-                        if (j > 0) {
-                            arrayList2.add(Long.valueOf(j));
-                        } else {
-                            arrayList3.add(Long.valueOf(j));
-                        }
-                    }
-                }
-                Collections.sort(m81Var.d, new va((byte) 14));
-                Collections.sort(m81Var.e, new va((byte) 14));
-                Collections.sort(m81Var.f, new va((byte) 14));
-                Collections.sort(m81Var.g, new va((byte) 14));
-                Collections.sort(m81Var.h, new va((byte) 14));
-                i81Var2.getMessagesStorage().a.b(new p71(i81Var2, arrayList2, arrayList3, arrayList, m81Var, (byte) 0));
-                return;
-            default:
-                i81 i81Var3 = this.b;
-                i81Var3.f = i81.o0(gf4.k(4), 5);
-                if (!i81.i0) {
-                    i81Var3.n = i81.o0(gf4.k(4), 4);
-                    if (!i81.i0) {
-                        long o0 = i81.o0(gf4.k(0), 0);
-                        i81Var3.y = o0;
-                        i81Var3.y = i81.o0(gf4.k(100), 0) + o0;
-                        if (!i81.i0) {
-                            long o02 = i81.o0(gf4.k(2), 0);
-                            i81Var3.E = o02;
-                            i81Var3.E = i81.o0(gf4.k(101), 0) + o02;
-                            if (!i81.i0) {
-                                i81Var3.F = i81.o0(am.Q0(), 1);
-                                boolean z = o21.a;
-                                if (!i81.i0) {
-                                    long o03 = i81.o0(gf4.k(3), 1);
-                                    i81Var3.r = o03;
-                                    i81Var3.r = i81.o0(gf4.k(5), 1) + o03;
-                                    if (!i81.i0) {
-                                        long o04 = i81.o0(gf4.k(3), 2);
-                                        i81Var3.x = o04;
-                                        i81Var3.x = i81.o0(gf4.k(5), 2) + o04;
-                                        if (!i81.i0) {
-                                            i81Var3.G = i81.o0(new File(gf4.k(4), "acache"), 0);
-                                            if (!i81.i0) {
-                                                i81Var3.h = i81.o0(gf4.k(4), 3);
-                                                if (!i81.i0) {
-                                                    i81Var3.G += i81Var3.h;
-                                                    i81Var3.s = i81.o0(gf4.k(1), 0);
-                                                    i81Var3.w = i81.o0(gf4.k(6), 0);
-                                                    if (!i81.i0) {
-                                                        long j2 = i81Var3.f + i81Var3.n + i81Var3.E + i81Var3.F + i81Var3.s + i81Var3.y + i81Var3.r + i81Var3.x + i81Var3.w + i81Var3.G;
-                                                        i81.k0 = Long.valueOf(j2);
-                                                        i81Var3.H = j2;
-                                                        i81.j0 = System.currentTimeMillis();
-                                                        ArrayList f1 = am.f1();
-                                                        File file = (File) f1.get(0);
-                                                        file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(uma.d0)) {
-                                                            int size = f1.size();
-                                                            for (int i2 = 0; i2 < size; i2++) {
-                                                                File file2 = (File) f1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(uma.d0)) {
-                                                                    file = file2;
-                                                                }
-                                                            }
-                                                        }
-                                                        try {
-                                                            StatFs statFs = new StatFs(file.getPath());
-                                                            long blockSizeLong = statFs.getBlockSizeLong();
-                                                            long availableBlocksLong = statFs.getAvailableBlocksLong();
-                                                            i81Var3.I = statFs.getBlockCountLong() * blockSizeLong;
-                                                            i81Var3.J = availableBlocksLong * blockSizeLong;
-                                                        } catch (Exception e) {
-                                                            lf4.g(e, true);
-                                                        }
-                                                        am.f3(new n71(i81Var3, (byte) 0));
-                                                        sf4 sf4Var = i81Var3.getFileLoader().d;
-                                                        sf4Var.d();
-                                                        sf4Var.a.b(new n71(i81Var3, (byte) 1));
-                                                        return;
-                                                    }
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final boolean D(bh9 bh9Var) {
+        int i = bh9Var.f;
+        if (i == 1 || i == 2 || i == 4) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((o71) this.d.c.get(i)).a;
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        String m;
+        p71 p71Var = this.d;
+        ArrayList arrayList = p71Var.c;
+        if (((o71) arrayList.get(i)).a == 2) {
+            tkc tkcVar = (tkc) bh9Var.a;
+            g71 g71Var = ((o71) arrayList.get(i)).c;
+            TLObject b2 = p71Var.getMessagesController().b2(g71Var.a);
+            boolean z = false;
+            String str = null;
+            if (b2 instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) b2;
+                if (user.self) {
+                    m = fi6.M0(2131745541, null);
+                } else {
+                    m = by2.m(0, user.first_name, user.last_name);
+                }
+                str = m;
+            } else if (b2 instanceof TLRPC.Chat) {
+                str = ((TLRPC.Chat) b2).title;
+            }
+            tkcVar.setSelfAsSavedMessages(true);
+            String f = i71.f(g71Var.b);
+            if (i == arrayList.size() - 1 || ((o71) arrayList.get(i + 1)).a == 2) {
+                z = true;
+            }
+            tkcVar.d(b2, str, f, z);
+        }
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        pub pubVar;
+        View view = null;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        pub pubVar2 = new pub(viewGroup.getContext());
+                        pubVar2.k(fi6.M0(2131747557, null), false);
+                        pubVar2.g(-1, vxb.j7);
+                        xyb.h(vxb.X5, null, pubVar2);
+                        pubVar = pubVar2;
+                    }
+                } else {
+                    pubVar = new wla(viewGroup.getContext(), (ms9) null);
+                }
+            } else {
+                View tkcVar = new tkc(4, 0, null, viewGroup.getContext(), false, false);
+                xyb.h(vxb.X5, null, tkcVar);
+                view = tkcVar;
+            }
+            return a37.h(view, view, -1, -2);
+        }
+        pub pubVar3 = new pub(viewGroup.getContext());
+        pubVar3.o(2131232109, fi6.M0(2131747565, null), true);
+        pubVar3.g(vxb.p6, vxb.o6);
+        xyb.h(vxb.X5, null, pubVar3);
+        pubVar = pubVar3;
+        view = pubVar;
+        return a37.h(view, view, -1, -2);
     }
 }

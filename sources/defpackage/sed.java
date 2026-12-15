@@ -1,77 +1,83 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import java.util.Set;
-public final class sed implements efd {
-    public final gfd a;
+import java.util.ListIterator;
+public final class sed extends ujc implements ListIterator {
+    public final int b;
+    public int c;
+    public final ued d;
 
-    public sed(gfd gfdVar) {
-        this.a = gfdVar;
-    }
-
-    @Override
-    public final void F0(int i) {
-        gfd gfdVar = this.a;
-        gfdVar.h();
-        gfdVar.p.z0(i);
-    }
-
-    @Override
-    public final th0 c(th0 th0Var) {
-        gfd gfdVar = this.a;
-        try {
-            bfd bfdVar = gfdVar.o;
-            w27 w27Var = bfdVar.N;
-            ((Set) w27Var.b).add(th0Var);
-            th0Var.g.set((zfd) w27Var.c);
-            xo xoVar = th0Var.o;
-            h55 h55Var = (h55) bfdVar.F.get(xoVar);
-            f5f.i(h55Var, "Appropriate Api was not requested.");
-            if (!h55Var.q() && gfdVar.i.containsKey(xoVar)) {
-                th0Var.o(new Status(17, null, null, null));
-                return th0Var;
-            }
-            try {
-                th0Var.n(h55Var);
-            } catch (DeadObjectException e) {
-                th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                throw e;
-            } catch (RemoteException e2) {
-                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-            return th0Var;
-        } catch (DeadObjectException unused) {
-            red redVar = new red(this, this);
-            zed zedVar = gfdVar.e;
-            zedVar.sendMessage(zedVar.obtainMessage(1, redVar));
-            return th0Var;
+    public sed(ued uedVar, int i) {
+        super((byte) 1);
+        int size = uedVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = uedVar;
+            return;
         }
+        tu3.g(kef.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final boolean g1() {
-        gfd gfdVar = this.a;
-        gfdVar.o.getClass();
-        gfdVar.h();
-        return true;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void F1() {
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void a() {
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void I(Bundle bundle) {
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        e95.p();
+        return null;
     }
 
     @Override
-    public final void r1(av2 av2Var, zo zoVar, boolean z) {
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        e95.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

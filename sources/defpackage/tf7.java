@@ -1,75 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tf7 implements Runnable {
+import java.util.Comparator;
+public final class tf7 implements Comparator {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final ij7 b;
 
-    public tf7(m5b m5bVar, TLObject tLObject, li7 li7Var, TLRPC.TL_error tL_error, long j) {
-        this.a = (byte) 20;
-        this.e = m5bVar;
-        this.c = tLObject;
-        this.d = li7Var;
-        this.f = tL_error;
-        this.b = j;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf7.a():void");
+    public tf7(ij7 ij7Var, byte b) {
+        this.a = b;
+        this.b = ij7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf7.run():void");
-    }
-
-    public tf7(tu0 tu0Var, ce ceVar, TLObject tLObject, long j, xkc xkcVar) {
-        this.a = (byte) 1;
-        this.d = tu0Var;
-        this.e = ceVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = xkcVar;
-    }
-
-    public tf7(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public tf7(Object obj, Object obj2, long j, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public tf7(Object obj, Object obj2, Object obj3, long j, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.b = j;
-        this.f = obj4;
-    }
-
-    public tf7(Object obj, Object obj2, Object obj3, Object obj4, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-        this.b = j;
+    public final int compare(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf7.compare(java.lang.Object, java.lang.Object):int");
     }
 }

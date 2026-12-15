@@ -1,128 +1,48 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.video.MediaCodecPlayer;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class vmc extends TLObject {
-    public static final int C = 0;
-    public MediaCodecPlayer B;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e = 1.0f;
-    public long f = 0;
-    public boolean i = true;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public long o;
-    public zm2 r;
-    public FloatBuffer s;
-    public FloatBuffer t;
-    public en u;
-    public float v;
-    public SurfaceTexture z;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class vmc {
+    public static final ExecutorService a;
 
-    public static ArrayList a(kgb kgbVar) {
-        if (kgbVar != null && kgbVar.T != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < kgbVar.T.size(); i++) {
-                kgb kgbVar2 = (kgb) kgbVar.T.get(i);
-                ?? tLObject = new TLObject();
-                tLObject.e = 1.0f;
-                tLObject.f = 0L;
-                tLObject.i = true;
-                tLObject.b = kgbVar2.K;
-                tLObject.c = kgbVar2.Y;
-                tLObject.d = kgbVar2.L.getAbsolutePath();
-                tLObject.e = kgbVar2.P;
-                tLObject.i = kgbVar2.U;
-                tLObject.f = kgbVar2.X;
-                tLObject.j = kgbVar2.V;
-                tLObject.k = kgbVar2.W;
-                tLObject.l = kgbVar2.k0;
-                tLObject.m = kgbVar2.l0;
-                tLObject.o = kgbVar2.h0;
-                tLObject.r = (zm2) kgbVar.S.e.get(i);
-                arrayList.add(tLObject);
+    static {
+        rf3 rf3Var = new rf3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), rf3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new n84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
+    }
+
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new v2c(countDownLatch, (byte) 9));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
+        }
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                gja.l(task.getException());
+                return;
             }
-            return arrayList;
-        }
-        return null;
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        boolean z3;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z4 = false;
-        if ((readInt32 & 1) != 0) {
-            z2 = true;
+            throw new TimeoutException();
         } else {
-            z2 = false;
+            throw new CancellationException("Task is already canceled");
         }
-        this.b = z2;
-        if ((readInt32 & 2) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        if ((readInt32 & 4) != 0) {
-            z4 = true;
-        }
-        this.c = z4;
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readInt64(z);
-        this.j = inputSerializedData.readFloat(z);
-        this.k = inputSerializedData.readFloat(z);
-        this.l = inputSerializedData.readInt32(z);
-        this.m = inputSerializedData.readInt32(z);
-        this.o = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        int i3;
-        boolean z = this.b;
-        int i4 = this.a;
-        if (z) {
-            i = i4 | 1;
-        } else {
-            i = i4 & (-2);
-        }
-        this.a = i;
-        if (this.i) {
-            i2 = i | 2;
-        } else {
-            i2 = i & (-3);
-        }
-        this.a = i2;
-        if (this.c) {
-            i3 = i2 | 4;
-        } else {
-            i3 = i2 & (-5);
-        }
-        this.a = i3;
-        outputSerializedData.writeInt32(i3);
-        outputSerializedData.writeString(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeInt64(this.f);
-        outputSerializedData.writeFloat(this.j);
-        outputSerializedData.writeFloat(this.k);
-        outputSerializedData.writeInt32(this.l);
-        outputSerializedData.writeInt32(this.m);
-        outputSerializedData.writeInt64(this.o);
     }
 }

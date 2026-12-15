@@ -1,24 +1,28 @@
 package defpackage;
+public final class vga implements d31 {
+    public final e41 a;
+    public final xga b;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class vga implements View.OnClickListener {
-    public final j02 a;
-    public final TLRPC.TL_authorization b;
-    public final xga c;
-
-    public vga(xga xgaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = xgaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public vga(xga xgaVar, e41 e41Var) {
+        this.b = xgaVar;
+        this.a = e41Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d(e41 e41Var) {
     }
 }

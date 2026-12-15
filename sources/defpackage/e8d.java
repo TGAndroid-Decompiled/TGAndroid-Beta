@@ -1,104 +1,78 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e8d {
-    public int a;
-    public long b;
-    public long c;
-    public long d;
-    public String e;
-    public String f;
-    public int g;
-    public int h;
-    public long i;
-    public TLRPC.BotApp j;
-    public boolean k;
-    public String l;
-    public TLRPC.User m;
-    public byte n;
-    public boolean o;
-    public boolean p;
-    public TLObject q;
-    public long r;
+import android.webkit.ValueCallback;
+import android.webkit.WebView;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.web.a;
+public final class e8d implements ValueCallback {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public static e8d b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
-        ?? obj = new Object();
-        obj.a = i;
-        obj.b = j;
-        obj.c = j2;
-        obj.e = str;
-        obj.f = str2;
-        obj.g = i2;
-        obj.h = i3;
-        obj.i = j3;
-        obj.j = botApp;
-        obj.k = z;
-        obj.l = str3;
-        obj.m = user;
-        obj.n = i4;
-        obj.o = z2;
-        obj.p = z3;
-        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
-            try {
-                Uri parse = Uri.parse(str2);
-                obj.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
-                obj.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
-                return obj;
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-        }
-        return obj;
+    public e8d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    public final void a(TLObject tLObject) {
-        this.q = tLObject;
-        this.r = System.currentTimeMillis();
-    }
-
-    public final boolean equals(Object obj) {
-        long j;
-        long j2;
-        long j3;
-        if (obj instanceof e8d) {
-            e8d e8dVar = (e8d) obj;
-            if (this.a == e8dVar.a && this.b == e8dVar.b && this.c == e8dVar.c && TextUtils.equals(this.f, e8dVar.f) && this.g == e8dVar.g && this.h == e8dVar.h) {
-                TLRPC.BotApp botApp = this.j;
-                long j4 = 0;
-                if (botApp == null) {
-                    j = 0;
-                } else {
-                    j = botApp.id;
-                }
-                TLRPC.BotApp botApp2 = e8dVar.j;
-                if (botApp2 == null) {
-                    j2 = 0;
-                } else {
-                    j2 = botApp2.id;
-                }
-                if (j == j2 && this.k == e8dVar.k && TextUtils.equals(this.l, e8dVar.l)) {
-                    TLRPC.User user = this.m;
-                    if (user == null) {
-                        j3 = 0;
-                    } else {
-                        j3 = user.id;
+    @Override
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                l8d l8dVar = (l8d) this.b;
+                uw0 uw0Var = (uw0) this.c;
+                File file = (File) this.d;
+                String str = (String) obj;
+                uw0Var.saveWebArchive(file.getAbsolutePath(), false, new e8d(l8dVar, uw0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                l8d l8dVar2 = (l8d) this.b;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                String str2 = (String) obj;
+                ((uw0) this.c).evaluateJavascript(bm.y2(null, 2131624113).replace("$OPEN$", "false"), new Object());
+                try {
+                    wha whaVar = new wha(file2);
+                    l8dVar2.b = whaVar;
+                    if (!((ArrayList) whaVar.c).isEmpty()) {
+                        aVar.a(((fp6) ((ArrayList) l8dVar2.b.c).get(0)).a());
+                        return;
                     }
-                    TLRPC.User user2 = e8dVar.m;
-                    if (user2 != null) {
-                        j4 = user2.id;
-                    }
-                    if (j3 == j4 && this.n == e8dVar.n) {
-                        return true;
-                    }
-                    return false;
+                } catch (Exception e) {
+                    zf4.g(e, true);
                 }
-                return false;
-            }
-            return false;
+                aVar.a(null);
+                return;
+            default:
+                j9d j9dVar = (j9d) this.b;
+                WebView webView = (WebView) this.d;
+                n16 n16Var = (n16) this.e;
+                String str3 = (String) obj;
+                bm.r((szc) this.c);
+                synchronized (j9dVar.a) {
+                    if (!j9dVar.u && j9dVar.o == webView && j9dVar.p == n16Var && !j9dVar.r) {
+                        if (!"true".equals(str3)) {
+                            zf4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                            j9dVar.q();
+                            return;
+                        } else if (!j9dVar.j(webView)) {
+                            j9dVar.h();
+                            return;
+                        } else {
+                            j9dVar.s = false;
+                            j9dVar.r = true;
+                            zf4.b("WEB proxy: Base64 bridge ready");
+                            j9dVar.n(16, 0, new byte[]{1});
+                            return;
+                        }
+                    }
+                    return;
+                }
         }
-        return false;
     }
 }

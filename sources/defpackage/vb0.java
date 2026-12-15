@@ -1,13 +1,15 @@
 package defpackage;
+
+import java.util.Set;
 public final class vb0 {
     public final long a;
     public final long b;
-    public final long c;
+    public final Set c;
 
-    public vb0(long j, long j2, long j3) {
+    public vb0(long j, long j2, Set set) {
         this.a = j;
         this.b = j2;
-        this.c = j3;
+        this.c = set;
     }
 
     public final boolean equals(Object obj) {
@@ -16,7 +18,7 @@ public final class vb0 {
         }
         if (obj instanceof vb0) {
             vb0 vb0Var = (vb0) obj;
-            if (this.a == vb0Var.a && this.b == vb0Var.b && this.c == vb0Var.c) {
+            if (this.a == vb0Var.a && this.b == vb0Var.b && this.c.equals(vb0Var.c)) {
                 return true;
             }
         }
@@ -26,16 +28,10 @@ public final class vb0 {
     public final int hashCode() {
         long j = this.a;
         long j2 = this.b;
-        long j3 = this.c;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3));
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
-        sb.append(this.a);
-        sb.append(", elapsedRealtime=");
-        sb.append(this.b);
-        sb.append(", uptimeMillis=");
-        return xz6.p(sb, this.c, "}");
+        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

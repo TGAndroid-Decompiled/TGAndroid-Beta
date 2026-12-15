@@ -1,27 +1,17 @@
 package defpackage;
+public final class e9f implements cz7 {
+    public static final e9f a = new Object();
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class e9f {
-    public static hc6 a(Context context, float f, int i, boolean z, ewb ewbVar) {
-        int i2 = jwb.Xc;
-        hc6 hc6Var = new hc6(context, null);
-        hc6Var.setTextSize(1, f);
-        hxb.X(hc6Var, i, ewbVar);
-        hxb.G(hc6Var, i2, ewbVar);
-        if (z) {
-            hc6Var.setTypeface(am.o());
-        }
-        return hc6Var;
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, ewb ewbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        hxb.X(textView, i, ewbVar);
-        if (z) {
-            textView.setTypeface(am.o());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return textView;
+        throw new ClassCastException();
     }
 }

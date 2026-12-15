@@ -1,65 +1,85 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class oj1 implements TextWatcher {
-    public final byte a;
-    public final pj1 b;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class oj1 extends db9 {
+    public final byte r;
+    public final Object s;
 
-    public oj1(pj1 pj1Var, byte b) {
-        this.a = b;
-        this.b = pj1Var;
+    public oj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        nj1 nj1Var;
-        boolean z;
-        switch (this.a) {
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
             case 0:
-                pj1 pj1Var = this.b;
-                tta ttaVar = pj1Var.a;
-                if (ttaVar != null && pj1Var.i0 == 0 && (nj1Var = pj1Var.c) != null) {
-                    if (nj1Var.a.length() > 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    ttaVar.a(z, true);
+                super.invalidate();
+                ((sj1) obj).f.invalidate();
+                return;
+            case 1:
+            default:
+                super.invalidate();
+                return;
+            case 2:
+                super.invalidate();
+                ((xf5) obj).invalidate();
+                return;
+            case 3:
+                super.invalidate();
+                ((ej5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate();
+                ((vm6) obj).h.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (((vg2) this.s).C1) {
+                    accessibilityNodeInfo.setText(fi6.M0(2131754746, null));
+                    return;
+                } else {
+                    accessibilityNodeInfo.setText(fi6.M0(2131754745, null));
                     return;
                 }
-                return;
             default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
             case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((sj1) obj).f.invalidate();
                 return;
+            case 1:
+            case 2:
             default:
-                pj1 pj1Var = this.b;
-                pj1Var.d0(pj1Var.x.getText().toString());
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((ej5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((vm6) obj).h.invalidate();
                 return;
         }
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

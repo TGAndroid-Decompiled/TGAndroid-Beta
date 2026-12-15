@@ -1,40 +1,30 @@
 package defpackage;
+public final class poa implements Runnable {
+    public final byte a;
+    public final gra b;
+    public final int c;
 
-import android.graphics.Point;
-import org.telegram.ui.ActionBar.e;
-public final class poa implements pe9 {
-    public final eoa a;
-    public final era b;
-
-    public poa(era eraVar, eoa eoaVar) {
-        this.b = eraVar;
-        this.a = eoaVar;
+    public poa(gra graVar, int i, byte b) {
+        this.a = b;
+        this.b = graVar;
+        this.c = i;
     }
 
     @Override
-    public final boolean mo14c(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.poa.mo14c(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void g() {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = am.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
-        }
-    }
-
-    @Override
-    public final void n(float f) {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = am.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        gra graVar = this.b;
+        switch (b) {
+            case 0:
+                graVar.h.scrollBy(0, i);
+                return;
+            case 1:
+                graVar.h.scrollBy(0, i);
+                return;
+            default:
+                graVar.h.scrollBy(0, i);
+                return;
         }
     }
 }

@@ -1,19 +1,27 @@
 package defpackage;
-public final class m65 extends rs8 {
-    public final byte r;
 
-    public m65(int i, int i2, int i3, int i4, ewb ewbVar, byte b) {
-        super(i, i2, i3, i4, ewbVar);
-        this.r = b;
+import com.google.android.gms.location.LocationRequest;
+public final class m65 implements xp5 {
+    public LocationRequest a;
+
+    public final void a() {
+        this.a.c = 1000L;
     }
 
-    @Override
-    public final int c(int i) {
-        switch (this.r) {
-            case 0:
-                return jwb.E0(i);
-            default:
-                return jwb.E0(i);
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

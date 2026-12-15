@@ -1,29 +1,12 @@
 package defpackage;
-public final class j0d implements Runnable {
-    public final byte a;
-    public final m0d b;
 
-    public j0d(m0d m0dVar, byte b) {
-        this.a = b;
-        this.b = m0dVar;
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class j0d {
+    public final TL_wallet.nftItem a;
+    public final z0d b;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        m0d m0dVar = this.b;
-        switch (b) {
-            case 0:
-                m0dVar.i();
-                return;
-            default:
-                Runnable runnable = m0dVar.d0;
-                m0dVar.d0 = null;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public j0d(z0d z0dVar, TL_wallet.nftItem nftitem) {
+        this.b = z0dVar;
+        this.a = nftitem;
     }
 }

@@ -1,25 +1,50 @@
 package defpackage;
-public final class m1e extends i0e {
-    @Override
-    public final void a(long j, Object obj) {
-        ((vnd) ((cyd) jde.l(j, obj))).a = false;
+
+import android.os.Parcel;
+import com.google.android.gms.location.LocationAvailability;
+import com.google.android.gms.location.LocationResult;
+public final class m1e extends ked implements hqf {
+    public static final int c = 0;
+    public final oy b;
+
+    public m1e(oy oyVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = oyVar;
+    }
+
+    public final void T() {
+        this.b.j().a(new rid(this, (byte) 5));
+    }
+
+    public final void U(oe6 oe6Var) {
+        oy oyVar = this.b;
+        synchronized (oyVar) {
+            oe6 oe6Var2 = (oe6) oyVar.c;
+            if (oe6Var2 != oe6Var) {
+                oe6Var2.b = null;
+                oyVar.c = oe6Var;
+            }
+        }
     }
 
     @Override
-    public final void b(lwd lwdVar, lwd lwdVar2, long j) {
-        cyd cydVar = (cyd) jde.l(j, lwdVar);
-        cyd cydVar2 = (cyd) jde.l(j, lwdVar2);
-        int size = cydVar.size();
-        int size2 = cydVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((vnd) cydVar).a) {
-                cydVar = cydVar.f(size2 + size);
+    public final boolean e(Parcel parcel, int i) {
+        oy oyVar = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return false;
+                }
+                T();
+                return true;
             }
-            cydVar.addAll(cydVar2);
+            LocationAvailability locationAvailability = (LocationAvailability) yvd.a(parcel, LocationAvailability.CREATOR);
+            yvd.b(parcel);
+            oyVar.j().a(new pld((byte) 1));
+            return true;
         }
-        if (size > 0) {
-            cydVar2 = cydVar;
-        }
-        jde.d(j, lwdVar, cydVar2);
+        yvd.b(parcel);
+        oyVar.j().a(new mid((LocationResult) yvd.a(parcel, LocationResult.CREATOR), (byte) 5));
+        return true;
     }
 }

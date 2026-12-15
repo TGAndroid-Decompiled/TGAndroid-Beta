@@ -1,3 +1,4 @@
 package defpackage;
-public final class nl7 extends iqb {
+public interface nl7 {
+    void n(boolean z);
 }

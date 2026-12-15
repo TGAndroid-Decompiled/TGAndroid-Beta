@@ -1,6 +1,6 @@
 package defpackage;
 public interface yj0 {
-    xj0 b(kd3 kd3Var, long j);
+    xj0 b(yd3 yd3Var, long j);
 
-    void c();
+    void d();
 }

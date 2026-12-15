@@ -3,11 +3,11 @@ package defpackage;
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class wz1 extends wdc {
+public final class wz1 extends pfc {
     public final xz1 l1;
 
-    public wz1(xz1 xz1Var, Context context, e eVar, kec kecVar, ewb ewbVar) {
-        super(context, eVar, kecVar, ewbVar);
+    public wz1(xz1 xz1Var, Context context, e eVar, dgc dgcVar, rxb rxbVar) {
+        super(context, eVar, dgcVar, rxbVar);
         this.l1 = xz1Var;
     }
 
@@ -20,7 +20,7 @@ public final class wz1 extends wdc {
         }
         e02 e02Var = chatActivityEnterView.O3;
         if (e02Var != null) {
-            e02Var.o(false);
+            e02Var.k(false);
         }
     }
 }

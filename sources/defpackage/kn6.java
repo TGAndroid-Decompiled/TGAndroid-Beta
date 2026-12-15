@@ -1,95 +1,77 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class kn6 extends AnimatedPhoneNumberEditText {
-    public final byte d2;
-    public final mn6 e2;
+public final class kn6 extends ll6 {
+    public final byte e;
+    public final pwa f;
 
     public kn6(mn6 mn6Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = mn6Var;
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        mn6 mn6Var = this.e2;
+        super(mn6Var.v0, context);
+        this.e = b;
         switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                r18 r18Var = mn6Var.f;
-                if (!z && !mn6Var.b.isFocused()) {
-                    f = 0.0f;
-                }
-                r18Var.b(f, f, true);
-                if (z) {
-                    mn6Var.h0.c.setEditText(this);
-                    return;
-                }
+            case 1:
+                this.f = mn6Var;
+                super(mn6Var.v0, context);
                 return;
             default:
-                super.onFocusChanged(z, i, rect);
-                nn6 nn6Var = mn6Var.h0;
-                r18 r18Var2 = mn6Var.f;
-                if (!z && !mn6Var.a.isFocused()) {
-                    f = 0.0f;
-                }
-                r18Var2.b(f, f, true);
-                if (z) {
-                    nn6Var.c.setEditText(this);
-                    nn6Var.c.setDispatchBackWhenEmpty(true);
-                    if (mn6Var.F == 2) {
-                        mn6.n(mn6Var, jh6.M0(2131742336, null));
-                        return;
-                    }
-                    return;
-                } else if (mn6Var.F == 2) {
-                    mn6.n(mn6Var, null);
-                    return;
-                } else {
-                    return;
-                }
+                this.f = mn6Var;
+                return;
         }
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
+    public final boolean a() {
+        byte b = this.e;
+        pwa pwaVar = this.f;
+        switch (b) {
+            case 0:
+                return ((mn6) pwaVar).l0;
             case 1:
-                mn6 mn6Var = this.e2;
-                kn6 kn6Var = mn6Var.a;
-                if (i == 67 && mn6Var.b.length() == 0) {
-                    kn6Var.requestFocus();
-                    kn6Var.setSelection(kn6Var.length());
-                    kn6Var.dispatchKeyEvent(keyEvent);
-                }
-                return super.onKeyDown(i, keyEvent);
+                return ((mn6) pwaVar).l0;
             default:
-                return super.onKeyDown(i, keyEvent);
+                return ((km6) pwaVar).N;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.d2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    nn6 nn6Var = this.e2.h0;
-                    short s = nn6.C0;
-                    if (!nn6Var.O1(this)) {
-                        clearFocus();
-                        requestFocus();
-                    }
+    public final boolean b() {
+        byte b = this.e;
+        pwa pwaVar = this.f;
+        switch (b) {
+            case 0:
+                if (getVisibility() != 0) {
+                    return false;
                 }
-                return super.onTouchEvent(motionEvent);
+                mn6 mn6Var = (mn6) pwaVar;
+                if (mn6Var.b0 > 0 && mn6Var.U != null) {
+                    return false;
+                }
+                return true;
+            case 1:
+                mn6 mn6Var2 = (mn6) pwaVar;
+                if (!isClickable() || getVisibility() != 0 || mn6Var2.g0) {
+                    return false;
+                }
+                kn6 kn6Var = mn6Var2.w;
+                if ((kn6Var != null && kn6Var.getVisibility() != 8) || mn6Var2.l0) {
+                    return false;
+                }
+                return true;
             default:
-                return super.onTouchEvent(motionEvent);
+                if (getVisibility() != 0) {
+                    return false;
+                }
+                km6 km6Var = (km6) pwaVar;
+                if (km6Var.Q > 0 && km6Var.O != null) {
+                    return false;
+                }
+                return true;
         }
+    }
+
+    public kn6(km6 km6Var, Context context) {
+        super(km6Var.b0, context);
+        this.e = (byte) 2;
+        this.f = km6Var;
     }
 }

@@ -1,35 +1,30 @@
 package defpackage;
-public final class jlf extends isf {
-    private static final jlf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private skf zzg;
 
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(jlf.class, isfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jlf extends c4 {
+    public static final Parcelable.Creator<jlf> CREATOR = new iff((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public jlf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
     @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hsf(zzb);
-                }
-                return new isf();
-            }
-            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        c9f.l(parcel, 3, this.c);
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        c9f.s(parcel, r);
     }
 }

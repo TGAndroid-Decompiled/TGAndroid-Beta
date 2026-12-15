@@ -1,23 +1,42 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ym4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+import android.content.Context;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class ym4 implements jmc {
+    public final byte a = 1;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public final void a(g36 g36Var, boolean z) {
-        cb5 cb5Var = (cb5) this.d;
-        if (((g36) this.c) != g36Var) {
-            am.r(cb5Var);
-            this.c = g36Var;
-            if (z) {
-                ((rbd) this.b).a(g36Var);
-            }
-            if (g36Var == g36.b || g36Var == g36.c) {
-                am.g3(cb5Var, this.a);
-            }
-        }
+    public ym4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TL_wallet.sendTransfer sendtransfer, qb5 qb5Var) {
+        this.b = i;
+        this.c = cVar;
+        this.d = str;
+        this.e = bArr;
+        this.f = bArr2;
+        this.g = sendtransfer;
+        this.h = qb5Var;
+    }
+
+    @Override
+    public final void a(java.lang.Object r26, java.lang.Object r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ym4.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public ym4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, b53 b53Var, Context context, x76 x76Var, int i) {
+        this.c = cancellationToken;
+        this.d = taskCompletionSource;
+        this.e = runnableArr;
+        this.f = b53Var;
+        this.g = context;
+        this.h = x76Var;
+        this.b = i;
     }
 }

@@ -1,91 +1,92 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class v3d {
-    public static final Rect f = new Rect();
-    public final s45 a = new s45();
-    public final r45 b = new r45();
-    public final x27 c = new x27(new odc((byte) 12));
-    public final x27 d = new x27(new odc((byte) 13));
-    public final x27 e = new x27(new odc((byte) 14));
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class v3d implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public final int a(q45 q45Var) {
-        if (q45Var instanceof s45) {
-            return ((s45) q45Var).b;
-        }
-        if (q45Var instanceof r45) {
-            return ((Integer) this.d.I(((r45) q45Var).d)).intValue();
-        } else if (q45Var instanceof w45) {
-            return a(((w45) q45Var).a);
-        } else {
-            return 0;
-        }
+    public v3d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int b(q45 q45Var) {
-        if (q45Var instanceof s45) {
-            return ((s45) q45Var).b;
-        }
-        if (q45Var instanceof r45) {
-            return ((Integer) this.e.I(((r45) q45Var).d)).intValue();
-        } else if (q45Var instanceof w45) {
-            return b(((w45) q45Var).a);
-        } else {
-            return 0;
-        }
-    }
-
-    public final q45 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        s45 s45Var = this.a;
-        if (z) {
-            s45Var.a(((ColorDrawable) drawable).getColor());
-            return s45Var;
-        }
-        boolean z2 = drawable instanceof xm7;
-        r45 r45Var = this.b;
-        if (z2) {
-            xm7 xm7Var = (xm7) drawable;
-            if (xm7Var.s < 0) {
-                s45Var.a(-16777216);
-                return s45Var;
-            }
-            r45Var.b(xm7Var.h);
-            return r45Var;
-        }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        x27 x27Var = this.c;
-        if (z3) {
-            r45Var.b((Bitmap) x27Var.I(((BitmapDrawable) drawable).getBitmap()));
-            return r45Var;
-        } else if (drawable instanceof ba2) {
-            return c(((ba2) drawable).c(false));
-        } else {
-            if (drawable != null) {
-                Bitmap bitmap = r45Var.n;
-                if (bitmap != null && !bitmap.isRecycled() && r45Var.n.getWidth() == 120 && r45Var.n.getHeight() == 120) {
-                    r45Var.n.eraseColor(0);
-                } else {
-                    r45Var.n = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((j4d) obj).z0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                i4d i4dVar = (i4d) obj;
+                i4dVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i4dVar.c();
+                return;
+            case 2:
+                v4d v4dVar = (v4d) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                RectF rectF = v4dVar.n;
+                RectF rectF2 = v4dVar.o;
+                if (!v4dVar.s) {
+                    v4dVar.e();
+                    float interpolation = v4dVar.k.getInterpolation(Math.min(1.0f, floatValue * 2.0f));
+                    b32 b32Var = v4dVar.a;
+                    if (b32Var != null) {
+                        b32Var.V0(interpolation);
+                    } else {
+                        View view = v4dVar.c;
+                        view.setTranslationY(view.getHeight() * interpolation);
+                    }
+                    if (v4dVar.p != null && !rectF2.isEmpty()) {
+                        f2d pendingDiamond = v4dVar.p.getPendingDiamond();
+                        if (pendingDiamond != null) {
+                            kcc kccVar = v4dVar.p;
+                            TL_wallet.walletTransaction wallettransaction = v4dVar.f;
+                            TL_wallet.walletTransaction wallettransaction2 = kccVar.W;
+                            if (wallettransaction2 != null && icc.j(wallettransaction2, wallettransaction) && pendingDiamond.isAttachedToWindow()) {
+                                rectF2.set(v4dVar.d(pendingDiamond));
+                            }
+                        }
+                        float f = 1.0f - floatValue;
+                        float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
+                        float min = Math.min(rectF.centerY(), rectF2.centerY()) - bm.M(150.0f);
+                        float f2 = f * f;
+                        float f3 = f * 2.0f * floatValue;
+                        float f4 = floatValue * floatValue;
+                        float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
+                        float f5 = f3 * min;
+                        float centerY = (rectF2.centerY() * f4) + f5 + (rectF.centerY() * f2);
+                        v4dVar.c(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue) + rectF.width());
+                        if (floatValue < 0.92f) {
+                            v4dVar.j.g(centerX2, centerY);
+                        }
+                        v4dVar.h.invalidate();
+                        return;
+                    }
+                    return;
                 }
-                Canvas canvas = new Canvas(r45Var.n);
-                canvas.scale(1.0f, 1.3333334f);
-                Rect bounds = drawable.getBounds();
-                Rect rect = f;
-                rect.set(bounds);
-                drawable.setBounds(0, 0, 120, 160);
-                drawable.draw(canvas);
-                drawable.setBounds(rect);
-                r45Var.b(r45Var.n);
-                r45Var.n = null;
-                r45Var.b((Bitmap) x27Var.I(r45Var.d));
-            }
-            return r45Var;
+                return;
+            case 3:
+                u7d u7dVar = (u7d) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u7dVar.V = floatValue2;
+                u7dVar.W.setAlpha(floatValue2);
+                u7dVar.invalidate();
+                return;
+            default:
+                tu tuVar = (tu) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tuVar.b0 = floatValue3;
+                tuVar.j(floatValue3);
+                tuVar.c0.setAlpha(tuVar.b0);
+                tuVar.S.setTranslationX(bm.M(56.0f) * tuVar.b0);
+                tuVar.P.setTranslationX(bm.M(112.0f) * tuVar.b0);
+                tuVar.invalidate();
+                return;
         }
     }
 }

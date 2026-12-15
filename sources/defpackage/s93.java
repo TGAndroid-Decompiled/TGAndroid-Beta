@@ -1,53 +1,115 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class s93 extends InputStream {
-    public final o93 a;
-    public final u93 b;
-    public boolean d = false;
-    public boolean e = false;
-    public final byte[] c = new byte[1];
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import java.io.File;
+import java.util.LinkedHashSet;
+public final class s93 extends spb implements qv4 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-    public s93(o93 o93Var, u93 u93Var) {
-        this.a = o93Var;
-        this.b = u93Var;
+    public s93(Object obj, qz2 qz2Var, byte b) {
+        super(1, qz2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override
-    public final void close() {
-        if (!this.e) {
-            this.a.close();
-            this.e = true;
+    public final qz2 create(qz2 qz2Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return new s93((vsa) obj, qz2Var, (byte) 0);
+            default:
+                return new s93((fb3) obj, qz2Var, (byte) 1);
         }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        g5f.p(!this.e);
-        boolean z = this.d;
-        o93 o93Var = this.a;
-        if (!z) {
-            o93Var.open(this.b);
-            this.d = true;
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fjc fjcVar = fjc.a;
+        qz2 qz2Var = (qz2) obj;
+        switch (b) {
+            case 0:
+                return ((s93) create(qz2Var)).invokeSuspend(fjcVar);
+            default:
+                return ((s93) create(qz2Var)).invokeSuspend(fjcVar);
         }
-        int read = o93Var.read(bArr, i, i2);
-        if (read == -1) {
-            return -1;
-        }
-        return read;
     }
 
     @Override
-    public final int read(byte[] bArr) {
-        return read(bArr, 0, bArr.length);
-    }
-
-    @Override
-    public final int read() {
-        byte[] bArr = this.c;
-        if (read(bArr, 0, bArr.length) == -1) {
-            return -1;
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        m03 m03Var = m03.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                fjc fjcVar = fjc.a;
+                if (z) {
+                    if (z) {
+                        q8f.b(obj);
+                        return fjcVar;
+                    }
+                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                q8f.b(obj);
+                vsa vsaVar = (vsa) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) vsaVar.e.getValue()).edit();
+                LinkedHashSet<String> linkedHashSet = vsaVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    for (String str : linkedHashSet) {
+                        edit.remove(str);
+                    }
+                }
+                if (edit.commit()) {
+                    if (((SharedPreferences) vsaVar.e.getValue()).getAll().isEmpty()) {
+                        Context context = vsaVar.c;
+                        String str2 = vsaVar.d;
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            tsa.a(context, str2);
+                        } else {
+                            File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
+                            File file2 = new File(file.getPath() + ".bak");
+                            file.delete();
+                            file2.delete();
+                        }
+                    }
+                    if (linkedHashSet != null) {
+                        linkedHashSet.clear();
+                    }
+                    if (fjcVar == m03Var) {
+                        return m03Var;
+                    }
+                    return fjcVar;
+                }
+                tu3.d("Unable to delete migrated keys from SharedPreferences.");
+                return null;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        q8f.b(obj);
+                        return obj;
+                    }
+                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                q8f.b(obj);
+                this.b = true;
+                Object invoke = ((fb3) obj2).invoke(this);
+                if (invoke == m03Var) {
+                    return m03Var;
+                }
+                return invoke;
         }
-        return bArr[0] & 255;
     }
 }

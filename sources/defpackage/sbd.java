@@ -1,49 +1,27 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
-public final class sbd implements Runnable {
-    public final byte a;
-    public final tbd b;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class sbd implements ds4 {
+    public final Context a;
 
-    public sbd(tbd tbdVar, byte b) {
-        this.a = b;
-        this.b = tbdVar;
+    public sbd(Context context) {
+        this.a = context;
     }
 
     @Override
-    public final void run() {
-        kbd a;
-        byte b = this.a;
-        tbd tbdVar = this.b;
-        switch (b) {
-            case 0:
-                if (tbdVar.w != 0) {
-                    tbdVar.i(false);
-                    return;
-                }
-                return;
-            default:
-                int i = tbdVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    tbdVar.H = i2;
-                    if (i2 == 0) {
-                        if (tbdVar.I) {
-                            a = tbdVar.r;
-                        } else {
-                            View view = tbdVar.F;
-                            RectF rectF = iad.e;
-                            WeakHashMap weakHashMap = qpc.a;
-                            a = iad.a(jpc.a(view), view, view.getRootView());
-                        }
-                        tbdVar.k(a, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override
+    public final void b() {
+        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

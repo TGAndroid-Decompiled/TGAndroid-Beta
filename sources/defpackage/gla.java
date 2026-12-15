@@ -1,80 +1,80 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-public final class gla extends ye9 {
-    public final byte g3;
-    public final gma h3;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+public final class gla extends ImageSpan {
+    public static scc b;
+    public final byte a = 1;
 
-    public gla(gma gmaVar, Context context, ewb ewbVar, byte b) {
-        super(context, ewbVar);
-        this.g3 = b;
-        this.h3 = gmaVar;
+    public gla() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gla.<init>():void");
     }
 
     @Override
-    public final boolean J0(float f) {
-        byte b = this.g3;
-        float f2 = 58.0f;
-        gma gmaVar = this.h3;
-        switch (b) {
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
             case 0:
-                if (gmaVar.Y1 && gmaVar.f2[1] != null) {
-                    f2 = 111.0f;
+                Drawable drawable = getDrawable();
+                canvas.save();
+                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+                int i6 = fontMetricsInt.descent;
+                canvas.translate(f, ((i4 + i6) - ((i6 - fontMetricsInt.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
+                if (fi6.a0) {
+                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
                 }
-                if (f < am.M(f2) + gmaVar.x2.b) {
-                    return false;
-                }
-                return true;
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
             default:
-                if (gmaVar.Y1 && gmaVar.f2[1] != null) {
-                    f2 = 111.0f;
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                return;
+        }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                Rect bounds = getDrawable().getBounds();
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.descent;
+                    int i4 = fontMetricsInt2.ascent;
+                    int i5 = ((i3 - i4) / 2) + i4;
+                    int i6 = (bounds.bottom - bounds.top) / 2;
+                    int i7 = i5 - i6;
+                    fontMetricsInt.ascent = i7;
+                    fontMetricsInt.top = i7;
+                    int i8 = i5 + i6;
+                    fontMetricsInt.bottom = i8;
+                    fontMetricsInt.descent = i8;
                 }
-                if (f < am.M(f2) + gmaVar.x2.b) {
-                    return false;
-                }
-                return true;
+                return bounds.right;
+            default:
+                return getDrawable().getBounds().width();
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.g3;
-        float f = 58.0f;
-        gma gmaVar = this.h3;
-        switch (b) {
-            case 0:
-                ye9 ye9Var = gmaVar.v1;
-                if (ye9Var.getVisibility() != 8) {
-                    canvas.save();
-                    int i = gmaVar.g2;
-                    if (gmaVar.Y1 && gmaVar.f2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, am.M(f) + i, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (ye9Var.getVisibility() != 8) {
-                    canvas.restore();
-                    return;
-                }
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 1:
+                float textSize = textPaint.getTextSize() * 0.89f;
+                int i = (int) (0.02f * textSize);
+                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+                super.updateDrawState(textPaint);
                 return;
             default:
-                ye9 ye9Var2 = gmaVar.v1;
-                if (ye9Var2.getVisibility() != 8) {
-                    canvas.save();
-                    int i2 = gmaVar.g2;
-                    if (gmaVar.Y1 && gmaVar.f2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, am.M(f) + i2, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (ye9Var2.getVisibility() != 8) {
-                    canvas.restore();
-                    return;
-                }
+                super.updateDrawState(textPaint);
                 return;
         }
+    }
+
+    public gla(Drawable drawable) {
+        super(drawable);
     }
 }

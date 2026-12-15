@@ -1,16 +1,39 @@
 package defpackage;
-public interface dac {
-    void a(long j, int i, int i2, int i3, cac cacVar);
 
-    void b(o58 o58Var, int i, int i2);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dac extends AnimatorListenerAdapter {
+    public final byte a;
+    public final lac b;
 
-    int c(g93 g93Var, int i, boolean z);
+    public dac(lac lacVar, byte b) {
+        this.a = b;
+        this.b = lacVar;
+    }
 
-    void d(long j);
-
-    void e(int i, o58 o58Var);
-
-    int f(g93 g93Var, int i, boolean z);
-
-    void g(sr4 sr4Var);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lac lacVar = this.b;
+        switch (b) {
+            case 0:
+                if (lacVar.b0 == animator) {
+                    lacVar.b0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (lacVar.k0 == animator) {
+                    lacVar.k0 = null;
+                }
+                lacVar.b(1.0f);
+                return;
+            default:
+                if (lacVar.K == animator) {
+                    lacVar.K = null;
+                    return;
+                }
+                return;
+        }
+    }
 }

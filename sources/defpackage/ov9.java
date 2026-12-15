@@ -1,19 +1,24 @@
 package defpackage;
-public final class ov9 {
-    public long a = Long.MIN_VALUE;
-    public long b = Long.MIN_VALUE;
-    public long c = Long.MIN_VALUE;
-    public long d;
+public final class ov9 implements Runnable {
+    public final byte a;
+    public final qv9 b;
 
-    public ov9(long j) {
-        this.d = j;
+    public ov9(qv9 qv9Var, byte b) {
+        this.a = b;
+        this.b = qv9Var;
     }
 
-    public final long a() {
-        long j = this.c;
-        if (j == Long.MIN_VALUE) {
-            return 0L;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qv9 qv9Var = this.b;
+        switch (b) {
+            case 0:
+                qv9Var.g(false);
+                return;
+            default:
+                ov7.f(qv9Var.c).k(313, new Object[0]);
+                return;
         }
-        return Math.max(1L, this.d) + j;
     }
 }

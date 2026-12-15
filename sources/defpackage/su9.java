@@ -1,115 +1,102 @@
 package defpackage;
 
-import android.os.Handler;
-public final class su9 implements Runnable {
-    public final byte a;
-    public final cv9 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class su9 extends FrameLayout {
+    public final vo9 a;
+    public TL_iv.pageTableCell b;
 
-    public su9(cv9 cv9Var, byte b) {
-        this.a = b;
-        this.b = cv9Var;
+    public su9(Context context, rxb rxbVar) {
+        super(context);
+        vo9 vo9Var = new vo9(context, rxbVar);
+        this.a = vo9Var;
+        vo9Var.setTextSize(1, Math.max(8, doa.S0 - 2));
+        vo9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(vo9Var, x2f.e(-1, -2, 51));
+    }
+
+    public final void a() {
+        int i;
+        int i2;
+        int i3;
+        vo9 vo9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) vo9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        if (pagetablecell.align_right) {
+            i = 5;
+        } else if (pagetablecell.align_center) {
+            i = 1;
+        } else {
+            i = 3;
+        }
+        if (pagetablecell.valign_middle) {
+            i2 = i | 16;
+        } else if (pagetablecell.valign_bottom) {
+            i2 = i | 80;
+        } else {
+            i2 = i | 48;
+        }
+        layoutParams.gravity = i2;
+        vo9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        if (pagetablecell2.align_right) {
+            i3 = 53;
+        } else if (pagetablecell2.align_center) {
+            i3 = 49;
+        } else {
+            i3 = 51;
+        }
+        vo9Var.setGravity(i3);
+        vo9Var.setTypeface(null);
+    }
+
+    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.su9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
     }
 
     @Override
-    public final void run() {
-        lv9 lv9Var;
-        byte b = this.a;
-        cv9 cv9Var = this.b;
-        switch (b) {
-            case 0:
-                cv9Var.U = false;
-                cv9Var.f();
-                fv9 fv9Var = cv9Var.w;
-                if (fv9Var != null) {
-                    long p = fv9Var.p();
-                    lv9 lv9Var2 = cv9Var.v;
-                    if (lv9Var2 != null && p != Long.MAX_VALUE) {
-                        lv9Var2.q = Math.max(0L, p) * 1000;
-                        Handler handler = lv9Var2.u;
-                        if (handler != null) {
-                            handler.removeCallbacks(lv9Var2.y0);
-                        }
-                    }
-                }
-                cv9Var.k();
-                fv9 fv9Var2 = cv9Var.w;
-                if (fv9Var2 != null) {
-                    fv9Var2.u();
-                    cv9Var.w = null;
-                }
-                cv9Var.Y = false;
-                ww9 ww9Var = (ww9) cv9Var.k.b;
-                ww9Var.i.post(new gw9(ww9Var, (byte) 3));
-                return;
-            case 1:
-                cv9Var.H();
-                return;
-            case 2:
-                cv9Var.r();
-                return;
-            case 3:
-                int x = cv9Var.x();
-                if (x != cv9Var.D0 && (lv9Var = cv9Var.v) != null) {
-                    cv9Var.D0 = x;
-                    lv9Var.s0 = x;
-                    Handler handler2 = lv9Var.u;
-                    if (lv9Var.r0 && handler2 != null) {
-                        handler2.post(new jh7(lv9Var, x, (byte) 19));
-                    }
-                    gv9 gv9Var = cv9Var.j;
-                    gv9Var.b("display rotation applied: degrees=" + x);
-                    return;
-                }
-                return;
-            case 4:
-                cv9Var.c0();
-                return;
-            case 5:
-                cv9Var.d0 = true;
-                Handler handler3 = cv9Var.n;
-                if (handler3 != null) {
-                    handler3.post(new su9(cv9Var, (byte) 6));
-                    return;
-                }
-                return;
-            case 6:
-                cv9Var.W();
-                return;
-            case 7:
-                fv9 fv9Var3 = cv9Var.x;
-                if (cv9Var.U && !cv9Var.Y && fv9Var3 != null && cv9Var.w == fv9Var3) {
-                    cv9Var.x = null;
-                    cv9Var.N(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
-                    return;
-                }
-                return;
-            case 8:
-                if (cv9Var.U && !cv9Var.Y && !cv9Var.d0 && cv9Var.z != null) {
-                    gv9 gv9Var2 = cv9Var.j;
-                    gv9Var2.b("active camera first frame timeout: dualActive=" + cv9Var.m0 + ", captureFrames=" + cv9Var.Z0 + ", retried=" + cv9Var.e0 + ", segmentElapsedMs=" + cv9.y(cv9Var.E0));
-                    if (!cv9Var.e0) {
-                        cv9Var.e0 = true;
-                        if (cv9Var.m0) {
-                            cv9Var.z("active camera delivered no frames", null, false);
-                            return;
-                        } else {
-                            cv9Var.j("active camera delivered no frames", null);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (cv9Var.m0 && cv9Var.M > 0.0f) {
-                    if (cv9Var.U && !cv9Var.V && cv9Var.z != null && cv9Var.n0) {
-                        cv9Var.w("zoom requested", null, 5);
-                        return;
-                    }
-                    return;
-                }
-                cv9Var.a();
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        vo9 vo9Var = this.a;
+        if (vo9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z2 = false;
+            if (x >= vo9Var.getLeft() && x < vo9Var.getRight()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (y < vo9Var.getTop() || y >= vo9Var.getBottom()) {
+                z2 = true;
+            }
+            if (z && z2 && vo9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - vo9Var.getTop(), vo9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - vo9Var.getLeft(), max);
+                boolean onTouchEvent = vo9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public void setCompact(boolean z) {
+        vo9 vo9Var = this.a;
+        if (z) {
+            vo9Var.setPadding(bm.M(5.0f), bm.M(5.0f), bm.M(5.0f), bm.M(5.0f));
+            vo9Var.setMinHeight(bm.M(18.0f));
+            return;
+        }
+        vo9Var.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(9.0f));
+        vo9Var.setMinHeight(bm.M(36.0f));
+    }
+
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

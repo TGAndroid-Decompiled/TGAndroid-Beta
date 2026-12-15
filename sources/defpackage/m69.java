@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.graphics.PointF;
-public final class m69 {
-    public final String a;
-    public final PointF[] b;
-    public final float c;
-    public final float d;
+import android.content.ClipboardManager;
+import org.telegram.ui.ActionBar.e;
+public final class m69 implements ClipboardManager.OnPrimaryClipChangedListener {
+    public final byte a;
+    public final e b;
 
-    public m69(String str, PointF[] pointFArr) {
-        this.a = str;
-        this.b = pointFArr;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        for (PointF pointF : pointFArr) {
-            f += pointF.x;
-            f2 += pointF.y;
+    public m69(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
+
+    @Override
+    public final void onPrimaryClipChanged() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ((q69) eVar).d0();
+                return;
+            default:
+                ((r4d) eVar).l0(true);
+                return;
         }
-        this.c = f / pointFArr.length;
-        this.d = f2 / pointFArr.length;
     }
 }

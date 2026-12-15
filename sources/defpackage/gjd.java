@@ -1,37 +1,37 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class gjd extends xuf {
-    public final transient sjd h;
-    public final transient ijd n;
+import java.util.Arrays;
+public final class gjd implements xo {
+    public static final gjd c;
+    public final boolean a;
+    public final String b;
 
-    public gjd(sjd sjdVar, ijd ijdVar) {
-        super((byte) 3);
-        this.h = sjdVar;
-        this.n = ijdVar;
+    static {
+        bza bzaVar = new bza((byte) 13, false);
+        bzaVar.b = Boolean.FALSE;
+        c = new gjd(bzaVar);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
+    public gjd(bza bzaVar) {
+        this.a = ((Boolean) bzaVar.b).booleanValue();
+        this.b = (String) bzaVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof gjd)) {
+            return false;
+        }
+        gjd gjdVar = (gjd) obj;
+        if (x5f.a(null, null) && this.a == gjdVar.a && x5f.a(this.b, gjdVar.b)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

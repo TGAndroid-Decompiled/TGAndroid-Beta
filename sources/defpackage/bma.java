@@ -1,13 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bma extends g3a {
-    @Override
-    public final boolean d(TLObject tLObject) {
-        if ((tLObject instanceof TLRPC.Chat) && !ve2.B((TLRPC.Chat) tLObject)) {
-            return false;
-        }
-        return true;
-    }
+import java.util.ArrayList;
+public final class bma {
+    public int a;
+    public ArrayList b = new ArrayList();
+    public int c;
 }

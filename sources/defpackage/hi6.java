@@ -1,65 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class hi6 implements spa {
-    public final pi6 a;
+import android.os.Build;
+import java.util.Locale;
+public final class hi6 {
+    public static final hi6 b = a(new Locale[0]);
+    public final ji6 a;
 
-    public hi6(pi6 pi6Var) {
-        this.a = pi6Var;
+    public hi6(ji6 ji6Var) {
+        this.a = ji6Var;
     }
 
-    @Override
-    public final void W() {
-        int Y;
-        boolean z;
-        pi6 pi6Var = this.a;
-        ii6 ii6Var = pi6Var.R0;
-        if (ii6Var == null) {
-            Y = 0;
-        } else {
-            Y = ii6Var.Y(8);
+    public static hi6 a(Locale... localeArr) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new hi6(new ki6(ui0.e(localeArr)));
         }
-        pi6Var.S0.setText(jh6.G(Y, "LocationStories", new Object[0]));
-        fi6 fi6Var = pi6Var.Q;
-        if (Y > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (fi6Var.a0 != z) {
-            fi6Var.a0 = z;
-            fi6Var.f();
-            pi6Var.R.A0(0, am.M(200.0f), null);
-        }
+        return new hi6(new ii6(localeArr));
     }
 
-    @Override
-    public final boolean Y() {
+    public static hi6 b(String str) {
+        if (str != null && !str.isEmpty()) {
+            String[] split = str.split(",", -1);
+            int length = split.length;
+            Locale[] localeArr = new Locale[length];
+            for (int i = 0; i < length; i++) {
+                String str2 = split[i];
+                int i2 = gi6.a;
+                localeArr[i] = Locale.forLanguageTag(str2);
+            }
+            return a(localeArr);
+        }
+        return b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hi6) {
+            if (this.a.equals(((hi6) obj).a)) {
+                return true;
+            }
+            return false;
+        }
         return false;
     }
 
-    @Override
-    public final ye9 d() {
-        return this.a.R;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean v() {
-        return true;
-    }
-
-    @Override
-    public final void K() {
+    public final String toString() {
+        return this.a.toString();
     }
 }

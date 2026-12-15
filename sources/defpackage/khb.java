@@ -1,59 +1,71 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class khb extends xe9 {
-    public final lhb c;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
+public final class khb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile fh4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public khb(lhb lhbVar) {
-        this.c = lhbVar;
+    public khb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        if (zf9Var.f == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.i1.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(defpackage.zf9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.khb.t(zf9, int):void");
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int M;
-        lhb lhbVar = this.c;
-        if (i != 0 && i != 1) {
-            view = new dib(lhbVar.getContext(), lhbVar.H0);
-        } else {
-            view = new View(lhbVar.getContext());
-            if (i == 0) {
-                M = (am.q.y + am.m) - am.M(306.0f);
-            } else {
-                M = am.M(54.0f);
+    public final void close() {
+        this.e = true;
+        fh4 fh4Var = this.c;
+        if (fh4Var != null) {
+            try {
+                fh4Var.close();
+            } catch (Throwable unused) {
             }
-            view.setLayoutParams(new lf9(-1, M));
         }
-        return new zf9(view);
+    }
+
+    @Override
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (!this.e) {
+            int i3 = -1;
+            if (j >= this.b) {
+                return -1;
+            }
+            if (i2 == 0) {
+                return 0;
+            }
+            if (this.c == null || j != this.d) {
+                fh4 fh4Var = this.c;
+                this.c = null;
+                if (fh4Var != null) {
+                    fh4Var.close();
+                }
+                fh4 fh4Var2 = new fh4();
+                fh4Var2.open(new ia3(j, this.a));
+                this.c = fh4Var2;
+                this.d = j;
+            }
+            int read = this.c.read(bArr, i, i2);
+            if (!this.e) {
+                if (read <= 0) {
+                    if (read == 0) {
+                        i3 = 0;
+                    }
+                    return i3;
+                }
+                this.d += read;
+                return read;
+            }
+            throw new IOException("closed");
+        }
+        throw new IOException("closed");
     }
 }

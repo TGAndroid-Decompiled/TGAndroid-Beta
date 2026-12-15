@@ -1,93 +1,48 @@
 package defpackage;
+public final class f5f extends jhe {
+    private static final f5f zzb;
+    private int zzd;
+    private lye zze;
+    private long zzf;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-public abstract class f5f {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ih6.i(str);
+    static {
+        ?? jheVar = new jhe();
+        zzb = jheVar;
+        jhe.k(f5f.class, jheVar);
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        dc8.i();
+    public static void n(f5f f5fVar, lye lyeVar) {
+        f5fVar.zze = lyeVar;
+        f5fVar.zzd |= 1;
     }
 
-    public static void c(boolean z, String str, Object... objArr) {
-        if (z) {
-            return;
-        }
-        throw new IllegalArgumentException(String.format(str, objArr));
+    public static void o(f5f f5fVar, long j) {
+        f5fVar.zzd |= 2;
+        f5fVar.zzf = j;
     }
 
-    public static void d(Handler handler) {
-        String str;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            if (myLooper != null) {
-                str = myLooper.getThread().getName();
-            } else {
-                str = "null current looper";
+    public static u4f p() {
+        return (u4f) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new lfe(zzb);
+                }
+                return new jhe();
             }
-            String name = handler.getLooper().getThread().getName();
-            int length = String.valueOf(name).length();
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
-            xz6.u(sb, "Must be called on ", name, " thread, but got ", str);
-            odc.h(sb, ".");
+            return new bqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-    }
-
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
-        }
-        xpb.d(str);
-    }
-
-    public static void f(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
-        }
-        ih6.i("Given String is empty or null");
-    }
-
-    public static void g(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
-        }
-        ih6.i(str2);
-    }
-
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
-        }
-        t8d.i("null reference");
-    }
-
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        t8d.i(str);
-    }
-
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        xpb.d(str);
-    }
-
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        xpb.b();
+        return (byte) 1;
     }
 }

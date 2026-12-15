@@ -1,393 +1,54 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Stack;
-public final class vc4 extends hc6 {
-    public final ewb M;
-    public tc4 N;
-    public int O;
-    public ArrayList P;
-    public final ArrayList Q;
-    public final ArrayList R;
-    public final Stack S;
-    public boolean T;
-    public boolean U;
-    private final Path V;
-    public Layout W;
-    public SpannableStringBuilder a0;
-    public int b0;
-    public final Paint c0;
-    private final Path d0;
-    public final float[] e0;
-    public Drawable f0;
-    public int g0;
-    public byte h0;
-    public sc4 i0;
-    public jgc j0;
-    public float k0;
-    public float l0;
-    public boolean m0;
+public final class vc4 extends yhc {
+    public static final int b = 0;
 
-    public vc4(Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.Q = new ArrayList();
-        this.R = new ArrayList();
-        this.S = new Stack();
-        this.V = new Path();
-        this.c0 = new Paint(1);
-        this.d0 = new Path();
-        this.e0 = new float[8];
-        this.h0 = (byte) 0;
-        this.M = ewbVar;
+    static {
+        yhc.h(new yhc());
     }
 
-    public final void e(SpannableStringBuilder spannableStringBuilder) {
-        rc4[] rc4VarArr;
-        setText(spannableStringBuilder, TextView.BufferType.SPANNABLE);
-        if (getText() instanceof Spannable) {
-            Spannable spannable = (Spannable) getText();
-            for (rc4 rc4Var : (rc4[]) spannable.getSpans(0, spannable.length(), rc4.class)) {
-                if (!TextUtils.isEmpty(rc4Var.a.a)) {
-                    try {
-                        lm2.c(spannable, spannable.getSpanStart(rc4Var), spannable.getSpanEnd(rc4Var), rc4Var.a.a);
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-        }
-    }
-
-    public final void f() {
-        this.m0 = false;
-        this.h0 = (byte) 0;
-        this.j0 = null;
-        if (this.i0 != null) {
-            this.i0 = null;
-            invalidate();
-        }
-    }
-
-    public final void g() {
-        vc4 vc4Var;
-        ArrayList arrayList = this.R;
-        if (arrayList == null) {
-            return;
-        }
-        Stack stack = this.S;
-        stack.addAll(arrayList);
-        arrayList.clear();
-        if (!this.T && getLayout() != null && (getText() instanceof Spanned)) {
-            ArrayList arrayList2 = this.P;
-            short s = qxa.A;
-            int measuredWidth = getMeasuredWidth();
-            Layout layout = getLayout();
-            if (measuredWidth <= 0) {
-                measuredWidth = -2;
-            }
-            int i = measuredWidth;
-            vc4Var = this;
-            qxa.a(vc4Var, layout, 0, i, (Spanned) getText(), stack, arrayList, arrayList2);
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        yc4 yc4Var;
+        cd4 cd4Var = (cd4) view;
+        cd4Var.b0 = z;
+        if (pjcVar instanceof yc4) {
+            yc4Var = (yc4) pjcVar;
         } else {
-            vc4Var = this;
+            yc4Var = null;
         }
-        vc4Var.invalidate();
+        cd4Var.setHost(yc4Var);
+        if (cd4Var.J0 != 0.0f) {
+            cd4Var.J0 = 0.0f;
+            cd4Var.invalidate();
+        }
+        cd4Var.setScrimHidden(false);
+        cd4Var.x((xa7) zhcVar.H, (ArrayList) zhcVar.I);
+        cd4Var.invalidate();
     }
 
-    public final boolean h(SpannableStringBuilder spannableStringBuilder, Class cls, int i) {
-        Object[] spans = spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), cls);
-        if (spans.length != 0 && i > 0) {
-            StaticLayout build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), getPaint(), i).setAlignment(Layout.Alignment.ALIGN_NORMAL).setLineSpacing(getLineSpacingExtra(), getLineSpacingMultiplier()).setIncludePad(getIncludeFontPadding()).setBreakStrategy(getBreakStrategy()).setHyphenationFrequency(getHyphenationFrequency()).build();
-            ArrayList arrayList = new ArrayList();
-            for (Object obj : spans) {
-                int spanStart = spannableStringBuilder.getSpanStart(obj);
-                int spanEnd = spannableStringBuilder.getSpanEnd(obj);
-                if (spanStart >= 0 && spanEnd > spanStart) {
-                    int lineForOffset = build.getLineForOffset(spanEnd - 1);
-                    for (int lineForOffset2 = build.getLineForOffset(spanStart); lineForOffset2 < lineForOffset; lineForOffset2++) {
-                        int lineEnd = build.getLineEnd(lineForOffset2);
-                        if (lineEnd > spanStart && lineEnd < spanEnd && spannableStringBuilder.charAt(lineEnd - 1) != '\n') {
-                            arrayList.add(Integer.valueOf(lineEnd));
-                        }
-                    }
-                }
-            }
-            if (!arrayList.isEmpty()) {
-                Collections.sort(arrayList);
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    spannableStringBuilder.insert(((Integer) arrayList.get(size)).intValue(), "\n");
-                }
-                return true;
-            }
+    @Override
+    public final boolean c(zhc zhcVar, zhc zhcVar2) {
+        if (zhcVar.H == zhcVar2.H && Objects.equals(zhcVar.I, zhcVar2.I) && zhcVar.j == zhcVar2.j) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        float f;
-        boolean z2;
-        p99[] p99VarArr;
-        int i;
-        float f2;
-        float f3;
-        int i2;
-        float f4;
-        float[] fArr;
-        rc4[] rc4VarArr;
-        Canvas canvas2 = canvas;
-        Layout layout = getLayout();
-        Layout layout2 = this.W;
-        ArrayList arrayList2 = this.Q;
-        if (layout != layout2) {
-            this.W = layout;
-            this.P = p99.g(layout, this.P);
-            arrayList2.clear();
-            if (layout != null && (layout.getText() instanceof Spanned)) {
-                Spanned spanned = (Spanned) layout.getText();
-                for (rc4 rc4Var : (rc4[]) spanned.getSpans(0, spanned.length(), rc4.class)) {
-                    int spanStart = spanned.getSpanStart(rc4Var);
-                    int spanEnd = spanned.getSpanEnd(rc4Var);
-                    if (spanStart >= 0 && spanEnd > spanStart) {
-                        ?? obj = new Object();
-                        obj.a = rc4Var;
-                        int lineForOffset = layout.getLineForOffset(spanStart);
-                        int lineForOffset2 = layout.getLineForOffset(Math.max(spanStart, spanEnd - 1));
-                        obj.b = rc4Var.c() + layout.getLineTop(lineForOffset);
-                        rc4Var.d.w = Math.max(0, (layout.getLineBottom(lineForOffset2) - rc4Var.b()) - obj.b);
-                        arrayList2.add(obj);
-                    }
-                }
-            }
-            g();
-        }
-        float totalPaddingLeft = getTotalPaddingLeft() - getScrollX();
-        float totalPaddingTop = getTotalPaddingTop() - getScrollY();
-        Layout layout3 = getLayout();
-        if (layout3 != null && (((arrayList = this.P) != null && !arrayList.isEmpty()) || !arrayList2.isEmpty())) {
-            canvas2.save();
-            canvas2.translate(totalPaddingLeft, totalPaddingTop);
-            boolean z3 = layout3.getText() instanceof Spanned;
-            ewb ewbVar = this.M;
-            if (z3) {
-                Spanned spanned2 = (Spanned) layout3.getText();
-                p99[] p99VarArr2 = (p99[]) spanned2.getSpans(0, spanned2.length(), p99.class);
-                if (p99VarArr2.length != 0) {
-                    int i3 = this.O;
-                    if (i3 == 0) {
-                        i3 = jwb.w0(jwb.Ld, ewbVar);
-                    }
-                    Drawable drawable = this.f0;
-                    if (drawable == null) {
-                        drawable = getContext().getResources().getDrawable(2131231975).mutate();
-                        this.f0 = drawable;
-                    }
-                    if (this.g0 != i3) {
-                        this.g0 = i3;
-                        drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-                    }
-                    float width = layout3.getWidth();
-                    float M = am.M(5.0f);
-                    int length = p99VarArr2.length;
-                    int i4 = 0;
-                    while (i4 < length) {
-                        p99 p99Var = p99VarArr2[i4];
-                        int spanStart2 = spanned2.getSpanStart(p99Var);
-                        int spanEnd2 = spanned2.getSpanEnd(p99Var);
-                        if (spanStart2 >= 0 && spanEnd2 > spanStart2) {
-                            p99VarArr = p99VarArr2;
-                            int lineForOffset3 = layout3.getLineForOffset(spanStart2);
-                            int lineForOffset4 = layout3.getLineForOffset(Math.max(spanStart2, spanEnd2 - 1));
-                            float M2 = am.M(4.0f) + layout3.getLineTop(lineForOffset3);
-                            float lineBottom = layout3.getLineBottom(lineForOffset4) - am.M(4.0f);
-                            f3 = M;
-                            am.P.set(0.0f, M2, width, lineBottom);
-                            int i5 = 0;
-                            while (true) {
-                                f4 = M2;
-                                fArr = this.e0;
-                                if (i5 >= 8) {
-                                    break;
-                                }
-                                fArr[i5] = f3;
-                                i5++;
-                                M2 = f4;
-                            }
-                            this.d0.rewind();
-                            Path path = this.d0;
-                            RectF rectF = am.P;
-                            f2 = width;
-                            path.addRoundRect(rectF, fArr, Path.Direction.CW);
-                            canvas2.save();
-                            canvas2.clipPath(this.d0);
-                            int r1 = jwb.r1(0.1f, i3);
-                            int i6 = length;
-                            Paint paint = this.c0;
-                            paint.setColor(r1);
-                            canvas2.drawRect(rectF, paint);
-                            paint.setColor(i3);
-                            i2 = i6;
-                            canvas2.drawRect(0.0f, f4, am.M(3.0f), lineBottom, paint);
-                            canvas2.restore();
-                            i = i3;
-                            this.f0.setBounds((int) ((f2 - am.M(4.0f)) - this.f0.getIntrinsicWidth()), (int) (am.M(4.0f) + f4), (int) (f2 - am.M(4.0f)), (int) (f4 + am.M(4.0f) + this.f0.getIntrinsicHeight()));
-                            this.f0.draw(canvas2);
-                        } else {
-                            p99VarArr = p99VarArr2;
-                            i = i3;
-                            f2 = width;
-                            f3 = M;
-                            i2 = length;
-                        }
-                        i4++;
-                        length = i2;
-                        p99VarArr2 = p99VarArr;
-                        M = f3;
-                        width = f2;
-                        i3 = i;
-                    }
-                }
-            }
-            int w0 = jwb.w0(jwb.ml, ewbVar);
-            int r12 = jwb.r1(0.5f, jwb.w0(jwb.Vc, ewbVar));
-            int size = arrayList2.size();
-            int i7 = 0;
-            while (i7 < size) {
-                int i8 = i7 + 1;
-                sc4 sc4Var = (sc4) arrayList2.get(i7);
-                canvas2.save();
-                canvas2.translate(0.0f, sc4Var.b);
-                z97 z97Var = sc4Var.a.d;
-                float width2 = layout3.getWidth();
-                if (this.i0 == sc4Var) {
-                    f = width2;
-                    z2 = true;
-                } else {
-                    f = width2;
-                    z2 = false;
-                }
-                Canvas canvas3 = canvas2;
-                z97Var.k(canvas3, f, w0, r12, z2, 1.0f);
-                canvas2 = canvas3;
-                canvas2.restore();
-                i7 = i8;
-            }
-            canvas2.restore();
-        }
-        ArrayList arrayList3 = this.R;
-        if (arrayList3.isEmpty()) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas2.save();
-        this.V.rewind();
-        int size2 = arrayList3.size();
-        int i9 = 0;
-        while (i9 < size2) {
-            Object obj2 = arrayList3.get(i9);
-            i9++;
-            Rect bounds = ((qxa) obj2).getBounds();
-            this.V.addRect(bounds.left + totalPaddingLeft, bounds.top + totalPaddingTop, bounds.right + totalPaddingLeft, bounds.bottom + totalPaddingTop, Path.Direction.CW);
-        }
-        canvas2.clipPath(this.V, Region.Op.DIFFERENCE);
-        super.onDraw(canvas);
-        canvas2.restore();
-        if (((qxa) arrayList3.get(0)).f()) {
-            canvas2.save();
-            canvas2.clipPath(this.V);
-            this.V.rewind();
-            ((qxa) arrayList3.get(0)).e(this.V);
-            canvas2.clipPath(this.V);
-            super.onDraw(canvas);
-            canvas2.restore();
-        }
-        if (((qxa) arrayList3.get(0)).n != -1.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            canvas2.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), null, 31);
-        } else {
-            canvas2.save();
-        }
-        canvas2.translate(totalPaddingLeft, totalPaddingTop + am.M(2.0f));
-        int size3 = arrayList3.size();
-        int i10 = 0;
-        while (i10 < size3) {
-            Object obj3 = arrayList3.get(i10);
-            i10++;
-            qxa qxaVar = (qxa) obj3;
-            qxaVar.h(getPaint().getColor());
-            qxaVar.draw(canvas2);
-        }
-        if (z) {
-            this.V.rewind();
-            ((qxa) arrayList3.get(0)).e(this.V);
-            canvas2.drawPath(this.V, jwb.Em);
-        }
-        canvas2.restore();
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new cd4(i, rxbVar, context);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - getCompoundPaddingLeft()) - getCompoundPaddingRight();
-        if (this.a0 != null && size > 0 && size != this.b0) {
-            this.b0 = size;
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.a0);
-            if ((h(spannableStringBuilder, p99.class, size - am.M(26.0f)) | h(spannableStringBuilder, rc4.class, size - am.M(14.0f))) || getText() == null || getText().length() != this.a0.length()) {
-                e(spannableStringBuilder);
-            }
+    public final boolean e(zhc zhcVar, zhc zhcVar2) {
+        if (zhcVar.d == zhcVar2.d && zhcVar.C == zhcVar2.C) {
+            return true;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.W = null;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.W = null;
-        invalidate();
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc4.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setAccentColor(int i) {
-        if (this.O != i) {
-            this.O = i;
-            invalidate();
-        }
-    }
-
-    public void setMonoCopier(tc4 tc4Var) {
-        this.N = tc4Var;
+        return false;
     }
 }

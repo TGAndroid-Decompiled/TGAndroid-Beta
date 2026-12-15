@@ -1,39 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class hrc extends krc {
-    public boolean a = false;
-    public int b = 0;
-    public final irc c;
-
-    public hrc(irc ircVar) {
-        this.c = ircVar;
+import android.view.ContentInfo;
+import android.view.View;
+import j$.util.Objects;
+public abstract class hrc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
     }
 
-    @Override
-    public final void b() {
-        if (!this.a) {
-            this.a = true;
-            krc krcVar = (krc) this.c.e;
-            if (krcVar != null) {
-                krcVar.b();
-            }
+    public static ry2 b(View view, ry2 ry2Var) {
+        ContentInfo e = ry2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
-    }
-
-    @Override
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        irc ircVar = this.c;
-        if (i == ((ArrayList) ircVar.c).size()) {
-            krc krcVar = (krc) ircVar.e;
-            if (krcVar != null) {
-                krcVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            ircVar.b = false;
+        if (performReceiveContent == e) {
+            return ry2Var;
         }
+        return new ry2(new py2(performReceiveContent));
     }
 }

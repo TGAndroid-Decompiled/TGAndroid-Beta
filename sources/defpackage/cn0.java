@@ -19,7 +19,7 @@ public final class cn0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public ojb j;
+    public alb j;
     public Object k;
     public Object l;
     public hn0 m;
@@ -34,7 +34,7 @@ public final class cn0 {
         this.e = new ArrayList();
         this.f = new Object();
         this.h = new Object();
-        this.n = new pj0(0, new tz(this, (byte) 15));
+        this.n = new pj0(0, new uz(this, (byte) 15));
         this.p = 0;
         this.b = view;
         if (view.isAttachedToWindow()) {
@@ -46,7 +46,7 @@ public final class cn0 {
                 }
             }
         }
-        view.addOnAttachStateChangeListener(new hd(this, (byte) 3));
+        view.addOnAttachStateChangeListener(new id(this, (byte) 3));
     }
 
     public final void a(EGLContext eGLContext) {
@@ -117,14 +117,14 @@ public final class cn0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(ojb ojbVar, Object obj) {
-        this.j = ojbVar;
+    public final void g(alb albVar, Object obj) {
+        this.j = albVar;
         this.k = obj;
         this.i = -14737633;
         if (obj != null && Build.VERSION.SDK_INT >= 31) {
             RenderNode renderNode = (RenderNode) obj;
             RenderNode renderNode2 = new RenderNode("blurRenderNode");
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(am.M(35.0f), am.M(35.0f), Shader.TileMode.CLAMP));
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(bm.M(35.0f), bm.M(35.0f), Shader.TileMode.CLAMP));
             renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
             RecordingCanvas beginRecording = renderNode2.beginRecording();
             beginRecording.drawColor(-14737633);

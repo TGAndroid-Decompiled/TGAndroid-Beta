@@ -1,25 +1,36 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class cxc implements wo {
+import android.animation.ValueAnimator;
+public final class cxc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final fxc b;
 
-    public cxc(l10 l10Var) {
-        this.a = l10Var.a;
+    public cxc(fxc fxcVar, byte b) {
+        this.a = b;
+        this.b = fxcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof cxc) && d4f.a(Integer.valueOf(this.a), Integer.valueOf(((cxc) obj).a)) && d4f.a(1, 1) && d4f.a(null, null)) {
-            Boolean bool = Boolean.TRUE;
-            if (d4f.a(bool, bool)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fxc fxcVar = this.b;
+        switch (b) {
+            case 0:
+                fxcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fxcVar.invalidate();
+                return;
+            case 1:
+                fxcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fxcVar.invalidate();
+                return;
+            case 2:
+                fxcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fxcVar.invalidate();
+                return;
+            default:
+                fxcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fxcVar.invalidate();
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

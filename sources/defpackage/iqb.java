@@ -1,22 +1,9 @@
 package defpackage;
+public final class iqb extends tub {
+    public static final int M = 0;
+    public byte L;
 
-import java.nio.ByteBuffer;
-public abstract class iqb {
-    public int a;
-    public ByteBuffer b;
-    public int c;
-    public int d;
-
-    public iqb() {
-        if (cjf.F == null) {
-            cjf.F = new cjf((byte) 28);
-        }
-    }
-
-    public final int a(int i) {
-        if (i < this.d) {
-            return this.b.getShort(this.c + i);
-        }
-        return 0;
+    public int getType() {
+        return this.L;
     }
 }

@@ -1,9 +1,13 @@
 package defpackage;
 
-import android.view.View;
-public final class ti3 extends he3 {
+import android.view.animation.Interpolator;
+public final class ti3 implements Interpolator {
+    public final byte a;
+
     @Override
-    public final float A(View view) {
-        return 0.6f;
+    public final float getInterpolation(float f) {
+        byte b = this.a;
+        float f2 = f - 1.0f;
+        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
     }
 }

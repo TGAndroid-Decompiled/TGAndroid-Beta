@@ -17,17 +17,17 @@ public final class vx0 extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        int f = vo2.f(1.0f, this.a, this.b);
+        int f = hp2.f(1.0f, this.a, this.b);
         fy0 fy0Var = this.d;
         fy0Var.S = f;
-        fy0Var.i();
+        fy0Var.h();
         ey0 ey0Var = fy0Var.f;
         ey0Var.invalidate();
         cy0 cy0Var = fy0Var.Y;
         cy0Var.setBackgroundColor(fy0Var.S);
         ax0 ax0Var = this.c;
         ax0Var.b(cy0Var, 1.0f);
-        fy0Var.a = ax0Var.a(jwb.xj);
+        fy0Var.a = ax0Var.a(vxb.rj);
         ey0Var.invalidate();
     }
 }

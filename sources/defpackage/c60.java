@@ -1,6 +1,8 @@
 package defpackage;
-public abstract class c60 {
-    public abstract void a(int i, CharSequence charSequence);
 
-    public abstract void b(qk0 qk0Var);
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class c60 {
+    public static int a(BiometricPrompt.AuthenticationResult authenticationResult) {
+        return authenticationResult.getAuthenticationType();
+    }
 }

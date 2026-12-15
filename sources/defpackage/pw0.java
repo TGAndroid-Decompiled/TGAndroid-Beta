@@ -6,14 +6,14 @@ import android.widget.TextView;
 public final class pw0 implements TextView.OnEditorActionListener {
     public final boolean[] a;
     public final JsPromptResult b;
-    public final hw3 c;
-    public final ce d;
+    public final vw3 c;
+    public final de d;
 
-    public pw0(boolean[] zArr, JsPromptResult jsPromptResult, hw3 hw3Var, ce ceVar) {
+    public pw0(boolean[] zArr, JsPromptResult jsPromptResult, vw3 vw3Var, de deVar) {
         this.a = zArr;
         this.b = jsPromptResult;
-        this.c = hw3Var;
-        this.d = ceVar;
+        this.c = vw3Var;
+        this.d = deVar;
     }
 
     @Override

@@ -1,17 +1,10 @@
 package defpackage;
-public final class g04 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public g04(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
+import androidx.emoji2.text.EmojiCompatInitializer;
+public final class g04 implements u96 {
+    public final n96 a;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g04.run():void");
+    public g04(EmojiCompatInitializer emojiCompatInitializer, n96 n96Var) {
+        this.a = n96Var;
     }
 }

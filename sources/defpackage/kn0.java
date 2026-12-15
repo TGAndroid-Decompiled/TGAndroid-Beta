@@ -25,16 +25,16 @@ public final class kn0 implements Runnable {
             case 0:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(hw1.ga(i, j));
+                    S.presentFragment(gw1.ca(i, j));
                     return;
                 }
                 return;
             case 1:
-                ifa.B(i).q0(gfa.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                nga.B(i).q0(lga.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
             case 2:
                 try {
-                    SQLitePreparedStatement executeFast = zk7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = wl7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
                     executeFast.requery();
                     executeFast.bindLong(1, j);
                     executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
@@ -42,7 +42,7 @@ public final class kn0 implements Runnable {
                     executeFast.dispose();
                     return;
                 } catch (Exception e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                     return;
                 }
             default:
@@ -53,16 +53,16 @@ public final class kn0 implements Runnable {
                         return;
                     }
                     long j2 = -j;
-                    if (ve2.V(li7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new zq8(j2));
+                    if (bf2.V(ij7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new zr8(j2));
                         return;
                     }
                     Bundle bundle = new Bundle();
                     bundle.putLong("chat_id", j2);
                     bundle.putInt("type", 3);
-                    zh2 zh2Var = new zh2(bundle);
-                    zh2Var.C0(li7.s1(i).N0(j2));
-                    S2.presentFragment(zh2Var);
+                    ji2 ji2Var = new ji2(bundle);
+                    ji2Var.C0(ij7.s1(i).N0(j2));
+                    S2.presentFragment(ji2Var);
                     return;
                 }
                 return;

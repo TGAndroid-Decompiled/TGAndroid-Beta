@@ -1,41 +1,43 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class wfc {
-    public static final bbf a;
-    public static final fo6 b;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class wfc extends rg9 {
+    public final dgc a;
 
-    static {
-        qaf.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new bbf();
-        } else if (i >= 28) {
-            a = new zfc();
-        } else if (i >= 26) {
-            a = new zfc();
-        } else {
-            if (i >= 24) {
-                if (yfc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new bbf();
+    public wfc(dgc dgcVar) {
+        this.a = dgcVar;
+    }
+
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        rg9 rg9Var = this.a.E;
+        if (rg9Var != null) {
+            rg9Var.a(recyclerView, i);
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dgc dgcVar = this.a;
+        cgc cgcVar = dgcVar.s;
+        tfc tfcVar = dgcVar.n;
+        rg9 rg9Var = dgcVar.E;
+        if (rg9Var != null) {
+            rg9Var.b(tfcVar, i, i2);
+        }
+        if (i2 > 0 && tfcVar.getAdapter() == cgcVar && dgcVar.K && !cgcVar.r && !cgcVar.s) {
+            if (dgcVar.r.M0() >= ((cgcVar.x + 1) - ((cgcVar.w + 1) * 10)) - 1) {
+                dgc dgcVar2 = cgcVar.y;
+                if (dgcVar2.K && !cgcVar.r && !cgcVar.s) {
+                    cgcVar.r = true;
+                    TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
+                    tL_messages_getOldFeaturedStickers.offset = cgcVar.n.size();
+                    tL_messages_getOldFeaturedStickers.limit = 40;
+                    ConnectionsManager.getInstance(dgcVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new rv9(cgcVar, (byte) 19));
                 }
             }
-            a = new bbf();
         }
-        b = new fo6(16);
-        Trace.endSection();
-    }
-
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.jr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.hr r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wfc.a(android.content.Context, jr4, android.content.res.Resources, int, java.lang.String, int, int, hr):android.graphics.Typeface");
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

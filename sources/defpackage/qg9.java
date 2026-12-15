@@ -1,13 +1,11 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qg9 extends c4 {
-    public static final Parcelable.Creator<qg9> CREATOR = new s27((byte) 15);
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface qg9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        i7f.s(parcel, i7f.r(parcel, 20293));
-    }
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

@@ -1,89 +1,91 @@
 package defpackage;
-public final class dha {
-    public static final cha Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
 
-    public dha(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class dha implements Iterator, qz2 {
+    public byte a;
+    public Object b;
+    public qz2 c;
+
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b != 4) {
+            if (b != 5) {
+                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+            }
+            return new IllegalStateException("Iterator has failed.");
         }
-        b5f.a(i, 31, bha.a.d());
+        return new NoSuchElementException();
+    }
+
+    public final void c(Object obj, wm9 wm9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = wm9Var;
+    }
+
+    @Override
+    public final d03 getContext() {
+        return s54.a;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            qz2 qz2Var = this.c;
+            qz2Var.getClass();
+            this.c = null;
+            qz2Var.resumeWith(fjc.a);
+        }
+        if (b != 1) {
+            if (b == 2 || b == 3) {
+                return true;
+            }
+            if (b == 4) {
+                return false;
+            }
+            throw a();
+        }
         throw null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b != 0 && b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    this.a = (byte) 0;
+                    Object obj = this.b;
+                    this.b = null;
+                    return obj;
+                }
+                throw a();
+            }
+            this.a = (byte) 1;
+            throw null;
+        } else if (hasNext()) {
+            return next();
+        } else {
+            e95.p();
+            return null;
         }
-        if (!(obj instanceof dha)) {
-            return false;
-        }
-        dha dhaVar = (dha) obj;
-        if (fx5.a(this.a, dhaVar.a) && fx5.a(this.b, dhaVar.b) && fx5.a(this.c, dhaVar.c) && fx5.a(this.d, dhaVar.d) && fx5.a(this.e, dhaVar.e)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public dha(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    @Override
+    public final void resumeWith(Object obj) {
+        q8f.b(obj);
+        this.a = (byte) 4;
     }
 }

@@ -1,106 +1,92 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class r0c {
-    public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public boolean i;
-    public long j;
-    private Path m;
-    public final t0c n;
-    public final ArrayList d = new ArrayList();
-    public boolean k = false;
-    public final Paint l = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class r0c extends yd2 {
+    public final GestureDetector je;
+    public final fm ke;
+    public final fm le;
+    public final int me;
+    public final u0c ne;
 
-    public r0c(t0c t0cVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.n = t0cVar;
-        this.h = z;
-        Utilities.i.b(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.p0c.run():void");
-            }
-        });
+    public r0c(u0c u0cVar, Context context, int i, rxb rxbVar, Context context2, int i2) {
+        super(context, i, false, null, rxbVar);
+        this.ne = u0cVar;
+        this.me = i2;
+        this.je = new GestureDetector(context2, new qo3(this, (byte) 2));
+        f73 f73Var = f73.g;
+        this.ke = new fm(this, 180L, f73Var, 0);
+        this.le = new fm(this, 180L, f73Var, 0);
     }
 
-    public final void a() {
-        this.i = true;
-        Utilities.i.a(new hub(this, (byte) 10));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((q0c) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                lf4.g(e, true);
-            }
-        }
-    }
-
-    public final void b() {
-        if (!this.k && this.e != null && this.d.size() < this.c) {
-            this.k = true;
-            this.j += this.b;
-            Utilities.i.a(new hub(this, (byte) 10));
-            Utilities.i.b(new hub(this, (byte) 10));
-        }
-    }
-
-    public final void c() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever == null) {
-            return;
-        }
-        Bitmap bitmap = null;
-        try {
-            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
-            if (bitmap != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
-                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                if (this.h) {
-                    Path path = this.m;
-                    if (path == null) {
-                        path = new Path();
-                        this.m = path;
-                    }
-                    path.rewind();
-                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.m);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int u0;
+        int u02;
+        xi7 xi7Var;
+        xa7 messageObject = getMessageObject();
+        fm fmVar = this.le;
+        fm fmVar2 = this.ke;
+        ad0 ad0Var = this.G7;
+        if (messageObject != null && getMessageObject().e1 >= 0) {
+            int i2 = getMessageObject().e1;
+            if (i2 >= 14) {
+                yi7 yi7Var = ij7.s1(wkc.t0).H3;
+                if (yi7Var != null) {
+                    xi7Var = yi7Var.d(i2);
+                } else {
+                    xi7Var = null;
                 }
-                canvas.drawBitmap(bitmap, rect, rect2, this.l);
-                bitmap.recycle();
-                bitmap = createBitmap;
+                if (xi7Var != null) {
+                    int f = xi7Var.f();
+                    u0 = vxb.u0(vxb.j8[ad0.e(f)], this.ic);
+                    u02 = vxb.u0(vxb.k8[ad0.e(f)], this.ic);
+                } else {
+                    long j = i2;
+                    u0 = vxb.u0(vxb.j8[ad0.d(j)], this.ic);
+                    u02 = vxb.u0(vxb.k8[ad0.d(j)], this.ic);
+                }
+            } else {
+                long j2 = i2;
+                u0 = vxb.u0(vxb.j8[ad0.d(j2)], this.ic);
+                u02 = vxb.u0(vxb.k8[ad0.d(j2)], this.ic);
             }
-        } catch (Exception e) {
-            lf4.g(e, true);
+            ad0Var.h(fmVar2.a(u0, false), fmVar.a(u02, false));
+        } else {
+            fmVar2.a(ad0Var.b(), false);
+            boolean z = ad0Var.g;
+            int i3 = ad0Var.e;
+            if (z) {
+                txb i4 = vxb.I.i(false);
+                uxb uxbVar = vxb.I;
+                if (i4 != null) {
+                    i = i4.c;
+                } else {
+                    i = 0;
+                }
+                i3 = vxb.y(uxbVar, i, i3);
+            }
+            fmVar.a(i3, false);
         }
-        am.f3(new nqb(this, bitmap, (byte) 8));
+        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
+            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - bm.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
+            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
+            getAvatarImage().h(canvas, null);
+        } else if (this.me == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.ne.a()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        this.je.onTouchEvent(motionEvent);
+        return true;
     }
 }

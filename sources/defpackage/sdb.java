@@ -1,17 +1,26 @@
 package defpackage;
+
+import org.telegram.ui.StickersActivity;
 public final class sdb implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final StickersActivity b;
 
-    public sdb(Object obj, Object obj2, byte b) {
+    public sdb(StickersActivity stickersActivity, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = stickersActivity;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sdb.run():void");
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.q0();
+                return;
+            default:
+                stickersActivity.n--;
+                return;
+        }
     }
 }

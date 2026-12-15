@@ -1,46 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-public final class qi3 extends zo2 {
-    public int E;
-    public final Drawable F;
-    public final Drawable G;
-    public final pk3 H;
+import android.text.SpannableStringBuilder;
+import android.util.SparseArray;
+public abstract class qi3 {
+    public static final SparseArray a = new SparseArray(6);
 
-    public qi3(pk3 pk3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = pk3Var;
-        this.F = drawable3;
-        this.G = drawable4;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        pk3 pk3Var = this.H;
-        int i3 = pk3Var.b;
-        if (i3 == 0) {
-            i = jwb.s8;
+    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (charSequence instanceof SpannableStringBuilder) {
+            spannableStringBuilder = (SpannableStringBuilder) charSequence;
         } else {
-            i = jwb.M8;
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
         }
-        int f = pk3Var.f(i);
-        if (this.E != f) {
-            this.E = f;
-            if (i3 == 0) {
-                i2 = jwb.A8;
-            } else {
-                i2 = jwb.P8;
-            }
-            int f2 = vo2.f(0.1f, pk3Var.f(i2), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
+        if (z) {
+            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
+        } else {
+            spannableStringBuilder.insert(0, (CharSequence) "* ");
         }
-        super.draw(canvas);
+        SparseArray sparseArray = a;
+        ip2 ip2Var = (ip2) sparseArray.get(i);
+        if (ip2Var == null) {
+            ip2Var = new ip2(i, 0);
+            ip2Var.a(vxb.Rl);
+            sparseArray.put(i, ip2Var);
+        }
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
+        if (z) {
+            spannableStringBuilder.append((char) 8297);
+        }
+        return spannableStringBuilder;
     }
 }

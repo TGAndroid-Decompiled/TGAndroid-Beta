@@ -1,4 +1,5 @@
 package defpackage;
-public interface uq5 {
-    void a(v09 v09Var);
+
+import android.os.IInterface;
+public interface uq5 extends IInterface {
 }

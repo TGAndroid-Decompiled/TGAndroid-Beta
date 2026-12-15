@@ -1,44 +1,90 @@
 package defpackage;
+public final class ix4 {
+    public static final v23 k = new v23((byte) 21);
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final long d;
+    public final String e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final long j;
 
-import android.content.Context;
-import android.view.View;
-public final class ix4 extends lf0 {
-    public final byte H;
-
-    public ix4(Context context, byte b) {
-        super(context);
-        this.H = b;
+    public ix4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = j;
+        this.e = str;
+        this.f = i3;
+        this.g = i4;
+        this.h = i5;
+        this.i = i6;
+        this.j = j2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.H) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public static int a(ix4 ix4Var, ix4 ix4Var2) {
+        int i = (ix4Var.d > ix4Var2.d ? 1 : (ix4Var.d == ix4Var2.d ? 0 : -1));
+        if (i != 0) {
+            if (i <= 0) {
+                return 1;
+            }
+            return -1;
         }
+        boolean z = ix4Var.c;
+        if (z != ix4Var2.c) {
+            if (z) {
+                return 1;
+            }
+            return -1;
+        }
+        return Integer.compare(ix4Var2.a, ix4Var.a);
     }
 
-    @Override
-    public final void setAlpha(float f) {
-        int i;
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                if (f > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 4;
+    public final long b() {
+        long j;
+        if (this.c) {
+            j = 4294967296L;
+        } else {
+            j = 0;
+        }
+        return j | (this.a & 4294967295L);
+    }
+
+    public final boolean c(ix4 ix4Var) {
+        if (this.a == ix4Var.a && this.c == ix4Var.c && this.b == ix4Var.b && this.d == ix4Var.d && this.f == ix4Var.f && this.g == ix4Var.g && this.h == ix4Var.h && this.i == ix4Var.i && this.j == ix4Var.j) {
+            String str = ix4Var.e;
+            String str2 = this.e;
+            if (str2 == null) {
+                if (str == null) {
+                    return true;
                 }
-                setVisibility(i);
-                return;
-            default:
-                super.setAlpha(f);
-                return;
+                return false;
+            } else if (str2.equals(str)) {
+                return true;
+            } else {
+                return false;
+            }
         }
+        return false;
+    }
+
+    public final boolean d(ix4 ix4Var) {
+        if (this.a == ix4Var.a && this.c == ix4Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final String toString() {
+        String str;
+        if (this.c) {
+            str = "v";
+        } else {
+            str = "p";
+        }
+        return str + this.a + "@" + this.d;
     }
 }

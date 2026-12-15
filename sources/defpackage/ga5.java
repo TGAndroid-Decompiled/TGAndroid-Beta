@@ -1,19 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ga5 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public TL_wallet.tonConnectSession e;
-    public boolean f;
+import android.view.View;
+public final class ga5 implements View.OnClickListener {
+    public final byte a;
+    public final ur7 b;
 
-    public ga5(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
-        this.e = tonconnectsession;
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
+    public ga5(ur7 ur7Var, byte b) {
+        this.a = b;
+        this.b = ur7Var;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        ur7 ur7Var = this.b;
+        switch (b) {
+            case 0:
+                ur7Var.dismiss();
+                return;
+            default:
+                ur7Var.dismiss();
+                return;
+        }
     }
 }

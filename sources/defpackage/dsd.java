@@ -1,19 +1,102 @@
 package defpackage;
-public final class dsd extends vkd {
-    public final transient Object[] e;
 
-    public dsd(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+public final class dsd extends c4 {
+    public static final Parcelable.Creator<dsd> CREATOR = new tod((byte) 24);
+    public final wtd a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public dsd(wtd wtdVar, int i, int i2, int i3) {
+        this.a = wtdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    public final void b(ai1 ai1Var) {
+        wtd wtdVar = this.a;
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
+                        return;
+                    }
+                    ai1Var.d(wtdVar);
+                    return;
+                }
+                ai1Var.c(wtdVar);
+                return;
+            }
+            ai1Var.b(wtdVar);
+            return;
+        }
+        ai1Var.a(wtdVar);
+    }
+
+    public final String toString() {
+        String str;
+        String str2;
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = Integer.toString(i);
+                    } else {
+                        str = "OUTPUT_CLOSED";
+                    }
+                } else {
+                    str = "INPUT_CLOSED";
+                }
+            } else {
+                str = "CHANNEL_CLOSED";
+            }
+        } else {
+            str = "CHANNEL_OPENED";
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        str2 = Integer.toString(i2);
+                    } else {
+                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
+                    }
+                } else {
+                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
+                }
+            } else {
+                str2 = "CLOSE_REASON_DISCONNECTED";
+            }
+        } else {
+            str2 = "CLOSE_REASON_NORMAL";
+        }
+        StringBuilder l = c4c.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
+        l.append(str2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dsd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 2, this.a, i);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        c9f.s(parcel, r);
     }
 }

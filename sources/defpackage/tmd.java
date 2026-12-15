@@ -1,20 +1,7 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class tmd {
-    public static final int a = 0;
-
-    static {
-        tmd.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
+import java.io.Serializable;
+public final class tmd extends rmd implements Serializable, ztd {
+    public transient wr2 c;
+    public transient int d;
 }

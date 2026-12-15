@@ -1,9 +1,21 @@
 package defpackage;
-public final class bd2 extends abc {
-    public final cd2 X;
-
-    public bd2(cd2 cd2Var, td2 td2Var, o6a o6aVar) {
-        super(td2Var, o6aVar);
-        this.X = cd2Var;
-    }
+public final class bd2 extends ue3 {
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public boolean w;
 }

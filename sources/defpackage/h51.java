@@ -46,10 +46,10 @@ public final class h51 {
         c(null);
     }
 
-    public final void c(xkc xkcVar) {
+    public final void c(qmc qmcVar) {
         boolean z;
-        if (xkcVar != null) {
-            this.d.add(xkcVar);
+        if (qmcVar != null) {
+            this.d.add(qmcVar);
         }
         if (!this.e) {
             if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
@@ -60,7 +60,7 @@ public final class h51 {
                 return;
             }
             this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new sf(this, (byte) 8));
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new tf(this, (byte) 8));
         }
     }
 
@@ -70,12 +70,12 @@ public final class h51 {
             ArrayList arrayList = this.d;
             if (i < arrayList.size()) {
                 if (arrayList.get(i) != null) {
-                    ((xkc) arrayList.get(i)).a(this.c);
+                    ((qmc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             } else {
                 arrayList.clear();
-                ru7.f(this.a).k(ru7.d4, new Object[0]);
+                ov7.f(this.a).k(ov7.d4, new Object[0]);
                 return;
             }
         }

@@ -1,50 +1,50 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
-public final class o50 implements td6, sv2, NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final long b;
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
+public final class o50 {
+    public final AudioTrack a;
+    public final ui9 b;
+    public final Handler c;
+    public m50 d;
 
-    public o50(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public o50(AudioTrack audioTrack, ui9 ui9Var) {
+        this.a = audioTrack;
+        this.b = ui9Var;
+        Handler q = gmc.q(null);
+        this.c = q;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() {
+            @Override
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final o50 o50Var = o50.this;
+                if (o50Var.d == null) {
+                    return;
+                }
+                af0.a().execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o50.this.a(audioRouting);
+                    }
+                });
+            }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
     }
 
-    @Override
-    public final void accept(Object obj) {
-        ((fo8) obj).e(this.b);
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
-        switch (this.a) {
-            case 2:
-                return MediaStream.m(this.b, j);
-            case 3:
-                return MediaStream.f(this.b, j);
-            case 4:
-                return MediaStream.k(this.b, j);
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
-            default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
+    public final void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new d40(this, routedDevice, (byte) 4));
         }
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        c50 c50Var;
-        oc3 oc3Var = (oc3) obj;
-        qc3 qc3Var = oc3Var.a;
-        if (oc3Var == qc3Var.j && (c50Var = qc3Var.n) != null) {
-            c50Var.j(this.b);
-        }
+    public final void b() {
+        m50 m50Var = this.d;
+        m50Var.getClass();
+        this.a.removeOnRoutingChangedListener(m50Var);
+        this.d = null;
     }
 }

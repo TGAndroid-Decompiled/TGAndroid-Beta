@@ -1,8 +1,29 @@
 package defpackage;
-public interface il7 {
-    sr4 a();
 
-    void b(sy6 sy6Var);
+import org.telegram.tgnet.TLRPC;
+public final class il7 implements Runnable {
+    public final wl7 a;
+    public final String b;
+    public final long c;
+    public final TLRPC.Reaction d;
+    public final short e;
+    public final int f;
+    public final boolean h;
+    public final nmc n;
 
-    byte[] c();
+    public il7(wl7 wl7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nmc nmcVar) {
+        this.a = wl7Var;
+        this.b = str;
+        this.c = j;
+        this.d = reaction;
+        this.e = i;
+        this.f = i2;
+        this.h = z;
+        this.n = nmcVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.il7.run():void");
+    }
 }

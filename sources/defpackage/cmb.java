@@ -1,7 +1,8 @@
 package defpackage;
-public final class cmb extends s7f {
-    public static final cmb b = new s7f();
-    public static final cmb c = new s7f();
-    public static final cmb d = new s7f();
-    public static final cmb e = new s7f();
+public interface cmb {
+    void i(boolean z);
+
+    void j0(long j, int i, ke8 ke8Var);
+
+    boolean w(long j, int i, int i2, int i3, dmb dmbVar);
 }

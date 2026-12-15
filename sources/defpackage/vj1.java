@@ -1,53 +1,147 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class vj1 implements rsa, ud, vkc {
-    public final sk1 a;
+import java.util.ArrayList;
+public final class vj1 implements rw4 {
+    public final d03 a;
+    public final int b;
+    public final g21 c;
+    public final byte d;
+    public final Object e;
 
-    public vj1(sk1 sk1Var) {
-        this.a = sk1Var;
+    public vj1(Object obj, d03 d03Var, int i, g21 g21Var, byte b) {
+        this.d = b;
+        this.a = d03Var;
+        this.b = i;
+        this.c = g21Var;
+        this.e = obj;
+    }
+
+    public final Object a(iq4 iq4Var, qz2 qz2Var) {
+        Object b = lpe.b(new tj1(iq4Var, this, null, (byte) 0), qz2Var);
+        if (b == m03.a) {
+            return b;
+        }
+        return fjc.a;
+    }
+
+    public final String b() {
+        ArrayList arrayList = new ArrayList(4);
+        s54 s54Var = s54.a;
+        d03 d03Var = this.a;
+        if (d03Var != s54Var) {
+            arrayList.add("context=" + d03Var);
+        }
+        int i = this.b;
+        if (i != -3) {
+            arrayList.add("capacity=" + i);
+        }
+        g21 g21Var = g21.a;
+        g21 g21Var2 = this.c;
+        if (g21Var2 != g21Var) {
+            arrayList.add("onBufferOverflow=" + g21Var2);
+        }
+        return getClass().getSimpleName() + '[' + eo2.f(arrayList, ", ", null, null, null, 62) + ']';
     }
 
     @Override
-    public final int b() {
-        return this.a.R0;
-    }
-
-    @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        sk1 sk1Var = this.a;
-        wj1 wj1Var = sk1Var.s1;
-        int i = sk1Var.o0;
-        long j = sk1Var.p0;
-        int i2 = ((ggc) obj).d;
-        if (i2 == 1) {
-            if (sk1Var.r0 < li7.s1(i).n4.d2.f()) {
-                if (sk1Var.q0 != null) {
-                    cab cabVar = sk1Var.m0;
-                    da6 da6Var = new da6(30, sk1Var.o0, sk1Var.n0, sk1Var.getContext(), cabVar);
-                    da6Var.n1(j);
-                    da6Var.l1(sk1Var.q0, true);
-                    li7.s1(i).G0().b(j, sk1Var.q0, new y0(sk1Var, da6Var, (byte) 17));
-                    return;
+    public final Object g(iq4 iq4Var, qz2 qz2Var) {
+        Object a;
+        d03 a2;
+        switch (this.d) {
+            case 1:
+                int i = this.b;
+                m03 m03Var = m03.a;
+                fjc fjcVar = fjc.a;
+                if (i == -3) {
+                    d03 context = qz2Var.getContext();
+                    Boolean bool = Boolean.FALSE;
+                    jp2 jp2Var = new jp2((byte) 2);
+                    d03 d03Var = this.a;
+                    if (!((Boolean) d03Var.fold(bool, jp2Var)).booleanValue()) {
+                        a2 = context.plus(d03Var);
+                    } else {
+                        a2 = toe.a(context, d03Var, false);
+                    }
+                    if (by5.a(a2, context)) {
+                        a = ((hq4) this.e).g(iq4Var, qz2Var);
+                        if (a != m03Var) {
+                            a = fjcVar;
+                        }
+                        if (a != m03Var) {
+                            return fjcVar;
+                        }
+                    } else {
+                        bm2 bm2Var = bm2.b;
+                        if (by5.a(a2.get(bm2Var), context.get(bm2Var))) {
+                            d03 context2 = qz2Var.getContext();
+                            if (!(iq4Var instanceof aha)) {
+                                iq4Var = new uq4(iq4Var, context2);
+                            }
+                            a = k6e.a(a2, iq4Var, usd.b(a2), new uj1(this, null, (byte) 1), qz2Var);
+                            if (a != m03Var) {
+                                return fjcVar;
+                            }
+                        }
+                    }
+                    return a;
                 }
-                return;
-            }
-            sk1Var.j1 = !sk1Var.j1;
-            am.r(wj1Var);
-            am.g3(wj1Var, 1000L);
-            sk1Var.X0.h3.O(true);
-        } else if (i2 == 4) {
-            sk1Var.m0.presentFragment(new wh1(j));
+                a = a(iq4Var, qz2Var);
+                if (a != m03Var) {
+                    return fjcVar;
+                }
+                return a;
+            default:
+                return a(iq4Var, qz2Var);
         }
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
-        this.a.m0.presentFragment(new tfc(6, null));
+    public final hq4 m(int i, g21 g21Var) {
+        g21 g21Var2;
+        d03 d03Var = this.a;
+        d03Var.getClass();
+        g21 g21Var3 = g21.a;
+        g21 g21Var4 = this.c;
+        int i2 = this.b;
+        if (g21Var != g21Var3) {
+            g21Var2 = g21Var;
+        } else {
+            if (i2 != -3) {
+                if (i != -3) {
+                    if (i2 != -2) {
+                        if (i != -2) {
+                            i += i2;
+                            if (i < 0) {
+                                i = Integer.MAX_VALUE;
+                            }
+                        }
+                    }
+                }
+                i = i2;
+            }
+            g21Var2 = g21Var4;
+        }
+        if (d03Var.equals(d03Var) && i == i2 && g21Var2 == g21Var4) {
+            return this;
+        }
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return new vj1((va3) obj, d03Var, i, g21Var2, (byte) 0);
+            default:
+                return new vj1((hq4) obj, d03Var, i, g21Var2, (byte) 1);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return "block[" + ((va3) obj) + "] -> " + b();
+            default:
+                return ((hq4) obj) + " -> " + b();
+        }
     }
 }

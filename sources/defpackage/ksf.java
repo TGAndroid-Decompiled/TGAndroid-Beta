@@ -1,31 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-public final class ksf implements zrf {
-    public final z76 a;
-    public final trf b;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class ksf extends brf implements RunnableFuture {
+    public volatile hgc n;
 
-    public ksf(Context context, trf trfVar) {
-        this.b = trfVar;
-        z61 z61Var = z61.e;
-        pdc.b(context);
-        mdc c = pdc.a().c(z61Var);
-        if (z61.d.contains(new x54("json"))) {
-            new z76(new xbf(c, (byte) 6));
-        }
-        this.a = new z76(new xbf(c, (byte) 7));
+    public ksf(Callable callable) {
+        this.n = new hgc(this, callable);
     }
 
     @Override
-    public final void a(ny nyVar) {
-        xa0 xa0Var;
-        this.b.getClass();
-        ndc ndcVar = (ndc) this.a.get();
-        if (nyVar.b) {
-            xa0Var = xa0.a(nyVar.k());
-        } else {
-            xa0Var = new xa0(null, nyVar.k(), ju8.b, null);
+    public final String a() {
+        hgc hgcVar = this.n;
+        if (hgcVar != null) {
+            return go4.x("task=[", hgcVar.toString(), "]");
         }
-        ndcVar.a(xa0Var, new xpb((byte) 27));
+        return super.a();
+    }
+
+    @Override
+    public final void d() {
+        hgc hgcVar;
+        Object obj = this.a;
+        if ((obj instanceof tqf) && ((tqf) obj).a && (hgcVar = this.n) != null) {
+            pw pwVar = hgc.h;
+            pw pwVar2 = hgc.f;
+            Runnable runnable = (Runnable) hgcVar.get();
+            if (runnable instanceof Thread) {
+                prf prfVar = new prf(hgcVar);
+                prf.a(prfVar, Thread.currentThread());
+                if (hgcVar.compareAndSet(runnable, prfVar)) {
+                    try {
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) hgcVar.getAndSet(pwVar2)) == pwVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) hgcVar.getAndSet(pwVar2)) == pwVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
+                    }
+                }
+            }
+        }
+        this.n = null;
+    }
+
+    @Override
+    public final void run() {
+        hgc hgcVar = this.n;
+        if (hgcVar != null) {
+            hgcVar.run();
+        }
+        this.n = null;
     }
 }

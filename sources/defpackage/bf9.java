@@ -1,164 +1,165 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public class bf9 extends crc {
-    public final vsa W;
-    public boolean a0;
-    public View b0;
-    public View c0;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class bf9 implements View.OnLayoutChangeListener {
+    public final fg9 a;
+    public final ArrayList b;
+    public final boolean c;
+    public final cf9 d;
+    public final h27 e;
 
-    public bf9(Context context, ewb ewbVar, vsa vsaVar) {
-        super(context, ewbVar);
-        this.W = vsaVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public bf9(h27 h27Var, fg9 fg9Var, ArrayList arrayList, boolean z, cf9 cf9Var) {
+        this.e = h27Var;
+        this.a = fg9Var;
+        this.b = arrayList;
+        this.c = z;
+        this.d = cf9Var;
     }
 
     @Override
-    public final void D(View view, float f) {
-        if (view.getTranslationX() == f) {
-            return;
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        ArrayList arrayList;
+        int i9;
+        int height;
+        int i10;
+        long min;
+        View view2;
+        h27 h27Var = this.e;
+        HashMap hashMap = (HashMap) h27Var.k;
+        ag9 ag9Var = (ag9) h27Var.e;
+        ag9Var.removeOnLayoutChangeListener(this);
+        ArrayList arrayList2 = new ArrayList();
+        ag9Var.H0();
+        int childCount = ag9Var.getChildCount();
+        int i11 = 0;
+        int i12 = 0;
+        int i13 = 0;
+        int i14 = 0;
+        boolean z = false;
+        while (true) {
+            arrayList = this.b;
+            if (i11 >= childCount) {
+                break;
+            }
+            View childAt = ag9Var.getChildAt(i11);
+            arrayList2.add(childAt);
+            if (childAt.getTop() < i12) {
+                i12 = childAt.getTop();
+            }
+            if (childAt.getBottom() > i13) {
+                i13 = childAt.getBottom();
+            }
+            if (childAt instanceof wq5) {
+                ((wq5) childAt).b(true, false);
+            }
+            fg9 fg9Var = this.a;
+            if (fg9Var != null && (fg9Var.b || h27Var.c)) {
+                ag9Var.getClass();
+                long c = fg9Var.c(RecyclerView.T(childAt));
+                if (hashMap.containsKey(Long.valueOf(c)) && (view2 = (View) hashMap.get(Long.valueOf(c))) != null) {
+                    if (view2 instanceof wq5) {
+                        ((wq5) view2).b(false, false);
+                    }
+                    arrayList.remove(view2);
+                    i8f i8fVar = (i8f) h27Var.i;
+                    if (i8fVar != null) {
+                        i8fVar.d(view2);
+                    }
+                    int top = childAt.getTop() - view2.getTop();
+                    if (top != 0) {
+                        i14 = top;
+                    }
+                    z = true;
+                }
+            }
+            i11++;
         }
-        super.D(view, f);
-        invalidate();
-    }
-
-    public final void K(View view) {
-        this.b0 = null;
-        this.c0 = null;
-        vsa vsaVar = this.W;
-        vsaVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (vsaVar.P == null) {
-            return;
+        hashMap.clear();
+        int size = arrayList.size();
+        int i15 = 0;
+        int i16 = 0;
+        int i17 = Integer.MAX_VALUE;
+        while (i16 < size) {
+            Object obj = arrayList.get(i16);
+            i16++;
+            View view3 = (View) obj;
+            int bottom = view3.getBottom();
+            int top2 = view3.getTop();
+            if (bottom > i15) {
+                i15 = bottom;
+            }
+            if (top2 < i17) {
+                i17 = top2;
+            }
+            if (view3.getParent() == null) {
+                ag9Var.addView(view3);
+                ((lb6) h27Var.f).L(view3);
+            }
+            if (view3 instanceof wq5) {
+                ((wq5) view3).b(true, true);
+            }
         }
-        if (vsaVar.e0) {
-            vsaVar.i("page_bound");
+        if (i17 == Integer.MAX_VALUE) {
+            i9 = 0;
+        } else {
+            i9 = i17;
         }
-        RecyclerView j = vsaVar.P.j(view);
-        vsaVar.b(j);
-        vsaVar.P.r(j);
-        vsaVar.s();
-    }
-
-    public final void L(MotionEvent motionEvent) {
-        String str;
-        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            vsa vsaVar = this.W;
-            boolean o = vsaVar.o(x, y);
-            this.a0 = o;
-            if (o) {
-                str = "PAGER_DOWN_COMMON";
+        i8f i8fVar2 = (i8f) h27Var.i;
+        if (i8fVar2 != null) {
+            i8fVar2.b();
+        }
+        if (arrayList.isEmpty()) {
+            i10 = Math.abs(i14);
+        } else {
+            if (this.c) {
+                height = -i12;
             } else {
-                str = "PAGER_DOWN_PAGE";
+                i15 = ag9Var.getHeight() - i9;
+                height = i13 - ag9Var.getHeight();
             }
-            vsaVar.g(str);
+            i10 = height + i15;
         }
-    }
-
-    @Override
-    public final boolean c(MotionEvent motionEvent) {
-        if (!this.a0 && this.W.c()) {
-            return true;
+        int paddingBottom = ag9Var.getPaddingBottom();
+        ValueAnimator valueAnimator = (ValueAnimator) h27Var.g;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ((ValueAnimator) h27Var.g).cancel();
         }
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        vsa vsaVar = this.W;
-        canvas.clipRect(x, -vsaVar.getTopBleed(), view.getX() + view.getWidth(), vsaVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        L(motionEvent);
-        if (!this.a0 && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        String str;
-        vsa vsaVar = this.W;
-        if (motionEvent == null) {
-            vsaVar.g("PAGER_CANCEL_NULL");
-            this.a0 = false;
-            return z(null);
-        }
-        L(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            if (motionEvent.getActionMasked() == 1) {
-                str = "PAGER_UP";
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        h27Var.g = ofFloat;
+        int i18 = i10;
+        ofFloat.addUpdateListener(new p12(this, arrayList, this.c, i18, paddingBottom, arrayList2));
+        ((ValueAnimator) h27Var.g).addListener(new w88(this, arrayList2, (byte) 8));
+        long j = 300;
+        if (h27Var.d) {
+            if (z) {
+                ((ValueAnimator) h27Var.g).setDuration(150L);
+                ((ValueAnimator) h27Var.g).setInterpolator(f73.g);
             } else {
-                str = "PAGER_CANCEL";
+                long measuredHeight = ((i18 / ag9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight >= 300) {
+                    j = measuredHeight;
+                }
+                ((ValueAnimator) h27Var.g).setDuration(Math.min(j, 1300L));
+                ((ValueAnimator) h27Var.g).setInterpolator(f73.h);
             }
-            vsaVar.g(str);
-        }
-        if (this.a0 || !z(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void s() {
-        vsa vsaVar = this.W;
-        vsaVar.g("PAGER_SCROLL_END");
-        vsaVar.s();
-    }
-
-    @Override
-    public final void t() {
-        this.b0 = null;
-        this.c0 = null;
-    }
-
-    @Override
-    public final void u(boolean z) {
-        this.W.s();
-    }
-
-    @Override
-    public final void y(int i) {
-        vsa vsaVar = this.W;
-        vsaVar.g("PAGER_TAB_END");
-        vsaVar.s();
-    }
-
-    @Override
-    public final boolean z(MotionEvent motionEvent) {
-        boolean z = this.I;
-        boolean z2 = super.z(motionEvent);
-        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.b0 = view;
-                this.c0 = view2;
-                vsa vsaVar = this.W;
-                vsaVar.g("PAGER_DRAG_ABORTED");
-                vsaVar.s();
+        } else {
+            if (z) {
+                min = 600;
+            } else {
+                long measuredHeight2 = ((i18 / ag9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight2 >= 300) {
+                    j = measuredHeight2;
+                }
+                min = Math.min(j, 1300L);
             }
+            ((ValueAnimator) h27Var.g).setDuration(min);
+            ((ValueAnimator) h27Var.g).setInterpolator(f73.h);
         }
-        return z2;
+        ((ValueAnimator) h27Var.g).start();
     }
 }

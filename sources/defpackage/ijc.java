@@ -1,14 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ijc {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
+import android.view.View;
+public final class ijc extends View {
+    public int a;
 
-    public ijc(int i) {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    }
+
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
+        }
         this.a = i;
+        requestLayout();
     }
 }

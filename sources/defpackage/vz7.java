@@ -1,35 +1,24 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class vz7 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final long c;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+public final class vz7 {
+    public static final vz7 a = new Object();
 
-    public vz7(boolean[] zArr, long j, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = j;
+    public final OnBackInvokedCallback a(ov4 ov4Var) {
+        ov4Var.getClass();
+        return new up(ov4Var, (byte) 1);
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        long j = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    b08.g(j);
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    b08.g(j);
-                    return;
-                }
-                return;
-        }
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
+    }
+
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

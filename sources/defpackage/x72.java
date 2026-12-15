@@ -1,5 +1,5 @@
 package defpackage;
-public final class x72 implements xkc {
+public final class x72 implements qmc {
     public final byte a;
     public final v82 b;
     public final int c;
@@ -17,10 +17,10 @@ public final class x72 implements xkc {
         v82 v82Var = this.b;
         switch (b) {
             case 0:
-                v82Var.v0(i, (qo8) obj);
+                v82Var.w0(i, (qp8) obj);
                 return;
             default:
-                v82Var.v0(i, new vo8((String) obj));
+                v82Var.w0(i, new vp8((String) obj));
                 return;
         }
     }

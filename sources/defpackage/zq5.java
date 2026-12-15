@@ -1,16 +1,19 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class zq5 {
-    public static final nu5 a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface zq5 {
+    void a(float f);
 
-    static {
-        nu5 s;
-        if (Build.VERSION.SDK_INT < 32) {
-            s = nu5.p(4, 12, 252, 6396, 4);
-        } else {
-            s = nu5.s(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
-        }
-        a = s;
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
+
+    void e(int[] iArr);
+
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
+
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, ar5 ar5Var);
 }

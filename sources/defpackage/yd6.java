@@ -1,53 +1,48 @@
 package defpackage;
+public final class yd6 extends y1 {
+    public final xd6 a = new pp6();
+    public final int b;
+    public boolean c;
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class yd6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final nv4 b;
-
-    public yd6(List list, nv4 nv4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = nv4Var;
+    public yd6(int i) {
+        this.b = i;
     }
 
     @Override
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+    public final boolean b(rl0 rl0Var) {
+        if (this.c) {
+            rl0 rl0Var2 = (rl0) ((pp6) this.a.b);
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public final rl0 e() {
+        return this.a;
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator();
+    public final boolean f() {
+        return true;
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        return new xd6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public final cn2 h(js3 js3Var) {
+        boolean z = false;
+        if (js3Var.h) {
+            if (((pp6) this.a.c) != null) {
+                rl0 e = js3Var.h().e();
+                this.c = ((e instanceof l68) || (e instanceof xd6)) ? true : true;
+                return cn2.a(js3Var.e);
+            }
+            return null;
+        }
+        int i = js3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new cn2(-1, js3Var.c + i2, false);
+        }
+        return null;
     }
 }

@@ -11,69 +11,69 @@ import android.os.Build;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
-public final class jw1 extends FrameLayout implements za4, bwb {
+public final class jw1 extends FrameLayout implements nb4, oxb {
     public final on0 a;
     public final on0 b;
     public ImageView c;
     public ImageView d;
-    public bk2 e;
-    public ewb f;
+    public nk2 e;
+    public rxb f;
     public float h;
     public int n;
     public rm0 r;
 
     public jw1(Context context) {
         super(context);
-        r63 r63Var = r63.h;
-        this.a = new on0(0, this, r63Var, 320L, false);
-        this.b = new on0(1, this, r63Var, 320L, true);
+        f73 f73Var = f73.h;
+        this.a = new on0(0, this, f73Var, 320L, false);
+        this.b = new on0(1, this, f73Var, 320L, true);
         this.h = 1.0f;
     }
 
-    public static jw1 c(tm0 tm0Var, ur1 ur1Var, ewb ewbVar, Context context) {
-        int i = jwb.Ll;
-        int w0 = jwb.w0(i, ewbVar);
+    public static jw1 c(tm0 tm0Var, sr1 sr1Var, rxb rxbVar, Context context) {
+        int i = vxb.Fl;
+        int u0 = vxb.u0(i, rxbVar);
         jw1 jw1Var = new jw1(context);
-        jw1Var.f = ewbVar;
-        jw1Var.setBlurredBackgroundDrawable(tm0Var.c(jw1Var, ur1Var, false));
-        jw1Var.setIconColor(w0);
-        int M = am.M(22.0f);
-        int r1 = jwb.r1(0.15f, w0);
-        int M2 = am.M(6.0f);
-        pg0 W = jwb.W(M, r1, M2, M2, M2, M2);
-        dxb K = hxb.K(0.15f, i);
-        jw1Var.setBackground(W);
-        hxb.j(jw1Var, W, null, K, ewbVar);
+        jw1Var.f = rxbVar;
+        jw1Var.setBlurredBackgroundDrawable(tm0Var.c(jw1Var, sr1Var, false));
+        jw1Var.setIconColor(u0);
+        int M = bm.M(22.0f);
+        int p1 = vxb.p1(0.15f, u0);
+        int M2 = bm.M(6.0f);
+        tv9 T = vxb.T(M, p1, M2, M2, M2, M2);
+        tyb K = xyb.K(0.15f, i);
+        jw1Var.setBackground(T);
+        xyb.j(jw1Var, T, null, K, rxbVar);
         return jw1Var;
     }
 
-    public static jw1 d(Context context, tm0 tm0Var, jm0 jm0Var, ewb ewbVar, int i, int i2) {
-        int i3 = jwb.Ll;
-        int w0 = jwb.w0(i3, ewbVar);
+    public static jw1 d(Context context, tm0 tm0Var, jm0 jm0Var, rxb rxbVar, int i, int i2) {
+        int i3 = vxb.Fl;
+        int u0 = vxb.u0(i3, rxbVar);
         jw1 jw1Var = new jw1(context);
-        jw1Var.f = ewbVar;
+        jw1Var.f = rxbVar;
         jw1Var.setBlurredBackgroundDrawable(tm0Var.c(jw1Var, jm0Var, false));
         jw1Var.f(i, i2);
-        jw1Var.setIconColor(w0);
-        int M = am.M(22.0f);
-        int r1 = jwb.r1(0.15f, w0);
-        int M2 = am.M(6.0f);
-        pg0 W = jwb.W(M, r1, M2, M2, M2, M2);
-        dxb K = hxb.K(0.15f, i3);
-        jw1Var.setBackground(W);
-        hxb.j(jw1Var, W, null, K, ewbVar);
+        jw1Var.setIconColor(u0);
+        int M = bm.M(22.0f);
+        int p1 = vxb.p1(0.15f, u0);
+        int M2 = bm.M(6.0f);
+        tv9 T = vxb.T(M, p1, M2, M2, M2, M2);
+        tyb K = xyb.K(0.15f, i3);
+        jw1Var.setBackground(T);
+        xyb.j(jw1Var, T, null, K, rxbVar);
         return jw1Var;
     }
 
     public final void a() {
         int i;
         float f = 1.0f - this.a.e;
-        float U1 = am.U1(f / 2.0f, f, this.b.e);
+        float U1 = bm.U1(f / 2.0f, f, this.b.e);
         ImageView imageView = this.c;
         if (imageView != null) {
             imageView.setAlpha(U1);
-            this.c.setScaleX(am.U1(0.4f, 1.0f, f));
-            this.c.setScaleY(am.U1(0.4f, 1.0f, f) * this.h);
+            this.c.setScaleX(bm.U1(0.4f, 1.0f, f));
+            this.c.setScaleY(bm.U1(0.4f, 1.0f, f) * this.h);
             ImageView imageView2 = this.c;
             if (f > 0.0f) {
                 i = 0;
@@ -87,12 +87,12 @@ public final class jw1 extends FrameLayout implements za4, bwb {
     public final void b() {
         int i;
         float f = this.a.e;
-        float U1 = am.U1(f / 2.0f, f, this.b.e);
+        float U1 = bm.U1(f / 2.0f, f, this.b.e);
         ImageView imageView = this.d;
         if (imageView != null) {
             imageView.setAlpha(U1);
-            this.d.setScaleX(am.U1(0.4f, 1.0f, f));
-            this.d.setScaleY(am.U1(0.4f, 1.0f, f));
+            this.d.setScaleX(bm.U1(0.4f, 1.0f, f));
+            this.d.setScaleY(bm.U1(0.4f, 1.0f, f));
             if (f > 0.0f) {
                 i = 0;
             } else {
@@ -129,7 +129,7 @@ public final class jw1 extends FrameLayout implements za4, bwb {
             ImageView imageView = new ImageView(getContext());
             this.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, b1f.e(i2, i2, 17));
+            addView(this.c, x2f.e(i2, i2, 17));
             a();
         }
         this.c.setImageResource(i);
@@ -141,22 +141,10 @@ public final class jw1 extends FrameLayout implements za4, bwb {
         this.r.setBounds(0, 0, i, i2);
     }
 
-    @Override
-    public final void q(int i, float f, float f2, ab4 ab4Var) {
-        if (i == 0) {
-            a();
-            b();
-        }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
     public void setBlurredBackgroundDrawable(rm0 rm0Var) {
         this.r = rm0Var;
-        rm0Var.r(am.M(6.0f));
-        this.r.s(am.M(22.0f));
+        rm0Var.r(bm.M(6.0f));
+        this.r.s(bm.M(22.0f));
     }
 
     @Override
@@ -176,7 +164,7 @@ public final class jw1 extends FrameLayout implements za4, bwb {
         }
         this.n = i;
         if (Build.VERSION.SDK_INT >= 29) {
-            em1.l();
+            iw1.j();
             blendMode = BlendMode.SRC_IN;
             imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
             return;
@@ -198,18 +186,30 @@ public final class jw1 extends FrameLayout implements za4, bwb {
             rm0Var.updateColors();
             invalidate();
         }
-        int w0 = jwb.w0(jwb.Ll, this.f);
-        if (this.c != null && w0 != this.n) {
-            setIconColor(w0);
+        int u0 = vxb.u0(vxb.Fl, this.f);
+        if (this.c != null && u0 != this.n) {
+            setIconColor(u0);
         }
-        int M = am.M(22.0f);
-        int r1 = jwb.r1(0.15f, w0);
+        int M = bm.M(22.0f);
+        int p1 = vxb.p1(0.15f, u0);
         if (getBackground() instanceof RippleDrawable) {
-            jwb.H1(getBackground(), r1, true);
+            vxb.F1(getBackground(), p1, true);
             return;
         }
-        int M2 = am.M(6.0f);
-        setBackground(jwb.W(M, r1, M2, M2, M2, M2));
+        int M2 = bm.M(6.0f);
+        setBackground(vxb.T(M, p1, M2, M2, M2, M2));
+    }
+
+    @Override
+    public final void w(int i, float f, float f2, ob4 ob4Var) {
+        if (i == 0) {
+            a();
+            b();
+        }
+        if (i == 1) {
+            a();
+            b();
+        }
     }
 
     @Override
@@ -217,6 +217,6 @@ public final class jw1 extends FrameLayout implements za4, bwb {
     }
 
     @Override
-    public final void I(float f, int i) {
+    public final void F(float f, int i) {
     }
 }

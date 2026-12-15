@@ -1,139 +1,50 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class tdf extends iic {
-    public final byte b;
-
-    public tdf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (xdf.g) {
-                    return xdf.n(j, obj);
-                }
-                return xdf.o(j, obj);
-            default:
-                if (xdf.g) {
-                    return xdf.n(j, obj);
-                }
-                return xdf.o(j, obj);
+import java.nio.charset.StandardCharsets;
+public abstract class tdf {
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
         }
+        return i2;
     }
 
-    @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (xdf.g) {
-                    xdf.h(j, obj, b);
-                    return;
-                } else {
-                    xdf.j(obj, j, b);
-                    return;
-                }
-            default:
-                if (xdf.g) {
-                    xdf.h(j, obj, b);
-                    return;
-                } else {
-                    xdf.j(obj, j, b);
-                    return;
-                }
+    public static o89 b(p68 p68Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, p68Var, false);
         }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+        p68Var.y((int) p68Var.r(), StandardCharsets.UTF_8);
+        long r = p68Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = p68Var.y((int) p68Var.r(), StandardCharsets.UTF_8);
         }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
+        if (z2 && (p68Var.A() & 1) == 0) {
+            throw s68.a("framing bit expected to be set", null);
         }
+        return new o89(strArr, (byte) 20);
     }
 
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (xdf.g) {
-                    xdf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    xdf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (xdf.g) {
-                    xdf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    xdf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (xdf.g) {
-                    if (xdf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (xdf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (xdf.g) {
-                    if (xdf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (xdf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public static boolean c(int i, p68 p68Var, boolean z) {
+        if (p68Var.a() < 7) {
+            if (!z) {
+                throw s68.a("too short header: " + p68Var.a(), null);
+            }
+            return false;
+        } else if (p68Var.A() != i) {
+            if (!z) {
+                throw s68.a("expected header type " + Integer.toHexString(i), null);
+            }
+            return false;
+        } else if (p68Var.A() == 118 && p68Var.A() == 111 && p68Var.A() == 114 && p68Var.A() == 98 && p68Var.A() == 105 && p68Var.A() == 115) {
+            return true;
+        } else {
+            if (z) {
+                return false;
+            }
+            throw s68.a("expected characters 'vorbis'", null);
         }
     }
 }

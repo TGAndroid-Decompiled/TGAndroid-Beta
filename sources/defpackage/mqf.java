@@ -1,26 +1,16 @@
 package defpackage;
-public final class mqf extends ipf implements Runnable {
-    public final Runnable n;
 
-    public mqf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
+import android.os.Build;
+public abstract class mqf {
+    public static final int a;
 
-    @Override
-    public final String a() {
-        return ah4.y("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (ipf.f.f(this, null, new bpf(e))) {
-                ipf.g(this);
-            }
-            throw e;
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
+        a = i;
     }
 }

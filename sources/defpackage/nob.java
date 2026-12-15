@@ -1,222 +1,124 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.xml.sax.Attributes;
-import org.xml.sax.helpers.DefaultHandler;
-public final class nob extends DefaultHandler {
-    public final HashMap E;
-    public boolean F;
-    public boolean G;
-    public StringBuilder H;
-    public boolean I;
-    public int J;
-    public ArrayList K;
-    public Canvas a;
-    public Bitmap b;
-    public final pob c;
-    public final int d;
-    public final int e;
-    public float f;
-    public final Paint h;
-    public final RectF n;
-    public final RectF r;
-    public final Integer s;
-    public final float w;
-    public final int x;
-    public boolean y;
+import java.io.EOFException;
+public final class nob implements wbc {
+    public final wbc a;
+    public final kob b;
+    public mob g;
+    public fs4 h;
+    public boolean i;
+    public int d = 0;
+    public int e = 0;
+    public byte[] f = gmc.b;
+    public final p68 c = new p68();
 
-    public nob(int i, int i2, Integer num, boolean z, float f, int i3) {
-        this.f = 1.0f;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.r = new RectF();
-        this.w = 1.0f;
-        this.y = false;
-        this.E = new HashMap();
-        this.I = false;
-        this.J = 0;
-        this.w = f;
-        this.d = i;
-        this.e = i2;
-        this.s = num;
-        this.x = i3;
-        if (z) {
-            this.c = new pob();
-        }
-    }
-
-    public final void a(defpackage.bq4 r2, java.lang.Integer r3, boolean r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nob.a(bq4, java.lang.Integer, boolean):void");
-    }
-
-    public final boolean b(bq4 bq4Var) {
-        if (!"none".equals(bq4Var.o("display"))) {
-            String o = bq4Var.o("fill");
-            if (o != null && o.startsWith("url(#")) {
-                o.substring(5, o.length() - 1);
-                return false;
-            }
-            Integer s = bq4Var.s("fill");
-            Paint paint = this.h;
-            if (s != null) {
-                a(bq4Var, s, true);
-                paint.setStyle(Paint.Style.FILL);
-                return true;
-            } else if (bq4Var.o("fill") == null && bq4Var.o("stroke") == null) {
-                paint.setStyle(Paint.Style.FILL);
-                Integer num = this.s;
-                if (num != null) {
-                    paint.setColor(num.intValue());
-                    return true;
-                }
-                paint.setColor(-16777216);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean c(defpackage.bq4 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nob.c(bq4):boolean");
+    public nob(wbc wbcVar, kob kobVar) {
+        this.a = wbcVar;
+        this.b = kobVar;
     }
 
     @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        StringBuilder sb = this.H;
-        if (sb != null) {
-            sb.append(cArr, i, i2);
-        }
-    }
-
-    public final Bitmap d() {
-        return this.b;
-    }
-
-    public final List e() {
-        return this.K;
+    public final void a(long r6, int r8, int r9, int r10, defpackage.vbc r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nob.a(long, int, int, int, vbc):void");
     }
 
     @Override
-    public final void endElement(String str, String str2, String str3) {
-        int indexOf;
-        if (this.I) {
-            int i = this.J - 1;
-            this.J = i;
-            if (i == 0) {
-                this.I = false;
-                return;
-            }
+    public final void b(p68 p68Var, int i, int i2) {
+        if (this.g == null) {
+            this.a.b(p68Var, i, i2);
             return;
         }
-        str2.getClass();
-        char c = 65535;
-        switch (str2.hashCode()) {
-            case 103:
-                if (str2.equals("g")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3079438:
-                if (str2.equals("defs")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 109780401:
-                if (str2.equals("style")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 917656469:
-                if (str2.equals("clipPath")) {
-                    c = 3;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 1:
-            case 3:
-                this.G = false;
-                return;
-            case 2:
-                StringBuilder sb = this.H;
-                if (sb != null) {
-                    String[] split = sb.toString().split("\\}");
-                    for (int i2 = 0; i2 < split.length; i2++) {
-                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
-                        split[i2] = replace;
-                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
-                            this.E.put(split[i2].substring(1, indexOf).trim(), new oob(split[i2].substring(indexOf + 1)));
-                        }
-                    }
-                    this.H = null;
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+        h(i);
+        p68Var.k(this.e, i, this.f);
+        this.e += i;
     }
 
-    public final void f() {
-        if (this.y) {
-            pob pobVar = this.c;
-            if (pobVar != null) {
-                int[] iArr = pob.u;
-                pobVar.a.add(null);
-                return;
+    @Override
+    public final int c(u93 u93Var, int i, boolean z) {
+        if (this.g == null) {
+            return this.a.c(u93Var, i, z);
+        }
+        h(i);
+        int read = u93Var.read(this.f, this.e, i);
+        if (read == -1) {
+            if (z) {
+                return -1;
             }
-            this.a.restore();
+            throw new EOFException();
         }
+        this.e += read;
+        return read;
     }
 
-    public final void g(Attributes attributes) {
+    @Override
+    public final void e(int i, p68 p68Var) {
+        c4c.b(this, p68Var, i);
+    }
+
+    @Override
+    public final int f(u93 u93Var, int i, boolean z) {
+        return c(u93Var, i, z);
+    }
+
+    @Override
+    public final void g(fs4 fs4Var) {
         boolean z;
-        String k = qob.k("transform", attributes);
-        if (k != null) {
+        mob mobVar;
+        fs4Var.t.getClass();
+        String str = fs4Var.t;
+        if (qm7.h(str) == 3) {
             z = true;
         } else {
             z = false;
         }
-        this.y = z;
-        if (z) {
-            Matrix n = qob.n(k);
-            pob pobVar = this.c;
-            if (pobVar != null) {
-                int[] iArr = pob.u;
-                pobVar.a.add(n);
-                return;
+        a7f.f(z);
+        boolean equals = fs4Var.equals(this.h);
+        kob kobVar = this.b;
+        if (!equals) {
+            this.h = fs4Var;
+            if (kobVar.g(fs4Var)) {
+                mobVar = kobVar.p(fs4Var);
+            } else {
+                mobVar = null;
             }
-            this.a.save();
-            this.a.concat(n);
+            this.g = mobVar;
         }
+        mob mobVar2 = this.g;
+        wbc wbcVar = this.a;
+        if (mobVar2 == null) {
+            wbcVar.g(fs4Var);
+            return;
+        }
+        es4 a = fs4Var.a();
+        a.s = qm7.n("application/x-media3-cues");
+        a.k = str;
+        a.x = Long.MAX_VALUE;
+        a.T = kobVar.y(fs4Var);
+        c4c.v(a, wbcVar);
+    }
+
+    public final void h(int i) {
+        byte[] bArr;
+        int length = this.f.length;
+        int i2 = this.e;
+        if (length - i2 >= i) {
+            return;
+        }
+        int i3 = i2 - this.d;
+        int max = Math.max(i3 << 1, i + i3);
+        byte[] bArr2 = this.f;
+        if (max <= bArr2.length) {
+            bArr = bArr2;
+        } else {
+            bArr = new byte[max];
+        }
+        System.arraycopy(bArr2, this.d, bArr, 0, i3);
+        this.d = 0;
+        this.e = i3;
+        this.f = bArr;
     }
 
     @Override
-    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nob.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
-    }
-
-    @Override
-    public final void endDocument() {
-    }
-
-    @Override
-    public final void startDocument() {
-    }
-
-    public nob(int i, int i2, Integer num, boolean z) {
-        this(i, i2, num, z, 1.0f, 1);
+    public final void d(long j) {
     }
 }

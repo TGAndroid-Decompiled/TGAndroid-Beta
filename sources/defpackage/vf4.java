@@ -1,25 +1,15 @@
 package defpackage;
+public final class vf4 implements Runnable {
+    public final byte a;
+    public final wf4 b;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class vf4 implements rl2 {
-    public final File a;
-    public final kga b;
-    public final AtomicBoolean c;
-
-    public vf4(File file, kga kgaVar) {
-        kgaVar.getClass();
-        this.a = file;
-        this.b = kgaVar;
-        this.c = new AtomicBoolean(false);
-    }
-
-    public static java.lang.Object a(defpackage.vf4 r7, defpackage.ez2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf4.a(vf4, ez2):java.lang.Object");
+    public vf4(wf4 wf4Var, byte b) {
+        this.a = b;
+        this.b = wf4Var;
     }
 
     @Override
-    public final void close() {
-        this.c.set(true);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf4.run():void");
     }
 }

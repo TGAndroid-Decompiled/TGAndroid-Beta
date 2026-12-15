@@ -1,31 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-public abstract class nl4 {
-    public static boolean a(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.hasEnrolledFingerprints();
-        } catch (Exception e) {
-            lf4.g(e, true);
-            return false;
-        }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nl4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public ll4 g;
+    public boolean h;
+
+    public nl4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    public static boolean b(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
+    public final boolean a() {
+        byte b = this.d;
+        if (b == 0 || b == 1 || b == 2 || b == 3 || b == 5) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(nl4 nl4Var) {
+        if (this.d != nl4Var.d) {
+            if (a() && nl4Var.a()) {
+                return true;
             }
-            return fingerprintManager.isHardwareDetected();
-        } catch (Exception e) {
-            lf4.g(e, true);
             return false;
         }
+        return true;
+    }
+
+    public nl4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

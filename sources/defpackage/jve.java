@@ -1,3 +1,5 @@
 package defpackage;
-public final class jve extends tcd implements t5f {
+
+import java.util.RandomAccess;
+public abstract class jve extends ute implements ebf, RandomAccess {
 }

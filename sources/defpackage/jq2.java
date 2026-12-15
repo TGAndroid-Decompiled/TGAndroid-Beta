@@ -1,203 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.text.SpannableStringBuilder;
 import android.widget.TextView;
-import java.util.HashSet;
-public final class jq2 extends LinearLayout implements bwb {
-    public final ewb a;
-    public final za7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final boolean h;
-    public boolean n;
+import org.telegram.tgnet.TLRPC;
+public final class jq2 extends wz0 {
+    public final cj2 O1;
+    public kjc P1;
 
-    public jq2(ewb ewbVar, Context context, boolean z) {
-        super(context);
+    public jq2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super((rxb) null, context, false);
         int i;
         int i2;
-        int i3;
-        int i4;
-        this.a = ewbVar;
-        this.h = z;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        za7 za7Var = new za7((byte) 1);
-        this.b = za7Var;
-        frameLayout.setBackground(za7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, b1f.e(24, 24, 17));
-        LinearLayout j = gp9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = zr8.m(j, textView, b1f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setGravity(17);
-        m.setMinWidth(am.M(20.66f));
-        m.setPadding(am.M(6.33f), 0, am.M(6.33f), 0);
-        m.setTextSize(1, 16.0f);
-        if (jh6.a0) {
-            addView(m, b1f.j(13.33f, 0.0f));
-            if (z) {
-                i3 = 12;
-            } else {
-                i3 = 16;
-            }
-            addView(j, b1f.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
-            if (z) {
-                i4 = 9;
-            } else {
-                i4 = 14;
-            }
-            addView(frameLayout, b1f.t(28, 28, 21, 0, 0, i4, 0));
+        this.A1 = bm.M(30.0f);
+        ag9 ag9Var = this.j1;
+        int i3 = this.s0;
+        ag9Var.setPadding(i3, 0, i3, bm.M(130.0f) + bm.n);
+        this.j1.setClipToPadding(false);
+        o61 o61Var = new o61(this.H0, context, true);
+        o61Var.setText(fi6.M0(2131752564, null));
+        o61Var.e();
+        o61Var.f();
+        o61Var.setOnClickListener(new x81(this, (byte) 19));
+        boolean V = bf2.V(chat);
+        o61 o61Var2 = new o61(this.H0, context, true);
+        if (V) {
+            i = 2131751883;
         } else {
-            if (z) {
-                i = 9;
-            } else {
-                i = 14;
-            }
-            addView(frameLayout, b1f.t(28, 28, 19, i, 0, 0, 0));
-            if (z) {
-                i2 = 12;
-            } else {
-                i2 = 16;
-            }
-            addView(j, b1f.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
-            addView(m, b1f.j(0.0f, 13.33f));
+            i = 2131751881;
         }
-        updateColors();
-        setUnreadMode(true);
-    }
-
-    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        int i4;
-        float f;
-        if (i3 != 0) {
-            i4 = 0;
+        o61Var2.setText(fi6.M0(i, null));
+        o61Var2.f();
+        o61Var2.setOnClickListener(new fd1(this, runnable, (byte) 23));
+        cj2 cj2Var = new cj2(context, (byte) 3);
+        TextView textView = (TextView) cj2Var.d;
+        TextView textView2 = (TextView) cj2Var.c;
+        this.O1 = cj2Var;
+        cj2Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(17.0f));
+        ((mf0) cj2Var.b).g(chat, new ad0(chat));
+        textView2.setText(ri3.l(chat));
+        int i4 = vxb.A6;
+        xyb.X(textView2, i4, this.H0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new ip2(2131231950, 0), 0, 1, 33);
+        if (V) {
+            i2 = 2131751884;
         } else {
-            i4 = 8;
+            i2 = 2131751882;
         }
-        this.c.setVisibility(i4);
-        if (i3 == 0) {
-            f = am.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        this.e.setTranslationX(f);
-        this.b.b(i, i2);
-        this.d.setImageResource(i3);
-        setTitle(charSequence);
-        setValue(charSequence2);
-        setUnreadMode(z);
+        spannableStringBuilder.append((CharSequence) fi6.M0(i2, null));
+        xyb.X(textView, i4, this.H0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(o61Var2, x2f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(70.0f) + bm.n));
+        this.b.addView(o61Var, x2f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+        this.P1.O(false);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.U8));
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, true, new la2(this, (byte) 8), this.H0);
+        this.P1 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.h) {
-            f = 44.0f;
-        } else {
-            f = 50.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(am.M(f), 1073741824));
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.e.setText(charSequence);
-    }
-
-    public void setUnreadMode(boolean z) {
-        float f;
-        Typeface typeface;
-        int i;
-        if (this.n != z) {
-            this.n = z;
-            if (z) {
-                f = 13.0f;
-            } else {
-                f = 16.0f;
-            }
-            TextView textView = this.f;
-            textView.setTextSize(1, f);
-            ShapeDrawable shapeDrawable = null;
-            if (z) {
-                typeface = am.o();
-            } else {
-                typeface = null;
-            }
-            textView.setTypeface(typeface);
-            if (z) {
-                i = jwb.W8;
-            } else {
-                i = jwb.n6;
-            }
-            ewb ewbVar = this.a;
-            hxb.X(textView, i, ewbVar);
-            if (z) {
-                shapeDrawable = jwb.b0(am.M(10.33f), jwb.w0(jwb.U8, ewbVar));
-            }
-            textView.setBackground(shapeDrawable);
-        }
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i;
-        if (!TextUtils.isEmpty(charSequence)) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        TextView textView = this.f;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        ShapeDrawable shapeDrawable;
-        boolean o;
-        int i2 = jwb.G6;
-        ewb ewbVar = this.a;
-        this.e.setTextColor(jwb.w0(i2, ewbVar));
-        if (this.n) {
-            i = jwb.W8;
-        } else {
-            i = jwb.n6;
-        }
-        int w0 = jwb.w0(i, ewbVar);
-        TextView textView = this.f;
-        textView.setTextColor(w0);
-        if (this.n) {
-            shapeDrawable = jwb.b0(am.M(10.33f), jwb.w0(jwb.U8, ewbVar));
-        } else {
-            shapeDrawable = null;
-        }
-        textView.setBackground(shapeDrawable);
-        if (ewbVar != null) {
-            o = ewbVar.b();
-        } else {
-            o = jwb.I.o();
-        }
-        this.b.b = o;
+    public final CharSequence E0() {
+        return null;
     }
 }

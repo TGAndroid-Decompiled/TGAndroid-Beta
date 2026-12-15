@@ -1,17 +1,819 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ew1 extends AnimatorListenerAdapter {
-    public final xm7 a;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ThemeEditorView;
+public final class ew1 implements rxb, ub7 {
+    public SparseIntArray e;
+    public c24 f;
+    public TLRPC.WallPaper g;
+    public Drawable h;
+    public ValueAnimator i;
+    public AnimatorSet k;
+    public boolean l;
+    public w97 m;
+    public w97 n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public Bitmap t;
+    public int u;
+    public boolean v;
+    public boolean w;
+    public final gw1 z;
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
+    public final sha c = new sha();
+    public SparseIntArray d = new SparseIntArray();
+    public final Rect x = new Rect();
+    public final Rect y = new Rect();
+    public boolean j = vxb.I.o();
 
-    public ew1(xm7 xm7Var) {
-        this.a = xm7Var;
+    public ew1(gw1 gw1Var) {
+        czb czbVar;
+        this.z = gw1Var;
+        if (q(false)) {
+            hh2 e = hh2.e(((e) gw1Var).currentAccount);
+            long j = gw1Var.l6;
+            LongSparseArray longSparseArray = e.h;
+            czb czbVar2 = (czb) longSparseArray.get(j);
+            if (czbVar2 == null) {
+                String string = a.b.getSharedPreferences("chatthemeconfig_emoji", 0).getString("chatTheme_" + e.currentAccount + "_" + j, null);
+                if (string != null) {
+                    if (string.startsWith("gift_")) {
+                        czbVar = new czb(null, string.substring(5));
+                    } else if (string.startsWith("emoticon_")) {
+                        czbVar = new czb(string.substring(9), null);
+                    } else if (!TextUtils.isEmpty(string)) {
+                        czbVar = new czb(string, null);
+                    }
+                    czbVar2 = czbVar;
+                    longSparseArray.put(j, czbVar2);
+                }
+                czbVar2 = null;
+                longSparseArray.put(j, czbVar2);
+            }
+            this.f = e.g(czbVar2);
+            TLRPC.WallPaper c = hh2.e(((e) gw1Var).currentAccount).c(gw1Var.l6);
+            this.g = c;
+            c24 c24Var = this.f;
+            if (c24Var != null || c != null) {
+                s(c24Var, c, false);
+                bm.f3(new vc((byte) 18));
+            }
+        }
+        t();
+        if (ThemeEditorView.p == null) {
+            vxb.r1(true, true);
+            return;
+        }
+        bm.f3(new vc((byte) 18));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        super.onAnimationEnd(animator);
-        this.a.t(1.0f);
+    public final boolean a() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray != null && sparseIntArray.size() > 0) {
+            return this.j;
+        }
+        return vxb.I.o();
+    }
+
+    @Override
+    public final ColorFilter b() {
+        return vxb.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        if (this.f == null && this.h == null && !this.l) {
+            return null;
+        }
+        int i = vxb.a;
+        int i2 = 0;
+        if (str != null) {
+            char c = 65535;
+            switch (str.hashCode()) {
+                case -2115747302:
+                    if (str.equals("paintChatMessageBackgroundSelected")) {
+                        c = 0;
+                        break;
+                    }
+                    break;
+                case 561929466:
+                    if (str.equals("paintChatActionBackground")) {
+                        c = 1;
+                        break;
+                    }
+                    break;
+                case 1897339317:
+                    if (str.equals("paintChatActionBackgroundSelected")) {
+                        c = 2;
+                        break;
+                    }
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    i2 = 3;
+                    break;
+                case 1:
+                    i2 = 1;
+                    break;
+                case 2:
+                    i2 = 2;
+                    break;
+            }
+        }
+        if (i2 != 0) {
+            return this.c.c(i2);
+        }
+        return (Paint) this.b.get(str);
+    }
+
+    @Override
+    public final sha d() {
+        if (this.f == null && this.h == null && !this.l) {
+            return vxb.X;
+        }
+        return this.c;
+    }
+
+    @Override
+    public final boolean e() {
+        return this.z.Q7();
+    }
+
+    @Override
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final boolean g() {
+        if (this.h == null && !this.l) {
+            return vxb.X.e();
+        }
+        return this.c.e();
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        HashMap hashMap = this.a;
+        if (!hashMap.isEmpty()) {
+            return (Drawable) hashMap.get(str);
+        }
+        return null;
+    }
+
+    @Override
+    public final int i(int i) {
+        int indexOfKey;
+        Integer x0;
+        int indexOfKey2;
+        SparseIntArray sparseIntArray = this.e;
+        if (sparseIntArray != null && (indexOfKey2 = sparseIntArray.indexOfKey(i)) >= 0) {
+            return this.e.valueAt(indexOfKey2);
+        }
+        if (this.l && (x0 = vxb.x0(i, this)) != null) {
+            return x0.intValue();
+        }
+        if (this.f == null) {
+            return vxb.v0(null, i, false);
+        }
+        int indexOfKey3 = this.d.indexOfKey(i);
+        if (indexOfKey3 >= 0) {
+            return this.d.valueAt(indexOfKey3);
+        }
+        int i2 = vxb.am.get(i);
+        if (i2 >= 0 && (indexOfKey = this.d.indexOfKey(i2)) >= 0) {
+            return this.d.valueAt(indexOfKey);
+        }
+        return vxb.v0(null, i, false);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        SparseIntArray sparseIntArray = this.e;
+        if (sparseIntArray != null) {
+            sparseIntArray.put(i, i2);
+        }
+    }
+
+    @Override
+    public final int k(int i) {
+        return l(i, false);
+    }
+
+    public final int l(int i, boolean z) {
+        int indexOfKey;
+        SparseIntArray sparseIntArray;
+        int indexOfKey2;
+        if (this.f == null && this.h == null) {
+            return vxb.v0(null, i, false);
+        }
+        if (!z && (sparseIntArray = this.e) != null && (indexOfKey2 = sparseIntArray.indexOfKey(i)) >= 0) {
+            return this.e.valueAt(indexOfKey2);
+        }
+        SparseIntArray sparseIntArray2 = this.d;
+        if (sparseIntArray2 != null && (indexOfKey = sparseIntArray2.indexOfKey(i)) >= 0) {
+            return this.d.valueAt(indexOfKey);
+        }
+        return vxb.v0(null, i, false);
+    }
+
+    public final Drawable m() {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            return drawable;
+        }
+        return vxb.q0();
+    }
+
+    public final void n() {
+        Drawable w97Var;
+        for (Map.Entry entry : vxb.Vl.entrySet()) {
+            String str = (String) entry.getKey();
+            str.getClass();
+            char c = 65535;
+            switch (str.hashCode()) {
+                case -2061232504:
+                    if (str.equals("drawableMsgIn")) {
+                        c = 0;
+                        break;
+                    }
+                    break;
+                case -2005320132:
+                    if (str.equals("drawableMsgInMedia")) {
+                        c = 1;
+                        break;
+                    }
+                    break;
+                case -1656383241:
+                    if (str.equals("drawableMsgInMediaSelected")) {
+                        c = 2;
+                        break;
+                    }
+                    break;
+                case -1451465639:
+                    if (str.equals("drawableMsgOutMedia")) {
+                        c = 3;
+                        break;
+                    }
+                    break;
+                case -1084641786:
+                    if (str.equals("drawableMsgOutSelected")) {
+                        c = 4;
+                        break;
+                    }
+                    break;
+                case -8170988:
+                    if (str.equals("drawableMsgOutMediaSelected")) {
+                        c = 5;
+                        break;
+                    }
+                    break;
+                case 300508483:
+                    if (str.equals("drawableMsgInSelected")) {
+                        c = 6;
+                        break;
+                    }
+                    break;
+                case 526307915:
+                    if (str.equals("drawableMsgOut")) {
+                        c = 7;
+                        break;
+                    }
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    w97Var = new w97(0, false, false, this);
+                    break;
+                case 1:
+                    w97Var = new w97(1, false, false, this);
+                    break;
+                case 2:
+                    w97Var = new w97(1, false, true, this);
+                    break;
+                case 3:
+                    w97Var = new w97(1, true, false, this);
+                    break;
+                case 4:
+                    w97Var = new w97(0, true, true, this);
+                    break;
+                case 5:
+                    w97Var = new w97(1, true, true, this);
+                    break;
+                case 6:
+                    w97Var = new w97(0, false, true, this);
+                    break;
+                case 7:
+                    w97Var = new w97(0, true, false, this);
+                    break;
+                default:
+                    Drawable.ConstantState constantState = ((Drawable) entry.getValue()).getConstantState();
+                    if (constantState != null) {
+                        w97Var = constantState.newDrawable().mutate();
+                    } else {
+                        w97Var = null;
+                    }
+                    if (w97Var != null) {
+                        int intValue = ((Integer) vxb.Wl.get((String) entry.getKey())).intValue();
+                        if (intValue >= 0) {
+                            vxb.A1(i(intValue), w97Var);
+                            break;
+                        }
+                    }
+                    break;
+            }
+            if (w97Var != null) {
+                this.a.put((String) entry.getKey(), w97Var);
+            }
+        }
+    }
+
+    public final void o() {
+        Paint paint;
+        for (Map.Entry entry : vxb.Xl.entrySet()) {
+            Paint paint2 = (Paint) entry.getValue();
+            if (paint2 instanceof TextPaint) {
+                paint = new TextPaint();
+                paint.setTextSize(paint2.getTextSize());
+                paint.setTypeface(paint2.getTypeface());
+            } else {
+                paint = new Paint();
+            }
+            if ((paint2.getFlags() & 1) != 0) {
+                paint.setFlags(1);
+            }
+            int intValue = ((Integer) vxb.Yl.get((String) entry.getKey())).intValue();
+            if (intValue >= 0) {
+                paint.setColor(i(intValue));
+            }
+            this.b.put((String) entry.getKey(), paint);
+        }
+    }
+
+    public final void p(android.graphics.drawable.Drawable r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew1.p(android.graphics.drawable.Drawable):void");
+    }
+
+    public final boolean q(boolean z) {
+        TLRPC.User user;
+        gw1 gw1Var = this.z;
+        if (gw1Var.h == null) {
+            if (z) {
+                if (gw1Var.e == null && (user = gw1Var.f) != null && !user.bot) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void r(defpackage.c24 r14, org.telegram.tgnet.TLRPC.WallPaper r15, boolean r16, java.lang.Boolean r17, boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew1.r(c24, org.telegram.tgnet.TLRPC$WallPaper, boolean, java.lang.Boolean, boolean):void");
+    }
+
+    public final void s(c24 c24Var, TLRPC.WallPaper wallPaper, boolean z) {
+        Drawable drawable;
+        un7 un7Var;
+        int i;
+        int indexOfKey;
+        int i2;
+        ArrayList arrayList;
+        txb txbVar;
+        SparseIntArray sparseIntArray;
+        int indexOfKey2;
+        uxb uxbVar;
+        boolean z2;
+        Drawable drawable2;
+        char c;
+        uxb O0;
+        uxb O02;
+        c24 c24Var2 = c24Var;
+        gw1 gw1Var = this.z;
+        if (gw1Var.Ea != null) {
+            return;
+        }
+        this.f = c24Var2;
+        this.g = wallPaper;
+        if (gw1Var.fragmentView != null) {
+            drawable = gw1Var.m1.getBackgroundImage();
+        } else {
+            drawable = null;
+        }
+        if (drawable instanceof un7) {
+            un7Var = (un7) drawable;
+        } else {
+            un7Var = null;
+        }
+        if (un7Var != null) {
+            i = un7Var.g;
+        } else {
+            i = 0;
+        }
+        if ((c24Var2 == null || c24Var2.a) && wallPaper == null && (indexOfKey = vxb.dm.indexOfKey(vxb.Wc)) >= 0) {
+            vxb.dm.valueAt(indexOfKey);
+        }
+        String str = "Dark Blue";
+        String str2 = "Blue";
+        if (c24Var2 == null && wallPaper == null) {
+            this.d = new SparseIntArray();
+            this.b.clear();
+            this.a.clear();
+            Drawable q0 = vxb.q0();
+            if (q0 instanceof un7) {
+                ((un7) q0).x(i);
+            }
+            this.h = null;
+            if (vxb.I.o() == this.j) {
+                O02 = vxb.I;
+            } else {
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                if (vxb.O0(string) != null && !vxb.O0(string).o()) {
+                    str2 = string;
+                }
+                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                if (vxb.O0(string2) != null && vxb.O0(string2).o()) {
+                    str = string2;
+                }
+                if (this.j) {
+                    O02 = vxb.O0(str);
+                } else {
+                    O02 = vxb.O0(str2);
+                }
+            }
+            vxb.q(O02, false, this.j);
+            p(this.h);
+            this.l = false;
+            t();
+            return;
+        }
+        this.l = false;
+        if (a.b != null) {
+            vxb.G(a.b, false);
+        }
+        if (c24Var2 != null) {
+            int i3 = ((e) this.z).currentAccount;
+            boolean z3 = this.j;
+            ArrayList arrayList2 = c24Var2.f;
+            uxb i4 = c24Var2.i(z3 ? 1 : 0);
+            if (i4 == null) {
+                int i5 = ((b24) c24Var2.f.get(z3 ? 1 : 0)).d;
+                i2 = 0;
+                b24 b24Var = (b24) ((or5) c24Var2.f.get(z3 ? 1 : 0));
+                TLRPC.ThemeSettings b = b24Var.b(i5);
+                TLRPC.TL_theme tL_theme = ((b24) c24Var2.f.get(z3 ? 1 : 0)).b;
+                uxb uxbVar2 = new uxb(vxb.O0(vxb.o0(b)));
+                arrayList = arrayList2;
+                txbVar = uxbVar2.c(b24Var.a(), b, tL_theme, i3, true);
+                uxbVar2.u(txbVar.a);
+                i4 = uxbVar2;
+            } else {
+                i2 = 0;
+                arrayList = arrayList2;
+                SparseArray sparseArray = i4.b0;
+                if (sparseArray != null) {
+                    txbVar = (txb) sparseArray.get(((b24) arrayList.get(z3 ? 1 : 0)).e);
+                } else {
+                    txbVar = null;
+                }
+            }
+            String[] strArr = new String[1];
+            if (i4.b != null) {
+                sparseIntArray = vxb.R0(new File(i4.b), null, strArr);
+            } else {
+                String str3 = i4.d;
+                if (str3 != null) {
+                    sparseIntArray = vxb.R0(null, str3, strArr);
+                } else {
+                    sparseIntArray = new SparseIntArray();
+                }
+            }
+            ((b24) arrayList.get(z3 ? 1 : 0)).g = strArr[i2];
+            if (txbVar != null) {
+                SparseIntArray clone = sparseIntArray.clone();
+                txbVar.d(sparseIntArray, clone);
+                czb czbVar = c24Var2.c;
+                if (czbVar != null && !TextUtils.isEmpty(czbVar.b) && (uxbVar = txbVar.b) != null && uxbVar.b == null && !uxbVar.o()) {
+                    txb.g(clone);
+                }
+                sparseIntArray = clone;
+            }
+            SparseIntArray sparseIntArray2 = vxb.am;
+            for (int i6 = i2; i6 < sparseIntArray2.size(); i6++) {
+                int keyAt = sparseIntArray2.keyAt(i6);
+                int valueAt = sparseIntArray2.valueAt(i6);
+                if (sparseIntArray.indexOfKey(keyAt) < 0 && (indexOfKey2 = sparseIntArray.indexOfKey(valueAt)) >= 0) {
+                    sparseIntArray.put(keyAt, sparseIntArray.valueAt(indexOfKey2));
+                }
+            }
+            int[] iArr = vxb.Zl;
+            for (int i7 = i2; i7 < iArr.length; i7++) {
+                if (sparseIntArray.indexOfKey(i7) < 0) {
+                    sparseIntArray.put(i7, iArr[i7]);
+                }
+            }
+            this.d = sparseIntArray;
+        } else {
+            this.d = new SparseIntArray();
+            i2 = 0;
+        }
+        if (!TextUtils.isEmpty(hh2.h(this.g))) {
+            this.h = gv8.e(this.h, ((e) this.z).currentAccount, this.g, this.j);
+        } else if (wallPaper != null) {
+            this.h = ba2.d(this.h, wallPaper, this.j);
+        } else {
+            if (c24Var2.a) {
+                vxb.F(c24.d(this.j), c24Var2.g(((e) this.z).currentAccount, this.j ? 1 : 0), ((b24) c24Var2.f.get(this.j ? 1 : 0)).g, i, i2);
+                drawable2 = new ColorDrawable(-16777216);
+            } else {
+                int i8 = i(vxb.ye);
+                int i9 = i(vxb.ze);
+                int i10 = i(vxb.Ae);
+                int i11 = i(vxb.Be);
+                un7 un7Var2 = new un7();
+                un7Var2.v(c24Var2.j(this.j ? 1 : 0).settings.intensity, un7Var2.t);
+                TLRPC.Document e = c24Var2.e();
+                if (un7Var2.L == null) {
+                    ImageReceiver imageReceiver = new ImageReceiver(null);
+                    un7Var2.L = imageReceiver;
+                    imageReceiver.setAlpha(0.5f);
+                    un7Var2.L.p0(un7Var2.M);
+                    if (un7Var2.N) {
+                        un7Var2.L.I();
+                    }
+                }
+                un7Var2.L.d0(qt5.b(e), "80_80", null, null, null, 0);
+                un7Var2.L.N(1);
+                un7Var2.L.M(1);
+                un7Var2.i();
+                un7Var2.q(true, i8, i9, i10, i11);
+                un7Var2.x(i);
+                int f = un7Var2.f();
+                boolean z4 = this.j;
+                q11 q11Var = new q11(this, un7Var2, (byte) 19);
+                b24 b24Var2 = (b24) c24Var2.f.get(z4 ? 1 : 0);
+                if (b24Var2 != null && b24Var2.c != null) {
+                    long h = c24Var2.h(z4 ? 1 : 0);
+                    TL_stars.StarGift starGift = b24Var2.c.gift;
+                    TLRPC.Document document = starGift.sticker;
+                    ArrayList<TL_stars.StarGiftAttribute> arrayList3 = starGift.attributes;
+                    if (arrayList3 != null && document == null) {
+                        int size = arrayList3.size();
+                        z2 = z4 ? 1 : 0;
+                        int i12 = 0;
+                        while (true) {
+                            if (i12 >= size) {
+                                break;
+                            }
+                            TL_stars.StarGiftAttribute starGiftAttribute = arrayList3.get(i12);
+                            int i13 = i12 + 1;
+                            int i14 = size;
+                            TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
+                            if (starGiftAttribute2 instanceof TL_stars.starGiftAttributePattern) {
+                                document = ((TL_stars.starGiftAttributePattern) starGiftAttribute2).document;
+                                break;
+                            } else {
+                                size = i14;
+                                i12 = i13;
+                            }
+                        }
+                    } else {
+                        z2 = z4 ? 1 : 0;
+                    }
+                    TLRPC.Document document2 = document;
+                    qt5 b2 = qt5.b(document2);
+                    ImageReceiver imageReceiver2 = new ImageReceiver(null);
+                    imageReceiver2.A1 = false;
+                    imageReceiver2.d0(b2, "40_40_firstframe", null, ".jpg", document2, 1);
+                    imageReceiver2.h1 = new m12(q11Var, h, (byte) 4);
+                    pt5.z().J(imageReceiver2, null);
+                } else {
+                    z2 = z4 ? 1 : 0;
+                }
+                c24Var2 = c24Var;
+                c24Var2.n(this.j ? 1 : 0, new aw1(this, c24Var2, z2, un7Var2, f));
+                drawable2 = un7Var2;
+            }
+            this.h = drawable2;
+        }
+        AnimatorSet animatorSet = this.k;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        if (z) {
+            this.k = new AnimatorSet();
+            if (un7Var != null) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+                ofFloat.addUpdateListener(new zv1(un7Var, (byte) 0));
+                ofFloat.addListener(new cw1(un7Var));
+                ofFloat.setDuration(200L);
+                this.k.playTogether(ofFloat);
+            }
+            Drawable drawable3 = this.h;
+            if (drawable3 instanceof un7) {
+                un7 un7Var3 = (un7) drawable3;
+                un7Var3.u(0.0f);
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat2.addUpdateListener(new zv1(un7Var3, (byte) 1));
+                ofFloat2.addListener(new dw1(un7Var3));
+                ofFloat2.setDuration(250L);
+                this.k.playTogether(ofFloat2);
+            }
+            this.k.start();
+        }
+        if (c24Var2 == null && this.z.l6 >= 0) {
+            if (vxb.I.o() == this.j) {
+                O0 = vxb.I;
+            } else {
+                SharedPreferences sharedPreferences2 = a.b.getSharedPreferences("themeconfig", 0);
+                String string3 = sharedPreferences2.getString("lastDayTheme", "Blue");
+                if (vxb.O0(string3) != null && !vxb.O0(string3).o()) {
+                    str2 = string3;
+                }
+                String string4 = sharedPreferences2.getString("lastDarkTheme", "Dark Blue");
+                if (vxb.O0(string4) != null && vxb.O0(string4).o()) {
+                    str = string4;
+                }
+                if (this.j) {
+                    O0 = vxb.O0(str);
+                } else {
+                    O0 = vxb.O0(str2);
+                }
+            }
+            c = 0;
+            vxb.q(O0, false, this.j);
+        } else {
+            c = 0;
+        }
+        int i15 = bm.q(this.h)[c];
+        n();
+        o();
+        p(this.h);
+        u(1.0f);
+    }
+
+    public final void t() {
+        boolean z;
+        gw1 gw1Var = this.z;
+        if (gw1Var.Ea == null && this.f == null && this.g == null) {
+            if (gw1Var.Q7() && !doa.C0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z || this.l) {
+                this.l = z;
+                this.b.clear();
+                this.a.clear();
+                if (z) {
+                    if (a.b != null) {
+                        vxb.G(a.b, false);
+                    }
+                    n();
+                    o();
+                }
+                p(vxb.q0());
+                u(1.0f);
+            }
+        }
+    }
+
+    public final void u(float f) {
+        int i;
+        int l;
+        int i2;
+        int l2;
+        int i3;
+        int l3;
+        Bitmap bitmap;
+        int i4;
+        if (!this.b.isEmpty()) {
+            int i5 = this.u;
+            boolean Q7 = this.z.Q7();
+            int i6 = -1;
+            if (this.v) {
+                l = -1;
+            } else {
+                if (Q7) {
+                    i = vxb.za;
+                } else {
+                    i = vxb.Tc;
+                }
+                l = l(i, true);
+            }
+            if (this.v) {
+                l2 = -1;
+            } else {
+                if (Q7) {
+                    i2 = vxb.za;
+                } else {
+                    i2 = vxb.Uc;
+                }
+                l2 = l(i2, true);
+            }
+            if (this.v) {
+                l3 = -1;
+            } else {
+                if (Q7) {
+                    i3 = vxb.Ba;
+                } else {
+                    i3 = vxb.Uc;
+                }
+                l3 = l(i3, true);
+            }
+            if (!this.v) {
+                if (Q7) {
+                    i4 = vxb.Aa;
+                } else {
+                    i4 = vxb.Vc;
+                }
+                i6 = l(i4, true);
+            }
+            int i7 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            if (i7 != 0) {
+                i5 = hp2.f(f, this.s, i5);
+                l = hp2.f(f, this.o, l);
+                l2 = hp2.f(f, this.p, l2);
+                l3 = hp2.f(f, this.q, l3);
+                i6 = hp2.f(f, this.r, i6);
+            }
+            boolean z = this.v;
+            sha shaVar = this.c;
+            if (!z) {
+                shaVar.i(1).c.a(i5);
+                shaVar.i(2).c.a(i5);
+            }
+            Paint c = c("paintChatActionText");
+            if (c != null) {
+                ((TextPaint) c).linkColor = l2;
+                c("paintChatActionText").setColor(l);
+                c("paintChatBotButton").setColor(l3);
+            }
+            vxb.A1(l, getDrawable("drawableMsgStickerCheck"));
+            vxb.A1(l, getDrawable("drawableMsgStickerClock"));
+            vxb.A1(l, getDrawable("drawableMsgStickerHalfCheck"));
+            vxb.A1(l, getDrawable("drawableMsgStickerPinned"));
+            vxb.A1(l, getDrawable("drawableMsgStickerReplies"));
+            vxb.A1(l, getDrawable("drawableMsgStickerViews"));
+            vxb.A1(i6, getDrawable("drawableBotInline"));
+            vxb.A1(i6, getDrawable("drawableBotLink"));
+            vxb.A1(i6, getDrawable("drawableBotLock"));
+            vxb.A1(i6, getDrawable("drawable_botInvite"));
+            vxb.A1(i6, getDrawable("drawableCommentSticker"));
+            vxb.A1(i6, getDrawable("drawableGoIcon"));
+            vxb.A1(i6, getDrawable("drawableReplyIcon"));
+            vxb.A1(i6, getDrawable("drawableShareIcon"));
+            Bitmap bitmap2 = null;
+            if (i7 != 0) {
+                bitmap = this.t;
+            } else {
+                bitmap = null;
+            }
+            shaVar.getClass();
+            if (i7 < 0) {
+                bitmap2 = bitmap;
+            }
+            if (shaVar.h == bitmap2 && (bitmap2 == null || shaVar.i == f)) {
+                return;
+            }
+            shaVar.h = bitmap2;
+            shaVar.i = f;
+            shaVar.j++;
+        }
+    }
+
+    @Override
+    public final rxb h() {
+        return this;
     }
 }

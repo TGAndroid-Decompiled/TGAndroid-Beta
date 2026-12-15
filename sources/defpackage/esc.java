@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class esc implements View.OnClickListener {
-    public final byte a;
-    public final vsc b;
-    public final VoIPService c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class esc extends x1 {
+    public static final Parcelable.Creator<esc> CREATOR = new w1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public esc(vsc vscVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = vscVar;
-        this.c = voIPService;
+    public esc(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? esc.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return ms9.k(sb, this.c, "}");
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        vsc vscVar = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new gsc(vscVar, (byte) 8));
-                int i = vscVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    return;
-                }
-                return;
-            default:
-                am.f3(new gsc(vscVar, (byte) 10));
-                int i2 = vscVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

@@ -1,48 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class f19 implements Runnable {
-    public final byte a;
-    public final aoa b;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class f19 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    public f19(aoa aoaVar, byte b) {
-        this.a = b;
-        this.b = aoaVar;
+    public f19(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        aoa aoaVar = this.b;
-        switch (b) {
-            case 0:
-                e5b e5bVar = aoaVar.e;
-                e5bVar.getClass();
-                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
-                int i = e5bVar.a;
-                reorderstargiftcollections.peer = li7.s1(i).j1(e5bVar.b);
-                ArrayList arrayList = e5bVar.e;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
-                }
-                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
-                e5bVar.j();
-                return;
-            case 1:
-                aoaVar.setReorderingCollections(true);
-                return;
-            case 2:
-                aoaVar.a();
-                return;
-            default:
-                aoaVar.s();
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof f19) && this.f == ((f19) obj).f) {
+            return true;
         }
+        return false;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public f19(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public f19(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public f19(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

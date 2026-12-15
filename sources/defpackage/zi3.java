@@ -1,34 +1,32 @@
 package defpackage;
-public final class zi3 implements sk7 {
-    public final byte a;
-    public final am3 b;
 
-    public zi3(am3 am3Var, byte b) {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class zi3 implements Runnable {
+    public final byte a;
+    public final kj3 b;
+
+    public zi3(kj3 kj3Var, byte b) {
         this.a = b;
-        this.b = am3Var;
+        this.b = kj3Var;
     }
 
     @Override
-    public final void a(int i) {
+    public final void run() {
         byte b = this.a;
-        boolean z = true;
-        am3 am3Var = this.b;
+        kj3 kj3Var = this.b;
         switch (b) {
             case 0:
-                if (i == 0) {
-                    z = false;
+                kj3Var.p(true, false);
+                return;
+            case 1:
+                sm5 sm5Var = kj3Var.K;
+                if (sm5Var != null) {
+                    sm5Var.f(true);
                 }
-                am3Var.W1 = z;
-                li7.f1().edit().putBoolean("askAboutContacts", am3Var.W1).apply();
-                am3Var.C2(false);
+                kj3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             default:
-                if (i == 0) {
-                    z = false;
-                }
-                am3Var.W1 = z;
-                li7.f1().edit().putBoolean("askAboutContacts", am3Var.W1).commit();
-                am3Var.C2(false);
+                kj3Var.c();
                 return;
         }
     }

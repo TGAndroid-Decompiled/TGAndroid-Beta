@@ -18,46 +18,46 @@ public final class l62 implements Runnable {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         switch (b) {
             case 0:
-                boolean z = ChatAttachAlertPhotoLayout.J1;
+                boolean z = ChatAttachAlertPhotoLayout.W1;
                 chatAttachAlertPhotoLayout.N.setVisibility(8);
                 return;
             case 1:
-                boolean z2 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.M0(false);
+                boolean z2 = ChatAttachAlertPhotoLayout.W1;
+                chatAttachAlertPhotoLayout.T0(false);
                 chatAttachAlertPhotoLayout.z0 = null;
                 return;
             case 2:
-                boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.M0(false);
+                boolean z3 = ChatAttachAlertPhotoLayout.W1;
+                chatAttachAlertPhotoLayout.T0(false);
                 chatAttachAlertPhotoLayout.z0 = null;
                 return;
             case 3:
-                boolean z4 = ChatAttachAlertPhotoLayout.J1;
+                boolean z4 = ChatAttachAlertPhotoLayout.W1;
                 chatAttachAlertPhotoLayout.S.f();
                 return;
             case 4:
-                boolean z5 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.g0();
+                boolean z5 = ChatAttachAlertPhotoLayout.W1;
+                chatAttachAlertPhotoLayout.i0();
                 return;
             case 5:
-                boolean z6 = ChatAttachAlertPhotoLayout.J1;
-                qta qtaVar = chatAttachAlertPhotoLayout.d.h2;
+                boolean z6 = ChatAttachAlertPhotoLayout.W1;
+                yua yuaVar = chatAttachAlertPhotoLayout.d.h2;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
-                zta menuOverlay = qtaVar.getMenuOverlay();
-                if (menuOverlay != null && qtaVar.c.a[0] != null && qtaVar.getTitlesAlpha() > 0.0f) {
-                    if (menuOverlay.e(qtaVar) && menuOverlay.I) {
+                hva menuOverlay = yuaVar.getMenuOverlay();
+                if (menuOverlay != null && yuaVar.c.a[0] != null && yuaVar.getTitlesAlpha() > 0.0f) {
+                    if (menuOverlay.e(yuaVar) && menuOverlay.I) {
                         menuOverlay.a(true);
                         return;
                     } else {
-                        menuOverlay.f(qtaVar, null, popupLayout);
+                        menuOverlay.f(yuaVar, null, popupLayout);
                         return;
                     }
                 }
                 return;
             case 6:
-                boolean z7 = ChatAttachAlertPhotoLayout.J1;
+                boolean z7 = ChatAttachAlertPhotoLayout.W1;
                 b32 b32Var = chatAttachAlertPhotoLayout.d;
-                if (sd.b(b32Var.k1.getParentActivity(), "android.permission.CAMERA") != 0) {
+                if (td.b(b32Var.k1.getParentActivity(), "android.permission.CAMERA") != 0) {
                     try {
                         b32Var.k1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
                         return;
@@ -65,10 +65,10 @@ public final class l62 implements Runnable {
                         return;
                     }
                 }
-                chatAttachAlertPhotoLayout.B0();
+                chatAttachAlertPhotoLayout.I0();
                 return;
             default:
-                boolean z8 = ChatAttachAlertPhotoLayout.J1;
+                boolean z8 = ChatAttachAlertPhotoLayout.W1;
                 try {
                     int i = Build.VERSION.SDK_INT;
                     b32 b32Var2 = chatAttachAlertPhotoLayout.d;

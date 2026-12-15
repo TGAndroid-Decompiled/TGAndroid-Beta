@@ -1,23 +1,27 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class i0e {
-    public static final l1e a = new Object();
-    public static final m1e b = new Object();
+import java.util.concurrent.Executor;
+public final class i0e implements Executor {
+    public static final i0e a;
+    public static final i0e[] b;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) jde.l(j, obj);
-        if (list instanceof d0e) {
-            unmodifiableList = ((d0e) list).g();
-        } else if (l1e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        jde.d(j, obj, unmodifiableList);
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new i0e[]{r0};
     }
 
-    public abstract void b(lwd lwdVar, lwd lwdVar2, long j);
+    public static i0e[] values() {
+        return (i0e[]) b.clone();
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
+    }
 }

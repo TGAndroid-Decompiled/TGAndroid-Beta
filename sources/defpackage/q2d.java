@@ -1,15 +1,15 @@
 package defpackage;
-public final class q2d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public int k;
-    public float l;
+public final class q2d implements Runnable {
+    public final byte a;
+    public final Object b;
+
+    public q2d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q2d.run():void");
+    }
 }

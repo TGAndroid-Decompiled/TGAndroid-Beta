@@ -1,4 +1,15 @@
 package defpackage;
-public interface kb9 {
-    void f(mb9 mb9Var, int i);
+public abstract class kb9 {
+    public static final s3 a;
+
+    static {
+        rb4 rb4Var;
+        Integer num = d16.a;
+        if (num != null && num.intValue() < 34) {
+            rb4Var = new rb4();
+        } else {
+            rb4Var = new Object();
+        }
+        a = rb4Var;
+    }
 }

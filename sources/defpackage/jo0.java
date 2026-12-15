@@ -6,30 +6,30 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
-public final class jo0 extends crc {
+public final class jo0 extends vsc {
     private final Path W;
     public final Paint a0;
     public boolean b0;
     public boolean c0;
     public final boolean d0;
-    public final jaa e0;
-    public final ewb f0;
+    public final oba e0;
+    public final rxb f0;
     public final jp0 g0;
     public final mo0 h0;
 
-    public jo0(mo0 mo0Var, Context context, jaa jaaVar, ewb ewbVar, jp0 jp0Var) {
+    public jo0(mo0 mo0Var, Context context, oba obaVar, rxb rxbVar, jp0 jp0Var) {
         super(context, null);
         this.h0 = mo0Var;
-        this.e0 = jaaVar;
-        this.f0 = ewbVar;
+        this.e0 = obaVar;
+        this.f0 = rxbVar;
         this.g0 = jp0Var;
         this.W = new Path();
         this.a0 = new Paint(1);
-        this.d0 = am.R1();
+        this.d0 = bm.R1();
     }
 
     @Override
-    public final boolean c(MotionEvent motionEvent) {
+    public final boolean d(MotionEvent motionEvent) {
         if (this.h0.h1.getCurrentPosition() == 1) {
             return true;
         }
@@ -43,23 +43,23 @@ public final class jo0 extends crc {
         float f;
         mo0 mo0Var = this.h0;
         jo0 jo0Var = mo0Var.h1;
-        int w0 = jwb.w0(jwb.h5, this.f0);
+        int u0 = vxb.u0(vxb.b5, this.f0);
         Paint paint = this.a0;
-        paint.setColor(w0);
+        paint.setColor(u0);
         if (this.b0) {
-            int i3 = -am.M(16.0f);
+            int i3 = -bm.M(16.0f);
             jp0 jp0Var = this.g0;
             int i4 = jp0Var.j2;
             if (jp0Var.k1.getVisibility() == 0) {
-                i = am.M(16.0f) + am.m;
+                i = bm.M(16.0f) + bm.m;
             } else {
                 i = 0;
             }
-            int M = am.M(10.0f) + Math.max(i3, i4 - i);
-            jaa jaaVar = this.e0;
-            int i5 = jaaVar.k2;
-            if (jaaVar.d2.c == 1.0f) {
-                i2 = am.m;
+            int M = bm.M(10.0f) + Math.max(i3, i4 - i);
+            oba obaVar = this.e0;
+            int i5 = obaVar.k2;
+            if (obaVar.d2.c == 1.0f) {
+                i2 = bm.m;
             } else {
                 i2 = 0;
             }
@@ -81,9 +81,9 @@ public final class jo0 extends crc {
                 }
             }
             int i6 = (int) f;
-            float M2 = am.M(14.0f);
-            RectF rectF = am.P;
-            rectF.set(0.0f, i6, getWidth(), am.M(8.0f) + getHeight());
+            float M2 = bm.M(14.0f);
+            RectF rectF = bm.P;
+            rectF.set(0.0f, i6, getWidth(), bm.M(8.0f) + getHeight());
             canvas.drawRoundRect(rectF, M2, M2, paint);
             canvas.save();
             this.W.rewind();
@@ -121,13 +121,13 @@ public final class jo0 extends crc {
     }
 
     @Override
-    public final void s() {
+    public final void t() {
         this.b0 = false;
         this.h0.h1.invalidate();
     }
 
     @Override
-    public final void u(boolean z) {
+    public final void w(boolean z) {
         mo0 mo0Var = this.h0;
         jo0 jo0Var = mo0Var.h1;
         float positionAnimated = jo0Var.getPositionAnimated();
@@ -135,7 +135,7 @@ public final class jo0 extends crc {
             if (!this.b0) {
                 this.b0 = true;
                 if (mo0Var.d) {
-                    am.w1(mo0Var.i1.b);
+                    bm.w1(mo0Var.i1.b);
                 }
             }
         } else {

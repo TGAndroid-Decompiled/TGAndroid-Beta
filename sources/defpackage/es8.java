@@ -1,70 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class es8 extends FrameLayout {
-    public final byte a = 1;
-    public final fs8 b;
+import android.os.Build;
+import android.text.PrecomputedText;
+import android.text.TextDirectionHeuristic;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class es8 {
+    public final TextPaint a;
+    public final TextDirectionHeuristic b;
+    public final int c;
+    public final int d;
 
-    public es8(Context context, ewb ewbVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, b1f.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        hxb.Y(textView, hxb.g(jwb.G6, 100), ewbVar);
-        textView.setTextSize(1, 13.0f);
-        gp9.q(textView, 17, null, 2131743430);
-        linearLayout.addView(textView, b1f.t(-1, -2, 0, 16, 17, 17, 16));
-        fs8 fs8Var = new fs8(ewbVar, context, false);
-        this.b = fs8Var;
-        String M0 = jh6.M0(2131743431, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new wo2(0, context.getDrawable(2131232319)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        fs8Var.f.setText(spannableStringBuilder);
-        linearLayout.addView(fs8Var, b1f.t(-1, 48, 0, 16, 0, 16, 16));
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
-        ds8 ds8Var;
-        ds8 ds8Var2;
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                fs8 fs8Var = this.b;
-                if (fs8Var.r && (ds8Var2 = fs8Var.h) != null) {
-                    charSequence = ds8Var2.getText();
-                } else {
-                    charSequence = null;
-                }
-                if (charSequence == null && (ds8Var = fs8Var.f) != null) {
-                    charSequence = ds8Var.getText();
-                }
-                if (charSequence != null) {
-                    accessibilityNodeInfo.setText(charSequence);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(charSequence);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
+    public es8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
         }
+        this.a = textPaint;
+        this.b = textDirectionHeuristic;
+        this.c = i;
+        this.d = i2;
     }
 
-    public es8(fs8 fs8Var, Context context) {
-        super(context);
-        this.b = fs8Var;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof es8) {
+                es8 es8Var = (es8) obj;
+                int i = es8Var.c;
+                TextPaint textPaint = es8Var.a;
+                if (this.c == i && this.d == es8Var.d) {
+                    TextPaint textPaint2 = this.a;
+                    if (textPaint2.getTextSize() == textPaint.getTextSize() && textPaint2.getTextScaleX() == textPaint.getTextScaleX() && textPaint2.getTextSkewX() == textPaint.getTextSkewX() && textPaint2.getLetterSpacing() == textPaint.getLetterSpacing() && TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) && textPaint2.getFlags() == textPaint.getFlags()) {
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
+                                return false;
+                            }
+                        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
+                            return false;
+                        }
+                        if (textPaint2.getTypeface() == null) {
+                            if (textPaint.getTypeface() != null) {
+                                return false;
+                            }
+                        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
+                            return false;
+                        }
+                        if (this.b == es8Var.b) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        TextDirectionHeuristic textDirectionHeuristic = this.b;
+        int i2 = this.d;
+        int i3 = this.c;
+        TextPaint textPaint = this.a;
+        if (i >= 24) {
+            return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+        }
+        return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{");
+        StringBuilder sb2 = new StringBuilder("textSize=");
+        TextPaint textPaint = this.a;
+        sb2.append(textPaint.getTextSize());
+        sb.append(sb2.toString());
+        sb.append(", textScaleX=" + textPaint.getTextScaleX());
+        sb.append(", textSkewX=" + textPaint.getTextSkewX());
+        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
+        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            sb.append(", textLocale=" + textPaint.getTextLocales());
+        } else {
+            sb.append(", textLocale=" + textPaint.getTextLocale());
+        }
+        sb.append(", typeface=" + textPaint.getTypeface());
+        if (i >= 26) {
+            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
+        }
+        sb.append(", textDir=" + this.b);
+        sb.append(", breakStrategy=" + this.c);
+        sb.append(", hyphenationFrequency=" + this.d);
+        sb.append("}");
+        return sb.toString();
+    }
+
+    public es8(PrecomputedText.Params params) {
+        this.a = params.getTextPaint();
+        this.b = params.getTextDirection();
+        this.c = params.getBreakStrategy();
+        this.d = params.getHyphenationFrequency();
     }
 }

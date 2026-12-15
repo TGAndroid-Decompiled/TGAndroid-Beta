@@ -1,40 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class ewc extends View {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ewc extends AnimatorListenerAdapter {
     public final byte a;
-    public final gwc b;
+    public final fwc b;
 
-    public ewc(gwc gwcVar, Context context, byte b) {
-        super(context);
+    public ewc(fwc fwcVar, byte b) {
         this.a = b;
-        this.b = gwcVar;
+        this.b = fwcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = -1;
-        gwc gwcVar = this.b;
+        fwc fwcVar = this.b;
         switch (b) {
             case 0:
-                RectF rectF = am.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!gwcVar.j0) {
-                    i = gwcVar.k0;
-                }
-                gwcVar.j(canvas, rectF, i, 1.0f);
+                fwcVar.b.setVisibility(8);
                 return;
             default:
-                RectF rectF2 = am.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!gwcVar.j0) {
-                    i = gwcVar.k0;
-                }
-                gwcVar.e(canvas, rectF2, i, 1.0f);
+                fwcVar.c.setVisibility(8);
                 return;
         }
     }

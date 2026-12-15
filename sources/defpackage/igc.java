@@ -1,29 +1,55 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class igc extends URLSpan {
-    public final bvb a;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class igc extends ar4 implements RunnableFuture {
+    public volatile hgc n;
 
-    public igc(String str, bvb bvbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = bvbVar;
+    public igc(Callable callable) {
+        this.n = new hgc(this, callable);
     }
 
     @Override
-    public final void onClick(View view) {
-        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        bvb bvbVar = this.a;
-        if (bvbVar != null) {
-            bvbVar.a(textPaint);
+    public final void d() {
+        hgc hgcVar;
+        Object obj = this.a;
+        if ((obj instanceof i2) && ((i2) obj).a && (hgcVar = this.n) != null) {
+            pw pwVar = hgc.e;
+            pw pwVar2 = hgc.d;
+            Runnable runnable = (Runnable) hgcVar.get();
+            if (runnable instanceof Thread) {
+                ay5 ay5Var = new ay5(hgcVar);
+                ay5Var.a(Thread.currentThread());
+                if (hgcVar.compareAndSet(runnable, ay5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) hgcVar.getAndSet(pwVar2)) == pwVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
+                }
+            }
         }
-        textPaint.setUnderlineText(true);
+        this.n = null;
+    }
+
+    @Override
+    public final String j() {
+        hgc hgcVar = this.n;
+        if (hgcVar != null) {
+            return "task=[" + hgcVar + "]";
+        }
+        return super.j();
+    }
+
+    @Override
+    public final void run() {
+        hgc hgcVar = this.n;
+        if (hgcVar != null) {
+            hgcVar.run();
+        }
+        this.n = null;
     }
 }

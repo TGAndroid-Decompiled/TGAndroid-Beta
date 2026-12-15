@@ -1,87 +1,52 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.graphics.Point;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-public final class ig0 extends k43 {
-    public final bpd b;
-
-    public ig0(bpd bpdVar) {
-        super((byte) 2);
-        this.b = bpdVar;
-    }
+import android.os.Parcelable;
+public final class ig0 extends c4 {
+    public static final Parcelable.Creator<ig0> CREATOR = new tod((byte) 14);
+    public ag0 E;
+    public byte[] F;
+    public boolean G;
+    public int a;
+    public String b;
+    public String c;
+    public int d;
+    public Point[] e;
+    public bg0 f;
+    public eg0 h;
+    public fg0 n;
+    public hg0 r;
+    public gg0 s;
+    public cg0 w;
+    public yf0 x;
+    public zf0 y;
 
     @Override
-    public final void d() {
-        super.d();
-        this.b.l();
-    }
-
-    public final SparseArray h(wo3 wo3Var) {
-        hg0[] hg0VarArr;
-        if (wo3Var != null) {
-            iqf b = iqf.b(wo3Var);
-            Bitmap bitmap = (Bitmap) wo3Var.d;
-            bpd bpdVar = this.b;
-            if (bitmap != null) {
-                if (!bpdVar.k()) {
-                    hg0VarArr = new hg0[0];
-                } else {
-                    try {
-                        hy7 hy7Var = new hy7(bitmap);
-                        nif nifVar = (nif) bpdVar.m();
-                        f5f.h(nifVar);
-                        Parcel a = nifVar.a();
-                        int i = t0e.a;
-                        a.writeStrongBinder(hy7Var);
-                        t0e.a(a, b);
-                        Parcel S = nifVar.S(a, 2);
-                        hg0[] hg0VarArr2 = (hg0[]) S.createTypedArray(hg0.CREATOR);
-                        S.recycle();
-                        hg0VarArr = hg0VarArr2;
-                    } catch (RemoteException e) {
-                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
-                        hg0VarArr = new hg0[0];
-                    }
-                }
-                if (hg0VarArr == null) {
-                    ih6.i("Internal barcode detector error; check logcat output.");
-                    return null;
-                }
-            } else {
-                ByteBuffer v = wo3Var.v();
-                f5f.h(v);
-                if (!bpdVar.k()) {
-                    hg0VarArr = new hg0[0];
-                } else {
-                    try {
-                        hy7 hy7Var2 = new hy7(v);
-                        nif nifVar2 = (nif) bpdVar.m();
-                        f5f.h(nifVar2);
-                        Parcel a2 = nifVar2.a();
-                        int i2 = t0e.a;
-                        a2.writeStrongBinder(hy7Var2);
-                        t0e.a(a2, b);
-                        Parcel S2 = nifVar2.S(a2, 1);
-                        hg0[] hg0VarArr3 = (hg0[]) S2.createTypedArray(hg0.CREATOR);
-                        S2.recycle();
-                        hg0VarArr = hg0VarArr3;
-                    } catch (RemoteException e2) {
-                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
-                        hg0VarArr = new hg0[0];
-                    }
-                }
-            }
-            SparseArray sparseArray = new SparseArray(hg0VarArr.length);
-            for (hg0 hg0Var : hg0VarArr) {
-                sparseArray.append(hg0Var.b.hashCode(), hg0Var);
-            }
-            return sparseArray;
-        }
-        ih6.i("No frame supplied.");
-        return null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        int i2 = this.a;
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        c9f.l(parcel, 3, this.b);
+        c9f.l(parcel, 4, this.c);
+        int i3 = this.d;
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(i3);
+        c9f.o(parcel, 6, this.e, i);
+        c9f.k(parcel, 7, this.f, i);
+        c9f.k(parcel, 8, this.h, i);
+        c9f.k(parcel, 9, this.n, i);
+        c9f.k(parcel, 10, this.r, i);
+        c9f.k(parcel, 11, this.s, i);
+        c9f.k(parcel, 12, this.w, i);
+        c9f.k(parcel, 13, this.x, i);
+        c9f.k(parcel, 14, this.y, i);
+        c9f.k(parcel, 15, this.E, i);
+        c9f.c(parcel, 16, this.F);
+        boolean z = this.G;
+        c9f.q(parcel, 17, 4);
+        parcel.writeInt(z ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

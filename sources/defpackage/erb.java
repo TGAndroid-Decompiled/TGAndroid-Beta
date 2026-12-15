@@ -1,35 +1,81 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class erb extends ViewGroup.MarginLayoutParams {
-    public grb a;
-    public grb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class erb implements Vector.TLDeserializer {
+    public final byte a;
 
-    public erb() {
-        super(-2, -2);
-        grb grbVar = grb.e;
-        this.a = grbVar;
-        this.b = grbVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = grbVar;
-        this.b = grbVar;
+    public erb(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
         }
-        if (obj == null || erb.class != obj.getClass()) {
-            return false;
-        }
-        erb erbVar = (erb) obj;
-        if (this.b.equals(erbVar.b) && this.a.equals(erbVar.a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

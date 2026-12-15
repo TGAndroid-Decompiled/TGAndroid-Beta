@@ -1,15 +1,26 @@
 package defpackage;
-public final class w48 implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public w48(Object obj, byte b) {
+import android.content.DialogInterface;
+public final class w48 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final o58 b;
+
+    public w48(o58 o58Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = o58Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w48.run():void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        o58 o58Var = this.b;
+        switch (b) {
+            case 0:
+                o58Var.s0(false);
+                return;
+            default:
+                o58Var.s0(false);
+                return;
+        }
     }
 }

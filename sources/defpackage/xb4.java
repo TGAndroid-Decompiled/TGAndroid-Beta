@@ -1,25 +1,25 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class xb4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class xb4 extends yhc {
+    public static final int b = 0;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof xb4) {
-            xb4 xb4Var = (xb4) obj;
-            if (this.a == xb4Var.a && this.b == xb4Var.b && this.d == xb4Var.d && TextUtils.equals(this.c, xb4Var.c)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    static {
+        yhc.h(new yhc());
     }
 
-    public final int hashCode() {
-        int i = this.b * 7;
-        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        yb4 yb4Var = (yb4) view;
+        yb4Var.a((TLRPC.StickerSetCovered) zhcVar.H, z, zhcVar.u, false);
+        yb4Var.f.a(zhcVar.u, false);
+        yb4Var.setAddOnClickListener(zhcVar.E);
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new yb4(context, rxbVar);
     }
 }

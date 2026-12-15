@@ -1,382 +1,161 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-public class lf0 extends View {
-    public ysb E;
-    private Path F;
-    public ColorMatrixColorFilter G;
-    public ImageReceiver a;
-    public ImageReceiver b;
-    public int c;
-    public int d;
-    public pm e;
-    public ColorFilter f;
-    public zc0 h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public ValueAnimator y;
+import android.widget.TextView;
+import org.telegram.messenger.MediaController;
+public final class lf0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public lf0(Context context) {
-        super(context);
-        this.c = -1;
-        this.d = -1;
-        this.x = true;
-        ImageReceiver d = d();
-        this.a = d;
-        d.o1 = 0.0f;
-        d.A1 = true;
-        d.h1 = new m0(this, (byte) 28);
-    }
-
-    public final void b() {
-        Bitmap n;
-        if (this.r && this.b.n() == null && this.a.n() != null && (n = this.a.n()) != null && !n.isRecycled()) {
-            this.b.f0(Utilities.D(n, false));
-            invalidate();
-        }
-    }
-
-    public final void c() {
-        this.a.f();
-    }
-
-    public ImageReceiver d() {
-        return new ImageReceiver(this);
-    }
-
-    public final void e(Canvas canvas) {
-        float measuredWidth;
-        float measuredHeight;
-        int i;
-        if (this.E == null) {
-            return;
-        }
-        Path path = this.F;
-        if (path == null) {
-            this.F = new Path();
-        } else {
-            path.rewind();
-        }
-        int i2 = this.c;
-        if (i2 != -1 && (i = this.d) != -1) {
-            measuredWidth = i2;
-            measuredHeight = i;
-        } else {
-            measuredWidth = getMeasuredWidth();
-            measuredHeight = getMeasuredHeight();
-        }
-        float M = this.E.c + am.M(18.0f);
-        float f = (measuredWidth - M) / 2.0f;
-        float f2 = measuredHeight / 2.0f;
-        RectF rectF = am.P;
-        float M2 = am.M(28.0f) / 2.0f;
-        rectF.set(f, f2 - M2, M + f, f2 + M2);
-        this.F.addRoundRect(rectF, M2, M2, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.F);
-        ImageReceiver imageReceiver = this.b;
-        if (imageReceiver != null && this.s) {
-            imageReceiver.p1 = this.G;
-            float alpha = imageReceiver.getAlpha();
-            this.b.setAlpha(1.0f);
-            this.b.h(canvas, null);
-            this.b.setAlpha(alpha);
-            this.b.p1 = null;
-        }
-        this.E.c(f + am.M(9.0f), f2, 1.0f, -1, canvas);
-        canvas.restore();
-    }
-
-    public final void f() {
-        if (this.r) {
-            if (this.b.n() != null && !this.b.n().isRecycled()) {
-                this.b.n().recycle();
-            }
-            this.b.g0(null);
-            b();
-        }
-    }
-
-    public final void g(TLObject tLObject, zc0 zc0Var) {
-        this.a.U(tLObject, zc0Var, null);
-        f();
-    }
-
-    public pm getAnimatedEmojiDrawable() {
-        return this.e;
-    }
-
-    public zc0 getAvatarDrawable() {
-        zc0 zc0Var = this.h;
-        if (zc0Var == null) {
-            zc0 zc0Var2 = new zc0((ewb) null);
-            this.h = zc0Var2;
-            return zc0Var2;
-        }
-        return zc0Var;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.a;
-    }
-
-    public int[] getRoundRadius() {
-        return this.a.X0;
-    }
-
-    public final void i(int i, long j, vs5 vs5Var, vs5 vs5Var2, Object obj, String str, String str2, String str3) {
-        this.a.Z(vs5Var, str, vs5Var2, str2, null, j, str3, obj, i);
-        f();
-    }
-
-    public final void j(vs5 vs5Var, String str, vs5 vs5Var2, String str2, int i, Object obj) {
-        l(vs5Var, str, vs5Var2, str2, null, null, i, obj);
-    }
-
-    public final void k(vs5 vs5Var, String str, vs5 vs5Var2, String str2, Drawable drawable, Object obj) {
-        this.a.Y(vs5Var, str, vs5Var2, str2, null, null, drawable, 0L, null, obj, 1);
-        f();
-    }
-
-    public final void l(vs5 vs5Var, String str, vs5 vs5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
-        this.a.Z(vs5Var, str, vs5Var2, str2, drawable, i, str3, obj, 0);
-        f();
-    }
-
-    public final void n(vs5 vs5Var, String str, Drawable drawable, Object obj) {
-        l(vs5Var, str, null, null, drawable, null, 0, obj);
-    }
-
-    public final void o(vs5 vs5Var, String str, String str2, Drawable drawable, Object obj) {
-        l(vs5Var, str, null, null, drawable, str2, 0, obj);
+    public lf0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.n = true;
-        if (this.x) {
-            this.a.I();
-        }
-        if (this.s) {
-            this.b.I();
-        }
-        pm pmVar = this.e;
-        if (pmVar != null) {
-            pmVar.b(this);
-        }
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.n = false;
-        if (this.x) {
-            this.a.K();
-        }
-        if (this.s) {
-            this.b.K();
-        }
-        pm pmVar = this.e;
-        if (pmVar != null) {
-            pmVar.o(this);
-        }
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        int i;
-        ColorFilter colorFilter;
-        pm pmVar = this.e;
-        if (pmVar != null) {
-            imageReceiver = pmVar.k;
-        } else {
-            imageReceiver = this.a;
-        }
-        if (imageReceiver != null) {
-            if (pmVar != null && (colorFilter = this.f) != null) {
-                pmVar.setColorFilter(colorFilter);
-            }
-            int i2 = this.c;
-            if (i2 != -1 && (i = this.d) != -1) {
-                if (this.w) {
-                    imageReceiver.i0(0.0f, 0.0f, i2, i);
-                    if (this.s) {
-                        this.b.i0(0.0f, 0.0f, this.c, this.d);
-                    }
-                } else {
-                    int height = getHeight();
-                    int i3 = this.d;
-                    imageReceiver.i0((getWidth() - this.c) / 2, (height - i3) / 2, this.c, i3);
-                    if (this.s) {
-                        int height2 = getHeight();
-                        int i4 = this.d;
-                        this.b.i0((getWidth() - this.c) / 2, (height2 - i4) / 2, this.c, i4);
-                    }
-                }
-            } else {
-                imageReceiver.i0(0.0f, 0.0f, getWidth(), getHeight());
-                if (this.s) {
-                    this.b.i0(0.0f, 0.0f, getWidth(), getHeight());
-                }
-            }
-            imageReceiver.h(canvas, null);
-            if (this.s) {
-                this.b.h(canvas, null);
-            }
-        }
-    }
-
-    public final void p(String str, String str2, Drawable drawable) {
-        l(vs5.g(str), str2, null, null, drawable, null, 0, null);
-    }
-
-    public final void q(vs5 vs5Var, String str, Drawable drawable, Object obj) {
-        l(vs5Var, str, null, null, drawable, null, 0, obj);
-    }
-
-    public final void r() {
-        this.a.o0(0, 0, true);
-    }
-
-    public final void s(int i, int i2, boolean z) {
-        this.a.o0(i, i2, true);
-    }
-
-    public void setAnimatedEmojiDrawable(pm pmVar) {
-        pm pmVar2 = this.e;
-        if (pmVar2 == pmVar) {
-            return;
-        }
-        if (this.n && pmVar2 != null) {
-            pmVar2.o(this);
-        }
-        this.e = pmVar;
-        if (this.n && pmVar != null) {
-            pmVar.b(this);
-        }
-        invalidate();
-    }
-
-    public void setAspectFit(boolean z) {
-        this.a.S0 = z;
-    }
-
-    public void setBlurAllowed(boolean z) {
-        if (!this.n) {
-            this.s = z;
-            if (z) {
-                this.b = new ImageReceiver(null);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        View view;
+        float f;
+        float f2;
+        float f3;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((vc0) obj).setRoundRadius(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
-            }
-            return;
+            case 1:
+                ps0 ps0Var = (ps0) obj;
+                ps0Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ps0Var.f.invalidate();
+                return;
+            case 2:
+                gw1 gw1Var = (gw1) obj;
+                gw1Var.Na = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1Var.m1.invalidate();
+                return;
+            case 3:
+                vn2 vn2Var = (vn2) obj;
+                vn2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vn2Var.p.invalidate();
+                return;
+            case 4:
+                nm3 nm3Var = (nm3) obj;
+                nm3Var.I0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = nm3Var.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                qs3 qs3Var = (qs3) obj;
+                qs3Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qs3Var.I = true;
+                qs3Var.invalidate();
+                return;
+            case 6:
+                tc9 tc9Var = ((tz5) obj).e.j1;
+                int i = tc9Var.D1;
+                if (i != -1 && (view = tc9Var.E1) != null) {
+                    tc9Var.s1(i, view);
+                    tc9Var.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                ((s06) obj).y = valueAnimator.getAnimatedFraction();
+                return;
+            case 8:
+                MediaController mediaController = (MediaController) obj;
+                mediaController.D1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mediaController.l0();
+                return;
+            case 9:
+                lj7 lj7Var = (lj7) obj;
+                lj7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lj7Var.invalidate();
+                for (int i2 = 0; i2 < 2; i2++) {
+                    lj7Var.c[i2].setTranslationX(bm.X1(lj7Var.e, 0, -bm.M(62.0f)));
+                    lj7Var.c[i2].setVisibility(0);
+                    TextView textView = lj7Var.c[i2];
+                    float f4 = 0.0f;
+                    if (i2 == 0) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    if (i2 == 1) {
+                        f2 = 1.0f;
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    textView.setAlpha(bm.U1(f, f2, lj7Var.e));
+                    lj7Var.d[i2].setTranslationX(bm.X1(lj7Var.e, 0, -bm.M(62.0f)));
+                    lj7Var.d[i2].setVisibility(0);
+                    TextView textView2 = lj7Var.d[i2];
+                    if (i2 == 0) {
+                        f3 = 1.0f;
+                    } else {
+                        f3 = 0.0f;
+                    }
+                    if (i2 == 1) {
+                        f4 = 1.0f;
+                    }
+                    textView2.setAlpha(bm.U1(f3, f4, lj7Var.e));
+                }
+                return;
+            case 10:
+                ft8 ft8Var = (ft8) obj;
+                ft8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ft8Var.e();
+                return;
+            case 11:
+                ((ct8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 12:
+                cca ccaVar = (cca) obj;
+                ccaVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ccaVar.invalidate();
+                return;
+            case 13:
+                qsa qsaVar = (qsa) obj;
+                qsaVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qsaVar.invalidate();
+                return;
+            case 14:
+                tza tzaVar = (tza) obj;
+                tzaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tzaVar.I = true;
+                tzaVar.invalidate();
+                return;
+            case 15:
+                ((p0c) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 16:
+                vsc vscVar = (vsc) obj;
+                View[] viewArr = vscVar.e;
+                if (vscVar.y) {
+                    float abs = 1.0f - (Math.abs(viewArr[0].getTranslationX()) / viewArr[0].getMeasuredWidth());
+                    vscVar.c = abs;
+                    lsc lscVar = vscVar.N;
+                    if (lscVar != null) {
+                        lscVar.g(abs, vscVar.d, vscVar.b);
+                    }
+                }
+                vscVar.x(false);
+                return;
+            default:
+                wtc wtcVar = (wtc) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wtcVar.K = floatValue;
+                vtc vtcVar = wtcVar.j0;
+                if (vtcVar != null) {
+                    ((ytc) vtcVar).b.e0.d(wtcVar.Q, floatValue);
+                }
+                wtcVar.invalidate();
+                return;
         }
-        xpb.d("You should call setBlurAllowed(...) only when detached!");
-    }
-
-    public void setBlurredText(CharSequence charSequence) {
-        if (TextUtils.isEmpty(charSequence)) {
-            this.E = null;
-            return;
-        }
-        this.E = new ysb(charSequence, 16.5f, am.o());
-        if (this.G == null) {
-            ColorMatrix colorMatrix = new ColorMatrix();
-            colorMatrix.setSaturation(1.2f);
-            am.h(colorMatrix, -0.2f);
-            this.G = new ColorMatrixColorFilter(colorMatrix);
-        }
-    }
-
-    public void setColorFilter(ColorFilter colorFilter) {
-        this.a.p1 = colorFilter;
-    }
-
-    public void setEmojiColorFilter(ColorFilter colorFilter) {
-        this.f = colorFilter;
-        invalidate();
-    }
-
-    public void setHasBlur(boolean z) {
-        if (z && !this.s) {
-            xpb.d("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
-            return;
-        }
-        this.r = z;
-        if (!z) {
-            if (this.b.n() != null && !this.b.n().isRecycled()) {
-                this.b.n().recycle();
-            }
-            this.b.g0(null);
-        }
-        b();
-    }
-
-    public void setImageBitmap(Bitmap bitmap) {
-        this.a.f0(bitmap);
-        f();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        this.a.g0(drawable);
-        f();
-    }
-
-    public void setImageResource(int i) {
-        this.a.g0(getResources().getDrawable(i));
-        invalidate();
-        f();
-    }
-
-    public void setLayerNum(int i) {
-        this.a.m0(i);
-    }
-
-    public void setRoundRadius(int i) {
-        this.a.q0(i);
-        if (this.s) {
-            this.b.q0(i);
-        }
-        invalidate();
-    }
-
-    public final void t(int i, int i2, int i3, int i4) {
-        this.a.r0(i, i2, i3, i4);
-        if (this.s) {
-            this.b.r0(i, i2, i3, i4);
-        }
-        invalidate();
-    }
-
-    public final void u(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        invalidate();
-    }
-
-    @Override
-    public boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a.t() && drawable != this.a.T && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

@@ -9,7 +9,7 @@ public final class u41 {
     public t41 d;
 
     static {
-        String str = nkc.a;
+        String str = gmc.a;
         e = "0";
         f = "1";
         g = "2";

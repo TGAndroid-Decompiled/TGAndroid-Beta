@@ -1,10 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-public final class q27 extends o27 {
+import android.media.MediaRouter;
+public final class q27 extends MediaRouter.VolumeCallback {
+    public final p27 a;
+
+    public q27(p27 p27Var) {
+        this.a = p27Var;
+    }
+
     @Override
-    public final MediaSession a(Context context, String str) {
-        return em1.e(context, str);
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

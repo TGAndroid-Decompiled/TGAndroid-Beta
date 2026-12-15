@@ -1,194 +1,262 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
-public final class xi7 implements Runnable {
-    public final byte a;
-    public final zk7 b;
+public final class xi7 {
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    public xi7(zk7 zk7Var, byte b) {
-        this.a = b;
-        this.b = zk7Var;
-    }
-
-    private final void a() {
-        zk7 zk7Var;
-        int i = 0;
-        while (true) {
-            zk7Var = this.b;
-            if (i >= 2) {
-                break;
-            }
-            zk7Var.getUserConfig().w(i, 0, 0, 0L, 0L, 0L, 0L);
-            zk7Var.getUserConfig().y(i, 0);
-            i++;
+    public static xi7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
         }
-        djc userConfig = zk7Var.getUserConfig();
-        userConfig.j().edit().remove("filtersLoaded").apply();
-        userConfig.Q = false;
-        djc userConfig2 = zk7Var.getUserConfig();
-        SharedPreferences.Editor edit = userConfig2.j().edit();
-        for (String str : userConfig2.j().getAll().keySet()) {
-            if (str.startsWith("2pinnedDialogsLoaded")) {
-                edit.remove(str);
-            }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        xi7 xi7Var = new xi7();
+        xi7Var.c = -1;
+        xi7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = xi7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, xi7Var.h, 0, 6);
+        xi7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return xi7Var;
+    }
+
+    public static xi7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
+        if (tL_help_peerColorOption == null) {
+            return null;
         }
-        edit.apply();
-        zk7Var.getNotificationCenter().k(ru7.Q4, new Object[0]);
-        zk7Var.getMediaDataController().H0(false, true, null);
-        zk7Var.getNotificationCenter().k(ru7.y5, new Object[0]);
-        zk7Var.getMessagesController().O1().p();
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi7.b():void");
-    }
-
-    private final void c() {
-        zk7 zk7Var = this.b;
-        try {
-            zk7Var.b.executeFast("DELETE FROM story_pushes").stepThis().dispose();
-        } catch (Exception e) {
-            zk7Var.p(e, true);
+        xi7 xi7Var = new xi7();
+        xi7Var.c = tL_help_peerColorOption.color_id;
+        xi7Var.d = tL_help_peerColorOption.hidden;
+        int i = tL_help_peerColorOption.flags;
+        if ((i & 8) != 0) {
+            xi7Var.e = tL_help_peerColorOption.channel_min_level;
         }
-    }
-
-    private final void d() {
-        zk7 zk7Var = this.b;
-        try {
-            zk7Var.b.executeFast("DELETE FROM unread_push_messages WHERE is_reaction = 2").stepThis().dispose();
-        } catch (Exception e) {
-            zk7Var.p(e, true);
+        if ((i & 16) != 0) {
+            xi7Var.f = tL_help_peerColorOption.group_min_level;
         }
+        System.arraycopy(p(tL_help_peerColorOption.colors), 0, xi7Var.g, 0, 6);
+        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, xi7Var.h, 0, 6);
+        return xi7Var;
     }
 
-    private final void e() {
-        zk7 zk7Var = this.b;
-        zk7Var.q(true);
-        zk7Var.t();
-        zk7Var.X0(1);
-        am.f3(new xi7(zk7Var, (byte) 24));
-    }
-
-    private final void f() {
-        Throwable th;
-        SQLiteCursor queryFinalized;
-        boolean z;
-        zk7 zk7Var = this.b;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        SQLiteCursor sQLiteCursor = null;
-        try {
-            try {
-                queryFinalized = zk7Var.b.queryFinalized("SELECT * FROM contacts WHERE 1", new Object[0]);
-            } catch (Exception e) {
-                e = e;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-        }
-        try {
-            ArrayList arrayList3 = new ArrayList();
-            while (queryFinalized.next()) {
-                TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
-                tL_contact.user_id = queryFinalized.intValue(0);
-                if (queryFinalized.intValue(1) == 1) {
-                    z = true;
-                } else {
-                    z = false;
+    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
+            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
+        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
+            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
+            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
+            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
+            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
                 }
-                tL_contact.mutual = z;
-                arrayList.add(tL_contact);
-                arrayList3.add(Long.valueOf(tL_contact.user_id));
             }
-            queryFinalized.dispose();
-            if (!arrayList3.isEmpty()) {
-                zk7Var.m0(arrayList3, arrayList2, false);
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
             }
-        } catch (Exception e2) {
-            e = e2;
-            sQLiteCursor = queryFinalized;
-            arrayList.clear();
-            arrayList2.clear();
-            zk7Var.p(e, true);
-            if (sQLiteCursor != null) {
-                sQLiteCursor.dispose();
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
             }
-            px2 contactsController = zk7Var.getContactsController();
-            contactsController.getClass();
-            am.f3(new fx2(contactsController, arrayList2, 1, arrayList, (byte) 0));
-        } catch (Throwable th3) {
-            th = th3;
-            sQLiteCursor = queryFinalized;
-            if (sQLiteCursor != null) {
-                sQLiteCursor.dispose();
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
             }
-            throw th;
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
+            }
         }
-        px2 contactsController2 = zk7Var.getContactsController();
-        contactsController2.getClass();
-        am.f3(new fx2(contactsController2, arrayList2, 1, arrayList, (byte) 0));
+        return iArr;
     }
 
-    private final void g() {
-        zk7 zk7Var = this.b;
-        if (zk7Var.X == null && !zk7Var.a0) {
-            zk7Var.Y = 0;
-            zk7Var.G1(15000L);
+    public final int c(boolean z) {
+        if (o(z)) {
+            return j(z);
         }
+        return h(z);
     }
 
-    private final void h() {
-        zk7 zk7Var = this.b;
-        ArrayList arrayList = zk7Var.getMessagesController().I0;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((qh7) arrayList.get(i)).d = ((qh7) arrayList.get(i)).e;
+    public final int d(boolean z) {
+        int[] iArr;
+        if (o(z)) {
+            if (z) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[3];
         }
-        zk7Var.L = zk7Var.N;
-        zk7Var.M = zk7Var.O;
-        ru7 notificationCenter = zk7Var.getNotificationCenter();
-        int i2 = li7.w5;
-        notificationCenter.k(2, 256);
+        return h(z);
     }
 
-    private final void i() {
-        this.b.getMessagesController().F1().a();
-    }
-
-    private final void j() {
-        zk7 zk7Var = this.b;
-        zk7Var.getNotificationCenter().k(ru7.y5, new Object[0]);
-        zk7Var.getNotificationCenter().k(ru7.Q4, new Object[0]);
-        zk7Var.getMessagesController().F1().a();
-    }
-
-    private final void k() {
-        this.b.C0();
-    }
-
-    private final void l() {
-        this.b.getNotificationCenter().k(ru7.y5, new Object[0]);
-    }
-
-    private final void m() {
-        zk7 zk7Var = this.b;
-        ArrayList arrayList = zk7Var.getMessagesController().I0;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((qh7) arrayList.get(i)).d = ((qh7) arrayList.get(i)).e;
+    public final int e(int i, rxb rxbVar) {
+        boolean o;
+        int[] iArr;
+        int i2;
+        if (i >= 0 && i <= 5) {
+            if (this.b && (i2 = this.c) >= 0 && i2 < 7) {
+                return vxb.u0(vxb.l8[i2], rxbVar);
+            }
+            if (rxbVar != null) {
+                o = rxbVar.a();
+            } else {
+                o = vxb.I.o();
+            }
+            if (o) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[i];
         }
-        zk7Var.L = zk7Var.N;
-        zk7Var.M = zk7Var.O;
-        ru7 notificationCenter = zk7Var.getNotificationCenter();
-        int i2 = li7.w5;
-        notificationCenter.k(2, 256);
+        return 0;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi7.run():void");
+    public final int f() {
+        int[] iArr;
+        if (vxb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[0];
+    }
+
+    public final int g() {
+        int[] iArr;
+        if (vxb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[1];
+    }
+
+    public final int h(boolean z) {
+        int[] iArr;
+        if (z) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[1];
+    }
+
+    public final int i() {
+        int[] iArr;
+        if (vxb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[2];
+    }
+
+    public final int j(boolean z) {
+        int[] iArr;
+        if (z) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[2];
+    }
+
+    public final int k() {
+        int[] iArr;
+        if (vxb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[4];
+    }
+
+    public final int l(boolean z) {
+        if (z) {
+            return this.f;
+        }
+        return this.e;
+    }
+
+    public final int m(boolean z) {
+        int[] iArr;
+        if (o(z)) {
+            if (z) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[4];
+        }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr;
+        int[] iArr2 = this.g;
+        int[] iArr3 = this.h;
+        if (z) {
+            iArr = iArr3;
+        } else {
+            iArr = iArr2;
+        }
+        int i = iArr[5];
+        if (z) {
+            iArr2 = iArr3;
+        }
+        if (i == iArr2[0]) {
+            return false;
+        }
+        return true;
     }
 }

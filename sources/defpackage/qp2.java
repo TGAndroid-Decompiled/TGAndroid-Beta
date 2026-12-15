@@ -1,27 +1,22 @@
 package defpackage;
-public final class qp2 implements Runnable {
-    public final byte a;
-    public final wp2 b;
-    public final long c;
 
-    public qp2(wp2 wp2Var, long j, byte b) {
-        this.a = b;
-        this.b = wp2Var;
-        this.c = j;
-    }
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
+public abstract class qp2 {
+    public static final Map a;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        wp2 wp2Var = this.b;
-        switch (b) {
-            case 0:
-                wp2Var.b0(j);
-                return;
-            default:
-                wp2Var.presentFragment(hw1.ha(j));
-                return;
+    static {
+        Map map;
+        try {
+            Field declaredField = ko5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
         }
+        a = map;
     }
 }

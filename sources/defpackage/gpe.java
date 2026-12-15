@@ -1,17 +1,20 @@
 package defpackage;
-public final class gpe implements fy7 {
-    public static final gpe a = new Object();
-
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)), 13)), 14)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+public abstract class gpe {
+    public static final void a(d03 d03Var, Throwable th) {
+        try {
+            yk ykVar = (yk) d03Var.get(xl5.b);
+            if (ykVar != null) {
+                ykVar.c(th);
+            } else {
+                yoe.a(d03Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                kve.a(runtimeException, th);
+                th = runtimeException;
+            }
+            yoe.a(d03Var, th);
         }
-        throw new ClassCastException();
     }
 }

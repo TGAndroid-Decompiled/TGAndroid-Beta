@@ -1,126 +1,138 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.TextView;
-public final class vic extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final r63 h = new r63(0.0f, 0.5f, 0.5f, 1.0f);
+import java.util.HashSet;
+public final class vic extends FrameLayout implements oxb {
+    public final LinearLayout a;
+    public final TextView b;
+    public final TextView c;
+    public final uic d;
+    public final uic e;
+    public int f;
+    public int h;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                i2 = (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') ? 3 : 3;
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            vic vicVar = new vic();
-            vicVar.a = textView;
-            vicVar.n = false;
-            spannableStringBuilder.setSpan(vicVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        if (spannableStringBuilder == null) {
-            return str;
-        }
-        return spannableStringBuilder;
+    public vic(Activity activity) {
+        super(activity);
+        setClickable(true);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(bm.o());
+        textView.setText(fi6.M0(2131743449, null));
+        linearLayout.addView(textView, x2f.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
+        TextView textView2 = new TextView(activity);
+        this.c = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setLineSpacing(bm.O(2.0f), 1.0f);
+        linearLayout.addView(textView2, x2f.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.addView(new Space(activity), x2f.p(-2, 1, 17.0f, 1));
+        uic uicVar = new uic(activity);
+        this.d = uicVar;
+        uicVar.setPadding(bm.M(10.0f), bm.M(5.0f), bm.M(10.0f), bm.M(7.0f));
+        uicVar.setTypeface(bm.o());
+        uicVar.setTextSize(1, 14.22f);
+        uicVar.setText(fi6.M0(2131743468, null));
+        linearLayout2.addView(uicVar, x2f.o(-2, 30));
+        linearLayout2.addView(new Space(activity), x2f.p(-2, 1, 17.0f, 1));
+        uic uicVar2 = new uic(activity);
+        this.e = uicVar2;
+        uicVar2.setPadding(bm.M(10.0f), bm.M(5.0f), bm.M(10.0f), bm.M(7.0f));
+        uicVar2.setTypeface(bm.o());
+        uicVar2.setTextSize(1, 14.22f);
+        uicVar2.setText(fi6.M0(2131743458, null));
+        linearLayout2.addView(uicVar2, x2f.o(-2, 30));
+        linearLayout2.addView(new Space(activity), x2f.p(-2, 1, 17.0f, 1));
+        linearLayout.addView(linearLayout2, x2f.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
+        addView(linearLayout, x2f.e(-1, -1, 119));
+        updateColors();
     }
 
-    public final void b(mm1 mm1Var) {
-        this.a = mm1Var;
-        this.n = false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        float f4;
-        float x;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        if (this.r) {
-            f2 = textPaint.getFontMetrics().ascent;
-        } else {
-            f2 = textPaint.getFontMetrics().top;
+    public static String a(ric ricVar) {
+        if (ricVar == null) {
+            return "";
         }
-        float f5 = -f2;
-        float f6 = textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top;
-        if (this.n) {
-            f3 = 0.05f;
-        } else {
-            f3 = 0.0365f;
+        String str = ricVar.f;
+        String valueOf = String.valueOf(ricVar.e);
+        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
+            valueOf = valueOf.concat(", ");
         }
-        float f7 = f6 * f3;
-        float f8 = f5 - f7;
-        if (this.e) {
-            if (System.currentTimeMillis() - this.f > 1000) {
-                this.e = false;
-            }
-        } else {
-            float f9 = this.d + 0.053333335f;
-            this.d = f9;
-            if (f9 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f10 = measureText / 2.0f;
-            float f11 = (i7 * measureText) + f + f10;
-            if (i7 == this.b) {
-                f11 = am.U1(f11, ku2.g(measureText, i7 + 1, f, f10), this.d);
-                float f12 = this.d;
-                if (f12 < 0.5f) {
-                    x = f12 / 0.5f;
-                } else {
-                    x = ah4.x(f12, 0.5f, 0.5f, 1.0f);
-                }
-                f4 = am.U1(f8, f8 - f10, this.h.getInterpolation(x));
-            } else {
-                if (i7 == this.c) {
-                    f11 = am.U1(f11, ku2.g(measureText, i7 - 1, f, f10), this.d);
-                }
-                f4 = f8;
-            }
-            canvas.drawCircle(f11, f4, f7, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
+        return o40.j(valueOf, str);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (size <= 0) {
+            size = bm.q.x;
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), 1073741824);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.q.y, Integer.MIN_VALUE);
+        LinearLayout linearLayout = this.a;
+        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        TextView textView;
+        uic uicVar;
+        uic uicVar2;
+        float f;
+        TextView textView2 = this.b;
+        if (textView2 != null && (textView = this.c) != null && (uicVar = this.d) != null && (uicVar2 = this.e) != null) {
+            textView2.setTextColor(vxb.v0(null, vxb.A6, false));
+            textView.setTextColor(vxb.v0(null, vxb.s6, false));
+            int i = vxb.C6;
+            uicVar.setTextColor(vxb.v0(null, i, false));
+            int v0 = vxb.v0(null, i, false);
+            float f2 = 0.15f;
+            if (vxb.I.o()) {
+                f = 0.3f;
+            } else {
+                f = 0.15f;
+            }
+            int p1 = vxb.p1(f, v0);
+            if (uicVar.getBackground() != null) {
+                if (p1 != this.f) {
+                    vxb.F1(uicVar.getBackground(), p1, true);
+                }
+            } else {
+                uicVar.setBackground(vxb.c0(p1, 7, bm.M(8.0f)));
+            }
+            int i2 = vxb.k7;
+            uicVar2.setTextColor(vxb.v0(null, i2, false));
+            int v02 = vxb.v0(null, i2, false);
+            if (vxb.I.o()) {
+                f2 = 0.3f;
+            }
+            int p12 = vxb.p1(f2, v02);
+            if (uicVar2.getBackground() != null) {
+                if (p12 != this.h) {
+                    vxb.F1(uicVar2.getBackground(), p12, true);
+                }
+            } else {
+                uicVar2.setBackground(vxb.c0(p12, 7, bm.M(8.0f)));
+            }
+            this.f = p1;
+            this.h = p12;
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

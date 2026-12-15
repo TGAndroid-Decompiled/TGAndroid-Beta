@@ -1,66 +1,53 @@
 package defpackage;
-public final class shf extends isf {
-    private static final shf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
 
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(shf.class, isfVar);
-    }
-
-    public static qhf l() {
-        return (qhf) zzb.j();
-    }
-
-    public static void m(shf shfVar, int i) {
-        shfVar.zzd |= 2;
-        shfVar.zzf = i;
-    }
-
-    public static void n(shf shfVar, int i) {
-        shfVar.zzd |= 4;
-        shfVar.zzg = i;
-    }
-
-    public static void o(shf shfVar, int i) {
-        shfVar.zzd |= 8;
-        shfVar.zzh = i;
-    }
-
-    public static void p(shf shfVar, int i) {
-        shfVar.zzd |= 16;
-        shfVar.zzi = i;
-    }
-
-    public static void q(shf shfVar, int i) {
-        shfVar.zze = i - 1;
-        shfVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
+import java.math.RoundingMode;
+public abstract class shf {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+            int i3 = i / i2;
+            int i4 = i - (i2 * i3);
+            if (i4 != 0) {
+                int i5 = ((i ^ i2) >> 31) | 1;
+                switch (zme.a[roundingMode.ordinal()]) {
+                    case 1:
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    case 2:
+                        return i3;
+                    case 3:
+                        if (i5 >= 0) {
+                            return i3;
                         }
-                        return zzb;
-                    }
-                    return new hsf(zzb);
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        if (i5 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int abs = Math.abs(i4);
+                        int abs2 = abs - (Math.abs(i2) - abs);
+                        if (abs2 == 0) {
+                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                            return i3;
+                        } else if (abs2 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    default:
+                        e95.i();
+                        return 0;
                 }
-                return new isf();
+                return i3 + i5;
             }
-            return new fuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", psf.y, "zzf", "zzg", "zzh", "zzi"});
+            return i3;
         }
-        return (byte) 1;
+        throw new ArithmeticException("/ by zero");
     }
 }

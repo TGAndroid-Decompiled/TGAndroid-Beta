@@ -128,11 +128,11 @@ public class DataChannel {
     }
 
     public long bufferedAmount() {
-        return ((Long) this.lifecycleLock.call(new v83(this, (byte) 5))).longValue();
+        return ((Long) this.lifecycleLock.call(new j93(this, (byte) 5))).longValue();
     }
 
     public void close() {
-        this.lifecycleLock.runIfAlive(new v83(this, (byte) 0));
+        this.lifecycleLock.runIfAlive(new j93(this, (byte) 0));
     }
 
     public void dispose() {
@@ -142,7 +142,7 @@ public class DataChannel {
         if (this.nativeObserver != 0) {
             unregisterObserver();
         }
-        this.lifecycleLock.dispose(new lw2((byte) 15));
+        this.lifecycleLock.dispose(new yw2((byte) 15));
     }
 
     public long getNativeDataChannel() {
@@ -150,11 +150,11 @@ public class DataChannel {
     }
 
     public int id() {
-        return ((Integer) this.lifecycleLock.call(new v83(this, (byte) 4))).intValue();
+        return ((Integer) this.lifecycleLock.call(new j93(this, (byte) 4))).intValue();
     }
 
     public String label() {
-        return (String) this.lifecycleLock.call(new v83(this, (byte) 3));
+        return (String) this.lifecycleLock.call(new j93(this, (byte) 3));
     }
 
     public void registerObserver(Observer observer) {
@@ -166,10 +166,10 @@ public class DataChannel {
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new v83(this, (byte) 1));
+        return (State) this.lifecycleLock.call(new j93(this, (byte) 1));
     }
 
     public void unregisterObserver() {
-        this.lifecycleLock.runIfAlive(new v83(this, (byte) 2));
+        this.lifecycleLock.runIfAlive(new j93(this, (byte) 2));
     }
 }

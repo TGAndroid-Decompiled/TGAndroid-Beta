@@ -24,35 +24,35 @@ public final class pu0 implements DialogInterface.OnCancelListener {
                 ConnectionsManager.getInstance(((tu0) obj).a).cancelRequest(i, true);
                 return;
             case 1:
-                ((eg1) obj).i0(i);
+                ((ig1) obj).i0(i);
                 return;
             case 2:
-                ((rv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                ((qv1) obj).a.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 3:
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 4:
-                cb2 cb2Var = (cb2) obj;
-                cb2Var.O0 = false;
-                cb2Var.b = null;
-                cb2Var.getConnectionsManager().cancelRequest(i, true);
+                fb2 fb2Var = (fb2) obj;
+                fb2Var.O0 = false;
+                fb2Var.b = null;
+                fb2Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 5:
-                ConnectionsManager.getInstance(((y34) ((v34) obj).c.b).G.d1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((m44) ((j44) obj).c.b).G.d1).cancelRequest(i, true);
                 return;
             case 6:
-                ConnectionsManager.getInstance(((xe5) obj).j1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((sf5) obj).j1.a).cancelRequest(i, true);
                 return;
             case 7:
-                ((pi6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((lj6) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 8:
-                ((l5a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((p6a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                ((hzb) obj).e0(i);
+                ((y0c) obj).e0(i);
                 return;
         }
     }

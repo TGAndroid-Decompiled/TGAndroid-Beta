@@ -21,30 +21,30 @@ public final class dz1 implements TextWatcher {
     @Override
     public final void afterTextChanged(Editable editable) {
         az1 az1Var;
-        hw1 hw1Var;
+        gw1 gw1Var;
         int j;
         byte b = this.a;
         ViewGroup viewGroup = this.c;
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) viewGroup;
-                if (this.b && !chatActivityEnterView.G3 && chatActivityEnterView.H3 <= 0 && (az1Var = chatActivityEnterView.F0) != null && az1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (hw1Var = chatActivityEnterView.E3) != null && !hw1Var.z() && !chatActivityEnterView.k6 && chatActivityEnterView.l() != 0 && pc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null) {
-                    am.g3(new jp1(this, (byte) 15), 250L);
+                if (this.b && !chatActivityEnterView.G3 && chatActivityEnterView.H3 <= 0 && (az1Var = chatActivityEnterView.F0) != null && az1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (gw1Var = chatActivityEnterView.E3) != null && !gw1Var.z() && !chatActivityEnterView.k6 && chatActivityEnterView.l() != 0 && qc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null) {
+                    bm.g3(new hp1(this, (byte) 15), 250L);
                     return;
                 }
                 return;
             case 1:
-                el6 el6Var = (el6) viewGroup;
-                ImageView imageView = el6Var.f;
+                am6 am6Var = (am6) viewGroup;
+                ImageView imageView = am6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (el6Var.E) {
+                        if (am6Var.E) {
                             imageView.callOnClick();
                         }
-                        am.W3(imageView, true, 0.1f, true, true);
+                        bm.W3(imageView, true, 0.1f, true, true);
                         return;
                     } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        am.W3(imageView, false, 0.1f, true, true);
+                        bm.W3(imageView, false, 0.1f, true, true);
                         return;
                     } else {
                         return;
@@ -52,21 +52,21 @@ public final class dz1 implements TextWatcher {
                 }
                 return;
             default:
-                bub bubVar = (bub) viewGroup;
-                ztb ztbVar = bubVar.s0;
-                if (this.b && bubVar.y0 > 0 && bubVar.z0 > 0 && !bubVar.B0 && ztbVar.getLayout() != null) {
-                    int height = ztbVar.getLayout().getHeight();
-                    float f = am.q.y / 3.0f;
+                pvb pvbVar = (pvb) viewGroup;
+                nvb nvbVar = pvbVar.s0;
+                if (this.b && pvbVar.y0 > 0 && pvbVar.z0 > 0 && !pvbVar.B0 && nvbVar.getLayout() != null) {
+                    int height = nvbVar.getLayout().getHeight();
+                    float f = bm.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * bubVar.getBaseFontSize()), bubVar.z0, bubVar.y0)) != bubVar.getBaseFontSize()) {
-                        bubVar.setBaseFontSize(j);
-                        Runnable runnable = bubVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * pvbVar.getBaseFontSize()), pvbVar.z0, pvbVar.y0)) != pvbVar.getBaseFontSize()) {
+                        pvbVar.setBaseFontSize(j);
+                        Runnable runnable = pvbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                bubVar.t();
+                pvbVar.t();
                 return;
         }
     }
@@ -97,15 +97,15 @@ public final class dz1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public dz1(el6 el6Var, boolean z) {
+    public dz1(am6 am6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = el6Var;
+        this.c = am6Var;
         this.b = z;
     }
 
-    public dz1(bub bubVar) {
+    public dz1(pvb pvbVar) {
         this.a = (byte) 2;
-        this.c = bubVar;
+        this.c = pvbVar;
     }
 
     private final void a(int i, int i2, int i3, CharSequence charSequence) {

@@ -1,81 +1,141 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
-public final class n56 implements RequestDelegate {
-    public final byte a;
-    public final LaunchActivity b;
-    public final int c;
-    public final b76 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
-    public final Object i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class n56 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public ci6 e;
+    public final byte f;
 
-    public n56(LaunchActivity launchActivity, b76 b76Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = b76Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = getauthorizationform;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
+    public n56(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        int i5;
+        float f3;
+        float f4;
+        this.f = (byte) 62;
+        if (vxb.h0 == null) {
+            vxb.N(context);
+        }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(bm.M(20.0f));
+        xyb.O(radioButton, vxb.x5, vxb.y5, null);
+        boolean z = fi6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i6 = i | 16;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 20;
+        }
+        addView(radioButton, x2f.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        xyb.X(textView, vxb.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (fi6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z2 = fi6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i7 = i4 | 48;
+        if (z2) {
+            f = 23.0f;
+        } else {
+            f = 62.0f;
+        }
+        if (z2) {
+            f2 = 62.0f;
+        } else {
+            f2 = 23.0f;
+        }
+        addView(textView, x2f.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        xyb.X(textView2, vxb.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (fi6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        textView2.setGravity(i5 | 16);
+        boolean z3 = fi6.a0;
+        int i8 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 23.0f;
+        } else {
+            f3 = 62.0f;
+        }
+        if (z3) {
+            f4 = 62.0f;
+        } else {
+            f4 = 23.0f;
+        }
+        addView(textView2, x2f.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
+    }
+
+    public ci6 getCurrentLocale() {
+        return this.e;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.D1;
-                am.f3(new hz1(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
-                return;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.D1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                b76 b76Var = this.d;
-                if (authorizationform != null) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new n56(launchActivity, b76Var, i, authorizationform, getauthorizationform, str2, str3, str4));
-                    return;
-                }
-                am.f3(new ty5(launchActivity, b76Var, tL_error, (byte) 3));
-                return;
-            default:
-                String str6 = LaunchActivity.D1;
-                am.f3(new hz1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            boolean z = fi6.a0;
+            byte b = this.f;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = bm.M(b - 3);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fi6.a0) {
+                i = bm.M(b - 3);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, vxb.h0);
         }
     }
 
-    public n56(LaunchActivity launchActivity, int[] iArr, int i, b76 b76Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = b76Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(60.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

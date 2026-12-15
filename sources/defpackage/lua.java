@@ -1,21 +1,13 @@
 package defpackage;
-public final class lua extends g2c {
-    public final short c;
-    public final short d;
 
-    public lua(g2c g2cVar, int i, int i2) {
-        super(g2cVar);
-        this.c = (short) i;
-        this.d = (short) i2;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lua extends c4 {
+    public static final Parcelable.Creator<lua> CREATOR = new n37((byte) 19);
 
     @Override
-    public final void a(al0 al0Var, byte[] bArr) {
-        al0Var.b(this.c, this.d);
-    }
-
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        c9f.s(parcel, c9f.r(parcel, 20293));
     }
 }

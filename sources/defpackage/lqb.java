@@ -1,3 +1,3 @@
 package defpackage;
-public final class lqb extends n73 {
+public final class lqb extends RuntimeException {
 }

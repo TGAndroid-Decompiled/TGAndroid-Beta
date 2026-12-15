@@ -1,26 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import android.widget.EditText;
-public final class qf implements DialogInterface.OnDismissListener {
+public final class qf implements Runnable {
     public final byte a;
-    public final EditText b;
+    public final qmc b;
+    public final long c;
 
-    public qf(EditText editText, byte b) {
+    public qf(qmc qmcVar, long j, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = qmcVar;
+        this.c = j;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        EditText editText = this.b;
+        long j = this.c;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                am.w1(editText);
+                qmcVar.a(Long.valueOf(j));
                 return;
             default:
-                am.w1(editText);
+                qmcVar.a(Long.valueOf(j));
                 return;
         }
     }

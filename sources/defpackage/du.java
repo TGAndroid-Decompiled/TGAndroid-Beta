@@ -1,37 +1,42 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 public final class du implements Runnable {
-    public final byte a;
-    public final o b;
-    public final String c;
+    public final byte a = 0;
+    public final TLObject b;
+    public final int c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public du(o oVar, String str, byte b) {
-        this.a = b;
-        this.b = oVar;
-        this.c = str;
+    public du(u11 u11Var, de[] deVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = u11Var;
+        this.f = deVarArr;
+        this.b = tLObject;
+        this.c = i;
+        this.h = uri;
+        this.n = context;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                gu0 gu0Var = oVar.i0.c0;
-                if (TextUtils.isEmpty(str)) {
-                    str = "about:blank";
-                }
-                gu0Var.setText(str);
-                gu0 gu0Var2 = oVar.i0.c0;
-                gu0Var2.setSelection(gu0Var2.getText().length());
-                am.H3(oVar.i0.c0);
-                return;
-            default:
-                v11.o(oVar.M, str, false, null);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.du.run():void");
+    }
+
+    public du(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, xa7 xa7Var, boolean z, String str) {
+        this.e = oVar;
+        this.b = tLObject;
+        this.c = i;
+        this.f = webPage;
+        this.h = xa7Var;
+        this.d = z;
+        this.n = str;
     }
 }

@@ -1,34 +1,52 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class na2 extends an {
-    public final Bitmap a;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public final class na2 extends kb {
+    public final j7a x;
 
-    public na2(oa2 oa2Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(am.M(24.0f), am.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = oa2Var.getParentActivity().getResources().getDrawable(2131232786).mutate();
-        mutate.setBounds(0, 0, am.M(24.0f), am.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    public na2(j7a j7aVar, j7a j7aVar2) {
+        super(j7aVar2);
+        this.x = j7aVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - am.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + am.M(12.0f), am.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        ra2 ra2Var = (ra2) this.x.c;
+        dr5 parentLayout = ra2Var.getParentLayout();
+        z = ((e) ra2Var).inPreviewMode;
+        if (!z && !bm.R1()) {
+            z2 = ((e) ra2Var).inBubbleMode;
+            if (!z2 && !bm.E && parentLayout != null) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return am.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public final void e(float f, float f2, boolean z) {
+        ra2 ra2Var = (ra2) this.x.c;
+        if (ra2Var.getParentLayout() != null) {
+            boolean z2 = ((ActionBarLayout) ra2Var.getParentLayout()).n;
+        }
+    }
+
+    @Override
+    public final void g(boolean z) {
+        float f;
+        ra2 ra2Var = (ra2) this.x.c;
+        ra2Var.w.setVisibility(0);
+        ViewPropertyAnimator animate = ra2Var.w.animate();
+        if (!z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).withEndAction(new vkc((byte) 10, this, z)).start();
     }
 }

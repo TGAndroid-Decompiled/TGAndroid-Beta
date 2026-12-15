@@ -1,45 +1,54 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class uwd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+import j$.util.Objects;
+public final class uwd extends mud {
+    public static final uwd e = new uwd(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if ((0 - 0) + length <= Integer.MAX_VALUE) {
-                    return;
-                }
-                throw lyd.a();
-            }
-            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        } catch (lyd e) {
-            throw new IllegalArgumentException(e);
-        }
+    public uwd(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    public static lwd a(Object obj, Object obj2) {
-        lwd lwdVar = (lwd) ((ymd) obj);
-        jwd jwdVar = (jwd) lwdVar.a(5);
-        jwdVar.a(lwdVar);
-        ymd ymdVar = (ymd) obj2;
-        if (jwdVar.a.getClass().isInstance(ymdVar)) {
-            jwdVar.a((lwd) ymdVar);
-            return jwdVar.c();
-        }
-        ih6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override
+    public final Object get(int i) {
+        uff.a(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.d;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,36 +1,105 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 public final class mgb {
-    public final xd8 a;
-    public final fn b;
-    public final TextPaint c;
-    public final StaticLayout d;
-    public final float e;
-    public final float f;
-    public float g;
+    public final int a;
+    public final gd b;
+    public final h75 c;
+    public int d;
+    public int e;
+    public final fm f;
+    public final fm g;
     public boolean h;
-    public int i;
+    public xi7 i;
+    public int j;
 
-    public mgb(zd8 zd8Var, xd8 xd8Var) {
-        float f;
-        this.a = xd8Var;
-        this.b = new fn(zd8Var, 0L, 360L, r63.h);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(am.M(14.0f));
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(am.M(3.0f), 0.0f, am.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(jh6.M0(2131744053, null), textPaint, am.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = staticLayout.getLineLeft(0);
-        } else {
-            f = 0.0f;
+    public mgb(View view) {
+        gd gdVar = new gd(view, (byte) 5);
+        this.a = wkc.t0;
+        this.b = gdVar;
+        f73 f73Var = f73.h;
+        this.f = new fm(gdVar, 350L, f73Var);
+        this.g = new fm(gdVar, 350L, f73Var);
+        h75 h75Var = new h75();
+        this.c = h75Var;
+        h75Var.a = true;
+        h75Var.b = true;
+        b(false);
+        float O = bm.O(2.0f);
+        Paint paint = h75Var.c;
+        paint.setStrokeWidth(O);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    public final Paint a(RectF rectF) {
+        int m;
+        int n;
+        int i = this.j;
+        int i2 = xyb.b;
+        fm fmVar = this.g;
+        fm fmVar2 = this.f;
+        if (i != i2) {
+            this.j = i2;
+            try {
+                if (this.h) {
+                    m = vxb.v0(null, vxb.Qk, false);
+                    n = vxb.v0(null, vxb.Rk, false);
+                } else {
+                    xi7 xi7Var = this.i;
+                    if (xi7Var != null) {
+                        m = xi7Var.m(vxb.I.o());
+                        n = this.i.n(vxb.I.o());
+                    }
+                }
+                if (m != this.d || n != this.e) {
+                    this.d = m;
+                    this.e = n;
+                    fmVar2.a(m, true);
+                    fmVar.a(n, true);
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
         }
-        this.e = f;
-        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        int a = fmVar2.a(this.d, false);
+        int a2 = fmVar.a(this.e, false);
+        h75 h75Var = this.c;
+        h75Var.d(a, a2, 0, 0);
+        h75Var.b(rectF.left, rectF.top, rectF.right, rectF.bottom);
+        return h75Var.c;
+    }
+
+    public final void b(boolean z) {
+        this.h = true;
+        this.i = null;
+        this.j = xyb.b;
+        d(vxb.v0(null, vxb.Qk, false), vxb.v0(null, vxb.Rk, false), z);
+    }
+
+    public final void c(xi7 xi7Var, boolean z) {
+        this.i = xi7Var;
+        this.j = xyb.b;
+        if (xi7Var != null) {
+            this.h = false;
+            d(xi7Var.m(vxb.I.o()), xi7Var.n(vxb.I.o()), z);
+            return;
+        }
+        b(z);
+    }
+
+    public final void d(int i, int i2, boolean z) {
+        this.d = i;
+        this.e = i2;
+        if (!z) {
+            this.f.a(i, true);
+            this.g.a(i2, true);
+        }
+        gd gdVar = this.b;
+        if (gdVar != null) {
+            gdVar.run();
+        }
     }
 }

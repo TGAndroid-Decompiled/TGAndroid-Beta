@@ -1,36 +1,50 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ddd extends cdd {
-    public static final ddd s = new ddd(new Object[0]);
-    public final transient Object[] r;
-
-    public ddd(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
-    }
-
-    @Override
-    public final Object get(int i) {
-        qcf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
+import android.view.WindowInsets;
+public abstract class ddd {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 4) {
+                            if (i3 != 8) {
+                                if (i3 != 16) {
+                                    if (i3 != 32) {
+                                        if (i3 != 64) {
+                                            if (i3 != 128) {
+                                                if (i3 == 512) {
+                                                    statusBars = WindowInsets.Type.systemOverlays();
+                                                }
+                                            } else {
+                                                statusBars = WindowInsets.Type.displayCutout();
+                                            }
+                                        } else {
+                                            statusBars = WindowInsets.Type.tappableElement();
+                                        }
+                                    } else {
+                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
+                                    }
+                                } else {
+                                    statusBars = WindowInsets.Type.systemGestures();
+                                }
+                            } else {
+                                statusBars = WindowInsets.Type.ime();
+                            }
+                        } else {
+                            statusBars = WindowInsets.Type.captionBar();
+                        }
+                    } else {
+                        statusBars = WindowInsets.Type.navigationBars();
+                    }
+                } else {
+                    statusBars = WindowInsets.Type.statusBars();
+                }
+                i2 |= statusBars;
+            }
+        }
+        return i2;
     }
 }

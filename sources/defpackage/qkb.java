@@ -1,8 +1,26 @@
 package defpackage;
-public interface qkb {
-    void h(boolean z);
 
-    boolean o(long j, int i, int i2, int i3, rkb rkbVar);
+import android.animation.ValueAnimator;
+public final class qkb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final nlb b;
 
-    void x(long j, int i, id8 id8Var);
+    public qkb(nlb nlbVar, byte b) {
+        this.a = b;
+        this.b = nlbVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nlb nlbVar = this.b;
+        switch (b) {
+            case 0:
+                nlbVar.d1.m();
+                return;
+            default:
+                nlbVar.n0();
+                return;
+        }
+    }
 }

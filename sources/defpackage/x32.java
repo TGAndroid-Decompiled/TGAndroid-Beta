@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class x32 extends qa6 {
+public final class x32 extends mb6 {
     public final js0 r;
 
     public x32(js0 js0Var, Context context) {
@@ -12,7 +12,7 @@ public final class x32 extends qa6 {
 
     @Override
     public final int k(int i, View view) {
-        return gp9.f(7.0f, ((z32) this.r.R).J.getPaddingTop(), super.k(i, view));
+        return ms9.f(7.0f, ((z32) this.r.R).J.getPaddingTop(), super.k(i, view));
     }
 
     @Override

@@ -1,6 +1,5 @@
 package defpackage;
-public interface ze9 {
-    float getX();
 
-    float getY();
+import android.graphics.drawable.Drawable;
+public abstract class ze9 extends Drawable {
 }

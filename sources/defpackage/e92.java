@@ -1,25 +1,25 @@
 package defpackage;
 public final class e92 implements Runnable {
     public final byte a;
-    public final jw3 b;
+    public final xw3 b;
 
-    public e92(jw3 jw3Var, byte b) {
+    public e92(xw3 xw3Var, byte b) {
         this.a = b;
-        this.b = jw3Var;
+        this.b = xw3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        jw3 jw3Var = this.b;
+        xw3 xw3Var = this.b;
         switch (b) {
             case 0:
-                iw3 iw3Var = jw3Var.d;
-                iw3Var.requestFocus();
-                am.H3(iw3Var);
+                ww3 ww3Var = xw3Var.d;
+                ww3Var.requestFocus();
+                bm.H3(ww3Var);
                 return;
             default:
-                am.w1(jw3Var.d);
+                bm.w1(xw3Var.d);
                 return;
         }
     }

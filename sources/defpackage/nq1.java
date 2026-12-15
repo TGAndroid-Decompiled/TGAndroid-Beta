@@ -1,69 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.view.View;
-import java.util.ArrayList;
-public final class nq1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final lf0 c;
-    public final gw1 d;
-    public final kua e;
-    public final boolean f;
-    public final vv1 h;
-    public final hw1 n;
+public final class nq1 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final om b;
 
-    public nq1(hw1 hw1Var, boolean z, boolean z2, lf0 lf0Var, gw1 gw1Var, kua kuaVar, boolean z3, vv1 vv1Var) {
-        this.n = hw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = lf0Var;
-        this.d = gw1Var;
-        this.e = kuaVar;
-        this.f = z3;
-        this.h = vv1Var;
+    public nq1(om omVar, byte b) {
+        this.a = b;
+        this.b = omVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        hw1 hw1Var = this.n;
-        hw1Var.W2[1] = null;
-        hw1Var.Q2[1].setTranslationY(0.0f);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        Object[] objArr = this.n.W2;
-        if (animator.equals(objArr[1])) {
-            lf0 lf0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && lf0Var == null) {
-                objArr[1] = null;
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        om omVar = this.b;
+        switch (b) {
+            case 0:
+                omVar.a();
                 return;
-            }
-            objArr[1] = new AnimatorSet();
-            objArr[1].setInterpolator(r63.h);
-            objArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
-            }
-            if (lf0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(lf0Var, View.TRANSLATION_Y, 0.0f));
-            }
-            objArr[1].addListener(new l91(this, (byte) 7));
-            objArr[1].playTogether(arrayList);
-            objArr[1].start();
+            case 1:
+                omVar.a();
+                return;
+            default:
+                omVar.a();
+                return;
+        }
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        om omVar = this.b;
+        switch (b) {
+            case 0:
+                omVar.b();
+                return;
+            case 1:
+                omVar.b();
+                return;
+            default:
+                omVar.b();
+                return;
         }
     }
 }

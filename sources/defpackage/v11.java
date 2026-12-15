@@ -21,9 +21,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 public abstract class v11 {
-    public static w27 a;
-    public static jj2 b;
-    public static lga c;
+    public static r37 a;
+    public static vj2 b;
+    public static tha c;
     public static String d;
     public static WeakReference e;
     public static Pattern f;
@@ -174,28 +174,28 @@ public abstract class v11 {
             }
             return sb.toString();
         } catch (Exception e2) {
-            lf4.g(e2, false);
+            zf4.g(e2, false);
             return str;
         }
     }
 
-    public static w27 e() {
-        jj2 jj2Var = b;
-        w27 w27Var = null;
-        if (jj2Var == null) {
+    public static r37 e() {
+        vj2 vj2Var = b;
+        r37 r37Var = null;
+        if (vj2Var == null) {
             a = null;
         } else if (a == null) {
-            wcf wcfVar = new wcf((byte) 14);
-            no5 no5Var = (no5) jj2Var.b;
-            w73 w73Var = new w73(wcfVar);
+            oef oefVar = new oef((byte) 14);
+            ip5 ip5Var = (ip5) vj2Var.b;
+            k83 k83Var = new k83(oefVar);
             try {
-                if (((lo5) no5Var).a(w73Var)) {
-                    w27Var = new w27(w73Var, (ComponentName) jj2Var.c, false, (byte) 18);
+                if (((gp5) ip5Var).a(k83Var)) {
+                    r37Var = new r37(k83Var, (ComponentName) vj2Var.c, false, (byte) 18);
                 }
             } catch (RemoteException unused) {
             }
-            a = w27Var;
-            new WeakReference(w27Var);
+            a = r37Var;
+            new WeakReference(r37Var);
         }
         return a;
     }
@@ -209,11 +209,11 @@ public abstract class v11 {
         String str;
         String str2;
         String str3;
-        Typeface typeface = am.a;
+        Typeface typeface = bm.a;
         if (uri == null) {
             K0 = null;
         } else {
-            K0 = am.K0(uri.toString(), false);
+            K0 = bm.K0(uri.toString(), false);
         }
         String str4 = "";
         if (K0 == null) {
@@ -221,7 +221,7 @@ public abstract class v11 {
         } else {
             str = K0.toLowerCase();
         }
-        if (li7.s1(djc.t0).n4.L3.f.contains(str)) {
+        if (ij7.s1(wkc.t0).n4.K3.f.contains(str)) {
             if (zArr != null) {
                 zArr[0] = true;
                 return false;
@@ -303,9 +303,9 @@ public abstract class v11 {
 
     public static boolean i(String str) {
         try {
-            return TextUtils.equals(am.K0(str, false), li7.s1(djc.t0).P2);
+            return TextUtils.equals(bm.K0(str, false), ij7.s1(wkc.t0).P2);
         } catch (Exception e2) {
-            lf4.g(e2, true);
+            zf4.g(e2, true);
             return false;
         }
     }
@@ -330,7 +330,7 @@ public abstract class v11 {
     }
 
     public static boolean k(String str) {
-        String K0 = am.K0(str, true);
+        String K0 = bm.K0(str, true);
         if (K0 != null && (K0.endsWith(".ton") || K0.endsWith(".adnl"))) {
             return true;
         }
@@ -346,7 +346,7 @@ public abstract class v11 {
         if (f == null) {
             f = Pattern.compile("^[a-zA-Z0-9\\-\\_\\.]+\\.[a-zA-Z0-9\\-\\_]+$");
         }
-        String K0 = am.K0(str, true);
+        String K0 = bm.K0(str, true);
         if (K0 != null && (K0.endsWith(".ton") || K0.endsWith(".adnl"))) {
             matches = f.matcher(K0).matches();
         } else {
@@ -363,8 +363,8 @@ public abstract class v11 {
     public static boolean m(Context context, String str, boolean z, boolean z2, u11 u11Var) {
         LaunchActivity launchActivity;
         if (str != null) {
-            if (am.X(context) instanceof LaunchActivity) {
-                launchActivity = (LaunchActivity) am.X(context);
+            if (bm.X(context) instanceof LaunchActivity) {
+                launchActivity = (LaunchActivity) bm.X(context);
             } else {
                 launchActivity = LaunchActivity.I1;
                 if (launchActivity == null) {
@@ -393,7 +393,7 @@ public abstract class v11 {
     public static boolean o(Context context, String str, boolean z, String str2) {
         Intent intent;
         if (str != null) {
-            nd4.g.L(str);
+            be4.g.K(str);
             try {
                 Uri parse = Uri.parse(str);
                 if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent")) {
@@ -418,7 +418,7 @@ public abstract class v11 {
                 context.startActivity(intent);
                 return true;
             } catch (Exception e2) {
-                lf4.g(e2, true);
+                zf4.g(e2, true);
                 return false;
             }
         }
@@ -431,7 +431,7 @@ public abstract class v11 {
         String openURL;
         m[] mVarArr;
         m mVar;
-        nd4.g.L(str);
+        be4.g.K(str);
         LaunchActivity launchActivity = LaunchActivity.I1;
         if (launchActivity != null && (O = launchActivity.O()) != null) {
             if (!TextUtils.isEmpty(str)) {
@@ -440,9 +440,9 @@ public abstract class v11 {
                     gz0Var = tabs.get(i);
                     o oVar = gz0Var.J;
                     if (oVar != null && !oVar.e0.isEmpty()) {
-                        Object g = j10.g(1, gz0Var.J.e0);
-                        if (g instanceof vw) {
-                            uw0 uw0Var = ((vw) g).b;
+                        Object h = o40.h(1, gz0Var.J.e0);
+                        if (h instanceof ww) {
+                            uw0 uw0Var = ((ww) h).b;
                             if (uw0Var == null && (mVarArr = gz0Var.J.v0) != null && (mVar = mVarArr[0]) != null) {
                                 uw0Var = mVar.getWebView();
                             }

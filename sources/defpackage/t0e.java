@@ -1,20 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class t0e {
-    public static final int a = 0;
+public final class t0e implements cz7 {
+    public static final t0e a = new Object();
 
     static {
-        t0e.class.getClassLoader();
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)));
     }
 
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        throw new ClassCastException();
     }
 }

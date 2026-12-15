@@ -1,32 +1,12 @@
 package defpackage;
+public interface gt3 {
+    void C(boolean z);
 
-import java.util.ArrayList;
-public final class gt3 implements Runnable {
-    public final byte a;
-    public final xkc b;
-    public final ArrayList c;
+    void O(String str);
 
-    public gt3(xkc xkcVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = xkcVar;
-        this.c = arrayList;
-    }
+    int getObserverTag();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        xkc xkcVar = this.b;
-        switch (b) {
-            case 0:
-                xkcVar.a(arrayList);
-                return;
-            default:
-                if (xkcVar != null) {
-                    xkcVar.a(arrayList);
-                    return;
-                }
-                return;
-        }
-    }
+    void i(long j, long j2);
+
+    void m(long j, long j2);
 }

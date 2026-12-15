@@ -1,68 +1,27 @@
 package defpackage;
+public final class ok4 {
+    public long a;
+    public int b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
-public final class ok4 extends ImageView {
-    public final byte a;
-    public final int b;
-    public final Object c;
-
-    public ok4(Object obj, Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        this.c = obj;
+    public ok4(int i, long j) {
+        this.a = j;
         this.b = i;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                pk4 pk4Var = (pk4) this.c;
-                pg6 pg6Var = pk4Var.s;
-                if (pk4Var.r) {
-                    int i = this.b / 2;
-                    pg6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    pg6Var.draw(canvas);
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                if (accessibilityEvent.getEventType() == 32768) {
-                    ((ud5) ((tg5) this.c).d).h1.x(this.b, true);
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                if (drawable != ((pk4) this.c).s && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
+        if (obj != null && ok4.class == obj.getClass()) {
+            ok4 ok4Var = (ok4) obj;
+            if (this.a == ok4Var.a && this.b == ok4Var.b) {
                 return true;
-            default:
-                return super.verifyDrawable(drawable);
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

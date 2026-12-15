@@ -1,26 +1,72 @@
 package defpackage;
 
-import java.util.HashMap;
-public abstract class k49 {
-    public static final r49 a;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class k49 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final gn f;
+    public final gn g;
+    public final gn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(k49.class, s80.a);
-        hashMap2.remove(k49.class);
-        hashMap.put(gl2.class, l80.a);
-        hashMap2.remove(gl2.class);
-        hashMap.put(e0c.class, u80.a);
-        hashMap2.remove(e0c.class);
-        hashMap.put(ak6.class, o80.a);
-        hashMap2.remove(ak6.class);
-        hashMap.put(yj6.class, n80.a);
-        hashMap2.remove(yj6.class);
-        hashMap.put(f55.class, m80.a);
-        hashMap2.remove(f55.class);
-        hashMap.put(ldb.class, t80.a);
-        hashMap2.remove(ldb.class);
-        a = new r49(new HashMap(hashMap), new HashMap(hashMap2));
+    public k49(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        ad0 ad0Var = new ad0((rxb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        f73 f73Var = f73.h;
+        this.f = new gn(420L, profileStoriesView, f73Var);
+        this.g = new gn(420L, profileStoriesView, f73Var);
+        this.h = new gn(420L, profileStoriesView, f73Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.q0(bm.M(200.0f));
+        imageReceiver.p0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.I();
+        }
+        h75[] h75VarArr = ogb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = ij7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            ad0Var.k(b2);
+            imageReceiver.U(b2, ad0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Z(qt5.c(uf4.x(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, pt5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
+            }
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
+        }
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.Y(null, null, qt5.i(uf4.x(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, pt5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
+        }
     }
 }

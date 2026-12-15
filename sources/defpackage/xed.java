@@ -1,47 +1,39 @@
 package defpackage;
+public final class xed implements bfd {
+    public static final Object c = new Object();
+    public volatile yed a;
+    public volatile Object b;
 
-import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
-public final class xed implements n55, o55 {
-    public final yed a;
-
-    public xed(yed yedVar) {
-        this.a = yedVar;
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        yed yedVar = this.a;
-        f5f.h(yedVar.I);
-        wsa wsaVar = yedVar.w;
-        f5f.h(wsaVar);
-        wsaVar.B(new wed(yedVar));
-    }
-
-    @Override
-    public final void onConnectionFailed(av2 av2Var) {
-        boolean z;
-        yed yedVar = this.a;
-        ReentrantLock reentrantLock = yedVar.b;
-        reentrantLock.lock();
-        try {
-            if (yedVar.x && !av2Var.b()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                yedVar.f();
-                yedVar.b();
-            } else {
-                yedVar.g(av2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
+    public static xed b(yed yedVar) {
+        if (yedVar instanceof xed) {
+            return (xed) yedVar;
         }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = yedVar;
+        return obj;
     }
 
     @Override
-    public final void onConnectionSuspended(int i) {
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
+        }
+        return obj2;
     }
 }

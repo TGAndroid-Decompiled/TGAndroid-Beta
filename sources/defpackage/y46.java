@@ -1,28 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class y46 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class y46 extends AnimatorListenerAdapter {
     public final byte a;
-    public final LanguageSelectActivity b;
+    public final h56 b;
 
-    public y46(LanguageSelectActivity languageSelectActivity, byte b) {
+    public y46(h56 h56Var, byte b) {
         this.a = b;
-        this.b = languageSelectActivity;
+        this.b = h56Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
+        h56 h56Var = this.b;
         switch (b) {
             case 0:
-                languageSelectActivity.m0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
+                h56Var.K1.setTranslationY(0.0f);
                 return;
             default:
-                languageSelectActivity.i0();
+                h56Var.N1 = false;
+                h56Var.K1.setTranslationY(0.0f);
+                h56Var.d0();
                 return;
         }
     }

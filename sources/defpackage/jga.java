@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class jga extends IllegalArgumentException {
+
+import android.location.Location;
+public interface jga {
+    void g1();
+
+    void q1(Location location);
 }

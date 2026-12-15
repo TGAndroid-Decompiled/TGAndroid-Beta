@@ -1,14 +1,32 @@
 package defpackage;
-public final class cc2 implements ii5 {
-    public final kc2 a;
+public final class cc2 implements Runnable {
+    public final byte a;
+    public final pc2 b;
 
-    public cc2(kc2 kc2Var) {
-        this.a = kc2Var;
+    public cc2(pc2 pc2Var, byte b) {
+        this.a = b;
+        this.b = pc2Var;
     }
 
     @Override
-    public final void a(ji5 ji5Var, long j) {
-        kc2 kc2Var = this.a;
-        kc2Var.e0(kc2Var.getMessagesController().M0(Long.valueOf(j)), ji5Var);
+    public final void run() {
+        byte b = this.a;
+        pc2 pc2Var = this.b;
+        switch (b) {
+            case 0:
+                de deVar = pc2Var.r;
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new lt0(pc2Var, (byte) 7));
+                    pc2Var.showDialog(pc2Var.r);
+                    return;
+                }
+                return;
+            case 1:
+                pc2Var.getMessagesController().e3(0, pc2Var.F, true);
+                return;
+            default:
+                pc2Var.getMessagesController().e3(0, pc2Var.F, true);
+                return;
+        }
     }
 }

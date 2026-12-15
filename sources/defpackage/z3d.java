@@ -1,254 +1,81 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-public final class z3d extends View {
-    public ObjectAnimator E;
-    public final View F;
-    public int[] G;
-    public final c30 H;
-    public final Paint I;
-    public float J;
-    public final ewb a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public final Paint e;
-    public String f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public boolean s;
-    public final Canvas w;
-    public final Bitmap x;
-    public float y;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class z3d implements jmc {
+    public final byte a;
+    public final j4d b;
 
-    public z3d(Context context, boolean z, View view, ewb ewbVar) {
-        super(context);
-        this.G = new int[4];
-        this.H = new c30(this);
-        this.I = new Paint(1);
-        this.a = ewbVar;
-        this.r = new RectF();
-        if (z) {
-            Bitmap createBitmap = Bitmap.createBitmap(am.M(18.0f), am.M(18.0f), Bitmap.Config.ARGB_4444);
-            this.x = createBitmap;
-            this.w = new Canvas(createBitmap);
-        }
-        this.F = view;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        textPaint.setTextSize(am.M(14.0f));
-        textPaint.setTypeface(am.o());
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(am.M(2.0f));
-        paint.setColor(0);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(0);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.e = new Paint(1);
-    }
-
-    private void setProgress(float f) {
-        if (this.y == f) {
-            return;
-        }
-        this.y = f;
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z == this.s) {
-            return;
-        }
-        this.s = z;
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, f);
-            this.E = ofFloat;
-            ofFloat.setDuration(300L);
-            this.E.start();
-            return;
-        }
-        ObjectAnimator objectAnimator = this.E;
-        if (objectAnimator != null) {
-            objectAnimator.cancel();
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.y = f;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        int[] iArr = this.G;
-        if (iArr == null) {
-            iArr = new int[4];
-            this.G = iArr;
-        }
-        iArr[i] = i2;
-        invalidate();
-    }
-
-    public TextPaint getTextPaint() {
-        return this.d;
+    public z3d(j4d j4dVar, byte b) {
+        this.a = b;
+        this.b = j4dVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        boolean h;
-        float f;
-        float f2;
-        Paint paint2;
-        Canvas canvas2 = canvas;
-        RectF rectF = this.r;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        View view = this.F;
-        ewb ewbVar = this.a;
-        jwb.s(this, view, ewbVar);
-        float measuredHeight = getMeasuredHeight() / 2;
-        float measuredHeight2 = getMeasuredHeight() / 2;
-        if (ewbVar != null) {
-            paint = ewbVar.e("paintChatActionBackground");
-        } else {
-            paint = null;
-        }
-        if (paint == null) {
-            paint = jwb.U0("paintChatActionBackground");
-        }
-        canvas2.drawRoundRect(rectF, measuredHeight, measuredHeight2, paint);
-        if (ewbVar == null) {
-            h = jwb.d1();
-        } else {
-            h = ewbVar.h();
-        }
-        if (h) {
-            float measuredHeight3 = getMeasuredHeight() / 2;
-            float measuredHeight4 = getMeasuredHeight() / 2;
-            if (ewbVar != null) {
-                paint2 = ewbVar.e("paintChatActionBackgroundDarken");
-            } else {
-                paint2 = null;
-            }
-            if (paint2 == null) {
-                paint2 = jwb.U0("paintChatActionBackgroundDarken");
-            }
-            canvas2.drawRoundRect(rectF, measuredHeight3, measuredHeight4, paint2);
-        }
-        if (this.J > 0.0f) {
-            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
-        }
-        int i = jwb.Zc;
-        int w0 = jwb.w0(i, ewbVar);
-        TextPaint textPaint = this.d;
-        textPaint.setColor(w0);
-        int E = zr8.E(28.0f, getMeasuredWidth() - this.h, 2);
-        canvas2.drawText(this.f, am.M(28.0f) + E, am.M(21.0f), textPaint);
-        canvas2.save();
-        canvas2.translate(E, am.M(7.0f));
-        Bitmap bitmap = this.x;
-        int i2 = 0;
-        Paint paint3 = this.e;
-        if (bitmap != null) {
-            float f3 = this.y;
-            int i3 = (f3 > 0.5f ? 1 : (f3 == 0.5f ? 0 : -1));
-            float f4 = f3 / 0.5f;
-            if (i3 <= 0) {
-                f = f4;
-            } else {
-                f4 = 2.0f - f4;
-                f = 1.0f;
-            }
-            float M = am.M(1.0f) * f4;
-            rectF.set(M, M, am.M(18.0f) - M, am.M(18.0f) - M);
-            bitmap.eraseColor(0);
-            paint3.setColor(jwb.w0(i, ewbVar));
-            Canvas canvas3 = this.w;
-            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint3);
-            if (f != 1.0f) {
-                float min = Math.min(am.M(7.0f), (am.M(7.0f) * f) + M);
-                rectF.set(am.M(2.0f) + min, am.M(2.0f) + min, am.M(16.0f) - min, am.M(16.0f) - min);
-                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
-            }
-            if (this.y > 0.5f) {
-                Paint paint4 = this.c;
-                canvas3.drawLine(am.M(7.3f), am.M(13.0f), (int) (am.M(7.3f) - (am.M(2.5f) * f2)), (int) (am.M(13.0f) - (am.M(2.5f) * (1.0f - f4))), paint4);
-                canvas3.drawLine(am.M(7.3f), am.M(13.0f), (int) ((am.M(6.0f) * f2) + am.M(7.3f)), (int) (am.M(13.0f) - (am.M(6.0f) * f2)), paint4);
-            }
-            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-        } else {
-            rectF.set(0.0f, 0.0f, am.M(18.0f), am.M(18.0f));
-            int[] iArr = this.G;
-            if (iArr[3] != 0) {
-                while (i2 < 4) {
-                    paint3.setColor(this.G[i2]);
-                    RectF rectF2 = rectF;
-                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint3);
-                    i2++;
-                    rectF = rectF2;
-                    canvas2 = canvas;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 8;
+        j4d j4dVar = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj2;
+                j4dVar.r0((TL_wallet.walletUserAddress) obj);
+                return;
+            case 1:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (wallettransaction != null) {
+                    j4dVar.f0 = wallettransaction.fee;
+                    j4dVar.E0();
+                    return;
                 }
-            } else {
-                RectF rectF3 = rectF;
-                if (iArr[2] != 0) {
-                    while (i2 < 3) {
-                        paint3.setColor(this.G[i2]);
-                        RectF rectF4 = rectF3;
-                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint3);
-                        rectF3 = rectF4;
-                        i2++;
-                    }
-                } else if (iArr[1] != 0) {
-                    while (i2 < 2) {
-                        paint3.setColor(this.G[i2]);
-                        RectF rectF5 = rectF3;
-                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint3);
-                        i2++;
-                        rectF3 = rectF5;
-                    }
-                } else {
-                    canvas2 = canvas;
-                    paint3.setColor(iArr[0]);
-                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint3);
+                return;
+            case 2:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                j4dVar.r = false;
+                if (TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
+                    j4dVar.finishFragment();
+                    return;
                 }
-            }
-            canvas2 = canvas;
+                j4dVar.e = walletuseraddress;
+                if (walletuseraddress != null) {
+                    j4dVar.h = walletuseraddress.address;
+                }
+                za zaVar = j4dVar.a;
+                if (zaVar != null) {
+                    zaVar.h3.O(true);
+                }
+                j4dVar.D0();
+                j4dVar.t0();
+                r3d r3dVar = j4dVar.w;
+                if (r3dVar != null) {
+                    r3dVar.a(j4dVar.h, j4dVar.f);
+                    return;
+                }
+                return;
+            case 3:
+                j4dVar.h0 = (String) obj;
+                j4dVar.i0 = ((Boolean) obj2).booleanValue();
+                j4dVar.Q.setText(j4dVar.h0);
+                TextView textView = j4dVar.Q;
+                if (!TextUtils.isEmpty(j4dVar.h0)) {
+                    i = 0;
+                }
+                textView.setVisibility(i);
+                j4dVar.F0();
+                return;
+            default:
+                j4dVar.h0 = (String) obj;
+                j4dVar.i0 = ((Boolean) obj2).booleanValue();
+                j4dVar.Q.setText(j4dVar.h0);
+                TextView textView2 = j4dVar.Q;
+                if (!TextUtils.isEmpty(j4dVar.h0)) {
+                    i = 0;
+                }
+                textView2.setVisibility(i);
+                j4dVar.F0();
+                return;
         }
-        canvas2.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(zr8.B(56.0f, this.n, 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(32.0f), 1073741824));
-    }
-
-    public void setDimAmount(float f) {
-        this.J = f;
-        this.I.setColor(vo2.o(-16777216, (int) (f * 255.0f)));
-        invalidate();
     }
 }

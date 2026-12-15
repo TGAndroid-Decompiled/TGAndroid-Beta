@@ -1,88 +1,65 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public final class yr5 implements Runnable {
-    public final byte a;
-    public final us5 b;
-    public final String c;
-
-    public yr5(us5 us5Var, String str, byte b) {
-        this.a = b;
-        this.b = us5Var;
-        this.c = str;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class yr5 extends y9f {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        us5 us5Var = this.b;
-        switch (b) {
-            case 0:
-                is5 is5Var = (is5) us5Var.g.get(str);
-                if (is5Var != null) {
-                    ps5 ps5Var = is5Var.t;
-                    if (ps5Var != null) {
-                        ps5 ps5Var2 = new ps5(us5Var, ps5Var.a, ps5Var.c);
-                        is5Var.t = ps5Var2;
-                        us5Var.n.add(ps5Var2);
-                    }
-                    us5Var.R(false);
-                    return;
-                }
-                return;
-            case 1:
-                is5 is5Var2 = (is5) us5Var.g.get(str);
-                if (is5Var2 != null) {
-                    hs5 hs5Var = is5Var2.s;
-                    if (hs5Var != null) {
-                        hs5 hs5Var2 = new hs5(us5Var, hs5Var.a);
-                        is5Var2.s = hs5Var2;
-                        us5Var.o.add(hs5Var2);
-                    }
-                    us5Var.Q(false);
-                    return;
-                }
-                return;
-            case 2:
-                is5 is5Var3 = (is5) us5Var.g.get(str);
-                if (is5Var3 != null) {
-                    is5Var3.c(null, null);
-                    return;
-                }
-                return;
-            case 3:
-                us5Var.w.remove(str);
-                return;
-            default:
-                String x = us5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(gf4.A(4), str2);
-                if (!file.exists()) {
-                    vs5 g = vs5.g(str);
-                    is5 is5Var4 = new is5(us5Var);
-                    is5Var4.m = 1;
-                    is5Var4.d = Utilities.a(str);
-                    is5Var4.f = null;
-                    is5Var4.i = g;
-                    is5Var4.g = x;
-                    is5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        is5Var4.l = b2;
-                    }
-                    is5Var4.e = str2;
-                    us5Var.g.put(str2, is5Var4);
-                    is5Var4.q = new File(gf4.A(4), ah4.o(Utilities.a(g.g), "_temp.jpg"));
-                    is5Var4.p = file;
-                    hs5 hs5Var3 = new hs5(us5Var, is5Var4);
-                    is5Var4.s = hs5Var3;
-                    us5Var.o.add(hs5Var3);
-                    us5Var.Q(false);
-                    return;
-                }
-                return;
+    public final hm7 b(jm7 jm7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
+            }
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
         }
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new hm7(new as5(bArr, null, null));
+        }
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = f2e.c(group);
+                c2.getClass();
+                if (!c2.equals("streamurl")) {
+                    if (c2.equals("streamtitle")) {
+                        str2 = group2;
+                    }
+                } else {
+                    str3 = group2;
+                }
+            }
+        }
+        return new hm7(new as5(bArr, str2, str3));
     }
 }

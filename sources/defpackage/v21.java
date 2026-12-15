@@ -24,8 +24,8 @@ public final class v21 implements View.OnLayoutChangeListener {
             i31Var.onShow();
             e eVar = e41Var.g;
             boolean z = this.a;
-            if (z && (eVar instanceof pqc)) {
-                eVar = ((pqc) eVar).d0();
+            if (z && (eVar instanceof isc)) {
+                eVar = ((isc) eVar).d0();
             }
             FrameLayout frameLayout = e41Var.h;
             if (eVar == null || (a31Var = eVar.getBulletinDelegate()) == null) {
@@ -42,8 +42,8 @@ public final class v21 implements View.OnLayoutChangeListener {
                 a31Var = new ih0(eVar, (byte) 1);
                 e41Var.q = a31Var;
             }
-            zxa zxaVar = e41Var.d;
-            if (zxaVar == null || !zxaVar.f) {
+            jza jzaVar = e41Var.d;
+            if (jzaVar == null || !jzaVar.f) {
                 if (a31Var != null) {
                     i9 = a31Var.e(e41Var.a);
                 } else {
@@ -58,7 +58,7 @@ public final class v21 implements View.OnLayoutChangeListener {
             if (eVar != null) {
                 eVar.setupBulletinGlass(e41Var);
             }
-            if (li7.e1().getBoolean("view_animations", true) && !e41Var.t) {
+            if (ij7.e1().getBoolean("view_animations", true) && !e41Var.t) {
                 if (i31Var != null && e41Var.r == null) {
                     e41Var.r = i31Var.createTransition();
                 }
@@ -67,7 +67,7 @@ public final class v21 implements View.OnLayoutChangeListener {
                 i31Var.invalidate();
                 h31 h31Var = e41Var.r;
                 Objects.requireNonNull(i31Var);
-                h31Var.i(i31Var, new s21(i31Var, (byte) 1), new ct0(this, (byte) 12), new p62((byte) 2, this, z));
+                h31Var.j(i31Var, new s21(i31Var, (byte) 1), new ct0(this, (byte) 12), new p62((byte) 2, this, z));
                 return;
             }
             a31 a31Var3 = e41Var.q;

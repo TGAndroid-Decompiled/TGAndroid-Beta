@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class c2e {
-    public void b() {
+public final class c2e implements cz7 {
+    public static final c2e a = new Object();
+
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
     }
 
-    public void c(qk0 qk0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

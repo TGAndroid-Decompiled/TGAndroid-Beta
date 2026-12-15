@@ -1,139 +1,416 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-import android.view.View;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_iv;
-public final class tr9 extends ReplacementSpan {
-    public final rr9 a;
-    public final TL_iv.textButton b;
-    public final RectF c = new RectF();
-    public float d;
-    public boolean e;
-    public int f;
-    public View h;
-
-    public tr9(defpackage.us9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tr9.<init>(us9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
-    }
-
-    public final void a(View view) {
-        this.h = view;
-        this.a.a.k(view);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        rr9 rr9Var = this.a;
-        int i7 = rr9Var.a.s;
-        int i8 = 0;
-        if (i7 > 0 && this.f > 0) {
-            i6 = 1;
-        } else {
-            i6 = 0;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class tr9 {
+    public static EditTextBoldCursor a(Context context, rxb rxbVar, String str, String str2) {
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        editTextBoldCursor.setTextSize(1, 18.0f);
+        xyb.X(editTextBoldCursor, vxb.d5, rxbVar);
+        editTextBoldCursor.setHintText(str);
+        xyb.l(editTextBoldCursor, 34, vxb.B6, rxbVar);
+        xyb.l(editTextBoldCursor, 35, vxb.F6, rxbVar);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setFocusable(true);
+        editTextBoldCursor.setTransformHintToHeaderOnFocus(false);
+        editTextBoldCursor.setTransformHintToHeader(true);
+        if (str2 == null) {
+            str2 = "";
         }
-        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
-            rs9[] rs9VarArr = (rs9[]) ((Spanned) charSequence).getSpans(i, i2, rs9.class);
-            int length = rs9VarArr.length;
-            int i9 = 0;
-            while (true) {
-                if (i9 >= length) {
-                    break;
-                } else if ((rs9VarArr[i9].b & 15) == 14) {
-                    i6 = 1;
-                    break;
-                } else {
-                    i9++;
+        editTextBoldCursor.setText(str2);
+        xyb.F(editTextBoldCursor, vxb.e6, vxb.f6, vxb.j7, rxbVar);
+        editTextBoldCursor.setImeOptions(5);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        xyb.C(editTextBoldCursor, vxb.fg, rxbVar);
+        xyb.l(editTextBoldCursor, 36, vxb.gg, rxbVar);
+        return editTextBoldCursor;
+    }
+
+    public static q06 b(q06 q06Var, e eVar, final fr9 fr9Var, final boolean z) {
+        TL_keyboard.InlineButtonType inlineButtonType;
+        TL_iv.textButton textbutton;
+        ur9 ur9Var = fr9Var.d;
+        if (ur9Var != null && (textbutton = ur9Var.a) != null) {
+            inlineButtonType = textbutton.type;
+        } else {
+            inlineButtonType = null;
+        }
+        if (inlineButtonType != null) {
+            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+                i(fr9Var, z);
+                return null;
+            } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
+                h(fr9Var, z);
+                return null;
+            } else {
+                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                    fr9Var.f.r3(true);
+                    k(eVar, z, new qr9(fr9Var, (byte) 2));
+                }
+                return null;
+            }
+        }
+        q06Var.b(2131231753, fi6.M0(2131752185, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z2 = z;
+                fr9 fr9Var2 = fr9Var;
+                switch (b) {
+                    case 0:
+                        tr9.i(fr9Var2, z2);
+                        return;
+                    default:
+                        tr9.h(fr9Var2, z2);
+                        return;
                 }
             }
-        }
-        if (i6 != 0) {
-            f2 = (i3 + i5) / 2.0f;
-        } else {
-            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
-        }
-        canvas.save();
-        if (!rr9Var.s) {
-            i8 = am.M(1.0f);
-        }
-        int round = Math.round(f + i8);
-        int ceil = (int) Math.ceil((f2 - (rr9Var.c() / 2.0f)) + (i6 ^ 1));
-        float f3 = round;
-        float f4 = ceil;
-        this.c.set(f3, f4, round + rr9Var.e, rr9Var.c() + ceil);
-        canvas.translate(f3, f4);
-        rr9Var.a(canvas);
-        canvas.restore();
+        }, false);
+        q06Var.b(2131232113, fi6.M0(2131751726, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z2 = z;
+                fr9 fr9Var2 = fr9Var;
+                switch (b) {
+                    case 0:
+                        tr9.i(fr9Var2, z2);
+                        return;
+                    default:
+                        tr9.h(fr9Var2, z2);
+                        return;
+                }
+            }
+        }, false);
+        q06Var.b(2131231628, fi6.M0(2131745638, null), new ey6(eVar, fr9Var, z, (byte) 19), false);
+        q06Var.c0();
+        return q06Var;
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        boolean z;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8 = 0;
-        if (this.e && fontMetricsInt != null) {
-            z = true;
+    public static q06 c(q06 q06Var, e eVar, final Context context, final rxb rxbVar, final dr9 dr9Var, final boolean z) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
+        int i = dr9Var.b;
+        TL_iv.pageBlockButtonRow d = dr9Var.d();
+        if (d != null && i >= 0 && i < d.buttons.size()) {
+            pageButton = d.buttons.get(i);
         } else {
-            z = false;
+            pageButton = null;
         }
-        if (z) {
-            i3 = fontMetricsInt.top;
-            i4 = fontMetricsInt.ascent;
-            i5 = fontMetricsInt.descent;
-            i6 = fontMetricsInt.bottom;
-            i7 = fontMetricsInt.leading;
+        if (pageButton == null) {
+            inlineButtonType = null;
         } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
+            inlineButtonType = pageButton.type;
         }
-        int M = am.M(8.0f);
-        int M2 = am.M(10.0f);
-        rr9 rr9Var = this.a;
-        if (fontMetricsInt != null && rr9Var.s) {
-            float f = this.d;
-            int i9 = (int) (((-M2) - M) * f);
-            fontMetricsInt.top = i9;
-            int i10 = (int) ((M2 - M) * f);
-            fontMetricsInt.bottom = i10;
-            fontMetricsInt.ascent = i9;
-            fontMetricsInt.descent = i10;
-            fontMetricsInt.leading = 0;
-        }
-        if (z) {
-            fontMetricsInt.top = i3;
-            fontMetricsInt.ascent = i4;
-            fontMetricsInt.descent = i5;
-            fontMetricsInt.bottom = i6;
-            fontMetricsInt.leading = i7;
-            int i11 = this.f;
-            int i12 = i5 - i4;
-            if (i11 > i12) {
-                int i13 = i11 - i12;
-                int i14 = (i13 + 1) / 2;
-                int i15 = i4 - i14;
-                fontMetricsInt.ascent = i15;
-                fontMetricsInt.descent = i5 + (i13 - i14);
-                fontMetricsInt.top = Math.min(i3, i15);
-                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+        if (inlineButtonType != null) {
+            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+                e(context, rxbVar, dr9Var, z);
+                return null;
+            } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
+                d(context, rxbVar, dr9Var, z);
+                return null;
+            } else {
+                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                    f(eVar, context, rxbVar, dr9Var, z);
+                }
+                return null;
             }
         }
-        int i16 = rr9Var.e;
-        if (!rr9Var.s) {
-            i8 = am.M(1.0f) << 1;
+        q06Var.b(2131231753, fi6.M0(2131752185, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r5;
+                boolean z2 = z;
+                dr9 dr9Var2 = dr9Var;
+                rxb rxbVar2 = rxbVar;
+                Context context2 = context;
+                switch (b) {
+                    case 0:
+                        tr9.e(context2, rxbVar2, dr9Var2, z2);
+                        return;
+                    default:
+                        tr9.d(context2, rxbVar2, dr9Var2, z2);
+                        return;
+                }
+            }
+        }, false);
+        q06Var.b(2131232113, fi6.M0(2131751726, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r5;
+                boolean z2 = z;
+                dr9 dr9Var2 = dr9Var;
+                rxb rxbVar2 = rxbVar;
+                Context context2 = context;
+                switch (b) {
+                    case 0:
+                        tr9.e(context2, rxbVar2, dr9Var2, z2);
+                        return;
+                    default:
+                        tr9.d(context2, rxbVar2, dr9Var2, z2);
+                        return;
+                }
+            }
+        }, false);
+        q06Var.b(2131231628, fi6.M0(2131745638, null), new fh7(eVar, (Object) context, (Object) rxbVar, (Object) dr9Var, z, (byte) 17), false);
+        q06Var.c0();
+        return q06Var;
+    }
+
+    public static void d(Context context, rxb rxbVar, dr9 dr9Var, boolean z) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String str;
+        int i;
+        boolean c = dr9Var.c();
+        int i2 = dr9Var.b;
+        TL_iv.pageBlockButtonRow d = dr9Var.d();
+        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
+            pageButton = d.buttons.get(i2);
+        } else {
+            pageButton = null;
         }
-        return i16 + i8;
+        if (pageButton == null) {
+            inlineButtonType = null;
+        } else {
+            inlineButtonType = pageButton.type;
+        }
+        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
+            str = ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text;
+        } else {
+            str = "";
+        }
+        String str2 = str;
+        if (c) {
+            i = 2131745641;
+        } else {
+            i = 2131745645;
+        }
+        g(context, rxbVar, dr9Var, z, fi6.M0(i, null), fi6.M0(2131745649, null), str2, new or9(dr9Var, (byte) 2));
+    }
+
+    public static void e(Context context, rxb rxbVar, dr9 dr9Var, boolean z) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String str;
+        int i;
+        boolean c = dr9Var.c();
+        int i2 = dr9Var.b;
+        TL_iv.pageBlockButtonRow d = dr9Var.d();
+        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
+            pageButton = d.buttons.get(i2);
+        } else {
+            pageButton = null;
+        }
+        if (pageButton == null) {
+            inlineButtonType = null;
+        } else {
+            inlineButtonType = pageButton.type;
+        }
+        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+            str = ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url;
+        } else {
+            str = "http://";
+        }
+        String str2 = str;
+        if (c) {
+            i = 2131745640;
+        } else {
+            i = 2131745644;
+        }
+        g(context, rxbVar, dr9Var, z, fi6.M0(i, null), fi6.M0(2131745647, null), str2, new or9(dr9Var, (byte) 0));
+    }
+
+    public static void f(e eVar, Context context, rxb rxbVar, dr9 dr9Var, boolean z) {
+        TL_keyboard.PageButton pageButton;
+        String l;
+        AlertDialog$Builder alertDialog$Builder;
+        int i;
+        boolean c = dr9Var.c();
+        LinearLayout i2 = ms9.i(context, 1);
+        int i3 = 0;
+        i2.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        String M0 = fi6.M0(2131745648, null);
+        int i4 = dr9Var.b;
+        TL_iv.pageBlockButtonRow d = dr9Var.d();
+        if (d != null && i4 >= 0 && i4 < d.buttons.size()) {
+            pageButton = d.buttons.get(i4);
+        } else {
+            pageButton = null;
+        }
+        if (pageButton == null) {
+            l = "";
+        } else {
+            l = ev9.l(pageButton.text);
+        }
+        EditTextBoldCursor a = a(context, rxbVar, M0, l);
+        i2.addView(a, x2f.o(-1, 64));
+        ki7 ki7Var = new ki7(a, eVar, z, dr9Var, (byte) 12);
+        if (z) {
+            alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+        } else {
+            alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+        }
+        if (c) {
+            i = 2131745639;
+        } else {
+            i = 2131745643;
+        }
+        String M02 = fi6.M0(i, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M02;
+        alertDialog$Builder.n(i2);
+        alertDialog$Builder.j(fi6.M0(2131747473, null), new ug(c, ki7Var, a, dr9Var, (byte) 7));
+        if (c) {
+            alertDialog$Builder.h(fi6.M0(2131745646, null), new qn9(ki7Var, (byte) 5));
+            String M03 = fi6.M0(2131751557, null);
+            or9 or9Var = new or9(dr9Var, (byte) 1);
+            deVar.q0 = M03;
+            deVar.r0 = or9Var;
+            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            deVar.H0 = true;
+            i3 = -4;
+        } else {
+            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+        }
+        j(alertDialog$Builder, a, i3, rxbVar);
+    }
+
+    public static void g(Context context, rxb rxbVar, dr9 dr9Var, boolean z, String str, String str2, String str3, or9 or9Var) {
+        TL_keyboard.PageButton pageButton;
+        String l;
+        AlertDialog$Builder alertDialog$Builder;
+        LinearLayout i = ms9.i(context, 1);
+        int i2 = 0;
+        i.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        String M0 = fi6.M0(2131745648, null);
+        int i3 = dr9Var.b;
+        TL_iv.pageBlockButtonRow d = dr9Var.d();
+        if (d != null && i3 >= 0 && i3 < d.buttons.size()) {
+            pageButton = d.buttons.get(i3);
+        } else {
+            pageButton = null;
+        }
+        if (pageButton == null) {
+            l = "";
+        } else {
+            l = ev9.l(pageButton.text);
+        }
+        EditTextBoldCursor a = a(context, rxbVar, M0, l);
+        EditTextBoldCursor a2 = a(context, rxbVar, str2, str3);
+        i.addView(a, x2f.o(-1, 64));
+        i.addView(a2, x2f.o(-1, 64));
+        if (z) {
+            alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+        } else {
+            alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+        }
+        alertDialog$Builder.a.S = str;
+        alertDialog$Builder.n(i);
+        alertDialog$Builder.j(fi6.M0(2131747473, null), new bd8(a, a2, or9Var, (byte) 7));
+        if (dr9Var.c()) {
+            alertDialog$Builder.h(fi6.M0(2131751557, null), new or9(dr9Var, (byte) 3));
+            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+        } else {
+            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+        }
+        if (!TextUtils.isEmpty(a.getText())) {
+            a = a2;
+        }
+        if (dr9Var.c()) {
+            i2 = -3;
+        }
+        j(alertDialog$Builder, a, i2, rxbVar);
+    }
+
+    public static void h(fr9 fr9Var, boolean z) {
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String l;
+        int i;
+        TL_iv.textButton textbutton;
+        ur9 ur9Var = fr9Var.d;
+        if (ur9Var != null && (textbutton = ur9Var.a) != null) {
+            inlineButtonType = textbutton.type;
+        } else {
+            inlineButtonType = null;
+        }
+        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy;
+        if (z2) {
+            l = ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text;
+        } else {
+            l = ev9.l(fr9Var.e);
+        }
+        String str = l;
+        fr9Var.f.r3(false);
+        if (z2) {
+            i = 2131745641;
+        } else {
+            i = 2131745645;
+        }
+        fr9Var.a.J(fi6.M0(i, null), fi6.M0(2131745649, null), str, false, !z, new qr9(fr9Var, (byte) 1));
+    }
+
+    public static void i(fr9 fr9Var, boolean z) {
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String str;
+        int i;
+        TL_iv.textButton textbutton;
+        ur9 ur9Var = fr9Var.d;
+        if (ur9Var != null && (textbutton = ur9Var.a) != null) {
+            inlineButtonType = textbutton.type;
+        } else {
+            inlineButtonType = null;
+        }
+        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl;
+        if (z2) {
+            str = ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url;
+        } else {
+            str = "http://";
+        }
+        String str2 = str;
+        fr9Var.f.r3(false);
+        if (z2) {
+            i = 2131745640;
+        } else {
+            i = 2131745644;
+        }
+        fr9Var.a.J(fi6.M0(i, null), fi6.M0(2131745647, null), str2, true, !z, new qr9(fr9Var, (byte) 0));
+    }
+
+    public static void j(AlertDialog$Builder alertDialog$Builder, EditTextBoldCursor editTextBoldCursor, int i, rxb rxbVar) {
+        de deVar = alertDialog$Builder.a;
+        deVar.setOnShowListener(new ci4(editTextBoldCursor, (byte) 1));
+        deVar.r(250L);
+        if (i != 0 && (deVar.d(i) instanceof TextView)) {
+            xyb.X((TextView) deVar.d(i), vxb.k7, rxbVar);
+        }
+    }
+
+    public static void k(e eVar, boolean z, sr9 sr9Var) {
+        if (eVar == 0) {
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("onlySelect", true);
+        bundle.putBoolean("checkCanWrite", false);
+        bundle.putInt("dialogsType", 4);
+        nm3 nm3Var = new nm3(bundle);
+        nm3Var.E2 = new qn9(sr9Var, (byte) 4);
+        if (z) {
+            ?? obj = new Object();
+            obj.a = true;
+            eVar.showAsSheet(nm3Var, obj);
+            return;
+        }
+        eVar.presentFragment(nm3Var);
     }
 }

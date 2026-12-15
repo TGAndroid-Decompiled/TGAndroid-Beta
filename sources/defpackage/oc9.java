@@ -1,127 +1,128 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 public final class oc9 {
-    public static oc9 B;
-    public static oc9 C;
-    public static int D;
-    public static long E;
-    public boolean A;
-    public final int a;
-    public final mc9 b;
-    public final mc9 c;
-    public final mc9 d;
-    public final FrameLayout e;
-    public final oc9 f;
-    public float g;
-    public float h;
-    public final lc9 i;
-    public WindowManager k;
-    public boolean l;
-    public float m;
-    public final int n;
-    public final long o;
-    public final sc9 p;
-    public float q;
-    public float r;
-    public boolean s;
-    public final cc9 t;
-    public boolean u;
-    public final View v;
-    public boolean w;
-    public long y;
-    public boolean z;
-    public final int[] j = new int[2];
-    public final ArrayList x = new ArrayList();
+    public final ImageReceiver a;
+    public qm b;
+    public ud9 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = wkc.t0;
+    public float h = 1.0f;
 
-    public oc9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.ec9 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.sc9 r41, int r42, int r43, boolean r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, ec9, android.view.View, android.view.View, float, float, sc9, int, int, boolean):void");
+    public oc9(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
     }
 
-    public static String a() {
-        return e() + "_" + e() + "_nolimit_pcache";
-    }
-
-    public static void b(boolean z) {
-        oc9 oc9Var;
-        for (int i = 0; i < 2; i++) {
-            if (i == 0) {
-                oc9Var = B;
-            } else {
-                oc9Var = C;
+    public final void a(Canvas canvas) {
+        qm qmVar = this.b;
+        Rect rect = this.c;
+        if (qmVar != null) {
+            hm hmVar = qmVar.k;
+            if (hmVar != null) {
+                hmVar.q0((int) (rect.width() * 0.1f));
             }
-            if (oc9Var != null) {
-                if (z) {
-                    oc9Var.c();
-                } else {
-                    oc9Var.l = true;
-                }
-            }
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
         }
-        C = null;
-        B = null;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
     }
 
-    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.ec9 r15, defpackage.rg0 r16, android.view.View r17, float r18, float r19, defpackage.sc9 r20, int r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc9.d(org.telegram.ui.ActionBar.e, ec9, rg0, android.view.View, float, float, sc9, int, int):void");
-    }
-
-    public static int e() {
-        return (int) ((am.M(40.0f) * 2.0f) / am.p);
-    }
-
-    public static void f() {
-        oc9 oc9Var = B;
-        if (oc9Var != null) {
-            oc9Var.s = true;
-            oc9Var.y = System.currentTimeMillis();
-            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                B.v.performHapticFeedback(3);
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            qm qmVar = this.b;
+            if (qmVar != null) {
+                qmVar.b(this.f);
                 return;
             }
             return;
         }
-        g();
-        oc9 oc9Var2 = C;
-        if (oc9Var2 != null) {
-            View view = oc9Var2.v;
-            if (view instanceof td2) {
-                ((td2) view).N.b(oc9Var2.p);
-            } else if (view instanceof mm1) {
-                ((mm1) view).E0.b(oc9Var2.p);
+        imageReceiver.K();
+        qm qmVar2 = this.b;
+        if (qmVar2 != null) {
+            qmVar2.o(this.f);
+        }
+    }
+
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
             }
         }
     }
 
-    public static void g() {
-        oc9 oc9Var = C;
-        if (oc9Var != null && !oc9Var.s) {
-            oc9Var.s = true;
-            oc9Var.y = System.currentTimeMillis();
-            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                View view = C.v;
-                if (view != null) {
-                    view.performHapticFeedback(3);
-                }
+    public final void e(ud9 ud9Var) {
+        String str;
+        int i;
+        if (!Objects.equals(this.e, ud9Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            qm qmVar = this.b;
+            if (qmVar != null) {
+                qmVar.o(this.f);
+                this.b = null;
             }
-        }
-    }
-
-    public final void c() {
-        try {
-            boolean z = this.w;
-            lc9 lc9Var = this.i;
+            this.e = ud9Var;
+            boolean z = this.i;
             if (z) {
-                this.k.removeView(lc9Var);
+                str = "60_60_firstframe";
             } else {
-                am.E2(lc9Var);
+                str = "60_60";
             }
-        } catch (Exception unused) {
+            if (ud9Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(this.d).r.get(ud9Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(qt5.b(tL_availableReaction.select_animation), str, null, null, is3.f(tL_availableReaction.select_animation, vxb.g6, 0.2f, null), 0L, "tgs", ud9Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                i = 13;
+            } else {
+                i = 1;
+            }
+            qm qmVar2 = new qm(i, wkc.t0, ud9Var.g);
+            this.b = qmVar2;
+            if (this.g) {
+                qmVar2.b(this.f);
+            }
+            qm qmVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            qmVar3.setColorFilter(porterDuffColorFilter);
         }
     }
 }

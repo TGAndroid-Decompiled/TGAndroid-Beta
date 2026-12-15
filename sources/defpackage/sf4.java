@@ -2,159 +2,90 @@ package defpackage;
 
 import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 public final class sf4 {
-    public static final HashSet i = new HashSet(0);
-    public static final ConcurrentHashMap j = new ConcurrentHashMap();
-    public static final ThreadLocal k = new ThreadLocal();
-    public cr3 a;
-    public final int b;
-    public SQLiteDatabase c;
-    public File d;
-    public File e;
-    public final ConcurrentHashMap f = new ConcurrentHashMap();
-    public final rf4 g = new Object();
-    public boolean h;
+    public final Object a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final byte d;
+    public final uf4 e;
 
-    public sf4(int i2) {
-        this.b = i2;
+    public sf4(uf4 uf4Var, Object obj, TLRPC.Document document, String str, int i) {
+        this.e = uf4Var;
+        this.a = obj;
+        this.b = document;
+        this.c = str;
+        this.d = i;
     }
 
-    public static boolean e(File file) {
-        File parentFile;
-        if (file == null) {
-            return false;
-        }
-        HashSet hashSet = (HashSet) k.get();
-        if (hashSet != null && (parentFile = file.getParentFile()) != null) {
-            String absolutePath = parentFile.getAbsolutePath();
-            ConcurrentHashMap concurrentHashMap = j;
-            qf4 qf4Var = (qf4) concurrentHashMap.get(absolutePath);
-            if (!hashSet.contains(absolutePath)) {
-                hashSet.add(absolutePath);
-                long lastModified = parentFile.lastModified();
-                if (qf4Var == null || lastModified == 0 || qf4Var.a != lastModified) {
-                    String[] list = parentFile.list();
-                    if (list != null) {
-                        HashSet hashSet2 = new HashSet(Math.max(16, ((int) (list.length / 0.75f)) + 1));
-                        Collections.addAll(hashSet2, list);
-                        if (concurrentHashMap.size() > 32) {
-                            concurrentHashMap.clear();
-                        }
-                        qf4Var = new qf4(lastModified, hashSet2);
-                        concurrentHashMap.put(absolutePath, qf4Var);
-                    } else if (lastModified == 0 && !parentFile.exists()) {
-                        qf4Var = new qf4(0L, i);
-                        concurrentHashMap.put(absolutePath, qf4Var);
-                    } else {
-                        concurrentHashMap.remove(absolutePath);
-                        qf4Var = null;
-                    }
-                }
-            }
-            if (qf4Var != null && !qf4Var.b.contains(file.getName())) {
-                return false;
-            }
-        }
-        return file.exists();
+    public final void a(defpackage.ef4 r14, long r15, long r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sf4.a(ef4, long, long):void");
     }
 
-    public final void a() {
-        File h = a.h();
-        int i2 = this.b;
-        if (i2 != 0) {
-            File file = new File(h, ah4.n(i2, "account", "/"));
-            file.mkdirs();
-            h = file;
+    public final void b(ef4 ef4Var, int i) {
+        int i2;
+        Object obj = this.a;
+        uf4 uf4Var = this.e;
+        ConcurrentHashMap concurrentHashMap = uf4Var.x;
+        String str = this.c;
+        concurrentHashMap.remove(str);
+        uf4.K.c(new g33(uf4Var, ef4Var.e1, ef4Var, (byte) 25), 0L);
+        zs5 zs5Var = uf4Var.F;
+        if (zs5Var != null) {
+            zs5Var.b.u.remove(str);
+            i2 = i;
+            bm.f3(new ir1(zs5Var, str, i2, zs5Var.a, (byte) 6));
+        } else {
+            i2 = i;
         }
-        File file2 = new File(h, "file_to_path_backup.db");
-        try {
-            am.E(this.d, file2);
-            lf4.b("file db backup created " + file2.getAbsolutePath());
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (this.b != null && (obj instanceof xa7) && i2 == 0) {
+            it3 downloadController = uf4Var.getDownloadController();
+            xa7 xa7Var = (xa7) obj;
+            downloadController.getClass();
+            bm.f3(new ml7(downloadController, xa7Var, i2, (byte) 22));
+            downloadController.getMessagesStorage().a.b(new dt3(downloadController, xa7Var, (byte) 0));
+        } else if (i2 == -1) {
+            LaunchActivity.E(2);
         }
     }
 
-    public final void b(int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sf4.b(int, boolean):void");
-    }
-
-    public final void c() {
-        if (!this.h) {
-            if (!dq7.a) {
-                int i2 = 0;
-                while (!dq7.a) {
-                    try {
-                        Thread.sleep(1000L);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    i2++;
-                    if (i2 > 5) {
-                        break;
-                    }
-                }
-            }
-            b(0, false);
-            this.h = true;
-        }
-    }
-
-    public final void d() {
-        if (this.a == null) {
-            synchronized (this) {
-                if (this.a == null) {
-                    cr3 cr3Var = new cr3("files_database_queue_" + this.b);
-                    this.a = cr3Var;
-                    cr3Var.setPriority(10);
-                }
-            }
-        }
-    }
-
-    public final defpackage.rf4 f(java.io.File r10, defpackage.rf4 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sf4.f(java.io.File, rf4):rf4");
-    }
-
-    public final java.lang.String g(final int r22, final int r23, final long r24, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sf4.g(int, int, long, boolean):java.lang.String");
-    }
-
-    public final void h(int i2) {
-        if (i2 == 1) {
-            ku2.w(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
-            ku2.w(this.c, "PRAGMA user_version = 2");
-            i2 = 2;
-        }
-        if (i2 == 2) {
-            ku2.w(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
-            ku2.w(this.c, "PRAGMA user_version = 3");
-            i2 = 3;
-        }
-        if (i2 == 3) {
-            ku2.w(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
-            ku2.w(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
-            ku2.w(this.c, "PRAGMA user_version = 4");
-            i2 = 4;
-        }
-        if (i2 != 4 && i2 != 5 && i2 != 6) {
+    public final void c(ef4 ef4Var, File file) {
+        Object obj = this.a;
+        uf4 uf4Var = this.e;
+        if (!ef4Var.y && ef4Var.z) {
+            uf4.K.c(new g33(uf4Var, ef4Var.e1, ef4Var, (byte) 25), 0L);
             return;
         }
-        try {
-            this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
-        } catch (Throwable th) {
-            lf4.g(th, true);
+        fg4 F = uf4.F(obj);
+        if (F != null) {
+            gg4 gg4Var = uf4Var.getFileLoader().d;
+            gg4Var.getClass();
+            if (file != null) {
+                gg4Var.i(new g33(gg4Var, file, F, (byte) 26));
+            }
         }
-        ku2.w(this.c, "PRAGMA user_version = 7");
-    }
-
-    public final void i(Runnable runnable) {
-        d();
-        this.a.b(runnable);
+        if (obj instanceof xa7) {
+            xa7 xa7Var = (xa7) obj;
+            if (this.b != null && xa7Var.P) {
+                it3 downloadController = uf4Var.getDownloadController();
+                downloadController.getClass();
+                if (xa7Var.F0() != null) {
+                    bm.f3(new ft3(downloadController, xa7Var.F0(), xa7Var, (byte) 1));
+                }
+            }
+        }
+        if (!ef4Var.y) {
+            uf4Var.x.remove(this.c);
+            zs5 zs5Var = uf4Var.F;
+            if (zs5Var != null) {
+                String str = this.c;
+                Object obj2 = this.a;
+                byte b = this.d;
+                zs5Var.b.u.remove(str);
+                bm.f3(new r62(zs5Var, file, str, zs5Var.a, obj2, b));
+            }
+        }
+        uf4.K.c(new g33(uf4Var, ef4Var.e1, ef4Var, (byte) 25), 0L);
     }
 }

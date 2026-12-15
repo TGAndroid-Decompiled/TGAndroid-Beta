@@ -1,32 +1,12 @@
 package defpackage;
-public enum qw8 {
-    d(2131231159, 2131232520, "MESSAGE"),
-    e(2131231160, 2131232521, "NOTIFICATION_MUTE"),
-    f(2131231166, 2131232526, "NOTIFICATION_UNMUTE"),
-    h(2131231159, 2131232520, "DISCUSS"),
-    n(2131231222, 2131231510, "GIFT"),
-    r(2131230863, 2131232373, "SHARE"),
-    s(2131231156, 2131232517, "CALL"),
-    w(2131231167, 2131232527, "VIDEO"),
-    x(2131231158, 2131232519, "JOIN"),
-    y(2131232701, 2131232343, "REPORT"),
-    E(2131231627, 2131231627, "LEAVE"),
-    F(2131231640, 2131231640, "VOICE_CHAT"),
-    G(2131231640, 2131231640, "STREAM"),
-    H(2131231165, 2131232525, "STORY"),
-    I(2131231164, 2131232524, "STOP"),
-    J(2131231161, 2131232522, "SET_PHOTO"),
-    EF16(2131231157, 2131232518, "EDIT_USERNAME"),
-    K(2131231157, 2131232518, "EDIT_INFO"),
-    L(2131231163, 2131232523, "SETTINGS");
-    
-    public final int a;
-    public final int b;
-    public final int c;
 
-    qw8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+import org.webrtc.RendererCommon;
+public final class qw8 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

@@ -1,152 +1,108 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
-public final class egc extends jab {
-    public final int a = djc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+import java.nio.ByteBuffer;
+public final class egc extends ng0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public egc(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
+    @Override
+    public final boolean a() {
+        if (super.a() && this.n == 0) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
+    public final ByteBuffer b() {
         int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = am.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = am.M(9.3f);
-            i = getBounds().top;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
         }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = jwb.c2;
-            paint.setAlpha(255);
-        }
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(am.M(3.0f) + i2, f, fArr[0] * am.p, paint);
-        canvas.drawCircle(am.M(9.0f) + i2, f, fArr[1] * am.p, paint);
-        canvas.drawCircle(am.M(15.0f) + i2, f, fArr[2] * am.p, paint);
-        f();
+        return super.b();
     }
 
     @Override
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (ru7.f(this.a).g() && !this.i) {
-                am.g3(new hub(this, (byte) 21), 100L);
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
                 return;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + ((float) j);
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                float[] fArr3 = this.c;
-                if (i2 > 0) {
-                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (i3 <= 0) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = gmc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = gmc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return am.M(18.0f);
+    public final long g(long j) {
+        return Math.max(0L, j - gmc.Z(this.b.a, this.j + this.i));
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return am.M(18.0f);
+    public final s30 h(s30 s30Var) {
+        if (gmc.N(s30Var.c)) {
+            this.k = true;
+            if (this.i == 0 && this.j == 0) {
+                return s30.e;
+            }
+            return s30Var;
+        }
+        throw new v30(s30Var);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
+    public final void j() {
+        int i;
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += i / this.b.d;
+            }
+            this.n = 0;
         }
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void k() {
+        this.m = gmc.b;
     }
 }

@@ -1,39 +1,91 @@
 package defpackage;
-public final class y43 implements Runnable {
-    public final byte a;
-    public final b53 b;
-    public final Throwable c;
 
-    public y43(b53 b53Var, Throwable th, byte b) {
-        this.a = b;
-        this.b = b53Var;
-        this.c = th;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class y43 extends FrameLayout {
+    public final sva a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
+
+    public y43(int i, rxb rxbVar, Context context) {
+        super(context);
+        int i2;
+        this.d = i;
+        sva svaVar = new sva(context);
+        this.a = svaVar;
+        svaVar.setTextSize(16);
+        if (fi6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        svaVar.setGravity(i2);
+        int i3 = vxb.i6;
+        xyb.W(svaVar, i3, rxbVar);
+        svaVar.setTag(Integer.valueOf(i3));
+        addView(svaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        b53 b53Var = this.b;
-        switch (b) {
-            case 0:
-                n43 n43Var = b53Var.f;
-                if (n43Var != null) {
-                    n43Var.D(new y33(new i1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
-            default:
-                n43 n43Var2 = b53Var.f;
-                if (n43Var2 != null) {
-                    n43Var2.D(new a33(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(bm.M(this.d), getMeasuredHeight() - 1, bm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), vxb.h0);
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float f;
+        int M;
+        int measuredWidth;
+        float f2;
+        int i5 = i3 - i;
+        sva svaVar = this.a;
+        int textHeight = ((i4 - i2) - svaVar.getTextHeight()) / 2;
+        boolean z2 = fi6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            int measuredWidth2 = getMeasuredWidth() - svaVar.getMeasuredWidth();
+            if (imageView.getVisibility() == 0) {
+                f2 = this.d;
+            } else {
+                f2 = 25.0f;
+            }
+            M = measuredWidth2 - bm.M(f2);
+        } else {
+            if (imageView.getVisibility() == 0) {
+                f = this.d;
+            } else {
+                f = 25.0f;
+            }
+            M = bm.M(f);
+        }
+        svaVar.layout(M, textHeight, svaVar.getMeasuredWidth() + M, svaVar.getMeasuredHeight() + textHeight);
+        if (!fi6.a0) {
+            measuredWidth = (bm.M(this.d) - imageView.getMeasuredWidth()) / 2;
+        } else {
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - bm.M(25.0f);
+        }
+        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = bm.a;
+        this.a.measure(zs8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+        setMeasuredDimension(size, bm.M(50.0f));
     }
 }

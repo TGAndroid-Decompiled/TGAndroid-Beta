@@ -1,54 +1,134 @@
 package defpackage;
 
-import java.util.Map;
-public final class fh9 extends nu5 {
-    public final transient fu5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class fh9 implements qg9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final eh9 k;
+    public int b = -1;
+    public final int j = bm.M(80.0f);
+    public final dd7 l = new dd7(this, (byte) 15);
 
-    public fh9(fu5 fu5Var, Object[] objArr, int i, int i2) {
-        this.d = fu5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public fh9(eh9 eh9Var) {
+        this.k = eh9Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View G = recyclerView.G(motionEvent.getX(), motionEvent.getY());
+        if (G != null) {
+            i = RecyclerView.T(G);
+        } else {
+            i = -1;
+        }
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        eh9 eh9Var = this.k;
+        dd7 dd7Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            bm.r(dd7Var);
+                            bm.f3(dd7Var);
+                        }
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            bm.r(dd7Var);
+                            bm.f3(dd7Var);
+                        }
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        bm.r(dd7Var);
+                        this.g = false;
+                        this.h = false;
+                    }
+                }
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    eh9Var.S(G, !eh9Var.c0(i));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        bm.r(dd7Var);
+        eh9Var.m(false);
+    }
+
+    @Override
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
             }
         }
-        return false;
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            bm.r(this.l);
+            this.k.m(false);
+        }
+        return z2;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        bm.r(this.l);
+        this.g = false;
+        this.h = false;
+        eh9 eh9Var = this.k;
+        if (!eh9Var.t(i)) {
+            this.c = false;
+            return;
+        }
+        eh9Var.m(true);
+        eh9Var.S(view, z);
+        this.c = true;
+        this.b = i;
     }
 
     @Override
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final bic iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final bu5 r() {
-        return new eh9(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void c(boolean z) {
     }
 }

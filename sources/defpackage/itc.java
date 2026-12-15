@@ -1,88 +1,60 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class itc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public rrc n;
-    public TextPaint r;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class itc extends d4 {
+    public int f;
+    public int h;
+    public String n;
+    public final long[] r;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        htc htcVar = new htc(getContext(), this.n, i);
-        htcVar.a = str2;
-        int M = am.q.x - am.M(120.0f);
-        TextView textView = htcVar.c;
-        StaticLayout c = u8b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        htcVar.b.setImageResource(i);
-        hashMap.put(str2, htcVar);
-        if (this.e) {
-            this.b.add(htcVar);
-            return;
-        }
-        this.f = true;
-        addView(htcVar, b1f.t(-2, -2, 1, 4, 0, 0, 4));
+    public itc(String str) {
+        super(str);
+        this.n = "";
+        this.r = new long[3];
     }
 
-    public final CharSequence b(String str) {
-        if (str == null) {
-            return "";
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(78);
+        allocate.position(6);
+        x0f.d(1, allocate);
+        x0f.d(0, allocate);
+        x0f.d(0, allocate);
+        long[] jArr = this.r;
+        allocate.putInt((int) jArr[0]);
+        allocate.putInt((int) jArr[1]);
+        allocate.putInt((int) jArr[2]);
+        x0f.d(this.f, allocate);
+        x0f.d(this.h, allocate);
+        x0f.b(allocate, 72.0d);
+        x0f.b(allocate, 72.0d);
+        allocate.putInt(0);
+        x0f.d(1, allocate);
+        allocate.put((byte) (jdf.b(this.n) & 255));
+        allocate.put(jdf.a(this.n));
+        int b = jdf.b(this.n);
+        while (b < 31) {
+            b++;
+            allocate.put((byte) 0);
         }
-        return TextUtils.ellipsize(str, this.r, am.M(300.0f), TextUtils.TruncateAt.END);
+        x0f.d(24, allocate);
+        x0f.d(65535, allocate);
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    public final void c(String str) {
-        htc htcVar = (htc) this.a.remove(str);
-        this.n.m.remove(htcVar);
-        if (htcVar != null) {
-            if (this.e) {
-                if (!this.b.remove(htcVar)) {
-                    this.c.add(htcVar);
-                    return;
-                }
-                return;
-            }
-            this.f = true;
-            removeView(htcVar);
-        }
-    }
-
-    public int getChildsHight() {
+    @Override
+    public final long getSize() {
         int i;
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            i = am.M(16.0f);
+        long b = b();
+        long j = 78 + b;
+        if (b + 86 >= 4294967296L) {
+            i = 16;
         } else {
-            i = 0;
+            i = 8;
         }
-        return gp9.y(32.0f, childCount, i);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
+        return j + i;
     }
 }

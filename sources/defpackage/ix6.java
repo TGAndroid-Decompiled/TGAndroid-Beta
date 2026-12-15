@@ -2,35 +2,34 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class ix6 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final boolean c;
-    public final ArrayList d;
-    public final byte e;
+    public final byte a;
+    public final jy6 b;
+    public final ArrayList c;
+    public final String d;
 
-    public ix6(rx6 rx6Var, boolean z, int i, ArrayList arrayList) {
-        this.b = rx6Var;
-        this.c = z;
-        this.e = i;
-        this.d = arrayList;
+    public ix6(jy6 jy6Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = jy6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ix6.run():void");
-    }
-
-    public ix6(rx6 rx6Var, boolean z, ArrayList arrayList, int i) {
-        this.b = rx6Var;
-        this.c = z;
-        this.d = arrayList;
-        this.e = i;
-    }
-
-    public ix6(m88 m88Var, ArrayList arrayList, int i, boolean z) {
-        this.b = m88Var;
-        this.d = arrayList;
-        this.e = i;
-        this.c = z;
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        jy6 jy6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new ix6(jy6Var, arrayList, str, (byte) 2));
+                return;
+            case 1:
+                jy6Var.i(str, arrayList);
+                return;
+            default:
+                jy6Var.i(str, arrayList);
+                return;
+        }
     }
 }

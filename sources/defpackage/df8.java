@@ -1,49 +1,22 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class df8 implements nx4, m8, ak {
-    public final byte a;
-    public final hf8 b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class df8 extends c4 {
+    public static final Parcelable.Creator<df8> CREATOR = new n37((byte) 8);
+    public final PendingIntent a;
 
-    public df8(hf8 hf8Var, byte b) {
-        this.a = b;
-        this.b = hf8Var;
+    public df8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
     @Override
-    public final boolean d(vt6 vt6Var) {
-        byte b = this.a;
-        hf8 hf8Var = this.b;
-        switch (b) {
-            case 0:
-                return hf8Var.b.containsValue(vt6Var);
-            default:
-                return hf8Var.b.containsValue(vt6Var);
-        }
-    }
-
-    @Override
-    public final void h(KeyEvent keyEvent) {
-        hf8 hf8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (hf8Var = this.b).L) != null && o8Var.isShowing()) {
-            hf8Var.L.d(true);
-        }
-    }
-
-    @Override
-    public final void s(int i, int i2, boolean z) {
-        byte b = this.a;
-        hf8 hf8Var = this.b;
-        switch (b) {
-            case 3:
-                hf8Var.b0(hf8Var.b, hf8Var.c, z, i);
-                hf8Var.finishFragment();
-                return;
-            default:
-                hf8Var.b0(hf8Var.b, hf8Var.c, z, i);
-                hf8Var.finishFragment();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 1, this.a, i);
+        c9f.s(parcel, r);
     }
 }

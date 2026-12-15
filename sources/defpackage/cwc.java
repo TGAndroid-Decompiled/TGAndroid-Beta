@@ -1,11 +1,30 @@
 package defpackage;
-public final class cwc {
-    public String a;
-    public long b;
-    public long c = -1;
 
-    public cwc(String str, long j) {
-        this.a = str;
-        this.b = j;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class cwc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final AudioManager c;
+
+    public cwc(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.P(voIPService, audioManager);
+                return;
+            default:
+                VoIPService.Z(voIPService, audioManager);
+                return;
+        }
     }
 }

@@ -1,22 +1,46 @@
 package defpackage;
-public interface ok {
-    void a(qy6 qy6Var);
 
-    void j(wb3 wb3Var);
+import j$.util.Objects;
+public final class ok {
+    public final long a;
+    public final a2c b;
+    public final int c;
+    public final w57 d;
+    public final long e;
+    public final a2c f;
+    public final int g;
+    public final w57 h;
+    public final long i;
+    public final long j;
 
-    void k(a94 a94Var, w27 w27Var);
+    public ok(long j, a2c a2cVar, int i, w57 w57Var, long j2, a2c a2cVar2, int i2, w57 w57Var2, long j3, long j4) {
+        this.a = j;
+        this.b = a2cVar;
+        this.c = i;
+        this.d = w57Var;
+        this.e = j2;
+        this.f = a2cVar2;
+        this.g = i2;
+        this.h = w57Var2;
+        this.i = j3;
+        this.j = j4;
+    }
 
-    void n(nk nkVar, int i, long j);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ok.class == obj.getClass()) {
+                ok okVar = (ok) obj;
+                if (this.a == okVar.a && this.c == okVar.c && this.e == okVar.e && this.g == okVar.g && this.i == okVar.i && this.j == okVar.j && this.b.equals(okVar.b) && Objects.equals(this.d, okVar.d) && Objects.equals(this.f, okVar.f) && Objects.equals(this.h, okVar.h)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
 
-    void onRenderedFirstFrame(nk nkVar);
-
-    void onSeekStarted(nk nkVar);
-
-    void s(poc pocVar);
-
-    void u(m84 m84Var);
-
-    void w(nk nkVar, qy6 qy6Var);
-
-    void y(nk nkVar, int i);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
+    }
 }

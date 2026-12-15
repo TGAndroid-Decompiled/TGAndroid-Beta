@@ -1,34 +1,74 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class qxb implements xkc {
-    public final byte a;
-    public final zyb b;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class qxb {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public uxb p;
+    public txb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
-    public qxb(zyb zybVar, byte b) {
-        this.a = b;
-        this.b = zybVar;
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        t5d.e(this.a).delete();
+        t5d.e(this.b).delete();
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        zyb zybVar = this.b;
-        switch (b) {
-            case 0:
-                zybVar.p1 = ((Float) obj).floatValue();
-                zybVar.z0.invalidate();
-                zybVar.Y0();
-                return;
-            case 1:
-                zybVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
-                zybVar.W1 = true;
-                zybVar.n1(true);
-                zybVar.V1 = false;
-                return;
-            default:
-                zybVar.Z0((fi1) obj);
-                return;
+    public final String b() {
+        txb txbVar = this.q;
+        uxb uxbVar = this.p;
+        if (txbVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(uxbVar.a);
+            sb.append("_");
+            return ms9.k(sb, this.q.a, "_owp");
+        }
+        return o40.l(new StringBuilder(), uxbVar.a, "_owp");
+    }
+
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
+            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            zf4.g(th, true);
         }
     }
 }

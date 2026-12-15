@@ -1,29 +1,28 @@
 package defpackage;
+public final class c46 {
+    public static final c46 a;
+    public static final c46 b;
+    public static final c46 c;
+    public static final c46 d;
+    public static final c46[] e;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class c46 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l46 b;
-
-    public c46(l46 l46Var, byte b) {
-        this.a = b;
-        this.b = l46Var;
+    static {
+        ?? r0 = new Enum("STATE_FULLY_HIDDEN", 0);
+        a = r0;
+        ?? r1 = new Enum("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = r1;
+        ?? r3 = new Enum("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = r3;
+        ?? r5 = new Enum("STATE_FULLY_VISIBLE", 3);
+        d = r5;
+        e = new c46[]{r0, r1, r3, r5};
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l46 l46Var = this.b;
-        switch (b) {
-            case 0:
-                l46Var.J1.setTranslationY(0.0f);
-                return;
-            default:
-                l46Var.M1 = false;
-                l46Var.J1.setTranslationY(0.0f);
-                l46Var.d0();
-                return;
-        }
+    public static c46 valueOf(String str) {
+        return (c46) Enum.valueOf(c46.class, str);
+    }
+
+    public static c46[] values() {
+        return (c46[]) e.clone();
     }
 }

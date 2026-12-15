@@ -1,111 +1,69 @@
 package defpackage;
 
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-public final class bo5 {
-    public final byte a;
-    public int b;
-    public String c;
+import java.util.Map;
+public final class bo5 extends s1a {
+    public final Map K;
+    public eu3 L;
 
-    public bo5(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 4:
-                this.c = str;
-                this.b = 0;
-                return;
-            default:
-                String[] split = str.split(" +", 3);
-                if (split.length >= 2) {
-                    String str2 = split[0];
-                    this.b = Integer.parseInt(split[1]);
-                    if (split.length == 3) {
-                        String str3 = split[2];
+    public bo5(s37 s37Var, mu3 mu3Var, ju3 ju3Var, Map map) {
+        super(s37Var, mu3Var, ju3Var);
+        this.K = map;
+    }
+
+    @Override
+    public final fs4 q(fs4 fs4Var) {
+        eu3 eu3Var;
+        eu3 eu3Var2 = this.L;
+        if (eu3Var2 == null) {
+            eu3Var2 = fs4Var.x;
+        }
+        if (eu3Var2 != null && (eu3Var = (eu3) this.K.get(eu3Var2.c)) != null) {
+            eu3Var2 = eu3Var;
+        }
+        hm7 hm7Var = fs4Var.m;
+        hm7 hm7Var2 = null;
+        if (hm7Var != null) {
+            fm7[] fm7VarArr = hm7Var.a;
+            int length = fm7VarArr.length;
+            int i = 0;
+            while (true) {
+                if (i < length) {
+                    fm7 fm7Var = fm7VarArr[i];
+                    if ((fm7Var instanceof sv8) && "com.apple.streaming.transportStreamTimestamp".equals(((sv8) fm7Var).b)) {
+                        break;
                     }
-                    this.c = str;
-                    return;
+                    i++;
+                } else {
+                    i = -1;
+                    break;
                 }
-                dc8.i();
-                throw null;
-        }
-    }
-
-    public static bo5 c(String str) {
-        ConcurrentHashMap concurrentHashMap = i4d.a;
-        Point point = am.q;
-        int min = Math.min(1440, Math.min(point.x, point.y));
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return new bo5("r-default_pattern", min);
-        }
-        StringBuilder sb = new StringBuilder("s-");
-        StringBuilder sb2 = new StringBuilder(str.length());
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
-                charAt = '.';
             }
-            sb2.append(charAt);
-        }
-        sb.append(sb2.toString());
-        return new bo5(sb.toString(), min);
-    }
-
-    public final String a() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append("_w");
-        return gp9.l(sb, this.b, "_v1.pgm.gz");
-    }
-
-    public final int b() {
-        String str = this.c;
-        int i = this.b;
-        this.b = i + 1;
-        char charAt = str.charAt(i);
-        if (charAt < 55296) {
-            return charAt;
-        }
-        int i2 = charAt & 8191;
-        int i3 = 13;
-        while (true) {
-            int i4 = this.b;
-            this.b = i4 + 1;
-            char charAt2 = str.charAt(i4);
-            if (charAt2 >= 55296) {
-                i2 |= (charAt2 & 8191) << i3;
-                i3 += 13;
-            } else {
-                return i2 | (charAt2 << i3);
+            if (i != -1) {
+                if (length != 1) {
+                    fm7[] fm7VarArr2 = new fm7[length - 1];
+                    for (int i2 = 0; i2 < length; i2++) {
+                        if (i2 != i) {
+                            fm7VarArr2[i2 < i ? i2 : i2 - 1] = fm7VarArr[i2];
+                        }
+                    }
+                    hm7Var2 = new hm7(fm7VarArr2);
+                }
             }
+            if (eu3Var2 == fs4Var.x || hm7Var != fs4Var.m) {
+                es4 a = fs4Var.a();
+                a.w = eu3Var2;
+                a.l = hm7Var;
+                fs4Var = new fs4(a);
+            }
+            return super.q(fs4Var);
         }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b + ": " + this.c;
-            case 2:
-                return this.c;
-            default:
-                return super.toString();
+        hm7Var = hm7Var2;
+        if (eu3Var2 == fs4Var.x) {
         }
-    }
-
-    public bo5(int i, String str, Object[] objArr) {
-        this.a = (byte) 1;
-        this.c = String.format(str, objArr);
-        this.b = i;
-    }
-
-    public bo5(int i, String str) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = str;
-    }
-
-    public bo5(String str, int i) {
-        this.a = (byte) 3;
-        this.c = str;
-        this.b = i;
+        es4 a2 = fs4Var.a();
+        a2.w = eu3Var2;
+        a2.l = hm7Var;
+        fs4Var = new fs4(a2);
+        return super.q(fs4Var);
     }
 }

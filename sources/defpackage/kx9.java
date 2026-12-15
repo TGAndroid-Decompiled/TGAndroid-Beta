@@ -1,18 +1,12 @@
 package defpackage;
+public final class kx9 {
+    public final short a;
+    public final int b;
+    public final int c;
 
-import org.telegram.messenger.voip.NativeInstance;
-public final class kx9 implements Runnable {
-    public final byte a;
-    public final NativeInstance b;
-
-    public kx9(NativeInstance nativeInstance, byte b) {
-        this.a = b;
-        this.b = nativeInstance;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.stopGroup();
+    public kx9(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

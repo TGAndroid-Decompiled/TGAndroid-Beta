@@ -1,52 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class fs7 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
+import android.view.View;
+public final class fs7 implements df9, sz7 {
+    public final jt7 a;
 
-    public fs7(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
+    public fs7(jt7 jt7Var) {
+        this.a = jt7Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = am.M(4.0f) / this.e;
-        int r1 = jwb.r1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, r1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
+    public final void e() {
+        this.a.f2();
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final edd r1(View view, edd eddVar) {
+        sw5 I0 = bm.I0(eddVar, false);
+        int i = I0.d;
+        jt7 jt7Var = this.a;
+        jt7Var.H = i;
+        jt7Var.Q = eddVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        jt7Var.a2(false);
+        view.post(new is7(jt7Var, (byte) 2));
+        return edd.b;
     }
 }

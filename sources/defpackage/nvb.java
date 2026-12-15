@@ -1,30 +1,33 @@
 package defpackage;
-public final class nvb implements Runnable {
-    public final byte a;
-    public final pvb b;
-    public final ovb c;
 
-    public nvb(pvb pvbVar, ovb ovbVar, byte b) {
-        this.a = b;
-        this.b = pvbVar;
-        this.c = ovbVar;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class nvb extends kx3 {
+    public final pvb i2;
+
+    public nvb(pvb pvbVar, Context context) {
+        super(context);
+        this.i2 = pvbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ovb ovbVar = this.c;
-        pvb pvbVar = this.b;
-        switch (b) {
-            case 0:
-                pvbVar.a(ovbVar);
-                return;
-            case 1:
-                pvbVar.a(ovbVar);
-                return;
-            default:
-                pvbVar.a(ovbVar);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        d74 d74Var = this.i2.J;
+        if (d74Var != null && d74Var.getVisibility() == 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i2.m();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i2.m();
     }
 }

@@ -1,19 +1,25 @@
 package defpackage;
-public final class b16 extends x06 {
-    public final h16 e;
+public final class b16 extends ujc {
+    public final Object b;
+    public boolean c;
 
-    public b16(h16 h16Var) {
-        this.e = h16Var;
+    public b16(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
     @Override
-    public final boolean k() {
-        return false;
+    public final boolean hasNext() {
+        return !this.c;
     }
 
     @Override
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    public final Object next() {
+        if (!this.c) {
+            this.c = true;
+            return this.b;
+        }
+        e95.p();
+        return null;
     }
 }

@@ -1,13 +1,7 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.util.Log;
-public abstract class rbf {
-    public static void a() {
-        int glGetError = GLES20.glGetError();
-        if (glGetError != 0) {
-            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
-        }
-    }
+import android.os.Binder;
+import android.os.IInterface;
+public abstract class rbf extends Binder implements ywe, IInterface {
+    public static final int a = 0;
 }

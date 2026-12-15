@@ -15,7 +15,7 @@ public abstract class nr0 extends View {
     public boolean H;
     public final int I;
     public boolean J;
-    public final pg0 K;
+    public final tv9 K;
     public int L;
     public StaticLayout a;
     public String b;
@@ -25,29 +25,29 @@ public abstract class nr0 extends View {
     public int f;
     public int h;
     public int n;
-    public ic6 r;
-    public final ec6 s;
+    public ed6 r;
+    public final ad6 s;
     public lr0 w;
     public final int x;
-    public final ewb y;
+    public final rxb y;
 
-    public nr0(int i, ewb ewbVar, Context context) {
+    public nr0(int i, rxb rxbVar, Context context) {
         super(context);
-        this.s = new ec6(this);
-        this.I = am.M(4.0f);
+        this.s = new ad6(this);
+        this.I = bm.M(4.0f);
         this.x = i;
-        this.y = ewbVar;
+        this.y = rxbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int w0 = jwb.w0(jwb.i6, ewbVar);
-        int i2 = uma.T0;
+        int u0 = vxb.u0(vxb.c6, rxbVar);
+        int i2 = doa.U0;
         this.L = i2;
-        pg0 Y = jwb.Y(w0, i2, i2);
-        this.K = Y;
-        Y.setCallback(this);
+        tv9 V = vxb.V(u0, i2, i2);
+        this.K = V;
+        V.setCallback(this);
     }
 
     public final void a() {
@@ -93,13 +93,13 @@ public abstract class nr0 extends View {
         canvas.save();
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
-        int M = am.M(2.0f) + this.E;
-        Drawable k = jwb.q3.k();
-        if (k != null) {
-            k.setBounds(width, M, this.e + width, this.f + M);
-            k.draw(canvas);
+        int M = bm.M(2.0f) + this.E;
+        Drawable l = vxb.k3.l();
+        if (l != null) {
+            l.setBounds(width, M, this.e + width, this.f + M);
+            l.draw(canvas);
         }
-        Point point = am.q;
+        Point point = bm.q;
         int i = point.x;
         int i2 = point.y;
         if (getParent() instanceof View) {
@@ -107,47 +107,47 @@ public abstract class nr0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        ewb ewbVar = this.y;
-        if (ewbVar != null) {
-            drawable = ewbVar.getDrawable("drawableMsgInMedia");
+        rxb rxbVar = this.y;
+        if (rxbVar != null) {
+            drawable = rxbVar.getDrawable("drawableMsgInMedia");
         } else {
             drawable = null;
         }
         if (drawable == null) {
-            drawable = jwb.Q0("drawableMsgInMedia");
+            drawable = vxb.P0("drawableMsgInMedia");
         }
-        b97 b97Var = (b97) drawable;
-        b97Var.o((int) getY(), i, i2);
-        b97Var.setBounds(width, 0, this.e + width, this.f);
-        b97Var.draw(canvas);
-        pg0 pg0Var = this.K;
-        if (pg0Var != null) {
+        w97 w97Var = (w97) drawable;
+        w97Var.p((int) getY(), i, i2);
+        w97Var.setBounds(width, 0, this.e + width, this.f);
+        w97Var.draw(canvas);
+        tv9 tv9Var = this.K;
+        if (tv9Var != null) {
             int i3 = this.L;
-            int i4 = uma.T0;
+            int i4 = doa.U0;
             if (i3 != i4) {
                 this.L = i4;
-                jwb.G1(pg0Var, i4, i4);
+                vxb.E1(tv9Var, i4, i4);
             }
-            pg0Var.setBounds(am.M(2.0f) + width, am.M(2.0f), (this.e + width) - am.M(2.0f), this.f - am.M(2.0f));
-            pg0Var.draw(canvas);
+            tv9Var.setBounds(bm.M(2.0f) + width, bm.M(2.0f), (this.e + width) - bm.M(2.0f), this.f - bm.M(2.0f));
+            tv9Var.draw(canvas);
         }
         int i5 = this.I;
         float f2 = this.E - i5;
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(width + i5, i5, this.e - (i5 << 1), f2);
         imageReceiver.h(canvas, null);
-        jwb.o2.setColor(jwb.w0(jwb.Vc, ewbVar));
-        jwb.o2.linkColor = jwb.w0(jwb.Xc, ewbVar);
+        vxb.i2.setColor(vxb.u0(vxb.Pc, rxbVar));
+        vxb.i2.linkColor = vxb.u0(vxb.Rc, rxbVar);
         canvas.save();
         if (this.G) {
             f = 14.0f;
         } else {
             f = 11.0f;
         }
-        int M2 = am.M(f) + width;
+        int M2 = bm.M(f) + width;
         this.h = M2;
         float f3 = M2;
-        int M3 = am.M(11.0f) + M;
+        int M3 = bm.M(11.0f) + M;
         this.n = M3;
         canvas.translate(f3, M3);
         if (this.s.g(canvas)) {
@@ -172,7 +172,7 @@ public abstract class nr0 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), am.M(8.0f) + this.f);
+        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), bm.M(8.0f) + this.f);
     }
 
     @Override

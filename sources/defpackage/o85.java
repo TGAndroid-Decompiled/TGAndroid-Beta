@@ -1,6 +1,44 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_wallet;
-public interface o85 {
-    TL_wallet.WalletStakingAction run();
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+public final class o85 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final TL_wallet.nftItem d;
+    public final String e;
+    public final jmc f;
+    public final c h;
+
+    public o85(c cVar, String str, TL_wallet.nftItem nftitem, String str2, jmc jmcVar) {
+        this.h = cVar;
+        this.c = str;
+        this.d = nftitem;
+        this.e = str2;
+        this.f = jmcVar;
+    }
+
+    @Override
+    public final synchronized void run() {
+        try {
+            try {
+                if (this.a) {
+                    return;
+                }
+                WalletEngine2 walletEngine2 = this.h.b;
+                String str = this.c;
+                TL_wallet.nftItem nftitem = this.d;
+                String str2 = nftitem.address;
+                String str3 = this.e;
+                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new wv0(this, nftitem, str3, this.f, (byte) 6));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+        }
+    }
 }

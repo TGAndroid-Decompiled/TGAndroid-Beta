@@ -1,17 +1,21 @@
 package defpackage;
+
+import java.util.Iterator;
+import java.util.Map;
 public abstract class tff {
-    public static int a(int i, int i2) {
-        if (i2 >= 0) {
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
+    public static final void a(StringBuilder sb, Iterator it, rrd rrdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(rrd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(rrd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(rrd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(rrd.a(entry2.getValue()));
             }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
         }
-        k47.b("cannot store more than MAX_VALUE elements");
-        return 0;
     }
 }

@@ -1,34 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class hn4 extends View {
-    public final byte a;
-    public final byte b;
+import java.util.concurrent.CountDownLatch;
+public final class hn4 {
+    public final CountDownLatch a;
+    public k13 b = null;
 
-    public hn4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                return;
-            default:
-                this.b = i;
-                return;
-        }
+    public hn4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(this.b), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(this.b), 1073741824));
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof hn4) {
+                hn4 hn4Var = (hn4) obj;
+                if (!this.a.equals(hn4Var.a) || !by5.a(this.b, hn4Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        k13 k13Var = this.b;
+        if (k13Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = k13Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

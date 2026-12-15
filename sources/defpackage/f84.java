@@ -1,30 +1,16 @@
 package defpackage;
+public enum f84 implements ny7 {
+    EVENT_TYPE_UNKNOWN(0),
+    SESSION_START(1);
+    
+    public final boolean a;
 
-import java.io.InputStream;
-public final class f84 extends b84 {
-    public f84(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            ih6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+    f84(int i) {
+        this.a = i;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public f84(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    @Override
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

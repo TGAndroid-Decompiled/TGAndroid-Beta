@@ -1,42 +1,31 @@
 package defpackage;
-public final class rpd implements xh1 {
-    public final imd a;
 
-    public rpd(imd imdVar) {
-        this.a = imdVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class rpd extends c4 {
+    public static final Parcelable.Creator<rpd> CREATOR = new tod((byte) 7);
+    public final String a;
 
-    @Override
-    public final void a(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
-    }
-
-    @Override
-    public final void b(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
-    }
-
-    @Override
-    public final void c(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
-    }
-
-    @Override
-    public final void d(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
+    public rpd(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!(obj instanceof rpd)) {
+            return false;
         }
-        if (obj != null && rpd.class == obj.getClass() && this.a == ((rpd) obj).a) {
-            return true;
-        }
-        return false;
+        return x5f.a(this.a, ((rpd) obj).a);
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

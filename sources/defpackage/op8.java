@@ -1,210 +1,195 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class op8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final Switch d;
-    public boolean e;
-    public boolean f;
-    public final ewb h;
+import java.util.HashSet;
+public final class op8 extends FrameLayout implements ViewTreeObserver.OnPreDrawListener, oxb {
+    public final int[] E;
+    public final Rect F;
+    public ViewTreeObserver G;
+    public int H;
+    public final on0 I;
+    public final on0 J;
+    public final a00 a;
+    public final ls1 b;
+    public final pp8 c;
+    public final gw1 d;
+    public final FrameLayout.LayoutParams e;
+    public final sva f;
+    public qp8 h;
+    public yd2 n;
+    public int r;
+    public oo1 s;
+    public final b6 w;
+    public final b6 x;
+    public final int y;
 
-    public op8(Context context, ewb ewbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        this.h = ewbVar;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (jh6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(imageView, b1f.d(28, 28.0f, i | 48, 18.0f, 16.0f, 18.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hxb.X(textView, jwb.G6, ewbVar);
-        zr8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (jh6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        textView.setGravity(i2 | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = jh6.a0;
-        if (z) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i6 = i3 | 48;
-        if (z) {
-            f = 66.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 66.0f;
-        }
-        addView(textView, b1f.d(-1, -2.0f, i6, f, 8.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        hxb.X(textView2, jwb.z6, ewbVar);
-        textView2.setTextSize(1, 13.0f);
-        if (jh6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        textView2.setGravity(i4);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setLineSpacing(am.M(1.66f), 1.0f);
-        boolean z2 = jh6.a0;
-        if (z2) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        int i7 = i5 | 48;
-        if (z2) {
-            f3 = 66.0f;
-        } else {
-            f3 = 64.0f;
-        }
-        if (z2) {
-            f4 = 64.0f;
-        } else {
-            f4 = 66.0f;
-        }
-        addView(textView2, b1f.d(-2, -2.0f, i7, f3, 31.0f, f4, 10.0f));
-        Switch r3 = new Switch(context, ewbVar);
-        this.d = r3;
-        int i8 = jwb.M6;
-        int i9 = jwb.N6;
-        int i10 = jwb.d6;
-        r3.d(i8, i9, i10, i10);
-        addView(r3, b1f.d(37, 40.0f, (jh6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
-        r3.setFocusable(false);
-    }
-
-    public final void a(String str, String str2, br5 br5Var, int i, boolean z) {
-        boolean o;
-        this.a.setText(str);
-        ewb ewbVar = this.h;
-        if (ewbVar != null) {
-            o = ewbVar.b();
-        } else {
-            o = jwb.I.o();
-        }
-        za7 za7Var = new za7((byte) 1);
-        za7Var.b(br5Var.a, br5Var.b);
-        za7Var.b = o;
-        ImageView imageView = this.c;
-        imageView.setBackground(za7Var);
-        imageView.setImageResource(i);
-        boolean z2 = this.e;
-        Switch r0 = this.d;
-        r0.b(0, z, z2);
-        this.b.setText(str2);
-        r0.setContentDescription(str);
+    public op8(gw1 gw1Var, rxb rxbVar, Activity activity) {
+        super(activity);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(0, -2);
+        this.e = layoutParams;
+        this.E = new int[2];
+        this.F = new Rect();
+        u78 u78Var = new u78(this, (byte) 8);
+        f73 f73Var = f73.h;
+        this.I = new on0(0, u78Var, f73Var, 380L, false);
+        this.J = new on0(0, new u78(this, (byte) 8), f73Var, 380L, false);
+        this.d = gw1Var;
+        this.y = gw1Var.getMessagesController().n4.V.f();
+        a00 a00Var = new a00(this, activity, rxbVar, (byte) 1);
+        this.a = a00Var;
+        a00Var.setAllowTextEntitiesIntersection(true);
+        xyb.X(a00Var, vxb.A6, rxbVar);
+        xyb.G(a00Var, vxb.Rc, rxbVar);
+        xyb.D(a00Var, vxb.B6, rxbVar);
+        a00Var.setHint(fi6.M0(2131746825, null));
+        a00Var.setTextSize(1, 15.0f);
+        a00Var.setMaxLines(Integer.MAX_VALUE);
+        a00Var.setBackground(null);
+        a00Var.setImeOptions(268435462);
+        a00Var.setInputType(a00Var.getInputType() | 16384);
+        a00Var.addTextChangedListener(new nm6(this, (byte) 9));
+        ls1 ls1Var = new ls1(activity);
+        this.b = ls1Var;
+        int i = vxb.Ei;
+        tv9 c0 = vxb.c0(vxb.u0(i, rxbVar), 1, -1);
+        tyb M = xyb.M(i);
+        ls1Var.setBackground(c0);
+        xyb.j(ls1Var, c0, null, M, rxbVar);
+        h9f.a(ls1Var);
+        pp8 pp8Var = new pp8(getContext(), 36);
+        this.c = pp8Var;
+        tv9 c02 = vxb.c0(vxb.u0(i, rxbVar), 1, -1);
+        tyb M2 = xyb.M(i);
+        pp8Var.setBackground(c02);
+        xyb.j(pp8Var, c02, null, M2, rxbVar);
+        pp8Var.setOnClickListener(new cy5(this, gw1Var, (byte) 26));
+        h9f.a(pp8Var);
+        sva svaVar = new sva(getContext());
+        this.f = svaVar;
+        svaVar.setTextSize(13);
+        svaVar.setGravity(17);
+        svaVar.setTranslationY(bm.M(44.0f));
+        svaVar.setVisibility(8);
+        b6 b6Var = new b6(activity, (byte) 28);
+        this.x = b6Var;
+        addView(b6Var, layoutParams);
+        b6 b6Var2 = new b6(activity, (byte) 27);
+        this.w = b6Var2;
+        b6Var.addView(b6Var2, x2f.c(-2.0f, -1));
+        b6Var2.addView(svaVar, x2f.e(54, 24, 53));
+        b6Var2.addView(ls1Var, x2f.e(44, 44, 51));
+        b6Var2.addView(pp8Var, x2f.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
+        b6Var2.addView(a00Var, x2f.d(-1, -2.0f, 119, 39.0f, 0.0f, 47.0f, 0.0f));
+        a00Var.setPadding(bm.M(5.0f), bm.M(11.0f), bm.M(5.0f), bm.M(11.0f));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint;
-        float M;
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            ewb ewbVar = this.h;
-            if (ewbVar != null) {
-                paint = ewbVar.e("paintDivider");
-            } else {
-                paint = jwb.j0;
-            }
-            if (paint == null) {
-                paint = jwb.j0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (jh6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = am.M(19.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (jh6.a0) {
-                    i = am.M(19.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
-            }
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.u6));
+        hashSet.add(Integer.valueOf(vxb.j7));
     }
 
-    public Switch getCheckBox() {
-        return this.d;
+    public qp8 getAttachedMedia() {
+        return this.h;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        TextView textView = this.b;
-        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ViewTreeObserver viewTreeObserver = getViewTreeObserver();
+        this.G = viewTreeObserver;
+        viewTreeObserver.addOnPreDrawListener(this);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        ViewTreeObserver viewTreeObserver = this.G;
+        if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
+            this.G.removeOnPreDrawListener(this);
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
+        this.G = null;
+        super.onDetachedFromWindow();
     }
 
-    public void setAnimationsEnabled(boolean z) {
-        this.e = z;
+    @Override
+    public final boolean onPreDraw() {
+        ee2 ee2Var;
+        np8 np8Var;
+        yd2 yd2Var = this.n;
+        if (yd2Var != null) {
+            int f1 = yd2Var.getMessageObject().f1();
+            if (this.n.isAttachedToWindow() && this.r == f1 && (ee2Var = this.n.x2) != null && (np8Var = ee2Var.l) != null && ee2Var.s) {
+                Rect bounds = np8Var.getBounds();
+                Rect rect = this.F;
+                rect.set(bounds);
+                yd2 yd2Var2 = this.n;
+                int[] iArr = this.E;
+                yd2Var2.getLocationInWindow(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                getLocationInWindow(iArr);
+                rect.offset(i - iArr[0], i2 - iArr[1]);
+                int width = rect.width();
+                FrameLayout.LayoutParams layoutParams = this.e;
+                int i3 = layoutParams.width;
+                b6 b6Var = this.x;
+                if (i3 != width) {
+                    layoutParams.width = width;
+                    b6Var.setLayoutParams(layoutParams);
+                }
+                b6Var.setTranslationX(rect.left);
+                b6Var.setTranslationY(bm.M(0.66f) + rect.top);
+                return true;
+            }
+            oo1 oo1Var = this.s;
+            if (oo1Var != null) {
+                oo1Var.run();
+                this.s = null;
+            }
+        }
+        return true;
     }
 
-    public void setChecked(boolean z) {
-        this.d.b(0, z, true);
+    public void setAnimatedVisibility(float f) {
+        this.w.setAlpha(f);
     }
 
-    public void setDivider(boolean z) {
-        this.f = z;
-        invalidate();
+    public void setCellToWatch(yd2 yd2Var) {
+        this.n = yd2Var;
+        this.r = yd2Var.getMessageObject().f1();
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public void setColor(int i) {
+        if (this.H != i) {
+            this.H = i;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+            ls1 ls1Var = this.b;
+            ((Drawable) ls1Var.c).setColorFilter(porterDuffColorFilter);
+            ((Drawable) ls1Var.d).setColorFilter(porterDuffColorFilter);
+            this.c.a.setColorFilter(porterDuffColorFilter);
+            a00 a00Var = this.a;
+            a00Var.setCursorColor(i);
+            a00Var.setHandlesColor(i);
+            a00Var.setHintTextColor(i);
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        gw1 gw1Var;
+        try {
+            sva svaVar = this.f;
+            if (svaVar != null && (gw1Var = this.d) != null) {
+                svaVar.setTextColor(hp2.f(this.J.e, vxb.u0(vxb.u6, gw1Var.getResourceProvider()), vxb.u0(vxb.j7, gw1Var.getResourceProvider())));
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

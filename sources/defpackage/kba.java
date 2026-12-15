@@ -1,32 +1,27 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class kba extends View {
+public final class kba implements View.OnClickListener {
     public final byte a;
-    public final mba b;
+    public final oba b;
 
-    public kba(mba mbaVar, Context context, byte b) {
-        super(context);
+    public kba(oba obaVar, byte b) {
         this.a = b;
-        this.b = mbaVar;
+        this.b = obaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
+    public final void onClick(View view) {
         byte b = this.a;
-        mba mbaVar = this.b;
+        oba obaVar = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(mbaVar.d.e), 1073741824));
+                obaVar.V1.clear();
+                obaVar.P1.d.b(true);
+                obaVar.d1(true, false);
                 return;
             default:
-                qba qbaVar = mbaVar.d;
-                int i3 = qbaVar.y.J;
-                if (i3 >= qbaVar.r.getPaddingTop() && !qbaVar.S) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                obaVar.Y0(false);
                 return;
         }
     }

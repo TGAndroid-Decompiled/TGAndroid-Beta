@@ -1,28 +1,40 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class zlb extends Exception {
-    public final String a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class zlb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final plb b;
 
-    public zlb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
+    public zlb(plb plbVar, byte b) {
+        this.a = b;
+        this.b = plbVar;
     }
 
     @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = j10.i("; request-id: ", str2);
-        } else {
-            str = "";
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        plb plbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                gmb gmbVar = plbVar.b;
+                jn9 jn9Var = gmbVar.u1;
+                if (jn9Var != null) {
+                    jn9Var.b();
+                    gmbVar.w.removeView(gmbVar.u1);
+                }
+                gmbVar.u1 = null;
+                gmbVar.U();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                jn9 jn9Var2 = plbVar.b.u1;
+                if (jn9Var2 != null) {
+                    jn9Var2.a(true);
+                    return;
+                }
+                return;
         }
-        return j10.k(new StringBuilder(), super.toString(), str);
-    }
-
-    public zlb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
     }
 }

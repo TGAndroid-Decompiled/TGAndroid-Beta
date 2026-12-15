@@ -1,187 +1,82 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class is5 {
-    public final us5 A;
-    public Runnable b;
-    public boolean c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public d6a h;
-    public vs5 i;
-    public Object j;
-    public long k;
-    public byte l;
-    public int m;
-    public int n;
-    public int o;
-    public File p;
-    public File q;
-    public File r;
-    public hs5 s;
-    public ps5 t;
-    public js5 u;
-    public boolean a = true;
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
+public final class is5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public is5(us5 us5Var) {
-        this.A = us5Var;
-    }
-
-    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
-        ArrayList arrayList = this.v;
-        int indexOf = arrayList.indexOf(imageReceiver);
-        ArrayList arrayList2 = this.w;
-        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
-            arrayList2.set(indexOf, Integer.valueOf(i2));
-            return;
-        }
-        arrayList.add(imageReceiver);
-        arrayList2.add(Integer.valueOf(i2));
-        this.x.add(str);
-        this.y.add(str2);
-        this.z.add(Integer.valueOf(i));
-        this.A.k.put(imageReceiver.A(i), this);
-    }
-
-    public final void b(ImageReceiver imageReceiver) {
-        ArrayList arrayList;
-        int i = this.m;
-        int i2 = 0;
-        while (true) {
-            int size = this.v.size();
-            arrayList = this.v;
-            if (i2 >= size) {
-                break;
-            }
-            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
-            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
-                this.v.remove(i2);
-                this.w.remove(i2);
-                this.x.remove(i2);
-                this.y.remove(i2);
-                i = ((Integer) this.z.remove(i2)).intValue();
-                if (imageReceiver2 != null) {
-                    this.A.k.remove(imageReceiver2.A(i));
-                }
-                i2--;
-            }
-            i2++;
-        }
-        if (arrayList.isEmpty()) {
-            if (this.i != null && !this.A.w.containsKey(this.d)) {
-                vs5 vs5Var = this.i;
-                if (vs5Var.f != null) {
-                    gf4.H(this.o).e(null, null, null, this.i.f, this.g, null);
-                } else if (vs5Var.i != null) {
-                    gf4.H(this.o).g(this.i.i);
-                } else if (vs5Var.h != null) {
-                    gf4.H(this.o).e(null, this.i.h, null, null, null, null);
-                } else if (vs5Var.v != null) {
-                    gf4.H(this.o).e(null, null, this.i.v, null, null, null);
-                }
-            }
-            js5 js5Var = this.u;
-            if (js5Var != null) {
-                us5 us5Var = this.A;
-                if (i == 1) {
-                    us5Var.q.a(js5Var);
-                } else {
-                    ((fr3) us5Var.p.b).remove(js5Var);
-                    wy2 wy2Var = this.A.p;
-                    Runnable runnable = this.b;
-                    if (runnable == null) {
-                        wy2Var.getClass();
-                    } else {
-                        ((fr3) wy2Var.b).remove(runnable);
+    @Override
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float B = zu2.B(getBounds().width(), f, 2.0f, 0.0f);
+                float B2 = zu2.B(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + B;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + B2, f2 + floor, f3 + floor + B2, paint);
+                        i3++;
+                        i = i4;
                     }
                 }
-                js5 js5Var2 = this.u;
-                synchronized (js5Var2.b) {
-                    try {
-                        js5Var2.d = true;
-                        Thread thread = js5Var2.a;
-                        if (thread != null) {
-                            thread.interrupt();
-                        }
-                    } catch (Exception unused) {
-                    }
+                return;
+            }
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float B3 = zu2.B(getBounds().width(), f4, 2.0f, 0.0f);
+            float B4 = zu2.B(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + B3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + B4, f5 + floor2, f6 + floor2 + B4, paint);
+                    i7 += 2;
                 }
-                this.u = null;
-            }
-            ps5 ps5Var = this.t;
-            if (ps5Var != null) {
-                this.A.n.remove(ps5Var);
-                this.t.cancel(true);
-                this.t = null;
-            }
-            hs5 hs5Var = this.s;
-            if (hs5Var != null) {
-                this.A.o.remove(hs5Var);
-                this.s.cancel(true);
-                this.s = null;
-            }
-            String str = this.e;
-            if (str != null) {
-                this.A.g.remove(str);
-            }
-            String str2 = this.e;
-            if (str2 != null) {
-                this.A.h.remove(str2);
-            }
-            String str3 = this.d;
-            if (str3 != null) {
-                this.A.i.remove(str3);
-                this.A.j.remove(us5.j(this.d));
+                i6++;
+                i5 = i7;
             }
         }
     }
 
-    public final void c(Drawable drawable, String str) {
-        is5 is5Var;
-        us5 us5Var;
-        ArrayList arrayList = this.w;
-        ArrayList arrayList2 = this.v;
-        if (drawable != null) {
-            is5Var = this;
-            am.f3(new v15(is5Var, drawable, new ArrayList(arrayList2), new ArrayList(arrayList), str, (byte) 8));
-        } else {
-            is5Var = this;
-        }
-        int i = 0;
-        while (true) {
-            int size = arrayList2.size();
-            us5Var = is5Var.A;
-            if (i >= size) {
-                break;
-            }
-            us5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(is5Var.m));
-            i++;
-        }
-        arrayList2.clear();
-        arrayList.clear();
-        String str2 = is5Var.e;
-        if (str2 != null) {
-            us5Var.g.remove(str2);
-        }
-        String str3 = is5Var.e;
-        if (str3 != null) {
-            us5Var.h.remove(str3);
-        }
-        String str4 = is5Var.d;
-        if (str4 != null) {
-            us5Var.i.remove(str4);
-            us5Var.j.remove(us5.j(is5Var.d));
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

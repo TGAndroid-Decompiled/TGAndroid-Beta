@@ -1,56 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class j16 extends LinearLayout {
-    public boolean a;
-    public final p16 b;
+import java.util.Arrays;
+public final class j16 extends spb implements ew4 {
+    public final byte a;
+    public boolean b;
+    public final l16 c;
+    public final qs8 d;
+    public final Long e;
 
-    public j16(p16 p16Var, Context context) {
-        super(context);
-        this.b = p16Var;
+    public j16(l16 l16Var, qs8 qs8Var, Long l, qz2 qz2Var, byte b) {
+        super(2, qz2Var);
+        this.a = b;
+        this.c = l16Var;
+        this.d = qs8Var;
+        this.e = l;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size;
-        p16 p16Var = this.b;
-        ArrayList arrayList = p16Var.o1;
-        if (p16Var.r1 == 0) {
-            int size2 = View.MeasureSpec.getSize(i);
-            int M = am.M(95.0f) * arrayList.size();
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) p16Var.l1.getLayoutParams();
-            if (M > size2) {
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                if (!this.a) {
-                    TLRPC.Peer peer = p16Var.s1;
-                    if (peer != null) {
-                        arrayList.remove(peer);
-                        arrayList.add(0, p16Var.s1);
-                    }
-                    this.a = true;
-                }
-            } else {
-                layoutParams.width = -2;
-                layoutParams.gravity = 49;
-                if (!this.a) {
-                    if (p16Var.s1 != null) {
-                        if (arrayList.size() % 2 == 0) {
-                            size = Math.max(0, (arrayList.size() / 2) - 1);
-                        } else {
-                            size = arrayList.size() / 2;
-                        }
-                        arrayList.remove(p16Var.s1);
-                        arrayList.add(size, p16Var.s1);
-                    }
-                    this.a = true;
-                }
-            }
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        switch (this.a) {
+            case 0:
+                return new j16(this.c, this.d, this.e, qz2Var, (byte) 0);
+            default:
+                return new j16(this.c, this.d, this.e, qz2Var, (byte) 1);
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fjc fjcVar = fjc.a;
+        l03 l03Var = (l03) obj;
+        qz2 qz2Var = (qz2) obj2;
+        switch (b) {
+            case 0:
+                return ((j16) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
+            default:
+                return ((j16) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Long l = this.e;
+        qs8 qs8Var = this.d;
+        l16 l16Var = this.c;
+        m03 m03Var = m03.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        q8f.b(obj);
+                    } else {
+                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    q8f.b(obj);
+                    hq4 data = l16Var.c.a.getData();
+                    this.b = true;
+                    obj = uxe.b(data, this);
+                    if (obj == m03Var) {
+                        return m03Var;
+                    }
+                }
+                aq7 aq7Var = (aq7) obj;
+                if (aq7Var != null) {
+                    qs8Var.getClass();
+                    Object obj2 = aq7Var.a.get(qs8Var);
+                    if (obj2 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj2;
+                        obj2 = Arrays.copyOf(bArr, bArr.length);
+                    }
+                    if (obj2 != null) {
+                        return obj2;
+                    }
+                    return l;
+                }
+                return l;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        q8f.b(obj);
+                        return obj;
+                    }
+                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                q8f.b(obj);
+                os8 os8Var = l16Var.c;
+                k16 k16Var = new k16(qs8Var, l, null);
+                this.b = true;
+                Object a = os8Var.a(new ns8(k16Var, null, (byte) 1), this);
+                if (a == m03Var) {
+                    return m03Var;
+                }
+                return a;
+        }
     }
 }

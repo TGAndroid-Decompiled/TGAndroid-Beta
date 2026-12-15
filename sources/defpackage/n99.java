@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class n99 extends CharacterStyle {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-    }
+public interface n99 {
+    void a(m99 m99Var, int i);
 }

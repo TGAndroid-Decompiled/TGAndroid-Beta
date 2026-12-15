@@ -1,10 +1,10 @@
 package defpackage;
+public interface kob {
+    public static final iuf B = new iuf((byte) 26);
 
-import android.graphics.RectF;
-public final class kob {
-    public final RectF a;
+    boolean g(fs4 fs4Var);
 
-    public kob(RectF rectF) {
-        this.a = rectF;
-    }
+    mob p(fs4 fs4Var);
+
+    int y(fs4 fs4Var);
 }

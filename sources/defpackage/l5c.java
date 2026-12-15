@@ -1,36 +1,63 @@
 package defpackage;
-
-import androidx.appcompat.widget.Toolbar;
-public final class l5c implements Runnable {
-    public final byte a;
-    public final Toolbar b;
-
-    public l5c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum l5c extends t6c {
+    public l5c() {
+        super("AttributeValue_unquoted", 39);
     }
 
     @Override
-    public final void run() {
-        q77 q77Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                n5c n5cVar = toolbar.f0;
-                if (n5cVar == null) {
-                    q77Var = null;
-                } else {
-                    q77Var = n5cVar.b;
-                }
-                if (q77Var != null) {
-                    q77Var.collapseActionView();
-                    return;
-                }
-                return;
-            default:
-                toolbar.m();
-                return;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        String h = ul1Var.h(t6c.I0);
+        if (h.length() > 0) {
+            d4cVar.i.w(h);
         }
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '`') {
+                    o4c o4cVar = t6c.a;
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            if (d != '&') {
+                                if (d != '\'') {
+                                    switch (d) {
+                                        case '<':
+                                        case '=':
+                                            break;
+                                        case '>':
+                                            d4cVar.k();
+                                            d4cVar.c = o4cVar;
+                                            return;
+                                        default:
+                                            d4cVar.i.v(d);
+                                            return;
+                                    }
+                                }
+                            } else {
+                                int[] c = d4cVar.c('>', true);
+                                x3c x3cVar = d4cVar.i;
+                                if (c != null) {
+                                    x3cVar.x(c);
+                                    return;
+                                } else {
+                                    x3cVar.v('&');
+                                    return;
+                                }
+                            }
+                        }
+                    } else {
+                        d4cVar.l(this);
+                        d4cVar.c = o4cVar;
+                        return;
+                    }
+                }
+                d4cVar.m(this);
+                d4cVar.i.v(d);
+                return;
+            }
+            d4cVar.c = t6c.X;
+            return;
+        }
+        d4cVar.m(this);
+        d4cVar.i.v((char) 65533);
     }
 }

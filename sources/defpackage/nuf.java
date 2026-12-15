@@ -1,42 +1,31 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class nuf extends h55 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class nuf extends c4 {
+    public static final Parcelable.Creator<nuf> CREATOR = new dvf((byte) 4);
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof nuf)) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        if (queryLocalInterface instanceof zpe) {
-            return (zpe) queryLocalInterface;
-        }
-        return new zpe(iBinder);
-    }
-
-    @Override
-    public final hb4[] f() {
-        return yrd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override
-    public final boolean x() {
         return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    }
+
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        c9f.s(parcel, r);
     }
 }

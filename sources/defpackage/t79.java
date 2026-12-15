@@ -1,20 +1,23 @@
 package defpackage;
-public final class t79 {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
+public final class t79 implements Runnable {
+    public final byte a = 0;
+    public final d89 b;
 
-    public t79(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+    public t79(d89 d89Var) {
+        this.b = d89Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        d89 d89Var = this.b;
+        switch (b) {
+            case 0:
+                d89Var.e();
+                return;
+            default:
+                d89Var.e();
+                return;
+        }
     }
 }

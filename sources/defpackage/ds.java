@@ -1,47 +1,45 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-import org.telegram.tgnet.ConnectionsManager;
-public final class ds implements IntSupplier {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.util.ArrayList;
+public final class ds {
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final vj2 h;
 
-    public ds(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ds(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, vj2 vj2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = vj2Var;
     }
 
-    @Override
-    public final int getAsInt() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((fs) obj).v3.f() << 1;
-            case 1:
-                return ((fs) obj).x3.f() << 1;
-            case 2:
-                if (!ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
-                    return 20;
-                }
-                return 5;
-            case 3:
-                if (!ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
-                    return 20;
-                }
-                return 5;
-            case 4:
-                if (ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
-                    return 5;
-                }
-                return 100;
-            case 5:
-                if (ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
-                    return 10;
-                }
-                return 30;
-            default:
-                return vo2.f(((uy9) obj).U, -1290001879, 1375731712);
+    public static ds a(Context context, gs5 gs5Var, String str, String str2, ArrayList arrayList, vj2 vj2Var) {
+        String num;
+        String packageName = context.getPackageName();
+        String d = gs5Var.d();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            num = Long.toString(packageInfo.getLongVersionCode());
+        } else {
+            num = Integer.toString(packageInfo.versionCode);
         }
+        String str3 = num;
+        String str4 = packageInfo.versionName;
+        if (str4 == null) {
+            str4 = "0.0";
+        }
+        return new ds(str, str2, arrayList, d, packageName, str3, str4, vj2Var);
     }
 }

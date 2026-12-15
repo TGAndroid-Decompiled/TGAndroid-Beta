@@ -1,188 +1,511 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import java.io.File;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class ps9 extends cs9 {
-    public final TL_iv.pageBlockVideo t0;
-    public final TLRPC.Document u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
-    public final boolean x0;
-    public final boolean y0;
+import org.telegram.ui.Components.RadialProgress2;
+public final class ps9 implements gt3 {
+    public static ColorMatrixColorFilter V;
+    public final boolean E;
+    public final float F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public boolean K;
+    public int L;
+    public int M;
+    public int N;
+    public final int O;
+    public final int P;
+    public boolean Q;
+    public boolean R;
+    public boolean S;
+    public View T;
+    public final vt9 U;
+    public final zt9 a;
+    public final TL_iv.PageBlock b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public Bitmap e;
+    public RadialProgress2 f;
+    public final TLRPC.Photo h;
+    public final TLRPC.PhotoSize n;
+    public final TLRPC.TL_photoStrippedSize r;
+    public final TLRPC.Document s;
+    public final TLRPC.PhotoSize w;
+    public final TLRPC.TL_photoStrippedSize x;
+    public final boolean y;
 
-    public ps9(us9 us9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
-        super(us9Var, rect, i, z);
-        boolean z2;
-        int i2;
-        int i3;
-        int i4;
-        this.t0 = pageblockvideo;
-        TLRPC.Document s = us9Var.s(pageblockvideo.video_id);
-        this.u0 = s;
-        boolean K4 = ca7.K4(s);
-        this.y0 = K4;
-        int i5 = 0;
-        if (!K4 && !ca7.t3(s, false)) {
-            z2 = false;
+    public ps9(zt9 zt9Var, TL_iv.pageBlockVideo pageblockvideo) {
+        boolean z;
+        float f;
+        int i;
+        this.c = new ImageReceiver(null);
+        this.d = new ImageReceiver(null);
+        this.L = -1;
+        this.O = bm.M(48.0f);
+        this.U = new vt9();
+        this.a = zt9Var;
+        this.b = pageblockvideo;
+        this.h = null;
+        this.n = null;
+        this.r = null;
+        TLRPC.Document s = zt9Var.s(pageblockvideo.video_id);
+        this.s = s;
+        boolean M4 = xa7.M4(s);
+        this.E = M4;
+        if (!M4 && !xa7.u3(s, false)) {
+            z = false;
         } else {
-            z2 = true;
+            z = true;
         }
-        this.x0 = z2;
-        int i6 = 100;
+        this.y = z;
         if (s != null) {
-            this.v0 = gf4.x(s.thumbs, 320, false, null, true);
-            this.w0 = gf4.S(s.thumbs);
-            while (true) {
-                if (i5 < this.u0.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                        i3 = documentAttribute.w;
-                        i2 = documentAttribute.h;
-                        break;
-                    }
-                    i5++;
-                } else {
-                    i2 = 100;
-                    i3 = 100;
+            this.w = uf4.x(s.thumbs, 320, false, null, true);
+            this.x = uf4.S(s.thumbs);
+        } else {
+            this.w = null;
+            this.x = null;
+        }
+        if (s != null) {
+            for (int i2 = 0; i2 < this.s.attributes.size(); i2++) {
+                TLRPC.DocumentAttribute documentAttribute = this.s.attributes.get(i2);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeVideo) && (i = documentAttribute.h) > 0) {
+                    f = documentAttribute.w / i;
                     break;
                 }
             }
-            if (i3 > 0 && i2 > 0) {
-                i6 = i3;
-            } else {
-                TLRPC.PhotoSize photoSize = this.v0;
-                if (photoSize != null) {
-                    int i7 = photoSize.w;
-                    i6 = photoSize.h;
-                    i4 = i7;
-                } else {
-                    i4 = 100;
-                }
-                int i8 = i6;
-                i6 = i4;
-                i2 = i8;
+        }
+        f = 1.0f;
+        this.F = f;
+        this.P = it3.q(zt9Var.a).k();
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.A1 = true;
+        this.d.A1 = true;
+        imageReceiver.h1 = new os9(this);
+    }
+
+    @Override
+    public final void C(boolean z) {
+        n(this.T, false);
+    }
+
+    @Override
+    public final void O(String str) {
+        RadialProgress2 radialProgress2 = this.f;
+        if (radialProgress2 != null) {
+            radialProgress2.n(true, 1.0f);
+        }
+        if (this.y && (a() || this.S)) {
+            b(true);
+        }
+        n(this.T, true);
+    }
+
+    public final boolean a() {
+        if (this.E) {
+            boolean z = doa.a;
+            return we6.e(1024);
+        }
+        boolean z2 = doa.a;
+        return we6.e(2048);
+    }
+
+    public final void b(boolean z) {
+        qt5 qt5Var;
+        TLRPC.PhotoSize photoSize;
+        ImageReceiver imageReceiver = this.c;
+        qt5 qt5Var2 = null;
+        zt9 zt9Var = this.a;
+        TLRPC.Photo photo = this.h;
+        if (photo != null && (photoSize = this.n) != null) {
+            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.r;
+            if (tL_photoStrippedSize != null) {
+                qt5Var2 = qt5.i(tL_photoStrippedSize, photo);
             }
-        } else {
-            this.v0 = null;
-            this.w0 = null;
-            i2 = 100;
+            qt5 qt5Var3 = qt5Var2;
+            imageReceiver.O = qt5.i(photoSize, photo);
+            if (z) {
+                imageReceiver.Y(null, null, qt5.i(photoSize, photo), null, qt5Var3, "b1", null, photoSize.size, null, zt9Var.b, 1);
+                return;
+            } else {
+                imageReceiver.Y(null, null, null, null, qt5Var3, "b1", null, photoSize.size, null, zt9Var.b, 1);
+                return;
+            }
         }
-        int i9 = this.c;
-        int max = (int) ((i9 / Math.max(1, i6)) * i2);
-        Point point = am.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
-            max = max2;
-        }
-        this.e0 = i9;
-        this.f0 = max;
-        n0();
-    }
-
-    @Override
-    public final boolean j0() {
-        if (this.y0) {
-            boolean z = uma.a;
-            return ae6.e(1024);
-        }
-        boolean z2 = uma.a;
-        return ae6.e(2048);
-    }
-
-    @Override
-    public final void k0(boolean z) {
-        vs5 vs5Var;
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return;
-        }
-        vs5 vs5Var2 = null;
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        if (tL_photoStrippedSize != null) {
-            vs5Var = vs5.c(tL_photoStrippedSize, document);
-        } else {
-            vs5Var = null;
-        }
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            vs5Var2 = vs5.c(photoSize, document);
-        }
-        vs5 vs5Var3 = vs5Var2;
-        vs5 b = vs5.b(document);
-        ImageReceiver imageReceiver = this.a0;
-        imageReceiver.O = b;
-        us9 us9Var = this.a;
-        if (z && this.x0 && (j0() || this.o0)) {
-            imageReceiver.u0 = true;
-            imageReceiver.M(1);
-            imageReceiver.Y(vs5.b(document), "g", vs5Var3, null, vs5Var, "b1", null, document.size, "mp4", us9Var.b, 1);
-            return;
-        }
-        imageReceiver.Y(null, null, vs5Var3, null, vs5Var, "b1", null, document.size, "mp4", us9Var.b, 1);
-    }
-
-    @Override
-    public final boolean l0() {
-        TLRPC.Document document = this.u0;
+        TLRPC.Document document = this.s;
         if (document != null) {
-            if (this.x0) {
-                if (!j0() || !us3.q(this.a.a).c(4, document.size)) {
-                    return false;
+            TLRPC.TL_photoStrippedSize tL_photoStrippedSize2 = this.x;
+            if (tL_photoStrippedSize2 != null) {
+                qt5Var = qt5.c(tL_photoStrippedSize2, document);
+            } else {
+                qt5Var = null;
+            }
+            TLRPC.PhotoSize photoSize2 = this.w;
+            if (photoSize2 != null) {
+                qt5Var2 = qt5.c(photoSize2, document);
+            }
+            imageReceiver.O = qt5.b(document);
+            if (z && this.y && (a() || this.S)) {
+                imageReceiver.u0 = true;
+                imageReceiver.M(1);
+                imageReceiver.Y(qt5.b(document), "g", qt5Var2, null, qt5Var, "b1", null, document.size, "mp4", zt9Var.b, 1);
+                return;
+            }
+            imageReceiver.Y(null, null, qt5Var2, null, qt5Var, "b1", null, document.size, "mp4", zt9Var.b, 1);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        Bitmap n;
+        ImageReceiver imageReceiver = this.c;
+        yya yyaVar = null;
+        imageReceiver.h(canvas, null);
+        if (h()) {
+            vt9 vt9Var = this.U;
+            if (!vt9Var.b()) {
+                ImageReceiver imageReceiver2 = this.d;
+                if ((imageReceiver2.n() == null || imageReceiver.m() == null) && (n = imageReceiver.n()) != null && !n.isRecycled() && (n != this.e || imageReceiver2.n() == null)) {
+                    this.e = n;
+                    imageReceiver2.f0(Utilities.D(n, false));
+                    ColorMatrixColorFilter colorMatrixColorFilter = V;
+                    if (colorMatrixColorFilter == null) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        bm.o2(colorMatrix, 0.9f);
+                        bm.i(colorMatrix, 0.6f);
+                        ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
+                        V = colorMatrixColorFilter2;
+                        colorMatrixColorFilter = colorMatrixColorFilter2;
+                    }
+                    imageReceiver2.p1 = colorMatrixColorFilter;
                 }
+                float f = imageReceiver.L0;
+                float f2 = imageReceiver.M0;
+                float f3 = imageReceiver.N0;
+                float f4 = imageReceiver.O0;
+                if (f3 > 0.0f && f4 > 0.0f) {
+                    canvas.save();
+                    canvas.clipRect(f, f2, f + f3, f2 + f4);
+                    vt9Var.a(canvas);
+                    if (imageReceiver2.n() != null) {
+                        imageReceiver2.i0(f, f2, f3, f4);
+                        imageReceiver2.setAlpha(imageReceiver.i1);
+                        imageReceiver2.h(canvas, null);
+                    }
+                    zt9 zt9Var = this.a;
+                    View view = zt9Var.Q;
+                    if (view != null) {
+                        yya yyaVar2 = zt9Var.R;
+                        if (yyaVar2 != null && yyaVar2.i) {
+                            zt9Var.R = null;
+                        } else {
+                            yyaVar = yyaVar2;
+                        }
+                        if (yyaVar == null) {
+                            yyaVar = yya.e(view);
+                            zt9Var.R = yyaVar;
+                        }
+                    }
+                    if (yyaVar != null) {
+                        canvas.translate(f, f2);
+                        yyaVar.c(canvas, this.T, Math.round(f3), Math.round(f4), imageReceiver.i1, false);
+                    }
+                    canvas.restore();
+                    View view2 = this.T;
+                    if (view2 != null) {
+                        view2.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+        }
+        RadialProgress2 radialProgress2 = this.f;
+        if (radialProgress2 != null && this.L != -1) {
+            radialProgress2.draw(canvas);
+        }
+    }
+
+    public final void d(View view) {
+        RadialProgress2 radialProgress2 = this.f;
+        int i = this.O;
+        if (radialProgress2 == null && view != null) {
+            RadialProgress2 radialProgress22 = new RadialProgress2(view, null);
+            this.f = radialProgress22;
+            radialProgress22.d = -1;
+            radialProgress22.setColors(1711276032, 2130706432, -1, -2500135);
+            RadialProgress2 radialProgress23 = this.f;
+            int i2 = this.M;
+            int i3 = this.N;
+            radialProgress23.o(i2, i3, i2 + i, i + i3);
+        } else if (radialProgress2 != null && view != null) {
+            radialProgress2.l(view);
+            RadialProgress2 radialProgress24 = this.f;
+            int i4 = this.M;
+            int i5 = this.N;
+            radialProgress24.o(i4, i5, i4 + i, i + i5);
+        }
+    }
+
+    public final boolean e() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ps9.e():boolean");
+    }
+
+    public final CharSequence f() {
+        int i;
+        if (this.y) {
+            i = 2131753918;
+        } else {
+            i = 2131753933;
+        }
+        String M0 = fi6.M0(i, null);
+        if (h() && !this.U.b()) {
+            return TextUtils.concat(M0, ", ", fi6.M0(2131744822, null));
+        }
+        return M0;
+    }
+
+    public final boolean g(float f, float f2) {
+        int i = this.G;
+        if (f >= i && f <= i + this.I) {
+            int i2 = this.H;
+            if (f2 >= i2 && f2 <= i2 + this.J) {
                 return true;
             }
-            return true;
+            return false;
         }
         return false;
     }
 
     @Override
-    public final boolean m0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            us9 us9Var = this.a;
-            gf4.H(us9Var.a);
-            File K = gf4.K(document);
-            gf4.H(us9Var.a);
-            File L = gf4.L(document, null, true, true);
-            if ((K == null || !K.exists()) && (L == null || !L.exists())) {
-                return false;
+    public final int getObserverTag() {
+        return this.P;
+    }
+
+    public final boolean h() {
+        TL_iv.PageBlock pageBlock = this.b;
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            return ((TL_iv.pageBlockPhoto) pageBlock).spoiler;
+        }
+        if (pageBlock instanceof TL_iv.pageBlockVideo) {
+            return ((TL_iv.pageBlockVideo) pageBlock).spoiler;
+        }
+        return false;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        float f;
+        RadialProgress2 radialProgress2 = this.f;
+        if (radialProgress2 != null) {
+            if (j2 <= 0) {
+                f = 0.0f;
+            } else {
+                f = ((float) j) / ((float) j2);
+            }
+            radialProgress2.n(true, Math.min(1.0f, f));
+        }
+        if (this.L != 1) {
+            n(this.T, true);
+        }
+    }
+
+    public final boolean j(View view) {
+        if (h()) {
+            vt9 vt9Var = this.U;
+            if (!vt9Var.b && vt9Var.f == null) {
+                ImageReceiver imageReceiver = this.c;
+                float f = imageReceiver.N0;
+                float f2 = imageReceiver.O0;
+                vt9Var.c(view, (f / 2.0f) + imageReceiver.L0, (f2 / 2.0f) + imageReceiver.M0, f, f2);
+                return true;
             }
         }
-        return true;
-    }
-
-    @Override
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override
-    public final String p0() {
-        return gf4.s(null, this.u0);
-    }
-
-    @Override
-    public final boolean q0() {
-        return this.x0;
-    }
-
-    @Override
-    public final boolean r0() {
-        return this.y0;
-    }
-
-    @Override
-    public final boolean s0() {
-        TL_iv.pageBlockVideo pageblockvideo = this.t0;
-        if (pageblockvideo != null && pageblockvideo.spoiler) {
+        zt9 zt9Var = this.a;
+        sd2 sd2Var = zt9Var.F;
+        if (sd2Var != null) {
+            sd2Var.j1(zt9Var.E, this.b);
             return true;
         }
         return false;
+    }
+
+    public final boolean k(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ps9.k(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    public final void l(int i, int i2, int i3, int i4) {
+        boolean z;
+        this.G = i;
+        this.H = i2;
+        this.I = i3;
+        this.J = i4;
+        this.c.i0(i, i2, i3, i4);
+        int i5 = this.O;
+        int g = zs8.g(i3, i5, 2, i);
+        this.M = g;
+        int g2 = zs8.g(i4, i5, 2, i2);
+        this.N = g2;
+        RadialProgress2 radialProgress2 = this.f;
+        if (radialProgress2 != null) {
+            radialProgress2.o(g, g2, g + i5, i5 + g2);
+        }
+        int i6 = this.a.a;
+        boolean z2 = true;
+        TLRPC.Document document = this.s;
+        if (document == null ? (it3.q(i6).m() & 1) != 0 : !(this.y && (!a() || !it3.q(i6).c(4, document.size)))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.K = z;
+        if (!z && !e()) {
+            z2 = false;
+        }
+        b(z2);
+    }
+
+    public final void n(View view, boolean z) {
+        String str;
+        boolean z2;
+        int i = this.a.a;
+        if (view == null) {
+            view = this.T;
+        }
+        d(view);
+        TLRPC.PhotoSize photoSize = this.n;
+        if (photoSize != null) {
+            str = uf4.s(null, photoSize);
+        } else {
+            TLRPC.Document document = this.s;
+            if (document != null) {
+                str = uf4.s(null, document);
+            } else {
+                str = null;
+            }
+        }
+        if (TextUtils.isEmpty(str)) {
+            this.L = -1;
+            RadialProgress2 radialProgress2 = this.f;
+            if (radialProgress2 != null) {
+                radialProgress2.setIcon(4, false, false);
+                return;
+            }
+            return;
+        }
+        ImageReceiver imageReceiver = this.c;
+        fn m = imageReceiver.m();
+        if (m != null && (m.s() || imageReceiver.F())) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        boolean e = e();
+        boolean z3 = this.E;
+        boolean z4 = this.y;
+        if (!e && (!z4 || !z2)) {
+            it3.q(i).a(str, null, this);
+            float f = 0.0f;
+            if (!this.K && !this.S && !uf4.H(i).U(str)) {
+                if (z3) {
+                    this.L = 3;
+                    RadialProgress2 radialProgress22 = this.f;
+                    if (radialProgress22 != null) {
+                        radialProgress22.setIcon(0, true, z);
+                    }
+                } else {
+                    this.L = 0;
+                    RadialProgress2 radialProgress23 = this.f;
+                    if (radialProgress23 != null) {
+                        radialProgress23.setIcon(2, true, z);
+                    }
+                }
+            } else {
+                this.L = 1;
+                Float s = pt5.z().s(str);
+                if (s != null) {
+                    f = s.floatValue();
+                }
+                RadialProgress2 radialProgress24 = this.f;
+                if (radialProgress24 != null) {
+                    radialProgress24.setIcon(3, true, z);
+                }
+            }
+            RadialProgress2 radialProgress25 = this.f;
+            if (radialProgress25 != null) {
+                radialProgress25.n(false, f);
+            }
+        } else {
+            it3.q(i).v(this);
+            if (z3 && !z2) {
+                this.L = 3;
+                RadialProgress2 radialProgress26 = this.f;
+                if (radialProgress26 != null) {
+                    radialProgress26.setIcon(0, false, z);
+                }
+            } else if (z4 && !z2 && !a() && !this.S) {
+                this.L = 2;
+                RadialProgress2 radialProgress27 = this.f;
+                if (radialProgress27 != null) {
+                    radialProgress27.setIcon(8, false, z);
+                }
+            } else {
+                this.L = -1;
+                RadialProgress2 radialProgress28 = this.f;
+                if (radialProgress28 != null) {
+                    radialProgress28.setIcon(4, false, z);
+                }
+            }
+        }
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override
+    public final void m(long j, long j2) {
+    }
+
+    public ps9(zt9 zt9Var, TL_iv.pageBlockPhoto pageblockphoto) {
+        TLRPC.PhotoSize photoSize;
+        int i;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(null);
+        this.d = imageReceiver2;
+        this.L = -1;
+        this.O = bm.M(48.0f);
+        this.U = new vt9();
+        this.a = zt9Var;
+        this.b = pageblockphoto;
+        TLRPC.Photo u = zt9Var.u(pageblockphoto.photo_id);
+        this.h = u;
+        if (u != null) {
+            photoSize = uf4.x(u.sizes, bm.a1(false), false, null, false);
+            this.n = photoSize;
+            this.r = uf4.S(u.sizes);
+        } else {
+            this.n = null;
+            this.r = null;
+            photoSize = null;
+        }
+        this.s = null;
+        this.w = null;
+        this.x = null;
+        this.y = false;
+        this.E = false;
+        this.F = (photoSize == null || (i = photoSize.h) <= 0) ? 1.0f : photoSize.w / i;
+        this.P = it3.q(zt9Var.a).k();
+        imageReceiver.A1 = true;
+        imageReceiver2.A1 = true;
     }
 }

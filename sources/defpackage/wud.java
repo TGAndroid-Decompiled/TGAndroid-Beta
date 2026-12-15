@@ -1,10 +1,17 @@
 package defpackage;
-public final class wud {
-    public final a7e a;
-    public final y74 b;
+public final class wud implements cz7 {
+    public static final wud a = new Object();
 
-    public wud(a7e a7eVar, y74 y74Var) {
-        this.a = a7eVar;
-        this.b = y74Var;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

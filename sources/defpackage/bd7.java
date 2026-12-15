@@ -1,49 +1,87 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-public final class bd7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bd7 implements RequestDelegate {
     public final byte a;
-    public final li7 b;
-    public final u64 c;
-    public final ConcurrentHashMap d;
-    public final ConcurrentHashMap e;
+    public final id7 b;
 
-    public bd7(li7 li7Var, u64 u64Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+    public bd7(id7 id7Var, byte b) {
         this.a = b;
-        this.b = li7Var;
-        this.c = u64Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+        this.b = id7Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        u64 u64Var = this.c;
-        li7 li7Var = this.b;
+        final id7 id7Var = this.b;
         switch (b) {
             case 0:
-                u64Var.b(li7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                am.f3(new le7(li7Var, u64Var, (byte) 0));
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        id7 id7Var2 = id7Var;
+                        switch (b2) {
+                            case 0:
+                                id7Var2.h0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                id7Var2.f0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                id7Var2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
             case 1:
-                u64Var.b(li7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                am.f3(new le7(li7Var, u64Var, (byte) 2));
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        id7 id7Var2 = id7Var;
+                        switch (b2) {
+                            case 0:
+                                id7Var2.h0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                id7Var2.f0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                id7Var2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                li7 li7Var2 = this.b;
-                zk7 messagesStorage = li7Var2.getMessagesStorage();
-                u64 u64Var2 = this.c;
-                ArrayList arrayList = u64Var2.a;
-                bd7 bd7Var = new bd7(li7Var2, u64Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new kx6(messagesStorage, arrayList, bd7Var, (byte) 3));
-                    return;
-                }
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        id7 id7Var2 = id7Var;
+                        switch (b2) {
+                            case 0:
+                                id7Var2.h0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                id7Var2.f0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                id7Var2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

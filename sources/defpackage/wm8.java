@@ -1,37 +1,29 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-public abstract class wm8 {
-    public static final Method a;
+import android.animation.ValueAnimator;
+public final class wm8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ym8 b;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (fx5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (parameterTypes.length == 1) {
-                    method = parameterTypes[0];
-                }
-                if (fx5.a(method, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !fx5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+    public wm8(ym8 ym8Var, byte b) {
+        this.a = b;
+        this.b = ym8Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ym8 ym8Var = this.b;
+        switch (b) {
+            case 0:
+                ym8Var.getClass();
+                ym8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ym8Var.invalidate();
+                return;
+            default:
+                ym8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ym8Var.invalidate();
+                return;
         }
     }
 }

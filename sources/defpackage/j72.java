@@ -13,171 +13,257 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class j72 extends jf9 implements ko5 {
+public final class j72 extends lg9 implements fp5 {
     public Drawable a;
     public final Drawable c;
-    public final y62 d;
+    public final x20 d;
     public final ChatAttachAlertPhotoLayout f;
     private final Path b = new Path();
     public int e = -1;
 
-    public j72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, y62 y62Var) {
+    public j72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, x20 x20Var) {
         this.f = chatAttachAlertPhotoLayout;
-        this.d = y62Var;
+        this.d = x20Var;
         this.c = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(2131230930).mutate();
     }
 
     @Override
-    public final void a(anb anbVar, RectF rectF) {
-        h(null, this.d, anbVar, rectF);
+    public final void a(lob lobVar, RectF rectF) {
+        i(null, this.d, lobVar, rectF);
     }
 
     @Override
-    public final void e(Canvas canvas, RecyclerView recyclerView) {
-        h(canvas, recyclerView, null, null);
+    public final void e(Canvas canvas, RectF rectF) {
+        i(canvas, this.d, null, rectF);
     }
 
     @Override
-    public final void f(Canvas canvas, RectF rectF) {
-        h(canvas, this.d, null, rectF);
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        i(canvas, recyclerView, null, null);
     }
 
-    public final void h(Canvas canvas, RecyclerView recyclerView, anb anbVar, RectF rectF) {
+    public final TextureView h(Canvas canvas) {
+        TextureView textureView = this.f.e0.getTextureView();
+        if (canvas.isHardwareAccelerated() && l() && textureView != null && textureView.isAvailable() && textureView.getWidth() > 0 && textureView.getHeight() > 0) {
+            return textureView;
+        }
+        return null;
+    }
+
+    public final void i(Canvas canvas, RecyclerView recyclerView, lob lobVar, RectF rectF) {
         boolean z;
         int top;
         i72 i72Var;
         boolean z2;
         boolean z3;
-        boolean z4;
         i72 i72Var2;
+        Canvas canvas2 = canvas;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
-        boolean z5 = chatAttachAlertPhotoLayout.p0;
-        if (z5 && canvas != null && rectF != null) {
+        x22 x22Var = chatAttachAlertPhotoLayout.Y0;
+        boolean z4 = chatAttachAlertPhotoLayout.p0;
+        boolean z5 = false;
+        if (z4 && canvas2 != null && rectF != null) {
             z = true;
         } else {
             z = false;
         }
-        if ((z || (!z5 && !chatAttachAlertPhotoLayout.n0)) && chatAttachAlertPhotoLayout.S.e && !chatAttachAlertPhotoLayout.a1 && !chatAttachAlertPhotoLayout.b1) {
-            zf9 L = recyclerView.L(0);
-            if (L != null) {
-                top = L.a.getTop();
+        if ((z || (!z4 && !chatAttachAlertPhotoLayout.n0)) && chatAttachAlertPhotoLayout.S.e && !chatAttachAlertPhotoLayout.m1 && !chatAttachAlertPhotoLayout.n1) {
+            if (chatAttachAlertPhotoLayout.D0()) {
+                if (lobVar != null) {
+                    lobVar.b = true;
+                    return;
+                }
+                return;
+            }
+            bh9 M = recyclerView.M(0);
+            if (M != null) {
+                top = M.a.getTop();
             } else {
-                L = recyclerView.L(chatAttachAlertPhotoLayout.Y0);
-                if (L != null) {
-                    top = (L.a.getTop() - am.M(2.0f)) - chatAttachAlertPhotoLayout.W0;
-                } else if (anbVar != null) {
-                    anbVar.b = true;
+                M = recyclerView.M(chatAttachAlertPhotoLayout.X0);
+                if (M != null) {
+                    top = (M.a.getTop() - x22Var.b) - chatAttachAlertPhotoLayout.W0;
+                } else if (lobVar != null) {
+                    lobVar.b = true;
                     return;
                 } else {
                     return;
                 }
             }
-            int left = L.a.getLeft();
-            int i = chatAttachAlertPhotoLayout.W0;
-            int i2 = left + i;
-            int M = am.M(2.0f) + (i << 1) + top;
-            if (anbVar != null) {
-                anbVar.a(left);
-                anbVar.a(top);
-                anbVar.a(i2);
-                anbVar.a(M);
+            int i = top;
+            int left = M.a.getLeft();
+            int i2 = chatAttachAlertPhotoLayout.W0;
+            int i3 = left + i2;
+            int i4 = (i2 << 1) + i + x22Var.b;
+            if (lobVar != null) {
+                lobVar.a(left);
+                lobVar.a(i);
+                lobVar.a(i3);
+                lobVar.a(i4);
             }
-            if (rectF == null || rectF.intersects(left, top, i2, M)) {
+            if (rectF == null || rectF.intersects(left, i, i3, i4)) {
                 Drawable drawable = this.c;
-                if (anbVar != null) {
+                if (lobVar != null) {
                     if (this.a != null && ((i72Var2 = chatAttachAlertPhotoLayout.e0) == null || !i72Var2.isInited() || chatAttachAlertPhotoLayout.c0)) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    anbVar.b(z2);
+                    lobVar.b(z2);
                     if (chatAttachAlertPhotoLayout.e0 != null) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    anbVar.b(z3);
+                    lobVar.b(z3);
                     if (drawable != null) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
+                        z5 = true;
                     }
-                    anbVar.b(z4);
+                    lobVar.b(z5);
                 }
-                if (canvas != null) {
-                    float M2 = am.M(16.0f);
+                if (canvas2 != null) {
+                    float M2 = bm.M(16.0f);
                     this.b.rewind();
                     float f = left;
-                    float f2 = top;
-                    this.b.addRoundRect(f, f2, i2 + M2, M + M2, M2, M2, Path.Direction.CW);
-                    canvas.save();
-                    canvas.clipPath(this.b);
+                    float f2 = i;
+                    this.b.addRoundRect(f, f2, i3 + M2, i4 + M2, M2, M2, Path.Direction.CW);
+                    canvas2.save();
+                    canvas2.clipPath(this.b);
                     Drawable drawable2 = this.a;
                     if (z) {
                         if (drawable2 != null) {
-                            drawable2.setBounds(left, top, i2, M);
-                            this.a.draw(canvas);
+                            drawable2.setBounds(left, i, i3, i4);
+                            this.a.draw(canvas2);
                         }
-                        canvas.restore();
+                        canvas2.restore();
                         return;
                     }
                     if (drawable2 != null && ((i72Var = chatAttachAlertPhotoLayout.e0) == null || !i72Var.isInited() || chatAttachAlertPhotoLayout.c0)) {
-                        this.a.setBounds(left, top, i2, M);
-                        this.a.draw(canvas);
+                        this.a.setBounds(left, i, i3, i4);
+                        this.a.draw(canvas2);
                     }
                     i72 i72Var3 = chatAttachAlertPhotoLayout.e0;
                     if (i72Var3 != null) {
                         if (rectF != null) {
                             this.e = chatAttachAlertPhotoLayout.d.M4;
                             if (i72Var3.isInited() && !chatAttachAlertPhotoLayout.c0) {
-                                TextureView textureView = chatAttachAlertPhotoLayout.e0.getTextureView();
-                                if (canvas.isHardwareAccelerated() && i() && textureView != null && textureView.isAvailable() && textureView.getWidth() > 0 && textureView.getHeight() > 0) {
-                                    canvas.save();
-                                    canvas.clipRect(left, top, i2, M);
-                                    canvas.translate(textureView.getLeft() + left, textureView.getTop() + top);
-                                    textureView.draw(canvas);
-                                    canvas.restore();
-                                } else {
+                                TextureView h = h(canvas);
+                                if (h == null) {
                                     Drawable drawable3 = this.a;
                                     if (drawable3 != null) {
-                                        drawable3.setBounds(left, top, i2, M);
-                                        this.a.draw(canvas);
+                                        drawable3.setBounds(left, i, i3, i4);
+                                        this.a.draw(canvas2);
                                     }
+                                } else {
+                                    j(canvas2, f, f2, i3 - left, i4 - i, h);
                                 }
                             }
+                            canvas2 = canvas;
                         } else {
-                            i72Var3.b = true;
-                            canvas.save();
-                            canvas.clipRect(left, top, i2, M);
-                            canvas.translate(f, f2);
-                            chatAttachAlertPhotoLayout.e0.draw(canvas);
-                            canvas.restore();
-                            chatAttachAlertPhotoLayout.e0.b = false;
+                            canvas2 = canvas;
+                            j(canvas2, f, f2, i3 - left, i4 - i, null);
                         }
                     }
                     if (drawable != null) {
-                        int M3 = am.M(24.0f);
-                        int x = xz6.x(7.0f, i2, M3);
-                        int M4 = am.M(7.0f) + top;
+                        int M3 = bm.M(24.0f);
+                        int x = a37.x(7.0f, i3, M3);
+                        int M4 = bm.M(7.0f) + i;
                         drawable.setBounds(x, M4, x + M3, M3 + M4);
-                        drawable.draw(canvas);
+                        drawable.draw(canvas2);
                     }
-                    canvas.restore();
+                    canvas2.restore();
                     if (Build.VERSION.SDK_INT < 26) {
                         chatAttachAlertPhotoLayout.Q.invalidate();
                     }
                 }
             }
-        } else if (anbVar != null) {
-            anbVar.b = true;
+        } else if (lobVar != null) {
+            lobVar.b = true;
         }
     }
 
-    public final boolean i() {
+    public final void j(Canvas canvas, float f, float f2, float f3, float f4, TextureView textureView) {
+        canvas.save();
+        canvas.clipRect(f, f2, f + f3, f2 + f4);
+        canvas.translate(f, f2);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
+        int width = chatAttachAlertPhotoLayout.e0.getWidth();
+        int height = chatAttachAlertPhotoLayout.e0.getHeight();
+        if (width > 0 && height > 0) {
+            float f5 = width;
+            if (f5 != f3 || height != f4) {
+                canvas.scale(f3 / f5, f4 / height);
+            }
+        }
+        if (textureView != null) {
+            canvas.translate(textureView.getLeft(), textureView.getTop());
+            textureView.draw(canvas);
+        } else {
+            i72 i72Var = chatAttachAlertPhotoLayout.e0;
+            i72Var.b = true;
+            i72Var.draw(canvas);
+            chatAttachAlertPhotoLayout.e0.b = false;
+        }
+        canvas.restore();
+    }
+
+    public final void k(Canvas canvas, float f, float f2, float f3, float f4, boolean z) {
+        boolean z2;
+        TextureView textureView;
+        float f5 = f + f3;
+        float f6 = f2 + f4;
+        float M = bm.M(16.0f);
+        this.b.rewind();
+        this.b.addRoundRect(f, f2, f5 + M, f6 + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.b);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
+        i72 i72Var = chatAttachAlertPhotoLayout.e0;
+        boolean z3 = false;
+        if (i72Var != null && i72Var.isInited() && !chatAttachAlertPhotoLayout.c0 && chatAttachAlertPhotoLayout.e0.getWidth() > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z && chatAttachAlertPhotoLayout.e0 != null) {
+            this.e = chatAttachAlertPhotoLayout.d.M4;
+        }
+        if (z && z2) {
+            textureView = h(canvas);
+        } else {
+            textureView = null;
+        }
+        TextureView textureView2 = textureView;
+        if (z) {
+            if (textureView2 != null) {
+                z3 = true;
+            }
+        } else {
+            z3 = z2;
+        }
+        Drawable drawable = this.a;
+        if (drawable != null && !z3) {
+            drawable.setBounds((int) f, (int) f2, (int) Math.ceil(f5), (int) Math.ceil(f6));
+            this.a.draw(canvas);
+        }
+        if (z3) {
+            j(canvas, f, f2, f3, f4, textureView2);
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            int M2 = bm.M(24.0f);
+            int M3 = (int) ((f5 - bm.M(7.0f)) - M2);
+            int M4 = (int) (bm.M(7.0f) + f2);
+            drawable2.setBounds(M3, M4, M3 + M2, M2 + M4);
+            drawable2.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final boolean l() {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
         b32 b32Var = chatAttachAlertPhotoLayout.d;
         if (b32Var.H4 != null && chatAttachAlertPhotoLayout.e0 != null && !chatAttachAlertPhotoLayout.c0 && !chatAttachAlertPhotoLayout.n0 && !chatAttachAlertPhotoLayout.p0 && !b32Var.g3 && !b32Var.N) {
-            if ((b32Var.H1 == chatAttachAlertPhotoLayout || b32Var.I1 == chatAttachAlertPhotoLayout) && y35.f().a) {
+            if ((b32Var.H1 == chatAttachAlertPhotoLayout || b32Var.I1 == chatAttachAlertPhotoLayout) && j45.f().a) {
                 return true;
             }
             return false;
@@ -185,7 +271,7 @@ public final class j72 extends jf9 implements ko5 {
         return false;
     }
 
-    public final void j() {
+    public final void m() {
         Bitmap bitmap;
         try {
             bitmap = BitmapFactory.decodeFile(new File(a.h(), "cthumb.jpg").getAbsolutePath());
@@ -198,9 +284,9 @@ public final class j72 extends jf9 implements ko5 {
         } else {
             this.a = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(2131231498).mutate();
         }
-        y62 y62Var = chatAttachAlertPhotoLayout.Q;
-        if (y62Var != null) {
-            y62Var.invalidate();
+        x20 x20Var = chatAttachAlertPhotoLayout.Q;
+        if (x20Var != null) {
+            x20Var.invalidate();
         }
     }
 }

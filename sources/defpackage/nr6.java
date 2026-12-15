@@ -1,12 +1,13 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class nr6 {
-    public long a;
-    public long b;
-    public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
+    public final oo5 a;
+    public final int b;
+    public final ArrayList c = new ArrayList();
+
+    public nr6(oo5 oo5Var, int i) {
+        this.a = oo5Var;
+        this.b = i;
+    }
 }

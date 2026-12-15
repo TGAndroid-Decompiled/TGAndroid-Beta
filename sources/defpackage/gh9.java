@@ -1,43 +1,45 @@
 package defpackage;
-public final class gh9 extends nu5 {
-    public final transient fu5 d;
-    public final transient hh9 e;
 
-    public gh9(fu5 fu5Var, hh9 hh9Var) {
-        this.d = fu5Var;
-        this.e = hh9Var;
-    }
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public final class gh9 extends FrameLayout {
+    public View a;
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (parent instanceof View) {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                } else {
+                    view = null;
+                    break;
+                }
+            }
         }
-        return false;
+        int i3 = 0;
+        if (view != null) {
+            i3 = Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom());
+        }
+        if (i3 > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    @Override
-    public final bu5 h() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final bic iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.d.size();
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
+        }
+        this.a = view;
+        requestLayout();
     }
 }

@@ -1,100 +1,92 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.text.Editable;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.Wallet.c;
-public final class og2 implements qkc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class og2 implements v22 {
+    public final vg2 a;
 
-    public og2(c cVar, String str, xkc xkcVar) {
-        this.a = (byte) 16;
-        this.b = str;
-        this.c = xkcVar;
-    }
-
-    private final void b(Object obj, Object obj2) {
-        boolean z;
-        nc8 nc8Var = (nc8) this.b;
-        TL_phone.getGroupCallStars getgroupcallstars = (TL_phone.getGroupCallStars) this.c;
-        TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        se6 se6Var = nc8Var.W;
-        int i = nc8Var.O;
-        boolean z2 = false;
-        nc8Var.V = false;
-        TLRPC.InputGroupCall inputGroupCall = nc8Var.P;
-        if (inputGroupCall != null && inputGroupCall.id == getgroupcallstars.call.id) {
-            if (groupcallstars != null) {
-                li7.s1(i).k4(groupcallstars.users, false);
-                li7.s1(i).d4(groupcallstars.chats, false);
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= groupcallstars.top_donors.size()) {
-                        break;
-                    } else if (groupcallstars.top_donors.get(i2).my) {
-                        if (groupcallstars.top_donors.get(i2).stars > 0) {
-                            z = true;
-                        }
-                    } else {
-                        i2++;
-                    }
-                }
-                z = false;
-                long j = groupcallstars.total_stars;
-                if (j != nc8Var.R || nc8Var.T != z) {
-                    z2 = true;
-                }
-                nc8Var.R = j;
-                nc8Var.U = groupcallstars.top_donors;
-                nc8Var.T = z;
-                if (z2) {
-                    nc8Var.i();
-                }
-                nc8Var.s();
-            }
-            if (nc8Var.isAttachedToWindow()) {
-                am.r(se6Var);
-                am.g3(se6Var, 5000L);
-            }
-        }
-    }
-
-    private final void c(Object obj, Object obj2) {
-        li7 li7Var = (li7) this.b;
-        qkc qkcVar = (qkc) this.c;
-        TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        if (messages_chats != null) {
-            ArrayList arrayList = new ArrayList(messages_chats.chats.size());
-            li7Var.d4(messages_chats.chats, true);
-            ArrayList<TLRPC.Chat> arrayList2 = messages_chats.chats;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                TLRPC.Chat chat = arrayList2.get(i);
-                i++;
-                TLRPC.Chat chat2 = chat;
-                if (chat2.creator && !ve2.p0(chat2) && !ve2.Y(chat2)) {
-                    arrayList.add(chat2);
-                }
-            }
-            qkcVar.a(arrayList, null);
-            return;
-        }
-        qkcVar.a(null, tL_error);
+    public og2(vg2 vg2Var) {
+        this.a = vg2Var;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.og2.a(java.lang.Object, java.lang.Object):void");
+    public final void A(p1 p1Var) {
+        p1Var.run();
     }
 
-    public og2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        vg2 vg2Var = this.a;
+        try {
+            HashMap<Object, Object> selectedPhotos = vg2Var.N1.p1.getSelectedPhotos();
+            if (!selectedPhotos.isEmpty()) {
+                qu6 qu6Var = (qu6) selectedPhotos.values().iterator().next();
+                String str = qu6Var.h;
+                if (str == null) {
+                    str = qu6Var.I;
+                }
+                if (str != null) {
+                    File A = uf4.A(4);
+                    File file = new File(A, Utilities.b.nextInt() + ".jpg");
+                    Point e1 = bm.e1();
+                    Bitmap H = pt5.H(str, null, (float) e1.x, (float) e1.y, true);
+                    H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+                    lg2 lg2Var = new lg2(new q6d(file, file, ""), H, false, (byte) 2);
+                    lg2Var.X1 = vg2Var.U1;
+                    lg2Var.H1 = false;
+                    lg2Var.G1 = false;
+                    lg2Var.p1 = 0.2f;
+                    lg2Var.i1(vg2Var.q1.a());
+                    lg2Var.K1 = new ng2(this, (byte) 0);
+                    vg2Var.L0(lg2Var);
+                }
+            }
+        } catch (Throwable th) {
+            zf4.g(th, true);
+        }
+    }
+
+    @Override
+    public final void T0(Object obj) {
+        lg2 lg2Var = new lg2(obj, null, true, (byte) 3);
+        vg2 vg2Var = this.a;
+        lg2Var.X1 = vg2Var.U1;
+        lg2Var.i1(vg2Var.q1.a());
+        lg2Var.K1 = new ng2(this, (byte) 1);
+        vg2Var.L0(lg2Var);
+    }
+
+    @Override
+    public final boolean U1() {
+        System.currentTimeMillis();
+        return true;
+    }
+
+    @Override
+    public final boolean V() {
+        return false;
+    }
+
+    @Override
+    public final void B0() {
+    }
+
+    @Override
+    public final void M0() {
+    }
+
+    @Override
+    public final void i1(TLRPC.User user) {
+    }
+
+    @Override
+    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

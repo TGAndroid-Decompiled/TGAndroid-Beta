@@ -1,17 +1,18 @@
 package defpackage;
+public enum wge implements h3f {
+    FORMAT_UNKNOWN(0),
+    FORMAT_LUMINANCE(1),
+    FORMAT_RGB8(2),
+    FORMAT_MONOCHROME(3);
+    
+    public final byte a;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class wge {
-    public static final Charset a;
-    public static final byte[] b;
+    wge(int i) {
+        this.a = i;
+    }
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+    @Override
+    public final String toString() {
+        return "<" + wge.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

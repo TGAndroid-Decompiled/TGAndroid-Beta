@@ -1,30 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class lf8 extends FrameLayout {
+import android.app.Activity;
+public final class lf8 implements qmc {
     public final byte a;
-    public RectF b;
+    public final String[] b;
+    public final Activity c;
+    public final qmc d;
 
-    public lf8(Context context, byte b) {
-        super(context);
+    public lf8(String[] strArr, Activity activity, qmc qmcVar, byte b) {
         this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = qmcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        qmc qmcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
+        switch (b) {
             case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), jwb.i2);
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+                qmcVar.a(Boolean.valueOf(z));
                 return;
             default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, am.M(4.0f), am.M(4.0f), jwb.i2);
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                qmcVar.a(Boolean.valueOf(z));
                 return;
         }
     }

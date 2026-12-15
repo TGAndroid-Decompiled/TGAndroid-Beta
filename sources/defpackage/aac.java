@@ -1,69 +1,64 @@
 package defpackage;
-public final class aac {
-    public static final aac d = new aac(new z9c[0]);
-    public static final String e;
-    public final int a;
-    public final dh9 b;
-    public int c;
 
-    static {
-        String str = nkc.a;
-        e = "0";
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class aac implements lmc {
+    public final lac a;
+    public final String b;
+    public final long c;
+    public final Boolean d;
+
+    public aac(lac lacVar, String str, long j, Boolean bool) {
+        this.a = lacVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
-    public aac(z9c... z9cVarArr) {
-        dh9 r = bu5.r(z9cVarArr);
-        this.b = r;
-        this.a = z9cVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((z9c) r.get(i)).equals(r.get(i3))) {
-                    hod.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+    @Override
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        r8c r8cVar = (r8c) obj2;
+        Integer num = (Integer) obj3;
+        lac lacVar = this.a;
+        ArrayList arrayList2 = lacVar.N;
+        boolean z = false;
+        lacVar.O = 0;
+        if (this.b.equals(lacVar.M)) {
+            if (this.c == lacVar.V) {
+                if (Objects.equals(this.d, lacVar.W)) {
+                    int size = arrayList.size();
+                    boolean z2 = false;
+                    int i = 0;
+                    while (i < size) {
+                        Object obj4 = arrayList.get(i);
+                        i++;
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
+                        int size2 = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size2) {
+                                Object obj5 = arrayList2.get(i2);
+                                i2++;
+                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
+                                    break;
+                                }
+                            } else {
+                                arrayList2.add(tL_forumTopic);
+                                z2 = true;
+                                break;
+                            }
+                        }
+                    }
+                    lacVar.Q = r8cVar;
+                    if (r8cVar == null || !z2) {
+                        z = true;
+                    }
+                    lacVar.R = z;
+                    lacVar.n();
                 }
             }
-            i = i2;
         }
-    }
-
-    public final z9c a(int i) {
-        return (z9c) this.b.get(i);
-    }
-
-    public final int b(z9c z9cVar) {
-        int indexOf = this.b.indexOf(z9cVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && aac.class == obj.getClass()) {
-                aac aacVar = (aac) obj;
-                if (this.a == aacVar.a && this.b.equals(aacVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i == 0) {
-            int hashCode = this.b.hashCode();
-            this.c = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return this.b.toString();
     }
 }

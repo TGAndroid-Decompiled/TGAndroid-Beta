@@ -22,11 +22,11 @@ public final class ez1 implements TextWatcher {
 
     @Override
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        kp3 kp3Var;
+        xp3 xp3Var;
         if (!this.d) {
             ChatActivityEnterView chatActivityEnterView = this.f;
             if (chatActivityEnterView.u3) {
-                if (chatActivityEnterView.l1 && (kp3Var = chatActivityEnterView.j1) != null && kp3Var.r()) {
+                if (chatActivityEnterView.l1 && (xp3Var = chatActivityEnterView.j1) != null && xp3Var.r()) {
                     return;
                 }
                 this.c = charSequence.toString();
@@ -48,7 +48,7 @@ public final class ez1 implements TextWatcher {
             ChatActivityEnterView chatActivityEnterView = this.f;
             tz1 tz1Var = chatActivityEnterView.V0;
             if (tz1Var == null) {
-                currentPage = li7.d1().getInt("selected_page", 0);
+                currentPage = ij7.d1().getInt("selected_page", 0);
             } else {
                 currentPage = tz1Var.getCurrentPage();
             }
@@ -108,7 +108,7 @@ public final class ez1 implements TextWatcher {
             }
             chatActivityEnterView.M2 = false;
             chatActivityEnterView.Q(true);
-            CharSequence p1 = am.p1(charSequence.toString());
+            CharSequence p1 = bm.p1(charSequence.toString());
             if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
                 int i4 = i3 + 1;
                 if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
@@ -120,7 +120,7 @@ public final class ez1 implements TextWatcher {
                 } else {
                     z2 = true;
                 }
-                e02Var.U0(charSequence, z2, false);
+                e02Var.w0(charSequence, z2, false);
             }
             if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
                 this.a = true;
@@ -129,10 +129,10 @@ public final class ez1 implements TextWatcher {
                 chatActivityEnterView.r3 = System.currentTimeMillis();
                 e02 e02Var2 = chatActivityEnterView.O3;
                 if (e02Var2 != null) {
-                    e02Var2.t1();
+                    e02Var2.Y0();
                 }
             }
-            chatActivityEnterView.I2();
+            chatActivityEnterView.H2();
         }
     }
 }

@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-public final class o30 extends xe9 {
+public final class o30 extends zf9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -21,8 +21,8 @@ public final class o30 extends xe9 {
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        if (this.n.k2 && zf9Var.b() == 0) {
+    public final boolean D(bh9 bh9Var) {
+        if (this.n.k2 && bh9Var.b() == 0) {
             return false;
         }
         return true;
@@ -39,10 +39,10 @@ public final class o30 extends xe9 {
             f();
             return;
         }
-        cr3 cr3Var = Utilities.g;
+        qr3 qr3Var = Utilities.g;
         m30 m30Var = new m30(this, str, (byte) 0);
         this.f = m30Var;
-        cr3Var.c(m30Var, 300L);
+        qr3Var.c(m30Var, 300L);
     }
 
     @Override
@@ -91,7 +91,7 @@ public final class o30 extends xe9 {
             this.h = z2;
             if (z2) {
                 x20Var.setVisibility(0);
-                x20Var.setTranslationY(am.q.y);
+                x20Var.setTranslationY(bm.q.y);
                 x20Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final o30 b;
 
@@ -112,9 +112,9 @@ public final class o30 extends xe9 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(r63.h).start();
+                }).setDuration(420L).setInterpolator(f73.h).start();
             } else {
-                x20Var.animate().translationY(am.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                x20Var.animate().translationY(bm.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final o30 b;
 
                     {
@@ -134,17 +134,17 @@ public final class o30 extends xe9 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(r63.h).withEndAction(new tz(this, (byte) 5)).start();
+                }).setDuration(420L).setInterpolator(f73.h).withEndAction(new uz(this, (byte) 5)).start();
             }
         }
         int size = p30Var.m2.size();
         s20 s20Var = p30Var.t1;
         if (size > 1) {
-            hxb.h(jwb.Gj, p30Var.H0, s20Var);
+            xyb.h(vxb.Aj, p30Var.H0, s20Var);
             view.setVisibility(0);
-            x20Var.setPadding(0, x20Var.getPaddingTop(), 0, am.M(231.0f));
+            x20Var.setPadding(0, x20Var.getPaddingTop(), 0, bm.M(231.0f));
         } else {
-            hxb.h(jwb.Gj, p30Var.H0, s20Var);
+            xyb.h(vxb.Aj, p30Var.H0, s20Var);
             view.setVisibility(0);
             x20Var.setPadding(0, x20Var.getPaddingTop(), 0, 0);
         }
@@ -153,22 +153,22 @@ public final class o30 extends xe9 {
     }
 
     @Override
-    public final void t(defpackage.zf9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o30.t(zf9, int):void");
+    public final void t(defpackage.bh9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o30.t(bh9, int):void");
     }
 
     @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
+    public final bh9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         int i2 = 1;
         if (i == 1) {
             n82 n82Var = new n82(activity, (byte) 3);
             n82Var.setTag(-33024);
-            return new zf9(n82Var);
+            return new bh9(n82Var);
         }
         if (MediaController.y().D0 == null) {
             i2 = 0;
         }
-        return new zf9(new q30(i2, this.n.H0, activity));
+        return new bh9(new q30(i2, this.n.H0, activity));
     }
 }

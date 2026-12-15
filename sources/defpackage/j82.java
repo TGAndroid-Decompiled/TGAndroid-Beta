@@ -4,12 +4,12 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public final class j82 implements x42 {
-    public final xkc a;
+    public final qmc a;
     public final o51 b;
     public final e c;
 
-    public j82(o51 o51Var, xkc xkcVar, e eVar) {
-        this.a = xkcVar;
+    public j82(o51 o51Var, qmc qmcVar, e eVar) {
+        this.a = qmcVar;
         this.b = o51Var;
         this.c = eVar;
     }
@@ -21,14 +21,14 @@ public final class j82 implements x42 {
             intent.setType("*/*");
             this.c.getParentActivity().startActivityForResult(intent, 28);
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
     @Override
     public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new to8((String) arrayList.get(0)));
+            this.a.a(new tp8((String) arrayList.get(0)));
         }
         this.b.W(true);
     }
@@ -36,7 +36,7 @@ public final class j82 implements x42 {
     @Override
     public final void n(ArrayList arrayList, boolean z, int i, long j) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new uo8((hfa) arrayList.get(0)));
+            this.a.a(new up8((mga) arrayList.get(0)));
         }
         this.b.W(true);
     }

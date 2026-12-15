@@ -1,49 +1,29 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class rt7 {
-    public static final rt7[] g = new rt7[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public qt7 f;
-    public final zu4 b = new zu4(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+public final class rt7 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final LinearLayout a;
+    public final int[] b;
+    public final int c;
+    public final int d;
+    public final ValueAnimator[] e;
+    public final float[] f;
+    public final q06 h;
 
-    public rt7(int i) {
-        this.a = i;
+    public rt7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, q06 q06Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = q06Var;
     }
 
-    public static rt7 b(int i) {
-        rt7[] rt7VarArr = g;
-        if (rt7VarArr[i] == null) {
-            rt7VarArr[i] = new rt7(i);
-        }
-        return rt7VarArr[i];
-    }
-
-    public final File a() {
-        return new File(a.h(), gp9.l(new StringBuilder("news_translations_"), this.a, ".dat"));
-    }
-
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        if (runnable != null) {
-            this.e.add(runnable);
-        }
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        Utilities.e.b(new qt7(this, (byte) 1));
+    @Override
+    public final void onGlobalLayout() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt7.onGlobalLayout():void");
     }
 }

@@ -1,27 +1,11 @@
 package defpackage;
-public final class hmb extends IllegalStateException {
-    public final byte a;
-    public final int b;
 
-    public hmb(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hmb.<init>(int, int):void");
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class hmb {
+    public abstract void a(Canvas canvas, float f);
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && hmb.class == obj.getClass()) {
-                hmb hmbVar = (hmb) obj;
-                if (this.a == hmbVar.a && this.b == hmbVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
+    public abstract void b(boolean z);
 
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
-    }
+    public abstract void c(View view);
 }

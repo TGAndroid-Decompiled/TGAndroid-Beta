@@ -1,49 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-public final class sy4 {
-    public static final int w = ViewConfiguration.getTapTimeout();
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final ty4 f;
-    public final ty4 g;
-    public boolean h;
-    public boolean i;
+import java.nio.ShortBuffer;
+import org.telegram.messenger.video.AudioBufferConverter;
+import org.telegram.messenger.video.AudioConversions;
+import org.telegram.messenger.video.AudioDecoder;
+public final class sy4 extends p10 {
+    public final AudioDecoder b;
+    public final AudioBufferConverter c = new AudioBufferConverter();
+    public long d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public ShortBuffer i;
     public boolean j;
-    public boolean k;
-    public boolean l;
-    public MotionEvent m;
-    public MotionEvent n;
-    public boolean o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public boolean t;
-    public VelocityTracker v;
-    public long u = ViewConfiguration.getLongPressTimeout();
-    public final d1 e = new d1(this, (byte) 5);
 
-    public sy4(Context context, ty4 ty4Var) {
-        this.f = ty4Var;
-        this.g = ty4Var;
-        if (context != null) {
-            this.t = true;
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
-            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
-            this.a = scaledTouchSlop * scaledTouchSlop;
-            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+    public sy4(String str) {
+        this.b = new AudioDecoder(str);
+    }
+
+    @Override
+    public final short a() {
+        short s;
+        if (this.j) {
+            int i = this.f;
+            if (i < this.e) {
+                this.f = i + 1;
+                return (short) 0;
+            }
+            f();
+            ShortBuffer shortBuffer = this.i;
+            if (shortBuffer != null && shortBuffer.remaining() > 0) {
+                s = this.i.get();
+            } else {
+                s = 0;
+            }
+            f();
+            ShortBuffer shortBuffer2 = this.i;
+            if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
+                return s;
+            }
+            this.j = false;
+            return s;
+        }
+        im4.j("Audio input has no remaining value.");
+        return (short) 0;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.getSampleRate();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.j;
+    }
+
+    @Override
+    public final void d() {
+        this.i = null;
+        this.j = false;
+        AudioDecoder audioDecoder = this.b;
+        audioDecoder.stop();
+        audioDecoder.release();
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        this.g = i;
+        this.h = i2;
+        this.j = true;
+        this.b.start();
+        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
+        this.f = 0;
+    }
+
+    public final void f() {
+        ShortBuffer shortBuffer = this.i;
+        if (shortBuffer != null && shortBuffer.remaining() > 0) {
             return;
         }
-        ih6.i("Context must not be null");
-        throw null;
+        AudioDecoder audioDecoder = this.b;
+        AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
+        if (decode.index >= 0) {
+            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
+            audioDecoder.releaseOutputBuffer(decode.index);
+            return;
+        }
+        this.i = null;
+    }
+
+    public sy4(String str, int i) {
+        this.b = new AudioDecoder(str, i);
     }
 }

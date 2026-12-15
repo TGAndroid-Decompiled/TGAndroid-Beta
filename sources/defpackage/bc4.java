@@ -1,7 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class bc4 extends ed4 {
-    public static final int S = 0;
-    public ArrayList R;
+import android.text.TextPaint;
+public final class bc4 extends cs4 {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+    }
 }

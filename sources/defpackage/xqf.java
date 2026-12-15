@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class xqf {
+public final class xqf extends zjf {
 }

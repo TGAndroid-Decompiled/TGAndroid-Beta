@@ -1,51 +1,26 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class v2d implements wn3, ud {
-    public final x2d a;
+import android.view.animation.OvershootInterpolator;
+public final class v2d implements Runnable {
+    public final byte a;
+    public final s2d b;
 
-    public v2d(x2d x2dVar) {
-        this.a = x2dVar;
+    public v2d(s2d s2dVar, byte b) {
+        this.a = b;
+        this.b = s2dVar;
     }
 
     @Override
-    public final void a(vn6 vn6Var, ArrayList arrayList) {
-        x2d x2dVar = this.a;
-        ArrayList arrayList2 = x2dVar.s;
-        if (!x2dVar.r) {
-            arrayList2.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                xn3 xn3Var = (xn3) obj;
-                TLObject tLObject = xn3Var.a;
-                if ((tLObject instanceof TLRPC.User) && x2d.f0((TLRPC.User) tLObject)) {
-                    arrayList2.add((TLRPC.User) xn3Var.a);
-                }
-            }
-            ya yaVar = x2dVar.a;
-            if (yaVar != null) {
-                yaVar.h3.O(true);
-            }
-        }
-    }
-
-    @Override
-    public final void p(ce ceVar, int i) {
-        x2d x2dVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            x2dVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            lf4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        s2d s2dVar = this.b;
+        switch (b) {
+            case 0:
+                s2dVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                s2dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
         }
     }
 }

@@ -1,36 +1,43 @@
 package defpackage;
-public final class ws3 implements ss3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final xs3 d;
+public final class ws3 implements Runnable {
+    public final byte a;
+    public final ct3 b;
 
-    public ws3(xs3 xs3Var, String str) {
-        this.d = xs3Var;
-        this.c = str;
+    public ws3(ct3 ct3Var, byte b) {
+        this.a = b;
+        this.b = ct3Var;
     }
 
     @Override
-    public final int getObserverTag() {
-        return 0;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void O(String str) {
-    }
-
-    @Override
-    public final void m(long j, long j2) {
+    public final void run() {
+        byte b = this.a;
+        ct3 ct3Var = this.b;
+        switch (b) {
+            case 0:
+                ct3Var.b();
+                return;
+            case 1:
+                ct3Var.e = false;
+                zs3 zs3Var = ct3Var.s;
+                if (zs3Var != null) {
+                    zs3Var.a(true);
+                    ct3Var.s = null;
+                }
+                bt3 bt3Var = ct3Var.n;
+                if (bt3Var != null) {
+                    bt3Var.a();
+                }
+                ct3Var.c = false;
+                ct3Var.d();
+                return;
+            default:
+                if (ct3Var.c && ct3Var.r != null) {
+                    ct3Var.n.b(2131624012, 3500, fi6.N0("VideoConvertFail"));
+                    ct3Var.c = false;
+                    ct3Var.d();
+                    return;
+                }
+                return;
+        }
     }
 }

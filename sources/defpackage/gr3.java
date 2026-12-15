@@ -1,15 +1,12 @@
 package defpackage;
-public final class gr3 implements Runnable {
-    public final boolean a;
-    public final js5 b;
+public final class gr3 {
+    public final int a;
+    public int b;
+    public final boolean c;
 
-    public gr3(int i, js5 js5Var) {
+    public gr3(int i, int i2, boolean z) {
         this.a = i;
-        this.b = js5Var;
-    }
-
-    @Override
-    public final void run() {
-        this.b.run();
+        this.b = i2;
+        this.c = z;
     }
 }

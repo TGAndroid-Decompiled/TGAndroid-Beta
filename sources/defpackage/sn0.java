@@ -6,7 +6,7 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class sn0 extends ma {
+public final class sn0 extends na {
     public CharSequence c;
     public TLRPC.InputPeer d;
     public TLRPC.Chat e;
@@ -20,28 +20,28 @@ public final class sn0 extends ma {
     public TLObject m;
 
     public static sn0 b(int i, TLRPC.Chat chat, boolean z) {
-        ?? maVar = new ma(9, false);
-        maVar.e = chat;
-        maVar.d = null;
-        maVar.g = z;
-        maVar.i = i;
-        return maVar;
+        ?? naVar = new na(9, false);
+        naVar.e = chat;
+        naVar.d = null;
+        naVar.g = z;
+        naVar.i = i;
+        return naVar;
     }
 
     public static sn0 c(CharSequence charSequence, boolean z) {
-        ?? maVar = new ma(7, false);
-        maVar.c = charSequence;
-        maVar.g = z;
-        return maVar;
+        ?? naVar = new na(7, false);
+        naVar.c = charSequence;
+        naVar.g = z;
+        return naVar;
     }
 
     public static sn0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
-        ?? maVar = new ma(17, z);
-        maVar.i = i;
-        maVar.h = j;
-        maVar.m = tL_starsGiveawayOption;
-        maVar.g = z2;
-        return maVar;
+        ?? naVar = new na(17, z);
+        naVar.i = i;
+        naVar.h = j;
+        naVar.m = tL_starsGiveawayOption;
+        naVar.g = z2;
+        return naVar;
     }
 
     public static sn0 e(int i, int i2, ArrayList arrayList, boolean z) {
@@ -51,17 +51,17 @@ public final class sn0 extends ma {
         } else {
             z2 = false;
         }
-        ?? maVar = new ma(11, z2);
-        maVar.l = i;
-        maVar.g = z;
-        maVar.f = arrayList;
-        return maVar;
+        ?? naVar = new na(11, z2);
+        naVar.l = i;
+        naVar.g = z;
+        naVar.f = arrayList;
+        return naVar;
     }
 
     public static sn0 f(String str) {
-        ?? maVar = new ma(6, false);
-        maVar.c = str;
-        return maVar;
+        ?? naVar = new na(6, false);
+        naVar.c = str;
+        return naVar;
     }
 
     public static boolean g(List list, List list2) {
@@ -83,12 +83,12 @@ public final class sn0 extends ma {
     }
 
     @Override
-    public final boolean a(ma maVar) {
+    public final boolean a(na naVar) {
         sn0 sn0Var;
         int i;
         int i2;
-        if (this != maVar) {
-            if (sn0.class == maVar.getClass() && (i = (sn0Var = (sn0) maVar).a) == (i2 = this.a)) {
+        if (this != naVar) {
+            if (sn0.class == naVar.getClass() && (i = (sn0Var = (sn0) naVar).a) == (i2 = this.a)) {
                 if (i2 == 0) {
                     if (this.g == sn0Var.g) {
                         return true;

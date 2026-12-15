@@ -1,3 +1,6 @@
 package defpackage;
-public final class elb extends n73 {
+public interface elb {
+    ilb a(long j);
+
+    void b(long j, d0b d0bVar);
 }

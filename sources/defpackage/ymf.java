@@ -1,28 +1,38 @@
 package defpackage;
+public final class ymf extends buf {
+    private static final ymf zzb;
+    private int zzd;
+    private juf zze = xvf.d;
+    private boolean zzf;
+    private boolean zzg;
+    private long zzh;
+    private long zzi;
+    private long zzj;
 
-import android.os.Parcel;
-public final class ymf extends tcd {
-    public final mq5 Z(hy7 hy7Var, String str, int i, hy7 hy7Var2) {
-        Parcel R = R();
-        cud.b(R, hy7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        cud.b(R, hy7Var2);
-        Parcel P = P(R, 2);
-        mq5 T = hy7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    static {
+        ymf ymfVar = new ymf();
+        zzb = ymfVar;
+        buf.e(ymf.class, ymfVar);
     }
 
-    public final mq5 a0(hy7 hy7Var, String str, int i, hy7 hy7Var2) {
-        Parcel R = R();
-        cud.b(R, hy7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        cud.b(R, hy7Var2);
-        Parcel P = P(R, 3);
-        mq5 T = hy7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new auf(zzb);
+                }
+                return new ymf();
+            }
+            return new yvf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", bmf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+        }
+        return (byte) 1;
     }
 }

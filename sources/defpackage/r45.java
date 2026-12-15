@@ -1,123 +1,79 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.Shader;
-public final class r45 implements q45 {
-    public final Paint a;
-    public final Matrix b;
-    public BitmapShader c;
-    public Bitmap d;
-    public final Matrix e;
-    private final Path f;
-    public final float[] h;
-    public Bitmap n;
-    public int r;
-    public int s;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
+public abstract class r45 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public r45() {
-        Paint paint = new Paint(3);
-        this.a = paint;
-        this.b = new Matrix();
-        this.e = new Matrix();
-        this.f = new Path();
-        this.h = new float[8];
-        paint.setFilterBitmap(true);
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
     }
 
-    @Override
-    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
-        Bitmap bitmap = this.d;
-        if (bitmap != null && !bitmap.isRecycled() && this.c != null) {
-            Matrix matrix = this.e;
-            Matrix matrix2 = this.b;
-            matrix.set(matrix2);
-            matrix.postTranslate(f, f2);
-            this.c.setLocalMatrix(matrix2);
-            canvas.drawRect(f, f2, f3, f4, this.a);
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        float f9;
+        int f10;
+        if (f7 <= 0.01f) {
+            return;
         }
-    }
-
-    public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
-        BitmapShader bitmapShader;
-        Bitmap bitmap = this.d;
-        if (bitmap != null && !bitmap.isRecycled() && (bitmapShader = this.c) != null && f3 > 0.0f) {
-            bitmapShader.setLocalMatrix(this.b);
-            int round = Math.round(Math.min(1.0f, f3) * 255.0f);
-            Paint paint = this.a;
-            paint.setAlpha(round);
-            if (f <= 0.0f && f2 <= 0.0f) {
-                canvas.drawRect(rectF, paint);
-            } else if (f == f2) {
-                canvas.drawRoundRect(rectF, f, f, paint);
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f11 = round / 48.0f;
+            if (z) {
+                f10 = bq3.e(hp2.f(f11, -14717953, -7447553));
             } else {
-                float[] fArr = this.h;
-                fArr[3] = f;
-                fArr[2] = f;
-                fArr[1] = f;
-                fArr[0] = f;
-                fArr[7] = f2;
-                fArr[6] = f2;
-                fArr[5] = f2;
-                fArr[4] = f2;
-                this.f.rewind();
-                this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.drawPath(this.f, paint);
+                f10 = hp2.f(f11, e, f);
             }
-            paint.setAlpha(255);
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
         }
-    }
-
-    public final void b(Bitmap bitmap) {
-        if (this.d != bitmap) {
-            this.d = bitmap;
-            Paint paint = this.a;
-            paint.setShader(null);
-            this.c = null;
-            if (bitmap != null) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.c = bitmapShader;
-                paint.setShader(bitmapShader);
-                d();
-            }
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f12 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f12);
+        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        float f13 = f7 * 255.0f;
+        if (z) {
+            f9 = 0.26f;
+        } else {
+            f9 = 0.2f;
         }
-    }
-
-    public final void c(int i, int i2) {
-        if (this.r == i && this.s == i2) {
-            return;
-        }
-        this.r = i;
-        this.s = i2;
-        d();
-    }
-
-    public final void d() {
-        Bitmap bitmap = this.d;
-        Matrix matrix = this.b;
-        if (bitmap == null) {
-            matrix.reset();
-            return;
-        }
-        int width = bitmap.getWidth();
-        int height = this.d.getHeight();
-        int i = this.r;
-        int i2 = this.s;
-        matrix.reset();
-        if (width > 0 && height > 0 && i > 0 && i2 > 0) {
-            float f = i;
-            float f2 = width;
-            float f3 = i2;
-            float f4 = height;
-            float max = Math.max(f / f2, f3 / f4);
-            matrix.setScale(max, max);
-            matrix.postTranslate((f - (f2 * max)) * 0.5f, ((f3 - (f4 * max)) * 0.5f) + 0.0f);
-        }
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

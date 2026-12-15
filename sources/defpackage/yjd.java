@@ -1,37 +1,156 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class yjd extends h55 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Parcel;
+import j$.util.Objects;
+import java.util.concurrent.Callable;
+public final class yjd implements Callable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public yjd(ej0 ej0Var, i79 i79Var, String str) {
+        this.a = (byte) 3;
+        this.b = i79Var;
+        this.c = str;
+        Objects.requireNonNull(ej0Var);
+        this.d = ej0Var;
+    }
+
+    private final Object a() {
+        ond ondVar;
+        int readInt;
+        String str;
+        ej0 ej0Var = (ej0) this.b;
+        dw2 dw2Var = (dw2) this.c;
+        cw2 cw2Var = (cw2) this.d;
+        if (!ej0Var.n()) {
+            qj0 qj0Var = yyd.h;
+            ej0Var.y(2, 4, qj0Var);
+            dw2Var.d(qj0Var);
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof xid) {
-            return (xid) queryLocalInterface;
+        String str2 = cw2Var.a;
+        try {
+            ewd.g("BillingClient", "Consuming purchase with token: ".concat(str2));
+            synchronized (ej0Var.a) {
+                ondVar = ej0Var.i;
+            }
+            if (ondVar == null) {
+                ej0Var.g(dw2Var, str2, yyd.h, 107, "Service has been reset to null.", null);
+                return null;
+            }
+            boolean z = ej0Var.n;
+            Context context = ej0Var.g;
+            if (z) {
+                String packageName = context.getPackageName();
+                boolean z2 = ej0Var.n;
+                String str3 = ej0Var.c;
+                String str4 = ej0Var.d;
+                long longValue = ej0Var.A.longValue();
+                Bundle bundle = new Bundle();
+                if (z2) {
+                    ewd.b(bundle, str3, str4, longValue);
+                }
+                Bundle Z = ((dnd) ondVar).Z(packageName, str2, bundle);
+                readInt = Z.getInt("RESPONSE_CODE");
+                str = ewd.f("BillingClient", Z);
+            } else {
+                String packageName2 = context.getPackageName();
+                dnd dndVar = (dnd) ondVar;
+                Parcel X = dndVar.X();
+                X.writeInt(3);
+                X.writeString(packageName2);
+                X.writeString(str2);
+                Parcel Y = dndVar.Y(X, 5);
+                readInt = Y.readInt();
+                Y.recycle();
+                str = "";
+            }
+            qj0 a = yyd.a(readInt, str);
+            if (readInt == 0) {
+                ewd.g("BillingClient", "Successfully consumed purchase.");
+                dw2Var.d(a);
+                return null;
+            }
+            ej0Var.g(dw2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
+            return null;
+        } catch (DeadObjectException e) {
+            ej0Var.g(dw2Var, str2, yyd.h, 29, "Error consuming purchase!", e);
+            return null;
+        } catch (Exception e2) {
+            ej0Var.g(dw2Var, str2, yyd.f, 29, "Error consuming purchase!", e2);
+            return null;
         }
-        return new xid(iBinder);
+    }
+
+    private final java.lang.Object b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yjd.b():java.lang.Object");
+    }
+
+    private final java.lang.Object c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yjd.c():java.lang.Object");
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final Object call() {
+        Bundle c;
+        ond ondVar;
+        switch (this.a) {
+            case 0:
+                return Boolean.valueOf(((SharedPreferences) this.b).getBoolean((String) this.c, ((Boolean) this.d).booleanValue()));
+            case 1:
+                return a();
+            case 2:
+                return b();
+            case 3:
+                return c();
+            case 4:
+                return Integer.valueOf(((SharedPreferences) this.b).getInt((String) this.c, ((Integer) this.d).intValue()));
+            case 5:
+                return Long.valueOf(((SharedPreferences) this.b).getLong((String) this.c, ((Long) this.d).longValue()));
+            case 6:
+                return ((SharedPreferences) this.b).getString((String) this.c, (String) this.d);
+            default:
+                ej0 ej0Var = (ej0) this.b;
+                String str = (String) this.c;
+                String str2 = (String) this.d;
+                try {
+                    synchronized (ej0Var.a) {
+                        ondVar = ej0Var.i;
+                    }
+                    if (ondVar == null) {
+                        return ewd.c(yyd.h, 107);
+                    }
+                    return ((dnd) ondVar).a0(ej0Var.g.getPackageName(), str, str2);
+                } catch (DeadObjectException e) {
+                    qj0 qj0Var = yyd.h;
+                    String a = gyd.a(e);
+                    c = ewd.c(qj0Var, 5);
+                    if (a != null) {
+                        c.putString("ADDITIONAL_LOG_DETAILS", a);
+                    }
+                    return c;
+                } catch (Exception e2) {
+                    qj0 qj0Var2 = yyd.f;
+                    String a2 = gyd.a(e2);
+                    c = ewd.c(qj0Var2, 5);
+                    if (a2 != null) {
+                        c.putString("ADDITIONAL_LOG_DETAILS", a2);
+                    }
+                    return c;
+                }
+        }
     }
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public yjd(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

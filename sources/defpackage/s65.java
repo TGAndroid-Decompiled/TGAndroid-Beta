@@ -1,32 +1,10 @@
 package defpackage;
+public final class s65 {
+    public final mo2 a;
+    public final fw2 b;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class s65 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TwoStepVerificationActivity c;
-
-    public s65(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                return;
-            default:
-                ?? obj = new Object();
-                obj.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, obj);
-                return;
-        }
+    public s65(mo2 mo2Var, fw2 fw2Var) {
+        this.a = mo2Var;
+        this.b = fw2Var;
     }
 }

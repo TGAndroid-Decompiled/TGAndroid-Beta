@@ -1,47 +1,55 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class x14 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class x14 extends zue {
+    public final w14 a;
 
-    public x14(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    public x14(TextView textView) {
+        this.a = new w14(textView);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((y44) obj).P(false, z2, z);
-                return;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                return;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                return;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                return;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((qkc) obj, z2, z);
-                return;
-            default:
-                ((sxa) ((bxc) obj).c).i(z2, z);
-                return;
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        boolean z;
+        if (f04.j != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z) {
+            return inputFilterArr;
+        }
+        return this.a.a(inputFilterArr);
+    }
+
+    @Override
+    public final void b(boolean z) {
+        boolean z2;
+        if (f04.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            return;
+        }
+        this.a.b(z);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        boolean z2;
+        if (f04.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        w14 w14Var = this.a;
+        if (!z2) {
+            w14Var.c = z;
+        } else {
+            w14Var.c(z);
         }
     }
 }

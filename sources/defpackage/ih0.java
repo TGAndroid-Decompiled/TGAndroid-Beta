@@ -39,7 +39,7 @@ public final class ih0 implements a31 {
         switch (b) {
             case 0:
                 if (eVar.isSupportEdgeToEdge()) {
-                    return am.n;
+                    return bm.n;
                 }
                 return 0;
             default:

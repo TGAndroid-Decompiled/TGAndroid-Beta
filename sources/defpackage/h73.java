@@ -1,88 +1,204 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class h73 extends e9a {
-    public final ec9 f2;
-    public final e g2;
-    public final l73 h2;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.SpannedString;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class h73 {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String K;
+    public static final String L;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public final CharSequence a;
+    public final Layout.Alignment b;
+    public final Layout.Alignment c;
+    public final Bitmap d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final float h;
+    public final int i;
+    public final float j;
+    public final float k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final float o;
+    public final int p;
+    public final float q;
+    public final int r;
 
-    public h73(l73 l73Var, e eVar, Context context, int i, boolean z, ewb ewbVar, ec9 ec9Var, e eVar2) {
-        super(eVar, context, false, null, i, z, ewbVar, 16);
-        this.h2 = l73Var;
-        this.f2 = ec9Var;
-        this.g2 = eVar2;
+    static {
+        new h73("", null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+        String str = gmc.a;
+        s = "0";
+        t = "h";
+        u = "1";
+        v = "2";
+        w = "3";
+        x = "i";
+        y = "4";
+        z = "5";
+        A = "6";
+        B = "7";
+        C = "8";
+        D = "9";
+        E = "a";
+        F = "b";
+        G = "c";
+        H = "d";
+        I = "e";
+        J = "f";
+        K = "g";
+        L = "j";
     }
 
-    @Override
-    public final void l() {
-        this.h2.a.invalidate();
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        long longValue;
-        f6a f6aVar = this.h2.c;
-        ec9 ec9Var = this.f2;
-        e eVar = this.g2;
-        if (eVar != null && !ec9Var.B0 && ec9Var.getWindowType() != 13 && !djc.h(eVar.getCurrentAccount()).p()) {
-            try {
-                f6aVar.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            new m41(f6aVar, null).r(document, am.V2(jh6.M0(2131743435, null)), jh6.M0(2131746693, null), new je2(this, (byte) 25)).j();
-        } else if (l == null && document == null) {
+    public h73(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
+        boolean z3;
+        if (charSequence == null) {
+            bitmap.getClass();
         } else {
-            if (document != null) {
-                pm.g(djc.t0).e(document);
-            }
-            if (l == null) {
-                longValue = document.id;
+            if (bitmap == null) {
+                z3 = true;
             } else {
-                longValue = l.longValue();
+                z3 = false;
             }
-            ?? obj = new Object();
-            obj.g = longValue;
-            obj.h = longValue;
-            ec9Var.i(view, obj, false);
-            am.w1(f6aVar);
+            a7f.f(z3);
         }
+        if (charSequence instanceof Spanned) {
+            this.a = SpannedString.valueOf(charSequence);
+        } else if (charSequence != null) {
+            this.a = charSequence.toString();
+        } else {
+            this.a = null;
+        }
+        this.b = alignment;
+        this.c = alignment2;
+        this.d = bitmap;
+        this.e = f;
+        this.f = i;
+        this.g = i2;
+        this.h = f2;
+        this.i = i3;
+        this.j = f4;
+        this.k = f5;
+        this.l = z2;
+        this.m = i5;
+        this.n = i4;
+        this.o = f3;
+        this.p = i6;
+        this.q = f6;
+        this.r = i7;
     }
 
-    @Override
-    public final void p() {
-        l73 l73Var = this.h2;
-        if (!l73Var.w) {
-            l73Var.w = true;
-            if (!l73Var.d) {
-                l73Var.b.updateViewLayout(l73Var.c, l73Var.b(true));
-            }
-            e eVar = this.g2;
-            if (eVar instanceof hw1) {
-                ((hw1) eVar).fa();
-            }
-            ec9 ec9Var = this.f2;
-            if (ec9Var.getDelegate() != null) {
-                ec9Var.getDelegate().o();
+    public final Bundle a() {
+        p0a[] p0aVarArr;
+        dvb[] dvbVarArr;
+        eyc[] eycVarArr;
+        Bundle bundle = new Bundle();
+        CharSequence charSequence = this.a;
+        if (charSequence != null) {
+            bundle.putCharSequence(s, charSequence);
+            if (charSequence instanceof Spanned) {
+                Spanned spanned = (Spanned) charSequence;
+                String str = j83.a;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (p0a p0aVar : (p0a[]) spanned.getSpans(0, spanned.length(), p0a.class)) {
+                    p0aVar.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString(p0a.c, p0aVar.a);
+                    bundle2.putInt(p0a.d, p0aVar.b);
+                    arrayList.add(j83.a(spanned, p0aVar, 1, bundle2));
+                }
+                for (dvb dvbVar : (dvb[]) spanned.getSpans(0, spanned.length(), dvb.class)) {
+                    dvbVar.getClass();
+                    Bundle bundle3 = new Bundle();
+                    bundle3.putInt(dvb.d, dvbVar.a);
+                    bundle3.putInt(dvb.e, dvbVar.b);
+                    bundle3.putInt(dvb.f, dvbVar.c);
+                    arrayList.add(j83.a(spanned, dvbVar, 2, bundle3));
+                }
+                for (ho5 ho5Var : (ho5[]) spanned.getSpans(0, spanned.length(), ho5.class)) {
+                    arrayList.add(j83.a(spanned, ho5Var, 3, null));
+                }
+                for (eyc eycVar : (eyc[]) spanned.getSpans(0, spanned.length(), eyc.class)) {
+                    eycVar.getClass();
+                    Bundle bundle4 = new Bundle();
+                    bundle4.putString(eyc.b, eycVar.a);
+                    arrayList.add(j83.a(spanned, eycVar, 4, bundle4));
+                }
+                if (!arrayList.isEmpty()) {
+                    bundle.putParcelableArrayList(t, arrayList);
+                }
             }
         }
+        bundle.putSerializable(u, this.b);
+        bundle.putSerializable(v, this.c);
+        bundle.putFloat(y, this.e);
+        bundle.putInt(z, this.f);
+        bundle.putInt(A, this.g);
+        bundle.putFloat(B, this.h);
+        bundle.putInt(C, this.i);
+        bundle.putInt(D, this.n);
+        bundle.putFloat(E, this.o);
+        bundle.putFloat(F, this.j);
+        bundle.putFloat(G, this.k);
+        bundle.putBoolean(I, this.l);
+        bundle.putInt(H, this.m);
+        bundle.putInt(J, this.p);
+        bundle.putFloat(K, this.q);
+        bundle.putInt(L, this.r);
+        return bundle;
     }
 
-    @Override
-    public final void q(n8a n8aVar, sc9 sc9Var) {
-        this.f2.i(n8aVar, sc9Var, false);
-        am.w1(this.h2.c);
-    }
-
-    @Override
-    public final boolean t() {
-        ec9 ec9Var = this.f2;
-        if (ec9Var.getDelegate() != null) {
-            return ec9Var.getDelegate().o();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && h73.class == obj.getClass()) {
+                h73 h73Var = (h73) obj;
+                if (TextUtils.equals(this.a, h73Var.a) && this.b == h73Var.b && this.c == h73Var.c) {
+                    Bitmap bitmap = h73Var.d;
+                    Bitmap bitmap2 = this.d;
+                    if (bitmap2 == null) {
+                        if (bitmap != null) {
+                            return false;
+                        }
+                    } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
+                        return false;
+                    }
+                    if (this.e == h73Var.e && this.f == h73Var.f && this.g == h73Var.g && this.h == h73Var.h && this.i == h73Var.i && this.j == h73Var.j && this.k == h73Var.k && this.l == h73Var.l && this.m == h73Var.m && this.n == h73Var.n && this.o == h73Var.o && this.p == h73Var.p && this.q == h73Var.q && this.r == h73Var.r) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        return false;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
     }
 }

@@ -60,7 +60,7 @@ public final class kv0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                 }
                 zw0Var.u(ww0Var, "location_checked", jSONObject);
                 return;

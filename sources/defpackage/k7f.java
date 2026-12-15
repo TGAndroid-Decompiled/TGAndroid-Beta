@@ -1,123 +1,167 @@
 package defpackage;
 
 import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import org.telegram.messenger.a;
-public abstract class k7f {
-    public static y0a a;
-    public static y0a b;
-    public static y0a c;
+import android.os.Bundle;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+public final class k7f {
+    public static final zk6 j = new zk6("ApplicationAnalytics", null);
+    public final nle a;
+    public final zld b;
+    public final kff c;
+    public final SharedPreferences f;
+    public tbf g;
+    public af1 h;
+    public boolean i;
+    public final xh9 e = new xh9(Looper.getMainLooper(), (byte) 3);
+    public final j3e d = new j3e(this, (byte) 1);
 
-    public static y0a a(int i) {
-        if (i == 1) {
-            return a;
-        }
-        if (i == 2) {
-            return b;
-        }
-        if (i == 4) {
-            return c;
-        }
-        return null;
+    public k7f(SharedPreferences sharedPreferences, nle nleVar, zld zldVar, Bundle bundle, String str) {
+        this.f = sharedPreferences;
+        this.a = nleVar;
+        this.b = zldVar;
+        this.c = new kff(str, bundle);
     }
 
-    public static void b(SharedPreferences sharedPreferences) {
-        int i;
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (sharedPreferences.getBoolean("save_gallery", false) && o21.b) {
-            i = 7;
-        } else {
-            i = sharedPreferences.getInt("save_gallery_flags", -1);
+    public static void a(k7f k7fVar, int i) {
+        j.b("log session ended with error = %d", Integer.valueOf(i));
+        k7fVar.c();
+        k7fVar.a.a(k7fVar.c.a(k7fVar.g, i), 228);
+        k7fVar.e.removeCallbacks(k7fVar.d);
+        if (!k7fVar.i) {
+            k7fVar.g = null;
         }
-        if (i != -1) {
-            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            ?? x0aVar = new x0a();
-            a = x0aVar;
-            if ((i & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            x0aVar.b = z;
-            x0aVar.a = z;
-            x0aVar.c = 104857600L;
-            x0aVar.e("user", sharedPreferences);
-            ?? x0aVar2 = new x0a();
-            b = x0aVar2;
-            y0a y0aVar = a;
-            if ((i & 2) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            y0aVar.b = z2;
-            x0aVar2.a = z2;
-            x0aVar2.c = 104857600L;
-            x0aVar2.e("groups", sharedPreferences);
-            ?? x0aVar3 = new x0a();
-            c = x0aVar3;
-            if ((i & 4) != 0) {
-                z3 = true;
-            }
-            x0aVar3.b = z3;
-            x0aVar3.a = z3;
-            x0aVar3.c = 104857600L;
-            x0aVar3.e("channels", sharedPreferences);
-        } else {
-            a = y0a.d("user", sharedPreferences);
-            b = y0a.d("groups", sharedPreferences);
-            c = y0a.d("channels", sharedPreferences);
-        }
-        a.d = (byte) 1;
-        b.d = (byte) 2;
-        c.d = (byte) 4;
     }
 
-    public static LongSparseArray c(SharedPreferences sharedPreferences) {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        int i = sharedPreferences.getInt("count", 0);
-        for (int i2 = 0; i2 < i; i2++) {
-            ?? x0aVar = new x0a();
-            x0aVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            x0aVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            x0aVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            x0aVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = x0aVar.d;
-            if (j != 0) {
-                longSparseArray.put(j, x0aVar);
-            }
+    public static void b(k7f k7fVar) {
+        tbf tbfVar = k7fVar.g;
+        SharedPreferences sharedPreferences = k7fVar.f;
+        tbfVar.getClass();
+        if (sharedPreferences == null) {
+            return;
         }
-        return longSparseArray;
-    }
-
-    public static boolean d(int r7, defpackage.rf4 r8, defpackage.ca7 r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k7f.d(int, rf4, ca7, int):boolean");
-    }
-
-    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
-        sharedPreferences.edit().clear().apply();
+        tbf.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
         SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putInt("count", longSparseArray.size());
-        for (int i = 0; i < longSparseArray.size(); i++) {
-            w0a w0aVar = (w0a) longSparseArray.valueAt(i);
-            edit.putLong(kq1.p(i, "_dialog_id"), w0aVar.d);
-            edit.putBoolean(i + "_photo", w0aVar.a);
-            edit.putBoolean(i + "_video", w0aVar.b);
-            edit.putLong(i + "_limitVideo", w0aVar.c);
-        }
+        edit.putString("application_id", tbfVar.b);
+        edit.putString("receiver_metrics_id", tbfVar.c);
+        edit.putLong("analytics_session_id", tbfVar.d);
+        edit.putInt("event_sequence_number", tbfVar.e);
+        edit.putString("receiver_session_id", tbfVar.f);
+        edit.putInt("device_capabilities", tbfVar.g);
+        edit.putString("device_model_name", tbfVar.h);
+        edit.putInt("analytics_session_start_type", tbfVar.j);
+        edit.putBoolean("is_output_switcher_enabled", tbfVar.i);
         edit.apply();
     }
 
-    public static void f(int i) {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        if (i == 1) {
-            a.e("user", sharedPreferences);
-        } else if (i == 2) {
-            b.e("groups", sharedPreferences);
-        } else if (i == 4) {
-            c.e("channels", sharedPreferences);
+    public final void c() {
+        CastDevice castDevice;
+        tbf tbfVar;
+        if (f()) {
+            af1 af1Var = this.h;
+            if (af1Var != null) {
+                z6f.e("Must be called from the main thread.");
+                castDevice = af1Var.k;
+            } else {
+                castDevice = null;
+            }
+            if (castDevice != null) {
+                String str = castDevice.x;
+                if (!TextUtils.equals(this.g.c, str) && (tbfVar = this.g) != null) {
+                    tbfVar.c = str;
+                    tbfVar.g = castDevice.r;
+                    tbfVar.h = castDevice.e;
+                }
+            }
+            z6f.h(this.g);
+            return;
         }
+        zk6 zk6Var = j;
+        Log.w(zk6Var.a, zk6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
+        d();
+    }
+
+    public final void d() {
+        boolean z;
+        CastDevice castDevice;
+        tbf tbfVar;
+        int i = 0;
+        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
+        tbf tbfVar2 = new tbf(this.b);
+        tbf.l++;
+        this.g = tbfVar2;
+        af1 af1Var = this.h;
+        if (af1Var != null && af1Var.g.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tbfVar2.i = z;
+        zk6 zk6Var = we1.l;
+        z6f.e("Must be called from the main thread.");
+        we1 we1Var = we1.n;
+        z6f.h(we1Var);
+        z6f.e("Must be called from the main thread.");
+        tbfVar2.b = we1Var.e.a;
+        af1 af1Var2 = this.h;
+        if (af1Var2 == null) {
+            castDevice = null;
+        } else {
+            z6f.e("Must be called from the main thread.");
+            castDevice = af1Var2.k;
+        }
+        if (castDevice != null && (tbfVar = this.g) != null) {
+            tbfVar.c = castDevice.x;
+            tbfVar.g = castDevice.r;
+            tbfVar.h = castDevice.e;
+        }
+        tbf tbfVar3 = this.g;
+        z6f.h(tbfVar3);
+        af1 af1Var3 = this.h;
+        if (af1Var3 != null) {
+            i = af1Var3.e();
+        }
+        tbfVar3.j = i;
+        z6f.h(this.g);
+    }
+
+    public final void e() {
+        this.e.postDelayed(this.d, 300000L);
+    }
+
+    public final boolean f() {
+        String str;
+        zk6 zk6Var = j;
+        if (this.g == null) {
+            zk6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
+            return false;
+        }
+        zk6 zk6Var2 = we1.l;
+        z6f.e("Must be called from the main thread.");
+        we1 we1Var = we1.n;
+        z6f.h(we1Var);
+        z6f.e("Must be called from the main thread.");
+        String str2 = we1Var.e.a;
+        if (str2 != null && (str = this.g.b) != null && TextUtils.equals(str, str2)) {
+            z6f.h(this.g);
+            return true;
+        }
+        zk6Var.b("The analytics session doesn't match the application ID %s", str2);
+        return false;
+    }
+
+    public final boolean g(String str) {
+        String str2;
+        if (!f()) {
+            return false;
+        }
+        z6f.h(this.g);
+        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
+            return true;
+        }
+        j.b("The analytics session doesn't match the receiver session ID %s.", str);
+        return false;
     }
 }

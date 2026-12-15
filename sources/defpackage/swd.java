@@ -1,48 +1,17 @@
 package defpackage;
-public final class swd implements ayd {
-    public final byte a;
+public final class swd implements cz7 {
+    public static final swd a = new Object();
 
-    public swd(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
     }
 
     @Override
-    public final Class annotationType() {
-        return ayd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ayd) {
-                ayd aydVar = (ayd) obj;
-                if (this.a == aydVar.zza() && uxd.a.equals(aydVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (uxd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + uxd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final uxd zzb() {
-        return uxd.a;
+        throw new ClassCastException();
     }
 }

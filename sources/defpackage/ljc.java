@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class ljc {
-    public final ysb a;
-    public ysb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+import android.view.View;
+import java.io.Serializable;
+public final class ljc implements omc, pmc {
+    public final mjc a;
 
-    public ljc(CharSequence charSequence, String str, boolean z) {
-        this.a = new ysb(str, 12.0f, null);
-        this.b = new ysb(charSequence, 12.0f, am.o());
-        this.c = z;
+    @Override
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.d0(zhcVar, view));
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.c0((zhc) obj, (View) obj2);
     }
 }

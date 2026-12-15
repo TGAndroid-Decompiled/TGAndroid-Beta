@@ -1,92 +1,175 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-public final class knb extends e implements nu7 {
-    public final long a;
-    public whc b;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class knb {
+    public static final mnb a = new mnb();
 
-    public knb(long j) {
-        super(null);
-        this.a = j;
-    }
-
-    public final void a0(ArrayList arrayList, rhc rhcVar) {
-        ru0 e = tu0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = sh1.b;
-            ggc L = ggc.L(sh1.class);
-            L.H = obj;
-            L.s = false;
-            arrayList.add(L);
+    public static HttpURLConnection a(String str, vk9 vk9Var) {
+        Throwable th;
+        OutputStream outputStream;
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.stripe.com/v1/tokens").openConnection();
+        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setReadTimeout(80000);
+        httpURLConnection.setUseCaches(false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Accept-Charset", "UTF-8");
+        hashMap.put("Accept", "application/json");
+        hashMap.put("User-Agent", "Stripe/v1 JavaBindings/3.5.0");
+        String str2 = vk9Var.b;
+        hashMap.put("Authorization", "Bearer " + str2);
+        String[] strArr = {"os.name", "os.version", "os.arch", "java.version", "java.vendor", "java.vm.version", "java.vm.vendor"};
+        HashMap hashMap2 = new HashMap();
+        for (int i = 0; i < 7; i++) {
+            String str3 = strArr[i];
+            hashMap2.put(str3, System.getProperty(str3));
         }
-        if (e.h) {
-            arrayList.add(ggc.p(29));
-            arrayList.add(ggc.p(29));
-            arrayList.add(ggc.p(29));
+        hashMap2.put("bindings.version", "3.5.0");
+        hashMap2.put("lang", "Java");
+        hashMap2.put("publisher", "Stripe");
+        hashMap.put("X-Stripe-Client-User-Agent", new JSONObject(hashMap2).toString());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+        }
+        if (httpURLConnection instanceof HttpsURLConnection) {
+            ((HttpsURLConnection) httpURLConnection).setSSLSocketFactory(a);
+        }
+        httpURLConnection.setDoOutput(true);
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
+        try {
+            outputStream = httpURLConnection.getOutputStream();
+            try {
+                outputStream.write(str.getBytes("UTF-8"));
+                outputStream.close();
+                return httpURLConnection;
+            } catch (Throwable th2) {
+                th = th2;
+                if (outputStream != null) {
+                    outputStream.close();
+                }
+                throw th;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            outputStream = null;
         }
     }
 
-    public final void b0(ggc ggcVar) {
-        Object obj = ggcVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            wh1.K0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
+    public static String b(HashMap hashMap) {
+        String encode;
+        String encode2;
+        StringBuilder sb = new StringBuilder();
+        for (jnb jnbVar : d(null, hashMap)) {
+            if (sb.length() > 0) {
+                sb.append("&");
+            }
+            String str = jnbVar.a;
+            String str2 = jnbVar.b;
+            if (str == null) {
+                encode = null;
+            } else {
+                encode = URLEncoder.encode(str, "UTF-8");
+            }
+            if (str2 == null) {
+                encode2 = null;
+            } else {
+                encode2 = URLEncoder.encode(str2, "UTF-8");
+            }
+            sb.append(encode + "=" + encode2);
+        }
+        return sb.toString();
+    }
+
+    public static defpackage.ym9 c(java.util.HashMap r7, defpackage.vk9 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.knb.c(java.util.HashMap, vk9):ym9");
+    }
+
+    public static LinkedList d(String str, Map map) {
+        LinkedList linkedList = new LinkedList();
+        for (Map.Entry entry : map.entrySet()) {
+            String str2 = (String) entry.getKey();
+            Object value = entry.getValue();
+            if (str != null) {
+                str2 = go4.q(str, "[", str2, "]");
+            }
+            linkedList.addAll(e(value, str2));
+        }
+        return linkedList;
+    }
+
+    public static List e(Object obj, String str) {
+        if (obj instanceof Map) {
+            return d(str, (Map) obj);
+        }
+        if (obj instanceof List) {
+            List<Object> list = (List) obj;
+            LinkedList linkedList = new LinkedList();
+            String o = go4.o(str, "[]");
+            if (list.isEmpty()) {
+                linkedList.add(new jnb(str, ""));
+                return linkedList;
+            }
+            for (Object obj2 : list) {
+                linkedList.addAll(e(obj2, o));
+            }
+            return linkedList;
+        } else if (!"".equals(obj)) {
+            if (obj == null) {
+                LinkedList linkedList2 = new LinkedList();
+                linkedList2.add(new jnb(str, ""));
+                return linkedList2;
+            }
+            LinkedList linkedList3 = new LinkedList();
+            linkedList3.add(new jnb(str, obj.toString()));
+            return linkedList3;
+        } else {
+            throw new lnb(o40.k("You cannot set '", str, "' to an empty string. We interpret empty strings as null in requests. You may set '", str, "' to null to delete the property."), null, null);
         }
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(jh6.M0(2131752440, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mv8(this, (byte) 18));
-        bva bvaVar = new bva(context, null);
-        hxb.h(jwb.a7, this.resourceProvider, bvaVar);
-        whc whcVar = new whc(this, new p7b(this, (byte) 4), new una(this, (byte) 25), null);
-        this.b = whcVar;
-        bvaVar.addView(whcVar, b1f.e(-1, -1, 119));
-        this.b.y1();
-        this.fragmentView = bvaVar;
-        return bvaVar;
+    public static defpackage.kq f(java.util.HashMap r7, defpackage.vk9 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.knb.f(java.util.HashMap, vk9):kq");
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        whc whcVar;
-        if (i == ru7.O3 && ((Long) objArr[0]).longValue() == this.a && (whcVar = this.b) != null && (whcVar.getAdapter() instanceof rhc)) {
-            ((rhc) this.b.getAdapter()).O(true);
+    public static void g(int i, String str, String str2) {
+        String str3;
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
+            haf.a(jSONObject.optString("charge"));
+            haf.a(jSONObject.optString("code"));
+            haf.a(jSONObject.optString("decline_code"));
+            str3 = haf.a(jSONObject.optString("message"));
+            haf.a(jSONObject.optString("param"));
+            haf.a(jSONObject.optString("type"));
+        } catch (JSONException unused) {
+            str3 = "An improperly formatted error response was found.";
         }
-    }
-
-    @Override
-    public final ye9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        ru7.f(this.currentAccount).b(this, ru7.O3);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        ru7.f(this.currentAccount).n(this, ru7.O3);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        if (i != 429) {
+            switch (i) {
+                case 400:
+                    throw new lnb(str3, str2, null);
+                case 401:
+                    throw new lnb(str3, str2);
+                case 402:
+                    throw new lnb(str3, str2, null);
+                case 403:
+                    throw new lnb(str3, str2);
+                case 404:
+                    throw new lnb(str3, str2, null);
+                default:
+                    throw new lnb(str3, str2, null);
+            }
+        }
+        throw new lnb(str3, str2, null);
     }
 }

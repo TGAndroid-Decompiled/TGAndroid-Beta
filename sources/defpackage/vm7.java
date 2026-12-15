@@ -1,27 +1,16 @@
 package defpackage;
-public final class vm7 implements Runnable {
-    public final byte a;
-    public final xm7 b;
 
-    public vm7(xm7 xm7Var, byte b) {
-        this.a = b;
-        this.b = xm7Var;
+import java.util.ArrayList;
+public final class vm7 extends oha {
+    public final ArrayList a;
+
+    public vm7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vm7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xm7 xm7Var = this.b;
-        switch (b) {
-            case 0:
-                xm7Var.z();
-                return;
-            case 1:
-                xm7Var.a();
-                return;
-            default:
-                xm7Var.o(true);
-                return;
-        }
+    public vm7(ArrayList arrayList, String str, vm7 vm7Var) {
+        super(str, vm7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

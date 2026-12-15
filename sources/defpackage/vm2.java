@@ -1,73 +1,36 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class vm2 {
-    public int a;
-    public kg0 b;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class vm2 extends MetricAffectingSpan {
+    public static final Typeface[] c;
+    public final int a;
+    public final int b;
 
-    public abstract void a(int i);
+    static {
+        Typeface typeface = Typeface.MONOSPACE;
+        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
+    }
 
-    public abstract int b();
+    public vm2(int i) {
+        int i2;
+        this.b = i;
+        if ((i & 256) != 0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
+    }
 
-    public abstract boolean c();
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        updateMeasureState(textPaint);
+    }
 
-    public abstract void d(int i);
-
-    public abstract int e(int i);
-
-    public abstract boolean f();
-
-    public abstract w61 g();
-
-    public abstract double h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract long k();
-
-    public abstract float l();
-
-    public abstract int m();
-
-    public abstract long n();
-
-    public abstract int o();
-
-    public abstract long p();
-
-    public abstract int q();
-
-    public abstract long r();
-
-    public abstract String s();
-
-    public abstract String t();
-
-    public abstract int u();
-
-    public abstract int v();
-
-    public abstract long w();
-
-    public abstract boolean x(int i);
-
-    public final void y() {
-        int u;
-        do {
-            u = u();
-            if (u != 0) {
-                int i = this.a;
-                if (i < 100) {
-                    this.a = i + 1;
-                    this.a--;
-                } else {
-                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-                }
-            } else {
-                return;
-            }
-        } while (x(u));
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTypeface(c[this.a]);
     }
 }

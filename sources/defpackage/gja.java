@@ -1,37 +1,159 @@
 package defpackage;
 
-import android.content.Context;
+import android.content.pm.ShortcutManager;
+import android.util.Log;
 import android.view.View;
-public final class gja extends fgc {
-    public static final int b = 0;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Task;
+import java.io.File;
+import java.io.FileNotFoundException;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class gja implements Continuation, bz4, vd, kmc, uyb, vyb, cua, OnFailureListener, smc, Vector.TLDeserializer {
+    public final byte a;
 
-    static {
-        fgc.h(new fgc());
+    public gja(byte b) {
+        this.a = b;
+    }
+
+    public static ShortcutManager a(Object obj) {
+        return (ShortcutManager) obj;
+    }
+
+    public static Class c() {
+        return ShortcutManager.class;
+    }
+
+    public static void j(Object obj) {
+        throw new IllegalArgumentException(obj.toString());
+    }
+
+    public static void k(Object obj, String str) {
+        throw new FileNotFoundException(str + obj);
+    }
+
+    public static void l(Throwable th) {
+        throw new IllegalStateException(th);
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ((hja) view).set(ggcVar.A);
+    public final float d(RecyclerView recyclerView) {
+        return eua.j(recyclerView);
     }
 
     @Override
-    public final boolean c(ggc ggcVar, ggc ggcVar2) {
-        if (ggcVar.A == ggcVar2.A) {
-            return true;
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 26:
+                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
         }
-        return false;
     }
 
     @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new hja(context, ewbVar);
+    public final void e(int i, View view) {
+        ((z6b) view).setColor(i);
     }
 
     @Override
-    public final boolean e(ggc ggcVar, ggc ggcVar2) {
-        if (ggcVar.d == ggcVar2.d) {
-            return true;
+    public final Object f(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        switch (this.a) {
+            case 11:
+                if (num.intValue() == 0) {
+                    return fi6.G(num2.intValue(), "MaximumReactionsValue", new Object[0]);
+                }
+                return String.valueOf(num2);
+            default:
+                if (num.intValue() == 0) {
+                    if (num2.intValue() == 0) {
+                        return fi6.M0(2131748523, null);
+                    }
+                    return fi6.H(',', "Stars", num2.intValue());
+                }
+                return String.valueOf(num2);
         }
-        return false;
+    }
+
+    @Override
+    public final int g(View view) {
+        return ((z6b) view).y;
+    }
+
+    @Override
+    public final RecyclerView h(View view) {
+        return ((d9b) view).a;
+    }
+
+    @Override
+    public final Object n(Object obj) {
+        Integer num = (Integer) obj;
+        int i = qna.P2;
+        return 0;
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        switch (this.a) {
+            case 3:
+                return;
+            case 4:
+                deVar.dismiss();
+                return;
+            case 5:
+                deVar.dismiss();
+                return;
+            case 6:
+                deVar.dismiss();
+                return;
+            case 13:
+                p4b.d2(new mhc(6, null));
+                return;
+            default:
+                deVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final void r(RecyclerView recyclerView) {
+        ms9.d(recyclerView);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        boolean z;
+        if (task.isSuccessful()) {
+            m90 m90Var = (m90) task.getResult();
+            kle kleVar = kle.b;
+            kleVar.h("Crashlytics report successfully enqueued to DataTransport: " + m90Var.b);
+            File file = m90Var.c;
+            if (file.delete()) {
+                kleVar.h("Deleted report file: " + file.getPath());
+            } else {
+                kleVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
+            }
+            z = true;
+        } else {
+            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+    }
+
+    private final void m(de deVar, int i) {
     }
 }

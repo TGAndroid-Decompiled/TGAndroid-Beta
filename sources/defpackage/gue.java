@@ -1,12 +1,19 @@
 package defpackage;
-public final class gue extends tde {
-    public final void c(zve zveVar) {
-        b();
-        sue.q((sue) this.b, (swe) zveVar.a());
+public abstract class gue {
+    public static long a(double d) {
+        a7f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
     }
 
-    public final void d(i4f i4fVar) {
-        b();
-        sue.s((sue) this.b, (q4f) i4fVar.a());
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
+        }
+        return false;
     }
 }

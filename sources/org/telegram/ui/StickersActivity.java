@@ -24,17 +24,17 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.StickersActivity;
-public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7 {
-    public whc a;
+public class StickersActivity extends org.telegram.ui.ActionBar.e implements kv7 {
+    public pjc a;
     private int archivedRow;
-    public mh2 b;
-    public wdc c;
+    public wh2 b;
+    public pfc c;
     public ArrayList d;
     private int dynamicPackOrder;
     public ArrayList e;
     public final ArrayList f;
     private int featuredRow;
-    public xta h;
+    public fva h;
     private int largeEmojiRow;
     public int n;
     public boolean r;
@@ -42,13 +42,13 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
     private int suggestRow;
     public ArrayList w;
     public final HashSet x;
-    public final fcb y;
+    public final sdb y;
 
     public StickersActivity(int i, ArrayList arrayList) {
         super(null);
         this.f = new ArrayList();
         this.x = new HashSet();
-        this.y = new fcb(this, (byte) 0);
+        this.y = new sdb(this, (byte) 0);
         this.s = i;
         this.w = arrayList;
     }
@@ -60,50 +60,50 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(jwb.Ji));
-        hashSet.add(Integer.valueOf(jwb.Ki));
-        hashSet.add(Integer.valueOf(jwb.z6));
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.I6));
-        hashSet.add(Integer.valueOf(jwb.J6));
-        hashSet.add(Integer.valueOf(jwb.B6));
-        hashSet.add(Integer.valueOf(jwb.d7));
-        hashSet.add(Integer.valueOf(jwb.i6));
-        hashSet.add(Integer.valueOf(jwb.z8));
-        hashSet.add(Integer.valueOf(jwb.y8));
-        hashSet.add(Integer.valueOf(jwb.t8));
-        hashSet.add(Integer.valueOf(jwb.A8));
-        hashSet.add(Integer.valueOf(jwb.v8));
-        hashSet.add(Integer.valueOf(jwb.s8));
+        hashSet.add(Integer.valueOf(vxb.Di));
+        hashSet.add(Integer.valueOf(vxb.Ei));
+        hashSet.add(Integer.valueOf(vxb.t6));
+        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(vxb.C6));
+        hashSet.add(Integer.valueOf(vxb.D6));
+        hashSet.add(Integer.valueOf(vxb.v6));
+        hashSet.add(Integer.valueOf(vxb.X6));
+        hashSet.add(Integer.valueOf(vxb.c6));
+        hashSet.add(Integer.valueOf(vxb.t8));
+        hashSet.add(Integer.valueOf(vxb.s8));
+        hashSet.add(Integer.valueOf(vxb.n8));
+        hashSet.add(Integer.valueOf(vxb.u8));
+        hashSet.add(Integer.valueOf(vxb.p8));
+        hashSet.add(Integer.valueOf(vxb.m8));
     }
 
     @Override
     public final View createView(Context context) {
         ArrayList arrayList;
         setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonDrawable(new oe0(false));
+        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
         byte b = this.s;
         if (b == 0) {
-            this.simpleActionBar.setTitle(jh6.M0(2131744433, null));
+            this.simpleActionBar.setTitle(fi6.M0(2131744417, null));
         } else if (b == 1) {
-            this.simpleActionBar.setTitle(jh6.M0(2131748406, null));
+            this.simpleActionBar.setTitle(fi6.M0(2131748397, null));
         } else if (b == 5) {
-            this.simpleActionBar.setTitle(jh6.M0(2131751155, null));
+            this.simpleActionBar.setTitle(fi6.M0(2131751155, null));
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mv8(this, (byte) 17));
-        wta A = this.simpleActionBar.A();
-        A.b(2, 2131232373, null, null, am.M(54.0f), null);
-        A.b(0, 2131232061, null, null, am.M(54.0f), null);
-        this.h = A.b(1, 2131232118, null, null, am.M(54.0f), null);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new lw8(this, (byte) 17));
+        eva A = this.simpleActionBar.A();
+        A.b(2, 2131232373, null, null, bm.M(54.0f), null);
+        A.b(0, 2131232061, null, null, bm.M(54.0f), null);
+        this.h = A.b(1, 2131232118, null, null, bm.M(54.0f), null);
         if (b == 5 && (arrayList = this.w) != null) {
             this.d = arrayList;
         } else {
-            this.d = new ArrayList(li7.s1(this.currentAccount).w0(rx6.d0(this.currentAccount).t0(b)));
+            this.d = new ArrayList(ij7.s1(this.currentAccount).w0(my6.d0(this.currentAccount).t0(b)));
         }
         this.e = h0();
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        whc whcVar = new whc(this, new qkc(this) {
+        pjc pjcVar = new pjc(this, new jmc(this) {
             public final StickersActivity b;
 
             {
@@ -116,7 +116,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                 StickersActivity stickersActivity = this.b;
                 switch (b2) {
                     case 0:
-                        stickersActivity.g0((ArrayList) obj, (rhc) obj2);
+                        stickersActivity.g0((ArrayList) obj, (kjc) obj2);
                         return;
                     default:
                         ((Integer) obj).getClass();
@@ -124,13 +124,13 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                         return;
                 }
             }
-        }, new icb(this), new icb(this));
-        this.a = whcVar;
-        whcVar.y1();
+        }, new vdb(this), new vdb(this));
+        this.a = pjcVar;
+        pjcVar.y1();
         this.a.setFocusable(true);
         this.a.setSectionsDrawBackground(true);
         this.a.setTag(7);
-        this.a.L1(new qkc(this) {
+        this.a.L1(new jmc(this) {
             public final StickersActivity b;
 
             {
@@ -143,7 +143,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                 StickersActivity stickersActivity = this.b;
                 switch (b2) {
                     case 0:
-                        stickersActivity.g0((ArrayList) obj, (rhc) obj2);
+                        stickersActivity.g0((ArrayList) obj, (kjc) obj2);
                         return;
                     default:
                         ((Integer) obj).getClass();
@@ -152,11 +152,11 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                 }
             }
         }, false);
-        mh2 mh2Var = new mh2((byte) 6, this, false);
-        this.b = mh2Var;
-        mh2Var.i1(1);
+        wh2 wh2Var = new wh2((byte) 6, this, false);
+        this.b = wh2Var;
+        wh2Var.i1(1);
         this.a.setLayoutManager(this.b);
-        frameLayout.addView(this.a, b1f.c(-1.0f, -1));
+        frameLayout.addView(this.a, x2f.c(-1.0f, -1));
         return this.fragmentView;
     }
 
@@ -165,10 +165,10 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         if (indexOf != -1) {
             try {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                spannableStringBuilder.setSpan(new oj(this, (byte) 3), indexOf, indexOf + 9, 18);
+                spannableStringBuilder.setSpan(new pj(this, (byte) 3), indexOf, indexOf + 9, 18);
                 return spannableStringBuilder;
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
         }
         return str;
@@ -176,15 +176,15 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ru7.z0;
+        int i3 = ov7.z0;
         byte b = this.s;
         if (i == i3) {
             if (((Integer) objArr[0]).intValue() == b) {
                 this.f.clear();
             }
             this.a.h3.O(true);
-        } else if (i != ru7.B0 && i != ru7.C0) {
-            if (i == ru7.b1 && ((Integer) objArr[0]).intValue() == b) {
+        } else if (i != ov7.B0 && i != ov7.C0) {
+            if (i == ov7.b1 && ((Integer) objArr[0]).intValue() == b) {
                 this.a.h3.O(true);
             }
         } else {
@@ -221,16 +221,16 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                     this.h.setVisibility(i);
                 }
             }
-            this.simpleActionBar.Z(size, M);
+            this.simpleActionBar.Y(size, M);
             if (!M) {
-                this.simpleActionBar.g0();
+                this.simpleActionBar.f0();
                 this.a.G1(true);
-                if (!uma.Q && this.s != 5) {
-                    uma.Q = true;
-                    SharedPreferences.Editor edit = li7.e1().edit();
-                    edit.putBoolean("stickersReorderingHintUsed", uma.Q);
+                if (!doa.Q && this.s != 5) {
+                    doa.Q = true;
+                    SharedPreferences.Editor edit = ij7.e1().edit();
+                    edit.putBoolean("stickersReorderingHintUsed", doa.Q);
                     edit.apply();
-                    e41.g(this, new oi9(getParentActivity(), jh6.M0(2131744426, null)), 3250).j();
+                    e41.g(this, new qj9(getParentActivity(), fi6.M0(2131744410, null)), 3250).j();
                 }
             }
         } else if (M) {
@@ -246,33 +246,33 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         e0();
     }
 
-    public final void g0(java.util.ArrayList r19, defpackage.rhc r20) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.StickersActivity.g0(java.util.ArrayList, rhc):void");
+    public final void g0(java.util.ArrayList r19, defpackage.kjc r20) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.StickersActivity.g0(java.util.ArrayList, kjc):void");
     }
 
     @Override
-    public final ye9 getListViewForSimpleGlass() {
+    public final ag9 getListViewForSimpleGlass() {
         return this.a;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        int i = jwb.d6;
-        arrayList.add(new jxb(this.a, 16, new Class[]{xbb.class, avb.class, ftb.class}, (Paint) null, (Drawable[]) null, (ixb) null, i));
-        arrayList.add(new jxb(this.a, 0, new Class[]{ftb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ixb) null, jwb.M6));
-        arrayList.add(new jxb(this.a, 0, new Class[]{ftb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ixb) null, jwb.N6));
-        arrayList.add(new jxb(this.a, 8192, new Class[]{xbb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ixb) null, i));
-        arrayList.add(new jxb(this.a, 16384, new Class[]{xbb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ixb) null, jwb.k7));
-        wdc wdcVar = this.c;
-        if (wdcVar != null) {
-            arrayList.addAll(wdcVar.P());
+        int i = vxb.X5;
+        arrayList.add(new zyb(this.a, 16, new Class[]{kdb.class, nwb.class, tub.class}, (Paint) null, (Drawable[]) null, (yyb) null, i));
+        arrayList.add(new zyb(this.a, 0, new Class[]{tub.class}, new String[]{"checkBox"}, (Drawable[]) null, (yyb) null, vxb.G6));
+        arrayList.add(new zyb(this.a, 0, new Class[]{tub.class}, new String[]{"checkBox"}, (Drawable[]) null, (yyb) null, vxb.H6));
+        arrayList.add(new zyb(this.a, 8192, new Class[]{kdb.class}, new String[]{"checkBox"}, (Drawable[]) null, (yyb) null, i));
+        arrayList.add(new zyb(this.a, 16384, new Class[]{kdb.class}, new String[]{"checkBox"}, (Drawable[]) null, (yyb) null, vxb.e7));
+        pfc pfcVar = this.c;
+        if (pfcVar != null) {
+            arrayList.addAll(pfcVar.P());
         }
         return arrayList;
     }
 
     public final ArrayList h0() {
-        rx6 d0 = rx6.d0(this.currentAccount);
+        my6 d0 = my6.d0(this.currentAccount);
         ArrayList[] arrayListArr = d0.t0;
         if (this.s == 5) {
             ArrayList arrayList = new ArrayList(arrayListArr[1]);
@@ -293,14 +293,14 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         String str;
         Locale locale = Locale.US;
         StringBuilder sb = new StringBuilder("https://");
-        sb.append(li7.s1(this.currentAccount).P2);
+        sb.append(ij7.s1(this.currentAccount).P2);
         sb.append("/");
         if (tL_messages_stickerSet.set.emojis) {
             str = "addemoji";
         } else {
             str = "addstickers";
         }
-        return String.format(locale, j10.k(sb, str, "/%s"), tL_messages_stickerSet.set.short_name);
+        return String.format(locale, o40.l(sb, str, "/%s"), tL_messages_stickerSet.set.short_name);
     }
 
     @Override
@@ -309,12 +309,12 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
     }
 
     public final void j0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        rx6.d0(this.currentAccount).i2(getParentActivity(), tL_messages_stickerSet, 0, this, true, true);
+        my6.d0(this.currentAccount).i2(getParentActivity(), tL_messages_stickerSet, 0, this, true, true);
     }
 
     public final void k0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         int i;
-        rx6 d0 = rx6.d0(this.currentAccount);
+        my6 d0 = my6.d0(this.currentAccount);
         Activity parentActivity = getParentActivity();
         if (!tL_messages_stickerSet.set.archived) {
             i = 1;
@@ -332,7 +332,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         int i3;
         boolean z2;
         f0();
-        final rx6 d0 = rx6.d0(this.currentAccount);
+        final my6 d0 = my6.d0(this.currentAccount);
         boolean z3 = true;
         if (i == 1) {
             i2 = 0;
@@ -398,14 +398,14 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         ArrayList[] arrayListArr3 = arrayListArr2;
         boolean z4 = z3;
         final int i6 = i2;
-        long s = rx6.s(arrayListArr3[b]);
+        long s = my6.s(arrayListArr3[b]);
         jArr[b] = s;
         d0.N1(b, d0.Z[b], s, arrayListArr3[b]);
-        ru7 notificationCenter = d0.getNotificationCenter();
+        ov7 notificationCenter = d0.getNotificationCenter();
         Object[] objArr = new Object[2];
         objArr[0] = Integer.valueOf(b);
         objArr[z4 ? 1 : 0] = Boolean.TRUE;
-        notificationCenter.k(ru7.z0, objArr);
+        notificationCenter.k(ov7.z0, objArr);
         TLRPC.TL_messages_toggleStickerSets tL_messages_toggleStickerSets = new TLRPC.TL_messages_toggleStickerSets();
         tL_messages_toggleStickerSets.stickersets = arrayList2;
         if (i6 != 0) {
@@ -418,36 +418,36 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         d0.getConnectionsManager().sendRequest(tL_messages_toggleStickerSets, new RequestDelegate() {
             @Override
             public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final rx6 rx6Var = rx6.this;
+                final my6 my6Var = my6.this;
                 boolean z5 = i6;
                 final StickersActivity stickersActivity = this;
                 final byte b3 = b;
                 final int i7 = z5 ? 1 : 0;
-                am.f3(new Runnable() {
+                bm.f3(new Runnable() {
                     @Override
                     public final void run() {
-                        rx6 rx6Var2 = rx6.this;
+                        my6 my6Var2 = my6.this;
                         boolean z6 = i7;
                         byte b4 = b3;
                         if (z6) {
                             TLObject tLObject2 = tLObject;
                             if (tLObject2 instanceof TLRPC.TL_messages_stickerSetInstallResultArchive) {
-                                rx6Var2.D1(stickersActivity, true, b4, (TLRPC.TL_messages_stickerSetInstallResultArchive) tLObject2);
+                                my6Var2.D1(stickersActivity, true, b4, (TLRPC.TL_messages_stickerSetInstallResultArchive) tLObject2);
                             }
-                            rx6Var2.d1(b4, false, false, true, null);
+                            my6Var2.d1(b4, false, false, true, null);
                             return;
                         }
-                        rx6Var2.c1(b4, false, true);
+                        my6Var2.c1(b4, false, true);
                     }
                 });
             }
         });
     }
 
-    public final void m0(ggc ggcVar, View view) {
+    public final void m0(zhc zhcVar, View view) {
         boolean z;
         boolean z2;
-        Object obj = ggcVar.H;
+        Object obj = zhcVar.H;
         if (obj instanceof TLRPC.TL_messages_stickerSet) {
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
             if (this.x.isEmpty()) {
@@ -461,15 +461,15 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                         tL_inputStickerSetID.id = stickerSet2.id;
                         tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
                         arrayList2.add(tL_inputStickerSetID);
-                        showDialog(new w04(this, getParentActivity(), getResourceProvider(), arrayList2));
+                        showDialog(new j14(this, getParentActivity(), getResourceProvider(), arrayList2));
                         return;
                     }
-                    showDialog(new adb(getParentActivity(), this, null, tL_messages_stickerSet, null, null));
+                    showDialog(new meb(getParentActivity(), this, null, tL_messages_stickerSet, null, null));
                     return;
                 }
                 return;
             }
-            s0((xbb) view);
+            s0((kdb) view);
             return;
         }
         boolean z3 = obj instanceof TLRPC.StickerSetCovered;
@@ -483,13 +483,13 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
             if (b == 5) {
                 ArrayList arrayList3 = new ArrayList(1);
                 arrayList3.add(tL_inputStickerSetID2);
-                showDialog(new w04(this, getParentActivity(), getResourceProvider(), arrayList3));
+                showDialog(new j14(this, getParentActivity(), getResourceProvider(), arrayList3));
                 return;
             }
-            showDialog(new adb(getParentActivity(), this, tL_inputStickerSetID2, null, null, null));
+            showDialog(new meb(getParentActivity(), this, tL_inputStickerSetID2, null, null, null));
             return;
         }
-        switch (ggcVar.d) {
+        switch (zhcVar.d) {
             case 1:
             case 8:
                 if (b == 5) {
@@ -507,60 +507,60 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                             }
                         }
                     }
-                    rx6.d0(this.currentAccount).f1(true, true);
-                    showDialog(new w04(this, getParentActivity(), getResourceProvider(), arrayList4));
+                    my6.d0(this.currentAccount).f1(true, true);
+                    showDialog(new j14(this, getParentActivity(), getResourceProvider(), arrayList4));
                     return;
                 }
-                wdc wdcVar = new wdc(getParentActivity(), this, new kec(getParentActivity(), new jcb(this), new TLRPC.StickerSetCovered[10], new LongSparseArray(), new LongSparseArray(), null, null), null);
-                this.c = wdcVar;
-                wdcVar.show();
+                pfc pfcVar = new pfc(getParentActivity(), this, new dgc(getParentActivity(), new wdb(this), new TLRPC.StickerSetCovered[10], new LongSparseArray(), new LongSparseArray(), null, null), null);
+                this.c = pfcVar;
+                pfcVar.show();
                 return;
             case 2:
-                presentFragment(new ft(b));
+                presentFragment(new gt(b));
                 return;
             case 3:
                 presentFragment(new StickersActivity(5, null));
                 return;
             case 4:
-                presentFragment(new jc9());
+                presentFragment(new ld9());
                 return;
             case 5:
-                uz5 K = uz5.K(this, view);
-                if (uma.D == 0) {
+                q06 K = q06.K(this, view);
+                if (doa.D == 0) {
                     z = true;
                 } else {
                     z = false;
                 }
-                K.h(new fd(view, (byte) 7), jh6.M0(2131743973, null), z);
-                if (uma.D == 1) {
+                K.h(new gd(view, (byte) 7), fi6.M0(2131743957, null), z);
+                if (doa.D == 1) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                K.h(new fd(view, (byte) 8), jh6.M0(2131743972, null), z2);
-                if (uma.D != 2) {
+                K.h(new gd(view, (byte) 8), fi6.M0(2131743956, null), z2);
+                if (doa.D != 2) {
                     z4 = false;
                 }
-                K.h(new fd(view, (byte) 9), jh6.M0(2131743971, null), z4);
+                K.h(new gd(view, (byte) 9), fi6.M0(2131743955, null), z4);
                 K.c0();
                 return;
             case 6:
-                uma.O0 = !uma.O0;
-                SharedPreferences.Editor edit = li7.e1().edit();
-                edit.putBoolean("allowBigEmoji", uma.O0);
+                doa.P0 = !doa.P0;
+                SharedPreferences.Editor edit = ij7.e1().edit();
+                edit.putBoolean("allowBigEmoji", doa.P0);
                 edit.apply();
-                ((ftb) view).setChecked(uma.O0);
+                ((tub) view).setChecked(doa.P0);
                 return;
             case 7:
-                uma.N();
-                ((ftb) view).setChecked(uma.W);
+                doa.N();
+                ((tub) view).setChecked(doa.W);
                 return;
             case 9:
-                uma.E = !uma.E;
-                SharedPreferences.Editor edit2 = li7.e1().edit();
-                edit2.putBoolean("suggestAnimatedEmoji", uma.E);
+                doa.E = !doa.E;
+                SharedPreferences.Editor edit2 = ij7.e1().edit();
+                edit2.putBoolean("suggestAnimatedEmoji", doa.E);
                 edit2.apply();
-                ((ftb) view).setChecked(uma.E);
+                ((tub) view).setChecked(doa.E);
                 return;
             default:
                 return;
@@ -568,34 +568,34 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
     }
 
     public final void n0(View view) {
-        kb4 kb4Var = (kb4) view.getParent();
-        TLRPC.StickerSetCovered stickerSet = kb4Var.getStickerSet();
+        yb4 yb4Var = (yb4) view.getParent();
+        TLRPC.StickerSetCovered stickerSet = yb4Var.getStickerSet();
         Long valueOf = Long.valueOf(stickerSet.set.id);
         ArrayList arrayList = this.f;
         if (arrayList.contains(valueOf)) {
             return;
         }
         arrayList.add(Long.valueOf(stickerSet.set.id));
-        kb4Var.f.a(true, true);
-        boolean z = kb4Var.w;
+        yb4Var.f.a(true, true);
+        boolean z = yb4Var.w;
         int i = this.currentAccount;
         if (z) {
-            rx6.d0(i).i2(getParentActivity(), stickerSet, 0, this, false, false);
+            my6.d0(i).i2(getParentActivity(), stickerSet, 0, this, false, false);
         } else {
-            rx6.d0(i).i2(getParentActivity(), stickerSet, 2, this, false, false);
+            my6.d0(i).i2(getParentActivity(), stickerSet, 2, this, false, false);
         }
     }
 
     public final void o0(View view) {
-        xbb xbbVar;
+        kdb kdbVar;
         TLRPC.TL_messages_stickerSet stickersSet;
         TLRPC.StickerSetCovered stickerSetCovered;
         TLRPC.StickerSetCovered stickerSetCovered2;
         if (view != null && (view.getParent() instanceof ViewGroup)) {
             ViewGroup viewGroup = (ViewGroup) view.getParent();
-            if ((viewGroup.getParent() instanceof xbb) && (stickersSet = (xbbVar = (xbb) viewGroup.getParent()).getStickersSet()) != null && stickersSet.set != null) {
+            if ((viewGroup.getParent() instanceof kdb) && (stickersSet = (kdbVar = (kdb) viewGroup.getParent()).getStickersSet()) != null && stickersSet.set != null) {
                 int i = 0;
-                if (xbbVar.E == view) {
+                if (kdbVar.E == view) {
                     ArrayList arrayList = getMediaDataController().t0[1];
                     while (true) {
                         if (i < arrayList.size()) {
@@ -618,7 +618,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                             return;
                         }
                     }
-                    rx6 d0 = rx6.d0(this.currentAccount);
+                    my6 d0 = my6.d0(this.currentAccount);
                     Activity parentActivity = getParentActivity();
                     if (stickerSetCovered == null) {
                         stickerSetCovered2 = stickersSet;
@@ -626,10 +626,10 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                         stickerSetCovered2 = stickerSetCovered;
                     }
                     d0.i2(parentActivity, stickerSetCovered2, 2, this, false, false);
-                } else if (xbbVar.F == view) {
-                    rx6.d0(this.currentAccount).i2(getParentActivity(), stickersSet, 0, this, false, true);
-                } else if (xbbVar.G == view) {
-                    showDialog(new os8((org.telegram.ui.ActionBar.e) this, 11, false));
+                } else if (kdbVar.F == view) {
+                    my6.d0(this.currentAccount).i2(getParentActivity(), stickersSet, 0, this, false, true);
+                } else if (kdbVar.G == view) {
+                    showDialog(new ot8((org.telegram.ui.ActionBar.e) this, 11, false));
                 }
             }
         }
@@ -650,21 +650,21 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        rx6 d0 = rx6.d0(this.currentAccount);
+        my6 d0 = my6.d0(this.currentAccount);
         byte b = this.s;
         d0.D(b);
         if (b == 0) {
-            rx6.d0(this.currentAccount).z();
-            rx6.d0(this.currentAccount).D(1);
-            rx6.d0(this.currentAccount).D(5);
+            my6.d0(this.currentAccount).z();
+            my6.d0(this.currentAccount).D(1);
+            my6.d0(this.currentAccount).D(5);
         } else if (b == 6) {
-            rx6.d0(this.currentAccount).y();
-            ru7.f(this.currentAccount).b(this, ru7.C0);
+            my6.d0(this.currentAccount).y();
+            ov7.f(this.currentAccount).b(this, ov7.C0);
         }
-        ru7.f(this.currentAccount).b(this, ru7.z0);
-        ru7.f(this.currentAccount).b(this, ru7.b1);
-        ru7.f(this.currentAccount).b(this, ru7.B0);
-        ru7.f(this.currentAccount).b(this, ru7.k5);
+        ov7.f(this.currentAccount).b(this, ov7.z0);
+        ov7.f(this.currentAccount).b(this, ov7.b1);
+        ov7.f(this.currentAccount).b(this, ov7.B0);
+        ov7.f(this.currentAccount).b(this, ov7.k5);
         return true;
     }
 
@@ -672,20 +672,20 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         if (this.s == 6) {
-            ru7.f(this.currentAccount).n(this, ru7.C0);
+            ov7.f(this.currentAccount).n(this, ov7.C0);
         }
-        ru7.f(this.currentAccount).n(this, ru7.z0);
-        ru7.f(this.currentAccount).n(this, ru7.b1);
-        ru7.f(this.currentAccount).n(this, ru7.B0);
-        ru7.f(this.currentAccount).n(this, ru7.k5);
+        ov7.f(this.currentAccount).n(this, ov7.z0);
+        ov7.f(this.currentAccount).n(this, ov7.b1);
+        ov7.f(this.currentAccount).n(this, ov7.B0);
+        ov7.f(this.currentAccount).n(this, ov7.k5);
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        whc whcVar = this.a;
-        if (whcVar != null) {
-            whcVar.h3.O(true);
+        pjc pjcVar = this.a;
+        if (pjcVar != null) {
+            pjcVar.h3.O(true);
         }
     }
 
@@ -708,8 +708,8 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                 }
             }
             String sb2 = sb.toString();
-            gma B0 = gma.B0(this.fragmentView.getContext(), null, sb2, false, sb2);
-            B0.j2 = new q79(this, (byte) 17);
+            qna B0 = qna.B0(this.fragmentView.getContext(), null, sb2, false, sb2);
+            B0.j2 = new hx8(this, (byte) 20);
             B0.show();
         } else if (i == 0 || i == 1) {
             ArrayList arrayList = new ArrayList(this.x.size());
@@ -725,20 +725,20 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                 if (size3 != 1) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
                     if (i == 1) {
-                        alertDialog$Builder.a.S = jh6.a0(null, null, 2131751453, jh6.G(size3, "StickerSets", new Object[0]));
-                        alertDialog$Builder.a.U = jh6.a0(null, null, 2131751452, Integer.valueOf(size3));
-                        M0 = jh6.M0(2131751557, null);
+                        alertDialog$Builder.a.S = fi6.a0(null, null, 2131751453, fi6.G(size3, "StickerSets", new Object[0]));
+                        alertDialog$Builder.a.U = fi6.a0(null, null, 2131751452, Integer.valueOf(size3));
+                        M0 = fi6.M0(2131751557, null);
                     } else {
-                        alertDialog$Builder.a.S = jh6.a0(null, null, 2131754127, jh6.G(size3, "StickerSets", new Object[0]));
-                        alertDialog$Builder.a.U = jh6.a0(null, null, 2131754126, Integer.valueOf(size3));
-                        M0 = jh6.M0(2131754157, null);
+                        alertDialog$Builder.a.S = fi6.a0(null, null, 2131754127, fi6.G(size3, "StickerSets", new Object[0]));
+                        alertDialog$Builder.a.U = fi6.a0(null, null, 2131754126, Integer.valueOf(size3));
+                        M0 = fi6.M0(2131754157, null);
                     }
-                    alertDialog$Builder.j(M0, new vf(this, arrayList, i, (byte) 17));
-                    alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-                    ce ceVar = alertDialog$Builder.a;
-                    showDialog(ceVar);
-                    if (i == 1 && (textView = (TextView) ceVar.d(-1)) != null) {
-                        hxb.X(textView, jwb.q7, null);
+                    alertDialog$Builder.j(M0, new wf(this, arrayList, i, (byte) 17));
+                    alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                    de deVar = alertDialog$Builder.a;
+                    showDialog(deVar);
+                    if (i == 1 && (textView = (TextView) deVar.d(-1)) != null) {
+                        xyb.X(textView, vxb.k7, null);
                         return;
                     }
                     return;
@@ -749,7 +749,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                         TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) this.d.get(i3);
                         if (this.x.contains(Long.valueOf(tL_messages_stickerSet3.set.id))) {
                             if (i == 0) {
-                                rx6 d0 = rx6.d0(this.currentAccount);
+                                my6 d0 = my6.d0(this.currentAccount);
                                 Activity parentActivity = getParentActivity();
                                 if (!tL_messages_stickerSet3.set.archived) {
                                     i2 = 1;
@@ -761,22 +761,22 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
                             } else {
                                 stickersActivity = this;
                                 if (i == 1) {
-                                    rx6.d0(stickersActivity.currentAccount).i2(stickersActivity.getParentActivity(), tL_messages_stickerSet3, 0, stickersActivity, true, true);
+                                    my6.d0(stickersActivity.currentAccount).i2(stickersActivity.getParentActivity(), tL_messages_stickerSet3, 0, stickersActivity, true, true);
                                 } else if (i == 2) {
                                     try {
                                         Intent intent = new Intent("android.intent.action.SEND");
                                         intent.setType("text/plain");
                                         intent.putExtra("android.intent.extra.TEXT", stickersActivity.i0(tL_messages_stickerSet3));
-                                        stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, jh6.M0(2131744422, null)), 500);
+                                        stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, fi6.M0(2131744406, null)), 500);
                                     } catch (Exception e) {
-                                        lf4.g(e, true);
+                                        zf4.g(e, true);
                                     }
                                 } else if (i == 3) {
                                     try {
                                         ((ClipboardManager) org.telegram.messenger.a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity.i0(tL_messages_stickerSet3)));
                                         m41.j(stickersActivity).j();
                                     } catch (Exception e2) {
-                                        lf4.g(e2, true);
+                                        zf4.g(e2, true);
                                     }
                                 } else if (i == 4) {
                                     HashSet hashSet = stickersActivity.x;
@@ -809,11 +809,11 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         boolean z2;
         if (this.r) {
             this.r = false;
-            rx6 d0 = rx6.d0(this.currentAccount);
+            my6 d0 = my6.d0(this.currentAccount);
             long[] jArr = d0.Y;
             ArrayList[] arrayListArr = d0.H;
             byte b = this.s;
-            jArr[b] = rx6.s(arrayListArr[b]);
+            jArr[b] = my6.s(arrayListArr[b]);
             this.n++;
             TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
             if (b == 1) {
@@ -830,43 +830,43 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
             tL_messages_reorderStickerSets.emojis = z2;
             int i = 0;
             while (i < this.d.size()) {
-                i = z7f.c(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, tL_messages_reorderStickerSets.order);
+                i = s9f.c(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, tL_messages_reorderStickerSets.order);
             }
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reorderStickerSets, new lu9(this, (byte) 7));
-            ru7.f(this.currentAccount).k(ru7.z0, Integer.valueOf(b), Boolean.TRUE);
-            if (uma.W) {
-                uma.N();
-                m41.b0(this).I(2131624018, jh6.M0(2131751296, null), jh6.M0(2131751295, null)).j();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reorderStickerSets, new rv9(this, (byte) 7));
+            ov7.f(this.currentAccount).k(ov7.z0, Integer.valueOf(b), Boolean.TRUE);
+            if (doa.W) {
+                doa.N();
+                m41.b0(this).I(2131624018, fi6.M0(2131751296, null), fi6.M0(2131751295, null)).j();
                 this.a.h3.O(true);
             }
         }
     }
 
     public final void r0(View view) {
-        if (view instanceof avb) {
-            avb avbVar = (avb) view;
-            String S = rx6.d0(this.currentAccount).S();
+        if (view instanceof nwb) {
+            nwb nwbVar = (nwb) view;
+            String S = my6.d0(this.currentAccount).S();
             if (S != null) {
                 if (S.startsWith("animated_")) {
                     try {
-                        pm m = pm.m(this.currentAccount, Long.parseLong(S.substring(9)), null, 2);
-                        m.b(avbVar.getValueBackupImageView());
-                        avbVar.getValueBackupImageView().setImageDrawable(m);
+                        qm m = qm.m(this.currentAccount, Long.parseLong(S.substring(9)), null, 2);
+                        m.b(nwbVar.getValueBackupImageView());
+                        nwbVar.getValueBackupImageView().setImageDrawable(m);
                         return;
                     } catch (Exception unused) {
                         return;
                     }
                 }
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) rx6.d0(this.currentAccount).r.get(S);
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(this.currentAccount).r.get(S);
                 if (tL_availableReaction != null) {
-                    avbVar.getValueBackupImageView().getImageReceiver().d0(vs5.b(tL_availableReaction.center_icon), "100_100_lastreactframe", ur3.d(tL_availableReaction.static_icon.thumbs, jwb.a7, 1.0f, false), "webp", tL_availableReaction, 1);
+                    nwbVar.getValueBackupImageView().getImageReceiver().d0(qt5.b(tL_availableReaction.center_icon), "100_100_lastreactframe", is3.d(tL_availableReaction.static_icon.thumbs, vxb.U6, 1.0f, false), "webp", tL_availableReaction, 1);
                 }
             }
         }
     }
 
-    public final void s0(xbb xbbVar) {
-        TLRPC.TL_messages_stickerSet stickersSet = xbbVar.getStickersSet();
+    public final void s0(kdb kdbVar) {
+        TLRPC.TL_messages_stickerSet stickersSet = kdbVar.getStickersSet();
         if (stickersSet == null) {
             return;
         }
@@ -874,10 +874,10 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         HashSet hashSet = this.x;
         if (hashSet.contains(valueOf)) {
             hashSet.remove(Long.valueOf(stickersSet.set.id));
-            xbbVar.b(false, true);
+            kdbVar.b(false, true);
         } else {
             hashSet.add(Long.valueOf(stickersSet.set.id));
-            xbbVar.b(true, true);
+            kdbVar.b(true, true);
         }
         this.a.h3.O(true);
         e0();
@@ -890,17 +890,17 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements nu7
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            Object obj2 = ((ggc) obj).H;
+            Object obj2 = ((zhc) obj).H;
             if (obj2 instanceof TLRPC.TL_messages_stickerSet) {
                 arrayList2.add((TLRPC.TL_messages_stickerSet) obj2);
             }
         }
         this.d = arrayList2;
         this.r = true;
-        Collections.sort(rx6.d0(this.currentAccount).t0(this.s), new s01(this, (byte) 9));
-        fcb fcbVar = this.y;
-        am.r(fcbVar);
-        am.g3(fcbVar, 1000L);
+        Collections.sort(my6.d0(this.currentAccount).t0(this.s), new s01(this, (byte) 9));
+        sdb sdbVar = this.y;
+        bm.r(sdbVar);
+        bm.g3(sdbVar, 1000L);
     }
 
     @Override

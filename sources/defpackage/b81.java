@@ -1,40 +1,38 @@
 package defpackage;
+public final class b81 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final j7a c;
+    public final long[] d;
+    public final c81 e;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class b81 extends View implements bwb {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public fn d;
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = am.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), this.a);
+    public b81(boolean[] zArr, j7a j7aVar, long[] jArr, c81 c81Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j7aVar;
+        this.d = jArr;
+        this.e = c81Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = jwb.N6;
-            paint.setColor(jwb.x0(null, i, false));
-            this.b.setColor(jwb.r1(0.2f, jwb.x0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bm.f3(new b81(this.b, this.c, this.d, this.e, (byte) 1));
+                return;
+            default:
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
+                c81 c81Var = this.e;
+                if (i > 0) {
+                    bm.g3(new ct0(c81Var, (byte) 16), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
+                    return;
+                } else {
+                    c81Var.dismiss();
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

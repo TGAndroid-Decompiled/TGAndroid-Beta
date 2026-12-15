@@ -1,29 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-public final class uk5 extends k3b {
-    public final xk5 r;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class uk5 implements Executor {
+    public final byte a;
+    public final Object b;
 
-    public uk5(xk5 xk5Var, Context context) {
-        super(context);
-        this.r = xk5Var;
+    public uk5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new xh9(looper, (byte) 4);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.b.setPaused(false);
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((xh9) obj).post(runnable);
+                return;
+            case 1:
+                ((ExecutorService) obj).execute(new j1a(runnable, (byte) 0));
+                return;
+            default:
+                ((xh9) obj).post(runnable);
+                return;
+        }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.b.setPaused(true);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - am.M(52.0f));
+    public uk5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

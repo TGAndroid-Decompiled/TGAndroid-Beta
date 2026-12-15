@@ -1,81 +1,221 @@
 package defpackage;
 
 import android.app.Activity;
-import android.app.Application;
-import android.os.Build;
-import android.os.Handler;
-import java.lang.reflect.Method;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class o9 implements Runnable {
-    public final byte a;
-    public final Activity b;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+public final class o9 extends FrameLayout implements a05, oxb {
+    public final int a;
+    public final jo b;
+    public final jo c;
+    public final n9 d;
+    public ArrayList e;
+    public boolean f;
 
-    public o9(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
+    public o9(Activity activity, int i) {
+        super(activity);
+        this.e = new ArrayList();
+        this.a = i;
+        LinearLayout k = zu2.k(activity, 1);
+        jo joVar = new jo(activity, false, false, false);
+        this.b = joVar;
+        joVar.setTextSize(bm.M(14.0f));
+        joVar.setTypeface(bm.o());
+        joVar.setTranslationY(-bm.M(1.0f));
+        k.addView(joVar, x2f.o(-1, 18));
+        jo joVar2 = new jo(activity, false, false, false);
+        this.c = joVar2;
+        joVar2.setTextSize(bm.M(13.0f));
+        k.addView(joVar2, x2f.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 17));
+        n9 n9Var = new n9(activity, i);
+        this.d = n9Var;
+        n9Var.b(299L);
+        addView(k, x2f.d(-1, -2.0f, 16, 14.0f, 0.0f, 90.0f, 0.0f));
+        addView(n9Var, x2f.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        Drawable K0 = vxb.K0(false);
+        tyb M = xyb.M(vxb.c6);
+        setBackground(K0);
+        xyb.j(this, K0, null, M, null);
+        updateColors();
+        setOnClickListener(new k1(this, (byte) 4));
     }
 
     @Override
-    public final void run() {
-        Object obj;
+    public final void c(ArrayList arrayList) {
+        jo joVar;
+        String str;
+        String a0;
+        String str2;
+        String a02;
+        String a03;
         boolean z;
-        byte b = this.a;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    Handler handler = r9.g;
-                    Method method = r9.f;
-                    int i = Build.VERSION.SDK_INT;
-                    if (i >= 28) {
-                        activity.recreate();
-                        return;
-                    }
-                    if (((i != 26 && i != 27) || method != null) && (r9.e != null || r9.d != null)) {
-                        try {
-                            Object obj2 = r9.c.get(activity);
-                            if (obj2 != null && (obj = r9.b.get(activity)) != null) {
-                                Application application = activity.getApplication();
-                                q9 q9Var = new q9(activity);
-                                application.registerActivityLifecycleCallbacks(q9Var);
-                                handler.post(new jzd(q9Var, obj2, (byte) 1));
-                                if (i != 26 && i != 27) {
-                                    z = false;
-                                } else {
-                                    z = true;
-                                }
-                                if (z) {
-                                    Boolean bool = Boolean.FALSE;
-                                    method.invoke(obj, obj2, null, null, 0, bool, null, null, bool, bool);
-                                } else {
-                                    activity.recreate();
-                                }
-                                handler.post(new gw4(application, q9Var, (byte) 2));
-                                return;
-                            }
-                        } catch (Throwable unused) {
-                        }
-                    }
-                    activity.recreate();
-                    return;
+        int i;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        this.e = arrayList2;
+        int size = arrayList2.size();
+        n9 n9Var = this.d;
+        if (size == 1) {
+            yz4 yz4Var = (yz4) this.e.get(0);
+            yz4Var.getClass();
+            if (yz4Var.g(ConnectionsManager.getInstance(wkc.t0).getCurrentTime())) {
+                n9Var.a(yz4Var.d.auction_start_date);
+            } else {
+                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = yz4Var.f;
+                if (tL_starGiftAuctionState != null) {
+                    i = Math.max(0, tL_starGiftAuctionState.next_round_at);
+                } else {
+                    i = 0;
                 }
-                return;
-            case 1:
-                int i2 = ChatActivityEnterView.W7;
-                am.N3(activity);
-                return;
-            case 2:
-                v11.u(activity, "https://promote.telegram.org/guidelines");
-                return;
-            case 3:
-                v11.u(activity, "https://promote.telegram.org/guidelines");
-                return;
-            case 4:
-                v11.u(activity, "https://promote.telegram.org/guidelines");
-                return;
-            default:
-                v11.u(activity, jh6.M0(2131744542, null));
-                return;
+                n9Var.a(i);
+            }
+        } else {
+            n9Var.f = 0;
+            n9Var.c.b();
+            n9Var.a.t(fi6.M0(2131750287, null), true, true);
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int size2 = this.e.size();
+        if (size2 == 0) {
+            return;
+        }
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        int i2 = 0;
+        boolean z2 = false;
+        boolean z3 = false;
+        while (true) {
+            joVar = this.b;
+            if (i2 >= size2) {
+                break;
+            }
+            yz4 yz4Var2 = (yz4) this.e.get(i2);
+            boolean g = yz4Var2.g(currentTime);
+            int i3 = size2;
+            long j = yz4Var2.c;
+            z2 |= g;
+            if (j != 0) {
+                spannableStringBuilder.append((CharSequence) "*");
+                spannableStringBuilder.setSpan(new bn(j, joVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            }
+            int d = yz4Var2.d();
+            if (d != 2 && d != 3) {
+                z = false;
+            } else {
+                z = true;
+            }
+            z3 |= z;
+            i2++;
+            size2 = i3;
+        }
+        int i4 = size2;
+        spannableStringBuilder.append(' ');
+        if (z2) {
+            if (i4 == 1) {
+                str = null;
+                a03 = fi6.M0(2131750352, null);
+            } else {
+                str = null;
+                a03 = fi6.a0(null, null, 2131750351, Integer.valueOf(i4));
+            }
+            spannableStringBuilder.append((CharSequence) a03);
+        } else {
+            str = null;
+            if (i4 == 1) {
+                a0 = fi6.M0(2131750370, null);
+            } else {
+                a0 = fi6.a0(null, null, 2131750369, Integer.valueOf(i4));
+            }
+            spannableStringBuilder.append((CharSequence) a0);
+        }
+        joVar.c(spannableStringBuilder, true, true);
+        this.f = false;
+        jo joVar2 = this.c;
+        if (z2) {
+            joVar2.setText(fi6.M0(2131750364, str));
+        } else if (z3) {
+            joVar2.setText(fi6.M0(2131750363, str));
+            this.f = true;
+        } else if (i4 > 1) {
+            joVar2.setText(fi6.M0(2131750359, str));
+        } else {
+            int i5 = ((yz4) this.e.get(0)).i;
+            if (i5 == 1) {
+                a02 = fi6.M0(2131750362, str);
+            } else if (i5 == 2) {
+                a02 = fi6.M0(2131750361, str);
+            } else if (i5 == 3) {
+                a02 = fi6.M0(2131750360, str);
+            } else {
+                int i6 = i5 % 100;
+                if (i6 >= 11 && i6 <= 13) {
+                    str2 = null;
+                    a02 = fi6.a0(null, null, 2131750353, Integer.valueOf(i5));
+                } else {
+                    int i7 = i5 % 10;
+                    if (i7 != 1) {
+                        if (i7 != 2) {
+                            if (i7 != 3) {
+                                str2 = null;
+                                a02 = fi6.a0(null, null, 2131750353, Integer.valueOf(i5));
+                            } else {
+                                str2 = null;
+                                a02 = fi6.a0(null, null, 2131750355, Integer.valueOf(i5));
+                            }
+                        } else {
+                            str2 = null;
+                            a02 = fi6.a0(null, null, 2131750357, Integer.valueOf(i5));
+                        }
+                    } else {
+                        str2 = null;
+                        a02 = fi6.a0(null, null, 2131750354, Integer.valueOf(i5));
+                    }
+                }
+                joVar2.setText(fi6.a0(str2, str2, 2131750358, a02));
+            }
+            str2 = str;
+            joVar2.setText(fi6.a0(str2, str2, 2131750358, a02));
+        }
+        updateColors();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.a;
+        c05.c(i).f.add(this);
+        c(c05.c(i).c);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        c05.c(this.a).f.remove(this);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        this.b.setTextColor(vxb.v0(null, vxb.A6, false));
+        if (this.f) {
+            i = vxb.k7;
+        } else {
+            i = vxb.s6;
+        }
+        this.c.setTextColor(vxb.v0(null, i, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

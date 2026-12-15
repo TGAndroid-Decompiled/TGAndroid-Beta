@@ -1,21 +1,23 @@
 package defpackage;
+public final class zsf extends dtf {
+    @Override
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(ms9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(go4.n(i, "Index > length: ", ", 47"));
+        }
+        return this.b[i];
+    }
 
-import java.io.Serializable;
-public enum zsf {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(krf.class, krf.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
 
-    zsf(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override
+    public final int j() {
+        return 47;
     }
 }

@@ -1,19 +1,29 @@
 package defpackage;
-public final class rk3 extends pa6 {
-    public final zl3 I;
-    public final sk3 J;
 
-    public rk3(sk3 sk3Var, zl3 zl3Var) {
-        this.J = sk3Var;
-        this.I = zl3Var;
+import android.text.SpannableStringBuilder;
+public final class rk3 extends h79 {
+    public final byte f0 = 0;
+    public final Object g0;
+
+    public rk3(s9c s9cVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(spannableStringBuilder, spannableStringBuilder2);
+        this.g0 = s9cVar;
     }
 
     @Override
-    public final int Q0() {
-        zl3 zl3Var = this.I;
-        if (zl3Var.s == 0 && this.J.a0.y3() && zl3Var.w == 2) {
-            return 1;
+    public final float d() {
+        byte b = this.f0;
+        Object obj = this.g0;
+        switch (b) {
+            case 0:
+                return ((mm3) obj).a.getViewOffset();
+            default:
+                return ((s9c) obj).O.n3;
         }
-        return 0;
+    }
+
+    public rk3(String str, String str2, mm3 mm3Var) {
+        super(str, str2);
+        this.g0 = mm3Var;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class l82 extends qa6 {
+public final class l82 extends mb6 {
     public final d42 r;
 
     public l82(d42 d42Var, Context context) {
@@ -19,13 +19,13 @@ public final class l82 extends qa6 {
         }
         int k = super.k(i, view);
         if (v82Var.h1) {
-            k += am.M(160.0f);
+            k += bm.M(160.0f);
         }
         if (!v82Var.h1) {
-            k = gp9.f(7.0f, v82Var.d1 - v82Var.d.T.c, k);
+            k = ms9.f(7.0f, v82Var.d1 - v82Var.d.T.c, k);
         }
         if (v82Var.h1 && k == 0 && (i2 = v82Var.i1) >= 0) {
-            v82Var.y0(i2);
+            v82Var.z0(i2);
             v82Var.i1 = -1;
         }
         v82Var.h1 = false;

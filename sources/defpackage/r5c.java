@@ -1,28 +1,38 @@
 package defpackage;
-public final class r5c extends krc {
-    public boolean a = false;
-    public final byte b;
-    public final s5c c;
-
-    public r5c(s5c s5cVar, int i) {
-        this.c = s5cVar;
-        this.b = i;
+public enum r5c extends t6c {
+    public r5c() {
+        super("CommentStartDash", 45);
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override
-    public final void c() {
-        if (!this.a) {
-            this.c.a.setVisibility(this.b);
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        s3c s3cVar = d4cVar.n;
+        char d = ul1Var.d();
+        s5c s5cVar = t6c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                o4c o4cVar = t6c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        s3cVar.e.append(d);
+                        d4cVar.c = s5cVar;
+                        return;
+                    }
+                    d4cVar.l(this);
+                    d4cVar.i();
+                    d4cVar.c = o4cVar;
+                    return;
+                }
+                d4cVar.m(this);
+                d4cVar.i();
+                d4cVar.c = o4cVar;
+                return;
+            }
+            d4cVar.c = t6c.j0;
+            return;
         }
+        d4cVar.m(this);
+        s3cVar.e.append((char) 65533);
+        d4cVar.c = s5cVar;
     }
 }

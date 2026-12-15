@@ -1,3 +1,3 @@
 package defpackage;
-public interface gz7 {
+public final class gz7 extends Exception {
 }

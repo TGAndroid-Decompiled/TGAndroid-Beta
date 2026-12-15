@@ -1,17 +1,6 @@
 package defpackage;
-public final class pxe implements fy7 {
-    public static final pxe a = new Object();
-
-    static {
-        gwb.y(gwb.p(wvd.class, new rtd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class pxe {
+    public static final java.io.Serializable a(defpackage.hq4 r4, defpackage.iq4 r5, defpackage.qz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxe.a(hq4, iq4, qz2):java.io.Serializable");
     }
 }

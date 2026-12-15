@@ -1,80 +1,76 @@
 package defpackage;
+
+import j$.util.concurrent.ConcurrentHashMap;
 public final class q59 {
-    public final byte a;
-    public final d1c b;
-    public final o58 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
+    public static final q59 c = new q59();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final rjd a = new rjd((byte) 1);
 
-    public q59(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new d1c(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new o58();
-                return;
-            default:
-                this.b = new d1c(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new o58();
-                return;
-        }
-    }
-
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static long c(o58 o58Var) {
-        int i = o58Var.b;
-        if (o58Var.a() >= 9) {
-            byte[] bArr = new byte[9];
-            o58Var.k(0, 9, bArr);
-            o58Var.N(i);
-            byte b = bArr[0];
-            if ((b & 196) == 68) {
-                byte b2 = bArr[2];
-                if ((b2 & 4) == 4) {
-                    byte b3 = bArr[4];
-                    if ((b3 & 4) == 4 && (bArr[5] & 1) == 1 && (bArr[8] & 3) == 3) {
-                        long j = b;
-                        long j2 = b2;
-                        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
-                    }
-                    return -9223372036854775807L;
-                }
-                return -9223372036854775807L;
+    public final z2a a(Class cls) {
+        boolean z;
+        sa4 sa4Var;
+        z2a w;
+        Class cls2;
+        wx5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        z2a z2aVar = (z2a) concurrentHashMap.get(cls);
+        if (z2aVar == null) {
+            Class cls3 = c3a.a;
+            sa4 sa4Var2 = null;
+            if (!xy4.class.isAssignableFrom(cls) && (cls2 = c3a.a) != null && !cls2.isAssignableFrom(cls)) {
+                ei6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                return null;
             }
-            return -9223372036854775807L;
+            ub9 a = ((uq6) this.a.a).a(cls);
+            if ((a.d & 2) == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                if (xy4.class.isAssignableFrom(cls)) {
+                    w = new zc7(c3a.c, ta4.a, a.a);
+                } else {
+                    sjc sjcVar = c3a.b;
+                    sa4 sa4Var3 = ta4.b;
+                    if (sa4Var3 != null) {
+                        w = new zc7(sjcVar, sa4Var3, a.a);
+                    } else {
+                        irb.b("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                }
+            } else if (xy4.class.isAssignableFrom(cls)) {
+                cs7 cs7Var = ds7.b;
+                vd6 vd6Var = wd6.b;
+                sjc sjcVar2 = c3a.c;
+                if (zs8.F(a.a()) != 1) {
+                    sa4Var2 = ta4.a;
+                }
+                w = cc7.w(a, cs7Var, vd6Var, sjcVar2, sa4Var2, zq6.b);
+            } else {
+                cs7 cs7Var2 = ds7.a;
+                vd6 vd6Var2 = wd6.a;
+                sjc sjcVar3 = c3a.b;
+                if (zs8.F(a.a()) != 1) {
+                    sa4 sa4Var4 = ta4.b;
+                    if (sa4Var4 != null) {
+                        sa4Var = sa4Var4;
+                    } else {
+                        irb.b("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    sa4Var = null;
+                }
+                w = cc7.w(a, cs7Var2, vd6Var2, sjcVar3, sa4Var, zq6.a);
+            }
+            z2a z2aVar2 = (z2a) concurrentHashMap.putIfAbsent(cls, w);
+            if (z2aVar2 != null) {
+                return z2aVar2;
+            }
+            return w;
         }
-        return -9223372036854775807L;
-    }
-
-    public final void a(kd3 kd3Var) {
-        byte b = this.a;
-        o58 o58Var = this.c;
-        switch (b) {
-            case 0:
-                byte[] bArr = nkc.b;
-                o58Var.L(bArr.length, bArr);
-                this.d = true;
-                kd3Var.f = 0;
-                return;
-            default:
-                byte[] bArr2 = nkc.b;
-                o58Var.L(bArr2.length, bArr2);
-                this.d = true;
-                kd3Var.f = 0;
-                return;
-        }
+        return z2aVar;
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public final class u3e implements fy7 {
-    public static final u3e a = new Object();
-
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
+public abstract class u3e {
+    public void b() {
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void c(qk0 qk0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

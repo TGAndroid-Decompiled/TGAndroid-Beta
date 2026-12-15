@@ -1,69 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewConfiguration;
-public abstract class cs4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public bs4 e;
-    public bs4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public class cs4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final rxb d;
 
-    public cs4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
-    }
-
-    public final void a() {
-        bs4 bs4Var = this.f;
-        View view = this.d;
-        if (bs4Var != null) {
-            view.removeCallbacks(bs4Var);
-        }
-        bs4 bs4Var2 = this.e;
-        if (bs4Var2 != null) {
-            view.removeCallbacks(bs4Var2);
-        }
-    }
-
-    public abstract msa b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        msa b = b();
-        if (b != null && b.a()) {
-            b.dismiss();
-            return true;
-        }
-        return true;
+    public cs4(int i, rxb rxbVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = rxbVar;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs4.onTouch(android.view.View, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        bs4 bs4Var = this.e;
-        if (bs4Var != null) {
-            this.d.removeCallbacks(bs4Var);
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = vxb.p1(this.c, vxb.u0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
         }
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
+    public cs4(int i) {
+        this(i, null);
     }
 }

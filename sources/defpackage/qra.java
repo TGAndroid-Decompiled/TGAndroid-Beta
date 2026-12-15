@@ -1,14 +1,9 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.LinkedHashSet;
-public final class qra {
-    public final SharedPreferences a;
-    public final LinkedHashSet b;
-
-    public qra(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
-        sharedPreferences.getClass();
-        this.a = sharedPreferences;
-        this.b = linkedHashSet;
+import org.telegram.tgnet.TLRPC;
+public final class qra extends xa7 {
+    @Override
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

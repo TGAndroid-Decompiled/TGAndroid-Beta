@@ -21,10 +21,10 @@ public final class z extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        hw1 hw1Var = this.a.k4;
-        if (hw1Var != null) {
-            hw1Var.j6();
-            UndoView undoView = hw1Var.N3;
+        gw1 gw1Var = this.a.k4;
+        if (gw1Var != null) {
+            gw1Var.h6();
+            UndoView undoView = gw1Var.N3;
             if (undoView != null && undoView.getVisibility() == 0) {
                 canvas.save();
                 View view = (View) undoView.getParent();
@@ -57,8 +57,8 @@ public final class z extends FrameLayout {
             if (photoViewer.K0()) {
                 photoViewer.y(true);
                 return false;
-            } else if (vy2.e().E) {
-                vy2.e().c();
+            } else if (iz2.e().E) {
+                iz2.e().c();
                 return false;
             } else {
                 PhotoViewer.r0().A(true, false);
@@ -139,7 +139,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new ok8(this, (byte) 1));
+                checkBox.post(new dl8(this, (byte) 3));
             }
         }
         if (photoViewer.T5) {
@@ -153,12 +153,12 @@ public final class z extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.s && am.y) {
-            int i3 = am.q.y;
+        if (!photoViewer.s && bm.y) {
+            int i3 = bm.q.y;
             if (size2 > i3) {
                 size2 = i3;
             }
-            size2 += am.m;
+            size2 += bm.m;
         }
         setMeasuredDimension(size, size2);
         int i4 = size2 - photoViewer.t2.bottom;

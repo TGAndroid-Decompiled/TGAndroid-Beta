@@ -1,7 +1,19 @@
 package defpackage;
-public final class ara extends ca7 {
-    @Override
-    public final float H1() {
-        return this.m.h;
-    }
+
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public interface ara {
+    void K();
+
+    void W();
+
+    boolean Y();
+
+    ag9 d();
+
+    TLRPC.Chat f();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean t();
 }

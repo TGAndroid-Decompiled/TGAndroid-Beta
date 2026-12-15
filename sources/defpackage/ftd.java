@@ -1,17 +1,29 @@
 package defpackage;
-public final class ftd implements fy7 {
-    public static final ftd a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class ftd extends kpd {
+    public final ktd h;
+
+    public ftd(ktd ktdVar) {
+        super((byte) 0);
+        this.h = ktdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ktd ktdVar = this.h;
+        lif.a(i, ktdVar.r ? 1 : 0);
+        Object[] objArr = ktdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

@@ -6,14 +6,14 @@ import android.location.LocationManager;
 public final class as0 implements LocationListener {
     public final LocationManager a;
     public final LocationListener[] b;
-    public final xkc c;
+    public final qmc c;
     public final cs0 d;
 
-    public as0(cs0 cs0Var, LocationManager locationManager, LocationListener[] locationListenerArr, xkc xkcVar) {
+    public as0(cs0 cs0Var, LocationManager locationManager, LocationListener[] locationListenerArr, qmc qmcVar) {
         this.d = cs0Var;
         this.a = locationManager;
         this.b = locationListenerArr;
-        this.c = xkcVar;
+        this.c = qmcVar;
     }
 
     @Override

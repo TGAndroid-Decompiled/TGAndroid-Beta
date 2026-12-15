@@ -6,49 +6,49 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 public final class rz1 implements Runnable {
-    public final ca7 a;
+    public final xa7 a;
     public final long b;
     public final TL_keyboard.KeyboardButtonProto c;
-    public final ca7 d;
+    public final xa7 d;
     public final TLRPC.User e;
     public final ChatActivityEnterView f;
 
-    public rz1(ChatActivityEnterView chatActivityEnterView, ca7 ca7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ca7 ca7Var2, TLRPC.User user) {
+    public rz1(ChatActivityEnterView chatActivityEnterView, xa7 xa7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, xa7 xa7Var2, TLRPC.User user) {
         this.f = chatActivityEnterView;
-        this.a = ca7Var;
+        this.a = xa7Var;
         this.b = j;
         this.c = keyboardButtonProto;
-        this.d = ca7Var2;
+        this.d = xa7Var2;
         this.e = user;
     }
 
     @Override
     public final void run() {
         int i;
-        long k7;
+        long i7;
         String E1;
         ChatActivityEnterView chatActivityEnterView = this.f;
-        hw1 hw1Var = chatActivityEnterView.E3;
-        if (chatActivityEnterView.b2.J() <= am.M(20.0f) && !chatActivityEnterView.T0()) {
-            if (hw1Var != null) {
+        gw1 gw1Var = chatActivityEnterView.E3;
+        if (chatActivityEnterView.b2.J() <= bm.M(20.0f) && !chatActivityEnterView.T0()) {
+            if (gw1Var != null) {
                 int i2 = chatActivityEnterView.R;
                 long j = this.a.k.dialog_id;
                 TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
                 String text = keyboardButtonProto.getText();
                 String url = keyboardButtonProto.getUrl();
-                boolean c = npb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                ca7 ca7Var = this.d;
-                if (ca7Var != null) {
-                    i = ca7Var.k.id;
+                boolean c = yqb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+                xa7 xa7Var = this.d;
+                if (xa7Var != null) {
+                    i = xa7Var.k.id;
                 } else {
                     i = 0;
                 }
-                if (hw1Var == null) {
-                    k7 = 0;
+                if (gw1Var == null) {
+                    i7 = 0;
                 } else {
-                    k7 = hw1Var.k7();
+                    i7 = gw1Var.i7();
                 }
-                e8d b = e8d.b(i2, j, this.b, text, url, c ? 1 : 0, i, k7, null, false, null, null, 0, false, false);
+                z9d b = z9d.b(i2, j, this.b, text, url, c ? 1 : 0, i, i7, null, false, null, null, 0, false, false);
                 LaunchActivity launchActivity = LaunchActivity.I1;
                 if (launchActivity != null && launchActivity.O() != null && LaunchActivity.I1.O().l(b) != null) {
                     nq0 nq0Var = chatActivityEnterView.m0;
@@ -62,23 +62,23 @@ public final class rz1 implements Runnable {
                 if (user == null) {
                     E1 = null;
                 } else {
-                    E1 = li7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
+                    E1 = ij7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
                 }
                 if (!TextUtils.isEmpty(E1)) {
-                    li7.s1(chatActivityEnterView.R);
-                    li7.g5(E1, hw1Var);
+                    ij7.s1(chatActivityEnterView.R);
+                    ij7.g5(E1, gw1Var);
                     return;
                 }
                 fy0 fy0Var = new fy0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
                 fy0Var.m0 = chatActivityEnterView.D3;
-                fy0Var.x(hw1Var, b);
+                fy0Var.x(gw1Var, b);
                 fy0Var.show();
                 return;
             }
             return;
         }
         chatActivityEnterView.M0(false);
-        am.w1(chatActivityEnterView);
-        am.g3(this, 150L);
+        bm.w1(chatActivityEnterView);
+        bm.g3(this, 150L);
     }
 }

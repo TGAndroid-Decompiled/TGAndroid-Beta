@@ -1,3 +1,17 @@
 package defpackage;
-public abstract class l0e {
+public final class l0e implements cz7 {
+    public static final l0e a = new Object();
+
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

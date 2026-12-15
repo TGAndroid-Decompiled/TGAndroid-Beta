@@ -5,20 +5,20 @@ import android.content.SharedPreferences;
 import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class os1 extends i77 {
+public final class os1 extends d87 {
     public boolean W;
-    public final hw1 a0;
+    public final gw1 a0;
 
-    public os1(hw1 hw1Var, Context context, long j, long j2, hw1 hw1Var2, ewb ewbVar) {
-        super(context, j, j2, hw1Var2, ewbVar);
-        this.a0 = hw1Var;
+    public os1(gw1 gw1Var, Context context, long j, long j2, gw1 gw1Var2, rxb rxbVar) {
+        super(context, j, j2, gw1Var2, rxbVar);
+        this.a0 = gw1Var;
         this.W = true;
     }
 
     @Override
     public final boolean a() {
-        hw1 hw1Var = this.a0;
-        if (hw1Var.T.getVisibility() == 0 && !hw1Var.C3) {
+        gw1 gw1Var = this.a0;
+        if (gw1Var.T.getVisibility() == 0 && !gw1Var.C3) {
             return false;
         }
         return true;
@@ -34,19 +34,19 @@ public final class os1 extends i77 {
 
     @Override
     public final void j() {
-        this.a0.dd();
+        this.a0.bd();
     }
 
     @Override
     public final void k(TLRPC.BotInlineResult botInlineResult) {
-        hw1 hw1Var = this.a0;
-        if (hw1Var.getParentActivity() != null && botInlineResult.content != null) {
+        gw1 gw1Var = this.a0;
+        if (gw1Var.getParentActivity() != null && botInlineResult.content != null) {
             if (!botInlineResult.type.equals("video") && !botInlineResult.type.equals("web_player_video")) {
-                hw1Var.Pa(0, botInlineResult.content.url, null, null, false);
+                gw1Var.La(0, botInlineResult.content.url, null, null, false);
                 return;
             }
-            int[] h1 = ca7.h1(botInlineResult);
-            uq1 uq1Var = hw1Var.mb;
+            int[] h1 = xa7.h1(botInlineResult);
+            sq1 sq1Var = gw1Var.lb;
             String str = botInlineResult.title;
             if (str == null) {
                 str = "";
@@ -54,30 +54,30 @@ public final class os1 extends i77 {
             String str2 = str;
             String str3 = botInlineResult.description;
             String str4 = botInlineResult.content.url;
-            tx3.D0(hw1Var, null, uq1Var, str2, str3, str4, str4, h1[0], h1[1], -1, hw1Var.Y7());
+            hy3.D0(gw1Var, null, sq1Var, str2, str3, str4, str4, h1[0], h1[1], -1, gw1Var.U7());
         }
     }
 
     @Override
     public final void l(boolean z) {
         String str;
-        hw1 hw1Var = this.a0;
-        ws1 ws1Var = hw1Var.a0;
+        gw1 gw1Var = this.a0;
+        ws1 ws1Var = gw1Var.a0;
         if (ws1Var != null) {
-            y67 adapter = getAdapter();
+            t77 adapter = getAdapter();
             TLRPC.User user = adapter.x0;
             if (user != null) {
                 str = user.bot_inline_placeholder;
             } else {
                 String str2 = adapter.r0;
                 if (str2 != null && str2.equals("gif")) {
-                    str = jh6.M0(2131745420, null);
+                    str = fi6.M0(2131745404, null);
                 } else {
                     str = null;
                 }
             }
             ws1Var.setCaption(str);
-            iy1 iy1Var = hw1Var.a0.E2;
+            iy1 iy1Var = gw1Var.a0.E2;
             if (iy1Var != null) {
                 if (z) {
                     iy1Var.e = true;
@@ -92,35 +92,35 @@ public final class os1 extends i77 {
 
     @Override
     public final void m() {
-        hw1 hw1Var = this.a0;
-        if (hw1Var.r5 && ((getAdapter().S == null || hw1Var.s5 || hw1Var.t5) && hw1Var.h != null && getAdapter().S != null)) {
-            SharedPreferences e1 = li7.e1();
+        gw1 gw1Var = this.a0;
+        if (gw1Var.r5 && ((getAdapter().S == null || gw1Var.s5 || gw1Var.t5) && gw1Var.h != null && getAdapter().S != null)) {
+            SharedPreferences e1 = ij7.e1();
             if (!e1.getBoolean("secretbot", false)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hw1Var.Ha, hw1Var.getParentActivity());
-                String M0 = jh6.M0(2131689472, null);
-                ce ceVar = alertDialog$Builder.a;
-                ceVar.S = M0;
-                ceVar.U = jh6.M0(2131745350, null);
-                alertDialog$Builder.j(jh6.M0(2131747489, null), null);
-                hw1Var.showDialog(ceVar);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
+                String M0 = fi6.M0(2131689472, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = fi6.M0(2131745334, null);
+                alertDialog$Builder.j(fi6.M0(2131747473, null), null);
+                gw1Var.showDialog(deVar);
                 e1.edit().putBoolean("secretbot", true).commit();
             }
         }
-        hw1Var.dd();
+        gw1Var.bd();
     }
 
     @Override
     public final void n(boolean z) {
         boolean z2;
         if (this.W != z) {
-            hw1 hw1Var = this.a0;
-            jnb jnbVar = hw1Var.s1;
-            if (!hw1Var.isInPreviewMode() && z) {
+            gw1 gw1Var = this.a0;
+            uob uobVar = gw1Var.s1;
+            if (!gw1Var.isInPreviewMode() && z) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            am.S3(jnbVar, z2, false);
+            bm.S3(uobVar, z2, false);
             this.W = z;
         }
     }

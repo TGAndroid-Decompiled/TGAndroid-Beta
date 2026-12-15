@@ -1,306 +1,187 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
 public final class xi3 extends FrameLayout {
-    public kua E;
-    public long F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public long J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public boolean O;
-    public final zeb P;
-    public float Q;
-    public float R;
-    public ea9 S;
-    public qi3 T;
-    public final float U;
-    public boolean V;
-    public boolean W;
-    public boolean a;
-    public boolean a0;
-    public int b;
-    public final fn b0;
-    public boolean c;
-    public final pk3 c0;
-    public boolean d;
-    public ww0 e;
-    public TLRPC.User f;
-    public TLRPC.Chat h;
-    public final zc0 n;
-    public final ImageReceiver r;
-    public final ImageReceiver s;
-    public final zc0 w;
-    public boolean x;
-    public final FrameLayout y;
+    public int a;
+    public TextView b;
+    public TextView c;
+    public RadioButton d;
+    public boolean e;
+    public int f;
 
-    public xi3(pk3 pk3Var, Context context) {
-        super(context);
-        boolean z;
-        this.c0 = pk3Var;
-        this.n = new zc0((ewb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.r = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.s = imageReceiver2;
-        this.w = new zc0((ewb) null);
-        this.x = true;
-        zeb zebVar = new zeb(null, true);
-        this.P = zebVar;
-        this.Q = 1.0f;
-        this.R = 1.0f;
-        this.U = 1.0f;
-        this.b0 = new fn(this, 0L, 350L, r63.h);
-        if (pk3Var.b == 1) {
-            z = true;
+    public final void a(boolean z, boolean z2) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        RadioButton radioButton = this.d;
+        TextView textView = this.c;
+        setEnabled(z);
+        TextView textView2 = this.b;
+        float f5 = 0.5f;
+        if (z2) {
+            ViewPropertyAnimator animate = textView2.animate();
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            animate.alpha(f3).start();
+            ViewPropertyAnimator animate2 = textView.animate();
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
+            }
+            animate2.alpha(f4).start();
+            ViewPropertyAnimator animate3 = radioButton.animate();
+            if (z) {
+                f5 = 1.0f;
+            }
+            animate3.alpha(f5).start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
         } else {
-            z = false;
+            f = 0.5f;
         }
-        zebVar.o = z;
-        zebVar.D = true;
-        imageReceiver.K0 = true;
-        imageReceiver.A1 = true;
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.y = frameLayout;
-        frameLayout.setClipChildren(false);
-        if (!this.O) {
-            setClipChildren(false);
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
         }
-        b();
-        addView(frameLayout, b1f.c(-2.0f, -1));
-        imageReceiver.q0(am.M(48.0f) / 2);
-        imageReceiver2.q0(am.M(48.0f) / 2);
-    }
-
-    public void setClipInParent(boolean z) {
-        if (getParent() != null) {
-            ((ViewGroup) getParent()).setClipChildren(z);
+        textView.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
         }
-        if (getParent() != null && getParent().getParent() != null && getParent().getParent().getParent() != null) {
-            ((ViewGroup) getParent().getParent().getParent()).setClipChildren(z);
-        }
+        radioButton.setAlpha(f5);
     }
 
     public final void b() {
-        int textColor;
-        kua kuaVar = new kua(getContext());
-        this.E = kuaVar;
-        kuaVar.setTypeface(am.o());
-        this.E.setGravity(17);
-        this.E.setTextSize(11);
-        kua kuaVar2 = this.E;
-        textColor = this.c0.getTextColor();
-        kuaVar2.setTextColor(textColor);
-        ru7.i(this.E);
-        this.E.setMaxLines(1);
-        this.y.addView(this.E, b1f.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
-        this.r.q0(am.M(48.0f) / 2);
-        this.s.q0(am.M(48.0f) / 2);
-    }
-
-    public final void c(Canvas canvas, float f, float f2, float f3) {
         int i;
-        pk3 pk3Var = this.c0;
-        Paint paint = pk3Var.I;
-        int i2 = pk3Var.b;
-        Paint paint2 = pk3Var.H;
-        meb mebVar = pk3Var.s;
-        Drawable drawable = pk3Var.c;
-        if (this.G && !mebVar.J(this.F) && Utilities.x(mebVar.E(this.F))) {
-            float M = f + am.M(16.0f);
-            float M2 = f2 + am.M(16.0f);
-            paint2.setColor(jwb.r1(f3, pk3Var.f(jwb.Wl)));
-            if (i2 == 0) {
-                paint.setColor(jwb.r1(f3, pk3Var.f(jwb.s8)));
-            } else {
-                paint.setColor(jwb.r1(f3, pk3Var.f(jwb.M8)));
-            }
-            canvas.drawCircle(M, M2, am.M(11.0f), paint);
-            canvas.drawCircle(M, M2, am.M(9.0f), paint2);
-            if (i2 == 0) {
-                i = jwb.s8;
-            } else {
-                i = jwb.M8;
-            }
-            int f4 = pk3Var.f(i);
-            if (f4 != pk3Var.e) {
-                pk3Var.e = f4;
-                drawable.setColorFilter(new PorterDuffColorFilter(f4, PorterDuff.Mode.MULTIPLY));
-            }
-            drawable.setAlpha((int) (f3 * 255.0f));
-            drawable.setBounds((int) (M - (drawable.getIntrinsicWidth() / 2.0f)), (int) (M2 - (drawable.getIntrinsicHeight() / 2.0f)), (int) ((drawable.getIntrinsicWidth() / 2.0f) + M), (int) ((drawable.getIntrinsicHeight() / 2.0f) + M2));
-            drawable.draw(canvas);
-        }
-    }
-
-    public final void d(float f, float f2, float f3, boolean z) {
-        float i;
+        float f;
+        FrameLayout.LayoutParams d;
+        FrameLayout.LayoutParams d2;
         int i2;
-        int i3 = (this.K > f ? 1 : (this.K == f ? 0 : -1));
-        pk3 pk3Var = this.c0;
-        if (i3 != 0 || this.L != f2 || 0.0f != f3 || this.W != z) {
-            this.W = z;
-            this.K = f;
-            this.L = f2;
-            invalidate();
-            pk3Var.h.invalidate();
-        }
-        if (this.O) {
-            i = 0.0f;
-        } else {
-            i = 1.0f - Utilities.i(pk3Var.O / pk3Var.C0, 1.0f, 0.0f);
-        }
-        this.R = i;
-        float f4 = i * this.Q;
-        FrameLayout frameLayout = this.y;
-        frameLayout.setAlpha(f4);
-        if (f4 > 0.0f) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        frameLayout.setVisibility(i2);
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi3.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    public float getCy() {
-        float M = am.M(26.33f);
-        return am.U1(am.M(5.0f), (a.getCurrentActionBarHeight() - M) / 2.0f, this.c0.d0) + (am.U1(am.M(48.0f), M, this.K) / 2.0f);
-    }
-
-    @Override
-    public final void invalidate() {
-        if (this.O || (this.a && getParent() != null)) {
-            ViewParent parent = getParent();
-            pk3 pk3Var = this.c0;
-            si3 si3Var = pk3Var.r;
-            if (parent == si3Var) {
-                si3Var.invalidate();
+        float f2;
+        TextView textView = this.b;
+        TextView textView2 = this.c;
+        int visibility = textView2.getVisibility();
+        boolean z = fi6.a0;
+        float f3 = 61.0f;
+        int i3 = 3;
+        if (visibility == 0) {
+            if (z) {
+                i2 = 5;
             } else {
-                pk3Var.invalidate();
+                i2 = 3;
             }
+            int i4 = i2 | 48;
+            if (z) {
+                f2 = this.f;
+            } else {
+                f2 = 61.0f;
+            }
+            if (!z) {
+                f3 = this.f;
+            }
+            d = x2f.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
+        } else {
+            if (z) {
+                i = 5;
+            } else {
+                i = 3;
+            }
+            int i5 = i | 48;
+            if (z) {
+                f = 61.0f;
+            } else {
+                f = this.f;
+            }
+            if (z) {
+                f3 = this.f;
+            }
+            d = x2f.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
         }
-        super.invalidate();
+        textView.setLayoutParams(d);
+        RadioButton radioButton = this.d;
+        int visibility2 = textView2.getVisibility();
+        boolean z2 = fi6.a0;
+        if (visibility2 == 0) {
+            if (z2) {
+                i3 = 5;
+            }
+            d2 = x2f.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        } else {
+            if (!z2) {
+                i3 = 5;
+            }
+            d2 = x2f.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        }
+        radioButton.setLayoutParams(d2);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.I();
-        this.s.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.K();
-        this.s.K();
-        this.P.g();
-        ww0 ww0Var = this.e;
-        if (ww0Var != null) {
-            ww0Var.a();
-            this.e = null;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.e) {
+            float f2 = 0.0f;
+            if (fi6.a0) {
+                f = 0.0f;
+            } else {
+                f = this.f;
+            }
+            float M = bm.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fi6.a0) {
+                f2 = this.f;
+            }
+            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, vxb.h0);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         int i3;
-        if (this.O) {
-            i3 = am.M(70.0f);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f) + (this.e ? 1 : 0));
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        int i4 = this.f + 61;
+        TextView textView = this.c;
+        if (textView.getVisibility() == 0) {
+            i3 = 12;
         } else {
-            i3 = this.c0.N;
+            i3 = 0;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(81.0f), 1073741824));
+        int M = measuredWidth - bm.M(i4 + i3);
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(bm.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(22.0f), 1073741824));
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            M = zs8.C(12.0f, textView.getMeasuredWidth(), M);
+        }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }
 
-    public void setCrossfadeTo(long j) {
-        boolean z;
-        TLRPC.User user;
-        if (this.J != j) {
-            this.J = j;
-            if (j != -1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.I = z;
-            ImageReceiver imageReceiver = this.s;
-            if (z) {
-                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                int i2 = this.c0.f;
-                if (i > 0) {
-                    TLRPC.User X1 = li7.s1(i2).X1(Long.valueOf(j));
-                    this.f = X1;
-                    this.h = null;
-                    user = X1;
-                } else {
-                    TLRPC.Chat M0 = li7.s1(i2).M0(Long.valueOf(-j));
-                    this.h = M0;
-                    this.f = null;
-                    user = M0;
-                }
-                if (user != null) {
-                    zc0 zc0Var = this.w;
-                    zc0Var.o(user);
-                    imageReceiver.U(user, zc0Var, null);
-                    return;
-                }
-                return;
-            }
-            imageReceiver.f();
+    public void setHorizontalPadding(int i) {
+        TextView textView = this.c;
+        if (this.f != i) {
+            this.f = i;
+            float f = i;
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = bm.M(f);
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = bm.M(f);
+            b();
         }
     }
 
-    public void setDialogId(long r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi3.setDialogId(long):void");
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        zeb zebVar = this.P;
-        if (z && zebVar.H == null) {
-            zebVar.H = new e61(this, 1.5f, 5.0f);
-        }
-        e61 e61Var = zebVar.H;
-        if (e61Var != null) {
-            e61Var.c(z);
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (this.O || (this.a && getParent() != null)) {
-            ViewParent parent = getParent();
-            pk3 pk3Var = this.c0;
-            si3 si3Var = pk3Var.r;
-            if (parent == si3Var) {
-                si3Var.invalidate();
-            }
-            pk3Var.invalidate();
-        }
-        super.invalidate(i, i2, i3, i4);
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
     }
 }

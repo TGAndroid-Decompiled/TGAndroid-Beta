@@ -1,65 +1,190 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 import android.view.View;
-import java.util.HashSet;
-public final class bk4 extends View implements bwb {
-    public final ho a;
-    public rm0 b;
-    public String c;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class bk4 extends View {
+    public float E;
+    public float F;
+    public float G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public StaticLayout L;
+    public StaticLayout M;
+    public StaticLayout N;
+    public CharSequence O;
+    public xm P;
+    public StaticLayout Q;
+    public xm R;
+    public StaticLayout S;
+    public xm T;
+    public StaticLayout U;
+    public boolean V;
+    public boolean W;
+    public ValueAnimator a;
+    public boolean a0;
+    public zj4 b;
+    public float b0;
+    public int c;
+    public int c0;
+    public int d;
+    public int d0;
+    public int e;
+    public int e0;
+    public final RectF f;
+    public float f0;
+    public float g0;
+    public CharSequence h;
+    public float h0;
+    public float i0;
+    public float j0;
+    public float k0;
+    public float l0;
+    public boolean m0;
+    public boolean n;
+    public final dk4 n0;
+    public xm r;
+    public StaticLayout s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    public bk4(Activity activity) {
-        super(activity);
-        ho hoVar = new ho(true, false, false);
-        this.a = hoVar;
-        hoVar.u(-1);
-        hoVar.b = 17;
-        hoVar.x(am.o());
-        hoVar.w(am.M(14.0f));
-        hoVar.setCallback(this);
+    public bk4(dk4 dk4Var, Context context) {
+        super(context);
+        this.n0 = dk4Var;
+        this.f = new RectF();
+        this.J = -1;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        ho hoVar = this.a;
-        int O = (int) (am.O(30.0f) + hoVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    public final void a() {
+        this.x = false;
+        this.I = false;
+        this.V = false;
+        this.H = false;
+        this.a0 = false;
+        this.a = null;
+        invalidate();
+    }
+
+    public final void b(float f, int i) {
+        if (i == 6) {
+            this.E = 0.0f;
+            return;
         }
-        hoVar.draw(canvas);
+        AnimatorSet animatorSet = new AnimatorSet();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, bm.M(f));
+        ofFloat.addUpdateListener(new uj4(this, (byte) 1));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.setDuration(50L);
+        animatorSet.addListener(new ak4(this, i, f, (byte) 0));
+        animatorSet.start();
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
+    public int getId() {
+        return this.b.a;
     }
 
     @Override
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
-            invalidate();
+    public final void onAttachedToWindow() {
+        int i;
+        int i2;
+        int i3;
+        this.m0 = true;
+        super.onAttachedToWindow();
+        int i4 = 26;
+        if (this.b.g) {
+            i = 26;
+        } else {
+            i = 0;
+        }
+        this.r = bn.update(i, this, this.r, this.s);
+        if (this.b.g) {
+            i2 = 26;
+        } else {
+            i2 = 0;
+        }
+        this.P = bn.update(i2, this, this.P, this.Q);
+        if (this.b.g) {
+            i3 = 26;
+        } else {
+            i3 = 0;
+        }
+        this.R = bn.update(i3, this, this.R, this.S);
+        if (!this.b.g) {
+            i4 = 0;
+        }
+        this.T = bn.update(i4, this, this.T, this.U);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.m0 = false;
+        super.onDetachedFromWindow();
+        this.x = false;
+        this.I = false;
+        this.V = false;
+        this.H = false;
+        this.a0 = false;
+        ValueAnimator valueAnimator = this.a;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.a.removeAllUpdateListeners();
+            this.a.cancel();
+            this.a = null;
+        }
+        invalidate();
+        bn.release(this, this.r);
+        bn.release(this, this.P);
+        bn.release(this, this.R);
+        bn.release(this, this.T);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bk4.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        int i2;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        zj4 zj4Var = this.b;
+        if (zj4Var != null && (i2 = this.n0.M) != -1 && zj4Var.a == i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
+        accessibilityNodeInfo.addAction(16);
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, fi6.M0(2131754811, null)));
+        if (this.b != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.b.b);
+            zj4 zj4Var2 = this.b;
+            if (zj4Var2 != null) {
+                i = zj4Var2.d;
+            } else {
+                i = 0;
+            }
+            if (i > 0) {
+                sb.append("\n");
+                sb.append(fi6.G(i, "AccDescrUnreadCount", new Object[0]));
+            }
+            accessibilityNodeInfo.setContentDescription(sb);
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
     }
 }

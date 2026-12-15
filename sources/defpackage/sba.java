@@ -1,83 +1,41 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class sba extends mqc {
-    public boolean x0;
-    public final xba y0;
-    public final xba z0;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class sba extends FrameLayout {
+    public final rxb a;
+    public final TextView b;
 
-    public sba(xba xbaVar, Context context) {
+    public sba(Context context, rxb rxbVar) {
         super(context);
-        this.z0 = xbaVar;
-        this.y0 = xbaVar;
-    }
-
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
+        int i;
+        this.a = rxbVar;
+        xyb.h(vxb.Y6, rxbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        zu2.r(textView, 1, 14.0f);
+        xyb.X(textView, vxb.Z6, rxbVar);
+        if (fi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
+        textView.setGravity(i | 16);
+        addView(textView, x2f.d(-1, -1.0f, (fi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y < currentTopOffset && motionEvent.getAction() == 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        xba xbaVar = this.z0;
-        currentTopOffset = xbaVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = xbaVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - xbaVar.d) > am.M(1.0f)) {
-                return false;
-            }
-            return A(motionEvent);
-        }
-        return false;
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        xba xbaVar = this.z0;
-        currentTopOffset = xbaVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = xbaVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - xbaVar.d) > am.M(1.0f)) {
-                return false;
-            }
-            return B(motionEvent);
-        }
-        return false;
+    public void setTextColor(int i) {
+        xyb.X(this.b, i, this.a);
     }
 }

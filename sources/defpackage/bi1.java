@@ -1,56 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public final class bi1 extends ma {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+import android.content.Context;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+public final class bi1 implements of9 {
+    public final byte a = 0;
+    public final long b;
+    public final Context c;
+    public final KeyEvent.Callback d;
+    public final Object e;
+    public final Object f;
 
-    public bi1(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public bi1(fi1 fi1Var, Context context, long j, rxb rxbVar, pbb pbbVar) {
+        this.d = fi1Var;
+        this.c = context;
+        this.b = j;
+        this.e = rxbVar;
+        this.f = pbbVar;
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && bi1.class == obj.getClass()) {
-                bi1 bi1Var = (bi1) obj;
-                TL_stories.Boost boost = bi1Var.d;
-                boolean z2 = bi1Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = bi1Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
-                }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == bi1Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void c(int r21, android.view.View r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi1.c(int, android.view.View):void");
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public bi1(int i, String str) {
-        super(i, false);
-        this.c = str;
+    public bi1(uz5 uz5Var, long j, e eVar, ro6 ro6Var, Context context) {
+        this.d = uz5Var;
+        this.b = j;
+        this.e = eVar;
+        this.f = ro6Var;
+        this.c = context;
     }
 }

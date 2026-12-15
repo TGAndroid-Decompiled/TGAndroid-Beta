@@ -1,19 +1,22 @@
 package defpackage;
 
 import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class cr1 extends w04 {
-    public final hw1 M1;
+import org.telegram.tgnet.TLRPC;
+public final class cr1 extends zb2 {
+    public final gw1 O;
 
-    public cr1(hw1 hw1Var, e eVar, Activity activity, ewb ewbVar, ArrayList arrayList) {
-        super(eVar, activity, ewbVar, arrayList);
-        this.M1 = hw1Var;
+    public cr1(gw1 gw1Var, Activity activity, int i, TLRPC.Document document, rxb rxbVar) {
+        super(activity, i, document, rxbVar);
+        this.O = gw1Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.z6(false, true, 0.0f);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float y = getY();
+        gw1 gw1Var = this.O;
+        float y2 = gw1Var.g1.getY() + y;
+        this.L = gw1Var.m1.getBackgroundSizeY();
+        this.K = y2;
     }
 }

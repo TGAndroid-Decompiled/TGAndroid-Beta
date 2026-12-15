@@ -1,31 +1,22 @@
 package defpackage;
-public final class a26 implements Runnable {
-    public final byte a;
-    public final b26 b;
-    public final boolean c;
-    public final boolean d;
-
-    public a26(b26 b26Var, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = b26Var;
-        this.c = z;
-        this.d = z2;
-    }
+public final class a26 extends qw4 implements gw4 {
+    public static final a26 a = new qw4(3, d26.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        boolean z2 = this.c;
-        b26 b26Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new a26(b26Var, z2, z, (byte) 1));
-                return;
-            default:
-                b26Var.setJoinRequest(z2);
-                b26Var.setJoinToSend(z);
-                return;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        d26 d26Var = (d26) obj;
+        if (obj2 == null) {
+            int i = d26.c;
+            do {
+                v = d26Var.v();
+                if (!(v instanceof ov5)) {
+                    throw null;
+                }
+            } while (d26Var.K(v) < 0);
+            i1f.c(d26Var, true, new x16(d26Var));
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

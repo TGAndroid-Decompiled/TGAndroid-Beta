@@ -1,312 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.util.LongSparseArray;
-import com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver;
-import java.io.File;
-import java.io.FileOutputStream;
+import j$.util.Base64;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import org.telegram.messenger.AppStartReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
-public final class uc implements Runnable {
-    public final byte a;
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class uc {
+    public final int a;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public final ArrayList b = new ArrayList();
+    public int f = -1;
+    public long g = 0;
 
-    public uc(byte b) {
-        this.a = b;
+    public uc(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        uo3[] W;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                int i2 = AlarmManagerSchedulerBroadcastReceiver.a;
-                return;
-            case 1:
-                e S = LaunchActivity.S();
-                if (S != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    S.showAsSheet(new PremiumPreviewFragment(0, "schedule_repeat"), obj);
-                    return;
-                }
-                return;
-            case 2:
-                am.r(pm.w);
-                try {
-                    if (pm.r != null) {
-                        for (int i3 = 0; i3 < pm.r.size(); i3++) {
-                            LongSparseArray longSparseArray = (LongSparseArray) pm.r.valueAt(i3);
-                            int i4 = 0;
-                            while (i4 < longSparseArray.size()) {
-                                if (!((pm) longSparseArray.valueAt(i4)).a) {
-                                    longSparseArray.removeAt(i4);
-                                    i4--;
-                                }
-                                i4++;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    boolean z = o21.a;
-                    return;
-                }
-            case 3:
-                int i5 = AppStartReceiver.a;
-                uma.s();
-                if (uma.r.length() > 0) {
-                    uma.w = true;
-                    uma.x();
-                }
-                a.w();
-                return;
-            case 4:
-                Utilities.e.b(new uc((byte) 7));
-                return;
-            case 5:
-                boolean z2 = lf4.j;
-                StringBuilder sb = new StringBuilder();
-                for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
-                    StackTraceElement[] value = entry.getValue();
-                    sb.append("Thread: ");
-                    sb.append(entry.getKey().getName());
-                    sb.append("\n");
-                    for (StackTraceElement stackTraceElement : value) {
-                        sb.append("\tat ");
-                        sb.append(stackTraceElement);
-                        sb.append("\n");
-                    }
-                    sb.append("\n\n");
-                }
-                lf4.d("ANR thread dump\n".concat(sb.toString()));
-                lf4.j();
-                lf4.c(false);
-                return;
-            case 6:
-                a.w();
-                return;
-            case 7:
-                z.d(a.b);
-                Context context = a.b;
-                ExecutorService executorService = DictationLid.a;
-                if (context != null) {
-                    for (uo3 uo3Var : DictationAsr.W()) {
-                        if (DictationAsr.B(uo3Var) && DictationAsr.I(uo3Var)) {
-                            DictationLid.a(context, true, false);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 8:
-                if (((b) a.k()).hasServices()) {
-                    ((b) a.k()).onRequestPushToken();
-                    return;
-                }
-                if (o21.a) {
-                    a.k();
-                    lf4.b("No valid Google Play Services APK found.");
-                }
-                uma.g = "__NO_GOOGLE_PLAY_SERVICES__";
-                a.k();
-                PushListenerController.sendRegistrationToServer(2, null);
-                return;
-            case 9:
-                jq jqVar = ol0.B;
-                if (jqVar != null) {
-                    ArrayList arrayList = null;
-                    while (i < ol0.y) {
-                        if (((Bitmap[]) jqVar.d)[i] != null) {
-                            if (arrayList == null) {
-                                arrayList = new ArrayList();
-                            }
-                            arrayList.add(((Bitmap[]) jqVar.d)[i]);
-                        }
-                        ((Bitmap[]) jqVar.d)[i] = null;
-                        ((st5[]) jqVar.c)[i] = null;
-                        i++;
-                    }
-                    if (arrayList != null) {
-                        Utilities.e.b(new mf(arrayList, (byte) 3));
-                    }
-                    ol0.B = null;
-                    return;
-                }
-                return;
-            case 10:
-                return;
-            case 11:
-                Utilities.e.b(new uc((byte) 13));
-                return;
-            case 12:
-                ArrayList arrayList2 = new ArrayList();
-                LongSparseArray longSparseArray2 = new LongSparseArray();
-                try {
-                    File file = new File(gf4.A(4), "webhistory.dat");
-                    if (file.exists()) {
-                        SerializedData serializedData = new SerializedData(file);
-                        long readInt64 = serializedData.readInt64(true);
-                        for (long j = 0; j < readInt64; j++) {
-                            ?? tLObject = new TLObject();
-                            tLObject.readParams(serializedData, true);
-                            arrayList2.add(tLObject);
-                            longSparseArray2.put(tLObject.a, tLObject);
-                        }
-                    }
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                }
-                am.f3(new d40(arrayList2, longSparseArray2, (byte) 29));
-                return;
-            case 13:
-                try {
-                    File file2 = new File(gf4.A(4), "webhistory.dat");
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    long size = e3e.c.size();
-                    SerializedData serializedData2 = new SerializedData(true);
-                    serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = e3e.c;
-                    int size2 = arrayList3.size();
-                    int i6 = 0;
-                    while (i6 < size2) {
-                        Object obj2 = arrayList3.get(i6);
-                        i6++;
-                        ((w11) obj2).serializeToStream(serializedData2);
-                    }
-                    SerializedData serializedData3 = new SerializedData(serializedData2.length());
-                    serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = e3e.c;
-                    int size3 = arrayList4.size();
-                    while (i < size3) {
-                        Object obj3 = arrayList4.get(i);
-                        i++;
-                        ((w11) obj3).serializeToStream(serializedData3);
-                    }
-                    try {
-                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                        fileOutputStream.write(serializedData3.toByteArray());
-                        fileOutputStream.close();
-                        return;
-                    } catch (Exception e2) {
-                        lf4.g(e2, true);
-                        return;
-                    }
-                } catch (Exception e3) {
-                    lf4.g(e3, true);
-                    return;
-                }
-            case 14:
-                LaunchActivity launchActivity = LaunchActivity.I1;
-                if (launchActivity != null && !launchActivity.isFinishing()) {
-                    Intent intent = new Intent("android.intent.action.VIEW_DOWNLOADS");
-                    intent.setFlags(268468224);
-                    LaunchActivity.I1.startActivity(intent);
-                    return;
-                }
-                return;
-            case 15:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", djc.h(Q.getCurrentAccount()).e());
-                    Q.presentFragment(new hw1(bundle));
-                    return;
-                }
-                return;
-            case 16:
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != null) {
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", djc.h(Q2.getCurrentAccount()).e());
-                    bundle2.putInt("chatMode", 1);
-                    Q2.presentFragment(new hw1(bundle2));
-                    return;
-                }
-                return;
-            case 17:
-                oc9.b(true);
-                return;
-            case 18:
-                ru7 e4 = ru7.e();
-                Boolean bool = Boolean.TRUE;
-                e4.k(270, Boolean.FALSE, bool, bool);
-                return;
-            case 19:
-                int i7 = ChatActivityEnterView.W7;
-                return;
-            case 20:
-                MediaController.y().B0(0, 0, false, false);
-                return;
-            case 21:
-                MediaController.y().B0(0, 0, false, false);
-                return;
-            case 22:
-                ru7.e().k(102, 512);
-                return;
-            case 23:
-                PhotoViewer.r0().A(false, false);
-                return;
-            case 24:
-                PhotoViewer.r0().A(false, false);
-                return;
-            case 25:
-                ConnectionsManager.lambda$onProxyError$19();
-                return;
-            case 26:
-                break;
-            case 27:
-                return;
-            case 28:
-                mab.y0();
-                return;
-            default:
-                return;
+    public final void a() {
+        this.g = 0L;
+        if (this.d) {
+            b();
         }
-        while (i < 4) {
-            if (djc.h(i).o()) {
-                ConnectionsManager.getInstance(i).resumeNetworkMaybe();
-                Utilities.e.b(new uw2(px2.r(i), (byte) 3));
+    }
+
+    public final void b() {
+        ArrayList arrayList = this.b;
+        boolean z = this.e;
+        int i = this.a;
+        if (!z) {
+            this.e = true;
+            try {
+                String string = ij7.s1(i).a4.getString("ai_styles", null);
+                if (string != null) {
+                    SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
+                    TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                    if (TLdeserialize instanceof TL_aicompose.TL_tones) {
+                        this.c = ((TL_aicompose.TL_tones) TLdeserialize).hash;
+                        arrayList.clear();
+                        arrayList.addAll(((TL_aicompose.TL_tones) TLdeserialize).tones);
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
-            i++;
+        }
+        if (this.f < 0 && System.currentTimeMillis() - this.g >= 1800000) {
+            TL_aicompose.getTones gettones = new TL_aicompose.getTones();
+            gettones.hash = this.c;
+            this.f = ConnectionsManager.getInstance(i).sendRequestTyped(gettones, new tc((byte) 0), new c(this, (byte) 9));
         }
     }
 
-    public uc(Object obj, byte b) {
-        this.a = b;
+    public final void c() {
+        ov7.f(this.a).k(ov7.c4, this);
     }
 
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
+    public final void d() {
+        TL_aicompose.TL_tones tL_tones = new TL_aicompose.TL_tones();
+        tL_tones.hash = this.c;
+        tL_tones.tones.addAll(this.b);
+        SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
+        tL_tones.serializeToStream(serializedData);
+        ij7.s1(this.a).a4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

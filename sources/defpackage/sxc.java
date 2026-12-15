@@ -1,61 +1,102 @@
 package defpackage;
-
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class sxc implements View.OnClickListener {
+public final class sxc implements Runnable {
     public final byte a;
-    public final Object b;
+    public final wxc b;
 
-    public sxc(Object obj, byte b) {
+    public sxc(wxc wxcVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = wxcVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        float f;
+    public final void run() {
+        boolean z;
+        String str;
         byte b = this.a;
-        Object obj = this.b;
+        boolean z2 = true;
+        wxc wxcVar = this.b;
         switch (b) {
             case 0:
-                v11.w((Activity) obj, "https://fragment.com/", false);
+                if (wxcVar.c == 3) {
+                    if (!wxcVar.b.c()) {
+                        wxcVar.k("draft gone", true);
+                        return;
+                    } else {
+                        bm.g3(this, 300L);
+                        return;
+                    }
+                }
                 return;
             case 1:
-                ((eyc) obj).dismiss();
-                return;
-            case 2:
-                m0d m0dVar = (m0d) obj;
-                if (!m0dVar.y && m0dVar.r && !m0dVar.h.b()) {
-                    m0dVar.h.setProgress(0.0f);
-                    m0dVar.h.d();
+                float[] fArr = wxcVar.W;
+                if (wxcVar.c == 4) {
+                    if (wxcVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        if (fArr[2] > 0.5f) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (Math.abs(f - wxcVar.Q) > 5.0E-4f || Math.abs(f2 - wxcVar.R) > 5.0E-4f || z != wxcVar.U) {
+                            if (z && !wxcVar.U) {
+                                wxcVar.S = wxcVar.Q;
+                                wxcVar.T = wxcVar.R;
+                            }
+                            if (z != wxcVar.U) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                if (z) {
+                                    str = "drag";
+                                } else {
+                                    str = "release";
+                                }
+                                sb.append(str);
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(wxcVar.P);
+                                sb.append(" frozen=");
+                                if (wxcVar.g0 == null) {
+                                    z2 = false;
+                                }
+                                sb.append(z2);
+                                zf4.b(sb.toString());
+                            }
+                            wxcVar.Q = f;
+                            wxcVar.R = f2;
+                            wxcVar.U = z;
+                            wxcVar.p();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z3 : wxcVar.h(wxcVar.b(), wxcVar.Q, wxcVar.R)) {
+                                    if (z3) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder l = ms9.l(i, "VoiceLive: field: trim applied, ", " of ");
+                                l.append(wxcVar.b().size());
+                                l.append(" words cut, text ");
+                                l.append(wxcVar.n.length());
+                                l.append(" chars");
+                                zf4.b(l.toString());
+                            }
+                        }
+                    }
+                    bm.g3(this, 50L);
                     return;
                 }
                 return;
-            case 3:
-                y1d y1dVar = (y1d) obj;
-                y1dVar.b(!y1dVar.E);
-                return;
-            case 4:
-                k2d k2dVar = ((o2d) obj).c;
-                k2dVar.requestFocus();
-                am.H3(k2dVar);
-                return;
-            case 5:
-                ((nxc) obj).run();
-                return;
             default:
-                b6d b6dVar = (b6d) obj;
-                ri2 ri2Var = b6dVar.a;
-                ri2Var.c(!ri2Var.b(), true);
-                b6dVar.c.setEnabled(b6dVar.a.b());
-                ViewPropertyAnimator animate = b6dVar.c.animate();
-                if (b6dVar.a.b()) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
+                if (wxcVar.c != 0) {
+                    wxcVar.t();
+                    if (wxcVar.c != 0) {
+                        bm.g3(this, 250L);
+                        return;
+                    }
+                    return;
                 }
-                animate.alpha(f).start();
                 return;
         }
     }

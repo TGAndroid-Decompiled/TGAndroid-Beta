@@ -1,26 +1,20 @@
 package defpackage;
-public final class lf1 extends xmb implements Comparable {
-    public long s;
 
-    @Override
-    public final int compareTo(Object obj) {
-        lf1 lf1Var = (lf1) obj;
-        if (isEndOfStream() != lf1Var.isEndOfStream()) {
-            if (isEndOfStream()) {
-                return 1;
-            }
-            return -1;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+public final class lf1 {
+    public static final wa c = new wa((byte) 18);
+    public final h73 a;
+    public final int b;
+
+    public lf1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
+        int i5;
+        if (z) {
+            i5 = i3;
+        } else {
+            i5 = -16777216;
         }
-        long j = this.e - lf1Var.e;
-        if (j == 0) {
-            j = this.s - lf1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        if (j > 0) {
-            return 1;
-        }
-        return -1;
+        this.a = new h73(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, i5, Integer.MIN_VALUE, 0.0f, 0);
+        this.b = i4;
     }
 }

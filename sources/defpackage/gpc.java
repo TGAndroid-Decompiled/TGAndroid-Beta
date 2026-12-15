@@ -1,18 +1,6 @@
 package defpackage;
+public interface gpc {
+    boolean j();
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class gpc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = spc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
-
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
-    }
+    void v(boolean z, float[] fArr);
 }

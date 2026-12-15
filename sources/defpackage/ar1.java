@@ -1,21 +1,19 @@
 package defpackage;
-public final class ar1 implements pe9 {
-    public final hw1 a;
 
-    public ar1(hw1 hw1Var) {
-        this.a = hw1Var;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class ar1 extends j14 {
+    public final gw1 M1;
+
+    public ar1(gw1 gw1Var, e eVar, Activity activity, rxb rxbVar, ArrayList arrayList) {
+        super(eVar, activity, rxbVar, arrayList);
+        this.M1 = gw1Var;
     }
 
     @Override
-    public final boolean mo14c(float r10, float r11, int r12, android.view.View r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar1.mo14c(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void n(float f) {
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.x6(false, true, 0.0f);
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
-public final class wnf extends isf {
+public final class wnf extends buf {
     private static final wnf zzb;
     private int zzd;
-    private long zze;
+    private boolean zze;
     private boolean zzf;
-    private long zzg;
+    private boolean zzg;
     private boolean zzh;
+    private int zzi;
+    private int zzj;
+    private boolean zzk;
 
     static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(wnf.class, isfVar);
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(wnf.class, bufVar);
     }
 
     @Override
-    public final Object h(int i, isf isfVar) {
+    public final Object h(int i, buf bufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +28,12 @@ public final class wnf extends isf {
                         }
                         return zzb;
                     }
-                    return new hsf(zzb);
+                    return new auf(zzb);
                 }
-                return new isf();
+                return new buf();
             }
-            return new fuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+            oef oefVar = oef.w;
+            return new yvf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", oefVar, "zzj", oefVar, "zzk"});
         }
         return (byte) 1;
     }

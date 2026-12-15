@@ -1,82 +1,63 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-public final class via extends AbstractSet {
-    public final nu5 a;
-    public final nu5 b;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class via {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public via(nu5 nu5Var, nu5 nu5Var2) {
-        this.a = nu5Var;
-        this.b = nu5Var2;
+    static {
+        String str = gmc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public via(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        a7f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.a.contains(obj) && this.b.contains(obj)) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof via)) {
+            return false;
+        }
+        via viaVar = (via) obj;
+        if (this.a == viaVar.a && Objects.equals(this.b, viaVar.b)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
-            return true;
-        }
-        return false;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    @Override
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new b06(this);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.contains(obj)) {
-                i++;
-            }
-        }
-        return i;
+    public via(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

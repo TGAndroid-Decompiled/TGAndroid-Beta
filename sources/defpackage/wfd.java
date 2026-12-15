@@ -1,16 +1,19 @@
 package defpackage;
-public final class wfd {
-    public final sd6 a;
-    public final hb4[] b;
-    public final boolean c;
-    public final short d;
-    public final ah9 e;
 
-    public wfd(ah9 ah9Var, sd6 sd6Var, hb4[] hb4VarArr, boolean z, int i) {
-        this.e = ah9Var;
-        this.a = sd6Var;
-        this.b = hb4VarArr;
-        this.c = z;
-        this.d = i;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class wfd extends afd {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            ffd.b(parcel);
+            b((Bundle) ffd.a(parcel));
+            return true;
+        }
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

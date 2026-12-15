@@ -1,19 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class geb {
-    public int a;
-    public String b;
-    public TLRPC.Photo c;
-    public TLRPC.Document d;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class geb extends FrameLayout implements oxb {
+    public rxb a;
+    public ShapeDrawable b;
+    public View c;
 
-    public static geb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
-        ?? obj = new Object();
-        obj.a = tL_storyAlbum.album_id;
-        obj.b = tL_storyAlbum.title;
-        obj.c = tL_storyAlbum.icon_photo;
-        obj.d = tL_storyAlbum.icon_video;
-        return obj;
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                vxb.A1(vxb.p1(0.12f, vxb.u0(vxb.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -9,12 +9,12 @@ import org.telegram.tgnet.TLRPC;
 public final class g51 extends FrameLayout {
     public float E;
     public final int a;
-    public final zc0 b;
-    public final lf0 c;
+    public final ad0 b;
+    public final mf0 c;
     public final LinearLayout d;
-    public final io e;
-    public final io f;
-    public final cl2 h;
+    public final jo e;
+    public final jo f;
+    public final ol2 h;
     public final ImageView n;
     public boolean r;
     public long s;
@@ -22,82 +22,82 @@ public final class g51 extends FrameLayout {
     public int x;
     public String y;
 
-    public g51(hw1 hw1Var, ewb ewbVar, Activity activity) {
+    public g51(gw1 gw1Var, rxb rxbVar, Activity activity) {
         super(activity);
         int i;
-        this.a = hw1Var.getCurrentAccount();
+        this.a = gw1Var.getCurrentAccount();
         this.r = false;
-        lf0 lf0Var = new lf0(activity);
-        this.c = lf0Var;
-        TLRPC.User X1 = hw1Var.getMessagesController().X1(Long.valueOf(this.w));
-        zc0 zc0Var = new zc0((ewb) null);
-        this.b = zc0Var;
-        zc0Var.q(X1);
-        lf0Var.setRoundRadius(am.M(16.0f));
-        lf0Var.g(X1, zc0Var);
-        addView(lf0Var, b1f.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
+        mf0 mf0Var = new mf0(activity);
+        this.c = mf0Var;
+        TLRPC.User X1 = gw1Var.getMessagesController().X1(Long.valueOf(this.w));
+        ad0 ad0Var = new ad0((rxb) null);
+        this.b = ad0Var;
+        ad0Var.q(X1);
+        mf0Var.setRoundRadius(bm.M(16.0f));
+        mf0Var.g(X1, ad0Var);
+        addView(mf0Var, x2f.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
-        io ioVar = new io(activity, false, false, false);
-        this.e = ioVar;
-        ioVar.n = false;
-        ioVar.getDrawable().r(true, false);
-        ioVar.setTypeface(am.o());
-        ioVar.setTextSize(am.M(14.0f));
-        ioVar.setText(rjc.r(X1));
-        hxb.U(ioVar, jwb.G6, ewbVar);
-        ioVar.setEllipsizeByGradient(true);
-        linearLayout.addView(ioVar, b1f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
-        io ioVar2 = new io(activity, false, false, false);
-        this.f = ioVar2;
-        ioVar2.n = false;
-        ioVar2.getDrawable().r(true, false);
-        ioVar2.setTextSize(am.M(13.0f));
-        ioVar2.setText(jh6.M0(2131753686, null));
-        hxb.U(ioVar2, jwb.Xe, ewbVar);
-        ioVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(ioVar2, b1f.o(-1, 17));
-        addView(linearLayout, b1f.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
-        cl2 cl2Var = new cl2(activity);
-        this.h = cl2Var;
-        cl2Var.getDrawable().r(true, true);
-        cl2Var.b(0.75f, 350L, r63.h);
-        cl2Var.setScaleProperty(0.6f);
-        cl2Var.setTypeface(am.o());
-        int M = am.M(14.0f);
-        int i2 = jwb.Di;
-        int w0 = jwb.w0(i2, ewbVar);
-        int v = jwb.v(jwb.w0(i2, ewbVar), jwb.r1(0.12f, -1));
-        pg0 i0 = jwb.i0(M, M, M, M, w0, v, v);
-        dxb M2 = hxb.M(i2);
-        cl2Var.setBackground(i0);
-        hxb.j(cl2Var, i0, M2, null, ewbVar);
-        cl2Var.setTextSize(am.M(14.0f));
-        cl2Var.setGravity(5);
-        hxb.U(cl2Var, jwb.Hi, ewbVar);
-        cl2Var.setPadding(am.M(13.0f), 0, am.M(13.0f), 0);
-        cl2Var.setOnClickListener(new k1(this, (byte) 26));
-        cl2Var.setOnWidthUpdatedListener(new f51(this, (byte) 0));
+        jo joVar = new jo(activity, false, false, false);
+        this.e = joVar;
+        joVar.n = false;
+        joVar.getDrawable().r(true, false);
+        joVar.setTypeface(bm.o());
+        joVar.setTextSize(bm.M(14.0f));
+        joVar.setText(klc.r(X1));
+        xyb.U(joVar, vxb.A6, rxbVar);
+        joVar.setEllipsizeByGradient(true);
+        linearLayout.addView(joVar, x2f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
+        jo joVar2 = new jo(activity, false, false, false);
+        this.f = joVar2;
+        joVar2.n = false;
+        joVar2.getDrawable().r(true, false);
+        joVar2.setTextSize(bm.M(13.0f));
+        joVar2.setText(fi6.M0(2131753686, null));
+        xyb.U(joVar2, vxb.Re, rxbVar);
+        joVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(joVar2, x2f.o(-1, 17));
+        addView(linearLayout, x2f.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
+        ol2 ol2Var = new ol2(activity);
+        this.h = ol2Var;
+        ol2Var.getDrawable().r(true, true);
+        ol2Var.b(0.75f, 350L, f73.h);
+        ol2Var.setScaleProperty(0.6f);
+        ol2Var.setTypeface(bm.o());
+        int M = bm.M(14.0f);
+        int i2 = vxb.xi;
+        int u0 = vxb.u0(i2, rxbVar);
+        int s = vxb.s(vxb.u0(i2, rxbVar), vxb.p1(0.12f, -1));
+        tv9 g0 = vxb.g0(M, M, M, M, u0, s, s);
+        tyb M2 = xyb.M(i2);
+        ol2Var.setBackground(g0);
+        xyb.j(ol2Var, g0, M2, null, rxbVar);
+        ol2Var.setTextSize(bm.M(14.0f));
+        ol2Var.setGravity(5);
+        xyb.U(ol2Var, vxb.Bi, rxbVar);
+        ol2Var.setPadding(bm.M(13.0f), 0, bm.M(13.0f), 0);
+        ol2Var.setOnClickListener(new k1(this, (byte) 26));
+        ol2Var.setOnWidthUpdatedListener(new f51(this, (byte) 0));
         if (this.r) {
             i = 2131753687;
         } else {
             i = 2131753684;
         }
-        cl2Var.setText(jh6.M0(i, null));
-        addView(cl2Var, b1f.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
+        ol2Var.setText(fi6.M0(i, null));
+        addView(ol2Var, x2f.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         this.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232247);
-        int i3 = jwb.i6;
-        pg0 N = jwb.N(jwb.w0(i3, ewbVar), 0, 0);
-        dxb M3 = hxb.M(i3);
-        imageView.setBackground(N);
-        hxb.j(imageView, N, null, M3, ewbVar);
-        hxb.s(imageView, jwb.Ue, ewbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setOnClickListener(new c0(this, hw1Var, ewbVar, (byte) 11));
-        addView(imageView, b1f.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
+        int i3 = vxb.c6;
+        tv9 K = vxb.K(vxb.u0(i3, rxbVar), 0, 0);
+        tyb M3 = xyb.M(i3);
+        imageView.setBackground(K);
+        xyb.j(imageView, K, null, M3, rxbVar);
+        xyb.s(imageView, vxb.Oe, rxbVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setOnClickListener(new c0(this, gw1Var, rxbVar, (byte) 11));
+        addView(imageView, x2f.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
     }
 
     public final void a(int i, long j, long j2, String str) {
@@ -112,29 +112,29 @@ public final class g51 extends FrameLayout {
             z = false;
         }
         this.r = z;
-        TLRPC.User X1 = li7.s1(this.a).X1(Long.valueOf(j2));
-        zc0 zc0Var = this.b;
-        zc0Var.q(X1);
-        this.c.g(X1, zc0Var);
-        this.e.setText(rjc.r(X1));
+        TLRPC.User X1 = ij7.s1(this.a).X1(Long.valueOf(j2));
+        ad0 ad0Var = this.b;
+        ad0Var.q(X1);
+        this.c.g(X1, ad0Var);
+        this.e.setText(klc.r(X1));
         if (this.r) {
             i2 = 2131753685;
         } else {
             i2 = 2131753686;
         }
-        this.f.setText(jh6.M0(i2, null));
+        this.f.setText(fi6.M0(i2, null));
         if (this.r) {
             i3 = 2131753687;
         } else {
             i3 = 2131753684;
         }
-        this.h.setText(jh6.M0(i3, null));
+        this.h.setText(fi6.M0(i3, null));
     }
 
     public final void b() {
         float f = this.E;
-        cl2 cl2Var = this.h;
-        float c = cl2Var.getDrawable().c() + f + cl2Var.getPaddingLeft() + cl2Var.getPaddingRight() + am.M(12.0f);
+        ol2 ol2Var = this.h;
+        float c = ol2Var.getDrawable().c() + f + ol2Var.getPaddingLeft() + ol2Var.getPaddingRight() + bm.M(12.0f);
         this.e.setRightPadding(c);
         this.f.setRightPadding(c);
     }

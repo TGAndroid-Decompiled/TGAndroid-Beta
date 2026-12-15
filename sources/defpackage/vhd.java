@@ -1,45 +1,62 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class vhd extends thd {
-    public static final vhd w = new vhd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
+public final class vhd extends eid {
+    public final th0 b;
 
-    public vhd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public vhd(int i, th0 th0Var) {
+        super(i);
+        this.b = th0Var;
     }
 
     @Override
-    public final Object get(int i) {
-        ycf.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
     @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, a37.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
     @Override
-    public final int m() {
-        return this.s ? 1 : 0;
+    public final void c(bza bzaVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        th0 th0Var = this.b;
+        ((Map) bzaVar.b).put(th0Var, valueOf);
+        th0Var.b(new vid(bzaVar, th0Var));
     }
 
     @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public final void d(bhd bhdVar) {
+        try {
+            th0 th0Var = this.b;
+            try {
+                try {
+                    th0Var.n(bhdVar.b);
+                } catch (DeadObjectException e) {
+                    th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

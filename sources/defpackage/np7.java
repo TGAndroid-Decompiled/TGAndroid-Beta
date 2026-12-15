@@ -1,18 +1,10 @@
 package defpackage;
-public final class np7 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int f;
 
-    public np7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = i4;
+import java.io.Serializable;
+import java.util.ArrayList;
+public final class np7 implements gpb, Serializable {
+    @Override
+    public final Object get() {
+        return new ArrayList(2);
     }
 }

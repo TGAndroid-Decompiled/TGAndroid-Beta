@@ -1,23 +1,42 @@
 package defpackage;
+public final class t7a {
+    public final w7a a;
+    public final w7a b;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class t7a extends a9a {
-    public final View R;
-    public final TL_stars.TL_starGiftUnique S;
-    public final u7a T;
-
-    public t7a(u7a u7aVar, Context context, t8a t8aVar, View view, n8a n8aVar, ewb ewbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(u7aVar.e, context, t8aVar, view, n8aVar, ewbVar);
-        this.T = u7aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public t7a(w7a w7aVar, w7a w7aVar2) {
+        this.a = w7aVar;
+        this.b = w7aVar2;
     }
 
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && t7a.class == obj.getClass()) {
+                t7a t7aVar = (t7a) obj;
+                if (this.a.equals(t7aVar.a) && this.b.equals(t7aVar.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        w7a w7aVar = this.a;
+        sb.append(w7aVar);
+        w7a w7aVar2 = this.b;
+        if (w7aVar.equals(w7aVar2)) {
+            str = "";
+        } else {
+            str = ", " + w7aVar2;
+        }
+        return o40.l(sb, str, "]");
     }
 }

@@ -1,61 +1,50 @@
 package defpackage;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class uj6 {
-    public final String a;
-    public final LocusId b;
+import java.util.ArrayList;
+public final class uj6 implements Runnable {
+    public final byte a;
+    public final zj6 b;
+    public final yj6 c;
 
-    public uj6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = sd.c(str);
+    public uj6(zj6 zj6Var, yj6 yj6Var, byte b) {
+        this.a = b;
+        this.b = zj6Var;
+        this.c = yj6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yj6 yj6Var = this.c;
+        zj6 zj6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = zj6Var.J;
+                arrayList.remove(yj6Var);
+                zj6Var.K.l(yj6Var.a);
+                if (arrayList.isEmpty()) {
+                    zj6.s();
+                }
+                ov7.e().k(286, new Object[0]);
                 return;
-            } else {
-                this.b = null;
+            case 1:
+                ArrayList arrayList2 = zj6Var.J;
+                arrayList2.remove(yj6Var);
+                zj6Var.K.l(yj6Var.a);
+                if (arrayList2.isEmpty()) {
+                    zj6.s();
+                }
+                ov7.e().k(286, new Object[0]);
                 return;
-            }
+            default:
+                ArrayList arrayList3 = zj6Var.J;
+                arrayList3.remove(yj6Var);
+                zj6Var.K.l(yj6Var.a);
+                if (arrayList3.isEmpty()) {
+                    zj6.s();
+                }
+                ov7.e().k(286, new Object[0]);
+                return;
         }
-        ih6.i("id cannot be empty");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uj6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((uj6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

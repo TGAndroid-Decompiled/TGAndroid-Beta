@@ -1,55 +1,37 @@
 package defpackage;
-public final class ov2 extends nv2 implements v6a {
-    public final long i;
-    public final long j;
 
-    public ov2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ov2 extends c4 {
+    public static final Parcelable.Creator<ov2> CREATOR = new xwe((byte) 24);
+    public final wv9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
+
+    public ov2(wv9 wv9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = wv9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
-    public final long a() {
-        return this.j;
-    }
-
-    @Override
-    public final long b() {
-        return this.b;
-    }
-
-    @Override
-    public final long e(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override
-    public final p6a f(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                s6a s6aVar = new s6a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new p6a(s6aVar, s6aVar);
-            }
-        }
-        return super.f(j);
-    }
-
-    @Override
-    public final int g() {
-        return this.e;
-    }
-
-    @Override
-    public final long h() {
-        long j = this.i;
-        if (j != -9223372036854775807L) {
-            return j;
-        }
-        return this.f;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 1, this.a, i);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        c9f.g(parcel, 4, this.d);
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        c9f.g(parcel, 6, this.f);
+        c9f.s(parcel, r);
     }
 }

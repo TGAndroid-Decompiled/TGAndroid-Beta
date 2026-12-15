@@ -41,13 +41,13 @@ public final class wx0 extends v32 {
                 fy0 fy0Var = (fy0) this.e0;
                 hr0 hr0Var = fy0Var.o0;
                 if (hr0Var != null) {
-                    hr0Var.setTranslationY(am.M(24.0f) + f);
+                    hr0Var.setTranslationY(bm.M(24.0f) + f);
                 }
                 FrameLayout frameLayout = fy0Var.r0;
                 if (frameLayout != null) {
-                    int currentActionBarHeight = a.getCurrentActionBarHeight() - am.M(24.0f);
-                    int M = am.M(70.0f) + fy0Var.n.top;
-                    frameLayout.setTranslationY(fy0Var.x.getTranslationY() + am.X1(fy0Var.h0, currentActionBarHeight, M));
+                    int currentActionBarHeight = a.getCurrentActionBarHeight() - bm.M(24.0f);
+                    int M = bm.M(70.0f) + fy0Var.n.top;
+                    frameLayout.setTranslationY(fy0Var.x.getTranslationY() + bm.X1(fy0Var.h0, currentActionBarHeight, M));
                     return;
                 }
                 return;

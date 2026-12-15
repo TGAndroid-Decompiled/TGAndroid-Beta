@@ -1,17 +1,17 @@
 package defpackage;
+public final class bge implements cz7 {
+    public static final bge a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class bge implements wl9 {
-    public final Status a;
-    public final int b;
-
-    public bge(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

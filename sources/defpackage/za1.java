@@ -1,166 +1,150 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
 import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
-public final class za1 extends ViewGroup {
-    public final ya1 E;
-    public final FrameLayout a;
-    public final puc b;
-    public final int c;
-    public final int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class za1 extends View {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public final ad0 c;
+    public final ql0 d;
+    public final ql0 e;
+    public final Paint f;
+    public final Paint h;
     public float n;
-    public volatile long r;
-    public volatile int s;
-    public volatile int w;
-    public volatile boolean x;
-    public final xa1 y;
+    public float r;
+    public float s;
+    public boolean w;
+    public long x;
 
-    public za1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.c = am.M(6.0f);
-        this.d = am.M(6.0f);
-        this.h = true;
-        this.y = new xa1(this, (byte) 0);
-        this.E = new ya1(this, (byte) 0);
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        frameLayout.setBackgroundColor(-14999773);
-        frameLayout.setOutlineProvider(new lm0(this, (byte) 2));
-        frameLayout.setClipToOutline(true);
-        frameLayout.setElevation(am.M(2.0f));
-        puc pucVar = new puc(launchActivity, false, true, false, false);
-        this.b = pucVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        ouc oucVar = pucVar.d;
-        oucVar.setScalingType(scalingType);
-        oucVar.setEnableHardwareScaler(true);
-        oucVar.setMirror(true);
-        pucVar.b0 = (byte) 0;
-        View view = pucVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        frameLayout.addView(pucVar);
-        frameLayout.setAlpha(0.0f);
-        frameLayout.setScaleX(0.6f);
-        frameLayout.setScaleY(0.6f);
-        frameLayout.setVisibility(4);
-        addView(frameLayout);
+    public za1(Context context) {
+        super(context);
+        this.a = new ImageReceiver(this);
+        this.b = new ImageReceiver(this);
+        this.c = new ad0((rxb) null);
+        ql0 ql0Var = new ql0(9);
+        this.d = ql0Var;
+        ql0 ql0Var2 = new ql0(12);
+        this.e = ql0Var2;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint();
+        this.h = paint2;
+        paint2.setColor(Integer.MIN_VALUE);
+        paint.setColor(vxb.v0(null, vxb.Zg, false));
+        ql0Var.a = 48.0f;
+        ql0Var.b = 58.999996f;
+        ql0Var2.a = 51.0f;
+        ql0Var2.b = 61.0f;
+        ql0Var.b();
+        ql0Var2.b();
     }
 
-    public final void a() {
-        if (this.e) {
-            return;
+    public final void a(TLObject tLObject) {
+        qt5 qt5Var;
+        qt5 a;
+        ad0 ad0Var = this.c;
+        ad0Var.o(tLObject);
+        this.a.U(tLObject, ad0Var, null);
+        if (tLObject instanceof TLRPC.User) {
+            a = qt5.l(wkc.t0, 1, (TLRPC.User) tLObject);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            a = qt5.a(1, (TLRPC.Chat) tLObject);
+        } else {
+            qt5Var = null;
+            this.b.d0(qt5Var, "50_50_b", new ColorDrawable(vxb.v0(null, vxb.ch, false)), null, tLObject, 0);
+            invalidate();
         }
-        this.e = true;
-        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.addExtraLocalSink(this.E);
-        }
-        c();
-    }
-
-    public final void b() {
-        if (!this.e) {
-            return;
-        }
-        this.e = false;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.removeExtraLocalSink(this.E);
-        }
-        am.r(this.y);
-        this.x = false;
-        this.b.d.e();
-    }
-
-    public final void c() {
-        boolean z;
-        boolean z2;
-        float f;
-        boolean z3;
-        if (this.e) {
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && sharedInstance.getVideoState(false) == 2 && !sharedInstance.isScreencast()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (SystemClock.elapsedRealtime() - this.r < 1000) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
-                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
-                this.h = isFrontFaceCamera;
-                this.b.d.setMirror(isFrontFaceCamera);
-            }
-            int i = this.s;
-            int i2 = this.w;
-            if (i > 0 && i2 > 0) {
-                f = i / i2;
-            } else {
-                f = 0.0f;
-            }
-            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
-                this.n = f;
-                requestLayout();
-            }
-            if (z && z2) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            FrameLayout frameLayout = this.a;
-            if (this.f == z3) {
-                return;
-            }
-            this.f = z3;
-            frameLayout.animate().cancel();
-            if (z3) {
-                frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(r63.h).withEndAction(null).start();
-                return;
-            }
-            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(r63.g).withEndAction(new xa1(this, (byte) 1)).start();
-        }
+        qt5Var = a;
+        this.b.d0(qt5Var, "50_50_b", new ColorDrawable(vxb.v0(null, vxb.ch, false)), null, tLObject, 0);
+        invalidate();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        int i6 = (i3 - i) - i5;
-        FrameLayout frameLayout = this.a;
-        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
-        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
-        frameLayout.setPivotY(0.0f);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+        this.b.I();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+        this.b.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int height;
+        long min;
         float f;
-        float f2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
+        int width = getWidth();
+        float f2 = width;
+        float height2 = getHeight();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(0.0f, 0.0f, f2, height2);
+        imageReceiver.h(canvas, null);
+        canvas.drawRect(0.0f, 0.0f, f2, height2, this.h);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.x;
+        if (j == 0) {
+            min = 16;
+        } else {
+            min = Math.min(48L, uptimeMillis - j);
+        }
+        this.x = uptimeMillis;
         float f3 = this.n;
-        if (f3 <= 0.0f) {
-            f3 = 0.75f;
+        float f4 = (float) min;
+        this.n = (Math.min(1.0f, f4 / 120.0f) * (this.r - f3)) + f3;
+        float f5 = this.s;
+        if (this.w) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        float sqrt = (float) Math.sqrt(((0.1f * f) * f2) / f3);
-        float f4 = f3 * sqrt;
-        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f4), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f4 * min)), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), 1073741824));
+        this.s = (Math.min(1.0f, f4 / 200.0f) * (f - f5)) + f5;
+        float min2 = Math.min(width, height) * 0.42f;
+        float f6 = f2 / 2.0f;
+        float min3 = (height2 / 2.0f) - (Math.min(width, height) * 0.04f);
+        if (this.s > 0.01f) {
+            float f7 = this.n;
+            ql0 ql0Var = this.e;
+            ql0Var.e(f7, 1.0f);
+            float f8 = this.n;
+            ql0 ql0Var2 = this.d;
+            ql0Var2.e(f8, 1.0f);
+            float f9 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
+            canvas.save();
+            canvas.translate(f6, min3);
+            canvas.scale(f9, f9);
+            int i = (int) (this.s * 76.0f);
+            Paint paint = this.f;
+            paint.setAlpha(i);
+            ql0Var.a(0.0f, 0.0f, canvas, paint);
+            paint.setAlpha((int) (this.s * 110.0f));
+            ql0Var2.a(0.0f, 0.0f, canvas, paint);
+            canvas.restore();
+        }
+        float f10 = (this.n * 0.2f * this.s) + 1.0f;
+        float f11 = min2 / 2.0f;
+        ImageReceiver imageReceiver2 = this.a;
+        imageReceiver2.q0((int) f11);
+        imageReceiver2.i0(f6 - f11, min3 - f11, min2, min2);
+        canvas.save();
+        canvas.scale(f10, f10, f6, min3);
+        imageReceiver2.h(canvas, null);
+        canvas.restore();
+        if (this.s <= 0.01f && Math.abs(this.r - this.n) <= 0.005f) {
+            this.x = 0L;
+        } else {
+            invalidate();
+        }
     }
 }

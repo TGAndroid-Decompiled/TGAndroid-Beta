@@ -12,56 +12,56 @@ import java.util.Locale;
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
-public final class at0 extends FrameLayout implements u9d, ko5 {
+public final class at0 extends FrameLayout implements obd, fp5 {
     public boolean E;
     public boolean F;
     public boolean G;
     public final int a;
     public final long b;
-    public final ewb c;
+    public final rxb c;
     public final ws0 d;
-    public final v9d e;
-    public final id f;
-    public final vb h;
+    public final pbd e;
+    public final jd f;
+    public final wb h;
     public final FrameLayout n;
-    public final l61 r;
+    public final o61 r;
     public final int s;
-    public q9d w;
+    public kbd w;
     public final Rect x;
     public int y;
 
-    public at0(Context context, int i, long j, ewb ewbVar, ws0 ws0Var) {
+    public at0(Context context, int i, long j, rxb rxbVar, ws0 ws0Var) {
         super(context);
         this.x = new Rect();
         this.F = true;
         this.a = i;
         this.b = j;
-        this.c = ewbVar;
+        this.c = rxbVar;
         this.d = ws0Var;
-        this.e = new v9d(this, am.p);
-        this.s = jwb.w0(jwb.d6, ewbVar);
-        id idVar = new id(context, ws0Var);
-        this.f = idVar;
-        idVar.setFillViewport(true);
-        idVar.setVerticalScrollBarEnabled(false);
-        idVar.setOverScrollMode(2);
-        vb vbVar = new vb((byte) 2, context, this);
-        this.h = vbVar;
-        idVar.addView(vbVar, new FrameLayout.LayoutParams(-1, -2));
-        addView(idVar, b1f.c(-1.0f, -1));
+        this.e = new pbd(this, bm.p);
+        this.s = vxb.u0(vxb.X5, rxbVar);
+        jd jdVar = new jd(context, ws0Var);
+        this.f = jdVar;
+        jdVar.setFillViewport(true);
+        jdVar.setVerticalScrollBarEnabled(false);
+        jdVar.setOverScrollMode(2);
+        wb wbVar = new wb((byte) 2, context, this);
+        this.h = wbVar;
+        jdVar.addView(wbVar, new FrameLayout.LayoutParams(-1, -2));
+        addView(jdVar, x2f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.n = frameLayout;
-        l61 i2 = gwb.i(24, ewbVar, context, true);
+        o61 i2 = c4c.i(24, rxbVar, context, true);
         this.r = i2;
         i2.setOnClickListener(new k1(this, (byte) 23));
-        frameLayout.addView(i2, b1f.d(-1, 48.0f, 119, 16.0f, 12.0f, 16.0f, 12.0f));
-        addView(frameLayout, b1f.e(-1, -2, 80));
+        frameLayout.addView(i2, x2f.d(-1, 48.0f, 119, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, x2f.e(-1, -2, 80));
         k();
     }
 
     @Override
-    public final void a(anb anbVar, RectF rectF) {
-        anbVar.b = true;
+    public final void a(lob lobVar, RectF rectF) {
+        lobVar.b = true;
     }
 
     @Override
@@ -71,44 +71,59 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
 
     public final void c() {
         g();
-        q9d q9dVar = this.w;
-        if (q9dVar != null) {
-            g9d g = j9d.g(q9dVar);
+        kbd kbdVar = this.w;
+        if (kbdVar != null) {
+            bbd g = ebd.g(kbdVar);
             if (g != null) {
                 g.p = null;
             }
-            q9d q9dVar2 = this.w;
-            g9d g2 = j9d.g(q9dVar2);
+            kbd kbdVar2 = this.w;
+            bbd g2 = ebd.g(kbdVar2);
             if (g2 != null && g2.o) {
-                j9d.i();
+                ebd.i();
                 g2.p = null;
-                j9d.a.remove(g2.a);
-                q9dVar2.n();
-                q9dVar2.f = null;
-                q9dVar2.g = null;
-                q9dVar2.d = null;
-                j9d.F();
+                ebd.a.remove(g2.a);
+                kbdVar2.n();
+                kbdVar2.f = null;
+                kbdVar2.g = null;
+                kbdVar2.d = null;
+                ebd.F();
             }
             this.w = null;
         }
         this.e.r();
     }
 
-    public final void e() {
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.drawColor(this.s);
+        if (!canvas.isHardwareAccelerated()) {
+            return;
+        }
+        canvas.save();
+        wb wbVar = this.h;
+        int left = wbVar.getLeft();
+        jd jdVar = this.f;
+        canvas.translate(left - jdVar.getScrollX(), wbVar.getTop() - jdVar.getScrollY());
+        this.e.c(canvas, wbVar.getWidth());
+        canvas.restore();
+    }
+
+    public final void f() {
         boolean o;
         String d;
         String str;
         if (!this.G && this.w != null && this.E && this.F && getWidth() > 0 && getHeight() > 0) {
             this.G = true;
             this.w.m(getWidth());
-            h();
-            q9d q9dVar = this.w;
-            int[] iArr = bad.a;
-            ewb ewbVar = this.c;
-            if (ewbVar != null) {
-                o = ewbVar.b();
+            i();
+            kbd kbdVar = this.w;
+            int[] iArr = vbd.a;
+            rxb rxbVar = this.c;
+            if (rxbVar != null) {
+                o = rxbVar.a();
             } else {
-                o = jwb.I.o();
+                o = vxb.I.o();
             }
             try {
                 JSONObject jSONObject = new JSONObject();
@@ -118,58 +133,43 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
                     str = "light";
                 }
                 jSONObject.put("colorScheme", str);
-                JSONObject u = fy0.u(ewbVar, true);
+                JSONObject u = fy0.u(rxbVar, true);
                 if (u != null) {
                     jSONObject.put("params", u);
                 }
-                JSONObject f = bad.f();
+                JSONObject f = vbd.f();
                 f.put("padding", "8px 16px");
                 jSONObject.put("text", f);
                 d = jSONObject.toString();
             } catch (Exception e) {
-                lf4.g(e, true);
-                d = bad.d(o);
+                zf4.g(e, true);
+                d = vbd.d(o);
             }
-            q9dVar.k(d);
-            q9d q9dVar2 = this.w;
-            v9d v9dVar = this.e;
-            v9dVar.b(q9dVar2);
-            v9dVar.q(true);
-            g9d g = j9d.g(this.w);
+            kbdVar.k(d);
+            kbd kbdVar2 = this.w;
+            pbd pbdVar = this.e;
+            pbdVar.b(kbdVar2);
+            pbdVar.q(true);
+            bbd g = ebd.g(this.w);
             if (g != null) {
                 g.p = this;
             }
-            j9d.u(this.w);
-            vb vbVar = this.h;
-            vbVar.requestLayout();
-            vbVar.invalidate();
+            ebd.u(this.w);
+            wb wbVar = this.h;
+            wbVar.requestLayout();
+            wbVar.invalidate();
         }
-    }
-
-    @Override
-    public final void f(Canvas canvas, RectF rectF) {
-        canvas.drawColor(this.s);
-        if (!canvas.isHardwareAccelerated()) {
-            return;
-        }
-        canvas.save();
-        vb vbVar = this.h;
-        int left = vbVar.getLeft();
-        id idVar = this.f;
-        canvas.translate(left - idVar.getScrollX(), vbVar.getTop() - idVar.getScrollY());
-        this.e.c(canvas, vbVar.getWidth());
-        canvas.restore();
     }
 
     public final void g() {
         if (this.G) {
             this.G = false;
-            v9d v9dVar = this.e;
-            v9dVar.q(false);
-            v9dVar.r();
-            q9d q9dVar = this.w;
-            if (q9dVar != null) {
-                j9d.r(q9dVar);
+            pbd pbdVar = this.e;
+            pbdVar.q(false);
+            pbdVar.r();
+            kbd kbdVar = this.w;
+            if (kbdVar != null) {
+                ebd.r(kbdVar);
             }
         }
     }
@@ -182,34 +182,34 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
         return this.h;
     }
 
+    @Override
     public final void h() {
+        this.h.invalidate();
+        this.d.a();
+    }
+
+    public final void i() {
         if (this.w != null && getHeight() > 0) {
-            float f = am.p;
-            q9d q9dVar = this.w;
+            float f = bm.p;
+            kbd kbdVar = this.w;
             Rect rect = this.x;
             float f2 = rect.top / f;
             float f3 = rect.bottom / f;
             float f4 = rect.left / f;
             float f5 = rect.right / f;
             float f6 = this.y / f;
-            float M = am.M(72.0f) / f;
+            float M = bm.M(72.0f) / f;
             float height = getHeight() / f;
-            synchronized (q9dVar) {
+            synchronized (kbdVar) {
                 String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(M), Float.valueOf(height));
-                if (format.equals(q9dVar.w)) {
+                if (format.equals(kbdVar.w)) {
                     return;
                 }
-                q9dVar.w = format;
-                q9dVar.x = true;
-                am.f3(new p9d(q9dVar, (byte) 1));
+                kbdVar.w = format;
+                kbdVar.x = true;
+                bm.f3(new jbd(kbdVar, (byte) 1));
             }
         }
-    }
-
-    @Override
-    public final void i() {
-        this.h.invalidate();
-        this.d.a();
     }
 
     @Override
@@ -226,12 +226,12 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
             zs0 zs0Var2 = ws0Var.a;
             TLRPC.User X1 = zs0Var2.getMessagesController().X1(Long.valueOf(zs0Var2.a));
             if (X1 != null && X1.bot_has_main_app) {
-                M0 = jh6.M0(2131746366, null);
+                M0 = fi6.M0(2131746350, null);
             } else {
-                M0 = jh6.M0(2131752987, null);
+                M0 = fi6.M0(2131752987, null);
             }
         } else {
-            M0 = jh6.M0(2131744491, null);
+            M0 = fi6.M0(2131744475, null);
         }
         this.r.i(M0, false, true);
     }
@@ -240,7 +240,7 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.E = true;
-        e();
+        f();
     }
 
     @Override
@@ -253,12 +253,12 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        q9d q9dVar = this.w;
-        if (q9dVar != null && this.G) {
-            q9dVar.m(i);
-            h();
+        kbd kbdVar = this.w;
+        if (kbdVar != null && this.G) {
+            kbdVar.m(i);
+            i();
         }
-        am.f3(new tz(this, (byte) 27));
+        bm.f3(new uz(this, (byte) 27));
     }
 
     public void setActive(boolean z) {
@@ -267,7 +267,7 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
         }
         this.F = z;
         if (z) {
-            e();
+            f();
         } else {
             g();
         }
@@ -278,12 +278,12 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
             return;
         }
         this.y = i;
-        h();
+        i();
     }
 
     public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        q9d q9dVar;
-        ConcurrentHashMap concurrentHashMap = j9d.a;
+        kbd kbdVar;
+        ConcurrentHashMap concurrentHashMap = ebd.a;
         if (tL_botProfileWidget != null && tL_botProfileWidget.payload != null) {
             StringBuilder sb = new StringBuilder("tg-widget:profile/");
             int i = this.a;
@@ -297,27 +297,27 @@ public final class at0 extends FrameLayout implements u9d, ko5 {
             sb.append(tL_botProfileWidget.can_query ? 1 : 0);
             sb.append(tL_botProfileWidget.background_query ? 1 : 0);
             String sb2 = sb.toString();
-            ConcurrentHashMap concurrentHashMap2 = j9d.a;
-            g9d g9dVar = (g9d) concurrentHashMap2.get(sb2);
-            if (g9dVar == null) {
-                g9d g9dVar2 = new g9d(sb2, i, j, tL_botProfileWidget);
-                concurrentHashMap2.put(sb2, g9dVar2);
-                zk7 a0 = zk7.a0(g9dVar2.b);
-                a0.a.b(new m6d(a0, g9dVar2, (byte) 9));
+            ConcurrentHashMap concurrentHashMap2 = ebd.a;
+            bbd bbdVar = (bbd) concurrentHashMap2.get(sb2);
+            if (bbdVar == null) {
+                bbd bbdVar2 = new bbd(sb2, i, j, tL_botProfileWidget);
+                concurrentHashMap2.put(sb2, bbdVar2);
+                wl7 a0 = wl7.a0(bbdVar2.b);
+                a0.a.b(new i8d(a0, bbdVar2, (byte) 9));
             } else {
-                g9dVar.s = tL_botProfileWidget.public_data_hash;
-                j9d.a(g9dVar, j9d.D(tL_botProfileWidget.chat_data), j9d.D(tL_botProfileWidget.public_data));
+                bbdVar.s = tL_botProfileWidget.public_data_hash;
+                ebd.a(bbdVar, ebd.D(tL_botProfileWidget.chat_data), ebd.D(tL_botProfileWidget.public_data));
             }
-            q9dVar = j9d.h(sb2);
+            kbdVar = ebd.h(sb2);
         } else {
-            q9dVar = null;
+            kbdVar = null;
         }
-        if (q9dVar == this.w) {
+        if (kbdVar == this.w) {
             return;
         }
         c();
-        this.w = q9dVar;
-        e();
+        this.w = kbdVar;
+        f();
     }
 
     @Override

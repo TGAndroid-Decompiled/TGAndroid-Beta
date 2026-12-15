@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class rl0 extends uo6 {
+public abstract class rl0 extends pp6 {
     @Override
-    public final void e(uo6 uo6Var) {
-        if (uo6Var instanceof rl0) {
-            this.b = uo6Var;
+    public final void e(pp6 pp6Var) {
+        if (pp6Var instanceof rl0) {
+            this.b = pp6Var;
         } else {
-            ih6.i("Parent of block must also be block (can not be inline)");
+            ei6.j("Parent of block must also be block (can not be inline)");
         }
     }
 }

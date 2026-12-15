@@ -1,21 +1,21 @@
 package defpackage;
-public final class el2 {
-    public static final el2 a;
-    public static final el2[] b;
-    el2 EF0;
 
-    static {
-        Enum r0 = new Enum("UNKNOWN", 0);
-        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
-        a = r1;
-        b = new el2[]{r0, r1};
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class el2 extends c4 {
+    public static final Parcelable.Creator<el2> CREATOR = new p41((byte) 8);
+    public final boolean a;
+
+    public el2(boolean z) {
+        this.a = z;
     }
 
-    public static el2 valueOf(String str) {
-        return (el2) Enum.valueOf(el2.class, str);
-    }
-
-    public static el2[] values() {
-        return (el2[]) b.clone();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

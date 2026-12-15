@@ -1,33 +1,21 @@
 package defpackage;
-public abstract class jd3 {
-    public static final eg3 a;
+public final class jd3 extends ai0 {
+    public final id3 d;
 
-    static {
-        String str;
-        boolean z;
-        eg3 eg3Var;
-        int i = lpb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str != null) {
-            z = Boolean.parseBoolean(str);
-        } else {
-            z = false;
-        }
-        if (!z) {
-            eg3Var = id3.w;
-        } else {
-            ye3 ye3Var = kr3.a;
-            xj5 xj5Var = vo6.a;
-            xj5 xj5Var2 = xj5Var.e;
-            eg3Var = xj5Var;
-            if (xj5Var == null) {
-                eg3Var = id3.w;
-            }
-        }
-        a = eg3Var;
+    public jd3(id3 id3Var, long j, long j2) {
+        super(j, j2);
+        this.d = id3Var;
+    }
+
+    @Override
+    public final long a() {
+        b();
+        return this.d.e(this.c);
+    }
+
+    @Override
+    public final long d() {
+        b();
+        return this.d.d(this.c);
     }
 }

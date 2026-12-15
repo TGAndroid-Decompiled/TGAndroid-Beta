@@ -80,6 +80,7 @@ public class TL_feed {
     public static class FeedSettings extends TLObject {
         public static final int constructor = 1913803262;
         public boolean exclude_archive;
+        public boolean expanded_view;
         public ArrayList<Integer> filter_ids = new ArrayList<>();
         public int flags;
         public ArrayList<String> for_you_do_not_translate_langs;
@@ -102,6 +103,7 @@ public class TL_feed {
             this.flags = readInt32;
             this.exclude_archive = TLObject.hasFlag(readInt32, 1);
             this.open_added = TLObject.hasFlag(this.flags, 2);
+            this.expanded_view = TLObject.hasFlag(this.flags, 16);
             this.filter_ids = Vector.deserializeInt(inputSerializedData, z);
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.for_you_translate_to_lang = inputSerializedData.readString(z);
@@ -120,19 +122,21 @@ public class TL_feed {
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 2, this.open_added);
             this.flags = flag2;
+            int flag3 = TLObject.setFlag(flag2, 16, this.expanded_view);
+            this.flags = flag3;
             if (this.for_you_translate_to_lang != null) {
                 z = true;
             } else {
                 z = false;
             }
-            int flag3 = TLObject.setFlag(flag2, 4, z);
-            this.flags = flag3;
+            int flag4 = TLObject.setFlag(flag3, 4, z);
+            this.flags = flag4;
             if (this.for_you_do_not_translate_langs == null) {
                 z2 = false;
             }
-            int flag4 = TLObject.setFlag(flag3, 8, z2);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
+            int flag5 = TLObject.setFlag(flag4, 8, z2);
+            this.flags = flag5;
+            outputSerializedData.writeInt32(flag5);
             Vector.serializeInt(outputSerializedData, this.filter_ids);
             if (TLObject.hasFlag(this.flags, 4)) {
                 outputSerializedData.writeString(this.for_you_translate_to_lang);
@@ -208,9 +212,9 @@ public class TL_feed {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new vpb((byte) 7), z);
-            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
-            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
+            this.items = Vector.deserialize(inputSerializedData, new grb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new zqb((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new zqb((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.recommendation_id = inputSerializedData.readInt64(z);
             }
@@ -279,9 +283,9 @@ public class TL_feed {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new vpb((byte) 8), z);
-            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
-            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
+            this.items = Vector.deserialize(inputSerializedData, new grb((byte) 11), z);
+            this.chats = Vector.deserialize(inputSerializedData, new zqb((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new zqb((byte) 0), z);
             this.next_offset = inputSerializedData.readString(z);
         }
 
@@ -407,7 +411,7 @@ public class TL_feed {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.messages = Vector.deserialize(inputSerializedData, new rpb((byte) 24), z);
+            this.messages = Vector.deserialize(inputSerializedData, new crb((byte) 27), z);
         }
 
         @Override
@@ -441,9 +445,9 @@ public class TL_feed {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.read_max_position = FeedPosition.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rpb((byte) 24), z);
-            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
-            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
+            this.messages = Vector.deserialize(inputSerializedData, new crb((byte) 27), z);
+            this.chats = Vector.deserialize(inputSerializedData, new zqb((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new zqb((byte) 0), z);
         }
 
         @Override
@@ -536,7 +540,7 @@ public class TL_feed {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.categories = Vector.deserialize(inputSerializedData, new vpb((byte) 9), z);
+            this.categories = Vector.deserialize(inputSerializedData, new grb((byte) 12), z);
             this.selected = Vector.deserializeInt(inputSerializedData, z);
         }
 
@@ -810,6 +814,22 @@ public class TL_feed {
         @Override
         public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
             return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class TL_feed_setExpandedView extends TLMethod<FeedSettings> {
+        public static final int constructor = -795084361;
+        public boolean expanded_view;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-795084361);
+            outputSerializedData.writeBool(this.expanded_view);
+        }
+
+        @Override
+        public FeedSettings deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return FeedSettings.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

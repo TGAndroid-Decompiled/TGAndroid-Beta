@@ -1,37 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-public final class d43 extends fgc {
-    public static final int b = 0;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+public final class d43 implements Runnable {
+    public final byte a;
+    public final a53 b;
 
-    static {
-        fgc.h(new fgc());
+    public d43(a53 a53Var, byte b) {
+        this.a = b;
+        this.b = a53Var;
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ltb ltbVar = (ltb) view;
-        ltbVar.c(ggcVar.m, ggcVar.o, !ggcVar.j);
-        xxa xxaVar = ltbVar.a;
-        if (ggcVar.m instanceof SpannableStringBuilder) {
-            xxaVar.setTextSize(1, 13.0f);
-            xxaVar.setTranslationY(am.M(2.0f));
-            xxaVar.setTypeface(am.q1("fonts/rmono.ttf"));
+    public final void run() {
+        byte b = this.a;
+        a53 a53Var = this.b;
+        switch (b) {
+            case 0:
+                a53Var.M(new n33((CharSequence) null, (byte) 2));
+                return;
+            case 1:
+                a53Var.M(new n33((CharSequence) null, (byte) 2));
+                return;
+            case 2:
+                CredentialProviderPlayServicesImpl.$r8$lambda$33t67ADGbdHQ3I8DmDG2pssxk8c(a53Var);
+                return;
+            case 3:
+                CredentialProviderPlayServicesImpl.m0$r8$lambda$AHEPAGD45gIS5fVQxoF8ULIdY(a53Var);
+                return;
+            case 4:
+                CredentialProviderPlayServicesImpl.m1$r8$lambda$CzTvhVIglA1BRk85Mc5RmIPn9A(a53Var);
+                return;
+            case 5:
+                CredentialProviderPlayServicesImpl.$r8$lambda$5b_NZniORttBMkbFQZx_nT7Z9tM(a53Var);
+                return;
+            case 6:
+                CredentialProviderPlayServicesImpl.m2$r8$lambda$VaWGKHMq8i7ItapkClFK107fk(a53Var);
+                return;
+            case 7:
+                CredentialProviderPlayServicesImpl.$r8$lambda$DfT1zIu2fR0eiSNwtnuBSJy7kq8(a53Var);
+                return;
+            case 8:
+                CredentialProviderPlayServicesImpl.$r8$lambda$4jXvrTRoERmCISXRfwXYkLdVeEA(a53Var);
+                return;
+            case 9:
+                a53Var.M(new lz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                return;
+            default:
+                a53Var.M(new lz4("No provider data returned.", (byte) 2));
+                return;
         }
-    }
-
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        ltb ltbVar = new ltb(ewbVar, context, true);
-        hxb.h(jwb.d6, ewbVar, ltbVar);
-        Drawable mutate = context.getDrawable(2131232113).mutate();
-        hxb.x(ltbVar, mutate, jwb.L6, ewbVar, PorterDuff.Mode.MULTIPLY);
-        ltbVar.setImage(mutate);
-        ltbVar.setImageClickListener(new cd1(this, context, ltbVar));
-        return ltbVar;
     }
 }

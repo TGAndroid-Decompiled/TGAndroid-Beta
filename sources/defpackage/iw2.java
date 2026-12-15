@@ -1,58 +1,52 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import org.telegram.tgnet.TLRPC;
 public final class iw2 implements Runnable {
     public final byte a;
-    public final ContactsActivity b;
+    public final tw2 b;
+    public final TLRPC.User c;
 
-    public iw2(ContactsActivity contactsActivity, byte b) {
+    public iw2(tw2 tw2Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = contactsActivity;
+        this.b = tw2Var;
+        this.c = user;
     }
 
     @Override
     public final void run() {
-        float f;
-        int i;
+        String str;
         byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
+        TLRPC.User user = this.c;
+        tw2 tw2Var = this.b;
         switch (b) {
             case 0:
-                contactsActivity.f0 = null;
-                return;
-            default:
-                ab4 ab4Var = contactsActivity.a;
-                if (contactsActivity.r) {
-                    f = 0.0f;
-                } else {
-                    f = 1.0f;
+                if (user != null && tw2Var.N == null && tw2Var.O == null) {
+                    if (user.phone == null && (str = tw2Var.M) != null) {
+                        user.phone = sf8.i(str, false);
+                    }
+                    tw2Var.b.setText(user.first_name);
+                    ww3 ww3Var = tw2Var.b.d;
+                    ww3Var.setSelection(ww3Var.length());
+                    tw2Var.c.setText(user.last_name);
                 }
-                ab4Var.c(f);
-                nw2 nw2Var = contactsActivity.b;
-                float f2 = ab4Var.f;
-                ArrayList arrayList = nw2Var.O;
-                nw2Var.M = f2;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((k86) arrayList.get(i2)).setLetterProgress(f2);
+                TLRPC.UserFull Y1 = tw2Var.getMessagesController().Y1(tw2Var.I);
+                if (Y1 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
+                    xw3 xw3Var = tw2Var.d;
+                    if (tL_textWithEntities != null) {
+                        xw3Var.setText(tL_textWithEntities);
+                    } else {
+                        xw3Var.setText("");
+                    }
                 }
-                nw2 nw2Var2 = contactsActivity.b;
-                if (contactsActivity.r) {
-                    i = 1;
-                } else {
-                    i = 2;
-                }
-                nw2Var2.Y(i, false);
-                contactsActivity.d.z0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(r63.h).withEndAction(new iw2(contactsActivity, (byte) 0));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    ab4Var.e = (byte) 80;
-                    ab4Var.a(1.0f);
+                if (tw2Var.K) {
+                    tw2Var.d.d.requestFocus();
+                    bm.H3(tw2Var.d.d);
                     return;
                 }
+                return;
+            default:
+                tw2Var.e0(user);
                 return;
         }
     }

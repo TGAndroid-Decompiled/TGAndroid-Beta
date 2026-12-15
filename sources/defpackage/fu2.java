@@ -1,49 +1,40 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class fu2 extends zt2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fu2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
 
-    public final void u() {
-        this.h = 25;
+    public fu2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    public final gu2 v(nu2 nu2Var) {
-        boolean z;
-        ey9 ey9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            ey9Var = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
-            }
-            r(z, Integer.valueOf(i));
-            ey9Var = new ey9(this.d);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                return;
         }
-        gu2 gu2Var = new gu2(s(), ey9Var, this.f, this.g, this.h, this.a);
-        q(nu2Var, gu2Var);
-        return gu2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
-        }
-        ih6.i(j10.h(i, i2, "range ", ".."));
     }
 }

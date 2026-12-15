@@ -1,23 +1,12 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-public abstract class b80 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+import org.telegram.messenger.Utilities;
+public final class b80 extends h71 {
+    public final long e;
 
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file != null && (listFiles = file.listFiles()) != null) {
-            for (File file2 : listFiles) {
-                if (file2.isDirectory()) {
-                    a(file2, arrayList);
-                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                    arrayList.add(new a80(file2));
-                }
-            }
-        }
+    public b80(File file) {
+        super(file);
+        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
     }
 }

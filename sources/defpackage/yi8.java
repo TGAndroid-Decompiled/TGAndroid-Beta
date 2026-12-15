@@ -1,46 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class yi8 extends voc {
-    private final Path h0;
-    public final gn0 i0;
-    public final PhotoViewer j0;
+public final class yi8 implements Runnable {
+    public final byte a;
+    public final PhotoViewer b;
+    public final Bitmap c;
 
-    public yi8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.j0 = photoViewer;
-        this.h0 = new Path();
-        this.i0 = new gn0(photoViewer.c0, this, 0, false);
+    public yi8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = bitmap;
     }
 
     @Override
-    public final void b(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        PhotoViewer photoViewer = this.j0;
-        canvas.translate((-getX()) - photoViewer.Y7.getX(), (-getY()) - photoViewer.Y7.getY());
-        photoViewer.Q(canvas, this.i0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (uma.Y && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.j0.f0.invalidate();
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                bm.f3(new yi8(photoViewer, bitmap, (byte) 5));
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                bm.f3(new yi8(photoViewer, bitmap, (byte) 4));
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                bm.f3(new yi8(photoViewer, bitmap, (byte) 6));
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.f9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.f9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.f9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
         }
     }
 }

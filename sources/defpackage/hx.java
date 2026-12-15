@@ -1,155 +1,41 @@
 package defpackage;
 
+import android.text.style.URLSpan;
 import android.view.View;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.HashSet;
 import org.telegram.ui.o;
-public final class hx implements rk8 {
-    public final TLRPC.WebPage a;
-    public final List b;
-    public final o c;
+public final class hx extends URLSpan {
+    public final byte a;
+    public final ix b;
 
-    public hx(o oVar, TLRPC.WebPage webPage, List list) {
-        this.c = oVar;
-        this.a = webPage;
-        this.b = list;
+    public hx(ix ixVar, String str, byte b) {
+        super(str);
+        this.a = b;
+        this.b = ixVar;
     }
 
     @Override
-    public final boolean a(int i) {
-        if (i < this.b.size() && i >= 0 && yx.g(this.a, get(i))) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize x;
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                TLRPC.Photo e = yx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (x = gf4.x(e.sizes, am.a1(false), false, null, false)) != null) {
-                    return yx.c(x);
+    public final void onClick(View view) {
+        su suVar;
+        byte b = this.a;
+        ix ixVar = this.b;
+        switch (b) {
+            case 0:
+                o oVar = ixVar.c;
+                String url = getURL();
+                ed6 ed6Var = oVar.b;
+                yw ywVar = oVar.d;
+                HashSet hashSet = o.d1;
+                if (ed6Var == null) {
+                    suVar = null;
+                } else {
+                    suVar = new su(oVar, ywVar, ed6Var);
                 }
-            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = yx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                return yx.c(a);
-            }
+                oVar.O(url, null, suVar);
+                return;
+            default:
+                ixVar.c.O(getURL(), null, null);
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = gf4.x(((TLRPC.Photo) d).sizes, am.a1(false), false, null, false);
-        }
-        return gf4.s(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                return yx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-            }
-            if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                return yx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        if (i < this.b.size() && i >= 0 && !yx.g(this.a, get(i))) {
-            zx zxVar = this.c.v0[0].c;
-            TL_iv.PageBlock pageBlock = get(i);
-            zxVar.getClass();
-            if (zx.I(pageBlock) == 5) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        TLRPC.PhotoSize x;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x2 = gf4.x(((TLRPC.Photo) tLObject).sizes, am.a1(false), false, null, false);
-            if (x2 != null) {
-                int i = x2.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return x2;
-            }
-            iArr[0] = -1;
-            return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (x = gf4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
-            return null;
-        } else {
-            int i2 = x.size;
-            iArr[0] = i2;
-            if (i2 == 0) {
-                iArr[0] = -1;
-            }
-            return x;
-        }
-    }
-
-    @Override
-    public final Object g() {
-        return this.a;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        o oVar = this.c;
-        int childCount = oVar.v0[0].b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = oVar.v0[0].b.getChildAt(i);
-            if (childAt instanceof lw) {
-                lw lwVar = (lw) childAt;
-                int indexOf = lwVar.e.items.indexOf(pageBlock);
-                if (indexOf != -1) {
-                    lwVar.b.x(indexOf, false);
-                    return;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final java.lang.CharSequence i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hx.i(int):java.lang.CharSequence");
-    }
-
-    @Override
-    public final int j() {
-        return this.b.size();
     }
 }

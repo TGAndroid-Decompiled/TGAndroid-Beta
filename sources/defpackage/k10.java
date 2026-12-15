@@ -5,18 +5,18 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 public final class k10 {
-    public final vnb a;
+    public final gpb a;
     public final Handler b;
-    public k94 c;
-    public x00 d;
+    public y94 c;
+    public y00 d;
     public byte f;
     public n10 h;
     public float g = 1.0f;
     public byte e = 0;
 
-    public k10(Context context, Looper looper, k94 k94Var) {
-        this.a = s8f.a(new i10(context, (byte) 0));
-        this.c = k94Var;
+    public k10(Context context, Looper looper, y94 y94Var) {
+        this.a = naf.a(new j10(context, (byte) 0));
+        this.c = y94Var;
         this.b = new Handler(looper);
     }
 
@@ -38,9 +38,9 @@ public final class k10 {
             }
             if (this.g != f) {
                 this.g = f;
-                k94 k94Var = this.c;
-                if (k94Var != null) {
-                    k94Var.h.h(34);
+                y94 y94Var = this.c;
+                if (y94Var != null) {
+                    y94Var.h.h(34);
                 }
             }
         }
@@ -58,7 +58,7 @@ public final class k10 {
                     if (n10Var == null) {
                         if (n10Var == null) {
                             ?? obj = new Object();
-                            x00 x00Var = x00.i;
+                            y00 y00Var = y00.i;
                             obj.a = b;
                             l10Var = obj;
                         } else {
@@ -66,14 +66,14 @@ public final class k10 {
                             obj2.a = n10Var.a;
                             l10Var = obj2;
                         }
-                        x00 x00Var2 = this.d;
-                        if (x00Var2 != null && x00Var2.a == 1) {
+                        y00 y00Var2 = this.d;
+                        if (y00Var2 != null && y00Var2.a == 1) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        x00Var2.getClass();
-                        this.h = new n10(l10Var.a, new h10(this, (byte) 0), this.b, x00Var2, z2, true);
+                        y00Var2.getClass();
+                        this.h = new n10(l10Var.a, new i10(this, (byte) 0), this.b, y00Var2, z2, true);
                     }
                     int i2 = q10.i((AudioManager) this.a.get(), this.h);
                     if (i2 != 1 && i2 != 2) {

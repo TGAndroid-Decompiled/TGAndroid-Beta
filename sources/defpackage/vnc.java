@@ -1,38 +1,8 @@
 package defpackage;
-
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class vnc implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-
-    public vnc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
-        }
-    }
+public final class vnc {
+    public final float[] a = new float[20];
+    public final long[] b = new long[20];
+    public float c = 0.0f;
+    public int d = 0;
+    public int e = 0;
 }

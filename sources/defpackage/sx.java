@@ -1,12 +1,13 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 public final class sx extends TL_iv.PageBlock {
-    public TL_iv.pageBlockList a;
-    public final ArrayList b = new ArrayList();
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+    public boolean a;
+    public boolean b;
+    public tx c;
+    public TL_iv.PageBlock d;
+    public TL_iv.RichText e;
+    public String f;
+    public yw i;
+    public int j = Integer.MAX_VALUE;
 }

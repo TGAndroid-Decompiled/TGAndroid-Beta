@@ -9,17 +9,17 @@ public final class j5 {
     public final String b;
     public final String c;
 
-    public j5(jj2 jj2Var) {
+    public j5(vj2 vj2Var) {
         this.a = (byte) 1;
-        Context context = (Context) jj2Var.b;
-        int e = ip2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+        Context context = (Context) vj2Var.b;
+        int e = up2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
             this.b = "Unity";
             String string = context.getResources().getString(e);
             this.c = string;
-            String i = j10.i("Unity Editor version is: ", string);
+            String j = o40.j("Unity Editor version is: ", string);
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", i, null);
+                Log.v("FirebaseCrashlytics", j, null);
                 return;
             }
             return;

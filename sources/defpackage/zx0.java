@@ -20,12 +20,12 @@ public final class zx0 implements RequestDelegate {
             case 0:
                 fy0 fy0Var = ay0Var.d;
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    li7.s1(fy0Var.I).Z3((TLRPC.TL_updates) tLObject, false);
+                    ij7.s1(fy0Var.I).Z3((TLRPC.TL_updates) tLObject, false);
                 }
-                am.f3(new ex0(fy0Var, (byte) 16));
+                bm.f3(new ex0(fy0Var, (byte) 16));
                 return;
             default:
-                am.f3(new xw0(ay0Var, tLObject, tL_error, (byte) 1));
+                bm.f3(new xw0(ay0Var, tLObject, tL_error, (byte) 1));
                 return;
         }
     }

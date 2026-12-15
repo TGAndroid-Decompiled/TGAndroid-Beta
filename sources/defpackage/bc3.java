@@ -1,16 +1,16 @@
 package defpackage;
-public abstract class bc3 extends f21 {
-    public boolean shouldBeSkipped;
-    public int skippedOutputBufferCount;
-    public long timeUs;
 
-    @Override
-    public void clear() {
-        super.clear();
-        this.timeUs = 0L;
-        this.skippedOutputBufferCount = 0;
-        this.shouldBeSkipped = false;
-    }
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface bc3 {
+    String c() default "";
 
-    public abstract void release();
+    String f() default "";
+
+    int[] l() default {};
+
+    String m() default "";
+
+    int v() default 1;
 }

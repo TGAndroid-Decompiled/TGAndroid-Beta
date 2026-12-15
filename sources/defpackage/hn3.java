@@ -1,31 +1,64 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class hn3 extends LinearLayout {
-    Path a;
-    public Paint b;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class hn3 extends kjc {
+    public final int Q;
+    public final int R;
+    public final ArrayList S;
+    public final ArrayList T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public boolean W;
+    public boolean X;
+    public final ArrayList Y;
+    public boolean Z;
+    public boolean a0;
+    public boolean b0;
+    public int c0;
+    public int d0;
+    public String e0;
+    public final xf3 f0;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int x0 = jwb.x0(null, jwb.d6, false);
-        Paint paint = this.b;
-        if (paint.getColor() != x0) {
-            paint.setColor(x0);
-        }
-        canvas.drawPath(this.a, paint);
-        super.onDraw(canvas);
+    public hn3(ag9 ag9Var, Activity activity, int i, int i2) {
+        super(ag9Var, activity, i, 0, false, null, null);
+        this.S = new ArrayList();
+        this.T = new ArrayList();
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        this.Y = new ArrayList();
+        b6a b6aVar = (b6a) this;
+        this.f0 = new xf3(b6aVar, (byte) 12);
+        this.w = new la2(b6aVar, (byte) 20);
+        this.Q = i;
+        this.R = i2;
+        O(false);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = am.P;
-        rectF.set(am.M(12.0f), am.M(6.0f), getMeasuredWidth() - am.M(12.0f), getMeasuredHeight() - am.M(12.0f));
-        this.a.addRoundRect(rectF, am.M(10.0f), am.M(10.0f), Path.Direction.CW);
+    public final void W(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn3.W(boolean):void");
+    }
+
+    public final void X() {
+        ArrayList arrayList = new ArrayList();
+        int i = this.Q;
+        ArrayList arrayList2 = ij7.s1(i).y;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
+            if (M0 != null && bf2.V(M0) && bf2.t0(M0) && !bf2.r0(M0)) {
+                arrayList.add(M0);
+                if (arrayList.size() >= 100) {
+                    break;
+                }
+            }
+        }
+        ArrayList arrayList3 = this.Y;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
     }
 }

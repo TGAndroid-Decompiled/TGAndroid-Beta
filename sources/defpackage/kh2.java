@@ -1,30 +1,24 @@
 package defpackage;
+public final class kh2 implements Runnable {
+    public final byte a;
+    public final ji2 b;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kh2 implements lf2 {
-    public final TLObject a;
-    public final zh2 b;
-
-    public kh2(zh2 zh2Var, TLObject tLObject) {
-        this.b = zh2Var;
-        this.a = tLObject;
+    public kh2(ji2 ji2Var, byte b) {
+        this.a = b;
+        this.b = ji2Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.x0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void run() {
+        byte b = this.a;
+        ji2 ji2Var = this.b;
+        switch (b) {
+            case 0:
+                ji2Var.v0();
+                return;
+            default:
+                ji2Var.getMessagesController().e3(0, ji2Var.N, true);
+                return;
         }
     }
 }

@@ -1,51 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class k04 extends xp {
-    public final w04 c;
+import android.os.Bundle;
+import android.text.Editable;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
+public final class k04 extends InputConnectionWrapper {
+    public final EditText a;
+    public final xl5 b;
 
-    public k04(w04 w04Var) {
-        this.c = w04Var;
+    public k04(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
+        int i;
+        xl5 xl5Var = new xl5((byte) 19);
+        this.a = editText;
+        this.b = xl5Var;
+        if (f04.j != null) {
+            f04 a = f04.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
+            }
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            nk nkVar = a.e;
+            nkVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            lm7 lm7Var = (lm7) ((f9d) nkVar.c).a;
+            int a2 = lm7Var.a(4);
+            if (a2 != 0) {
+                i = lm7Var.b.getInt(a2 + lm7Var.a);
+            } else {
+                i = 0;
+            }
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", i);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+        }
     }
 
     @Override
-    public final int i(int i) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        TLRPC.StickerSet stickerSet;
-        w04 w04Var = this.c;
-        gb5 gb5Var = w04Var.t1;
-        i04 i04Var = w04Var.k1;
-        dx dxVar = w04Var.m1;
-        if (dxVar.getAdapter() != null && dxVar.getAdapter().d(i) == 1) {
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = i04Var.c;
-                if (i2 >= arrayListArr.length) {
-                    break;
-                }
-                int size = arrayListArr[i2].size();
-                if (i04Var.c.length > 1) {
-                    size = Math.min(gb5Var.J << 1, size);
-                }
-                i3 += size + 2;
-                if (i < i3) {
-                    break;
-                }
-                i2++;
-            }
-            ArrayList arrayList = i04Var.b;
-            if (arrayList != null && i2 < arrayList.size()) {
-                tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) i04Var.b.get(i2);
-            } else {
-                tL_messages_stickerSet = null;
-            }
-            if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null && !stickerSet.emojis) {
-                return 8;
-            }
-            return 5;
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (!vj2.t(this, editableText, i, i2, false) && !super.deleteSurroundingText(i, i2)) {
+            return false;
         }
-        return gb5Var.J;
+        return true;
+    }
+
+    @Override
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (vj2.t(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2)) {
+            return true;
+        }
+        return false;
     }
 }

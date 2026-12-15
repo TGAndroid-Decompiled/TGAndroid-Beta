@@ -1,54 +1,47 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-public final class jk2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b;
+public final class jk2 extends c4 {
+    public static final Parcelable.Creator<jk2> CREATOR = new pvd((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
-    public jk2(HashMap hashMap) {
-        this.b = hashMap;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            p86 p86Var = (p86) entry.getValue();
-            List list = (List) this.a.get(p86Var);
-            if (list == null) {
-                list = new ArrayList();
-                this.a.put(p86Var, list);
-            }
-            list.add((kk2) entry.getKey());
-        }
-    }
-
-    public static void a(List list, z86 z86Var, p86 p86Var, Object obj) {
-        if (list != null) {
-            for (int size = list.size() - 1; size >= 0; size--) {
-                kk2 kk2Var = (kk2) list.get(size);
-                Method method = kk2Var.b;
-                try {
-                    byte b = kk2Var.a;
-                    if (b != 0) {
-                        if (b != 1) {
-                            if (b == 2) {
-                                method.invoke(obj, z86Var, p86Var);
-                            }
-                        } else {
-                            method.invoke(obj, z86Var);
-                        }
-                    } else {
-                        method.invoke(obj, null);
-                    }
-                } catch (IllegalAccessException e) {
-                    xpb.f(e);
-                    return;
-                } catch (InvocationTargetException e2) {
-                    odc.g("Failed to call observer method", e2.getCause());
-                    return;
-                }
-            }
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 2, this.a, i);
+        double d = this.b;
+        c9f.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        c9f.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        c9f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        c9f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        c9f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        c9f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        c9f.p(parcel, 10, this.r);
+        c9f.s(parcel, r);
     }
 }

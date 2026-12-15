@@ -1,10 +1,8 @@
 package defpackage;
+public final class yg1 {
+    public final ih1 a;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class yg1 extends mm1 {
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setVisibleToUser(true);
+    public yg1(ih1 ih1Var) {
+        this.a = ih1Var;
     }
 }

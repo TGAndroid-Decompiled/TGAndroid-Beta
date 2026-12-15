@@ -1,3 +1,3 @@
 package defpackage;
-public final class thf extends hsf {
+public final class thf extends auf {
 }

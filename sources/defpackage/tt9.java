@@ -1,124 +1,97 @@
 package defpackage;
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-public final class tt9 implements on9 {
-    public final xt9 a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class tt9 extends vs9 implements Drawable.Callback {
+    public final ekc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public iuf e0;
+    public Bitmap f0;
 
-    public tt9(xt9 xt9Var) {
-        this.a = xt9Var;
+    public tt9(zt9 zt9Var, Rect rect, int i, int i2, int i3) {
+        super(zt9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        ekc ekcVar = new ekc();
+        this.Z = ekcVar;
+        ekcVar.setCallback(this);
+        ekcVar.n = fi6.M0(2131743389, null);
+        ekcVar.o = fi6.M0(2131743390, null);
+        ekcVar.p = fi6.M0(2131743384, null);
+        ekcVar.j = new f49(zt9Var, (byte) 28);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = ekcVar.a(i4);
     }
 
     @Override
-    public final void G(CharSequence charSequence) {
-        ut9 ut9Var = this.a.E;
-        if (ut9Var != null) {
-            lp9 lp9Var = (lp9) ut9Var;
-            if (charSequence != null && charSequence.length() > 0) {
-                lp9Var.a.B4(charSequence.toString());
-            }
-        }
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
     }
 
     @Override
-    public final void I(Editable editable) {
-        xt9 xt9Var = this.a;
-        if (xt9Var.y != null) {
-            xt9Var.v();
-            ut9 ut9Var = xt9Var.E;
-            if (ut9Var != null) {
-                cq9 cq9Var = ((lp9) ut9Var).a;
-                oo9 oo9Var = cq9Var.S3;
-                if (oo9Var != null) {
-                    oo9Var.g();
-                }
-                cq9Var.q3.onContentChanged();
-            }
-            TL_iv.PageBlock pageBlock = xt9Var.y.b;
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                xt9Var.invalidate();
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                xt9Var.invalidate();
-                int measuredWidth = xt9Var.getMeasuredWidth();
-                if (measuredWidth > 0) {
-                    if (xt9Var.e(measuredWidth, xt9Var.getPaddingBottom() + xt9Var.h.getMeasuredHeight() + xt9Var.b.getMeasuredHeight() + xt9Var.getPaddingTop()) == xt9Var.P) {
-                        return;
-                    }
-                }
-                xt9Var.requestLayout();
-            }
-        }
-    }
-
-    @Override
-    public final void M(pn9 pn9Var) {
-        wl0 wl0Var;
-        xt9 xt9Var = this.a;
-        ut9 ut9Var = xt9Var.E;
-        if (ut9Var != null && (wl0Var = xt9Var.y) != null) {
-            ((lp9) ut9Var).a.a4(wl0Var);
-        }
-    }
-
-    @Override
-    public final boolean O(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final void d(pn9 pn9Var) {
-        ut9 ut9Var = this.a.E;
-        if (ut9Var != null) {
-            cq9 cq9Var = ((lp9) ut9Var).a;
-            cq9Var.p4(pn9Var);
-            cq9Var.q3.j(pn9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        xt9 xt9Var = this.a;
-        ut9 ut9Var = xt9Var.E;
-        if (ut9Var != null && xt9Var.y != null) {
-            return ((lp9) ut9Var).a.c5();
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
         }
         return false;
     }
 
     @Override
-    public final void k(int i, int i2) {
-        oo9 oo9Var;
-        xt9 xt9Var = this.a;
-        ut9 ut9Var = xt9Var.E;
-        if (ut9Var != null && xt9Var.y != null && (oo9Var = ((lp9) ut9Var).a.S3) != null) {
-            oo9Var.f(i, i2);
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
         }
     }
 
-    @Override
-    public final void n(pn9 pn9Var, int i, int i2) {
-        ut9 ut9Var;
-        lub textSelectionHelper;
-        xt9 xt9Var = this.a;
-        if (!xt9Var.n && i != i2 && (ut9Var = xt9Var.E) != null && (textSelectionHelper = ((lp9) ut9Var).a.getTextSelectionHelper()) != null) {
-            pn9Var.post(new q01(this, pn9Var, i2, textSelectionHelper, i, (byte) 7));
+    public final float j0(fe2 fe2Var) {
+        int i;
+        if (fe2Var != null) {
+            zt9 zt9Var = this.a;
+            if (zt9Var.s || zt9Var.u) {
+                i = bm.X1(Math.max(0.0f, Math.min(1.0f, fe2Var.L1)), this.S, this.Q);
+                return i;
+            }
         }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(fe2 fe2Var) {
+        if (fe2Var != null) {
+            zt9 zt9Var = this.a;
+            if (zt9Var.s || zt9Var.u) {
+                return bm.U1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, fe2Var.L1)));
+            }
+        }
+        return this.P;
     }
 
     @Override
-    public final boolean x(pn9 pn9Var) {
-        return false;
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        ekc ekcVar = this.Z;
+        ekcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
+        ekcVar.draw(canvas);
     }
 
     @Override
-    public final boolean z(pn9 pn9Var) {
-        pn9 pn9Var2 = this.a.f;
-        pn9Var2.P();
-        pn9Var2.setSelection(pn9Var2.length());
-        return true;
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
     }
 
     @Override
-    public final void A() {
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

@@ -3,11 +3,11 @@ package defpackage;
 import android.content.Context;
 import android.os.Build;
 import android.view.MotionEvent;
-public final class t22 extends zt4 {
+public final class t22 extends mu4 {
     public final b32 L;
 
-    public t22(b32 b32Var, ewb ewbVar, Context context) {
-        super(context, ewbVar);
+    public t22(b32 b32Var, rxb rxbVar, Context context) {
+        super(context, rxbVar);
         this.L = b32Var;
     }
 

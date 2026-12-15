@@ -1,29 +1,31 @@
 package defpackage;
-public final class kv5 implements Runnable {
-    public final byte a;
-    public final nv5 b;
 
-    public kv5(nv5 nv5Var, byte b) {
-        this.a = b;
-        this.b = nv5Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class kv5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public db9 c;
+    public LinearLayout d;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nv5 nv5Var = this.b;
-        switch (b) {
-            case 0:
-                e21 e21Var = nv5Var.A;
-                if (e21Var != null) {
-                    nv5Var.a.g(e21Var);
-                    nv5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                nv5Var.a(null, true, null);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        xyb.q(textView);
+        textView.setTextColor(i);
     }
 }

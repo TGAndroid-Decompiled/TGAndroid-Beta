@@ -40,13 +40,13 @@ public final class ry0 implements ValueAnimator.AnimatorUpdateListener {
             case 3:
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 vy0 vy0Var4 = ty0Var.H;
-                rc rcVar = vy0Var4.Y;
+                sc scVar = vy0Var4.Y;
                 if (vy0Var4.n0) {
                     i = (int) (vy0Var4.o0 * floatValue3);
                 } else {
                     i = 0;
                 }
-                rcVar.setAlpha(i);
+                scVar.setAlpha(i);
                 return;
             default:
                 vy0 vy0Var5 = ty0Var.H;

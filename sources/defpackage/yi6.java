@@ -1,49 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yi6 implements Runnable {
+import androidx.recyclerview.widget.RecyclerView;
+public final class yi6 extends rg9 {
     public final byte a;
-    public final dj6 b;
-    public final cj6 c;
+    public final lj6 b;
 
-    public yi6(dj6 dj6Var, cj6 cj6Var, byte b) {
+    public yi6(lj6 lj6Var, byte b) {
         this.a = b;
-        this.b = dj6Var;
-        this.c = cj6Var;
+        this.b = lj6Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        cj6 cj6Var = this.c;
-        dj6 dj6Var = this.b;
+        boolean z = true;
+        lj6 lj6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = dj6Var.J;
-                arrayList.remove(cj6Var);
-                dj6Var.K.l(cj6Var.a);
-                if (arrayList.isEmpty()) {
-                    dj6.s();
+                if (i == 1 && lj6Var.u0 && lj6Var.v0) {
+                    bm.w1(lj6Var.getParentActivity().getCurrentFocus());
+                    return;
                 }
-                ru7.e().k(286, new Object[0]);
-                return;
-            case 1:
-                ArrayList arrayList2 = dj6Var.J;
-                arrayList2.remove(cj6Var);
-                dj6Var.K.l(cj6Var.a);
-                if (arrayList2.isEmpty()) {
-                    dj6.s();
-                }
-                ru7.e().k(286, new Object[0]);
                 return;
             default:
-                ArrayList arrayList3 = dj6Var.J;
-                arrayList3.remove(cj6Var);
-                dj6Var.K.l(cj6Var.a);
-                if (arrayList3.isEmpty()) {
-                    dj6.s();
+                if (i == 0) {
+                    z = false;
                 }
-                ru7.e().k(286, new Object[0]);
+                lj6Var.N = z;
+                if (!z && lj6Var.I != null) {
+                    lj6Var.I = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                lj6 lj6Var = this.b;
+                lj6Var.O0(false);
+                if (lj6Var.I != null) {
+                    lj6Var.K += i2;
+                    return;
+                }
+                return;
+            default:
                 return;
         }
     }

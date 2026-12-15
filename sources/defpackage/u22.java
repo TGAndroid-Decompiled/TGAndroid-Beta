@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class u22 extends xe9 {
+public final class u22 extends zf9 {
     public int E;
     public int F;
     public int G;
@@ -40,7 +40,7 @@ public final class u22 extends xe9 {
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
+    public final boolean D(bh9 bh9Var) {
         return false;
     }
 
@@ -63,8 +63,8 @@ public final class u22 extends xe9 {
     public final int b() {
         int i = this.K;
         b32 b32Var = this.Q;
-        if (b32Var.L2 == null && (b32Var.k1 instanceof hw1) && !b32Var.I0) {
-            return rx6.d0(b32Var.N2).k1.size() + i;
+        if (b32Var.L2 == null && (b32Var.k1 instanceof gw1) && !b32Var.I0) {
+            return my6.d0(b32Var.N2).k1.size() + i;
         }
         return i;
     }
@@ -106,44 +106,44 @@ public final class u22 extends xe9 {
             this.K = 1;
             this.d = 0;
             int i2 = b32Var.J0;
-            if (i2 == 0 || h2e.a(i2, 16)) {
+            if (i2 == 0 || z3e.a(i2, 16)) {
                 int i3 = this.K;
                 this.K = i3 + 1;
                 this.n = i3;
             }
             int i4 = this.Q.J0;
-            if (i4 == 0 || h2e.a(i4, 8192)) {
+            if (i4 == 0 || z3e.a(i4, 8192)) {
                 int i5 = this.K;
                 this.K = i5 + 1;
                 this.G = i5;
             }
             int i6 = this.Q.J0;
-            if (i6 == 0 || h2e.a(i6, 16384)) {
+            if (i6 == 0 || z3e.a(i6, 16384)) {
                 int i7 = this.K;
                 this.K = i7 + 1;
                 this.H = i7;
             }
             int i8 = this.Q.J0;
-            if (i8 == 0 || h2e.a(i8, 8)) {
+            if (i8 == 0 || z3e.a(i8, 8)) {
                 int i9 = this.K;
                 this.K = i9 + 1;
                 this.s = i9;
             }
             int i10 = this.Q.J0;
-            if (i10 == 0 || h2e.a(i10, 64)) {
+            if (i10 == 0 || z3e.a(i10, 64)) {
                 int i11 = this.K;
                 this.K = i11 + 1;
                 this.F = i11;
             }
             int i12 = this.Q.J0;
-            if (i12 == 0 || h2e.a(i12, 32768)) {
+            if (i12 == 0 || z3e.a(i12, 32768)) {
                 int i13 = this.K;
                 this.K = i13 + 1;
                 this.I = i13;
             }
         } else {
             e eVar = b32Var.k1;
-            if (!(eVar instanceof hw1)) {
+            if (!(eVar instanceof gw1)) {
                 this.d = 0;
                 this.K = 2;
                 this.n = 1;
@@ -176,81 +176,81 @@ public final class u22 extends xe9 {
                     }
                 }
             } else {
-                TLRPC.User i16 = ((hw1) eVar).i();
+                TLRPC.User h = ((gw1) eVar).h();
                 e eVar2 = this.Q.k1;
-                if (eVar2 instanceof hw1) {
-                    chat = ((hw1) eVar2).e;
+                if (eVar2 instanceof gw1) {
+                    chat = ((gw1) eVar2).e;
                 } else {
                     chat = null;
                 }
-                if (i16 == null || ((hw1) eVar2).getMessagesController().M1(i16.id) <= 0) {
+                if (h == null || ((gw1) eVar2).getMessagesController().M1(h.id) <= 0) {
                     z = false;
                 }
-                int i17 = this.K;
-                this.d = i17;
-                this.K = i17 + 2;
-                this.n = i17 + 1;
-                if (li7.s1(this.Q.N2).n4.w0.f && ((hw1) this.Q.k1).g4 == 0 && b32.z0(i16)) {
-                    int i18 = this.K;
-                    this.K = i18 + 1;
-                    this.r = i18;
+                int i16 = this.K;
+                this.d = i16;
+                this.K = i16 + 2;
+                this.n = i16 + 1;
+                if (ij7.s1(this.Q.N2).n4.w0.f && ((gw1) this.Q.k1).g4 == 0 && b32.z0(h)) {
+                    int i17 = this.K;
+                    this.K = i17 + 1;
+                    this.r = i17;
                 }
                 b32 b32Var2 = this.Q;
                 if (b32Var2.U2) {
+                    int i18 = this.K;
+                    this.K = i18 + 1;
+                    this.F = i18;
+                    ij7.s1(b32Var2.N2);
+                    boolean z2 = o21.a;
                     int i19 = this.K;
                     this.K = i19 + 1;
-                    this.F = i19;
-                    li7.s1(b32Var2.N2);
-                    boolean z2 = o21.a;
-                    int i20 = this.K;
-                    this.K = i20 + 1;
-                    this.J = i20;
+                    this.J = i19;
                 }
                 b32 b32Var3 = this.Q;
                 if (b32Var3.S2) {
-                    int i21 = this.K;
-                    this.K = i21 + 1;
-                    this.w = i21;
+                    int i20 = this.K;
+                    this.K = i20 + 1;
+                    this.w = i20;
                 }
                 if (b32Var3.U2) {
-                    int i22 = this.K;
-                    this.K = i22 + 1;
-                    this.y = i22;
+                    int i21 = this.K;
+                    this.K = i21 + 1;
+                    this.y = i21;
                 }
-                int i23 = this.K;
-                int i24 = i23 + 1;
-                this.K = i24;
-                this.s = i23;
+                int i22 = this.K;
+                int i23 = i22 + 1;
+                this.K = i23;
+                this.s = i22;
                 if (b32Var3.T2) {
-                    this.K = i23 + 2;
-                    this.x = i24;
+                    this.K = i22 + 2;
+                    this.x = i23;
                 }
                 e eVar3 = b32Var3.k1;
-                if ((eVar3 instanceof hw1) && ((hw1) eVar3).g4 == 0 && i16 != null && !z && !i16.bot && !z89.f(b32Var3.N2).b.isEmpty()) {
-                    int i25 = this.K;
-                    this.K = i25 + 1;
-                    this.E = i25;
+                if ((eVar3 instanceof gw1) && ((gw1) eVar3).g4 == 0 && h != null && !z && !h.bot && !aa9.f(b32Var3.N2).b.isEmpty()) {
+                    int i24 = this.K;
+                    this.K = i24 + 1;
+                    this.E = i24;
                 }
                 b32 b32Var4 = this.Q;
-                if ((b32Var4.P2 || b32Var4.Q2) && !z && (chat == null || !ve2.p0(chat))) {
+                if ((b32Var4.P2 || b32Var4.Q2) && !z && (chat == null || !bf2.p0(chat))) {
                     e eVar4 = this.Q.k1;
-                    if ((eVar4 instanceof hw1) && !((hw1) eVar4).X7() && !((hw1) this.Q.k1).z()) {
-                        hw1 hw1Var = (hw1) this.Q.k1;
-                        if (hw1Var.g4 != 5) {
+                    if ((eVar4 instanceof gw1) && !((gw1) eVar4).T7() && !((gw1) this.Q.k1).z()) {
+                        gw1 gw1Var = (gw1) this.Q.k1;
+                        if (gw1Var.g4 != 5) {
                             this.e = this.K;
                             this.h.clear();
-                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = rx6.d0(this.Q.N2).b.bots;
+                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = my6.d0(this.Q.N2).b.bots;
                             int size = arrayList.size();
                             while (i < size) {
                                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i);
                                 i++;
                                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
                                 if (tL_attachMenuBot2.show_in_attach_menu) {
-                                    TLObject tLObject = hw1Var.e;
+                                    TLObject tLObject = gw1Var.e;
                                     if (tLObject == null) {
-                                        tLObject = hw1Var.i();
+                                        tLObject = gw1Var.h();
                                     }
-                                    if (rx6.v(tL_attachMenuBot2, tLObject)) {
+                                    if (my6.v(tL_attachMenuBot2, tLObject)) {
                                         this.h.add(tL_attachMenuBot2);
                                     }
                                 }
@@ -268,12 +268,12 @@ public final class u22 extends xe9 {
     }
 
     @Override
-    public final void t(defpackage.zf9 r20, int r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u22.t(zf9, int):void");
+    public final void t(defpackage.bh9 r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u22.t(bh9, int):void");
     }
 
     @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
+    public final bh9 x(ViewGroup viewGroup, int i) {
         View r22Var;
         Context context = this.c;
         b32 b32Var = this.Q;
@@ -284,11 +284,11 @@ public final class u22 extends xe9 {
         }
         r22Var.setImportantForAccessibility(1);
         r22Var.setFocusable(true);
-        r22Var.setLayoutParams(new lf9(-2, -1));
-        return new zf9(r22Var);
+        r22Var.setLayoutParams(new ng9(-2, -1));
+        return new bh9(r22Var);
     }
 
     @Override
-    public final void y(zf9 zf9Var) {
+    public final void y(bh9 bh9Var) {
     }
 }

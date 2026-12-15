@@ -44,7 +44,7 @@ public final class dt0 implements SensorEventListener {
         ft0 ft0Var = this.d;
         ct0 ct0Var = ft0Var.q;
         if (ct0Var != null) {
-            am.r(ct0Var);
+            bm.r(ct0Var);
             ft0Var.q = null;
         }
         if (!ft0Var.l && ft0Var.k != null) {
@@ -59,7 +59,7 @@ public final class dt0 implements SensorEventListener {
             if (currentTimeMillis < j) {
                 ct0 ct0Var2 = new ct0(this, (byte) 0);
                 ft0Var.q = ct0Var2;
-                am.g3(ct0Var2, j - currentTimeMillis);
+                bm.g3(ct0Var2, j - currentTimeMillis);
                 return;
             }
             a();

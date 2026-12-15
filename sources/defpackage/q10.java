@@ -280,9 +280,9 @@ public abstract class q10 {
             }
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && myLooper != Looper.getMainLooper()) {
-                st2 st2Var = new st2();
-                ze0.a().execute(new tg2(applicationContext, st2Var, (byte) 29));
-                st2Var.b();
+                eu2 eu2Var = new eu2();
+                af0.a().execute(new ch2(applicationContext, eu2Var, (byte) 29));
+                eu2Var.b();
                 AudioManager audioManager2 = a;
                 audioManager2.getClass();
                 return audioManager2;
@@ -309,7 +309,7 @@ public abstract class q10 {
 
     public static Intent h(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
         if ((i & 4) != 0) {
-            return context.registerReceiver(broadcastReceiver, intentFilter, sd.l(context), null);
+            return context.registerReceiver(broadcastReceiver, intentFilter, td.l(context), null);
         }
         return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i & 1);
     }

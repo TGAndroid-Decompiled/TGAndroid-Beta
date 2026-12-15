@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.text.TextUtils;
 import java.util.ArrayList;
-public final class fz0 extends u94 {
+public final class fz0 extends ia4 {
     public final RectF o;
     public final Rect p;
     public final hz0 q;
@@ -76,8 +76,8 @@ public final class fz0 extends u94 {
     public final void l(int i, v4 v4Var) {
         gz0 gz0Var;
         ez0 c;
-        String k;
-        String k2;
+        String l;
+        String l2;
         hz0 hz0Var = this.q;
         ArrayList<gz0> tabs = hz0Var.getTabs();
         if (tabs.isEmpty()) {
@@ -112,20 +112,20 @@ public final class fz0 extends u94 {
             rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
             v4Var.h(rect);
             if (TextUtils.isEmpty(str)) {
-                k2 = jh6.M0(2131752000, null);
+                l2 = fi6.M0(2131752000, null);
             } else {
-                k2 = j10.k(new StringBuilder(jh6.M0(2131752000, null)), ", ", str);
+                l2 = o40.l(new StringBuilder(fi6.M0(2131752000, null)), ", ", str);
             }
-            v4Var.j(k2);
+            v4Var.j(l2);
             return;
         }
         rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
         v4Var.h(rect);
         if (TextUtils.isEmpty(str)) {
-            k = jh6.M0(2131747475, null);
+            l = fi6.M0(2131747459, null);
         } else {
-            k = j10.k(new StringBuilder(jh6.M0(2131747475, null)), ", ", str);
+            l = o40.l(new StringBuilder(fi6.M0(2131747459, null)), ", ", str);
         }
-        v4Var.j(k);
+        v4Var.j(l);
     }
 }

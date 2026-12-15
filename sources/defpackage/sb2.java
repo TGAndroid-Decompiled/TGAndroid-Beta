@@ -1,57 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class sb2 extends TextView {
-    public j3b a;
-    private final Path b;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+public final class sb2 extends zf9 {
+    public final tb2 c;
 
-    public sb2(Context context) {
-        super(context);
-        this.b = new Path();
+    public sb2(tb2 tb2Var) {
+        this.c = tb2Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    public final boolean D(bh9 bh9Var) {
+        if (bh9Var.f == 1) {
+            return true;
         }
-        super.onDraw(canvas);
+        return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        j3b j3bVar = new j3b(10);
-        this.a = j3bVar;
-        j3bVar.N = 100;
-        j3bVar.I = false;
-        j3bVar.L = true;
-        j3bVar.G = false;
-        j3bVar.J = true;
-        j3bVar.H = true;
-        j3bVar.r = (byte) 1;
-        j3bVar.w = 0.98f;
-        j3bVar.v = 0.98f;
-        j3bVar.u = 0.98f;
-        j3bVar.g = false;
-        j3bVar.o = 0.0f;
-        j3bVar.x = (short) 750;
-        j3bVar.y = (short) 750;
-        j3bVar.c();
-        RectF rectF = am.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+    public final int b() {
+        return this.c.j3.O.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i <= this.c.j3.O.size()) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(bh9 bh9Var, int i) {
+        tb2 tb2Var = this.c;
+        ub2 ub2Var = tb2Var.j3;
+        int i2 = bh9Var.f;
+        View view = bh9Var.a;
+        if (i2 != 0) {
+            boolean z = true;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    ((fvb) view).setText(fi6.M0(2131743201, null));
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) ub2Var.O.get(i - 1);
+            eg1 eg1Var = (eg1) view;
+            if (eg1Var.I) {
+                ub2Var.P = null;
+            }
+            if (i >= ub2Var.O.size()) {
+                z = false;
+            }
+            eg1Var.a(tL_username, z, false, 0L);
+            if (tL_username != null && tL_username.editable) {
+                ub2Var.P = eg1Var;
+                return;
+            }
+            return;
+        }
+        tl5 tl5Var = (tl5) view;
+        xyb.h(vxb.X5, tb2Var.o2, tl5Var);
+        tl5Var.setText(fi6.M0(2131743202, null));
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        tb2 tb2Var = this.c;
+        rxb rxbVar = tb2Var.o2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return new bh9(new fvb(12, rxbVar, tb2Var.getContext()));
+            }
+            return new bh9(new ag1(this, tb2Var.getContext(), rxbVar));
+        }
+        return new bh9(new tl5(tb2Var.getContext(), rxbVar));
     }
 }

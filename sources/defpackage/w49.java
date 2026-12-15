@@ -1,53 +1,94 @@
 package defpackage;
 
-import java.util.Locale;
-public final class w49 implements kx7, mx7 {
-    public final byte a;
-    public final c59 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.Button;
+public final class w49 extends Button {
+    public final RectF a;
+    public final Paint b;
+    public boolean c;
+    public float d;
+    public long e;
+    public int f;
 
-    public w49(c59 c59Var, byte b) {
-        this.a = b;
-        this.b = c59Var;
+    public w49(Context context) {
+        super(context);
+        setAllCaps(false);
+        setTextSize(1, 14.0f);
+        setTypeface(bm.o());
+        setOutlineProvider(null);
+        mdf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        int M = bm.M(60.0f);
+        setMinWidth(M);
+        setMinimumWidth(M);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(2.0f));
     }
 
-    @Override
-    public final String d(int i) {
-        byte b = this.a;
-        c59 c59Var = this.b;
-        switch (b) {
-            case 0:
-                if (c59Var.P) {
-                    return jh6.a0("MilesShort", null, 2131748154, Integer.valueOf(i));
-                }
-                return jh6.a0("KMetersShort", null, 2131748791, Integer.valueOf(i));
-            default:
-                if (c59Var.P) {
-                    if (i == 1) {
-                        return jh6.a0("FootsShort", null, 2131750555, 250);
-                    }
-                    if (i > 1) {
-                        i--;
-                    }
-                    Locale locale = Locale.US;
-                    return gp9.k(i, ".");
-                } else if (i == 1) {
-                    return jh6.a0("MetersShort", null, 2131748169, 50);
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    if (i > 1) {
-                        i--;
-                    }
-                    return jh6.a0("MetersShort", null, 2131748169, Integer.valueOf(i * 100));
+                    f = 0.0f;
                 }
+                this.d = f;
+            }
+            this.e = System.currentTimeMillis();
+            invalidate();
         }
     }
 
     @Override
-    public final void i(ox7 ox7Var, int i) {
-        c59 c59Var = this.b;
-        try {
-            c59Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.c && this.d == 0.0f) {
+            return;
         }
-        c59Var.c(true);
+        int measuredWidth = getMeasuredWidth() - bm.M(11.0f);
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, bm.M(3.0f), bm.M(8.0f) + measuredWidth, bm.M(11.0f));
+        int min = Math.min(255, (int) (this.d * 255.0f));
+        Paint paint = this.b;
+        paint.setAlpha(min);
+        canvas.drawArc(rectF, this.f, 220.0f, false, paint);
+        long currentTimeMillis = System.currentTimeMillis();
+        if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
+            long j = currentTimeMillis - this.e;
+            int i = (int) (this.f + (((float) (360 * j)) / 2000.0f));
+            this.f = i - ((i / 360) * 360);
+            boolean z = this.c;
+            float f = this.d;
+            if (z) {
+                if (f < 1.0f) {
+                    float f2 = (((float) j) / 200.0f) + f;
+                    this.d = f2;
+                    if (f2 > 1.0f) {
+                        this.d = 1.0f;
+                    }
+                }
+            } else if (f > 0.0f) {
+                float f3 = f - (((float) j) / 200.0f);
+                this.d = f3;
+                if (f3 < 0.0f) {
+                    this.d = 0.0f;
+                }
+            }
+        }
+        this.e = currentTimeMillis;
+        postInvalidateOnAnimation();
+    }
+
+    public void setProgressColor(int i) {
+        this.b.setColor(i);
     }
 }

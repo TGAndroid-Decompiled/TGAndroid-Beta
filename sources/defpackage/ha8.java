@@ -1,46 +1,31 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.p;
-public final class ha8 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final p d;
-
-    public ha8(p pVar) {
-        this.d = pVar;
-    }
-
-    @Override
-    public final void afterTextChanged(android.text.Editable r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ha8.afterTextChanged(android.text.Editable):void");
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class ha8 extends c4 {
+    public static final Parcelable.Creator<ha8> CREATOR = new dkd((byte) 4);
+    public String a;
+    public pe1 b;
+    public UserAddress c;
+    public pb8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z = false;
-        if (i2 == 0 && i3 == 1) {
-            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
-                z = true;
-            }
-            this.b = z;
-            this.a = 1;
-        } else if (i2 == 1 && i3 == 0) {
-            if (charSequence.charAt(i) == '/' && i > 0) {
-                this.b = false;
-                this.a = 3;
-                this.c = i - 1;
-                return;
-            }
-            this.a = 2;
-        } else {
-            this.a = -1;
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.k(parcel, 2, this.b, i);
+        c9f.k(parcel, 3, this.c, i);
+        c9f.k(parcel, 4, this.d, i);
+        c9f.l(parcel, 5, this.e);
+        c9f.b(parcel, 6, this.f);
+        c9f.l(parcel, 7, this.h);
+        c9f.b(parcel, 8, this.n);
+        c9f.s(parcel, r);
     }
 }

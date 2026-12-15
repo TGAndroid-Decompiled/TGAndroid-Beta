@@ -1,46 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class ed8 implements dc9 {
-    public final zd8 a;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
+public final class ed8 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final long b;
+    public final String c;
 
-    public ed8(zd8 zd8Var) {
-        this.a = zd8Var;
+    public ed8(long j, String str, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = str;
     }
 
     @Override
-    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
-        p98 p98Var = new p98(this, sc9Var, view, (byte) 1);
-        if (!z) {
-            this.a.X(p98Var);
-        } else {
-            p98Var.run();
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
+            case 0:
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
+            default:
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
-    }
-
-    @Override
-    public final boolean n() {
-        return true;
-    }
-
-    @Override
-    public final boolean o() {
-        ((lkb) this.a.q1).b(false);
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

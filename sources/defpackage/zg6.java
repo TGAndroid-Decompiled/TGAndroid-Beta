@@ -1,35 +1,37 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class zg6 implements Runnable {
-    public final byte a;
-    public final jh6 b;
-    public final String c;
-    public final y46 d;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+public final class zg6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final ia3 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public zg6(jh6 jh6Var, String str, y46 y46Var, byte b) {
-        this.a = b;
-        this.b = jh6Var;
-        this.c = str;
-        this.d = y46Var;
+    public zg6(yg6 yg6Var) {
+        this.a = yg6Var.a;
+        this.b = yg6Var.b;
+        this.c = yg6Var.d;
+        this.d = yg6Var.e;
+        this.e = yg6Var.c;
+        this.f = yg6Var.f;
+        this.g = yg6Var.g;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        y46 y46Var = this.d;
-        String str = this.c;
-        jh6 jh6Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new zg6(jh6Var, str, y46Var, (byte) 1));
-                return;
-            default:
-                SharedPreferences.Editor edit = li7.e1().edit();
-                edit.putBoolean("langpack_patched" + str, true).apply();
-                y46Var.run();
-                jh6Var.Q = false;
-                return;
-        }
+    public final yg6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.c = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        return obj;
     }
 }

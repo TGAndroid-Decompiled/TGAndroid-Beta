@@ -7,16 +7,16 @@ public final class w11 extends TLObject {
     public long a;
     public long b;
     public String c;
-    public v6d d;
+    public q8d d;
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.a = inputSerializedData.readInt64(z);
         this.b = inputSerializedData.readInt64(z);
         this.c = inputSerializedData.readString(z);
-        v6d v6dVar = new v6d();
-        this.d = v6dVar;
-        v6dVar.readParams(inputSerializedData, z);
+        q8d q8dVar = new q8d();
+        this.d = q8dVar;
+        q8dVar.readParams(inputSerializedData, z);
     }
 
     @Override

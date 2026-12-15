@@ -2,17 +2,34 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-public final class e1d extends View {
-    public final k1d a;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+public final class e1d extends FrameLayout {
+    private final Path a;
 
-    public e1d(k1d k1dVar, Context context) {
+    public e1d(Context context) {
         super(context);
-        this.a = k1dVar;
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

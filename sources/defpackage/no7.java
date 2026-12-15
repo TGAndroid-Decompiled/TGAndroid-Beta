@@ -1,74 +1,80 @@
 package defpackage;
+public final class no7 implements zx3 {
+    public String e;
+    public wbc f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final p68 a = new p68(2, new byte[15]);
+    public final nf1 b = new nf1();
+    public final p68 c = new p68();
+    public final z01 p = new z01();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import java.io.File;
-public final class no7 implements yw5 {
-    public static final rje j = new Object();
-    public final qz2 a;
-    public final File b;
-    public final sj1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final kp7 g;
-    public final cpb h;
-    public final cpb i;
-
-    public no7(qz2 qz2Var, File file) {
-        qz2Var.getClass();
-        this.a = qz2Var;
-        this.b = file;
-        Object obj = qo7.b;
-        this.c = new sj1(new ha3(file, null, (byte) 1), e54.a, -2, g21.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new kp7();
-        this.h = new cpb(new ko7(this, (byte) 1));
-        this.i = new cpb(new ko7(this, (byte) 0));
+    @Override
+    public final void b(defpackage.p68 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.no7.b(p68):void");
     }
 
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                ug.f(file, "Unable to create parent directories of ");
-                return;
+    @Override
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
             }
         }
-        if (!file.exists()) {
-            file.createNewFile();
-        }
     }
 
     @Override
-    public final Object a(ua3 ua3Var) {
-        if (this.i.b != cl5.d) {
-            return new Integer(vma.b.nativeIncrementAndGetCounterValue(((vma) this.i.getValue()).a));
-        }
-        return q3e.c(this.a, new jo7(this, null, (byte) 1), ua3Var);
+    public final void h(bb4 bb4Var, mgc mgcVar) {
+        mgcVar.a();
+        mgcVar.b();
+        this.e = mgcVar.e;
+        mgcVar.b();
+        this.f = bb4Var.m0(mgcVar.d, 1);
     }
 
     @Override
-    public final Object b(dz2 dz2Var) {
-        if (this.i.b != cl5.d) {
-            return new Integer(vma.b.nativeGetCounterValue(((vma) this.i.getValue()).a));
-        }
-        return q3e.c(this.a, new jo7(this, null, (byte) 0), dz2Var);
+    public final void e() {
     }
 
     @Override
-    public final java.lang.Object c(defpackage.dv4 r9, defpackage.dz2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no7.c(dv4, dz2):java.lang.Object");
-    }
-
-    @Override
-    public final up4 d() {
-        return this.c;
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.rv4 r18, defpackage.dz2 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no7.e(rv4, dz2):java.lang.Object");
+    public final void f() {
     }
 }

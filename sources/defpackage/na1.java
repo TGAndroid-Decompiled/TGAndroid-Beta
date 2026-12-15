@@ -1,41 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-public final class na1 extends ei5 {
-    public final int w0;
-    public final e x0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.widget.TextView;
+public final class na1 extends TextView {
+    public final Paint a;
+    public final rxb b;
 
-    public na1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public na1(Context context, rxb rxbVar) {
+        super(context);
+        this.b = rxbVar;
+        this.a = new Paint(1);
     }
 
     @Override
-    public final void s0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = li7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = li7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = li7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new wg7(this, i, X1, (byte) 2));
-                return;
-            }
-            gtc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new wg7(i, hashSet, this.x0, (byte) 3));
+    public final void dispatchDraw(Canvas canvas) {
+        int p1 = vxb.p1(0.8f, vxb.u0(vxb.t6, this.b));
+        Paint paint = this.a;
+        paint.setColor(p1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        Layout layout = getLayout();
+        int i = 0;
+        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
+            i = Math.max(i, (int) layout.getLineWidth(i2));
         }
-        finishFragment();
+        float f = i / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - bm.M(8.0f), height, paint);
+        canvas.drawLine((getWidth() / 2.0f) + f + bm.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

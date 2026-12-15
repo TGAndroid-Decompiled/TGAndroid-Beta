@@ -1,38 +1,49 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class c81 {
-    public long a;
-    public int b;
-    public long c;
-    public final SparseArray d = new SparseArray();
+import android.content.Context;
+public final class c81 extends vy0 {
+    public static final int i1 = 0;
+    public final byte h1;
 
-    public c81(long j) {
-        this.a = j;
+    public c81(int i, rxb rxbVar, Context context, boolean z) {
+        super(i, rxbVar, context, z);
+        this.h1 = (byte) 2;
     }
 
-    public final void a(l81 l81Var, int i) {
-        SparseArray sparseArray = this.d;
-        d81 d81Var = (d81) sparseArray.get(i, null);
-        if (d81Var == null) {
-            d81Var = new d81();
-            sparseArray.put(i, d81Var);
+    @Override
+    public final boolean B() {
+        switch (this.h1) {
+            case 0:
+                return false;
+            default:
+                return super.B();
         }
-        long j = l81Var.c;
-        d81Var.a += j;
-        this.c += j;
-        this.b++;
-        d81Var.b.add(l81Var);
     }
 
-    public final void b(l81 l81Var) {
-        d81 d81Var = (d81) this.d.get(l81Var.d, null);
-        if (d81Var != null && d81Var.b.remove(l81Var)) {
-            long j = d81Var.a;
-            long j2 = l81Var.c;
-            d81Var.a = j - j2;
-            this.c -= j2;
-            this.b--;
+    @Override
+    public final void l0() {
+        switch (this.h1) {
+            case 2:
+                super.l0();
+                try {
+                    int u0 = vxb.u0(vxb.b5, this.H0);
+                    if (this.F0 != u0) {
+                        H(u0);
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                super.l0();
+                return;
         }
+    }
+
+    public c81(byte b, Context context, boolean z) {
+        super(context, z);
+        this.h1 = b;
     }
 }

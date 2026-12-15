@@ -6,39 +6,39 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class k32 extends FrameLayout implements bwb {
-    public final ewb a;
+public final class k32 extends FrameLayout implements oxb {
+    public final rxb a;
     public final TextView b;
     public final TextView c;
 
-    public k32(Context context, ewb ewbVar) {
+    public k32(Context context, rxb rxbVar) {
         super(context);
-        this.a = ewbVar;
-        setPadding(0, am.M(42.0f), 0, am.M(42.0f));
+        this.a = rxbVar;
+        setPadding(0, bm.M(42.0f), 0, bm.M(42.0f));
         setTag(-33024);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, b1f.r(-1, -2, 17));
-        lf0 lf0Var = new lf0(context);
-        lf0Var.setImageDrawable(new z99(2131624318, am.M(120.0f), am.M(120.0f)));
-        linearLayout.addView(lf0Var, b1f.t(120, 120, 17, 0, 0, 0, 0));
+        addView(linearLayout, x2f.r(-1, -2, 17));
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new ab9(2131624318, bm.M(120.0f), bm.M(120.0f)));
+        linearLayout.addView(mf0Var, x2f.t(120, 120, 17, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
-        textView.setTypeface(am.o());
+        textView.setTypeface(bm.o());
         textView.setGravity(17);
-        TextView m = zr8.m(linearLayout, textView, b1f.t(-1, -2, 17, 32, 12, 32, 8), context);
+        TextView m = zs8.m(linearLayout, textView, x2f.t(-1, -2, 17, 32, 12, 32, 8), context);
         this.c = m;
         m.setTextSize(1, 14.0f);
         m.setGravity(17);
-        linearLayout.addView(m, b1f.t(-1, -2, 17, 32, 0, 32, 0));
+        linearLayout.addView(m, x2f.t(-1, -2, 17, 32, 0, 32, 0));
         updateColors();
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.y6));
+        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(vxb.s6));
     }
 
     @Override
@@ -48,9 +48,9 @@ public final class k32 extends FrameLayout implements bwb {
 
     @Override
     public final void updateColors() {
-        int i = jwb.G6;
-        ewb ewbVar = this.a;
-        this.b.setTextColor(jwb.w0(i, ewbVar));
-        this.c.setTextColor(jwb.w0(jwb.y6, ewbVar));
+        int i = vxb.A6;
+        rxb rxbVar = this.a;
+        this.b.setTextColor(vxb.u0(i, rxbVar));
+        this.c.setTextColor(vxb.u0(vxb.s6, rxbVar));
     }
 }

@@ -1,17 +1,23 @@
 package defpackage;
-public final class vgf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof vgf)) {
-            return true;
+
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.SortedSet;
+public abstract class vgf {
+    public static boolean a(Comparator comparator, Collection collection) {
+        Object obj;
+        comparator.getClass();
+        collection.getClass();
+        if (collection instanceof SortedSet) {
+            obj = ((SortedSet) collection).comparator();
+            if (obj == null) {
+                obj = k0e.b;
+            }
+        } else if (collection instanceof dzd) {
+            obj = ((dzd) collection).s;
+        } else {
+            return false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -1705342425;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
+        return comparator.equals(obj);
     }
 }

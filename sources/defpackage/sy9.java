@@ -1,54 +1,59 @@
 package defpackage;
 
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
+import j$.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.a;
 public final class sy9 implements Runnable {
     public final byte a;
-    public final ty9 b;
+    public final yy9 b;
 
-    public sy9(ty9 ty9Var, byte b) {
+    public sy9(yy9 yy9Var, byte b) {
         this.a = b;
-        this.b = ty9Var;
+        this.b = yy9Var;
     }
 
     @Override
     public final void run() {
-        float f;
         byte b = this.a;
-        ty9 ty9Var = this.b;
+        yy9 yy9Var = this.b;
         switch (b) {
             case 0:
-                ty9Var.requestLayout();
+                l0a l0aVar = yy9Var.V;
+                if (l0aVar != null && yy9Var.X) {
+                    yy9Var.X = false;
+                    g11 g11Var = l0aVar.e;
+                    Objects.requireNonNull(g11Var);
+                    l0aVar.b.post(new p01(g11Var, (byte) 7));
+                    return;
+                } else if (!yy9Var.w && yy9Var.P != null && l0aVar == null) {
+                    yy9Var.V = new l0a(yy9Var.e, yy9Var.f, yy9Var.k(), new xy9(yy9Var));
+                    m0a m0aVar = new m0a();
+                    yy9Var.W = m0aVar;
+                    vy9 vy9Var = yy9Var.Q;
+                    if (vy9Var != null) {
+                        CopyOnWriteArrayList copyOnWriteArrayList = m0aVar.a;
+                        if (!copyOnWriteArrayList.contains(vy9Var)) {
+                            copyOnWriteArrayList.add(vy9Var);
+                        }
+                    }
+                    yy9Var.V.l(yy9Var.W, null);
+                    l0a l0aVar2 = yy9Var.V;
+                    float f = yy9Var.H;
+                    l0aVar2.getClass();
+                    l0aVar2.b.post(new gu(l0aVar2, f, (byte) 5));
+                    yy9Var.V.k(a.o());
+                    l0a l0aVar3 = yy9Var.V;
+                    l0aVar3.getClass();
+                    l0aVar3.b.post(new cz9(l0aVar3, (byte) 3));
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                yy9Var.C(true);
                 return;
             default:
-                uy9 uy9Var = ty9Var.P;
-                OverScroller overScroller = ty9Var.r;
-                float f2 = 0.0f;
-                if (overScroller.computeScrollOffset()) {
-                    int currY = overScroller.getCurrY();
-                    float f3 = -ty9Var.f();
-                    float f4 = currY;
-                    ty9Var.k(f4);
-                    if ((f4 <= f3 || currY >= 0) && !overScroller.isFinished()) {
-                        if (currY >= 0) {
-                            f = Math.min(overScroller.getCurrVelocity(), am.M(1200.0f));
-                        } else {
-                            f = -Math.min(overScroller.getCurrVelocity(), am.M(2400.0f));
-                        }
-                        overScroller.abortAnimation();
-                        if (currY < 0) {
-                            f2 = f3;
-                        }
-                        ty9Var.l(f2, f, 380.0f);
-                        return;
-                    }
-                    ty9Var.postOnAnimation(ty9Var.s);
-                    return;
-                }
-                if (uy9Var.e0 + uy9Var.i0 < a.getCurrentActionBarHeight() + uy9Var.R.b && uy9Var.i0 > (-ty9Var.f())) {
-                    ty9Var.l(-ty9Var.f(), 0.0f, 180.0f);
-                    return;
-                }
+                yy9Var.C(true);
                 return;
         }
     }

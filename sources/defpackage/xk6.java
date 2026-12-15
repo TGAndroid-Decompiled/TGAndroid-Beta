@@ -1,40 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
-public final class xk6 extends zl2 {
-    public final byte h;
-    public final Object n;
+import android.util.Log;
+import java.io.Writer;
+public final class xk6 extends Writer {
+    public final StringBuilder b = new StringBuilder(128);
+    public final String a = "FragmentManager";
 
-    public xk6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public final void a() {
+        StringBuilder sb = this.b;
+        if (sb.length() > 0) {
+            Log.d(this.a, sb.toString());
+            sb.delete(0, sb.length());
+        }
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                ((zk6) obj).h(null);
-                return;
-            case 1:
-                ((sl6) obj).h(null);
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new w48(this, (byte) 1), 260L);
-                    return;
-                } else {
-                    passcodeActivity.v0();
-                    return;
-                }
-            default:
-                ((tfc) obj).D0();
-                return;
+    public final void close() {
+        a();
+    }
+
+    @Override
+    public final void flush() {
+        a();
+    }
+
+    @Override
+    public final void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                a();
+            } else {
+                this.b.append(c);
+            }
         }
     }
 }

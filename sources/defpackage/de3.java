@@ -1,107 +1,64 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class de3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final zf9 b;
-    public final int c;
-    public final View d;
-    public final int e;
-    public final ViewPropertyAnimator f;
-    public final iua h;
+import android.content.Context;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class de3 implements yl5, zl5 {
+    public final v86 a;
+    public final Context b;
+    public final x59 c;
+    public final Set d;
+    public final Executor e;
 
-    public de3(iua iuaVar, zf9 zf9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
-        this.a = b;
-        this.h = iuaVar;
-        this.b = zf9Var;
-        this.c = i;
-        this.d = view;
-        this.e = i2;
-        this.f = viewPropertyAnimator;
+    public de3(Context context, String str, Set set, x59 x59Var, Executor executor) {
+        this.a = new v86(new ht2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = x59Var;
+        this.b = context;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                }
-                View view2 = this.b.a;
-                if (view2 instanceof xh3) {
-                    ((xh3) view2).setMoving(false);
-                    return;
-                } else if (view2 instanceof km3) {
-                    ((km3) view2).a = false;
-                    return;
-                } else {
-                    return;
-                }
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        bm5 bm5Var = (bm5) this.a.get();
+        if (bm5Var.g(currentTimeMillis)) {
+            bm5Var.e();
+            return 3;
         }
+        return 1;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zf9 zf9Var = this.b;
-        iua iuaVar = this.h;
-        ViewPropertyAnimator viewPropertyAnimator = this.f;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                he3 he3Var = (he3) iuaVar;
-                he3Var.P(zf9Var);
-                he3Var.v(zf9Var);
-                he3Var.z.remove(zf9Var);
-                he3Var.G();
-                he3Var.z(zf9Var);
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                zj3 zj3Var = (zj3) iuaVar;
-                zj3Var.v(zf9Var);
-                zj3Var.w.remove(zf9Var);
-                zj3Var.A();
-                View view = zf9Var.a;
-                if (view instanceof xh3) {
-                    ((xh3) view).setMoving(false);
-                } else if (view instanceof km3) {
-                    ((km3) view).a = false;
-                }
-                View view2 = this.d;
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
-                return;
+    public final Task b() {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ui0.k(this.b);
+        } else {
+            z = true;
         }
+        if (!z) {
+            return Tasks.forResult("");
+        }
+        return Tasks.call(this.e, new ce3(this, (byte) 0));
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+    public final void c() {
+        boolean z;
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ui0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            Tasks.forResult(null);
+            return;
+        }
+        Tasks.call(this.e, new ce3(this, (byte) 1));
     }
 }

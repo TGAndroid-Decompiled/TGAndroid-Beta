@@ -1,258 +1,30 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class va9 extends ah0 {
-    public final Context a;
-    public u93 b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
-
-    public va9(Context context) {
-        super(false);
-        this.a = context.getApplicationContext();
-    }
-
-    @Deprecated
-    public static Uri buildRawResourceUri(int i) {
-        return Uri.parse("rawresource:///" + i);
-    }
-
-    @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new r93(null, e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new r93(null, e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new r93(null, e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final Uri getUri() {
-        u93 u93Var = this.b;
-        if (u93Var != null) {
-            return u93Var.a;
-        }
-        return null;
-    }
-
-    @Override
-    public final long open(u93 u93Var) {
-        String host;
-        Resources resourcesForApplication;
-        int parseInt;
-        int i;
-        Resources resources;
-        long j;
-        long min;
-        this.b = u93Var;
-        transferInitializing(u93Var);
-        Uri uri = u93Var.a;
-        long j2 = u93Var.f;
-        long j3 = u93Var.e;
-        Uri normalizeScheme = uri.normalizeScheme();
-        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
-        Context context = this.a;
-        if (equals) {
-            resources = context.getResources();
-            List<String> pathSegments = normalizeScheme.getPathSegments();
-            if (pathSegments.size() == 1) {
-                try {
-                    i = Integer.parseInt(pathSegments.get(0));
-                } catch (NumberFormatException unused) {
-                    throw new r93("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                throw new r93("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
-            }
-        } else if (TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
-            String path = normalizeScheme.getPath();
-            path.getClass();
-            if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            if (TextUtils.isEmpty(normalizeScheme.getHost())) {
-                host = context.getPackageName();
-            } else {
-                host = normalizeScheme.getHost();
-            }
-            if (host.equals(context.getPackageName())) {
-                resourcesForApplication = context.getResources();
-            } else {
-                try {
-                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(host);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new r93("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
-                }
-            }
-            if (path.matches("\\d+")) {
-                try {
-                    parseInt = Integer.parseInt(path);
-                } catch (NumberFormatException unused2) {
-                    throw new r93("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                parseInt = resourcesForApplication.getIdentifier(ah4.y(host, ":", path), "raw", null);
-                if (parseInt == 0) {
-                    throw new r93("Resource not found.", null, 2005);
-                }
-            }
-            i = parseInt;
-            resources = resourcesForApplication;
-        } else {
-            throw new r93("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
-        }
-        try {
-            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
-            if (openRawResourceFd != null) {
-                this.c = openRawResourceFd;
-                long length = openRawResourceFd.getLength();
-                FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
-                this.d = fileInputStream;
-                int i2 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
-                try {
-                    if (i2 != 0 && j3 > length) {
-                        throw new r93(null, null, 2008);
-                    }
-                    long startOffset = this.c.getStartOffset();
-                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                    if (skip == j3) {
-                        if (i2 == 0) {
-                            FileChannel channel = fileInputStream.getChannel();
-                            if (channel.size() == 0) {
-                                this.e = -1L;
-                                j = -1;
-                            } else {
-                                j = channel.size() - channel.position();
-                                this.e = j;
-                                if (j < 0) {
-                                    throw new r93(null, null, 2008);
-                                }
-                            }
-                        } else {
-                            j = length - skip;
-                            this.e = j;
-                            if (j < 0) {
-                                throw new r93(2008);
-                            }
-                        }
-                        int i3 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-                        if (i3 != 0) {
-                            if (j == -1) {
-                                min = j2;
-                            } else {
-                                min = Math.min(j, j2);
-                            }
-                            this.e = min;
-                        }
-                        this.f = true;
-                        transferStarted(u93Var);
-                        if (i3 != 0) {
-                            return j2;
-                        }
-                        return this.e;
-                    }
-                    throw new r93(null, null, 2008);
-                } catch (ua9 e2) {
-                    throw e2;
-                } catch (IOException e3) {
-                    throw new r93(null, e3, 2000);
-                }
-            }
-            throw new r93("Resource is compressed: " + normalizeScheme, null, 2000);
-        } catch (Resources.NotFoundException e4) {
-            throw new r93(null, e4, 2005);
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new r93(null, e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = nkc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            long j2 = this.e;
-            if (read == -1) {
-                if (j2 != -1) {
-                    throw new r93("End of stream reached having not read sufficient data.", new EOFException(), 2000);
-                }
-            } else {
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
-    }
+public abstract class va9 {
+    public static final int[] a = {2130968630, 2130968632, 2130968633, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968747, 2130968756, 2130968757, 2130968777, 2130968802, 2130968803, 2130968804, 2130968805, 2130968806, 2130968813, 2130968818, 2130968849, 2130968883, 2130968899, 2130968902, 2130968903, 2130968945, 2130968948, 2130968976, 2130968985};
+    public static final int[] b = {16842931};
+    public static final int[] c = {16843071};
+    public static final int[] d = {2130968630, 2130968632, 2130968720, 2130968802, 2130968948, 2130968985};
+    public static final int[] e = {16842994, 2130968645, 2130968646, 2130968837, 2130968838, 2130968880, 2130968933, 2130968934};
+    public static final int[] f = {16843033, 2130968940, 2130968974, 2130968975};
+    public static final int[] g = {16843074, 2130968971, 2130968972, 2130968973};
+    public static final int[] h = {16842804, 16843117, 16843118, 16843119, 16843120, 16843666, 16843667};
+    public static final int[] i = {16842804, 2130968625, 2130968626, 2130968627, 2130968628, 2130968629, 2130968762, 2130968763, 2130968764, 2130968765, 2130968767, 2130968768, 2130968769, 2130968770, 2130968778, 2130968784, 2130968786, 2130968796, 2130968826, 2130968832, 2130968954, 2130968965};
+    public static final int[] j = {16842839, 16842926, 2130968576, 2130968577, 2130968578, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968590, 2130968591, 2130968592, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968611, 2130968612, 2130968613, 2130968614, 2130968615, 2130968624, 2130968637, 2130968638, 2130968639, 2130968640, 2130968641, 2130968642, 2130968648, 2130968649, 2130968716, 2130968717, 2130968724, 2130968725, 2130968726, 2130968727, 2130968728, 2130968729, 2130968730, 2130968731, 2130968732, 2130968734, 2130968744, 2130968753, 2130968754, 2130968755, 2130968758, 2130968760, 2130968772, 2130968773, 2130968774, 2130968775, 2130968776, 2130968804, 2130968812, 2130968833, 2130968834, 2130968835, 2130968836, 2130968839, 2130968840, 2130968841, 2130968842, 2130968843, 2130968844, 2130968845, 2130968846, 2130968847, 2130968892, 2130968893, 2130968894, 2130968898, 2130968900, 2130968907, 2130968908, 2130968909, 2130968910, 2130968918, 2130968924, 2130968925, 2130968926, 2130968937, 2130968938, 2130968952, 2130968955, 2130968956, 2130968957, 2130968958, 2130968959, 2130968960, 2130968961, 2130968962, 2130968963, 2130968964, 2130968987, 2130968988, 2130968990, 2130968991, 2130969010, 2130969018, 2130969019, 2130969020, 2130969021, 2130969022, 2130969023, 2130969024, 2130969025, 2130969026, 2130969027};
+    public static final int[] k = {2130968617};
+    public static final int[] l = {16843016, 2130968713, 2130968714, 2130968715};
+    public static final int[] m = {16843015, 2130968643, 2130968650, 2130968651};
+    public static final int[] n = {16842927, 16842948, 16843046, 16843047, 16843048, 2130968757, 2130968759, 2130968861, 2130968931};
+    public static final int[] o = {16843436, 16843437};
+    public static final int[] p = {16842766, 16842960, 16843156, 16843230, 16843231, 16843232};
+    public static final int[] q = {16842754, 16842766, 16842960, 16843014, 16843156, 16843230, 16843231, 16843233, 16843234, 16843235, 16843236, 16843237, 16843375, 2130968589, 2130968609, 2130968610, 2130968619, 2130968736, 2130968807, 2130968808, 2130968886, 2130968930, 2130968992};
+    public static final int[] r = {16842926, 16843052, 16843053, 16843054, 16843055, 16843056, 16843057, 2130968901, 2130968942};
+    public static final int[] s = {16843126, 16843465, 2130968887};
+    public static final int[] t = {2130968888, 2130968891};
+    public static final int[] u = {16842970, 16843039, 16843296, 16843364, 2130968719, 2130968735, 2130968752, 2130968801, 2130968809, 2130968831, 2130968904, 2130968905, 2130968915, 2130968916, 2130968943, 2130968949, 2130969011};
+    public static final int[] v = {16842930, 16843126, 16843131, 16843362, 2130968899};
+    public static final int[] w = {16842901, 16842902, 16842903, 16842904, 16842906, 16842907, 16843105, 16843106, 16843107, 16843108, 16843692, 16844165, 2130968786, 2130968796, 2130968954, 2130968965};
+    public static final int[] x = {16842927, 16843072, 2130968644, 2130968721, 2130968722, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968849, 2130968850, 2130968860, 2130968879, 2130968881, 2130968882, 2130968899, 2130968945, 2130968946, 2130968947, 2130968976, 2130968977, 2130968978, 2130968979, 2130968980, 2130968981, 2130968982, 2130968983, 2130968984};
+    public static final int[] y = {16842752, 16842970, 2130968889, 2130968890, 2130968966};
+    public static final int[] z = {16842964, 2130968634, 2130968635};
+    public static final int[] A = {16842960, 16842994, 16842995};
 }

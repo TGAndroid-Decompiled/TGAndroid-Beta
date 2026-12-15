@@ -1,32 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
-public final class yca implements Runnable {
-    public final byte a;
-    public final ifa b;
-    public final TL_update.TL_updateNewMessage c;
+import android.content.Context;
+import android.view.View;
+public final class yca extends c38 {
+    public final gmb c;
+    public final Context d;
+    public final bda e;
 
-    public yca(ifa ifaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
-        this.a = b;
-        this.b = ifaVar;
-        this.c = tL_updateNewMessage;
+    public yca(bda bdaVar, gmb gmbVar, Context context) {
+        this.e = bdaVar;
+        this.c = gmbVar;
+        this.d = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        ifa ifaVar = this.b;
-        switch (b) {
-            case 0:
-                ifaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                return;
-            case 1:
-                ifaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                return;
-            default:
-                ifaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                return;
+    public final void a(fsc fscVar, Object obj) {
+        fscVar.removeView((View) obj);
+        this.e.H.remove(obj);
+    }
+
+    @Override
+    public final int b() {
+        return this.e.G.size();
+    }
+
+    @Override
+    public final Object e(fsc fscVar, int i) {
+        bda bdaVar = this.e;
+        xca xcaVar = new xca(this, this.c, this.d, bdaVar.I, new kq9(this, (byte) 5));
+        xcaVar.setTag(Integer.valueOf(i));
+        xcaVar.setShadowDrawable(bdaVar.s);
+        xcaVar.setPadding(0, bm.M(16.0f), 0, 0);
+        xcaVar.f(bdaVar.E, (ada) bdaVar.G.get(i));
+        xcaVar.setListBottomPadding(bdaVar.d);
+        fscVar.addView(xcaVar);
+        bdaVar.H.add(xcaVar);
+        return xcaVar;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
         }
+        return false;
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface wm0 {
-    int m(ewb ewbVar, boolean z);
+    int m(rxb rxbVar, boolean z);
 }

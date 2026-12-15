@@ -1,208 +1,91 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.Debug;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.utils.twidget.WidgetEngineService;
-import org.telegram.utils.twidget.z;
-public final class fta implements Runnable {
-    public final byte a;
+import java.util.Map;
+public final class fta {
+    public final eka a;
+    public final bja b;
+    public final aja c;
+    public final s1c d;
+    public final ja3 e;
+    public final cx8 f;
+    public final d03 g;
+    public qia h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public fta(byte b) {
-        this.a = b;
+    public fta(eka ekaVar, bja bjaVar, aja ajaVar, s1c s1cVar, ja3 ja3Var, cx8 cx8Var, d03 d03Var) {
+        ekaVar.getClass();
+        bjaVar.getClass();
+        ajaVar.getClass();
+        s1cVar.getClass();
+        ja3Var.getClass();
+        cx8Var.getClass();
+        d03Var.getClass();
+        this.a = ekaVar;
+        this.b = bjaVar;
+        this.c = ajaVar;
+        this.d = s1cVar;
+        this.e = ja3Var;
+        this.f = cx8Var;
+        this.g = d03Var;
+        this.k = "";
+        i5e.b(lpe.a(d03Var), new bta(this, null, (byte) 0));
     }
 
-    @Override
-    public final void run() {
-        m41 Y;
-        e d0;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                while (i < 4) {
-                    hta htaVar = hta.e[i];
-                    if (htaVar != null && htaVar.getUserConfig().o() && htaVar.a.e()) {
-                        if (htaVar.d != null) {
-                            Utilities.d.a(htaVar.d);
-                        }
-                        htaVar.d = new eta(htaVar, (byte) 2);
-                        Utilities.d.c(htaVar.d, 5000L);
-                    }
-                    i++;
-                }
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+            return;
+        }
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        i5e.b(lpe.a(this.g), new bta(this, null, (byte) 1));
+    }
+
+    public final void b() {
+        this.i = true;
+        qia qiaVar = this.h;
+        if (qiaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+        } else if (qiaVar != null) {
+            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+            if (!d(qiaVar) && !c(qiaVar)) {
                 return;
-            case 1:
-                return;
-            case 2:
-                e S = LaunchActivity.S();
-                if ((S instanceof pqc) && (d0 = ((pqc) S).d0()) != null) {
-                    S = d0;
-                }
-                if (S != null) {
-                    Y = m41.b0(S);
-                } else {
-                    Y = m41.Y();
-                }
-                e41 Q = Y.Q(2131624053, 36, jh6.M0(2131750169, null));
-                Q.u = true;
-                Q.j();
-                return;
-            case 3:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    hzc hzcVar = new hzc();
-                    y1d y1dVar = hzcVar.o0;
-                    if (y1dVar != null) {
-                        y1dVar.b(false);
-                    }
-                    if (!hzcVar.l0) {
-                        hzcVar.N0 = true;
-                    } else {
-                        hzcVar.N0 = false;
-                        hzcVar.k0 = 1;
-                        rs1 rs1Var = hzcVar.x0;
-                        if (rs1Var != null) {
-                            rs1Var.setPosition(1);
-                        }
-                    }
-                    S2.presentFragment(hzcVar);
-                    return;
-                }
-                return;
-            case 4:
-                gy0.APP_ERROR.a();
-                return;
-            case 5:
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    S3.presentFragment(new t7b());
-                    return;
-                }
-                return;
-            case 6:
-                ru7.f(djc.t0).m(219, new Object[0]);
-                return;
-            case 7:
-                li7.e1().edit().putInt("storydualhint", li7.e1().getInt("storydualhint", 0) + 1).apply();
-                return;
-            case 8:
-                pob.y = null;
-                return;
-            case 9:
-                SharedPreferences.Editor edit = li7.e1().edit();
-                rvb.f = Boolean.TRUE;
-                edit.putBoolean("nothanos", true).apply();
-                return;
-            case 10:
-                SharedPreferences.Editor edit2 = li7.e1().edit();
-                rvb.f = Boolean.TRUE;
-                edit2.putBoolean("nothanos", true).apply();
-                return;
-            case 11:
-                jwb.N = false;
-                jwb.E(false);
-                return;
-            case 12:
-                abc.W = null;
-                HashMap hashMap = abc.V;
-                ArrayList arrayList = new ArrayList(hashMap.values());
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    abc.B((ca7) obj);
-                }
-                hashMap.clear();
-                return;
-            case 13:
-                if (VoIPService.getSharedState() != null) {
-                    VoIPService.getSharedState().acceptIncomingCall();
-                    return;
-                }
-                return;
-            case 14:
-                mtc.b();
-                return;
-            case 15:
-                ntc.c();
-                return;
-            case 16:
-                VoIPPreNotificationService.d();
-                return;
-            case 17:
-                VoIPService.lambda$startConferenceGroupCall$38();
-                return;
-            case 18:
-                VoIPService.lambda$startOutgoingCall$6();
-                return;
-            case 19:
-                VoIPService.lambda$startGroupCall$27();
-                return;
-            case 20:
-                VoIPService.lambda$onDestroy$94();
-                return;
-            case 21:
-                VoIPService.lambda$configureDeviceForCall$107();
-                return;
-            case 22:
-                VoIPService.lambda$acceptIncomingCall$97();
-                return;
-            case 23:
-                PhotoViewer.r0().A(false, false);
-                return;
-            case 24:
-                return;
-            case 25:
-                while (true) {
-                    try {
-                        synchronized (ird.a) {
-                            while (ird.b == 0) {
-                                ird.a.wait();
-                            }
-                        }
-                        long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
-                        if (nativeHeapAllocatedSize > 419430400) {
-                            Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
-                            WidgetEngineService.a();
-                        }
-                        Thread.sleep(500L);
-                    } catch (InterruptedException unused) {
-                        return;
-                    }
-                }
-            case 26:
-                j9d.i();
-                return;
-            default:
-                if (z.a()) {
-                    j9d.f.clear();
-                    for (g9d g9dVar : j9d.a.values()) {
-                        q9d q9dVar = g9dVar.v;
-                        if (q9dVar != null && q9dVar.e != null) {
-                            q9dVar.n();
-                        }
-                    }
-                    return;
-                }
-                return;
+            }
+            i5e.b(lpe.a(this.g), new cn4(this, qiaVar, null, (byte) 1));
+        } else {
+            by5.e("localSessionData");
+            throw null;
         }
     }
 
-    public fta(Object obj, byte b) {
-        this.a = b;
+    public final boolean c(qia qiaVar) {
+        Map map = qiaVar.c;
+        boolean z = true;
+        cx8 cx8Var = this.f;
+        if (map != null) {
+            cx8Var.getClass();
+            ax8 ax8Var = (ax8) map.get(cx8Var.a());
+            if (ax8Var != null && ax8Var.a == cx8Var.c && by5.a(ax8Var.b, (String) cx8Var.d.getValue())) {
+                z = false;
+            }
+            if (z) {
+                Log.d("FirebaseSessions", "Process " + cx8Var.a() + " is stale");
+            }
+            return z;
+        }
+        Log.d("FirebaseSessions", "No process data for " + cx8Var.a());
+        return true;
     }
 
-    private final void a() {
+    public final boolean d(defpackage.qia r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fta.d(qia):boolean");
     }
 
-    private final void b() {
+    public final java.lang.Object e(java.lang.String r6, defpackage.cta r7, defpackage.qz2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fta.e(java.lang.String, cta, qz2):java.lang.Object");
     }
 }

@@ -1,29 +1,91 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class dc4 implements tc4, at5 {
-    public final oc4 a;
+import android.content.Context;
+public final class dc4 extends ex4 {
+    public final byte j0;
 
-    public dc4(oc4 oc4Var) {
-        this.a = oc4Var;
+    public dc4(ju8 ju8Var, Context context, int i, int i2, Context context2) {
+        super(context, i, i2);
+        this.j0 = (byte) 4;
     }
 
     @Override
-    public final void a0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (z && !z2) {
-            oc4 oc4Var = this.a;
-            if (oc4Var.d0 >= 1.0f) {
-                oc4Var.post(new cc4(oc4Var, (byte) 1));
-            }
+    public final void g() {
+        switch (this.j0) {
+            case 4:
+                boolean z = o21.a;
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void K(ImageReceiver imageReceiver) {
+    public final void n() {
+        switch (this.j0) {
+            case 5:
+                return;
+            default:
+                super.n();
+                return;
+        }
     }
 
     @Override
-    public final void y0(int i, Drawable drawable) {
+    public final void onAttachedToWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 2:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 3:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 2:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 3:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    public dc4(Context context, int i, int i2, byte b) {
+        super(context, i, i2);
+        this.j0 = b;
+    }
+
+    private final void p() {
     }
 }

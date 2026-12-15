@@ -1,53 +1,45 @@
 package defpackage;
+public abstract class onc extends nnc {
+    public da8[] a;
+    public String b;
+    public int c;
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-public final class onc extends we3 {
-    public final tnc d;
-
-    public onc(tnc tncVar, Context context) {
-        super(context);
-        this.d = tncVar;
+    public onc(onc oncVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = oncVar.b;
+        this.a = l6f.e(oncVar.a);
     }
 
-    @Override
-    public final qc3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        ?? obj = new Object();
-        obj.f = this.d;
-        ?? obj2 = new Object();
-        obj2.d = new float[0];
-        obj2.e = (byte) 3;
-        obj2.c = new float[513];
-        obj2.a = new float[1024];
-        obj2.b = new float[1024];
-        int[] iArr = new int[1024];
-        obj2.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = obj2.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
+    public da8[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(da8[] da8VarArr) {
+        if (!l6f.a(this.a, da8VarArr)) {
+            this.a = l6f.e(da8VarArr);
+            return;
+        }
+        da8[] da8VarArr2 = this.a;
+        for (int i = 0; i < da8VarArr.length; i++) {
+            da8VarArr2[i].a = da8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = da8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    da8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
             }
-            i2 <<= 1;
-            i >>= 1;
         }
-        obj2.g = new float[1024];
-        obj2.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            obj2.g[i4] = (float) Math.sin(d);
-            obj2.h[i4] = (float) Math.cos(d);
-        }
-        obj.c = obj2;
-        obj.d = new float[1024];
-        obj.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
-        obj.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new x27(new w30[]{new isb(obj)});
-        return k40Var.b();
+    }
+
+    public onc() {
+        this.a = null;
+        this.c = 0;
     }
 }

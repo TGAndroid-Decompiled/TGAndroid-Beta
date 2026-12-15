@@ -1,36 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class li4 extends io {
-    public final Paint s;
-    public final mi4 w;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class li4 implements qmc {
+    public final byte a;
+    public final kj4 b;
 
-    public li4(mi4 mi4Var, Context context) {
-        super(context, false, true, true);
-        this.w = mi4Var;
-        this.s = new Paint(1);
+    public li4(kj4 kj4Var, byte b) {
+        this.a = b;
+        this.b = kj4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        mi4 mi4Var = this.w;
-        int a = mi4Var.x.a(mi4Var.w, false);
-        setTextColor(a);
-        if (jwb.I.o()) {
-            f = 0.2f;
-        } else {
-            f = 0.1f;
+    public final void a(Object obj) {
+        byte b = this.a;
+        kj4 kj4Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                kj4Var.finishFragment();
+                return;
+            case 1:
+            case 3:
+                kj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
+            default:
+                kj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
         }
-        int r1 = jwb.r1(f, a);
-        Paint paint = this.s;
-        paint.setColor(r1);
-        RectF rectF = am.P;
-        rectF.set((getWidth() - getDrawable().c()) - am.O(9.32f), (getHeight() - am.O(14.66f)) / 2.0f, getWidth(), (am.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
-        super.dispatchDraw(canvas);
     }
 }

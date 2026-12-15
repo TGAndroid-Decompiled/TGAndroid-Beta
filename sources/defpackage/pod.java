@@ -1,19 +1,6 @@
 package defpackage;
-public final class pod extends hrd {
-    public static final pod a = new Object();
+public interface pod {
+    void g(String str, long j, int i, bod bodVar, long j2, long j3);
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+    void h(String str, long j, long j2, long j3);
 }

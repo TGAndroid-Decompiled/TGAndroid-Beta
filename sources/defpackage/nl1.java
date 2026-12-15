@@ -1,3 +1,7 @@
 package defpackage;
-public final class nl1 extends jl1 {
+public abstract class nl1 extends rl1 {
+    @Override
+    public rl1 c() {
+        return new ml1(this);
+    }
 }

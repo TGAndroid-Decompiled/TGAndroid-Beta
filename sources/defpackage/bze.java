@@ -1,17 +1,35 @@
 package defpackage;
-public final class bze implements fy7 {
-    public static final bze a = new Object();
+public final class bze extends jhe {
+    private static final bze zzb;
 
     static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+        ?? jheVar = new jhe();
+        zzb = jheVar;
+        jhe.k(bze.class, jheVar);
+    }
+
+    public static bze n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new lfe(zzb);
+                }
+                return new jhe();
+            }
+            return new bqe(zzb, "\u0004\u0000", null);
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

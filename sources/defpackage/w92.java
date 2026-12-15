@@ -5,19 +5,19 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.ui.ActionBar.e;
-public final class w92 extends lf0 {
+public final class w92 extends mf0 {
     public final v92 H;
     public final e I;
     public final boolean J;
-    public final ewb K;
+    public final rxb K;
     public final aa2 L;
 
-    public w92(aa2 aa2Var, Context context, e eVar, boolean z, ewb ewbVar) {
+    public w92(aa2 aa2Var, Context context, e eVar, boolean z, rxb rxbVar) {
         super(context);
         this.L = aa2Var;
         this.I = eVar;
         this.J = z;
-        this.K = ewbVar;
+        this.K = rxbVar;
         this.H = new v92(this);
     }
 
@@ -35,18 +35,18 @@ public final class w92 extends lf0 {
             if (num != null) {
                 v92Var.z = num.intValue();
             }
-            hw1 hw1Var = aa2Var.H;
-            if (hw1Var != null) {
-                j = hw1Var.a();
+            gw1 gw1Var = aa2Var.H;
+            if (gw1Var != null) {
+                j = gw1Var.a();
             } else {
                 e eVar = this.I;
-                if (eVar instanceof z7c) {
-                    j = -((z7c) eVar).a;
+                if (eVar instanceof s9c) {
+                    j = -((s9c) eVar).a;
                 } else {
                     j = 0;
                 }
             }
-            cfb.h(j, canvas, this.a, v92Var);
+            ogb.h(j, canvas, this.a, v92Var);
             return;
         }
         super.onDraw(canvas);
@@ -56,8 +56,8 @@ public final class w92 extends lf0 {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.J && getImageReceiver().E()) {
-            accessibilityNodeInfo.setText(jh6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(2131747475, null)));
+            accessibilityNodeInfo.setText(fi6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fi6.M0(2131747459, null)));
             return;
         }
         accessibilityNodeInfo.setVisibleToUser(false);

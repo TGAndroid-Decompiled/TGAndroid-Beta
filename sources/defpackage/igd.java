@@ -1,56 +1,88 @@
 package defpackage;
 
-import android.content.ActivityNotFoundException;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.common.api.GoogleApiActivity;
-public final class igd implements DialogInterface.OnClickListener {
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+public final class igd implements Parcelable.Creator {
     public final byte a;
-    public final Intent b;
-    public final Object c;
 
-    public igd(Intent intent, Object obj, byte b) {
+    public igd(byte b) {
         this.a = b;
-        this.b = intent;
-        this.c = obj;
-    }
-
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.c;
-        Intent intent = this.b;
-        switch (b) {
-            case 0:
-                if (intent != null) {
-                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
-                    return;
-                }
-                return;
-            default:
-                if (intent != null) {
-                    ((x86) obj).startActivityForResult(intent, 2);
-                    return;
-                }
-                return;
-        }
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        try {
-            try {
-                a();
-            } catch (ActivityNotFoundException e) {
-                String str = "Failed to start resolution intent.";
-                if (true == Build.FINGERPRINT.contains("generic")) {
-                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
-                }
-                Log.e("DialogRedirect", str, e);
-            }
-        } finally {
-            dialogInterface.dismiss();
+    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.igd.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new fub[i];
+            case 1:
+                return new in7[i];
+            case 2:
+                return new hgd[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new ugd[i];
+            case 5:
+                return new jn7[i];
+            case 6:
+                return new fp[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new c8d[i];
+            case 10:
+                return new bid[i];
+            case 11:
+                return new did[i];
+            case 12:
+                return new jid[i];
+            case 13:
+                return new om7[i];
+            case 14:
+                return new sid[i];
+            case 15:
+                return new uid[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new ri0[i];
+            case 18:
+                return new si0[i];
+            case 19:
+                return new ni0[i];
+            case 20:
+                return new oi0[i];
+            case 21:
+                return new pi0[i];
+            case 22:
+                return new qi0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new gua[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new lz[i];
+            case 27:
+                return new ca[i];
+            case 28:
+                return new xe1[i];
+            default:
+                return new CameraPosition[i];
         }
     }
 }

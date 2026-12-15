@@ -1,178 +1,38 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.Map;
 public final class c84 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final byte[] d;
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    public c84(long j, byte[] bArr, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = bArr;
+    public c84(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
     }
 
-    public static c84 a(long j, ByteOrder byteOrder) {
-        long[] jArr = {j};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[g84.F[4]]);
-        wrap.order(byteOrder);
-        wrap.putInt((int) jArr[0]);
-        return new c84(4, 1, wrap.array());
-    }
-
-    public static c84 b(e84 e84Var, ByteOrder byteOrder) {
-        e84[] e84VarArr = {e84Var};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[g84.F[5]]);
-        wrap.order(byteOrder);
-        e84 e84Var2 = e84VarArr[0];
-        wrap.putInt((int) e84Var2.a);
-        wrap.putInt((int) e84Var2.b);
-        return new c84(5, 1, wrap.array());
-    }
-
-    public static c84 c(int i, ByteOrder byteOrder) {
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[g84.F[3]]);
-        wrap.order(byteOrder);
-        wrap.putShort((short) new int[]{i}[0]);
-        return new c84(3, 1, wrap.array());
-    }
-
-    public final double d(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return Double.parseDouble((String) g);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof c84) {
+                c84 c84Var = (c84) obj;
+                if (!this.a.equals(c84Var.a) || this.b != c84Var.b || !by5.a(this.c, c84Var.c)) {
+                    return false;
+                }
+                return true;
             }
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                if (jArr.length == 1) {
-                    return jArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                if (iArr.length == 1) {
-                    return iArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof double[]) {
-                double[] dArr = (double[]) g;
-                if (dArr.length == 1) {
-                    return dArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof e84[]) {
-                e84[] e84VarArr = (e84[]) g;
-                if (e84VarArr.length == 1) {
-                    e84 e84Var = e84VarArr[0];
-                    return e84Var.a / e84Var.b;
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else {
-                throw new NumberFormatException("Couldn't find a double value");
-            }
+            return false;
         }
-        throw new NumberFormatException("NULL can't be converted to a double value");
+        return true;
     }
 
-    public final int e(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return Integer.parseInt((String) g);
-            }
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                if (jArr.length == 1) {
-                    return (int) jArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                if (iArr.length == 1) {
-                    return iArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else {
-                throw new NumberFormatException("Couldn't find a integer value");
-            }
-        }
-        throw new NumberFormatException("NULL can't be converted to a integer value");
-    }
-
-    public final String f(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return (String) g;
-            }
-            StringBuilder sb = new StringBuilder();
-            int i = 0;
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                while (i < jArr.length) {
-                    sb.append(jArr[i]);
-                    i++;
-                    if (i != jArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                while (i < iArr.length) {
-                    sb.append(iArr[i]);
-                    i++;
-                    if (i != iArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof double[]) {
-                double[] dArr = (double[]) g;
-                while (i < dArr.length) {
-                    sb.append(dArr[i]);
-                    i++;
-                    if (i != dArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof e84[]) {
-                e84[] e84VarArr = (e84[]) g;
-                while (i < e84VarArr.length) {
-                    sb.append(e84VarArr[i].a);
-                    sb.append('/');
-                    sb.append(e84VarArr[i].b);
-                    i++;
-                    if (i != e84VarArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else {
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public final java.io.Serializable g(java.nio.ByteOrder r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c84.g(java.nio.ByteOrder):java.io.Serializable");
+    public final int hashCode() {
+        long j = this.b;
+        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("(");
-        sb.append(g84.E[this.a]);
-        sb.append(", data length:");
-        return gp9.l(sb, this.d.length, ")");
-    }
-
-    public c84(int i, int i2, byte[] bArr) {
-        this(-1L, bArr, i, i2);
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

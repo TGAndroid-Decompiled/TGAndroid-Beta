@@ -1,25 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-public final class xj4 extends ao4 {
-    public final byte V;
-    public final Object W;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xj4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final dk4 b;
 
-    public xj4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.V = b;
-        this.W = obj;
+    public xj4(dk4 dk4Var, byte b) {
+        this.a = b;
+        this.b = dk4Var;
     }
 
     @Override
-    public final int getColumnsCount() {
-        byte b = this.V;
-        Object obj = this.W;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dk4 dk4Var = this.b;
         switch (b) {
             case 0:
-                return ((kk4) obj).s;
+                if (dk4Var.D0 == animator) {
+                    dk4Var.D0 = null;
+                    return;
+                }
+                return;
             default:
-                return ((ik4) obj).d.s;
+                dk4Var.W = dk4Var.e0;
+                dk4Var.d0 = dk4Var.h0;
+                dk4Var.a0 = dk4Var.f0;
+                dk4Var.b0 = dk4Var.g0;
+                dk4Var.e0 = -1;
+                dk4Var.f0 = -1;
+                dk4Var.g0 = -1;
+                dk4Var.h0 = -1;
+                return;
         }
     }
 }

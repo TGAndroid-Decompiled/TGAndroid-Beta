@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class eqd implements w54 {
-    public static final g26 a = new g26((byte) 2);
+public abstract class eqd {
+    public static final kn7 a = new kn7(null, null, null);
+    public static kn7 b;
 }

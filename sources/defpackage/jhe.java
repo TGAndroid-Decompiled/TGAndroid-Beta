@@ -1,172 +1,198 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class jhe extends zcd implements List, RandomAccess, j$.util.List {
-    public static final xge n = new xge(xie.w, 0);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+public abstract class jhe extends z6e {
+    private static final Map zzb = new ConcurrentHashMap();
+    protected ote zzc;
+    private int zzd;
 
-    public static xie z(int i, Object[] objArr) {
-        if (i == 0) {
-            return xie.w;
+    public jhe() {
+        this.zza = 0;
+        this.zzd = -1;
+        this.zzc = ote.f;
+    }
+
+    public static final boolean c(jhe jheVar, boolean z) {
+        byte byteValue = ((Byte) jheVar.d(1)).byteValue();
+        if (byteValue == 1) {
+            return true;
         }
-        return new xie(i, objArr);
-    }
-
-    @Override
-    public final xge listIterator(int i) {
-        lff.b(i, size());
-        if (isEmpty()) {
-            return n;
+        if (byteValue == 0) {
+            return false;
         }
-        return new xge(this, i);
+        boolean d = ppe.c.a(jheVar.getClass()).d(jheVar);
+        if (z) {
+            jheVar.d(2);
+        }
+        return d;
+    }
+
+    public static jhe h(Class cls) {
+        Map map = zzb;
+        jhe jheVar = (jhe) map.get(cls);
+        if (jheVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                jheVar = (jhe) map.get(cls);
+            } catch (ClassNotFoundException e) {
+                tu3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (jheVar == null) {
+            try {
+                jhe jheVar2 = (jhe) ((jhe) tue.a.allocateInstance(cls)).d(6);
+                if (jheVar2 != null) {
+                    map.put(cls, jheVar2);
+                    return jheVar2;
+                }
+                irb.a();
+                return null;
+            } catch (InstantiationException e2) {
+                gja.l(e2);
+                return null;
+            }
+        }
+        return jheVar;
+    }
+
+    public static Object i(Method method, jhe jheVar, Object... objArr) {
+        try {
+            return method.invoke(jheVar, objArr);
+        } catch (IllegalAccessException e) {
+            gfc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (!(cause instanceof RuntimeException)) {
+                if (!(cause instanceof Error)) {
+                    gfc.h("Unexpected exception thrown by generated accessor method.", cause);
+                    return null;
+                }
+                throw ((Error) cause);
+            }
+            throw ((RuntimeException) cause);
+        }
+    }
+
+    public static void k(Class cls, jhe jheVar) {
+        jheVar.j();
+        zzb.put(cls, jheVar);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public final int b(hqe hqeVar) {
+        if (m()) {
+            int e = hqeVar.e(this);
+            if (e >= 0) {
+                return e;
+            }
+            irb.b(ms9.j(e, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & Integer.MAX_VALUE;
+        if (i == Integer.MAX_VALUE) {
+            int e2 = hqeVar.e(this);
+            if (e2 >= 0) {
+                this.zzd = (this.zzd & Integer.MIN_VALUE) | e2;
+                return e2;
+            }
+            irb.b(ms9.j(e2, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        return i;
     }
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public abstract Object d(int i);
+
+    public final int e() {
+        if (m()) {
+            int e = ppe.c.a(getClass()).e(this);
+            if (e >= 0) {
+                return e;
+            }
+            irb.b(ms9.j(e, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & Integer.MAX_VALUE;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int e2 = ppe.c.a(getClass()).e(this);
+        if (e2 >= 0) {
+            this.zzd = (this.zzd & Integer.MIN_VALUE) | e2;
+            return e2;
+        }
+        irb.b(ms9.j(e2, "serialized size must be non-negative, was "));
+        return 0;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        return ppe.c.a(getClass()).b(this, (jhe) obj);
+    }
+
+    public final lfe f() {
+        return (lfe) d(5);
+    }
+
+    public final lfe g() {
+        lfe lfeVar = (lfe) d(5);
+        if (!lfeVar.a.equals(this)) {
+            if (!lfeVar.b.m()) {
+                jhe jheVar = (jhe) lfeVar.a.d(4);
+                ppe.c.a(jheVar.getClass()).zzg(jheVar, lfeVar.b);
+                lfeVar.b = jheVar;
+            }
+            jhe jheVar2 = lfeVar.b;
+            ppe.c.a(jheVar2.getClass()).zzg(jheVar2, this);
+        }
+        return lfeVar;
+    }
+
+    public final int hashCode() {
+        if (!m()) {
+            int i = this.zza;
+            if (i == 0) {
+                int c = ppe.c.a(getClass()).c(this);
+                this.zza = c;
+                return c;
+            }
+            return i;
+        }
+        return ppe.c.a(getClass()).c(this);
+    }
+
+    public final void j() {
+        this.zzd &= Integer.MAX_VALUE;
+    }
+
+    public final void l() {
+        this.zzd = (this.zzd & Integer.MIN_VALUE) | Integer.MAX_VALUE;
+    }
+
+    public final boolean m() {
+        if ((this.zzd & Integer.MIN_VALUE) != 0) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    xge listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public jhe subList(int i, int i2) {
-        lff.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return xie.w;
-        }
-        return new dhe(this, i, i3);
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = moe.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        moe.c(this, sb, 0);
+        return sb.toString();
     }
 }

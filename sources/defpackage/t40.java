@@ -1,37 +1,36 @@
 package defpackage;
 public final class t40 implements Runnable {
     public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
+    public final vj2 b;
+    public final kc3 c;
 
-    public t40(int i, long j, long j2, String str) {
-        this.a = (byte) 2;
-        this.b = i;
-        this.e = str;
-        this.c = j;
-        this.d = j2;
+    public t40(vj2 vj2Var, kc3 kc3Var, byte b) {
+        this.a = b;
+        this.b = vj2Var;
+        this.c = kc3Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t40.run():void");
-    }
-
-    public t40(zg0 zg0Var, long j, long j2, int i, byte b) {
-        this.a = b;
-        this.e = zg0Var;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-    }
-
-    public t40(Object obj, int i, long j, long j2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+        switch (this.a) {
+            case 0:
+                vj2 vj2Var = this.b;
+                kc3 kc3Var = this.c;
+                synchronized (kc3Var) {
+                }
+                String str = gmc.a;
+                zc3 zc3Var = ((j94) ((x40) vj2Var.c)).a.s;
+                ok R = zc3Var.R((w57) zc3Var.d.e);
+                zc3Var.V(R, 1013, new vc3(R, kc3Var, (byte) 15));
+                return;
+            default:
+                vj2 vj2Var2 = this.b;
+                kc3 kc3Var2 = this.c;
+                String str2 = gmc.a;
+                zc3 zc3Var2 = ((j94) ((x40) vj2Var2.c)).a.s;
+                ok U = zc3Var2.U();
+                zc3Var2.V(U, 1007, new vc3(U, kc3Var2, (byte) 10));
+                return;
+        }
     }
 }

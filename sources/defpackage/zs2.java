@@ -1,30 +1,53 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class zs2 extends ys2 {
-    public final kka d;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+public abstract class zs2 extends Activity implements v96, z36 {
+    public final x96 a = new x96(this);
 
-    public zs2() {
-        super((byte) 0);
-        this.d = new kka(Shader.TileMode.CLAMP);
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (jrc.d(decorView, keyEvent)) {
+            return true;
+        }
+        return i2f.a(this, decorView, this, keyEvent);
     }
 
     @Override
-    public final void E(Canvas canvas, b4d b4dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(b4dVar.c(), b4dVar);
-        Bitmap a = b4dVar.a();
-        kka kkaVar = this.d;
-        boolean c = f | kkaVar.c(a);
-        kkaVar.d.setLocalMatrix(b4dVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(kkaVar.d, ((kka) this.b).d, PorterDuff.Mode.SRC_OVER));
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (jrc.d(decorView, keyEvent)) {
+            return true;
         }
-        c(canvas, b4dVar);
+        return super.dispatchKeyShortcutEvent(keyEvent);
+    }
+
+    @Override
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = ok9.b;
+        mk9.b(this);
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        x96 x96Var = this.a;
+        x96Var.d("setCurrentState");
+        x96Var.f(m96.c);
+        super.onSaveInstanceState(bundle);
     }
 }

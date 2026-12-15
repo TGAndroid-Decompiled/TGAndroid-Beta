@@ -1,8 +1,14 @@
 package defpackage;
-public final class uu5 {
-    public final tu5 a;
+public final class uu5 extends v2 {
+    public final wu5 d;
 
-    public uu5(tu5 tu5Var) {
-        this.a = tu5Var;
+    public uu5(wu5 wu5Var, int i) {
+        super(wu5Var.size(), i);
+        this.d = wu5Var;
+    }
+
+    @Override
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

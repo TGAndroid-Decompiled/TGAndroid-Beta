@@ -1,59 +1,58 @@
 package defpackage;
-public final class fmc {
-    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
-    public static final fmc[] f = a();
-    public final byte a;
-    public final int[] b;
-    public final oj0[] c;
-    public final int d;
+public abstract class fmc {
+    public static final dmc a;
 
-    public fmc(int i, int[] iArr, oj0... oj0VarArr) {
-        emc[] emcVarArr;
-        this.a = i;
-        this.b = iArr;
-        this.c = oj0VarArr;
-        oj0 oj0Var = oj0VarArr[0];
-        byte b = oj0Var.a;
-        int i2 = 0;
-        for (emc emcVar : (emc[]) oj0Var.b) {
-            i2 += (emcVar.b + b) * emcVar.a;
+    static {
+        dmc dmcVar;
+        if (ckc.e && ckc.d && !rk.a()) {
+            dmcVar = new dmc((byte) 1);
+        } else {
+            dmcVar = new dmc((byte) 0);
         }
-        this.d = i2;
+        a = dmcVar;
     }
 
-    public static fmc[] a() {
-        return new fmc[]{new fmc(1, new int[0], new oj0(7, new emc[]{new emc(1, 19)}), new oj0(10, new emc[]{new emc(1, 16)}), new oj0(13, new emc[]{new emc(1, 13)}), new oj0(17, new emc[]{new emc(1, 9)})), new fmc(2, new int[]{6, 18}, new oj0(10, new emc[]{new emc(1, 34)}), new oj0(16, new emc[]{new emc(1, 28)}), new oj0(22, new emc[]{new emc(1, 22)}), new oj0(28, new emc[]{new emc(1, 16)})), new fmc(3, new int[]{6, 22}, new oj0(15, new emc[]{new emc(1, 55)}), new oj0(26, new emc[]{new emc(1, 44)}), new oj0(18, new emc[]{new emc(2, 17)}), new oj0(22, new emc[]{new emc(2, 13)})), new fmc(4, new int[]{6, 26}, new oj0(20, new emc[]{new emc(1, 80)}), new oj0(18, new emc[]{new emc(2, 32)}), new oj0(26, new emc[]{new emc(2, 24)}), new oj0(16, new emc[]{new emc(4, 9)})), new fmc(5, new int[]{6, 30}, new oj0(26, new emc[]{new emc(1, 108)}), new oj0(24, new emc[]{new emc(2, 43)}), new oj0(18, new emc[]{new emc(2, 15), new emc(2, 16)}), new oj0(22, new emc[]{new emc(2, 11), new emc(2, 12)})), new fmc(6, new int[]{6, 34}, new oj0(18, new emc[]{new emc(2, 68)}), new oj0(16, new emc[]{new emc(4, 27)}), new oj0(24, new emc[]{new emc(4, 19)}), new oj0(28, new emc[]{new emc(4, 15)})), new fmc(7, new int[]{6, 22, 38}, new oj0(20, new emc[]{new emc(2, 78)}), new oj0(18, new emc[]{new emc(4, 31)}), new oj0(18, new emc[]{new emc(2, 14), new emc(4, 15)}), new oj0(26, new emc[]{new emc(4, 13), new emc(1, 14)})), new fmc(8, new int[]{6, 24, 42}, new oj0(24, new emc[]{new emc(2, 97)}), new oj0(22, new emc[]{new emc(2, 38), new emc(2, 39)}), new oj0(22, new emc[]{new emc(4, 18), new emc(2, 19)}), new oj0(26, new emc[]{new emc(4, 14), new emc(2, 15)})), new fmc(9, new int[]{6, 26, 46}, new oj0(30, new emc[]{new emc(2, 116)}), new oj0(22, new emc[]{new emc(3, 36), new emc(2, 37)}), new oj0(20, new emc[]{new emc(4, 16), new emc(4, 17)}), new oj0(24, new emc[]{new emc(4, 12), new emc(4, 13)})), new fmc(10, new int[]{6, 28, 50}, new oj0(18, new emc[]{new emc(2, 68), new emc(2, 69)}), new oj0(26, new emc[]{new emc(4, 43), new emc(1, 44)}), new oj0(24, new emc[]{new emc(6, 19), new emc(2, 20)}), new oj0(28, new emc[]{new emc(6, 15), new emc(2, 16)})), new fmc(11, new int[]{6, 30, 54}, new oj0(20, new emc[]{new emc(4, 81)}), new oj0(30, new emc[]{new emc(1, 50), new emc(4, 51)}), new oj0(28, new emc[]{new emc(4, 22), new emc(4, 23)}), new oj0(24, new emc[]{new emc(3, 12), new emc(8, 13)})), new fmc(12, new int[]{6, 32, 58}, new oj0(24, new emc[]{new emc(2, 92), new emc(2, 93)}), new oj0(22, new emc[]{new emc(6, 36), new emc(2, 37)}), new oj0(26, new emc[]{new emc(4, 20), new emc(6, 21)}), new oj0(28, new emc[]{new emc(7, 14), new emc(4, 15)})), new fmc(13, new int[]{6, 34, 62}, new oj0(26, new emc[]{new emc(4, 107)}), new oj0(22, new emc[]{new emc(8, 37), new emc(1, 38)}), new oj0(24, new emc[]{new emc(8, 20), new emc(4, 21)}), new oj0(22, new emc[]{new emc(12, 11), new emc(4, 12)})), new fmc(14, new int[]{6, 26, 46, 66}, new oj0(30, new emc[]{new emc(3, 115), new emc(1, 116)}), new oj0(24, new emc[]{new emc(4, 40), new emc(5, 41)}), new oj0(20, new emc[]{new emc(11, 16), new emc(5, 17)}), new oj0(24, new emc[]{new emc(11, 12), new emc(5, 13)})), new fmc(15, new int[]{6, 26, 48, 70}, new oj0(22, new emc[]{new emc(5, 87), new emc(1, 88)}), new oj0(24, new emc[]{new emc(5, 41), new emc(5, 42)}), new oj0(30, new emc[]{new emc(5, 24), new emc(7, 25)}), new oj0(24, new emc[]{new emc(11, 12), new emc(7, 13)})), new fmc(16, new int[]{6, 26, 50, 74}, new oj0(24, new emc[]{new emc(5, 98), new emc(1, 99)}), new oj0(28, new emc[]{new emc(7, 45), new emc(3, 46)}), new oj0(24, new emc[]{new emc(15, 19), new emc(2, 20)}), new oj0(30, new emc[]{new emc(3, 15), new emc(13, 16)})), new fmc(17, new int[]{6, 30, 54, 78}, new oj0(28, new emc[]{new emc(1, 107), new emc(5, 108)}), new oj0(28, new emc[]{new emc(10, 46), new emc(1, 47)}), new oj0(28, new emc[]{new emc(1, 22), new emc(15, 23)}), new oj0(28, new emc[]{new emc(2, 14), new emc(17, 15)})), new fmc(18, new int[]{6, 30, 56, 82}, new oj0(30, new emc[]{new emc(5, 120), new emc(1, 121)}), new oj0(26, new emc[]{new emc(9, 43), new emc(4, 44)}), new oj0(28, new emc[]{new emc(17, 22), new emc(1, 23)}), new oj0(28, new emc[]{new emc(2, 14), new emc(19, 15)})), new fmc(19, new int[]{6, 30, 58, 86}, new oj0(28, new emc[]{new emc(3, 113), new emc(4, 114)}), new oj0(26, new emc[]{new emc(3, 44), new emc(11, 45)}), new oj0(26, new emc[]{new emc(17, 21), new emc(4, 22)}), new oj0(26, new emc[]{new emc(9, 13), new emc(16, 14)})), new fmc(20, new int[]{6, 34, 62, 90}, new oj0(28, new emc[]{new emc(3, 107), new emc(5, 108)}), new oj0(26, new emc[]{new emc(3, 41), new emc(13, 42)}), new oj0(30, new emc[]{new emc(15, 24), new emc(5, 25)}), new oj0(28, new emc[]{new emc(15, 15), new emc(10, 16)})), new fmc(21, new int[]{6, 28, 50, 72, 94}, new oj0(28, new emc[]{new emc(4, 116), new emc(4, 117)}), new oj0(26, new emc[]{new emc(17, 42)}), new oj0(28, new emc[]{new emc(17, 22), new emc(6, 23)}), new oj0(30, new emc[]{new emc(19, 16), new emc(6, 17)})), new fmc(22, new int[]{6, 26, 50, 74, 98}, new oj0(28, new emc[]{new emc(2, 111), new emc(7, 112)}), new oj0(28, new emc[]{new emc(17, 46)}), new oj0(30, new emc[]{new emc(7, 24), new emc(16, 25)}), new oj0(24, new emc[]{new emc(34, 13)})), new fmc(23, new int[]{6, 30, 54, 78, 102}, new oj0(30, new emc[]{new emc(4, 121), new emc(5, 122)}), new oj0(28, new emc[]{new emc(4, 47), new emc(14, 48)}), new oj0(30, new emc[]{new emc(11, 24), new emc(14, 25)}), new oj0(30, new emc[]{new emc(16, 15), new emc(14, 16)})), new fmc(24, new int[]{6, 28, 54, 80, 106}, new oj0(30, new emc[]{new emc(6, 117), new emc(4, 118)}), new oj0(28, new emc[]{new emc(6, 45), new emc(14, 46)}), new oj0(30, new emc[]{new emc(11, 24), new emc(16, 25)}), new oj0(30, new emc[]{new emc(30, 16), new emc(2, 17)})), new fmc(25, new int[]{6, 32, 58, 84, 110}, new oj0(26, new emc[]{new emc(8, 106), new emc(4, 107)}), new oj0(28, new emc[]{new emc(8, 47), new emc(13, 48)}), new oj0(30, new emc[]{new emc(7, 24), new emc(22, 25)}), new oj0(30, new emc[]{new emc(22, 15), new emc(13, 16)})), new fmc(26, new int[]{6, 30, 58, 86, 114}, new oj0(28, new emc[]{new emc(10, 114), new emc(2, 115)}), new oj0(28, new emc[]{new emc(19, 46), new emc(4, 47)}), new oj0(28, new emc[]{new emc(28, 22), new emc(6, 23)}), new oj0(30, new emc[]{new emc(33, 16), new emc(4, 17)})), new fmc(27, new int[]{6, 34, 62, 90, 118}, new oj0(30, new emc[]{new emc(8, 122), new emc(4, 123)}), new oj0(28, new emc[]{new emc(22, 45), new emc(3, 46)}), new oj0(30, new emc[]{new emc(8, 23), new emc(26, 24)}), new oj0(30, new emc[]{new emc(12, 15), new emc(28, 16)})), new fmc(28, new int[]{6, 26, 50, 74, 98, 122}, new oj0(30, new emc[]{new emc(3, 117), new emc(10, 118)}), new oj0(28, new emc[]{new emc(3, 45), new emc(23, 46)}), new oj0(30, new emc[]{new emc(4, 24), new emc(31, 25)}), new oj0(30, new emc[]{new emc(11, 15), new emc(31, 16)})), new fmc(29, new int[]{6, 30, 54, 78, 102, 126}, new oj0(30, new emc[]{new emc(7, 116), new emc(7, 117)}), new oj0(28, new emc[]{new emc(21, 45), new emc(7, 46)}), new oj0(30, new emc[]{new emc(1, 23), new emc(37, 24)}), new oj0(30, new emc[]{new emc(19, 15), new emc(26, 16)})), new fmc(30, new int[]{6, 26, 52, 78, 104, 130}, new oj0(30, new emc[]{new emc(5, 115), new emc(10, 116)}), new oj0(28, new emc[]{new emc(19, 47), new emc(10, 48)}), new oj0(30, new emc[]{new emc(15, 24), new emc(25, 25)}), new oj0(30, new emc[]{new emc(23, 15), new emc(25, 16)})), new fmc(31, new int[]{6, 30, 56, 82, 108, 134}, new oj0(30, new emc[]{new emc(13, 115), new emc(3, 116)}), new oj0(28, new emc[]{new emc(2, 46), new emc(29, 47)}), new oj0(30, new emc[]{new emc(42, 24), new emc(1, 25)}), new oj0(30, new emc[]{new emc(23, 15), new emc(28, 16)})), new fmc(32, new int[]{6, 34, 60, 86, 112, 138}, new oj0(30, new emc[]{new emc(17, 115)}), new oj0(28, new emc[]{new emc(10, 46), new emc(23, 47)}), new oj0(30, new emc[]{new emc(10, 24), new emc(35, 25)}), new oj0(30, new emc[]{new emc(19, 15), new emc(35, 16)})), new fmc(33, new int[]{6, 30, 58, 86, 114, 142}, new oj0(30, new emc[]{new emc(17, 115), new emc(1, 116)}), new oj0(28, new emc[]{new emc(14, 46), new emc(21, 47)}), new oj0(30, new emc[]{new emc(29, 24), new emc(19, 25)}), new oj0(30, new emc[]{new emc(11, 15), new emc(46, 16)})), new fmc(34, new int[]{6, 34, 62, 90, 118, 146}, new oj0(30, new emc[]{new emc(13, 115), new emc(6, 116)}), new oj0(28, new emc[]{new emc(14, 46), new emc(23, 47)}), new oj0(30, new emc[]{new emc(44, 24), new emc(7, 25)}), new oj0(30, new emc[]{new emc(59, 16), new emc(1, 17)})), new fmc(35, new int[]{6, 30, 54, 78, 102, 126, 150}, new oj0(30, new emc[]{new emc(12, 121), new emc(7, 122)}), new oj0(28, new emc[]{new emc(12, 47), new emc(26, 48)}), new oj0(30, new emc[]{new emc(39, 24), new emc(14, 25)}), new oj0(30, new emc[]{new emc(22, 15), new emc(41, 16)})), new fmc(36, new int[]{6, 24, 50, 76, 102, 128, 154}, new oj0(30, new emc[]{new emc(6, 121), new emc(14, 122)}), new oj0(28, new emc[]{new emc(6, 47), new emc(34, 48)}), new oj0(30, new emc[]{new emc(46, 24), new emc(10, 25)}), new oj0(30, new emc[]{new emc(2, 15), new emc(64, 16)})), new fmc(37, new int[]{6, 28, 54, 80, 106, 132, 158}, new oj0(30, new emc[]{new emc(17, 122), new emc(4, 123)}), new oj0(28, new emc[]{new emc(29, 46), new emc(14, 47)}), new oj0(30, new emc[]{new emc(49, 24), new emc(10, 25)}), new oj0(30, new emc[]{new emc(24, 15), new emc(46, 16)})), new fmc(38, new int[]{6, 32, 58, 84, 110, 136, 162}, new oj0(30, new emc[]{new emc(4, 122), new emc(18, 123)}), new oj0(28, new emc[]{new emc(13, 46), new emc(32, 47)}), new oj0(30, new emc[]{new emc(48, 24), new emc(14, 25)}), new oj0(30, new emc[]{new emc(42, 15), new emc(32, 16)})), new fmc(39, new int[]{6, 26, 54, 82, 110, 138, 166}, new oj0(30, new emc[]{new emc(20, 117), new emc(4, 118)}), new oj0(28, new emc[]{new emc(40, 47), new emc(7, 48)}), new oj0(30, new emc[]{new emc(43, 24), new emc(22, 25)}), new oj0(30, new emc[]{new emc(10, 15), new emc(67, 16)})), new fmc(40, new int[]{6, 30, 58, 86, 114, 142, 170}, new oj0(30, new emc[]{new emc(19, 118), new emc(6, 119)}), new oj0(28, new emc[]{new emc(18, 47), new emc(31, 48)}), new oj0(30, new emc[]{new emc(34, 24), new emc(34, 25)}), new oj0(30, new emc[]{new emc(20, 15), new emc(61, 16)}))};
-    }
-
-    public static fmc b(int i) {
-        int i2 = Integer.MAX_VALUE;
-        int i3 = 0;
-        for (int i4 = 0; i4 < 34; i4++) {
-            int i5 = e[i4];
-            if (i5 == i) {
-                return c(i4 + 7);
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
             }
-            int bitCount = Integer.bitCount(i5 ^ i);
-            if (bitCount < i2) {
-                i3 = i4 + 7;
-                i2 = bitCount;
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new emc(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
         }
-        if (i2 <= 3) {
-            return c(i3);
+        if (i2 >= length) {
+            return i2;
         }
-        return null;
-    }
-
-    public static fmc c(int i) {
-        if (i >= 1 && i <= 40) {
-            return f[i - 1];
-        }
-        dc8.i();
-        return null;
-    }
-
-    public final String toString() {
-        return String.valueOf((int) this.a);
+        eqf.d(i2 + 4294967296L);
+        return 0;
     }
 }

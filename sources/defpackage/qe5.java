@@ -1,13 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class qe5 extends ff5 {
+import android.view.ViewTreeObserver;
+public final class qe5 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final sf5 b;
+
+    public qe5(sf5 sf5Var, byte b) {
+        this.a = b;
+        this.b = sf5Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (am.R1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(am.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        sf5 sf5Var = this.b;
+        switch (b) {
+            case 0:
+                sf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                sf5Var.P3.h(null);
+                bm.Y3(sf5Var.a4);
+                sf5Var.b.requestLayout();
+                return false;
+            default:
+                sf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                sf5Var.P3.h(null);
+                bm.Y3(sf5Var.a4);
+                sf5Var.b.requestLayout();
+                return false;
         }
     }
 }

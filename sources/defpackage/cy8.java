@@ -1,52 +1,89 @@
 package defpackage;
 
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class cy8 implements lf2 {
-    public final TLRPC.Chat a;
-    public final of2 b;
-    public final ProfileActivity c;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class cy8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public cy8(ProfileActivity profileActivity, TLRPC.Chat chat, of2 of2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = of2Var;
+    public cy8(hga hgaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
+        this.a = (byte) 20;
+        this.b = hgaVar;
+        this.e = tL_error;
+        this.d = tL_stickers_createStickerSet;
+        this.c = tLObject;
     }
 
-    @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, user, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            of2 of2Var = this.b;
-            if (of2Var.R && of2Var.getParentLayout() != null) {
-                for (e eVar : of2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof fh1) {
-                        fh1 fh1Var = (fh1) eVar;
-                        fh1Var.a1();
-                        am.f3(new p98(fh1Var, X1, chat, (byte) 16));
-                        return;
-                    }
-                }
+    private final void a() {
+        p4b p4bVar = (p4b) this.b;
+        TLObject tLObject = (TLObject) this.c;
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.d;
+        String str = (String) this.e;
+        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+            if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !p4bVar.I && p4bVar.a3 == nftitem && TextUtils.equals(p4bVar.C2, str)) {
+                ij7.s1(p4bVar.a).k4(tL_payments_uniqueStarGift.users, false);
+                ij7.s1(p4bVar.a).d4(tL_payments_uniqueStarGift.chats, false);
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) tL_payments_uniqueStarGift.gift;
+                nftitem.gift = tL_starGiftUnique;
+                p4bVar.i2(str, tL_starGiftUnique, p4bVar.A2);
             }
         }
+    }
+
+    private final void b() {
+        p4b p4bVar = (p4b) this.b;
+        boolean[] zArr = (boolean[]) this.c;
+        TL_stars.StarGiftAttribute starGiftAttribute = (TL_stars.StarGiftAttribute) this.d;
+        k61[] k61VarArr = (k61[]) this.e;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        TL_stars.StarGift n1 = p4bVar.n1();
+        c05.c(p4bVar.a).j(n1.gift_id, new qv0(p4bVar, n1, starGiftAttribute, k61VarArr, zArr, (byte) 8));
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cy8.run():void");
+    }
+
+    public cy8(wka wkaVar, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        this.a = (byte) 24;
+        this.b = wkaVar;
+        this.e = tL_error;
+        this.c = tLObject;
+        this.d = str;
+    }
+
+    public cy8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public cy8(Object obj, Object obj2, TLRPC.TL_error tL_error, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.e = tL_error;
+        this.d = obj3;
+    }
+
+    public cy8(TLObject tLObject, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = tLObject;
+        this.b = obj;
+        this.d = obj2;
+        this.e = obj3;
     }
 }

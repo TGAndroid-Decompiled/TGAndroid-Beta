@@ -1,91 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class kma extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowInsets;
+public final class kma implements f45, sz7, m8, g45 {
+    public final byte a;
+    public final qna b;
 
-    public kma(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = j10.e(context, 2131231111);
-            this.d = j10.e(context, 2131232761);
-            this.e = j10.e(context, 2131232762);
-        } else if (i == 5) {
-            this.c = j10.e(context, 2131231178);
-            this.d = j10.e(context, 2131232761);
-            this.e = j10.e(context, 2131232762);
-        } else if (i == 1) {
-            this.c = j10.e(context, 2131232760);
-            this.d = j10.e(context, 2131232761);
-            this.e = j10.e(context, 2131232762);
-        } else {
-            this.c = j10.e(context, 2131230871);
-            this.d = j10.e(context, 2131230872);
-            this.e = j10.e(context, 2131230873);
+    public kma(qna qnaVar, byte b) {
+        this.a = b;
+        this.b = qnaVar;
+    }
+
+    @Override
+    public final int h() {
+        return vxb.u0(vxb.X5, this.b.H0);
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        qna qnaVar = this.b;
+        switch (b) {
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = qnaVar.A2) != null && o8Var.isShowing()) {
+                    qnaVar.A2.d(true);
+                    return;
+                }
+                return;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = qnaVar.A2) != null && o8Var2.isShowing()) {
+                    qnaVar.A2.d(true);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kma.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return am.M(100.0f);
+    public final void q(int i) {
+        qna qnaVar = this.b;
+        qt3 qt3Var = qnaVar.F2;
+        if (Build.VERSION.SDK_INT >= 31 && qt3Var != null) {
+            if (z3e.a(i, 4)) {
+                qt3Var.h(qnaVar.V0.e());
             }
-            if (b == 2) {
-                return am.M(74.0f);
-            }
-            if (b == 1) {
-                return am.M(40.0f);
-            }
-            return am.M(180.0f);
+            qt3Var.e(qnaVar.K2, qnaVar.b.getWidth(), qnaVar.b.getHeight());
         }
-        return am.M(42.0f);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return am.M(100.0f);
-            }
-            if (b == 2) {
-                return am.M(74.0f);
-            }
-            if (b == 1) {
-                return am.M(40.0f);
-            }
-            return am.M(120.0f);
+    public final edd r1(View view, edd eddVar) {
+        WindowInsets g = eddVar.g();
+        qna qnaVar = this.b;
+        qnaVar.m0(g);
+        sw5 f = eddVar.a.f(519);
+        if (!qnaVar.x2.equals(f)) {
+            qnaVar.x2 = f;
+            qnaVar.c.requestLayout();
         }
-        return am.M(42.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        return edd.b;
     }
 }

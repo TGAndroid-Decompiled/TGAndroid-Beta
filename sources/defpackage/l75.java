@@ -1,101 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class l75 implements Runnable {
-    public final byte a;
-    public final c b;
-    public final boolean[] c;
-    public final qkc d;
-    public final ka5 e;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class l75 implements RequestDelegate {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final kv7 d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public l75(c cVar, boolean[] zArr, qkc qkcVar, ka5 ka5Var, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = qkcVar;
-        this.e = ka5Var;
+    public l75(ij7 ij7Var, HashMap hashMap, String str, ro6 ro6Var, long j, int i) {
+        this.d = ij7Var;
+        this.e = hashMap;
+        this.f = str;
+        this.g = ro6Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ka5 ka5Var = this.e;
-        final qkc qkcVar = this.d;
-        final boolean[] zArr = this.c;
-        c cVar = this.b;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        kv7 kv7Var = this.d;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine2 = cVar.b;
-                    if (walletEngine2 == null) {
-                        qkcVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine2.previewTonConnect(ka5Var, new qkc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                qkc qkcVar2 = qkcVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            qkcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            qkcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
+                bm.f3(new jt0(tL_error, tLObject, (TwoStepVerificationActivity) kv7Var, (e) obj3, this.b, (zt0) obj2, (g00) obj, this.c));
                 return;
             default:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine22 = cVar.b;
-                    if (walletEngine22 == null) {
-                        qkcVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine22.previewTonConnect(ka5Var, new qkc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                qkc qkcVar2 = qkcVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            qkcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            qkcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
+                bm.f3(new lf((ij7) kv7Var, (HashMap) obj3, (String) obj2, tLObject, (ro6) obj, this.b, this.c));
                 return;
         }
+    }
+
+    public l75(TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, zt0 zt0Var, g00 g00Var, int i) {
+        this.d = twoStepVerificationActivity;
+        this.e = eVar;
+        this.b = j;
+        this.f = zt0Var;
+        this.g = g00Var;
+        this.c = i;
     }
 }

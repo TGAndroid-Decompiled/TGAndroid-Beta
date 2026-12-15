@@ -1,15 +1,63 @@
 package defpackage;
 
-import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class cm2 implements AutoCloseable {
-    public final PrismaHighlighter a;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public abstract class cm2 extends Drawable {
+    public final Paint a;
+    public long b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    public cm2(PrismaHighlighter prismaHighlighter) {
-        this.a = prismaHighlighter;
+    public cm2(float f) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new RectF();
+        this.g = 255;
+        paint.setColor(-1);
+        paint.setStrokeWidth(bm.M(f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        this.f = bm.M(8.0f);
+    }
+
+    public int a() {
+        return vxb.v0(null, vxb.Zf, false);
     }
 
     @Override
-    public final void close() {
-        this.a.close();
+    public final void draw(android.graphics.Canvas r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm2.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public cm2() {
+        this(2.0f);
     }
 }

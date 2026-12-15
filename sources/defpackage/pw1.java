@@ -7,18 +7,18 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 public abstract class pw1 extends FrameLayout {
     public final ow1 a;
-    public final iq5 b;
+    public final dr5 b;
     public View c;
     public int d;
     public boolean e;
 
-    public pw1(Context context, iq5 iq5Var, Bundle bundle) {
+    public pw1(Context context, dr5 dr5Var, Bundle bundle) {
         super(context);
         this.e = true;
-        this.b = iq5Var;
+        this.b = dr5Var;
         ow1 ow1Var = new ow1(this, bundle);
         this.a = ow1Var;
-        ow1Var.sb = true;
+        ow1Var.rb = true;
     }
 
     public void a() {
@@ -37,12 +37,12 @@ public abstract class pw1 extends FrameLayout {
                     viewGroup.removeView(this.c);
                 }
             }
-            fs1 fs1Var = ow1Var.A0;
-            if (fs1Var != null && (i = this.d) != 0) {
-                fs1Var.setPadding(0, i, 0, 0);
+            es1 es1Var = ow1Var.A0;
+            if (es1Var != null && (i = this.d) != 0) {
+                es1Var.setPadding(0, i, 0, 0);
             }
-            ow1Var.Ha();
-            addView(this.c, b1f.c(-1.0f, -1));
+            ow1Var.Da();
+            addView(this.c, x2f.c(-1.0f, -1));
             if (this.e) {
                 ow1Var.onResume();
             }

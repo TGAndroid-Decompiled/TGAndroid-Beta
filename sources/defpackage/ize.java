@@ -1,19 +1,17 @@
 package defpackage;
+public final class ize implements cz7 {
+    public static final ize a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class ize {
-    public static final Object a(ep7 ep7Var, qr8 qr8Var, Serializable serializable) {
-        ep7Var.getClass();
-        qr8Var.getClass();
-        Object obj = ep7Var.a.get(qr8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

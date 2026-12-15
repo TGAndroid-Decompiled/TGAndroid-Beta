@@ -20,7 +20,7 @@ public final class hy1 extends p02 {
     @Override
     public final void draw(Canvas canvas) {
         Drawable drawable;
-        int i = ChatActivityEnterView.W7;
+        int i = ChatActivityEnterView.U7;
         ChatActivityEnterView chatActivityEnterView = this.H;
         if (chatActivityEnterView.k0()) {
             if (chatActivityEnterView.p1 == null) {
@@ -30,7 +30,7 @@ public final class hy1 extends p02 {
             }
             int measuredWidth = getMeasuredWidth() / 2;
             int measuredHeight = getMeasuredHeight() / 2;
-            int M = am.M(12.0f);
+            int M = bm.M(12.0f);
             chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
             chatActivityEnterView.p1.draw(canvas);
         } else if (chatActivityEnterView.b1) {
@@ -38,7 +38,7 @@ public final class hy1 extends p02 {
             int measuredHeight2 = getMeasuredHeight();
             Rect rect = this.G;
             rect.set(0, 0, measuredWidth2, measuredHeight2);
-            rect.inset(am.M(7.5f), am.M(7.5f));
+            rect.inset(bm.M(7.5f), bm.M(7.5f));
             if (getCurrentState() == n02.b) {
                 drawable = chatActivityEnterView.C4;
             } else {

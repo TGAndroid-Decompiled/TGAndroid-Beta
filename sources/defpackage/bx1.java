@@ -28,7 +28,7 @@ public final class bx1 implements Runnable {
         Object obj = this.f;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 ((ChatActivityEnterView) obj).E1(this.c, this.b, this.e, this.d, false);
                 return;
             default:
@@ -43,7 +43,7 @@ public final class bx1 implements Runnable {
                 connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
                     @Override
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        am.f3(new cx1(tLObject, i2, z, j, i3, str));
+                        bm.f3(new cx1(tLObject, i2, z, j, i3, str));
                     }
                 });
                 return;

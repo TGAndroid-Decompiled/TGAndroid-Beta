@@ -1,6 +1,6 @@
 package defpackage;
-public final class un5 extends vn5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
-    }
+public interface un5 {
+    t68 a(qn5 qn5Var, mn5 mn5Var);
+
+    t68 c();
 }

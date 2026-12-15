@@ -1,24 +1,51 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class u8e extends c4 {
-    public static final Parcelable.Creator<u8e> CREATOR = new g3e((byte) 23);
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class u8e implements ServiceConnection {
     public final int a;
-    public final ArrayList b;
+    public final rh0 b;
 
-    public u8e(int i, ArrayList arrayList) {
+    public u8e(rh0 rh0Var, int i) {
+        this.b = rh0Var;
         this.a = i;
-        this.b = arrayList;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.p(parcel, 3, this.b);
-        i7f.s(parcel, r);
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        pkd pkdVar;
+        rh0 rh0Var = this.b;
+        if (iBinder == null) {
+            rh0Var.z();
+            return;
+        }
+        synchronized (rh0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            if (queryLocalInterface != null && (queryLocalInterface instanceof pkd)) {
+                pkdVar = (pkd) queryLocalInterface;
+            } else {
+                pkdVar = new pkd(iBinder);
+            }
+            rh0Var.n = pkdVar;
+        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        mle mleVar = new mle(rh0Var2, 0, null);
+        zqd zqdVar = rh0Var2.k;
+        zqdVar.sendMessage(zqdVar.obtainMessage(7, i, -1, mleVar));
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        rh0 rh0Var = this.b;
+        synchronized (rh0Var.m) {
+            rh0Var.n = null;
+        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        zqd zqdVar = rh0Var2.k;
+        zqdVar.sendMessage(zqdVar.obtainMessage(6, i, 1));
     }
 }

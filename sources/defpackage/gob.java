@@ -1,32 +1,15 @@
 package defpackage;
+public final class gob implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class gob implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
-
-    public gob(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    public gob(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                SurfaceTextureHelper.c(surfaceTextureHelper);
-                return;
-            case 1:
-                SurfaceTextureHelper.b(surfaceTextureHelper);
-                return;
-            case 2:
-                SurfaceTextureHelper.a(surfaceTextureHelper);
-                return;
-            default:
-                SurfaceTextureHelper.g(surfaceTextureHelper);
-                return;
-        }
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((gob) obj).a);
     }
 }

@@ -1,30 +1,26 @@
 package defpackage;
-public final class v33 extends dw4 implements rv4 {
-    public final byte a;
 
-    public v33(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
-        this.a = b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class v33 extends c4 {
+    public static final Parcelable.Creator<v33> CREATOR = new p41((byte) 12);
+    public final String a;
+    public final Bundle b;
+
+    public v33(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = str;
+        this.b = bundle;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((r43) this.receiver).getClass();
-                return r43.a((String) obj, (String) obj2);
-            case 1:
-                ((r43) this.receiver).getClass();
-                return r43.b((String) obj, (String) obj2);
-            case 2:
-                ((r43) this.receiver).getClass();
-                return r43.a((String) obj, (String) obj2);
-            case 3:
-                ((r43) this.receiver).getClass();
-                return r43.b((String) obj, (String) obj2);
-            default:
-                ((r43) this.receiver).getClass();
-                return r43.b((String) obj, (String) obj2);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.b(parcel, 2, this.b);
+        c9f.s(parcel, r);
     }
 }

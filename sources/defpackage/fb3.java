@@ -1,62 +1,55 @@
 package defpackage;
+public final class fb3 extends spb implements qv4 {
+    public final byte a = 1;
+    public byte b;
+    public final jb3 c;
+    public Object d;
+    public final Object e;
+    public final Object f;
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class fb3 extends View implements bwb {
-    Path a;
-    public Paint b;
-    public boolean c;
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    public fb3(lh9 lh9Var, jb3 jb3Var, jh9 jh9Var, qz2 qz2Var) {
+        super(1, qz2Var);
+        this.e = lh9Var;
+        this.c = jb3Var;
+        this.f = jh9Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(13.0f), 1073741824));
-        setTop(this.c);
-    }
-
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = am.M(14.0f);
-            RectF rectF = am.P;
-            rectF.set(0.0f, am.M(4.0f), getMeasuredWidth(), am.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        float M2 = am.M(8.0f);
-        RectF rectF2 = am.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - am.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - am.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(jwb.x0(null, jwb.d6, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+    public final qz2 create(qz2 qz2Var) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        jb3 jb3Var = this.c;
+        switch (b) {
+            case 0:
+                return new fb3((lh9) obj2, jb3Var, (jh9) obj, qz2Var);
+            default:
+                return new fb3(jb3Var, (d03) obj2, (ew4) obj, qz2Var);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fjc fjcVar = fjc.a;
+        qz2 qz2Var = (qz2) obj;
+        switch (b) {
+            case 0:
+                return ((fb3) create(qz2Var)).invokeSuspend(fjcVar);
+            default:
+                return ((fb3) create(qz2Var)).invokeSuspend(fjcVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fb3.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public fb3(jb3 jb3Var, d03 d03Var, ew4 ew4Var, qz2 qz2Var) {
+        super(1, qz2Var);
+        this.c = jb3Var;
+        this.e = d03Var;
+        this.f = ew4Var;
     }
 }

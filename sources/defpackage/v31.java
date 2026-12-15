@@ -4,8 +4,8 @@ import android.view.ViewPropertyAnimator;
 public final class v31 extends z21 {
     public float a;
     public u31 b;
-    public lf0 c;
-    public io d;
+    public mf0 c;
+    public jo d;
     public boolean e;
 
     @Override
@@ -40,7 +40,7 @@ public final class v31 extends z21 {
             if (this.e) {
                 f3 = 0.78f;
             }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(r63.h).start();
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(f73.h).start();
         }
         this.a = f;
         this.b.invalidate();

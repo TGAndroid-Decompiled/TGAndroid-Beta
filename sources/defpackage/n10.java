@@ -9,14 +9,14 @@ public final class n10 {
     public final byte a;
     public final AudioManager.OnAudioFocusChangeListener b;
     public final Handler c;
-    public final x00 d;
+    public final y00 d;
     public final boolean e;
     public final Object f;
 
-    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, x00 x00Var, boolean z, boolean z2) {
+    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, y00 y00Var, boolean z, boolean z2) {
         this.a = i;
         this.c = handler;
-        this.d = x00Var;
+        this.d = y00Var;
         this.e = z;
         if (Build.VERSION.SDK_INT < 26) {
             this.b = new m10(onAudioFocusChangeListener, handler);
@@ -24,7 +24,7 @@ public final class n10 {
             return;
         }
         this.b = onAudioFocusChangeListener;
-        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(x00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
+        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(y00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
     }
 
     public final boolean equals(Object obj) {

@@ -1,17 +1,15 @@
 package defpackage;
-public final class mzd implements fy7 {
-    public static final mzd a = new Object();
+public final class mzd {
+    public static final mzd a;
+    public static final mzd[] b;
 
     static {
-        gwb.y(gwb.n(wkd.class, new tjd(1)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new mzd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static mzd[] values() {
+        return (mzd[]) b.clone();
     }
 }

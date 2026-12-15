@@ -1,53 +1,52 @@
 package defpackage;
+public final class jo7 implements fm7 {
+    public final float a;
+    public final float b;
 
-import androidx.datastore.core.NativeSharedCounter;
-public final class jo7 extends hob implements rv4 {
-    public final byte a;
-    public final no7 b;
-
-    public jo7(no7 no7Var, dz2 dz2Var, byte b) {
-        super(2, dz2Var);
-        this.a = b;
-        this.b = no7Var;
+    public jo7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7f.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        byte b = this.a;
-        no7 no7Var = this.b;
-        switch (b) {
-            case 0:
-                return new jo7(no7Var, dz2Var, (byte) 0);
-            default:
-                return new jo7(no7Var, dz2Var, (byte) 1);
-        }
+    public final fs4 a() {
+        return null;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        mhc mhcVar = mhc.a;
-        yz2 yz2Var = (yz2) obj;
-        dz2 dz2Var = (dz2) obj2;
-        switch (b) {
-            case 0:
-                return ((jo7) create(yz2Var, dz2Var)).invokeSuspend(mhcVar);
-            default:
-                return ((jo7) create(yz2Var, dz2Var)).invokeSuspend(mhcVar);
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && jo7.class == obj.getClass()) {
+            jo7 jo7Var = (jo7) obj;
+            if (this.a == jo7Var.a && this.b == jo7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = vma.b;
-        no7 no7Var = this.b;
-        w6f.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((vma) no7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((vma) no7Var.i.getValue()).a));
-        }
+    public final void b(nz6 nz6Var) {
     }
 }

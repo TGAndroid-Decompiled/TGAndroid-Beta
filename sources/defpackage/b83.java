@@ -1,16 +1,7 @@
 package defpackage;
-
-import java.io.Closeable;
-public final class b83 implements Closeable {
-    public u49 a;
-    public w64 b;
-    public u49 c;
-    public uj9 d;
-    public u49 e;
-    public u49 f;
-
+public abstract class b83 extends pp6 {
     @Override
-    public final void close() {
-        ((rz9) this.e.mo8get()).close();
+    public final void a(z0e z0eVar) {
+        z0eVar.d(this);
     }
 }

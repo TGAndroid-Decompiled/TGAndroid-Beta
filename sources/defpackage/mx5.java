@@ -1,3 +1,5 @@
 package defpackage;
-public final class mx5 extends nx5 {
+
+import java.util.RandomAccess;
+public abstract class mx5 extends t3 implements RandomAccess {
 }

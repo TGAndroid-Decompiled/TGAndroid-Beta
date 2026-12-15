@@ -1,3 +1,3 @@
 package defpackage;
-public interface jdd extends kdd {
+public interface jdd {
 }

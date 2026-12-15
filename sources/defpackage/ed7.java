@@ -1,117 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ed7 implements Runnable {
-    public final byte a;
-    public final li7 b;
-    public final ArrayList c;
-    public final long d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public final class ed7 extends aa2 {
+    public final id7 B0;
 
-    public ed7(li7 li7Var, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = li7Var;
-        this.d = j;
-        this.c = arrayList;
+    public ed7(id7 id7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = id7Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        long j;
-        long j2;
-        byte b = this.a;
-        long j3 = this.d;
-        ArrayList arrayList = this.c;
-        li7 li7Var = this.b;
-        switch (b) {
-            case 0:
-                zk7 messagesStorage = li7Var.getMessagesStorage();
-                long j4 = this.d;
-                ArrayList arrayList2 = this.c;
-                li7Var.getMessagesStorage().U1(j4, -j4, arrayList2, messagesStorage.Q0(j4, arrayList2, false, true, 0, 0));
-                return;
-            case 1:
-                li7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j3), Boolean.FALSE);
-                if (j3 == 0) {
-                    int size = arrayList.size();
-                    for (int i2 = 0; i2 < size; i2++) {
-                        ca7 ca7Var = (ca7) li7Var.X.get(((Integer) arrayList.get(i2)).intValue());
-                        if (ca7Var != null) {
-                            ca7Var.Z = true;
-                        }
-                    }
-                    return;
-                }
-                ArrayList arrayList3 = (ArrayList) li7Var.U.f(-j3);
-                if (arrayList3 != null) {
-                    for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                        ca7 ca7Var2 = (ca7) arrayList3.get(i3);
-                        int size2 = arrayList.size();
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= size2) {
-                                break;
-                            } else if (ca7Var2.f1() == ((Integer) arrayList.get(i4)).intValue()) {
-                                ca7Var2.Z = true;
-                            } else {
-                                i4++;
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                if (arrayList != null) {
-                    li7Var.getClass();
-                    for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i5);
-                        li7 messagesController = li7Var.getMessagesController();
-                        int i6 = tL_forumTopic.top_message;
-                        TLRPC.Message message = tL_forumTopic.topMessage;
-                        if (message != null) {
-                            i = message.date;
-                        } else {
-                            i = 0;
-                        }
-                        long j5 = this.d;
-                        if (li7Var.B2(j5)) {
-                            j = fi3.n(tL_forumTopic.from_id);
-                        } else {
-                            j = tL_forumTopic.id;
-                        }
-                        messagesController.r3(j5, i6, 0, i, false, j, 0, true, 0);
-                        zk7 messagesStorage2 = li7Var.getMessagesStorage();
-                        long j6 = -j5;
-                        if (li7Var.B2(j5)) {
-                            j2 = fi3.n(tL_forumTopic.from_id);
-                        } else {
-                            j2 = tL_forumTopic.id;
-                        }
-                        messagesStorage2.g2(tL_forumTopic.top_message, 0, j6, j2);
-                    }
-                }
-                li7Var.getMessagesStorage().a.b(new xf7(li7Var, (byte) 3));
-                return;
-            case 3:
-                li7Var.A5(0, -j3, arrayList);
-                li7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 4:
-                am.f3(new ed7(this.b, this.d, this.c, (byte) 5));
-                return;
-            default:
-                li7Var.A5(0, j3, arrayList);
-                li7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        id7 id7Var = this.B0;
+        id7Var.X.i0(id7Var.c0.getAvatarImageView().getX(), id7Var.c0.getAvatarImageView().getY(), id7Var.c0.getAvatarImageView().getWidth(), id7Var.c0.getAvatarImageView().getHeight());
+        if (id7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, id7Var.X.r(), id7Var.X.s());
+            id7Var.X.h(canvas, null);
+            canvas.restore();
+        }
+        if (id7Var.Y) {
+            int r = (int) (id7Var.X.r() - (vxb.R0.getIntrinsicWidth() / 2));
+            int s = (int) (id7Var.X.s() - (vxb.R0.getIntrinsicHeight() / 2));
+            Drawable drawable = vxb.R0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, vxb.R0.getIntrinsicHeight() + s);
+            vxb.R0.draw(canvas);
         }
     }
 
-    public ed7(li7 li7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = li7Var;
-        this.c = arrayList;
-        this.d = j;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

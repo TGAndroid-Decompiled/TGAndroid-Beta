@@ -15,14 +15,14 @@ public final class m02 extends HashMap {
         switch (this.a) {
             case 0:
                 byte b = ((p02) this.b).w;
-                z99 z99Var = (z99) super.get(obj);
-                if (z99Var == null) {
+                ab9 ab9Var = (ab9) super.get(obj);
+                if (ab9Var == null) {
                     o02 o02Var = (o02) obj;
-                    z99 z99Var2 = new z99(o02Var.c, am.M(b), am.M(b));
-                    put(o02Var, z99Var2);
-                    return z99Var2;
+                    ab9 ab9Var2 = new ab9(o02Var.c, bm.M(b), bm.M(b));
+                    put(o02Var, ab9Var2);
+                    return ab9Var2;
                 }
-                return z99Var;
+                return ab9Var;
             default:
                 return super.get(obj);
         }
@@ -35,7 +35,7 @@ public final class m02 extends HashMap {
             case 1:
                 String str = (String) obj;
                 String str2 = (String) obj2;
-                HashMap hashMap = ((aq7) this.b).f;
+                HashMap hashMap = ((wq7) this.b).f;
                 if (str == null) {
                     lowerCase = str;
                 } else {

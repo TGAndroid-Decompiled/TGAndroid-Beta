@@ -1,3 +1,3 @@
 package defpackage;
-public interface eob {
+public final class eob extends lc3 {
 }

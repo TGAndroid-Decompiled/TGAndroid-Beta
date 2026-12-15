@@ -1,45 +1,29 @@
 package defpackage;
+public final class vza implements qz2, n03 {
+    public final qz2 a;
+    public final d03 b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vza implements RequestDelegate {
-    public final byte a = 1;
-    public final d3b b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final Object f;
-
-    public vza(d3b d3bVar, long j, long j2, xkc xkcVar, long j3) {
-        this.b = d3bVar;
-        this.c = j;
-        this.d = j2;
-        this.f = xkcVar;
-        this.e = j3;
+    public vza(qz2 qz2Var, d03 d03Var) {
+        this.a = qz2Var;
+        this.b = d03Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                d3b d3bVar = this.b;
-                d3bVar.getClass();
-                am.f3(new g0b(d3bVar, (ce) obj, tLObject, this.c, this.d, this.e, tL_error));
-                return;
-            default:
-                am.f3(new g0b(this.b, tLObject, this.c, this.d, (xkc) obj, tL_error, this.e));
-                return;
+    public final n03 getCallerFrame() {
+        qz2 qz2Var = this.a;
+        if (qz2Var instanceof n03) {
+            return (n03) qz2Var;
         }
+        return null;
     }
 
-    public vza(d3b d3bVar, ce ceVar, long j, long j2, long j3) {
-        this.b = d3bVar;
-        this.f = ceVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+    @Override
+    public final d03 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

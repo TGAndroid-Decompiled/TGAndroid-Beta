@@ -12,9 +12,9 @@ public final class y92 extends o8 {
     @Override
     public final void dismiss() {
         d(true);
-        hw1 hw1Var = this.p.H;
-        if (hw1Var != null) {
-            hw1Var.z6(false, true, 0.0f);
+        gw1 gw1Var = this.p.H;
+        if (gw1Var != null) {
+            gw1Var.x6(false, true, 0.0f);
         }
     }
 }

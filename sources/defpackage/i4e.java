@@ -1,12 +1,17 @@
 package defpackage;
+public final class i4e implements cz7 {
+    public static final i4e a = new Object();
 
-import java.util.List;
-public abstract class i4e {
-    public static String a(String str) {
-        if (str != null) {
-            return sxa.m(new sxa(str, (List) null));
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        ih6.i("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,50 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class thb extends bib {
-    public final zhb N;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+public final class thb implements uhb, a6d {
+    public final byte a;
+    public final File b;
 
-    public thb(zhb zhbVar, Context context, ewb ewbVar, qhb qhbVar) {
-        super(context, ewbVar, qhbVar);
-        this.N = zhbVar;
+    public thb(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        zhb zhbVar = this.N;
-        ab5 ab5Var = zhbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = zhbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        ab5Var.setTranslationY((Math.min(am.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    public final InputStream a() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 2:
+                return new FileInputStream(file);
+            case 3:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            case 4:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            default:
+                return new FileInputStream(file);
         }
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        zhb zhbVar = this.N;
-        ab5 ab5Var = zhbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = zhbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        ab5Var.setTranslationY((Math.min(am.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    public final Bitmap g(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 0:
+                return BitmapFactory.decodeFile(file.getPath(), options);
+            default:
+                return BitmapFactory.decodeFile(file.getPath(), options);
         }
     }
 }

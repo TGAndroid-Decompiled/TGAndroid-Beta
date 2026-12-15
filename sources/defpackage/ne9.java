@@ -1,10 +1,19 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public interface ne9 {
-    void O(View view, float f, float f2);
+public final class ne9 extends yhc {
+    public static final int b = 0;
 
-    void c(float f, float f2, int i, View view);
+    static {
+        yhc.h(new yhc());
+    }
 
-    boolean o0(View view);
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        oo4 oo4Var = new oo4(context, null);
+        oo4Var.setViewType(16);
+        oo4Var.setMinimumHeight(bm.M(48.0f));
+        return oo4Var;
+    }
 }

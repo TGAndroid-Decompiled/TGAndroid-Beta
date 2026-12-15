@@ -1,48 +1,57 @@
 package defpackage;
 
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
-public abstract class clc {
-    public static final ExecutorService a;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class clc extends yhc {
+    public static final int b = 0;
 
     static {
-        ef3 ef3Var = new ef3(new AtomicLong(1L), (byte) 1);
-        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), ef3Var, discardPolicy));
-        Runtime.getRuntime().addShutdownHook(new Thread(new z74(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
-        a = unconfigurableExecutorService;
+        yhc.h(new yhc());
     }
 
-    public static void a(Task task) {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        task.continueWith(a, new cyb(countDownLatch, (byte) 10));
-        Looper mainLooper = Looper.getMainLooper();
-        Looper myLooper = Looper.myLooper();
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        if (mainLooper == myLooper) {
-            countDownLatch.await(3000L, timeUnit);
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        float f;
+        dlc dlcVar = (dlc) view;
+        int i = zhcVar.k;
+        CharSequence charSequence = zhcVar.m;
+        CharSequence charSequence2 = zhcVar.n;
+        boolean z2 = zhcVar.r;
+        boolean z3 = zhcVar.s;
+        int i2 = zhcVar.A;
+        TextView textView = dlcVar.e;
+        dlcVar.h = z2;
+        dlcVar.n = z3;
+        dlcVar.b.setImageResource(i);
+        ImageView imageView = dlcVar.f;
+        int i3 = 8;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
         } else {
-            countDownLatch.await(4000L, timeUnit);
+            imageView.setVisibility(8);
         }
-        if (task.isSuccessful()) {
-            task.getResult();
-        } else if (!task.isCanceled()) {
-            if (task.isComplete()) {
-                sma.l(task.getException());
-                return;
-            }
-            throw new TimeoutException();
+        dlcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        if (!TextUtils.isEmpty(charSequence2)) {
+            i3 = 0;
+        }
+        textView.setVisibility(i3);
+        if (TextUtils.isEmpty(charSequence2)) {
+            f = 15.0f;
         } else {
-            throw new CancellationException("Task is already canceled");
+            f = 10.0f;
         }
+        int M = bm.M(f);
+        dlcVar.c.setPadding(0, M, 0, M);
+        dlcVar.updateColors();
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new dlc(context, rxbVar);
     }
 }

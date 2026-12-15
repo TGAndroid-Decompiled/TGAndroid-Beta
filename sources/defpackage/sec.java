@@ -1,10 +1,7 @@
 package defpackage;
 public final class sec {
-    public final String a;
-    public final byte[] b;
-
-    public sec(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-    }
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

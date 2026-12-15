@@ -1,37 +1,27 @@
 package defpackage;
+public final class f05 implements Runnable {
+    public final byte a;
+    public final h05 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class f05 extends View {
-    public final Paint a;
-    public final RectF b;
-    public TL_stars.starGiftAttributeBackdrop c;
-
-    public f05(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new RectF();
+    public f05(h05 h05Var, byte b) {
+        this.a = b;
+        this.b = h05Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        h05 h05Var = this.b;
+        switch (b) {
+            case 0:
+                h05Var.E();
+                return;
+            default:
+                nm3 nm3Var = new nm3(go4.j(3, "onlySelect", "dialogsType", true));
+                nm3Var.E2 = new s64(h05Var, "https://t.me/giftcode/" + h05Var.h, (byte) 5);
+                h05Var.e.presentFragment(nm3Var);
+                ((i05) h05Var).r.dismiss();
+                return;
         }
-        Paint paint = this.a;
-        if (paint.getShader() == null && getWidth() > 0) {
-            float width = 0.7f * getWidth();
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.c;
-            paint.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, width, new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint);
     }
 }

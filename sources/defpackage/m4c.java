@@ -1,39 +1,17 @@
 package defpackage;
-public enum m4c extends a5c {
+public enum m4c extends t6c {
     public m4c() {
-        super("AfterDoctypePublicIdentifier", 58);
+        super("ScriptDataEndTagOpen", 17);
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    v2c v2cVar = a5c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            k2cVar.m(this);
-                            k2cVar.c = a5c.D0;
-                            return;
-                        }
-                        k2cVar.l(this);
-                        k2cVar.j();
-                        k2cVar.c = v2cVar;
-                        return;
-                    }
-                    k2cVar.j();
-                    k2cVar.c = v2cVar;
-                    return;
-                }
-                k2cVar.m(this);
-                k2cVar.c = a5c.B0;
-                return;
-            }
-            k2cVar.m(this);
-            k2cVar.c = a5c.A0;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            d4cVar.d(false);
+            d4cVar.c = t6c.I;
             return;
         }
-        k2cVar.c = a5c.x0;
+        d4cVar.h("</");
+        d4cVar.c = t6c.f;
     }
 }

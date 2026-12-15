@@ -1,24 +1,13 @@
 package defpackage;
+public final class wy7 extends k4e {
+    public final o61 a;
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-public final class wy7 {
-    public static final wy7 a = new Object();
-
-    public final OnBackInvokedCallback a(bv4 bv4Var) {
-        bv4Var.getClass();
-        return new tp(bv4Var, (byte) 1);
+    public wy7(o61 o61Var) {
+        this.a = o61Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final boolean b() {
+        return !this.a.R;
     }
 }

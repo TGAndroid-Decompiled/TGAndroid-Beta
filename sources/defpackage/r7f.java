@@ -1,6 +1,3 @@
 package defpackage;
-public interface r7f {
-    boolean zza(Class cls);
-
-    faf zzb(Class cls);
+public abstract class r7f {
 }

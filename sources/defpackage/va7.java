@@ -1,31 +1,72 @@
 package defpackage;
 
-import android.view.View;
-public final class va7 implements me9 {
-    public final ya7 a;
+import java.util.ArrayList;
+public final class va7 {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public float e;
+    public final ArrayList f = new ArrayList();
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final boolean l;
 
-    public va7(ya7 ya7Var) {
-        this.a = ya7Var;
+    public va7(defpackage.xa7 r35, java.lang.CharSequence r36, android.text.TextPaint r37, int r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.va7.<init>(xa7, java.lang.CharSequence, android.text.TextPaint, int):void");
     }
 
-    @Override
-    public final void d(int i, View view) {
-        ya7 ya7Var = this.a;
-        if (ya7Var.a == 1 && ya7Var.r.f.size() > 1) {
-            int f1 = ((ca7) ya7Var.r.f.get(i)).f1();
-            boolean z = ya7Var.r.g.get(f1, false);
-            boolean z2 = !z;
-            if (ya7Var.r.g.size() != 1 || !z) {
-                ea7 ea7Var = ya7Var.r;
-                if (z) {
-                    ea7Var.g.delete(f1);
+    public final void a(va7 va7Var) {
+        if (va7Var != null) {
+            ArrayList arrayList = va7Var.f;
+            int i = 0;
+            while (true) {
+                ArrayList arrayList2 = this.f;
+                if (i < Math.min(arrayList2.size(), arrayList.size())) {
+                    ((ua7) arrayList2.get(i)).H = ((ua7) arrayList.get(i)).H;
+                    i++;
                 } else {
-                    ea7Var.g.put(f1, z2);
+                    return;
                 }
-                if (view instanceof td2) {
-                    ((td2) view).p3(z2, z2, true);
+            }
+        }
+    }
+
+    public final int b() {
+        int i;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.f;
+            if (i2 < arrayList.size()) {
+                int i4 = ((ua7) arrayList.get(i2)).f;
+                ua7 ua7Var = (ua7) arrayList.get(i2);
+                if (ua7Var.K && ua7Var.h()) {
+                    i = ua7Var.G;
+                } else {
+                    i = ua7Var.w;
                 }
-                ya7Var.l(true);
+                i3 += i + i4 + ((ua7) arrayList.get(i2)).h;
+                i2++;
+            } else {
+                return i3;
+            }
+        }
+    }
+
+    public final int c(fe2 fe2Var) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                i2 += ((ua7) arrayList.get(i)).l(fe2Var) + ((ua7) arrayList.get(i)).f + ((ua7) arrayList.get(i)).h;
+                i++;
+            } else {
+                return i2;
             }
         }
     }

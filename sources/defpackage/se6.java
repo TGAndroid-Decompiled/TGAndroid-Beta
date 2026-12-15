@@ -1,55 +1,129 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class se6 implements Runnable {
-    public final byte a;
-    public final nc8 b;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArraySet;
+public final class se6 {
+    public final Thread a;
+    public final rqb b;
+    public final qe6 c;
+    public final CopyOnWriteArraySet d;
+    public final ArrayDeque e;
+    public final ArrayDeque f;
+    public final Object g;
+    public boolean h;
+    public final boolean i;
 
-    public se6(nc8 nc8Var, byte b) {
-        this.a = b;
-        this.b = nc8Var;
+    public se6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, pqb pqbVar, qe6 qe6Var, boolean z) {
+        this.a = thread;
+        this.d = copyOnWriteArraySet;
+        this.c = qe6Var;
+        this.g = new Object();
+        this.e = new ArrayDeque();
+        this.f = new ArrayDeque();
+        if (looper != null && pqbVar != null && qe6Var != null) {
+            this.b = pqbVar.a(looper, new nr3(this, (byte) 1));
+        } else {
+            this.b = null;
+        }
+        this.i = z;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        nc8 nc8Var = this.b;
-        switch (b) {
-            case 0:
-                nc8Var.a();
+    public final void a(Object obj) {
+        obj.getClass();
+        synchronized (this.g) {
+            if (this.h) {
                 return;
-            case 1:
-                if (nc8Var.P != null && !nc8Var.V) {
-                    am.r(nc8Var.W);
-                    nc8Var.V = true;
-                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
-                    getgroupcallstars.call = nc8Var.P;
-                    ConnectionsManager.getInstance(nc8Var.O).sendRequestTyped(getgroupcallstars, new sc((byte) 0), new og2(nc8Var, getgroupcallstars, (byte) 27));
-                    return;
-                }
-                return;
-            case 2:
-                am.r(nc8Var.e0);
-                e41 e41Var = nc8Var.a0;
-                if (e41Var != null) {
-                    e41Var.b();
-                    nc8Var.a0 = null;
-                }
-                long j = nc8Var.S;
-                if (j > 0) {
-                    nc8Var.S = 0L;
-                    nc8Var.T = true;
-                    nc8Var.n(new TLRPC.TL_textWithEntities(), j);
-                    return;
-                }
-                nc8Var.i();
-                return;
-            default:
-                nc8Var.e.O(true);
-                nc8Var.n.O(true);
-                return;
+            }
+            this.d.add(new re6(obj));
         }
+    }
+
+    public final void b() {
+        boolean z;
+        if (this.i) {
+            if (Thread.currentThread() == this.a) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a7f.p(z);
+        }
+        ArrayDeque arrayDeque = this.f;
+        if (!arrayDeque.isEmpty()) {
+            if (this.c != null) {
+                rqb rqbVar = this.b;
+                rqbVar.getClass();
+                Handler handler = rqbVar.a;
+                if (!handler.hasMessages(1)) {
+                    qqb a = rqbVar.a(1);
+                    Message message = a.a;
+                    message.getClass();
+                    handler.sendMessageAtFrontOfQueue(message);
+                    a.a();
+                }
+            }
+            ArrayDeque arrayDeque2 = this.e;
+            boolean isEmpty = arrayDeque2.isEmpty();
+            arrayDeque2.addAll(arrayDeque);
+            arrayDeque.clear();
+            if (isEmpty) {
+                while (!arrayDeque2.isEmpty()) {
+                    ((Runnable) arrayDeque2.peekFirst()).run();
+                    arrayDeque2.removeFirst();
+                }
+            }
+        }
+    }
+
+    public final void c(int i, pe6 pe6Var) {
+        boolean z;
+        if (this.i) {
+            if (Thread.currentThread() == this.a) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a7f.p(z);
+        }
+        this.f.add(new tc5(new CopyOnWriteArraySet(this.d), i, pe6Var, (byte) 5));
+    }
+
+    public final void d() {
+        boolean z;
+        if (this.i) {
+            if (Thread.currentThread() == this.a) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a7f.p(z);
+        }
+        synchronized (this.g) {
+            this.h = true;
+        }
+        Iterator it = this.d.iterator();
+        while (it.hasNext()) {
+            re6 re6Var = (re6) it.next();
+            qe6 qe6Var = this.c;
+            re6Var.d = true;
+            if (qe6Var != null && re6Var.c) {
+                re6Var.c = false;
+                qe6Var.e(re6Var.a, re6Var.b.f());
+            }
+        }
+        this.d.clear();
+    }
+
+    public final void e(int i, pe6 pe6Var) {
+        c(i, pe6Var);
+        b();
+    }
+
+    public se6(Thread thread) {
+        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
     }
 }

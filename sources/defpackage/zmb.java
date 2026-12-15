@@ -1,10 +1,22 @@
 package defpackage;
-public interface zmb {
-    public static final psf B = new psf((byte) 26);
-
-    int A(sr4 sr4Var);
-
-    boolean j(sr4 sr4Var);
-
-    bnb v(sr4 sr4Var);
+public abstract class zmb {
+    public static void a(StringBuilder sb, Object obj, qv4 qv4Var) {
+        boolean z;
+        if (qv4Var != null) {
+            sb.append((CharSequence) qv4Var.invoke(obj));
+            return;
+        }
+        if (obj == null) {
+            z = true;
+        } else {
+            z = obj instanceof CharSequence;
+        }
+        if (z) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
+        }
+    }
 }

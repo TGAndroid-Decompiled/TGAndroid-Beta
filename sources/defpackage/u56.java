@@ -1,32 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class u56 implements la8 {
+import org.telegram.ui.LanguageSelectActivity;
+public final class u56 implements Runnable {
     public final byte a;
-    public final ica b;
+    public final LanguageSelectActivity b;
 
-    public u56(ica icaVar, byte b) {
+    public u56(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
-        this.b = icaVar;
+        this.b = languageSelectActivity;
     }
 
     @Override
-    public final void d(int i) {
+    public final void run() {
         byte b = this.a;
-        ica icaVar = this.b;
+        LanguageSelectActivity languageSelectActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.D1;
-                if (i == 1) {
-                    icaVar.run();
-                    return;
-                }
+                languageSelectActivity.m0();
+                return;
+            case 1:
+                languageSelectActivity.a.f();
                 return;
             default:
-                if (i == 1) {
-                    icaVar.run();
-                    return;
-                }
+                languageSelectActivity.i0();
                 return;
         }
     }

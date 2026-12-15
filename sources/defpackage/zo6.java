@@ -1,61 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public final class zo6 extends ReplacementSpan {
-    public final String a;
-    public final boolean b;
-    public final TextPaint c;
-    public final Paint d;
-    public final float e;
-    public final bp6 f;
-
-    public zo6(bp6 bp6Var, int i, boolean z) {
-        this.f = bp6Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.d = new Paint(1);
-        String valueOf = String.valueOf(i);
-        this.a = valueOf;
-        this.b = z;
-        textPaint.setTextSize(am.O(11.0f));
-        textPaint.setTypeface(am.o());
-        this.e = Math.max(am.M(7.333f), textPaint.measureText(valueOf)) + am.M(10.0f);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zo6 extends c4 {
+    public static final Parcelable.Creator<zo6> CREATOR = new xwe((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
+    public int f;
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float M = f + am.M(5.0f);
-        float M2 = ((i3 + i5) / 2.0f) + am.M(1.0f);
-        float M3 = am.M(17.333f) / 2.0f;
-        if (this.b) {
-            i6 = jwb.Di;
-        } else {
-            i6 = jwb.U9;
-        }
-        bp6 bp6Var = this.f;
-        int themedColor = bp6Var.getThemedColor(i6);
-        Paint paint2 = this.d;
-        paint2.setColor(themedColor);
-        int themedColor2 = bp6Var.getThemedColor(jwb.s8);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(themedColor2);
-        RectF rectF = am.P;
-        float f2 = this.e;
-        rectF.set(M, M2 - M3, M + f2, M2 + M3);
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float A = ku2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
-        String str = this.a;
-        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, A, textPaint);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) Math.ceil(am.M(5.0f) + this.e);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        int i2 = this.a;
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        c9f.l(parcel, 3, this.b);
+        double d = this.c;
+        c9f.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        c9f.l(parcel, 5, this.d);
+        long j = this.e;
+        c9f.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        c9f.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        c9f.s(parcel, r);
     }
 }

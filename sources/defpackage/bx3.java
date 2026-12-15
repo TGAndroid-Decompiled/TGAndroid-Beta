@@ -1,71 +1,177 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class bx3 extends xz5 {
-    public boolean e;
-    public final dx3 f;
+import android.content.SharedPreferences;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
+public final class bx3 implements Runnable {
+    public final byte a;
+    public Object b;
 
-    public bx3(dx3 dx3Var) {
-        this.f = dx3Var;
+    public bx3() {
+        this.a = (byte) 26;
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, zf9 zf9Var) {
-        super.a(recyclerView, zf9Var);
-        zf9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2) {
+    private final void a() {
         boolean z;
-        boolean z2 = false;
-        if (zf9Var.f != zf9Var2.f) {
-            return false;
-        }
-        int b = zf9Var.b();
-        int b2 = zf9Var2.b();
-        dx3 dx3Var = this.f;
-        ax3 ax3Var = dx3Var.a;
-        dx3 dx3Var2 = ax3Var.f;
-        int i = dx3Var2.n;
-        ArrayList arrayList = dx3Var2.e;
-        int i2 = b - i;
-        int i3 = b2 - i;
-        int i4 = dx3Var2.r - i;
-        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
-            arrayList.set(i2, (Long) arrayList.get(i3));
-            arrayList.set(i3, (Long) arrayList.get(i2));
-            ax3Var.j(b, b2);
-            mi5 mi5Var = (mi5) zf9Var.a;
-            if (b2 != dx3Var.r - 1) {
-                z = true;
-            } else {
+        File file;
+        int i;
+        String str;
+        int i2;
+        String str2;
+        int i3;
+        int i4;
+        long j;
+        boolean z2;
+        boolean z3;
+        MediaController y = MediaController.y();
+        vu6 vu6Var = (vu6) this.b;
+        xa7 xa7Var = vu6Var.a;
+        qoc qocVar = vu6Var.b;
+        if (xa7Var != null && qocVar != null) {
+            String str3 = qocVar.o;
+            long j2 = qocVar.p;
+            long j3 = qocVar.a;
+            long j4 = qocVar.c;
+            long j5 = qocVar.b;
+            int i5 = qocVar.k;
+            int i6 = qocVar.l;
+            int i7 = qocVar.g;
+            int i8 = qocVar.h;
+            int i9 = qocVar.i;
+            int i10 = qocVar.n;
+            int i11 = qocVar.m;
+            int i12 = qocVar.j;
+            if (!ri3.B(xa7.B0(xa7Var.k)) && !qocVar.U) {
                 z = false;
+            } else {
+                z = true;
             }
-            mi5Var.setDrawDivider(z);
-            mi5 mi5Var2 = (mi5) zf9Var2.a;
-            if (b != dx3Var.r - 1) {
+            File file2 = new File(xa7Var.k.attachPath);
+            if (file2.exists()) {
+                file2.delete();
+            }
+            if (o21.a) {
+                file = file2;
+                StringBuilder sb = new StringBuilder("begin convert ");
+                sb.append(str3);
+                sb.append(" startTime = ");
+                sb.append(j3);
+                sb.append(" avatarStartTime = ");
+                sb.append(j4);
+                sb.append(" endTime ");
+                sb.append(j5);
+                sb.append(" rWidth = ");
+                sb.append(i5);
+                sb.append(" rHeight = ");
+                sb.append(i6);
+                sb.append(" rotation = ");
+                sb.append(i7);
+                sb.append(" oWidth = ");
+                sb.append(i8);
+                sb.append(" oHeight = ");
+                sb.append(i9);
+                sb.append(" framerate = ");
+                sb.append(i10);
+                sb.append(" bitrate = ");
+                i = i11;
+                sb.append(i);
+                str = str3;
+                sb.append(" originalBitrate = ");
+                i2 = i12;
+                sb.append(i2);
+                zf4.b(sb.toString());
+            } else {
+                file = file2;
+                i = i11;
+                str = str3;
+                i2 = i12;
+            }
+            if (str == null) {
+                str2 = "";
+            } else {
+                str2 = str;
+            }
+            int i13 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+            if (i13 > 0 && j5 > 0) {
+                j = j5 - j3;
+                i3 = i2;
+                i4 = i;
+            } else {
+                i3 = i2;
+                if (j5 > 0) {
+                    i4 = i;
+                    j = j5;
+                } else {
+                    i4 = i;
+                    long j6 = qocVar.v;
+                    if (i13 > 0) {
+                        j6 -= j3;
+                    }
+                    j = j6;
+                }
+            }
+            if (i10 == 0) {
+                i10 = 25;
+            } else if (i10 > 59) {
+                i10 = 59;
+            }
+            if (i7 == 90 || i7 == 270) {
+                i6 = i5;
+                i5 = i6;
+            }
+            if (!qocVar.Y && i10 > 40 && Math.min(i6, i5) <= 480) {
+                i10 = 30;
+            }
+            if (j4 == -1 && qocVar.H == null && qocVar.G == null && qocVar.B == null && qocVar.A == null && i5 == i8 && i6 == i9 && i7 == 0 && !qocVar.s && j3 == -1 && qocVar.a0.isEmpty()) {
+                z2 = false;
+            } else {
                 z2 = true;
             }
-            mi5Var2.setDrawDivider(z2);
-            this.e = true;
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("videoconvert", 0);
+            long currentTimeMillis = System.currentTimeMillis();
+            File file3 = file;
+            j80 j80Var = new j80(y, qocVar, file3, vu6Var);
+            qocVar.W = true;
+            MediaCodecVideoConvertor mediaCodecVideoConvertor = new MediaCodecVideoConvertor();
+            MediaCodecVideoConvertor.ConvertVideoParams of = MediaCodecVideoConvertor.ConvertVideoParams.of(str2, file3, j2, i7, z, i8, i9, i5, i6, i10, i4, i3, j3, j5, j4, z2, j, j80Var, qocVar);
+            of.soundInfos.addAll(qocVar.a0);
+            boolean convertVideo = mediaCodecVideoConvertor.convertVideo(of);
+            boolean z4 = qocVar.V;
+            if (!z4) {
+                synchronized (y.b) {
+                    z4 = qocVar.V;
+                }
+            }
+            if (o21.a) {
+                zf4.b("time=" + (System.currentTimeMillis() - currentTimeMillis) + " canceled=" + z4);
+            }
+            sharedPreferences.edit().putBoolean("isPreviousOk", true).apply();
+            long lastFrameTimestamp = mediaCodecVideoConvertor.getLastFrameTimestamp();
+            boolean z5 = z4;
+            long length = file3.length();
+            if (!convertVideo && !z5) {
+                z3 = false;
+            } else {
+                z3 = true;
+            }
+            qoc qocVar2 = vu6Var.b;
+            boolean z6 = qocVar2.W;
+            if (z6) {
+                qocVar2.W = false;
+            }
+            bm.f3(new wt6(y, z3, true, vu6Var, file3, 1.0f, lastFrameTimestamp, z6, length));
         }
-        return true;
     }
 
     @Override
-    public final void q(zf9 zf9Var, int i) {
-        dx3 dx3Var = this.f;
-        if (i != 0) {
-            dx3Var.b.N0(false);
-            zf9Var.a.setPressed(true);
-        } else if (this.e) {
-            cx3 cx3Var = dx3Var.f;
-            if (cx3Var != null) {
-                cx3Var.a();
-            }
-            this.e = false;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bx3.run():void");
+    }
+
+    public bx3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

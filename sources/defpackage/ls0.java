@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-public final class ls0 extends ao4 {
+public final class ls0 extends oo4 {
     public final Paint V;
     public final ps0 W;
 
@@ -26,9 +26,9 @@ public final class ls0 extends ao4 {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int w0 = jwb.w0(jwb.d6, this.W.a0.c);
+        int u0 = vxb.u0(vxb.X5, this.W.a0.c);
         Paint paint = this.V;
-        paint.setColor(w0);
+        paint.setColor(u0);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
         super.onDraw(canvas);
     }

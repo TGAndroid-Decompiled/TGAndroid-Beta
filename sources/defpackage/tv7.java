@@ -1,13 +1,9 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.os.IBinder;
-public final class tv7 {
-    public final ComponentName a;
-    public final IBinder b;
-
-    public tv7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
+public abstract class tv7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigLargeIcon(icon);
     }
 }

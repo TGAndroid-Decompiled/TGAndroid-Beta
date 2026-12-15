@@ -1,6 +1,10 @@
 package defpackage;
-public interface nnc {
-    boolean l();
+public abstract class nnc {
+    public boolean a() {
+        return false;
+    }
 
-    void r(boolean z, float[] fArr);
+    public boolean b(int[] iArr) {
+        return false;
+    }
 }

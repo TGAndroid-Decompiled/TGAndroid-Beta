@@ -1,26 +1,97 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import org.telegram.tgnet.TLRPC;
-public final class v44 extends lf0 {
-    public final w44 H;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
+public final class v44 extends ImageView {
+    public int a;
+    public qm b;
+    public boolean c;
+    public bn d;
+    public a44 e;
+    public final st5[] f;
+    public float h;
+    public ValueAnimator n;
 
-    public v44(w44 w44Var, Context context) {
+    public v44(Context context) {
         super(context);
-        this.H = w44Var;
+        this.f = new st5[2];
+        setScaleType(ImageView.ScaleType.CENTER);
+        int i = vxb.c6;
+        tv9 V = vxb.V(vxb.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
+        tyb M = xyb.M(i);
+        setBackground(V);
+        xyb.j(this, V, null, M, null);
+    }
+
+    public final void a(ky3 ky3Var, boolean z) {
+        setImageDrawable(ky3Var);
+        this.c = z;
+    }
+
+    public bn getSpan() {
+        return this.d;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        w44 w44Var = this.H;
-        y44 y44Var = w44Var.d;
-        boolean z = w44Var.c;
-        if (!z) {
-            if (rx6.d0(y44Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && y44Var.t1 != null) {
-                canvas.drawCircle(canvas.getWidth() - am.M(8.0f), am.M(14.0f), am.M(3.0f), y44Var.t1);
+        if (isPressed()) {
+            float f = this.h;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / bm.r) / 100.0f) + f;
+                this.h = min;
+                this.h = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
             }
         }
+        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
+        canvas.save();
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.view.View");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.n) != null) {
+                valueAnimator.removeAllListeners();
+                this.n.cancel();
+            }
+            if (!z) {
+                float f = this.h;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.n = ofFloat;
+                    ofFloat.addUpdateListener(new h02(this, (byte) 26));
+                    this.n.addListener(new zi2(this, (byte) 20));
+                    o40.p(5.0f, this.n);
+                    this.n.setDuration(350L);
+                    this.n.start();
+                }
+            }
+        }
+    }
+
+    public void setSpan(bn bnVar) {
+        this.d = bnVar;
     }
 }

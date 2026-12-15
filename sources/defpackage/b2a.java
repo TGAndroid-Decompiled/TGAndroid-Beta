@@ -1,84 +1,47 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-public final class b2a extends k43 {
-    public long b;
-    public long[] c;
-    public long[] d;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class b2a extends jo {
+    public boolean s;
+    public final gn w;
+    public final SaveToGallerySettingsActivity x;
 
-    public static Serializable h(int i, o58 o58Var) {
-        if (i != 0) {
-            boolean z = false;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 8) {
-                            if (i != 10) {
-                                if (i != 11) {
-                                    return null;
-                                }
-                                Date date = new Date((long) Double.longBitsToDouble(o58Var.u()));
-                                o58Var.O(2);
-                                return date;
-                            }
-                            int E = o58Var.E();
-                            ArrayList arrayList = new ArrayList(E);
-                            for (int i2 = 0; i2 < E; i2++) {
-                                Serializable h = h(o58Var.A(), o58Var);
-                                if (h != null) {
-                                    arrayList.add(h);
-                                }
-                            }
-                            return arrayList;
-                        }
-                        return i(o58Var);
-                    }
-                    HashMap hashMap = new HashMap();
-                    while (true) {
-                        String j = j(o58Var);
-                        int A = o58Var.A();
-                        if (A == 9) {
-                            return hashMap;
-                        }
-                        Serializable h2 = h(A, o58Var);
-                        if (h2 != null) {
-                            hashMap.put(j, h2);
-                        }
-                    }
-                } else {
-                    return j(o58Var);
-                }
-            } else {
-                if (o58Var.A() == 1) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            }
+    public b2a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new gn(this);
+        getDrawable().K = true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.s) {
+            f = 1.0f;
         } else {
-            return Double.valueOf(Double.longBitsToDouble(o58Var.u()));
+            f = 0.0f;
         }
+        gn gnVar = this.w;
+        gnVar.e(false, f);
+        int i = vxb.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(hp2.f(gnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(vxb.h6)));
+        super.dispatchDraw(canvas);
     }
 
-    public static HashMap i(o58 o58Var) {
-        int E = o58Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(o58Var);
-            Serializable h = h(o58Var.A(), o58Var);
-            if (h != null) {
-                hashMap.put(j, h);
+    public final void e(boolean z, boolean z2) {
+        float f;
+        if (this.s != z) {
+            this.s = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
+            this.w.e(z2, f);
+            invalidate();
         }
-        return hashMap;
-    }
-
-    public static String j(o58 o58Var) {
-        int H = o58Var.H();
-        int i = o58Var.b;
-        o58Var.O(H);
-        return new String(o58Var.a, i, H);
     }
 }

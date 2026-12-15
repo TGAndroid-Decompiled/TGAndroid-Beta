@@ -1,11 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-public final class kkb extends fo5 {
-    public final ukb S0;
+import android.app.Activity;
+public final class kkb extends rib {
+    public final nlb E;
 
-    public kkb(ukb ukbVar, int i, Context context, ukb ukbVar2, e83 e83Var) {
-        super(i, context, ukbVar2, e83Var);
-        this.S0 = ukbVar;
+    public kkb(nlb nlbVar, Activity activity) {
+        super(activity);
+        this.E = nlbVar;
     }
 }

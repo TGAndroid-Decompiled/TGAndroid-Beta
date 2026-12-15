@@ -14,7 +14,7 @@ public final class gw0 implements View.OnLongClickListener {
         WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
         if (hitTestResult.getType() == 7) {
             final String extra = hitTestResult.getExtra();
-            am.f3(new Runnable(this) {
+            bm.f3(new Runnable(this) {
                 public final gw0 b;
 
                 {
@@ -31,7 +31,7 @@ public final class gw0 implements View.OnLongClickListener {
             return false;
         } else {
             final String extra2 = hitTestResult.getExtra();
-            am.f3(new Runnable(this) {
+            bm.f3(new Runnable(this) {
                 public final gw0 b;
 
                 {

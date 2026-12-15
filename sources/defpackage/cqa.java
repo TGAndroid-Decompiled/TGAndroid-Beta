@@ -1,8 +1,17 @@
 package defpackage;
-public interface cqa {
-    void B();
 
-    c8 E(String str);
+import android.content.Context;
+public final class cqa extends tcb {
+    public final nsa L;
 
-    c8 T(int i, Runnable runnable, String str, boolean z, boolean z2);
+    public cqa(nsa nsaVar, Context context, aqa aqaVar, rxb rxbVar) {
+        super(context, aqaVar, 1, rxbVar);
+        this.L = nsaVar;
+    }
+
+    @Override
+    public final void a() {
+        invalidate();
+        this.L.O0();
+    }
 }

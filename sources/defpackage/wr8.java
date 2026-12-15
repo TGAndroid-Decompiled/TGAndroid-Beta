@@ -1,3 +1,4 @@
 package defpackage;
-public final class wr8 extends hy4 {
+public interface wr8 {
+    void a(float f, float f2);
 }

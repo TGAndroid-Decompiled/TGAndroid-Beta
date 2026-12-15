@@ -1,16 +1,16 @@
 package defpackage;
-public final class ty1 implements av3 {
+public final class ty1 implements ov3 {
     public boolean a = false;
     public final float b;
-    public final bua c;
+    public final jva c;
 
-    public ty1(float f, bua buaVar) {
+    public ty1(float f, jva jvaVar) {
         this.b = f;
-        this.c = buaVar;
+        this.c = jvaVar;
     }
 
     @Override
-    public final void a(zxa zxaVar, float f, float f2) {
+    public final void a(jza jzaVar, float f, float f2) {
         if (!this.a && f >= this.b) {
             this.a = true;
             try {

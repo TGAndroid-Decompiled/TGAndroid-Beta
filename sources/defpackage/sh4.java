@@ -1,115 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class sh4 extends mh4 {
-    public final th4 F;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sh4 implements RequestDelegate {
+    public final byte a;
+    public final hi4 b;
 
-    public sh4(th4 th4Var, Activity activity, e eVar) {
-        super(activity);
-        this.F = th4Var;
-        this.E = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int M = am.M(8.0f);
-        int i = jwb.e7;
-        int x0 = jwb.x0(null, i, false);
-        int x02 = jwb.x0(null, i, false);
-        int i2 = jwb.i6;
-        int v = jwb.v(x02, jwb.x0(null, i2, false));
-        Drawable i0 = jwb.i0(M, M, M, M, x0, v, v);
-        dxb M2 = hxb.M(i);
-        dxb p = hxb.p(i, i2);
-        frameLayout.setBackground(i0);
-        hxb.j(frameLayout, i0, M2, p, null);
-        frameLayout.setOnClickListener(new jh4(this, (byte) 0));
-        addView(frameLayout, b1f.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        kua kuaVar = new kua(activity);
-        this.b = kuaVar;
-        kuaVar.setTextSize(16);
-        int i3 = jwb.G6;
-        hxb.W(kuaVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        ?? obj = new Object();
-        obj.a |= 256;
-        spannableString.setSpan(new cvb(obj, 0), 0, spannableString.length(), 33);
-        kuaVar.l(spannableString, false);
-        kuaVar.setAlpha(1.0f);
-        frameLayout.addView(kuaVar, b1f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        kua kuaVar2 = new kua(activity);
-        this.c = kuaVar2;
-        kuaVar2.setTextSize(16);
-        hxb.W(kuaVar2, i3, null);
-        kuaVar2.l(spannableString, false);
-        kuaVar2.setAlpha(0.0f);
-        frameLayout.addView(kuaVar2, b1f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        hxb.s(imageView, jwb.r5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(jh6.M0(2131754834, null));
-        imageView.setOnClickListener(new jh4(this, (byte) 1));
-        frameLayout.addView(imageView, b1f.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        lh4 lh4Var = new lh4(activity);
-        this.e = lh4Var;
-        addView(lh4Var, b1f.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        zb zbVar = new zb(activity, (byte) 19);
-        this.f = zbVar;
-        zbVar.setGravity(17);
-        int i4 = jwb.Hi;
-        hxb.X(zbVar, i4, null);
-        zbVar.setBackground(jwb.Y(822083583, 8, 8));
-        zbVar.setTypeface(am.o());
-        zbVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new wo2(0, activity.getDrawable(2131232114)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new vh3(am.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) jh6.M0(2131748653, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new vh3(am.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        zbVar.setText(spannableStringBuilder);
-        zbVar.setOnClickListener(new jh4(this, (byte) 2));
-        zbVar.setAlpha(0.0f);
-        zbVar.setVisibility(8);
-        lh4Var.addView(zbVar, b1f.e(-1, -1, 3));
-        zb zbVar2 = new zb(activity, (byte) 20);
-        this.h = zbVar2;
-        zbVar2.setGravity(17);
-        hxb.X(zbVar2, i4, null);
-        zbVar2.setBackground(jwb.Y(822083583, 8, 8));
-        zbVar2.setTypeface(am.o());
-        zbVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new wo2(0, activity.getDrawable(2131232374)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new vh3(am.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) jh6.M0(2131748652, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new vh3(am.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        zbVar2.setText(spannableStringBuilder2);
-        zbVar2.setOnClickListener(new jh4(this, (byte) 3));
-        zbVar2.setAlpha(0.0f);
-        zbVar2.setVisibility(8);
-        lh4Var.addView(zbVar2, b1f.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        hxb.X(textView, i4, null);
-        textView.setBackground(jwb.Y(822083583, 8, 8));
-        textView.setTypeface(am.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new f20(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        lh4Var.addView(textView, b1f.c(-1.0f, -1));
+    public sh4(hi4 hi4Var, byte b) {
+        this.a = b;
+        this.b = hi4Var;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final hi4 hi4Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        hi4 hi4Var2 = hi4Var;
+                        switch (b2) {
+                            case 0:
+                                hi4Var2.F = 0;
+                                if (tL_error2 == null) {
+                                    zu2.u(null, 2131750701, m41.b0(hi4Var2), 2131623990, 36);
+                                    return;
+                                }
+                                return;
+                            default:
+                                hi4Var2.h0(tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                hi4Var.getClass();
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        hi4 hi4Var2 = hi4Var;
+                        switch (b2) {
+                            case 0:
+                                hi4Var2.F = 0;
+                                if (tL_error2 == null) {
+                                    zu2.u(null, 2131750701, m41.b0(hi4Var2), 2131623990, 36);
+                                    return;
+                                }
+                                return;
+                            default:
+                                hi4Var2.h0(tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+        }
     }
 }

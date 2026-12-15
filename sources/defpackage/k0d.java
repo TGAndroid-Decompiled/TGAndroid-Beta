@@ -1,52 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-public final class k0d extends rw4 {
-    public final m0d j0;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+public final class k0d extends qm3 {
+    public final ShapeDrawable H;
+    public final z0d I;
 
-    public k0d(m0d m0dVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = m0dVar;
+    public k0d(z0d z0dVar, Context context) {
+        super(context);
+        this.I = z0dVar;
+        this.H = vxb.Y(bm.M(22.0f), z0dVar.getThemedColor(vxb.X5));
     }
 
     @Override
-    public final void h() {
-        m0d m0dVar = this.j0;
-        if (m0dVar.e == this) {
-            m0dVar.h();
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(vxb.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.j0.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+        super.dispatchDraw(canvas);
     }
 }

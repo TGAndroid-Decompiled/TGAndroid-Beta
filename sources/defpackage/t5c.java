@@ -1,41 +1,35 @@
 package defpackage;
-
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class t5c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public hub d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i3 += view2.getTop();
-            i2 += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
-        if (width >= 0) {
-            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
-                i = (view.getMeasuredWidth() - getMeasuredWidth()) - am.M(16.0f);
-            } else {
-                i = width;
-            }
-        }
-        setTranslationX(i);
-        setTranslationY(i3 - getMeasuredHeight());
+public enum t5c extends t6c {
+    public t5c() {
+        super("CommentEndDash", 47);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        s3c s3cVar = d4cVar.n;
+        char d = ul1Var.d();
+        s5c s5cVar = t6c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != 65535) {
+                    StringBuilder sb = s3cVar.e;
+                    sb.append('-');
+                    sb.append(d);
+                    d4cVar.c = s5cVar;
+                    return;
+                }
+                d4cVar.l(this);
+                d4cVar.i();
+                d4cVar.c = t6c.a;
+                return;
+            }
+            d4cVar.c = t6c.m0;
+            return;
+        }
+        d4cVar.m(this);
+        StringBuilder sb2 = s3cVar.e;
+        sb2.append('-');
+        sb2.append((char) 65533);
+        d4cVar.c = s5cVar;
     }
 }

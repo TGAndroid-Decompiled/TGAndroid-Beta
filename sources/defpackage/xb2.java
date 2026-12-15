@@ -1,32 +1,41 @@
 package defpackage;
-public final class xb2 implements Runnable {
-    public final byte a;
-    public final kc2 b;
 
-    public xb2(kc2 kc2Var, byte b) {
-        this.a = b;
-        this.b = kc2Var;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class xb2 implements vt5 {
+    public boolean a;
+    public final i51 b;
+    public final k51 c;
+
+    public xb2(k51 k51Var, i51 i51Var) {
+        this.c = k51Var;
+        this.b = i51Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        kc2 kc2Var = this.b;
-        switch (b) {
-            case 0:
-                ce ceVar = kc2Var.r;
-                if (ceVar != null) {
-                    ceVar.setOnCancelListener(new lt0(kc2Var, (byte) 7));
-                    kc2Var.showDialog(kc2Var.r);
+    public final void x(int i, Drawable drawable) {
+        ab9 ab9Var;
+        ol0 ol0Var;
+        if (!this.a) {
+            if ((i == 0 || i == 3) && drawable != null) {
+                this.a = true;
+                boolean z = drawable instanceof ab9;
+                i51 i51Var = this.b;
+                if (z && (ol0Var = (ab9Var = (ab9) drawable).C0) != null && ol0Var.h()) {
+                    ab9Var.B0 = new kz1(this, i51Var, (byte) 26);
                     return;
                 }
-                return;
-            case 1:
-                kc2Var.getMessagesController().e3(0, kc2Var.F, true);
-                return;
-            default:
-                kc2Var.getMessagesController().e3(0, kc2Var.F, true);
-                return;
+                this.c.d();
+                i51Var.run();
+            }
         }
+    }
+
+    @Override
+    public final void q(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

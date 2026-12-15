@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.util.Log;
-public abstract class hu4 {
-    public static final gu4 a = gu4.a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class hu4 implements Parcelable {
+    public static final Parcelable.Creator<hu4> CREATOR = new p41((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public ue0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
 
-    public static gu4 a(os4 os4Var) {
-        while (os4Var != null) {
-            if (os4Var.t()) {
-                os4Var.p();
-            }
-            os4Var = os4Var.N;
-        }
-        return a;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public static void b(xt4 xt4Var) {
-        if (st4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(xt4Var.a.getClass().getName()), xt4Var);
-        }
-    }
-
-    public static final void c(os4 os4Var, String str) {
-        str.getClass();
-        b(new xt4(os4Var, "Attempting to reuse fragment " + os4Var + " with previous ID " + str));
-        a(os4Var).getClass();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

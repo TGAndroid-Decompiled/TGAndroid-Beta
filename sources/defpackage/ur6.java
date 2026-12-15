@@ -1,194 +1,70 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.animation.DecelerateInterpolator;
-public final class ur6 extends Drawable {
-    public nn0 A;
-    public b97 B;
-    public LinearGradient C;
-    public Matrix D;
-    public boolean E;
-    public final TextPaint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final RectF f;
-    public PorterDuffColorFilter g;
-    public float h;
-    public final DecelerateInterpolator i;
-    public boolean j;
-    public float k;
-    public int l;
-    public String m;
-    public int n;
-    public float o;
-    public int p;
-    public int q;
-    public float r;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+public final class ur6 extends c4 {
+    public static final Parcelable.Creator<ur6> CREATOR = new xwe((byte) 0);
+    public float E;
+    public LatLng a;
+    public String b;
+    public String c;
+    public el0 d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
     public float s;
-    public long t;
-    public boolean u;
-    public float v;
     public float w;
     public float x;
     public float y;
-    public float z;
-
-    public ur6() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        this.f = new RectF();
-        this.h = 1.0f;
-        this.i = new DecelerateInterpolator();
-        this.k = 400.0f;
-        this.l = -1;
-        this.o = 1.0f;
-        this.r = 1.0f;
-        paint.setColor(-1);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(am.M(3.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint3.setColor(-1);
-        textPaint.setTypeface(am.o());
-        textPaint.setTextSize(am.M(13.0f));
-        textPaint.setColor(-1);
-        paint2.setColor(-1);
-    }
-
-    public final void a(boolean z) {
-        b97 b97Var = this.B;
-        if (b97Var != null && b97Var.l() && !this.E) {
-            Rect bounds = getBounds();
-            b97 b97Var2 = this.B;
-            Shader shader = b97Var2.a;
-            Matrix matrix = b97Var2.k;
-            matrix.reset();
-            this.B.a();
-            if (z) {
-                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
-            } else {
-                matrix.postTranslate(0.0f, -this.B.r);
-            }
-            shader.setLocalMatrix(matrix);
-        }
-    }
-
-    public final float b() {
-        if (this.u) {
-            return this.r;
-        }
-        return 1.0f;
-    }
-
-    public final void c(int i) {
-        int i2 = (-16777216) | i;
-        this.b.setColor(i2);
-        this.d.setColor(i2);
-        this.e.setColor(i2);
-        this.a.setColor(i2);
-        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-    }
-
-    public final void d(int r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ur6.d(int, boolean):void");
-    }
 
     @Override
-    public final void draw(android.graphics.Canvas r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ur6.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e(boolean z, float f) {
-        if (this.w == f) {
-            return;
-        }
-        if (!z) {
-            this.x = f;
-            this.y = f;
+    public final void writeToParcel(Parcel parcel, int i) {
+        IBinder asBinder;
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 2, this.a, i);
+        c9f.l(parcel, 3, this.b);
+        c9f.l(parcel, 4, this.c);
+        el0 el0Var = this.d;
+        if (el0Var == null) {
+            asBinder = null;
         } else {
-            float f2 = this.x;
-            if (f2 > f) {
-                this.x = f;
-                f2 = f;
-            }
-            this.y = f2;
+            asBinder = el0Var.a.asBinder();
         }
-        this.w = f;
-        this.z = 0.0f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return am.M(48.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return am.M(48.0f);
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return am.M(48.0f);
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return am.M(48.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        nn0 nn0Var = this.A;
-        if (nn0Var != null) {
-            nn0Var.a.invalidate();
-        }
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        float M = (i3 - i) / am.M(48.0f);
-        this.h = M;
-        if (M < 0.7f) {
-            this.b.setStrokeWidth(am.M(2.0f));
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        c9f.f(parcel, 5, asBinder);
+        float f = this.e;
+        c9f.q(parcel, 6, 4);
+        parcel.writeFloat(f);
+        float f2 = this.f;
+        c9f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        c9f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        c9f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        boolean z3 = this.r;
+        c9f.q(parcel, 10, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        float f3 = this.s;
+        c9f.q(parcel, 11, 4);
+        parcel.writeFloat(f3);
+        float f4 = this.w;
+        c9f.q(parcel, 12, 4);
+        parcel.writeFloat(f4);
+        float f5 = this.x;
+        c9f.q(parcel, 13, 4);
+        parcel.writeFloat(f5);
+        float f6 = this.y;
+        c9f.q(parcel, 14, 4);
+        parcel.writeFloat(f6);
+        float f7 = this.E;
+        c9f.q(parcel, 15, 4);
+        parcel.writeFloat(f7);
+        c9f.s(parcel, r);
     }
 }

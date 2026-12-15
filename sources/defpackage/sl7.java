@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class sl7 {
+public final class sl7 {
+    public int a;
+    public int b;
+    public int c;
 }

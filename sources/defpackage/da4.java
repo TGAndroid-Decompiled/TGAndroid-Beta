@@ -1,43 +1,75 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.Map;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 public final class da4 {
-    public static volatile da4 a;
-    public static final da4 b;
+    public boolean a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public int d;
+    public int e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
 
-    static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        b = obj;
-    }
-
-    public static da4 a() {
-        da4 da4Var;
-        o49 o49Var = o49.c;
-        da4 da4Var2 = a;
-        if (da4Var2 == null) {
-            synchronized (da4.class) {
-                da4Var = a;
-                if (da4Var == null) {
-                    Class cls = ca4.a;
-                    da4 da4Var3 = null;
-                    if (cls != null) {
-                        try {
-                            da4Var3 = (da4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    if (da4Var3 != null) {
-                        da4Var = da4Var3;
-                    } else {
-                        da4Var = b;
-                    }
-                    a = da4Var;
+    public final void a(yd2 yd2Var) {
+        TLRPC.Message message;
+        String str;
+        int parentWidth;
+        String str2;
+        SpannableStringBuilder e = ogb.e(new Object[0], 2131750833, false);
+        xa7 messageObject = yd2Var.getMessageObject();
+        if (messageObject != null && (message = messageObject.k) != null) {
+            TLRPC.MessageMedia messageMedia = message.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
+                TLRPC.User X1 = ij7.s1(yd2Var.d6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                if (X1 == null) {
+                    str = "DELETED";
+                } else {
+                    str = X1.first_name;
                 }
+                if (bm.R1()) {
+                    parentWidth = bm.R0();
+                } else {
+                    parentWidth = yd2Var.getParentWidth();
+                }
+                int i = (int) (parentWidth * 0.4f);
+                int ceil = (int) Math.ceil(vxb.R2.measureText(fi6.M0(2131750459, null).concat(" ")));
+                if (str == null) {
+                    str = "";
+                }
+                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), vxb.S2, i - ceil, TextUtils.TruncateAt.END);
+                String M0 = fi6.M0(2131750455, null);
+                int indexOf = M0.indexOf("%1$s");
+                String format = String.format(M0, str3);
+                if (indexOf >= 0) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
+                    spannableStringBuilder.setSpan(new whc(bm.o()), indexOf, str3.length() + indexOf, 33);
+                    str2 = spannableStringBuilder;
+                } else {
+                    str2 = format;
+                }
+                TextPaint textPaint = vxb.T2;
+                int M = bm.M(10.0f);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.c = new StaticLayout(str2, textPaint, bm.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.e = 0;
+                this.h = bm.M(4.0f);
+                this.i = bm.M(12.0f);
+                this.e = (int) zu2.f(this.h, 2.0f, bm.M(4.0f) + this.c.getHeight() + bm.M(2.0f) + this.b.getHeight() + bm.M(4.0f), this.e);
+                this.d = yd2Var.getExtraTextX() + bm.M(20.0f) + bm.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
+                return;
             }
-            return da4Var;
         }
-        return da4Var2;
+        this.h = bm.M(4.0f);
+        this.i = bm.M(12.0f);
+        this.e = 0;
+        this.d = 0;
     }
 }

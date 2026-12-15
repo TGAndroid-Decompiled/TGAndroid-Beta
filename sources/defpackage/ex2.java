@@ -1,19 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ex2 implements Runnable {
+import java.util.Comparator;
+public final class ex2 implements Comparator {
     public final byte a;
-    public final px2 b;
-    public final ArrayList c;
+    public final ij7 b;
+    public final int c;
 
-    public ex2(px2 px2Var, ArrayList arrayList, byte b) {
+    public ex2(ij7 ij7Var, int i, byte b) {
         this.a = b;
-        this.b = px2Var;
-        this.c = arrayList;
+        this.b = ij7Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex2.run():void");
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

@@ -1,26 +1,44 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stories;
-public final class jba {
+public final class jba implements Runnable {
     public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+    public final oba b;
 
-    public jba(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    public jba(oba obaVar, byte b) {
+        this.a = b;
+        this.b = obaVar;
     }
 
-    public jba(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
-    }
-
-    public jba(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        oba obaVar = this.b;
+        switch (b) {
+            case 0:
+                obaVar.Y0(true);
+                return;
+            case 1:
+                obaVar.d1(true, false);
+                return;
+            case 2:
+                obaVar.T0();
+                return;
+            case 3:
+                obaVar.d1(true, false);
+                return;
+            case 4:
+                obaVar.d1(true, false);
+                return;
+            case 5:
+                obaVar.d1(true, false);
+                return;
+            case 6:
+                obaVar.V1.clear();
+                obaVar.W1.clear();
+                obaVar.dismiss();
+                return;
+            default:
+                obaVar.dismiss();
+                return;
+        }
     }
 }

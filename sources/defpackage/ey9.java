@@ -1,11 +1,4 @@
 package defpackage;
-
-import java.util.function.IntSupplier;
-public final class ey9 implements IntSupplier {
-    public final int a;
-
-    @Override
-    public final int getAsInt() {
-        return this.a;
-    }
+public interface ey9 {
+    void a(int i);
 }

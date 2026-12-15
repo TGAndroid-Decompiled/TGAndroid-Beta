@@ -1,45 +1,51 @@
 package defpackage;
-public final class cka implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
 
-    public cka(int i, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class cka implements Application.ActivityLifecycleCallbacks {
+    public final fta a;
+
+    public cka(fta ftaVar) {
+        ftaVar.getClass();
+        this.a = ftaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cka.run():void");
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    public cka(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
-    public cka(Object obj, Object obj2, int i, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = obj3;
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
     }
 
-    public cka(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

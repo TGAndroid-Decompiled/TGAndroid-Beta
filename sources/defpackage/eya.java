@@ -1,45 +1,45 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class eya {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class eya implements Runnable {
+    public final byte a;
+    public final iya b;
 
-    static {
-        String str = nkc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public eya(iya iyaVar, byte b) {
+        this.a = b;
+        this.b = iyaVar;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                hod.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        } else {
-            return null;
+    @Override
+    public final void run() {
+        za zaVar;
+        kjc kjcVar;
+        byte b = this.a;
+        iya iyaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(iyaVar.n, DictationAsr.Q()) && iyaVar.getParentActivity() != null && iyaVar.a != null) {
+                    iyaVar.f0(iyaVar.getParentActivity());
+                    iyaVar.a.h3.O(true);
+                    iyaVar.g0();
+                    iyaVar.h0();
+                    return;
+                } else if (iyaVar.x != DictationAsr.m() && (zaVar = iyaVar.a) != null && (kjcVar = zaVar.h3) != null) {
+                    kjcVar.O(true);
+                    iyaVar.h0();
+                    return;
+                } else {
+                    iyaVar.j0();
+                    return;
+                }
+            case 1:
+                iyaVar.showDialog(new ot8((e) iyaVar, 8, true));
+                return;
+            default:
+                iyaVar.j0();
+                return;
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

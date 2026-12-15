@@ -1,3 +1,8 @@
 package defpackage;
-public interface qm9 {
+
+import android.util.LongSparseArray;
+public abstract class qm9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

@@ -1,17 +1,23 @@
 package defpackage;
-public final class vae implements fy7 {
-    public static final vae a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vae extends c4 {
+    public static final Parcelable.Creator<vae> CREATOR = new y4e((byte) 24);
+    public final int a;
+    public final r4e b;
+
+    public vae(int i, r4e r4eVar) {
+        this.a = i;
+        this.b = r4eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.k(parcel, 3, this.b, i);
+        c9f.s(parcel, r);
     }
 }

@@ -1,87 +1,183 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class vba extends FrameLayout implements qq7 {
-    public final k89 a;
-    public final xba b;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+public final class vba extends ViewGroup {
+    public final byte a = 1;
+    public AnimatorSet b;
+    public boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ScrollView n;
 
-    public vba(xba xbaVar, Context context) {
+    public vba(wba wbaVar, Context context) {
         super(context);
-        this.b = xbaVar;
-        this.a = new k89((byte) 3);
+        this.n = wbaVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    @Override
-    public final void k(int i, View view) {
-        this.a.b = 0;
+    public final void a() {
+        ojb ojbVar = (ojb) this.n;
+        ojbVar.I = true;
+        ArrayList arrayList = ojbVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((gj5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
+        this.c = false;
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.b = animatorSet;
+        animatorSet.addListener(new njb(this, arrayList2, (byte) 1));
+        ArrayList arrayList4 = this.f;
+        arrayList4.clear();
+        ArrayList arrayList5 = this.d;
+        arrayList5.clear();
+        this.e.clear();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            gj5 gj5Var = (gj5) arrayList2.get(i2);
+            arrayList5.add(gj5Var);
+            arrayList4.add(ObjectAnimator.ofFloat(gj5Var, View.SCALE_X, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(gj5Var, View.SCALE_Y, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(gj5Var, View.ALPHA, 1.0f, 0.0f));
+        }
+        requestLayout();
     }
 
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        xba xbaVar = this.b;
-        ukb ukbVar = xbaVar.r;
-        if (xbaVar.y <= 0 && i4 != 0 && i2 == 0) {
-            float f = ukbVar.f0;
-            float f2 = i4 + f;
-            if (f2 <= f) {
-                f = f2;
+    public final void b(boolean z) {
+        wba wbaVar = (wba) this.n;
+        wbaVar.I = true;
+        ArrayList arrayList = wbaVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((gj5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
+        if (z) {
+            this.c = false;
+            AnimatorSet animatorSet = new AnimatorSet();
+            this.b = animatorSet;
+            animatorSet.addListener(new uba(this, arrayList2, (byte) 1));
+            ArrayList arrayList4 = this.f;
+            arrayList4.clear();
+            ArrayList arrayList5 = this.d;
+            arrayList5.clear();
+            this.e.clear();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                gj5 gj5Var = (gj5) arrayList2.get(i2);
+                arrayList5.add(gj5Var);
+                arrayList4.add(ObjectAnimator.ofFloat(gj5Var, View.SCALE_X, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(gj5Var, View.SCALE_Y, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(gj5Var, View.ALPHA, 1.0f, 0.0f));
             }
-            xbaVar.setOffset(f);
-            ukbVar.f0 = f;
-            zd8 currentPeerView = ukbVar.o0.getCurrentPeerView();
-            if (currentPeerView != null) {
-                currentPeerView.invalidate();
+        } else {
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                removeView((View) arrayList2.get(i3));
             }
-            jkb jkbVar = ukbVar.w;
-            if (jkbVar != null) {
-                jkbVar.invalidate();
-            }
+            arrayList3.clear();
+            this.b = null;
+            this.c = false;
+            wbaVar.b.setAllowDrawCursor(true);
+        }
+        requestLayout();
+    }
+
+    public final void c() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.e;
+        int i = 0;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((View) arrayList.get(i2)).setScaleX(1.0f);
+                    ((View) arrayList.get(i2)).setScaleY(1.0f);
+                    ((View) arrayList.get(i2)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                return;
+            default:
+                AnimatorSet animatorSet2 = this.b;
+                if (animatorSet2 != null) {
+                    animatorSet2.cancel();
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ((View) arrayList.get(i3)).setScaleX(1.0f);
+                    ((View) arrayList.get(i3)).setScaleY(1.0f);
+                    ((View) arrayList.get(i3)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                return;
         }
     }
 
     @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.b.y <= 0 && i == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.a.b = i;
-    }
-
-    @Override
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        xba xbaVar = this.b;
-        ukb ukbVar = xbaVar.r;
-        if (xbaVar.y <= 0) {
-            float f = ukbVar.f0;
-            float f2 = xbaVar.c;
-            if (f < f2 && i2 > 0) {
-                float f3 = f + i2;
-                iArr[1] = i2;
-                if (f3 <= f2) {
-                    f2 = f3;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    View childAt = getChildAt(i5);
+                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
                 }
-                xbaVar.setOffset(f2);
-                ukbVar.f0 = f2;
-                zd8 currentPeerView = ukbVar.o0.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
+                return;
+            default:
+                int childCount2 = getChildCount();
+                for (int i6 = 0; i6 < childCount2; i6++) {
+                    View childAt2 = getChildAt(i6);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
                 }
-                jkb jkbVar = ukbVar.w;
-                if (jkbVar != null) {
-                    jkbVar.invalidate();
-                }
-            }
+                return;
         }
     }
 
     @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    public final void onMeasure(int r30, int r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vba.onMeasure(int, int):void");
+    }
+
+    public vba(ojb ojbVar, Context context) {
+        super(context);
+        this.n = ojbVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 }

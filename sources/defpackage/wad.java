@@ -1,87 +1,53 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-public final class wad extends abd {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public xv5 d;
+import android.graphics.Canvas;
+import android.graphics.Picture;
+public final class wad extends xad {
+    public final Picture e;
+    public boolean f;
 
-    public wad() {
-        this.c = k();
-    }
-
-    private static WindowInsets k() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
+    public wad(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
     @Override
-    public kbd b() {
-        a();
-        kbd h2 = kbd.h(null, this.c);
-        xv5[] xv5VarArr = this.b;
-        hbd hbdVar = h2.a;
-        hbdVar.q(xv5VarArr);
-        hbdVar.s(this.d);
-        return h2;
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
     }
 
     @Override
-    public void f(xv5 xv5Var) {
-        this.d = xv5Var;
-    }
-
-    @Override
-    public void h(xv5 xv5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(xv5Var.a, xv5Var.b, xv5Var.c, xv5Var.d);
+    public final void b() {
+        if (this.f) {
+            d();
         }
     }
 
-    public wad(kbd kbdVar) {
-        super(kbdVar);
-        this.c = kbdVar.g();
+    @Override
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (!this.f && f > 0.0f) {
+            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            int i2 = this.b;
+            int i3 = this.a;
+            if (i < 0) {
+                canvas2 = canvas;
+                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
+            } else {
+                canvas2 = canvas;
+                save = canvas2.save();
+            }
+            canvas2.translate(i3, i2);
+            canvas2.drawPicture(this.e);
+            canvas2.restoreToCount(save);
+        }
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

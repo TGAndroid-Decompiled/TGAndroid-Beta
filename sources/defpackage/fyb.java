@@ -1,24 +1,15 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fyb extends AnimatorListenerAdapter {
-    public final zyb a;
+import org.telegram.ui.ThemeActivity;
+public final class fyb extends d6 {
+    public final ThemeActivity a;
 
-    public fyb(zyb zybVar) {
-        this.a = zybVar;
+    public fyb(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        char c;
-        zyb zybVar = this.a;
-        z3d[] z3dVarArr = zybVar.L0;
-        if (zybVar.Y0 != null) {
-            c = 0;
-        } else {
-            c = 2;
-        }
-        z3dVarArr[c].setVisibility(4);
+    public final void b(int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fyb.b(int):void");
     }
 }

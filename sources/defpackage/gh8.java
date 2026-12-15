@@ -4,106 +4,226 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class gh8 extends o64 {
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.Locale;
+public final class gh8 extends View {
+    public int a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public final xe9 e;
+    public final Paint f;
+    public final Paint h;
     public final Paint n;
-    private Path r;
+    public final TextPaint r;
+    private Path s;
+    public fh8 w;
+    public final oy4 x;
 
-    public gh8(hh8 hh8Var, Context context) {
-        super(hh8Var, context);
+    public gh8(Context context, oy4 oy4Var) {
+        super(context);
+        this.a = 0;
+        this.c = true;
+        this.e = new Object();
         Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.f = paint;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        Paint paint3 = new Paint(1);
+        this.n = paint3;
+        TextPaint textPaint = new TextPaint(1);
+        this.r = textPaint;
+        this.s = new Path();
+        setWillNotDraw(false);
+        this.x = oy4Var;
+        paint.setColor(-1711276033);
+        paint.setStrokeWidth(bm.M(1.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setColor(-1711276033);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        paint2.setStyle(style);
+        paint3.setColor(-1);
+        paint3.setStrokeWidth(bm.M(2.0f));
+        paint3.setStyle(style);
+        textPaint.setColor(-4210753);
+        textPaint.setTextSize(bm.M(13.0f));
     }
 
-    @Override
-    public final int a(float f, float f2) {
-        float M = am.M(19.5f);
-        float M2 = am.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float measuredHeight = getMeasuredHeight() - f3;
-        float f4 = (measuredHeight / 2.0f) + M2;
-        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
-            return 1;
+    public final void a(int i, MotionEvent motionEvent) {
+        lh8 lh8Var;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        if (i != 1) {
+            if (i != 2) {
+                if ((i == 3 || i == 4 || i == 5) && this.a != 0) {
+                    this.a = 0;
+                    return;
+                }
+                return;
+            }
+            float min = Math.min(2.0f, (this.d - y) / 8.0f);
+            oy4 oy4Var = this.x;
+            int i2 = oy4Var.a;
+            if (i2 != 0) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            lh8Var = null;
+                        } else {
+                            lh8Var = (lh8) oy4Var.e;
+                        }
+                    } else {
+                        lh8Var = (lh8) oy4Var.d;
+                    }
+                } else {
+                    lh8Var = (lh8) oy4Var.c;
+                }
+            } else {
+                lh8Var = (lh8) oy4Var.b;
+            }
+            int i3 = this.a;
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        if (i3 != 4) {
+                            if (i3 == 5) {
+                                lh8Var.e = ms9.y(lh8Var.e, min, 100.0f, 0.0f);
+                            }
+                        } else {
+                            lh8Var.d = ms9.y(lh8Var.d, min, 100.0f, 0.0f);
+                        }
+                    } else {
+                        lh8Var.c = ms9.y(lh8Var.c, min, 100.0f, 0.0f);
+                    }
+                } else {
+                    lh8Var.b = ms9.y(lh8Var.b, min, 100.0f, 0.0f);
+                }
+            } else {
+                lh8Var.a = ms9.y(lh8Var.a, min, 100.0f, 0.0f);
+            }
+            invalidate();
+            fh8 fh8Var = this.w;
+            if (fh8Var != null) {
+                oh8 oh8Var = ((hh8) fh8Var).a;
+                oh8Var.d();
+                pj4 pj4Var = oh8Var.m0;
+                if (pj4Var != null) {
+                    pj4Var.b(false, false, false);
+                }
+            }
+            this.d = y;
+        } else if (this.a != 0) {
+        } else {
+            xe9 xe9Var = this.e;
+            this.a = (int) Math.floor(ds1.y(x, xe9Var.a, xe9Var.c / 5.0f, 1.0f));
         }
-        float f5 = M2 + measuredWidth;
-        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
-            return 2;
-        }
-        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
-            return 3;
-        }
-        return 0;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+        float f;
+        lh8 lh8Var;
+        String format;
+        xe9 xe9Var = this.e;
+        float f2 = xe9Var.c / 5.0f;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            f = xe9Var.a;
+            if (i2 >= 4) {
+                break;
+            }
+            float f3 = f + f2 + (i2 * f2);
+            float f4 = xe9Var.b;
+            canvas.drawLine(f3, f4, f3, f4 + xe9Var.d, this.f);
+            i2++;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        float f5 = xe9Var.b;
+        canvas.drawLine(f, f5 + xe9Var.d, f + xe9Var.c, f5, this.h);
+        oy4 oy4Var = this.x;
+        int i3 = oy4Var.a;
+        int i4 = 3;
+        Paint paint = this.n;
+        if (i3 != 0) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        lh8Var = null;
+                    } else {
+                        paint.setColor(-13404165);
+                        lh8Var = (lh8) oy4Var.e;
+                    }
+                } else {
+                    paint.setColor(-15667555);
+                    lh8Var = (lh8) oy4Var.d;
+                }
+            } else {
+                paint.setColor(-1229492);
+                lh8Var = (lh8) oy4Var.c;
+            }
         } else {
-            canvas2 = canvas;
+            paint.setColor(-1);
+            lh8Var = (lh8) oy4Var.b;
         }
-        float O = am.O(5.66f);
-        float M = am.M(2.0f) + O + am.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = am.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = am.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - am.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - am.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (am.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + am.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        int i5 = 0;
+        while (i5 < 5) {
+            if (i5 != 0) {
+                if (i5 != 1) {
+                    if (i5 != 2) {
+                        if (i5 != i4) {
+                            if (i5 != 4) {
+                                format = "";
+                            } else {
+                                format = String.format(Locale.US, "%.2f", Float.valueOf(lh8Var.e / 100.0f));
+                            }
+                        } else {
+                            format = String.format(Locale.US, "%.2f", Float.valueOf(lh8Var.d / 100.0f));
+                        }
+                    } else {
+                        format = String.format(Locale.US, "%.2f", Float.valueOf(lh8Var.c / 100.0f));
+                    }
+                } else {
+                    format = String.format(Locale.US, "%.2f", Float.valueOf(lh8Var.b / 100.0f));
+                }
+            } else {
+                format = String.format(Locale.US, "%.2f", Float.valueOf(lh8Var.a / 100.0f));
+            }
+            TextPaint textPaint = this.r;
+            canvas.drawText(format, (i5 * f2) + ds1.y(f2, textPaint.measureText(format), 2.0f, xe9Var.a), (xe9Var.b + xe9Var.d) - bm.M(4.0f), textPaint);
+            i5++;
+            i4 = 3;
+        }
+        float[] a = lh8Var.a();
+        invalidate();
+        this.s.reset();
+        while (true) {
+            int length = a.length / 2;
+            Path path = this.s;
+            if (i < length) {
+                float f6 = xe9Var.a;
+                int i6 = i << 1;
+                if (i == 0) {
+                    path.moveTo((a[i6] * xe9Var.c) + f6, ((1.0f - a[i6 + 1]) * xe9Var.d) + xe9Var.b);
+                } else {
+                    path.lineTo((a[i6] * xe9Var.c) + f6, ((1.0f - a[i6 + 1]) * xe9Var.d) + xe9Var.b);
+                }
+                i++;
+            } else {
+                canvas.drawPath(path, paint);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh8.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(fh8 fh8Var) {
+        this.w = fh8Var;
     }
 }

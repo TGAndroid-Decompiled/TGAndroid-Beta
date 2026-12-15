@@ -1,61 +1,54 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class c2d implements Runnable {
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class c2d implements View.OnClickListener {
     public final byte a;
-    public final p2d b;
+    public final Object b;
 
-    public c2d(p2d p2dVar, byte b) {
+    public c2d(Object obj, byte b) {
         this.a = b;
-        this.b = p2dVar;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
+    public final void onClick(View view) {
+        float f;
         byte b = this.a;
-        p2d p2dVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (p2dVar.J && (editTextBoldCursor = p2dVar.I) != null && editTextBoldCursor.isAttachedToWindow() && p2dVar.I.hasWindowFocus()) {
-                    p2dVar.I.requestFocus();
-                    if (am.H3(p2dVar.I)) {
-                        p2dVar.J = false;
-                        return;
-                    }
+                f2d f2dVar = (f2d) obj;
+                if (!f2dVar.y && f2dVar.r && !f2dVar.h.b()) {
+                    f2dVar.h.setProgress(0.0f);
+                    f2dVar.h.d();
                     return;
                 }
                 return;
             case 1:
-                float f = p2dVar.c0;
-                if (f < 1.0f && p2dVar.b0 == null) {
-                    zxa zxaVar = new zxa(new eo4(f));
-                    p2dVar.b0 = zxaVar;
-                    aya ayaVar = new aya(1.0f);
-                    ayaVar.a(0.55f);
-                    ayaVar.b(65.0f);
-                    zxaVar.m = ayaVar;
-                    p2dVar.b0.f(0.001f);
-                    p2dVar.b0.b(new p20(p2dVar, (byte) 20));
-                    p2dVar.b0.a(new qx0(p2dVar, (byte) 15));
-                    p2dVar.b0.h();
-                    return;
-                }
+                s3d s3dVar = (s3d) obj;
+                s3dVar.b(!s3dVar.E);
                 return;
             case 2:
-                p2dVar.e0.setLoading(false);
+                e4d e4dVar = ((i4d) obj).c;
+                e4dVar.requestFocus();
+                bm.H3(e4dVar);
                 return;
             case 3:
-                p2dVar.e0.setLoading(false);
-                return;
-            case 4:
-                p2dVar.w0();
-                return;
-            case 5:
-                p2dVar.presentFragment(hw1.ha(p2dVar.f.id));
+                ((gzc) obj).run();
                 return;
             default:
-                ku2.u(null, 2131742771, m41.b0(p2dVar), 2131623994, 36);
+                v7d v7dVar = (v7d) obj;
+                dj2 dj2Var = v7dVar.a;
+                dj2Var.c(!dj2Var.b(), true);
+                v7dVar.c.setEnabled(v7dVar.a.b());
+                ViewPropertyAnimator animate = v7dVar.c.animate();
+                if (v7dVar.a.b()) {
+                    f = 1.0f;
+                } else {
+                    f = 0.5f;
+                }
+                animate.alpha(f).start();
                 return;
         }
     }

@@ -1,23 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lgd extends c4 {
-    public static final Parcelable.Creator<lgd> CREATOR = new qed((byte) 11);
-    public final int a;
-    public final ygd b;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
+public final class lgd implements ph0 {
+    public final WeakReference a;
+    public final ap b;
+    public final boolean c;
 
-    public lgd(int i, ygd ygdVar) {
-        this.a = i;
-        this.b = ygdVar;
+    public lgd(qgd qgdVar, ap apVar, boolean z) {
+        this.a = new WeakReference(qgdVar);
+        this.b = apVar;
+        this.c = z;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.k(parcel, 2, this.b, i);
-        i7f.s(parcel, r);
+    public final void a(mv2 mv2Var) {
+        boolean z;
+        qgd qgdVar = (qgd) this.a.get();
+        if (qgdVar == null) {
+            return;
+        }
+        ReentrantLock reentrantLock = qgdVar.b;
+        if (Looper.myLooper() == qgdVar.a.o.h) {
+            z = true;
+        } else {
+            z = false;
+        }
+        z6f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
+        reentrantLock.lock();
+        try {
+            if (qgdVar.i(0)) {
+                if (!mv2Var.c()) {
+                    qgdVar.d(mv2Var, this.b, this.c);
+                }
+                if (qgdVar.j()) {
+                    qgdVar.b();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 }

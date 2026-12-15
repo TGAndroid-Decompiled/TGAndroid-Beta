@@ -1,24 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class qi5 {
-    public ArrayList a;
-    public ArrayList b;
-    public HashMap c;
-    public int d;
-    public int e;
-    public int f;
-    public float g;
-    public short h;
-    public float i;
+import android.content.Context;
+public final class qi5 extends qu4 {
+    public final zi5 r;
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    public qi5(zi5 zi5Var, Context context, int i) {
+        super(context, i);
+        this.r = zi5Var;
+    }
+
+    @Override
+    public final void a(gj5 gj5Var) {
+        super.a(gj5Var);
+        this.r.w0();
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.r.w0();
+    }
+
+    @Override
+    public final void c(gj5 gj5Var) {
+        zi5 zi5Var = this.r;
+        if (gj5Var == zi5Var.Y) {
+            zi5Var.Y = null;
         }
-        return this.h / f;
+        if (gj5Var == zi5Var.Z) {
+            zi5Var.Z = null;
+        }
+        super.c(gj5Var);
+        zi5Var.w0();
     }
 }

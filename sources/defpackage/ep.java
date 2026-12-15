@@ -1,60 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
-public final class ep extends c4 {
-    public static final Parcelable.Creator<ep> CREATOR = new qed((byte) 6);
-    public final ArrayList a;
-    public final boolean b;
-    public final String c;
-    public final String d;
+import android.os.Build;
+import java.util.HashSet;
+public abstract class ep {
+    public static final HashSet c = new HashSet();
+    public final String a;
+    public final String b;
 
-    public ep(ArrayList arrayList, boolean z, String str, String str2) {
-        f5f.h(arrayList);
-        this.a = arrayList;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
+    public ep(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    public static ep b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(uz6.h);
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Collections.addAll(treeSet, ((f18) it.next()).a());
-        }
-        return new ep(new ArrayList(treeSet), z, null, null);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null && (obj instanceof ep)) {
-            ep epVar = (ep) obj;
-            if (this.b == epVar.b && d4f.a(this.a, epVar.a) && d4f.a(this.c, epVar.c) && d4f.a(this.d, epVar.d)) {
-                return true;
-            }
-            return false;
+    public boolean a() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.p(parcel, 1, this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        i7f.l(parcel, 3, this.c);
-        i7f.l(parcel, 4, this.d);
-        i7f.s(parcel, r);
+    public boolean b() {
+        HashSet hashSet = cp.a;
+        String str = this.b;
+        if (!hashSet.contains(str)) {
+            String str2 = Build.TYPE;
+            if ((!"eng".equals(str2) && !"userdebug".equals(str2)) || !hashSet.contains(str.concat(":dev"))) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

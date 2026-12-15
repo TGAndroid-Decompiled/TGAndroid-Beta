@@ -1,31 +1,30 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class dbc implements Iterator {
-    public final Iterator a;
+import android.animation.ValueAnimator;
+public final class dbc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final fbc b;
 
-    public dbc(Iterator it) {
-        it.getClass();
-        this.a = it;
-    }
-
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+    public dbc(fbc fbcVar, byte b) {
+        this.a = b;
+        this.b = fbcVar;
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override
-    public final void remove() {
-        this.a.remove();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fbc fbcVar = this.b;
+        switch (b) {
+            case 0:
+                ls1 ls1Var = fbcVar.f;
+                ls1Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ls1Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ls1Var.invalidate();
+                return;
+            default:
+                fbcVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fbcVar.h();
+                return;
+        }
     }
 }

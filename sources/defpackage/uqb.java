@@ -1,3 +1,8 @@
 package defpackage;
-public final class uqb extends n73 {
+
+import android.media.MediaRouter2;
+public abstract class uqb {
+    public static boolean a(MediaRouter2 mediaRouter2) {
+        return mediaRouter2.showSystemOutputSwitcher();
+    }
 }

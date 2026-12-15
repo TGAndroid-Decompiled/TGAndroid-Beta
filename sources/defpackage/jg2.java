@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class jg2 implements ResultCallback {
-    public final yg2 a;
-    public final mg2 b;
+import android.animation.ValueAnimator;
+public final class jg2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final v0c b;
+    public final float c;
+    public final boolean d;
+    public final vg2 e;
 
-    public jg2(mg2 mg2Var, yg2 yg2Var) {
-        this.b = mg2Var;
-        this.a = yg2Var;
+    public jg2(vg2 vg2Var, v0c v0cVar, float f, boolean z) {
+        this.e = vg2Var;
+        this.b = v0cVar;
+        this.c = f;
+        this.d = z;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        yg2 yg2Var = this.a;
-        if (yg2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        vg2 vg2Var = this.e;
+        vg2Var.H1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
-        ArrayList d = yg2Var.d(i | 5);
-        mg2 mg2Var = this.b;
-        ru7.f(mg2Var.a).d(new bc2(this, d, (byte) 10));
-        mg2Var.Q1 = false;
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+        this.b.setRadius(this.c * floatValue);
+        if (!this.a && vg2Var.H1 > 0.5f) {
+            this.a = true;
+        }
     }
 }

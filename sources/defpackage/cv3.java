@@ -1,3 +1,11 @@
 package defpackage;
-public final class cv3 extends Exception {
+
+import androidx.car.app.model.DurationSpan;
+import j$.time.Duration;
+import j$.util.Objects;
+public abstract class cv3 {
+    public static DurationSpan a(Duration duration) {
+        Objects.requireNonNull(duration);
+        return new DurationSpan(duration.getSeconds());
+    }
 }

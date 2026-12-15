@@ -1,25 +1,18 @@
 package defpackage;
-public final class enf extends isf {
+public final class enf extends buf {
     private static final enf zzb;
     private int zzd;
-    private qsf zze;
-    private qsf zzf;
-    private tnf zzg;
+    private int zze;
+    private int zzf;
 
     static {
-        enf enfVar = new enf();
-        zzb = enfVar;
-        isf.e(enf.class, enfVar);
-    }
-
-    public enf() {
-        euf eufVar = euf.d;
-        this.zze = eufVar;
-        this.zzf = eufVar;
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(enf.class, bufVar);
     }
 
     @Override
-    public final Object h(int i, isf isfVar) {
+    public final Object h(int i, buf bufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -30,11 +23,11 @@ public final class enf extends isf {
                         }
                         return zzb;
                     }
-                    return new hsf(zzb);
+                    return new auf(zzb);
                 }
-                return new enf();
+                return new buf();
             }
-            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", cof.class, "zzf", qjf.class, "zzg"});
+            return new yvf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", iuf.s, "zzf"});
         }
         return (byte) 1;
     }

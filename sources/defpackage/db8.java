@@ -1,81 +1,59 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class db8 implements xkc {
-    public final byte a;
-    public final eb8 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class db8 implements mb8 {
+    public final Runnable a;
+    public final p b;
 
-    public db8(eb8 eb8Var, byte b) {
-        this.a = b;
-        this.b = eb8Var;
+    public db8(p pVar, Runnable runnable) {
+        this.b = pVar;
+        this.a = runnable;
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_stars.StarGift starGift;
-        int i;
-        lb8 lb8Var;
-        qb8 qb8Var;
-        lb8 lb8Var2;
-        byte b = this.a;
-        eb8 eb8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                lb8 lb8Var3 = eb8Var.e;
-                if (num.intValue() == 0) {
-                    starGift = null;
-                } else {
-                    starGift = (TL_stars.StarGift) lb8Var3.N.get(num);
-                }
-                lb8Var3.L = starGift;
-                sb8 sb8Var = lb8Var3.q0;
-                sk9 sk9Var = lb8Var3.K;
-                if (starGift == null) {
-                    if (sk9Var != null) {
-                        sk9Var.i();
-                        lb8Var3.K = null;
-                    }
-                } else if (sk9Var == null || !sk9Var.k(starGift.id)) {
-                    i = ((e) sb8Var).currentAccount;
-                    sk9 sk9Var2 = new sk9(i, lb8Var3.L.id, new db8(eb8Var, (byte) 2));
-                    sk9Var2.w = true;
-                    lb8Var3.K = sk9Var2;
-                    sk9Var2.p(false);
-                }
-                lb8Var3.e();
-                if (sb8Var.J.getCurrentPosition() == 1) {
-                    lb8Var = sb8Var.n;
-                } else {
-                    lb8Var = sb8Var.h;
-                }
-                lb8Var.d();
-                return;
-            case 1:
-                lb8 lb8Var4 = eb8Var.e;
-                lb8Var4.h = ((Integer) obj).intValue();
-                lb8Var4.r = null;
-                lb8Var4.s = null;
-                lb8Var4.J = null;
-                lb8Var4.j(true);
-                lb8Var4.i();
-                lb8Var4.f(true);
-                kb8 kb8Var = lb8Var4.E;
-                if (kb8Var != null) {
-                    kb8Var.invalidate();
-                }
-                sb8 sb8Var2 = lb8Var4.q0;
-                lb8 lb8Var5 = sb8Var2.n;
-                if (lb8Var5 != null && (qb8Var = lb8Var5.a) != null && (lb8Var2 = sb8Var2.h) != null) {
-                    qb8Var.a(lb8Var2.h);
-                    return;
-                }
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                eb8Var.e.d();
-                return;
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        String str3;
+        p pVar = this.b;
+        pVar.z0 = tL_paymentSavedCredentialsCard;
+        pVar.x0 = str;
+        pVar.V0 = z;
+        pVar.y0 = str2;
+        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
+        avb[] avbVarArr = pVar.Z;
+        avb avbVar = avbVarArr[0];
+        if (avbVar != null) {
+            avbVar.setVisibility(0);
+            avb avbVar2 = avbVarArr[0];
+            String str4 = pVar.y0;
+            if (str4 != null && str4.length() > 1) {
+                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
+            } else {
+                str3 = pVar.y0;
+            }
+            avbVar2.b(2131232283, str3, fi6.M0(2131747056, null), true);
+            avb avbVar3 = avbVarArr[1];
+            if (avbVar3 != null) {
+                avbVar3.setVisibility(0);
+            }
         }
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+        }
+        return false;
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

@@ -37,7 +37,7 @@ public final class dy1 extends ImageView {
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 if (chatActivityEnterView.y1 < 1.0f) {
                     long uptimeMillis = SystemClock.uptimeMillis();
-                    long j = chatActivityEnterView.A7;
+                    long j = chatActivityEnterView.y7;
                     if (uptimeMillis < j) {
                         postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
                         return;

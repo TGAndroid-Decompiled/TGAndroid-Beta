@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class pme {
-    public static oz2 a(oz2 oz2Var, pz2 pz2Var) {
-        pz2Var.getClass();
-        if (fx5.a(oz2Var.getKey(), pz2Var)) {
-            return oz2Var;
-        }
-        return null;
+public final class pme implements cz7 {
+    public static final pme a = new Object();
+
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
-    public static qz2 b(oz2 oz2Var, pz2 pz2Var) {
-        pz2Var.getClass();
-        if (fx5.a(oz2Var.getKey(), pz2Var)) {
-            return e54.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return oz2Var;
-    }
-
-    public static qz2 c(oz2 oz2Var, qz2 qz2Var) {
-        qz2Var.getClass();
-        if (qz2Var == e54.a) {
-            return oz2Var;
-        }
-        return (qz2) qz2Var.fold(oz2Var, new xo2((byte) 1));
+        throw new ClassCastException();
     }
 }

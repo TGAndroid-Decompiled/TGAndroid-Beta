@@ -1,44 +1,94 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class nqf extends aqf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.os.Bundle;
+public final class nqf extends BroadcastReceiver {
+    public boolean a;
+    public final boolean b;
+    public final pj0 c;
 
-    public nqf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public nqf(pj0 pj0Var, boolean z) {
+        this.c = pj0Var;
+        this.b = z;
+    }
+
+    public final synchronized void a(Context context, IntentFilter intentFilter) {
+        int i;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (true != this.b) {
+                    i = 4;
+                } else {
+                    i = 2;
+                }
+                context.registerReceiver(this, intentFilter, i);
+            } else {
+                context.registerReceiver(this, intentFilter);
+            }
+            this.a = true;
+        }
+    }
+
+    public final synchronized void b(Context context, IntentFilter intentFilter) {
+        nqf nqfVar;
+        int i;
+        try {
+            try {
+                if (this.a) {
+                    return;
+                }
+                if (Build.VERSION.SDK_INT >= 33) {
+                    if (true != this.b) {
+                        i = 4;
+                    } else {
+                        i = 2;
+                    }
+                    nqfVar = this;
+                    context.registerReceiver(nqfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null, i);
+                } else {
+                    nqfVar = this;
+                    context.registerReceiver(nqfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
+                }
+                nqfVar.a = true;
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            throw th;
+        }
+    }
+
+    public final void c(Bundle bundle, qj0 qj0Var, int i, jze jzeVar, long j, boolean z) {
+        uce b;
+        try {
+            byte[] byteArray = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
+            pj0 pj0Var = this.c;
+            if (byteArray != null) {
+                bza bzaVar = (bza) pj0Var.d;
+                byte[] byteArray2 = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
+                int i2 = uce.a;
+                synchronized (uce.class) {
+                    int i3 = uce.a;
+                    ppe ppeVar = ppe.c;
+                    b = xee.b();
+                    int i4 = uce.a;
+                }
+                bzaVar.C(lwe.n(byteArray2, b), j, z);
+                return;
+            }
+            ((bza) pj0Var.d).C(gyd.b(23, i, qj0Var, null, jzeVar), j, z);
+        } catch (Throwable unused) {
+            ewd.h("BillingBroadcastManager", "Failed parsing Api failure.");
+        }
     }
 
     @Override
-    public final void close() {
-        a3.j(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        rqf rqfVar = new rqf(Executors.callable(runnable, null));
-        return new cqf(rqfVar, this.b.schedule(rqfVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        mqf mqfVar = new mqf(runnable);
-        return new cqf(mqfVar, this.b.scheduleAtFixedRate(mqfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        mqf mqfVar = new mqf(runnable);
-        return new cqf(mqfVar, this.b.scheduleWithFixedDelay(mqfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        rqf rqfVar = new rqf(callable);
-        return new cqf(rqfVar, this.b.schedule(rqfVar, j, timeUnit));
+    public final void onReceive(android.content.Context r19, android.content.Intent r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nqf.onReceive(android.content.Context, android.content.Intent):void");
     }
 }

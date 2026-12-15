@@ -1,15 +1,21 @@
 package defpackage;
-public final class zp4 implements up4 {
-    public final xhd a;
-    public final ea3 b;
 
-    public zp4(xhd xhdVar, ea3 ea3Var) {
-        this.a = xhdVar;
-        this.b = ea3Var;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class zp4 extends ImageButton {
+    public final eq4 a;
+
+    public zp4(eq4 eq4Var, Context context) {
+        super(context);
+        this.a = eq4Var;
     }
 
     @Override
-    public final java.lang.Object i(defpackage.vp4 r9, defpackage.dz2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zp4.i(vp4, dz2):java.lang.Object");
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

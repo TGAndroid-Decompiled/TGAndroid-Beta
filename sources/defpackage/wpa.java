@@ -1,159 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class wpa extends xe9 {
-    public final Context c;
-    public final g3a e;
-    public vpa f;
-    public final TLRPC.Chat n;
-    public final era s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+public final class wpa extends gw1 {
+    public boolean Yd;
+    public final int Zd;
+    public final nsa ae;
 
-    public wpa(era eraVar, Context context) {
-        this.s = eraVar;
-        this.c = context;
-        g3a g3aVar = new g3a(true);
-        this.e = g3aVar;
-        g3aVar.a = new upa(this);
-        this.n = eraVar.G1.f();
+    public wpa(nsa nsaVar, Bundle bundle, int i) {
+        super(bundle);
+        this.ae = nsaVar;
+        this.Zd = i;
+        this.Yd = true;
     }
 
     @Override
-    public final void A(zf9 zf9Var) {
-        View view = zf9Var.a;
-        if (view instanceof ip6) {
-            ((ip6) view).a();
-        }
-    }
-
-    @Override
-    public final boolean D(zf9 zf9Var) {
-        return true;
-    }
-
-    public final TLObject E(int i) {
-        g3a g3aVar = this.e;
-        int size = g3aVar.g.size();
-        if (i >= 0 && i < size) {
-            return (TLObject) g3aVar.g.get(i);
-        }
-        return null;
-    }
-
-    public final void F(String str, boolean z) {
-        long j;
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        this.d.clear();
-        this.e.f(null, null);
-        g3a g3aVar = this.e;
-        if (ve2.T(this.n)) {
-            j = this.n.id;
-        } else {
-            j = 0;
-        }
-        g3aVar.g(null, true, false, true, false, j, false, 2, 0);
-        f();
-        int i = 0;
-        while (true) {
-            ypa[] ypaVarArr = this.s.n0;
-            if (i >= ypaVarArr.length) {
-                break;
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        nsa nsaVar = this.ae;
+        zra zraVar = nsaVar.V;
+        if (this.Yd) {
+            if (this.k0 != null) {
+                ya("");
+                this.k0.P(zraVar.x, false);
             }
-            if (ypaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
-                this.s.n0[i].w.e(true, z);
+            ht1 ht1Var = this.D1;
+            if (ht1Var != null) {
+                ht1Var.e(zraVar.y, false);
             }
-            i++;
+            my6 mediaDataController = nsaVar.y1.getMediaDataController();
+            int classGuid = getClassGuid();
+            ud9 ud9Var = zraVar.y;
+            String str = zraVar.x;
+            ArrayList arrayList = zraVar.n;
+            ArrayList arrayList2 = zraVar.h;
+            int i = zraVar.w;
+            boolean z3 = zraVar.s;
+            mediaDataController.R0 = ud9Var;
+            mediaDataController.e1 = str;
+            boolean[] zArr = mediaDataController.Y0;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.a1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.b1.clear();
+            mediaDataController.b1.addAll(arrayList);
+            mediaDataController.n2();
+            int[] iArr = mediaDataController.X0;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.f1 = this.Zd;
+            mediaDataController.getNotificationCenter().k(ov7.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            this.Yd = false;
         }
-        if (!TextUtils.isEmpty(str)) {
-            cr3 cr3Var = Utilities.g;
-            vpa vpaVar = new vpa(this, str, (byte) 0);
-            this.f = vpaVar;
-            cr3Var.c(vpaVar, 300L);
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.h;
-    }
-
-    @Override
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            era eraVar = this.s;
-            if (eraVar.Y0) {
-                ypa ypaVar = eraVar.n0[0];
-                if (ypaVar.F == 7 && ypaVar.h.getAdapter() != this) {
-                    eraVar.E1(false);
-                }
-            }
-        }
-        super.f();
-    }
-
-    @Override
-    public final void t(zf9 zf9Var, int i) {
-        TLRPC.User X1;
-        SpannableStringBuilder spannableStringBuilder;
-        era eraVar = this.s;
-        e eVar = eraVar.y1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(ca7.C1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (E instanceof TLRPC.ChatParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-        } else {
-            return;
-        }
-        rjc.p(X1);
-        g3a g3aVar = this.e;
-        g3aVar.g.size();
-        String str = g3aVar.n;
-        if (str != null) {
-            String r = rjc.r(X1);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int B1 = am.B1(r, str);
-            if (B1 != -1) {
-                spannableStringBuilder.setSpan(new pr4(jwb.q6, eraVar.I1), B1, str.length() + B1, 33);
-            }
-        } else {
-            spannableStringBuilder = null;
-        }
-        View view = zf9Var.a;
-        if (view instanceof ip6) {
-            ip6 ip6Var = (ip6) view;
-            ip6Var.setTag(Integer.valueOf(i));
-            ip6Var.c(X1, spannableStringBuilder, null, false);
-        }
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        era eraVar = this.s;
-        ip6 ip6Var = new ip6(this.c, 9, 5, true, eraVar.I1);
-        hxb.h(jwb.d6, eraVar.I1, ip6Var);
-        ip6Var.setDelegate(new upa(this));
-        return new zf9(ip6Var);
+        super.onTransitionAnimationStart(z, z2);
     }
 }

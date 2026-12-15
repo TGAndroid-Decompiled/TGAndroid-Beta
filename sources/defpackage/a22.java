@@ -43,9 +43,9 @@ public final class a22 implements cw0 {
     @Override
     public final boolean h() {
         int i = this.e.N2;
-        rx6 d0 = rx6.d0(i);
+        my6 d0 = my6.d0(i);
         long j = this.d;
-        if (!d0.l(j) && !li7.s1(i).V3.contains(Long.valueOf(j))) {
+        if (!d0.l(j) && !ij7.s1(i).V3.contains(Long.valueOf(j))) {
             return false;
         }
         return true;
@@ -61,7 +61,7 @@ public final class a22 implements cw0 {
         } else {
             i = 2131231275;
         }
-        am.O3(backButton, i);
+        bm.O3(backButton, i);
         if (z) {
             i2 = 0;
         }
@@ -92,27 +92,27 @@ public final class a22 implements cw0 {
         w32 w32Var = this.b;
         p pVar = null;
         if (z) {
-            ce ceVar = new ce(3, null, b32Var.getContext());
-            ceVar.r(150L);
-            o5b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new ed(ceVar, (byte) 5), new tx1(w32Var, str, (byte) 4));
-            am.w1(w32Var);
+            de deVar = new de(3, null, b32Var.getContext());
+            deVar.r(150L);
+            a7b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new fd(deVar, (byte) 5), new tx1(w32Var, str, (byte) 4));
+            bm.w1(w32Var);
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            li7.s1(i).k4(paymentForm.users, false);
+            ij7.s1(i).k4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, eVar);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
         }
         if (pVar != null) {
-            w32Var.V();
-            am.w1(w32Var);
-            s18 s18Var = new s18(eVar.getParentActivity());
-            s18Var.show();
-            pVar.a1 = new bf(s18Var, w32Var, str, (byte) 21);
+            w32Var.W();
+            bm.w1(w32Var);
+            u28 u28Var = new u28(eVar.getParentActivity());
+            u28Var.show();
+            pVar.a1 = new cf(u28Var, w32Var, str, (byte) 21);
             pVar.Z0 = b32Var.a;
-            s18Var.c(pVar);
+            u28Var.c(pVar);
         }
     }
 
@@ -124,30 +124,30 @@ public final class a22 implements cw0 {
         float f3;
         b32 b32Var = this.e;
         RadialProgressView radialProgressView = b32Var.G2;
-        io ioVar = b32Var.I2;
+        jo joVar = b32Var.I2;
         p22 p22Var = b32Var.H1;
         w32 w32Var = this.b;
         if (p22Var == w32Var) {
             if (w32Var.c0 || this.c != null) {
-                ioVar.setClickable(z2);
+                joVar.setClickable(z2);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 if (j != 0) {
                     spannableStringBuilder.append((CharSequence) "* ");
                     spannableStringBuilder.append((CharSequence) str);
-                    spannableStringBuilder.setSpan(new an(j, 1.4f, ioVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-                    ioVar.setText(spannableStringBuilder);
+                    spannableStringBuilder.setSpan(new bn(j, 1.4f, joVar.getPaint().getFontMetricsInt()), 0, 1, 33);
+                    joVar.setText(spannableStringBuilder);
                 } else {
-                    ioVar.setText(str);
+                    joVar.setText(str);
                 }
-                ioVar.setTextColor(i2);
-                ioVar.setEmojiColor(i2);
+                joVar.setTextColor(i2);
+                joVar.setEmojiColor(i2);
                 boolean z5 = zw0.R0;
-                if (vo2.h(i) >= 0.30000001192092896d) {
+                if (hp2.h(i) >= 0.30000001192092896d) {
                     i3 = 301989888;
                 } else {
                     i3 = 385875967;
                 }
-                ioVar.setBackground(jwb.g0(i, i3));
+                joVar.setBackground(vxb.d0(i, i3));
                 float f4 = 0.0f;
                 float f5 = 1.0f;
                 if (b32Var.H2 != z) {
@@ -201,7 +201,7 @@ public final class a22 implements cw0 {
         p22 p22Var = this.e.H1;
         w32 w32Var = this.b;
         if (p22Var == w32Var && !w32Var.U.c) {
-            w32Var.V();
+            w32Var.W();
         }
     }
 
@@ -223,7 +223,7 @@ public final class a22 implements cw0 {
     public final void u(int i, int i2, boolean z) {
         int i3;
         b32 b32Var = this.e;
-        ewb ewbVar = b32Var.a;
+        rxb rxbVar = b32Var.a;
         if (z) {
             i = -1;
         }
@@ -242,14 +242,14 @@ public final class a22 implements cw0 {
         } else {
             i3 = 0;
         }
-        ax0Var.c(ax0Var.a, i3, ewbVar);
+        ax0Var.c(ax0Var.a, i3, rxbVar);
         b32Var.b1 = z;
         if (z) {
             i5 = i2;
         }
-        ax0Var.c(ax0Var.b, i5, ewbVar);
+        ax0Var.c(ax0Var.b, i5, rxbVar);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
-        duration.setInterpolator(r63.f);
+        duration.setInterpolator(f73.f);
         duration.addUpdateListener(new p12(this, i4, i2, w32Var, z, ax0Var));
         duration.start();
     }
@@ -260,9 +260,9 @@ public final class a22 implements cw0 {
         b32 b32Var = this.e;
         if (isEmpty) {
             e eVar = b32Var.k1;
-            if (eVar instanceof hw1) {
-                ws1 ws1Var = ((hw1) eVar).a0;
-                ws1Var.setFieldText("@" + rjc.p(user) + " " + str);
+            if (eVar instanceof gw1) {
+                ws1 ws1Var = ((gw1) eVar).a0;
+                ws1Var.setFieldText("@" + klc.p(user) + " " + str);
             }
             b32Var.W(true);
             return;
@@ -276,11 +276,11 @@ public final class a22 implements cw0 {
         bundle.putBoolean("allowUsers", arrayList.contains("users"));
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        am3 am3Var = new am3(bundle);
-        s18 s18Var = new s18(b32Var.getContext());
-        am3Var.E2 = new lu((Object) this, (Object) user, (Object) s18Var, str, (byte) 5);
-        s18Var.show();
-        s18Var.c(am3Var);
+        nm3 nm3Var = new nm3(bundle);
+        u28 u28Var = new u28(b32Var.getContext());
+        nm3Var.E2 = new mu((Object) this, (Object) user, (Object) u28Var, str, (byte) 5);
+        u28Var.show();
+        u28Var.c(nm3Var);
     }
 
     @Override
@@ -294,9 +294,9 @@ public final class a22 implements cw0 {
         if (b32Var.H1 != this.b) {
             return;
         }
-        b32Var.v(false, false);
+        b32Var.u(false, false);
         b32Var.dismiss();
-        am.g3(new uc((byte) 10), 150L);
+        bm.g3(new vc((byte) 10), 150L);
     }
 
     @Override

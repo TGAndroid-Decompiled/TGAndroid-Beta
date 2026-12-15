@@ -1,81 +1,42 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-public final class jdb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class jdb extends yhc {
+    public static final int b = 0;
 
-    public jdb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        yhc.h(new yhc());
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                kdb kdbVar = (kdb) obj2;
-                v85[] v85VarArr = (v85[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i = 0; i < v85VarArr.length; i++) {
-                    kdbVar.c[i] = (kdbVar.d[i] * floatValue) + ((1.0f - floatValue) * kdbVar.e[i]);
-                }
-                kdbVar.invalidate();
-                return;
-            case 1:
-                tnb tnbVar = (tnb) obj2;
-                tnbVar.getClass();
-                ((snb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tnbVar.i();
-                return;
-            case 2:
-                ((View) ((oad) ((uj9) obj2).b).d.getParent()).invalidate();
-                return;
-            case 3:
-                View view = (View) obj2;
-                View view2 = (View) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue2;
-                view.setTranslationY(am.M(8.0f) * f);
-                view.setAlpha(floatValue2);
-                view2.setTranslationY((-am.M(6.0f)) * floatValue2);
-                view2.setAlpha(f);
-                return;
-            case 4:
-                evc evcVar = (evc) obj2;
-                rrc rrcVar = (rrc) obj;
-                rrcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                rrcVar.c();
-                int i2 = rrcVar.h;
-                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && evcVar.S) {
-                    evcVar.R.pause();
-                    AnimatorSet animatorSet = evcVar.Q;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                ((jwc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((d97) obj).invalidate();
-                return;
-            default:
-                qwc qwcVar = (qwc) obj2;
-                int i3 = qwcVar.e;
-                qwcVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (qwcVar.c - i3)) + i3);
-                int i4 = qwcVar.f;
-                qwcVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (qwcVar.d - i4)) + i4);
-                ((bvc) obj).invalidate();
-                return;
+    public final void a(ag9 ag9Var, View view, zhc zhcVar) {
+        boolean z;
+        kdb kdbVar = (kdb) view;
+        boolean z2 = false;
+        if (zhcVar != null && zhcVar.e) {
+            z = true;
+        } else {
+            z = false;
         }
+        kdbVar.b(z, true);
+        if ((ag9Var instanceof pjc) && ((pjc) ag9Var).l3) {
+            z2 = true;
+        }
+        kdbVar.c(z2);
+    }
+
+    @Override
+    public final void b(android.view.View r4, defpackage.zhc r5, boolean r6, defpackage.kjc r7, defpackage.pjc r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jdb.b(android.view.View, zhc, boolean, kjc, pjc):void");
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        kdb kdbVar = new kdb(context, 1);
+        if (ag9Var instanceof pjc) {
+            kdbVar.setOnReorderButtonTouchListener(new h8((pjc) ag9Var, kdbVar, (byte) 7));
+        }
+        return kdbVar;
     }
 }

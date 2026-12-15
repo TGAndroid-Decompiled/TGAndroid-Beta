@@ -1,189 +1,164 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.a;
-public final class g3b extends View {
-    public final f3b a;
-    public final ewb b;
-    public float c;
-    public float d;
-    public Drawable e;
+import android.opengl.Matrix;
+import java.util.ArrayList;
+public final class g3b {
+    public final h3b a;
+    public x1b d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    public g3b(int i, ewb ewbVar, Context context) {
-        super(context);
-        this.b = ewbVar;
-        f3b f3bVar = new f3b(i, ewbVar, this);
-        this.a = f3bVar;
-        f3bVar.y.setCallback(this);
-        ru7.i(this);
+    public g3b(h3b h3bVar) {
+        this.a = h3bVar;
     }
 
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
-        float M;
+    public final void a(int i) {
+        this.b.add(new f3b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
+    }
+
+    public final void b() {
+        x1b x1bVar;
+        boolean z = this.e;
+        h3b h3bVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                f3b f3bVar = (f3b) arrayList.get(this.c);
+                boolean z2 = true;
+                this.c++;
+                int i2 = f3bVar.a;
+                int i3 = f3bVar.e;
+                float f = f3bVar.b;
+                byte b = f3bVar.d;
+                int F = zs8.F(i2);
+                if (F != 0) {
+                    if (F != 1) {
+                        if (F != 2) {
+                            if (F != 3) {
+                                if (F != 4) {
+                                    if (F == 5) {
+                                        if (f <= 0.0f) {
+                                            z2 = false;
+                                        }
+                                        h3bVar.f = z2;
+                                        b();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                this.l = true;
+                                l3b l3bVar = f3bVar.g;
+                                int i4 = h3b.K;
+                                ValueAnimator valueAnimator = h3bVar.H;
+                                if (valueAnimator != null) {
+                                    valueAnimator.cancel();
+                                    h3bVar.H = null;
+                                }
+                                RectF rectF = new RectF();
+                                rectF.left = l3bVar.getX() - h3bVar.getX();
+                                rectF.top = l3bVar.getY() - h3bVar.getY();
+                                rectF.right = rectF.left + l3bVar.getWidth();
+                                rectF.bottom = rectF.top + l3bVar.getHeight();
+                                bm.E2(l3bVar);
+                                int childCount = h3bVar.getChildCount();
+                                h3bVar.addView(l3bVar, x2f.e(64, 64, 17));
+                                h3bVar.w.add(Integer.valueOf(i3));
+                                h3bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                                h3bVar.y.put(Integer.valueOf(childCount), rectF);
+                                h3bVar.G = childCount;
+                                h3bVar.F = 0.0f;
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                h3bVar.H = ofFloat;
+                                ofFloat.addUpdateListener(new aaa(h3bVar, (byte) 15));
+                                h3bVar.H.addListener(new w09(h3bVar, (byte) 27));
+                                h3bVar.H.setDuration(b << 4);
+                                h3bVar.H.setInterpolator(f73.h);
+                                h3bVar.H.start();
+                                return;
+                            }
+                            System.arraycopy(h3bVar.c, 0, this.h, 0, 16);
+                            float f2 = f3bVar.f;
+                            float[] fArr = new float[16];
+                            Matrix.setIdentityM(fArr, 0);
+                            if (f2 != 0.0f) {
+                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                            }
+                            if (i3 != 0) {
+                                if (i3 != 1) {
+                                    if (i3 != 2) {
+                                        if (i3 != 3) {
+                                            if (i3 == 4) {
+                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                                            }
+                                        } else {
+                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                                        }
+                                    } else {
+                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                                    }
+                                } else {
+                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                                }
+                            } else {
+                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                            }
+                            this.i = fArr;
+                            this.g = b;
+                            this.f = b;
+                            this.j = h3bVar.d;
+                            this.k = h3bVar.e;
+                            return;
+                        }
+                        this.f = b;
+                        this.g = b;
+                        return;
+                    }
+                    h3bVar.d = (f3bVar.c * 0.01f) + h3bVar.d;
+                    h3bVar.e = (f * 0.01f) + h3bVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
+                    return;
+                }
+                i09 i09Var = f3bVar.h;
+                if (i09Var != null) {
+                    i09Var.run();
+                }
+                b();
+                return;
+            }
+        }
+        h3bVar.I = null;
+        if (!this.e && (x1bVar = this.d) != null) {
+            x1bVar.run();
+        }
+    }
+
+    public final void c(float f, float f2) {
+        this.b.add(new f3b(2, f, f2, 0, -1, 0.0f, null, null));
+    }
+
+    public final void d(boolean z) {
         float f;
-        f3b f3bVar = this.a;
-        nm nmVar = f3bVar.e;
-        x25 x25Var = f3bVar.j;
-        ImageReceiver imageReceiver = f3bVar.d;
-        f3bVar.N = false;
-        f3bVar.Q = null;
-        f3bVar.R = null;
-        f3bVar.p = false;
-        f3bVar.k = (TL_stars.starGiftAttributeBackdrop) o5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        f3bVar.l = (TL_stars.starGiftAttributePattern) o5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeModel stargiftattributemodel = f3bVar.m;
-        f3bVar.m = (TL_stars.starGiftAttributeModel) o5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
-        Paint paint = f3bVar.f;
-        f3bVar.h = null;
-        paint.setShader(null);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = f3bVar.l;
-        if (stargiftattributepattern != null) {
-            nmVar.i(stargiftattributepattern.document, false);
-        } else {
-            nmVar.g(null, false);
-        }
-        TL_stars.starGiftAttributeModel stargiftattributemodel2 = f3bVar.m;
-        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
-            imageReceiver.N(0);
-            imageReceiver.e();
-            imageReceiver.M(0);
-            t7b.f1(imageReceiver, f3bVar.m.document, 110);
-        }
-        boolean z2 = tL_starGiftUnique.burned;
-        f3bVar.L = z2;
-        if (z2) {
-            x25Var.f(jwb.w0(jwb.q7, f3bVar.c));
-            f3bVar.M = hxb.b;
-            x25Var.h(11, jh6.M0(2131749834, null), true);
-        } else {
-            x25Var.e(f3bVar.k, true, false);
-            x25Var.h(11, jh6.M0(2131749835, null), true);
-        }
-        if (f3bVar.S) {
-            imageReceiver.I();
-            nmVar.a();
-            f3bVar.y.d.I();
-        }
-        if (am.R1()) {
-            M = am.R0() * 0.6f;
-        } else {
-            M = (am.q.x * 0.62f) - am.M(34.0f);
-        }
-        f3bVar.O = j10.y(64.0f, (am.q.y - a.getCurrentActionBarHeight()) - am.m, (int) M);
-        if (!am.R1()) {
-            f3bVar.O = (int) (f3bVar.O * 1.2f);
-        }
-        f3bVar.O -= am.M(8.0f);
-        f3bVar.h(tL_starGiftUnique, j, tL_textWithEntities, str);
-        ab4 ab4Var = f3bVar.T;
         if (z) {
-            if (ab4Var.h) {
-                f = ab4Var.g;
-            } else {
-                f = ab4Var.f;
-            }
-            int round = Math.round(f);
-            int i = f3bVar.O;
-            if (round != i) {
-                ab4Var.a(i);
-            }
+            f = 1.0f;
         } else {
-            ab4Var.c(f3bVar.O);
+            f = -1.0f;
         }
-        requestLayout();
-        invalidate();
+        this.b.add(new f3b(6, f, 0.0f, 0, -1, 0.0f, null, null));
     }
 
-    public f3b getLayout() {
-        return this.a;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        f3b f3bVar = this.a;
-        f3bVar.S = false;
-        f3bVar.d.K();
-        f3bVar.e.b();
-        k15 k15Var = f3bVar.y;
-        k15Var.d.K();
-        an.release((View) null, k15Var.q);
-        k15Var.q = null;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        if (getParent() instanceof View) {
-            i = ((View) getParent()).getHeight();
-        } else {
-            i = 0;
-        }
-        ewb ewbVar = this.b;
-        if (ewbVar != null) {
-            ewbVar.c(0.0f, getY(), getMeasuredWidth(), i);
-        } else {
-            jwb.q(0.0f, getY(), getMeasuredWidth(), i);
-        }
-        f3b f3bVar = this.a;
-        this.c = (getWidth() - ((int) f3bVar.T.f)) / 2.0f;
-        float M = f3bVar.T.f + am.M(8.0f);
-        float width = (getWidth() - M) / 2.0f;
-        float M2 = this.d - am.M(4.0f);
-        RectF rectF = am.P;
-        rectF.set(width, M2, M + width, f3bVar.P + M2 + am.M(8.0f));
-        Rect rect = am.Q;
-        rectF.round(rect);
-        this.e.setBounds(rect);
-        this.e.draw(canvas);
-        canvas.save();
-        canvas.translate(this.c, this.d);
-        f3bVar.b(canvas);
-        f3bVar.c(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        f3b f3bVar = this.a;
-        this.c = (size - ((int) f3bVar.T.f)) / 2.0f;
-        float paddingTop = getPaddingTop();
-        this.d = paddingTop;
-        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + f3bVar.P);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.e(this.c, this.d, motionEvent);
-    }
-
-    public void setLayoutBackground(Drawable drawable) {
-        this.e = drawable;
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a.y) {
-            return false;
-        }
-        return true;
+    public final void e(l3b l3bVar, int i, float f) {
+        this.b.add(new f3b(5, 0.0f, 0.0f, 32, i, f, l3bVar, null));
     }
 }

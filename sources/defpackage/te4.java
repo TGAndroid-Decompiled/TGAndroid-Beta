@@ -1,92 +1,109 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-public final class te4 implements Runnable {
-    public final byte a = 0;
-    public final long b;
-    public final boolean c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-
-    public te4(gf4 gf4Var, boolean z, String str, long j, long j2, Float f) {
-        this.e = gf4Var;
-        this.c = z;
-        this.f = str;
-        this.b = j;
-        this.d = j2;
-        this.h = f;
-    }
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+public final class te4 extends ah0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
     @Override
-    public final void run() {
-        xg4 xg4Var;
-        switch (this.a) {
-            case 0:
-                gf4 gf4Var = (gf4) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                long j = this.b;
-                long j2 = this.d;
-                Float f = (Float) this.h;
-                if (z) {
-                    xg4Var = (xg4) gf4Var.n.get(str);
-                } else {
-                    xg4Var = (xg4) gf4Var.h.get(str);
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
                 }
-                xg4 xg4Var2 = xg4Var;
-                if (xg4Var2 != null) {
-                    Utilities.d.b(new v40(xg4Var2, f, j2, j, (byte) 3));
-                    return;
-                } else if (j2 != 0) {
-                    gf4Var.y.put(str, Long.valueOf(j2));
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                meb mebVar = (meb) this.e;
-                long j3 = this.b;
-                boolean z2 = this.c;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
-                long j4 = this.d;
-                TLObject tLObject = (TLObject) this.h;
-                mebVar.D.remove(Long.valueOf(j3));
-                if (!z2) {
-                    peerStories = mebVar.x(j4);
-                }
-                if (peerStories != null) {
-                    if (tLObject instanceof TL_stories.TL_stories_stories) {
-                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
-                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
-                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    mebVar.Y(j4, tL_stories_stories.stories.get(i));
-                                }
-                            }
-                        }
-                        if (!z2) {
-                            xeb xebVar = mebVar.k;
-                            xebVar.b.a.b(new web(xebVar, peerStories, (byte) 0));
-                        }
-                    }
-                    ru7.f(mebVar.a).k(330, new Object[0]);
-                    return;
-                }
-                return;
+            } catch (IOException e) {
+                throw new fa3(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
         }
     }
 
-    public te4(meb mebVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = mebVar;
-        this.b = j;
-        this.c = z;
-        this.f = peerStories;
-        this.d = j2;
-        this.h = tLObject;
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(ia3 ia3Var) {
+        Uri uri = ia3Var.a;
+        long j = ia3Var.e;
+        this.b = uri;
+        transferInitializing(ia3Var);
+        int i = 2006;
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = ia3Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
+                }
+                this.c = j2;
+                if (j2 >= 0) {
+                    this.d = true;
+                    transferStarted(ia3Var);
+                    return this.c;
+                }
+                throw new fa3(null, null, 2008);
+            } catch (IOException e) {
+                throw new fa3(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new fa3(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2005 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder l = c4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            l.append(fragment);
+            throw new fa3(l.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new fa3(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new fa3(e4, 2000);
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = gmc.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new fa3(e, 2000);
+        }
     }
 }

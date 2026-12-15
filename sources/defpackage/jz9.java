@@ -1,23 +1,11 @@
 package defpackage;
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class jz9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final List a;
-
-    public jz9(List list) {
-        this.a = list;
-    }
+import java.util.function.IntSupplier;
+public final class jz9 implements IntSupplier {
+    public final int a;
 
     @Override
-    public final Object call(long j) {
-        return RtpTransceiver.d(j, this.a);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpSender.c(j, this.a);
+    public final int getAsInt() {
+        return this.a;
     }
 }

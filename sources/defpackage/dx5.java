@@ -1,15 +1,16 @@
 package defpackage;
+public final class dx5 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class dx5 extends scd implements IInterface {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public dx5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    public dx5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

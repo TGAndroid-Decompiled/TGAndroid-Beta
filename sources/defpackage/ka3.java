@@ -1,20 +1,19 @@
 package defpackage;
-public final class ka3 extends ez2 {
-    public va3 a;
-    public kp7 b;
-    public Object c;
-    public final va3 d;
-    public int e;
+public final class ka3 extends rz2 {
+    public wha a;
+    public Object b;
+    public final wha c;
+    public int d;
 
-    public ka3(va3 va3Var, ez2 ez2Var) {
-        super(ez2Var);
-        this.d = va3Var;
+    public ka3(wha whaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.c = whaVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.l(this);
     }
 }

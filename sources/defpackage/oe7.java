@@ -1,93 +1,82 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class oe7 implements xkc {
-    public final byte a = 1;
-    public final li7 b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final TLObject f;
-    public final Runnable g;
+import org.telegram.tgnet.tl.TL_account;
+public final class oe7 implements jmc {
+    public final byte a;
+    public final ij7 b;
 
-    public oe7(li7 li7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, p98 p98Var) {
-        this.b = li7Var;
-        this.d = tL_messages_invitedUsers;
-        this.e = iArr;
-        this.c = i;
-        this.f = chat;
-        this.g = p98Var;
+    public oe7(ij7 ij7Var, byte b) {
+        this.a = b;
+        this.b = ij7Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Runnable runnable = this.g;
-        TLObject tLObject = this.f;
-        int i = this.c;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        li7 li7Var = this.b;
+        int i = 0;
+        ij7 ij7Var = this.b;
         switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) obj3;
-                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) obj2;
-                TLRPC.User user = (TLRPC.User) tLObject;
-                ne7 ne7Var = (ne7) runnable;
-                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
-                if (!zArr[0]) {
-                    botInfoArr[0] = botInfo;
-                    if (botInfo == null) {
-                        TLRPC.UserFull Y1 = li7Var.Y1(user.id);
-                        if (Y1 == null) {
-                            if (!zArr[0]) {
-                                li7Var.f3(user, i, true, new qd(zArr, botInfoArr, ne7Var, (byte) 29));
-                                return;
-                            }
-                            return;
-                        }
-                        botInfoArr[0] = Y1.bot_info;
-                        ne7Var.run();
-                        return;
-                    }
-                    ne7Var.run();
+                Long l = (Long) obj;
+                bm.f3(new ze7(ij7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
+                return;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    ij7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
                     return;
                 }
                 return;
-            default:
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj3;
-                int[] iArr = (int[]) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                p98 p98Var = (p98) runnable;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                li7Var.getClass();
-                if (tL_messages_invitedUsers2 != null) {
-                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates != null) {
+                    ij7Var.Z3(updates, false);
                 }
-                int i2 = iArr[0] + 1;
-                iArr[0] = i2;
-                if (i2 >= i) {
-                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        am.f3(new kx6(li7Var, chat, tL_messages_invitedUsers, (byte) 2));
-                    }
-                    if (p98Var != null) {
-                        p98Var.run();
-                        return;
-                    }
+                bm.f3(new ue7(ij7Var, (byte) 29));
+                return;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates2 != null) {
+                    ij7Var.Z3(updates2, false);
+                }
+                bm.f3(new ug7(ij7Var, (byte) 2));
+                return;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    ij7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    return;
+                }
+                return;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
+                if (emojiGameInfo != null) {
+                    ij7Var.q5 = emojiGameInfo;
+                }
+                ArrayList arrayList = ij7Var.p5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((qmc) obj3).a(Boolean.valueOf(ij7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                ij7Var.p5 = null;
+                return;
+            default:
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    ij7Var.Z3(updates3, false);
                     return;
                 }
                 return;
         }
-    }
-
-    public oe7(li7 li7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, ne7 ne7Var) {
-        this.b = li7Var;
-        this.d = zArr;
-        this.e = botInfoArr;
-        this.f = user;
-        this.c = i;
-        this.g = ne7Var;
     }
 }

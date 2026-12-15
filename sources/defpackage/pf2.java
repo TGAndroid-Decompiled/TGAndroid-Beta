@@ -1,32 +1,28 @@
 package defpackage;
-
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class pf2 implements wq8 {
+public final class pf2 implements Runnable {
     public final byte a;
-    public final ViewGroup b;
+    public final xf2 b;
+    public final long c;
 
-    public pf2(ViewGroup viewGroup, byte b) {
+    public pf2(xf2 xf2Var, long j, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = xf2Var;
+        this.c = j;
     }
 
     @Override
-    public final void a(float f, float f2) {
+    public final void run() {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        long j = this.c;
+        xf2 xf2Var = this.b;
         switch (b) {
             case 0:
-                qf2 qf2Var = (qf2) viewGroup;
-                FrameLayout frameLayout = qf2Var.c;
-                if (frameLayout != null) {
-                    frameLayout.setAlpha(1.0f - f2);
-                }
-                qf2Var.f = f2;
-                qf2Var.b();
+                xf2Var.n = j;
+                xf2Var.r = true;
+                xf2Var.e0();
                 return;
             default:
-                ((zta) viewGroup).invalidate();
+                xf2Var.j0(j);
                 return;
         }
     }

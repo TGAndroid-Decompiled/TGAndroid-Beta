@@ -1,22 +1,21 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-public final class kl9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
+import android.content.Context;
+import android.view.View;
+public final class kl9 extends yhc {
+    public static final int b = 0;
 
-    public kl9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        int hashCode;
-        this.a = colorStateList;
-        this.b = configuration;
-        if (theme == null) {
-            hashCode = 0;
-        } else {
-            hashCode = theme.hashCode();
-        }
-        this.c = hashCode;
+    static {
+        yhc.h(new yhc());
+    }
+
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        ((ll9) view).set(zhcVar.m);
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new ll9(context, rxbVar);
     }
 }

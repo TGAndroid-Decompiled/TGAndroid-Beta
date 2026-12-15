@@ -1,4 +1,3 @@
 package defpackage;
-public interface co8 {
-    void d(int i, Object obj);
+public final class co8 extends s3 {
 }

@@ -26,22 +26,22 @@ public final class t20 implements Runnable {
                     p30Var.w2 = -1;
                     p30Var.x2 = MediaController.y().v0.b0;
                     u20Var.x = System.currentTimeMillis();
-                    am.g3(this, 2000L);
-                    am.f3(u20Var.F);
+                    bm.g3(this, 2000L);
+                    bm.f3(u20Var.F);
                     return;
                 } else if (i == 2) {
-                    am.g3(this, 2000L);
+                    bm.g3(this, 2000L);
                     return;
                 } else {
                     return;
                 }
             default:
                 p30 p30Var2 = u20Var.I;
-                tnc tncVar = MediaController.y().j0;
-                if (tncVar == null) {
+                mpc mpcVar = MediaController.y().j0;
+                if (mpcVar == null) {
                     U = 0;
                 } else {
-                    U = tncVar.U();
+                    U = mpcVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = p30Var2.x2;
@@ -63,25 +63,25 @@ public final class t20 implements Runnable {
                         f3 = 0.0f;
                     }
                     p30Var2.x2 = f3;
-                    ca7 ca7Var = MediaController.y().v0;
-                    if (ca7Var != null && ca7Var.J3()) {
-                        p30Var2.R0(ca7Var, false);
+                    xa7 xa7Var = MediaController.y().v0;
+                    if (xa7Var != null && xa7Var.K3()) {
+                        p30Var2.R0(xa7Var, false);
                     }
                     if (p30Var2.w2 == -1 && u20Var.w > 0) {
                         if (j3 > 200 || p30Var2.x2 == 0.0f) {
                             u20Var.y = currentTimeMillis;
                             if (p30Var2.x2 == 0.0f) {
-                                MediaController.y().g0(MediaController.y().v0, 0.0f);
-                                tnc tncVar2 = MediaController.y().j0;
-                                if (tncVar2 != null) {
-                                    tncVar2.f0();
+                                MediaController.y().f0(MediaController.y().v0, 0.0f);
+                                mpc mpcVar2 = MediaController.y().j0;
+                                if (mpcVar2 != null) {
+                                    mpcVar2.f0();
                                 }
                             } else {
-                                MediaController.y().g0(MediaController.y().v0, f3);
+                                MediaController.y().f0(MediaController.y().v0, f3);
                             }
                         }
                         if (u20Var.w > 0 && p30Var2.x2 > 0.0f) {
-                            am.g3(u20Var.F, 16L);
+                            bm.g3(u20Var.F, 16L);
                             return;
                         }
                         return;

@@ -1,197 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-public abstract class gp9 {
-    public static String A(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class gp9 implements v22 {
+    public final b32 a;
+    public final pp9 b;
+
+    public gp9(pp9 pp9Var, b32 b32Var) {
+        this.b = pp9Var;
+        this.a = b32Var;
+    }
+
+    @Override
+    public final void A(p1 p1Var) {
+        ov7.f(this.b.getCurrentAccount()).d(p1Var);
+    }
+
+    @Override
+    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        b32 b32Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
+        pp9 pp9Var = this.b;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            gr9 gr9Var = pp9Var.Q;
+            wl0 wl0Var = gr9Var.k4;
+            gr9Var.k4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof qu6) {
+                    gr9 gr9Var2 = pp9Var.Q;
+                    if (wl0Var != null) {
+                        gr9Var2.W1(wl0Var, (qu6) obj);
+                    } else {
+                        gr9Var2.h2((qu6) obj);
+                    }
+                } else {
+                    i4++;
+                }
+            }
         }
+        pp9Var.Q.k4 = null;
+        b32Var.W(true);
     }
 
-    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
-            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
-        }
-        return null;
-    }
-
-    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
-            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
-            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
-        }
-        return null;
-    }
-
-    public static x63 c(bnb bnbVar, byte[] bArr, int i) {
-        yt5 p = bu5.p();
-        bnbVar.r(bArr, 0, i, anb.c, new una(p, (byte) 24));
-        return new x63(p.f());
-    }
-
-    public static void d(RecyclerView recyclerView) {
-        recyclerView.G0();
-        kf9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof pa6) {
-            ((pa6) layoutManager).g1(0, 0);
-        } else {
-            recyclerView.z0(0);
-        }
-    }
-
-    public static float e(float f, float f2, float f3, float f4) {
-        return (f3 - (f / f2)) * f4;
-    }
-
-    public static int f(float f, int i, int i2) {
-        return i2 - (i - am.M(f));
-    }
-
-    public static int g(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.min(i, i2), i3));
-    }
-
-    public static vy0 h(int i, ewb ewbVar, Context context, boolean z) {
-        vy0 vy0Var = new vy0(i, ewbVar, context, z);
-        vy0Var.F();
-        return vy0Var;
-    }
-
-    public static TextPaint i(TextPaint textPaint, int i) {
-        textPaint.setTypeface(am.o());
-        return new TextPaint(i);
-    }
-
-    public static LinearLayout j(Context context, int i) {
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String k(int i, String str) {
-        return str + i;
-    }
-
-    public static String l(StringBuilder sb, int i, String str) {
-        sb.append(i);
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static StringBuilder m(int i, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static void n(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.translate(f4, f3 - (f / f2));
-    }
-
-    public static void o(int i, e eVar) {
-        eVar.presentFragment(new ThemeActivity(i));
-    }
-
-    public static void p(TextPaint textPaint, float f) {
-        textPaint.setTextSize(f);
-        textPaint.setTypeface(am.o());
-    }
-
-    public static void q(TextView textView, int i, String str, int i2) {
-        textView.setGravity(i);
-        textView.setText(jh6.M0(i2, str));
-    }
-
-    public static void r(String str, String str2, int i, Object[] objArr, TextView textView) {
-        textView.setText(am.V2(jh6.a0(str, str2, i, objArr)));
-    }
-
-    public static void s(String str, StringBuilder sb) {
-        sb.append(str);
-        lf4.b(sb.toString());
-    }
-
-    public static boolean t(String str, String str2, String str3) {
-        return str3.contains(str + str2);
-    }
-
-    public static boolean u(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
-        if (tL_inputMediaUploadedDocument != null) {
-            return true;
-        }
+    @Override
+    public final boolean U1() {
         return false;
     }
 
-    public static float v(float f, float f2, float f3, float f4) {
-        return ((f + f2) * f3) + f4;
+    @Override
+    public final boolean V() {
+        return false;
     }
 
-    public static int w(float f, int i, int i2) {
-        return am.M(f) + i + i2;
+    @Override
+    public final void B0() {
     }
 
-    public static float x(float f, float f2, float f3, float f4) {
-        return f4 - ((f / f2) * f3);
+    @Override
+    public final void M0() {
     }
 
-    public static int y(float f, int i, int i2) {
-        return (am.M(f) * i) + i2;
+    @Override
+    public final void T0(Object obj) {
     }
 
-    public static String z(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return "null";
-                    }
-                    return "ERROR";
-                }
-                return "CANCELLED";
-            }
-            return "AUDIO_REMOVED";
-        }
-        return "TRIMMED";
+    @Override
+    public final void i1(TLRPC.User user) {
+    }
+
+    @Override
+    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

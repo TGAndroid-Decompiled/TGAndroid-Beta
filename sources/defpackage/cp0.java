@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class cp0 implements xkc {
+public final class cp0 implements qmc {
     public final byte a;
     public final jp0 b;
 
@@ -20,7 +20,7 @@ public final class cp0 implements xkc {
             case 0:
                 Void r6 = (Void) obj;
                 jp0Var.dismiss();
-                am.g3(new ap0(jp0Var, (byte) 2), 220L);
+                bm.g3(new ap0(jp0Var, (byte) 2), 220L);
                 return;
             case 1:
                 jp0Var.h2.b(false);
@@ -34,7 +34,7 @@ public final class cp0 implements xkc {
             case 3:
                 Void r62 = (Void) obj;
                 jp0Var.dismiss();
-                am.g3(new ap0(jp0Var, (byte) 1), 220L);
+                bm.g3(new ap0(jp0Var, (byte) 1), 220L);
                 return;
             case 4:
                 jp0Var.h2.b(false);

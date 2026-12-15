@@ -1,48 +1,51 @@
 package defpackage;
-public final class xzb {
-    public static final wzb Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public xzb(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class xzb extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
+    public final p0c e;
+
+    public xzb(p0c p0cVar, boolean z, int i, int i2, boolean z2) {
+        this.e = p0cVar;
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = z2;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        p0c p0cVar = this.e;
+        p0cVar.t1 = null;
+        FrameLayout[] frameLayoutArr = p0cVar.N0;
+        int i = this.c;
+        boolean z = this.b;
+        if (this.a) {
+            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
+                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
+                frameLayoutArr[z ? 1 : 0].setVisibility(4);
+            }
+        } else {
+            frameLayoutArr[i].setVisibility(4);
+        }
+        byte b = p0cVar.b;
+        char c = 2;
+        if (b != 1 && b != 2) {
+            if (i == 1) {
+                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
                 return;
             }
+            return;
         }
-        b5f.a(i, 1, vzb.a.d());
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        s5d[] s5dVarArr = p0cVar.L0;
+        if (this.d) {
+            c = 0;
         }
-        if ((obj instanceof xzb) && this.a == ((xzb) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public xzb(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+        s5dVarArr[c].setVisibility(4);
     }
 }

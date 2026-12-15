@@ -1,12 +1,8 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class q0c {
-    public final Bitmap a;
-    public final fn b;
-
-    public q0c(r0c r0cVar, Bitmap bitmap) {
-        this.b = new fn(0.0f, r0cVar.n, 0L, 240L, r63.h);
-        this.a = bitmap;
+import android.graphics.drawable.BitmapDrawable;
+public final class q0c extends BitmapDrawable {
+    public q0c(java.io.File r34, defpackage.hs3 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q0c.<init>(java.io.File, hs3):void");
     }
 }

@@ -1,51 +1,27 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class ola implements View.OnTouchListener {
-    public final byte a;
-    public final Rect b;
-    public final gma c;
-
-    public ola(gma gmaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = gmaVar;
-                this.b = new Rect();
-                return;
-            default:
-                this.c = gmaVar;
-                this.b = new Rect();
-                return;
-        }
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ola extends e {
+    @Override
+    public final Context getContext() {
+        return bm.X(LaunchActivity.I1);
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        gma gmaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (o8Var = gmaVar.A2) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        gmaVar.A2.d(true);
-                    }
-                }
-                return false;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = gmaVar.A2) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        gmaVar.A2.d(true);
-                    }
-                }
-                return false;
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = bm.X(a.b);
+        if (X == null) {
+            return LaunchActivity.I1;
         }
+        return X;
     }
 }

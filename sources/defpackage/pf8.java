@@ -1,36 +1,40 @@
 package defpackage;
+public final class pf8 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public class pf8 extends Path {
-    public int a;
-    public int b;
-    public int c;
+    public pf8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        this.a = f;
+        this.b = f4;
+        this.c = f7;
+        this.d = f2;
+        this.e = f5;
+        this.f = f8;
+        this.g = f3;
+        this.h = f6;
+        this.i = f9;
+    }
 
-    public final void a(int i, int i2, int i3) {
-        if (this.a == i && this.b == i2 && this.c == i3) {
-            return;
+    public static pf8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        float f9 = ((f - f3) + f5) - f7;
+        float f10 = ((f2 - f4) + f6) - f8;
+        if (f9 == 0.0f && f10 == 0.0f) {
+            return new pf8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
         }
-        rewind();
-        RectF rectF = am.P;
-        float f = i - i3;
-        float f2 = i2 + i3;
-        rectF.set(f, i2 - i3, i + i3, f2);
-        arcTo(rectF, -180.0f, 270.0f, false);
-        float f3 = i3 / 81.0f;
-        float f4 = i;
-        float f5 = f2 - (3.0f * f3);
-        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
-        float f6 = f2 - f3;
-        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
-        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
-        float f7 = f4 - (63.73f * f3);
-        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
-        float f8 = i2;
-        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
-        close();
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+        float f11 = f3 - f5;
+        float f12 = f7 - f5;
+        float f13 = f4 - f6;
+        float f14 = f8 - f6;
+        float f15 = (f11 * f14) - (f12 * f13);
+        float c = o40.c(f12, f10, f14 * f9, f15);
+        float c2 = o40.c(f9, f13, f11 * f10, f15);
+        return new pf8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

@@ -1,31 +1,30 @@
 package defpackage;
-public final class t84 implements td6, u47 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public t84(int i, tn8 tn8Var, tn8 tn8Var2) {
-        this.a = i;
-        this.b = tn8Var;
-        this.c = tn8Var2;
+import java.io.InputStream;
+public final class t84 extends p84 {
+    public t84(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            ei6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
     }
 
-    @Override
-    public final void a(d27 d27Var, int i) {
-        ((y47) this.b).S(d27Var, i, this.a, (v47) this.c);
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
+        }
+        a((int) j);
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        sn8 sn8Var = (sn8) obj;
-        byte b = this.a;
-        sn8Var.i(b);
-        sn8Var.A(b, (tn8) this.b, (tn8) this.c);
-    }
-
-    public t84(y47 y47Var, int i, v47 v47Var) {
-        this.b = y47Var;
-        this.a = i;
-        this.c = v47Var;
+    public t84(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

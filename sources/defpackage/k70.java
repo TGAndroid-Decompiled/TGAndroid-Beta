@@ -1,25 +1,35 @@
 package defpackage;
-public final class k70 implements fy7 {
+public final class k70 implements cz7 {
     public static final k70 a = new Object();
-    public static final be4 b = be4.c("execution");
-    public static final be4 c = be4.c("customAttributes");
-    public static final be4 d = be4.c("internalKeys");
-    public static final be4 e = be4.c("background");
-    public static final be4 f = be4.c("currentProcessDetails");
-    public static final be4 g = be4.c("appProcessDetails");
-    public static final be4 h = be4.c("uiOrientation");
+    public static final pe4 b = pe4.c("generator");
+    public static final pe4 c = pe4.c("identifier");
+    public static final pe4 d = pe4.c("appQualitySessionId");
+    public static final pe4 e = pe4.c("startedAt");
+    public static final pe4 f = pe4.c("endedAt");
+    public static final pe4 g = pe4.c("crashed");
+    public static final pe4 h = pe4.c("app");
+    public static final pe4 i = pe4.c("user");
+    public static final pe4 j = pe4.c("os");
+    public static final pe4 k = pe4.c("device");
+    public static final pe4 l = pe4.c("events");
+    public static final pe4 m = pe4.c("generatorType");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        w13 w13Var = (w13) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((da0) w13Var).a);
-        da0 da0Var = (da0) w13Var;
-        gy7Var.a(c, da0Var.b);
-        gy7Var.a(d, da0Var.c);
-        gy7Var.a(e, da0Var.d);
-        gy7Var.a(f, da0Var.e);
-        gy7Var.a(g, da0Var.f);
-        gy7Var.e(h, da0Var.g);
+        r23 r23Var = (r23) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((w90) r23Var).a);
+        w90 w90Var = (w90) r23Var;
+        dz7Var.a(c, w90Var.b.getBytes(s23.a));
+        dz7Var.a(d, w90Var.c);
+        dz7Var.g(e, w90Var.d);
+        dz7Var.a(f, w90Var.e);
+        dz7Var.d(g, w90Var.f);
+        dz7Var.a(h, w90Var.g);
+        dz7Var.a(i, w90Var.h);
+        dz7Var.a(j, w90Var.i);
+        dz7Var.a(k, w90Var.j);
+        dz7Var.a(l, w90Var.k);
+        dz7Var.e(m, w90Var.l);
     }
 }

@@ -24,7 +24,7 @@ public final class p11 implements v01 {
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         this.b = handler;
-        this.c = new r11(i, inputGroupCall, i2, false, new p50(handler, (byte) 0), null);
+        this.c = new r11(i, inputGroupCall, i2, false, new q50(handler, (byte) 0), null);
         this.d = new g11(this, true);
         this.i = new n11(nativeInstance);
     }
@@ -32,7 +32,7 @@ public final class p11 implements v01 {
     @Override
     public final void a(String str) {
         if (o21.a) {
-            lf4.b("[BroadcastListener] ".concat(str));
+            zf4.b("[BroadcastListener] ".concat(str));
         }
     }
 
@@ -94,7 +94,7 @@ public final class p11 implements v01 {
     }
 
     @Override
-    public final ph i(z01 z01Var, y01 y01Var) {
+    public final qh i(z01 z01Var, y01 y01Var) {
         return this.c.a(z01Var, new o(z01Var, y01Var, (byte) 28));
     }
 

@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ydd extends c4 {
-    public static final Parcelable.Creator<ydd> CREATOR = new s27((byte) 25);
-    public final String a;
+import android.content.Context;
+public final class ydd {
+    public static final ydd b;
+    public q53 a;
 
-    public ydd(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public static q53 a(Context context) {
+        q53 q53Var;
+        ydd yddVar = b;
+        synchronized (yddVar) {
+            q53Var = yddVar.a;
+            if (q53Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                q53Var = new q53(context, (byte) 1);
+                yddVar.a = q53Var;
+            }
+        }
+        return q53Var;
     }
 }

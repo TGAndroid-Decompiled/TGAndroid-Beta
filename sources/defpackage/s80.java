@@ -1,15 +1,15 @@
 package defpackage;
-public final class s80 implements fy7 {
+public final class s80 implements cz7 {
     public static final s80 a = new Object();
 
     static {
-        be4.c("clientMetrics");
+        pe4.c("messagingClientEventExtension");
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
+            dz7 dz7Var = (dz7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -1,15 +1,51 @@
 package defpackage;
-public final class vgc implements Runnable {
-    public final byte a;
-    public final zgc b;
 
-    public vgc(zgc zgcVar, byte b) {
-        this.a = b;
-        this.b = zgcVar;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+public final class vgc extends kt2 {
+    public final ula d;
+    public final Matrix e;
+    public final Matrix f;
+
+    public vgc() {
+        super((byte) 2);
+        this.d = new ula(Shader.TileMode.CLAMP);
+        this.e = new Matrix();
+        this.f = new Matrix();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vgc.run():void");
+    public final void H(Canvas canvas, u5d u5dVar) {
+        Bitmap bitmap = u5dVar.h;
+        Paint paint = (Paint) this.a;
+        paint.setAlpha(u5dVar.a);
+        canvas.save();
+        Matrix matrix = u5dVar.c;
+        canvas.concat(matrix);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        canvas.restore();
+        Bitmap d = u5dVar.d();
+        ula ulaVar = this.d;
+        ulaVar.c(d);
+        Matrix matrix2 = u5dVar.d;
+        Matrix matrix3 = this.f;
+        matrix2.invert(matrix3);
+        Matrix matrix4 = this.e;
+        matrix4.set(matrix);
+        matrix4.postConcat(matrix3);
+        BitmapShader bitmapShader = ulaVar.d;
+        bitmapShader.setLocalMatrix(matrix4);
+        Paint paint2 = (Paint) this.c;
+        paint2.setShader(bitmapShader);
+        Bitmap bitmap2 = u5dVar.k;
+        paint2.setAlpha(u5dVar.a);
+        canvas.save();
+        canvas.concat(matrix2);
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
+        canvas.restore();
     }
 }

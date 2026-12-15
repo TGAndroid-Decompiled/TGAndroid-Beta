@@ -1,41 +1,29 @@
 package defpackage;
+public final class tnd extends ur2 {
+    public final byte f;
+    public final wr2 h;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class tnd extends c4 {
-    public static final Parcelable.Creator<tnd> CREATOR = new bnd((byte) 6);
-    public final end a;
-    public final end b;
-
-    public tnd(end endVar, end endVar2) {
-        this.a = endVar;
-        this.b = endVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tnd)) {
-            return false;
-        }
-        tnd tndVar = (tnd) obj;
-        if (af1.d(this.a, tndVar.a) && af1.d(this.b, tndVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public tnd(wr2 wr2Var, byte b) {
+        super(wr2Var, (char) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.k(parcel, 2, this.a, i);
-        i7f.k(parcel, 3, this.b, i);
-        i7f.s(parcel, r);
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new sod(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

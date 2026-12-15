@@ -1,315 +1,785 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class bp8 extends Drawable implements ss3 {
-    public final on0 E;
-    public final RadialProgress2 F;
-    public ca7 G;
-    public final jq H;
-    public String I;
-    public final int J;
-    public boolean K;
-    public int L;
-    public int M;
-    public final ho a;
-    public final td0 b;
-    public final ImageReceiver c;
-    public final View d;
-    public final int e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public Drawable s;
-    public boolean w;
-    public final Paint x;
-    public final Paint y;
+import java.util.Arrays;
+public final class bp8 {
+    public static final bp8 H;
+    public static final String I;
+    public static final String J;
+    public static final String K;
+    public static final String L;
+    public static final String M;
+    public static final String N;
+    public static final String O;
+    public static final String P;
+    public static final String Q;
+    public static final String R;
+    public static final String S;
+    public static final String T;
+    public static final String U;
+    public static final String V;
+    public static final String W;
+    public static final String X;
+    public static final String Y;
+    public static final String Z;
+    public static final String a0;
+    public static final String b0;
+    public static final String c0;
+    public static final String d0;
+    public static final String e0;
+    public static final String f0;
+    public static final String g0;
+    public static final String h0;
+    public static final String i0;
+    public static final String j0;
+    public static final String k0;
+    public static final String l0;
+    public static final String m0;
+    public static final String n0;
+    public static final String o0;
+    public final int A;
+    public final pz6 B;
+    public final long C;
+    public final long D;
+    public final long E;
+    public final ecc F;
+    public final bcc G;
+    public final a94 a;
+    public final int b;
+    public final fja c;
+    public final to8 d;
+    public final to8 e;
+    public final int f;
+    public final fo8 g;
+    public final int h;
+    public final boolean i;
+    public final a2c j;
+    public final int k;
+    public final iqc l;
+    public final pz6 m;
+    public final float n;
+    public final float o;
+    public final int p;
+    public final y00 q;
+    public final i73 r;
+    public final rh3 s;
+    public final int t;
+    public final boolean u;
+    public final boolean v;
+    public final int w;
+    public final boolean x;
+    public final boolean y;
+    public final int z;
 
-    public bp8(int i, View view) {
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Paint(1);
-        this.H = new jq((byte) 11, false);
-        this.e = i;
-        this.d = view;
-        this.E = new on0(380L, view, r63.h);
-        ho hoVar = new ho(false, false, false);
-        this.a = hoVar;
-        hoVar.b = 21;
-        hoVar.w(am.M(11.0f));
-        hoVar.setCallback(view);
-        this.b = new td0(i, view, am.M(18.0f), am.M(8.33f), am.O(1.0f));
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.c = imageReceiver;
-        imageReceiver.q0(am.M(5.0f));
-        paint.setColor(1073741824);
-        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
-        this.F = radialProgress2;
-        radialProgress2.setCircleRadius(am.M(18.0f));
-        radialProgress2.d = -1;
-        this.J = us3.q(i).k();
+    static {
+        fja fjaVar = fja.l;
+        to8 to8Var = fja.k;
+        fo8 fo8Var = fo8.d;
+        iqc iqcVar = iqc.d;
+        w1c w1cVar = a2c.a;
+        pz6 pz6Var = pz6.M;
+        H = new bp8(null, 0, fjaVar, to8Var, to8Var, 0, fo8Var, 0, false, iqcVar, w1cVar, 0, pz6Var, 1.0f, 1.0f, y00.i, 0, i73.d, rh3.c, 0, false, false, 1, 0, 1, false, false, pz6Var, 5000L, 15000L, 3000L, ecc.b, bcc.J);
+        String str = gmc.a;
+        I = "1";
+        J = "2";
+        K = "3";
+        L = "4";
+        M = "5";
+        N = "6";
+        O = "7";
+        P = "x";
+        Q = "8";
+        R = "9";
+        S = "a";
+        T = "b";
+        U = "c";
+        V = "d";
+        W = "e";
+        X = "f";
+        Y = "g";
+        Z = "h";
+        a0 = "i";
+        b0 = "j";
+        c0 = "k";
+        d0 = "l";
+        e0 = "m";
+        f0 = "n";
+        g0 = "o";
+        h0 = "p";
+        i0 = "q";
+        j0 = "r";
+        k0 = "s";
+        l0 = "t";
+        m0 = "u";
+        n0 = "v";
+        o0 = "y";
     }
 
-    public final void a(TLRPC.Photo photo, ca7 ca7Var) {
-        long j;
-        TLRPC.PhotoSize x = gf4.x(photo.sizes, 40, false, null, false);
-        TLRPC.PhotoSize x2 = gf4.x(photo.sizes, am.M(36.0f), false, x, true);
-        vs5 f = vs5.f(x2, photo);
-        vs5 f2 = vs5.f(x, photo);
-        if (x2 != null) {
-            j = x2.size;
+    public bp8(a94 a94Var, int i, fja fjaVar, to8 to8Var, to8 to8Var2, int i2, fo8 fo8Var, int i3, boolean z, iqc iqcVar, a2c a2cVar, int i4, pz6 pz6Var, float f, float f2, y00 y00Var, int i5, i73 i73Var, rh3 rh3Var, int i6, boolean z2, boolean z3, int i7, int i8, int i9, boolean z4, boolean z5, pz6 pz6Var2, long j, long j2, long j3, ecc eccVar, bcc bccVar) {
+        this.a = a94Var;
+        this.b = i;
+        this.c = fjaVar;
+        this.d = to8Var;
+        this.e = to8Var2;
+        this.f = i2;
+        this.g = fo8Var;
+        this.h = i3;
+        this.i = z;
+        this.l = iqcVar;
+        this.j = a2cVar;
+        this.k = i4;
+        this.m = pz6Var;
+        this.n = f;
+        this.o = f2;
+        this.p = i5;
+        this.q = y00Var;
+        this.r = i73Var;
+        this.s = rh3Var;
+        this.t = i6;
+        this.u = z2;
+        this.v = z3;
+        this.w = i7;
+        this.z = i8;
+        this.A = i9;
+        this.x = z4;
+        this.y = z5;
+        this.B = pz6Var2;
+        this.C = j;
+        this.D = j2;
+        this.E = j3;
+        this.F = eccVar;
+        this.G = bccVar;
+    }
+
+    public final bp8 a(ecc eccVar) {
+        boolean z;
+        a2c a2cVar = this.j;
+        boolean p = a2cVar.p();
+        fja fjaVar = this.c;
+        if (!p && fjaVar.a.b >= a2cVar.o()) {
+            z = false;
         } else {
-            j = 0;
+            z = true;
         }
-        this.c.Z(f, "36_36", f2, "36_36_b", null, j, null, ca7Var, 1);
+        a7f.p(z);
+        return new bp8(this.a, this.b, fjaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, a2cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, eccVar, this.G);
     }
 
-    public final void b(boolean z) {
-        int i;
-        if (!this.G.o4() && !this.G.Z2()) {
-            if (!TextUtils.isEmpty(this.I) && gf4.H(this.e).U(this.I)) {
-                f(3, z);
-                return;
-            }
-            if (this.w) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            f(i, z);
+    public final bp8 b(int i, int i2, boolean z) {
+        boolean z2;
+        boolean z3 = false;
+        int i3 = this.A;
+        if (i3 == 3 && z && i2 == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        a2c a2cVar = this.j;
+        boolean p = a2cVar.p();
+        fja fjaVar = this.c;
+        if (p || fjaVar.a.b < a2cVar.o()) {
+            z3 = true;
+        }
+        a7f.p(z3);
+        return new bp8(this.a, this.b, fjaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, a2cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, z, i, i2, i3, z2, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
     }
 
-    public final void c(Canvas canvas) {
+    public final bp8 c(a2c a2cVar, fja fjaVar, int i) {
+        boolean z;
+        if (!a2cVar.p() && fjaVar.a.b >= a2cVar.o()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        a7f.p(z);
+        return new bp8(this.a, this.b, fjaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, a2cVar, i, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
+    }
+
+    public final bp8 d(bcc bccVar) {
+        boolean z;
+        a2c a2cVar = this.j;
+        boolean p = a2cVar.p();
+        fja fjaVar = this.c;
+        if (!p && fjaVar.a.b >= a2cVar.o()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        a7f.p(z);
+        return new bp8(this.a, this.b, fjaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, a2cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, bccVar);
+    }
+
+    public final bp8 e(qo8 qo8Var, boolean z, boolean z2) {
+        pz6 pz6Var;
         float f;
+        float f2;
+        y00 y00Var;
+        i73 i73Var;
         int i;
+        boolean z3;
+        pz6 pz6Var2;
+        ecc eccVar;
         int i2;
-        int x0;
-        Rect bounds = getBounds();
-        if (this.f) {
-            f = 56.33f;
-        } else {
-            f = 19.0f;
-        }
-        int M = am.M(f);
-        if (this.E.e > 0.0f) {
-            sc6 sc6Var = this.b.c.d;
-            float f2 = sc6Var.c.a;
-            int i3 = (int) sc6Var.f.a;
-            int X1 = (bounds.right - M) - am.X1(f2, am.M(2.0f), am.M(4.0f) + i3);
-            if (f2 > 0.0f) {
-                td0 td0Var = this.b;
-                td0Var.i = (int) (this.E.e * 255.0f);
-                td0Var.setBounds((bounds.right - M) - i3, bounds.bottom - am.M(31.33f), bounds.right - M, bounds.bottom);
-                this.b.c(canvas);
-            }
-            int M2 = bounds.bottom - am.M(21.33f);
-            ho hoVar = this.a;
-            hoVar.C = (int) (this.E.e * 255.0f);
-            hoVar.setBounds(bounds.left, am.M(15.0f) + M2, X1, M2 - am.M(15.0f));
-            this.a.draw(canvas);
-        }
-        if (this.h) {
-            int M3 = am.M(36.0f);
-            Rect rect = am.Q;
-            rect.set(xz6.x(9.0f, bounds.right, M3), xz6.x(4.0f, bounds.bottom, M3), bounds.right - am.M(9.0f), bounds.bottom - am.M(4.0f));
-            RectF rectF = am.P;
-            rectF.set(rect);
-            RadialProgress2 radialProgress2 = this.F;
-            radialProgress2.a.set(rectF.left, rectF.top, rectF.right, rectF.bottom);
-            this.c.j0(rect);
-            if (!this.n || this.r) {
-                this.c.h(canvas, null);
-            }
-            if (this.w || this.n) {
-                if (this.n && !this.r) {
-                    Paint paint = this.y;
-                    if (this.G.P3()) {
-                        i = jwb.Wc;
-                    } else {
-                        i = jwb.Vc;
+        boolean a = qo8Var.a(16);
+        boolean a2 = qo8Var.a(17);
+        fja fjaVar = this.c;
+        fja a3 = fjaVar.a(a, a2);
+        to8 b = this.d.b(a, a2);
+        to8 b2 = this.e.b(a, a2);
+        boolean z4 = true;
+        a2c a2cVar = this.j;
+        if (!a2 && a && !a2cVar.p()) {
+            int i3 = fjaVar.a.b;
+            if (a2cVar.o() != 1) {
+                z1c m = a2cVar.m(i3, new z1c(), 0L);
+                tu5 p = wu5.p();
+                int i4 = m.m;
+                while (true) {
+                    i2 = m.n;
+                    if (i4 > i2) {
+                        break;
                     }
-                    paint.setColor(vo2.o(jwb.x0(null, i, false), 16));
-                    canvas.drawRoundRect(rectF, am.M(5.0f), am.M(5.0f), this.y);
-                } else {
-                    canvas.drawRoundRect(rectF, am.M(5.0f), am.M(5.0f), this.x);
+                    x1c f3 = a2cVar.f(i4, new x1c(), true);
+                    f3.c = 0;
+                    p.c(f3);
+                    i4++;
                 }
+                m.n = i2 - m.m;
+                m.m = 0;
+                a2cVar = new y1c(wu5.u(m), p.f(), new int[]{0});
             }
-            if (this.n) {
-                Drawable drawable = this.s;
-                if (drawable == null) {
-                    drawable = j10.e(a.b, 2131231753);
-                    this.s = drawable;
+        } else if (z || !a2) {
+            a2cVar = a2c.a;
+        }
+        a2c a2cVar2 = a2cVar;
+        if (!qo8Var.a(18)) {
+            pz6Var = pz6.M;
+        } else {
+            pz6Var = this.m;
+        }
+        pz6 pz6Var3 = pz6Var;
+        if (!qo8Var.a(22)) {
+            f = 1.0f;
+            f2 = 1.0f;
+        } else {
+            f = this.n;
+            f2 = this.o;
+        }
+        if (!qo8Var.a(21)) {
+            y00Var = y00.i;
+        } else {
+            y00Var = this.q;
+        }
+        y00 y00Var2 = y00Var;
+        if (!qo8Var.a(28)) {
+            i73Var = i73.d;
+        } else {
+            i73Var = this.r;
+        }
+        i73 i73Var2 = i73Var;
+        if (!qo8Var.a(23)) {
+            i = 0;
+            z3 = false;
+        } else {
+            i = this.t;
+            z3 = this.u;
+        }
+        if (!qo8Var.a(18)) {
+            pz6Var2 = pz6.M;
+        } else {
+            pz6Var2 = this.B;
+        }
+        pz6 pz6Var4 = pz6Var2;
+        if (!z2 && qo8Var.a(30)) {
+            eccVar = this.F;
+        } else {
+            eccVar = ecc.b;
+        }
+        ecc eccVar2 = eccVar;
+        if (!a2cVar2.p() && a3.a.b >= a2cVar2.o()) {
+            z4 = false;
+        }
+        a7f.p(z4);
+        return new bp8(this.a, this.b, a3, b, b2, this.f, this.g, this.h, this.i, this.l, a2cVar2, this.k, pz6Var3, f, f2, y00Var2, this.p, i73Var2, this.s, i, z3, this.v, this.w, this.z, this.A, this.x, this.y, pz6Var4, this.C, this.D, this.E, eccVar2, this.G);
+    }
+
+    public final Bundle f(int i) {
+        Bundle bundle;
+        long j;
+        long j2;
+        long j3;
+        int i2;
+        boolean z;
+        Bundle bundle2;
+        ArrayList arrayList;
+        int i3;
+        x1c x1cVar;
+        int i4;
+        ga[] gaVarArr;
+        Bundle b;
+        Bundle bundle3 = new Bundle();
+        a94 a94Var = this.a;
+        if (a94Var != null) {
+            Bundle bundle4 = new Bundle();
+            bundle4.putInt(a94.w, a94Var.a);
+            bundle4.putLong(a94.x, a94Var.b);
+            bundle4.putString(a94.y, a94Var.getMessage());
+            bundle4.putBundle(a94.G, a94Var.c);
+            Throwable cause = a94Var.getCause();
+            if (cause != null) {
+                bundle4.putString(a94.E, cause.getClass().getName());
+                bundle4.putString(a94.F, cause.getMessage());
+            }
+            bundle3.putBundle(a0, bundle4);
+        }
+        int i5 = this.b;
+        if (i5 != 0) {
+            bundle3.putInt(c0, i5);
+        }
+        fja fjaVar = this.c;
+        if (i < 3 || !fjaVar.equals(fja.l)) {
+            bundle3.putBundle(b0, fjaVar.b(i));
+        }
+        to8 to8Var = this.d;
+        if (i < 3 || !fja.k.a(to8Var)) {
+            bundle3.putBundle(d0, to8Var.c(i));
+        }
+        to8 to8Var2 = this.e;
+        if (i < 3 || !fja.k.a(to8Var2)) {
+            bundle3.putBundle(e0, to8Var2.c(i));
+        }
+        int i6 = this.f;
+        if (i6 != 0) {
+            bundle3.putInt(f0, i6);
+        }
+        fo8 fo8Var = fo8.d;
+        fo8 fo8Var2 = this.g;
+        if (!fo8Var2.equals(fo8Var)) {
+            Bundle bundle5 = new Bundle();
+            bundle5.putFloat(fo8.e, fo8Var2.a);
+            bundle5.putFloat(fo8.f, fo8Var2.b);
+            bundle3.putBundle(I, bundle5);
+        }
+        int i7 = this.h;
+        if (i7 != 0) {
+            bundle3.putInt(J, i7);
+        }
+        boolean z2 = this.i;
+        if (z2) {
+            bundle3.putBoolean(K, z2);
+        }
+        w1c w1cVar = a2c.a;
+        a2c a2cVar = this.j;
+        boolean z3 = false;
+        long j4 = 0;
+        boolean z4 = true;
+        if (!a2cVar.equals(w1cVar)) {
+            ArrayList arrayList2 = new ArrayList();
+            int o = a2cVar.o();
+            z1c z1cVar = new z1c();
+            int i8 = 0;
+            while (i8 < o) {
+                z1c m = a2cVar.m(i8, z1cVar, 0L);
+                m.getClass();
+                Bundle bundle6 = new Bundle();
+                if (!hz6.g.equals(m.b)) {
+                    bundle6.putBundle(z1c.r, m.b.b(i, z3));
                 }
-                jq jqVar = this.H;
-                if (this.r) {
-                    x0 = -1;
-                } else {
-                    if (this.G.P3()) {
-                        i2 = jwb.jc;
-                    } else {
-                        i2 = jwb.ee;
+                long j5 = m.d;
+                if (j5 != -9223372036854775807L) {
+                    bundle6.putLong(z1c.s, j5);
+                }
+                long j6 = m.e;
+                if (j6 != -9223372036854775807L) {
+                    bundle6.putLong(z1c.t, j6);
+                }
+                long j7 = m.f;
+                if (j7 != -9223372036854775807L) {
+                    bundle6.putLong(z1c.u, j7);
+                }
+                boolean z5 = m.g;
+                if (z5) {
+                    bundle6.putBoolean(z1c.v, z5);
+                }
+                boolean z6 = m.h;
+                if (z6) {
+                    bundle6.putBoolean(z1c.w, z6);
+                }
+                bz6 bz6Var = m.i;
+                if (bz6Var != null) {
+                    bundle6.putBundle(z1c.x, bz6Var.b());
+                }
+                boolean z7 = m.j;
+                if (z7) {
+                    bundle6.putBoolean(z1c.y, z7);
+                }
+                long j8 = m.k;
+                if (j8 != 0) {
+                    bundle6.putLong(z1c.z, j8);
+                }
+                long j9 = m.l;
+                if (j9 != -9223372036854775807L) {
+                    bundle6.putLong(z1c.A, j9);
+                }
+                int i9 = m.m;
+                if (i9 != 0) {
+                    bundle6.putInt(z1c.B, i9);
+                }
+                int i10 = m.n;
+                if (i10 != 0) {
+                    bundle6.putInt(z1c.C, i10);
+                }
+                long j10 = m.o;
+                if (j10 != 0) {
+                    bundle6.putLong(z1c.D, j10);
+                }
+                Object obj = m.a;
+                if (obj instanceof String) {
+                    bundle6.putString(z1c.E, (String) obj);
+                }
+                arrayList2.add(bundle6);
+                i8++;
+                z3 = false;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            int h = a2cVar.h();
+            x1c x1cVar2 = new x1c();
+            int i11 = 0;
+            while (i11 < h) {
+                x1c f = a2cVar.f(i11, x1cVar2, z4);
+                f.getClass();
+                Bundle bundle7 = new Bundle();
+                int i12 = f.c;
+                if (i12 != 0) {
+                    bundle7.putInt(x1c.g, i12);
+                }
+                long j11 = j4;
+                long j12 = f.d;
+                if (j12 != -9223372036854775807L) {
+                    bundle7.putLong(x1c.h, j12);
+                }
+                long j13 = f.e;
+                if (j13 != j11) {
+                    bundle7.putLong(x1c.i, j13);
+                }
+                boolean z8 = f.f;
+                if (z8) {
+                    bundle7.putBoolean(x1c.j, z8);
+                }
+                ha haVar = ha.c;
+                if (!haVar.equals(haVar)) {
+                    String str = x1c.k;
+                    Bundle bundle8 = new Bundle();
+                    ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>();
+                    fa[] faVarArr = haVar.b;
+                    i3 = h;
+                    int length = faVarArr.length;
+                    int i13 = 0;
+                    while (i13 < length) {
+                        int i14 = i13;
+                        fa faVar = faVarArr[i14];
+                        faVar.getClass();
+                        int i15 = length;
+                        Bundle bundle9 = new Bundle();
+                        x1c x1cVar3 = x1cVar2;
+                        Bundle bundle10 = bundle3;
+                        ArrayList arrayList5 = arrayList2;
+                        bundle9.putLong(fa.h, j11);
+                        bundle9.putInt(fa.i, faVar.a);
+                        bundle9.putInt(fa.o, -1);
+                        bundle9.putParcelableArrayList(fa.j, new ArrayList<>(Arrays.asList(faVar.b)));
+                        String str2 = fa.p;
+                        ArrayList<? extends Parcelable> arrayList6 = new ArrayList<>();
+                        hz6[] hz6VarArr = faVar.c;
+                        int i16 = i11;
+                        int length2 = hz6VarArr.length;
+                        int i17 = 0;
+                        while (i17 < length2) {
+                            hz6 hz6Var = hz6VarArr[i17];
+                            int i18 = i17;
+                            if (hz6Var == null) {
+                                b = null;
+                            } else {
+                                b = hz6Var.b(i, true);
+                            }
+                            arrayList6.add(b);
+                            i17 = i18 + 1;
+                        }
+                        bundle9.putParcelableArrayList(str2, arrayList6);
+                        bundle9.putIntArray(fa.k, faVar.d);
+                        bundle9.putLongArray(fa.l, faVar.e);
+                        bundle9.putLong(fa.m, 0L);
+                        bundle9.putBoolean(fa.n, false);
+                        bundle9.putStringArrayList(fa.q, new ArrayList<>(Arrays.asList(faVar.f)));
+                        String str3 = fa.s;
+                        ArrayList<? extends Parcelable> arrayList7 = new ArrayList<>();
+                        for (ga gaVar : faVar.g) {
+                            arrayList7.add(null);
+                        }
+                        bundle9.putParcelableArrayList(str3, arrayList7);
+                        bundle9.putBoolean(fa.r, false);
+                        arrayList4.add(bundle9);
+                        i13 = i14 + 1;
+                        length = i15;
+                        x1cVar2 = x1cVar3;
+                        bundle3 = bundle10;
+                        arrayList2 = arrayList5;
+                        i11 = i16;
+                        j11 = 0;
                     }
-                    x0 = jwb.x0(null, i2, false);
+                    bundle2 = bundle3;
+                    arrayList = arrayList2;
+                    x1cVar = x1cVar2;
+                    i4 = i11;
+                    if (!arrayList4.isEmpty()) {
+                        bundle8.putParcelableArrayList(ha.e, arrayList4);
+                    }
+                    bundle7.putBundle(str, bundle8);
+                } else {
+                    bundle2 = bundle3;
+                    arrayList = arrayList2;
+                    i3 = h;
+                    x1cVar = x1cVar2;
+                    i4 = i11;
                 }
-                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                jqVar.getClass();
-                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) jqVar.c;
-                if (porterDuffColorFilter == null || jqVar.b != x0 || ((PorterDuff.Mode) jqVar.d) != mode) {
-                    porterDuffColorFilter = new PorterDuffColorFilter(x0, mode);
-                    jqVar.c = porterDuffColorFilter;
-                    jqVar.b = x0;
-                    jqVar.d = mode;
+                Object obj2 = f.a;
+                if (obj2 instanceof String) {
+                    bundle7.putString(x1c.l, (String) obj2);
                 }
-                drawable.setColorFilter(porterDuffColorFilter);
-                kt3.e(this.s, rectF.centerX(), rectF.centerY(), am.M(24.0f), am.M(24.0f), 17);
-                this.s.draw(canvas);
+                Object obj3 = f.b;
+                if (obj3 instanceof String) {
+                    bundle7.putString(x1c.m, (String) obj3);
+                }
+                arrayList3.add(bundle7);
+                i11 = i4 + 1;
+                h = i3;
+                x1cVar2 = x1cVar;
+                bundle3 = bundle2;
+                arrayList2 = arrayList;
+                j4 = 0;
+                z4 = true;
             }
-            b(true);
-            if (this.K) {
-                this.F.draw(canvas);
+            Bundle bundle11 = bundle3;
+            ArrayList arrayList8 = arrayList2;
+            int[] iArr = new int[o];
+            if (o > 0) {
+                z = true;
+                i2 = 0;
+                iArr[0] = a2cVar.a(true);
+            } else {
+                i2 = 0;
+                z = true;
             }
-        }
-    }
-
-    public final float d(float f) {
-        td0 td0Var = this.b;
-        float c = this.a.c() + td0Var.c.d.f.a;
-        float f2 = td0Var.c.d.c.a;
-        float f3 = this.E.e;
-        return (f * f3) + (f2 * am.M(4.0f) * f3) + c;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        c(canvas);
-    }
-
-    public final float e() {
-        int i;
-        float f = this.a.d;
-        int i2 = this.L;
-        if (i2 > 0) {
-            i = am.M((i2 * 9.34f) + 8.66f);
+            int i19 = z ? 1 : 0;
+            while (i19 < o) {
+                iArr[i19] = a2cVar.e(iArr[i19 - 1], i2, z);
+                i19++;
+                i2 = 0;
+                z = true;
+            }
+            Bundle bundle12 = new Bundle();
+            bundle12.putBinder(a2c.b, new o41(arrayList8));
+            bundle12.putBinder(a2c.c, new o41(arrayList3));
+            bundle12.putIntArray(a2c.d, iArr);
+            bundle = bundle11;
+            bundle.putBundle(L, bundle12);
         } else {
-            i = 0;
+            bundle = bundle3;
         }
-        return f + i;
-    }
-
-    public final void f(int i, boolean z) {
-        if (this.M != i) {
-            this.M = i;
-            this.F.setIcon(i, true, z);
+        int i20 = this.k;
+        if (i20 != 0) {
+            bundle.putInt(n0, i20);
         }
-    }
-
-    public final void g(defpackage.ca7 r27, org.telegram.tgnet.TLRPC.MessageMedia r28, defpackage.ca7 r29, java.lang.String r30, boolean r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bp8.g(ca7, org.telegram.tgnet.TLRPC$MessageMedia, ca7, java.lang.String, boolean):void");
-    }
-
-    @Override
-    public final int getObserverTag() {
-        return this.J;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        float min;
-        int i;
-        if (j2 == 0) {
-            min = 0.0f;
+        iqc iqcVar = iqc.d;
+        iqc iqcVar2 = this.l;
+        if (!iqcVar2.equals(iqcVar)) {
+            Bundle bundle13 = new Bundle();
+            int i21 = iqcVar2.a;
+            if (i21 != 0) {
+                bundle13.putInt(iqc.e, i21);
+            }
+            int i22 = iqcVar2.b;
+            if (i22 != 0) {
+                bundle13.putInt(iqc.f, i22);
+            }
+            float f2 = iqcVar2.c;
+            if (f2 != 1.0f) {
+                bundle13.putFloat(iqc.g, f2);
+            }
+            bundle.putBundle(M, bundle13);
+        }
+        pz6 pz6Var = pz6.M;
+        pz6 pz6Var2 = this.m;
+        if (!pz6Var2.equals(pz6Var)) {
+            bundle.putBundle(N, pz6Var2.c(i));
+        }
+        float f3 = this.n;
+        if (f3 != 1.0f) {
+            bundle.putFloat(O, f3);
+        }
+        float f4 = this.o;
+        if (f4 != 1.0f) {
+            bundle.putFloat(P, f4);
+        }
+        int i23 = this.p;
+        if (i23 != 0) {
+            bundle.putInt(o0, i23);
+        }
+        y00 y00Var = y00.i;
+        y00 y00Var2 = this.q;
+        if (!y00Var2.equals(y00Var)) {
+            Bundle bundle14 = new Bundle();
+            int i24 = y00Var2.a;
+            if (i24 != 0) {
+                bundle14.putInt(y00.j, i24);
+            }
+            int i25 = y00Var2.b;
+            if (i25 != 0) {
+                bundle14.putInt(y00.k, i25);
+            }
+            int i26 = y00Var2.c;
+            if (i26 != 1) {
+                bundle14.putInt(y00.l, i26);
+            }
+            int i27 = y00Var2.d;
+            if (i27 != 1) {
+                bundle14.putInt(y00.m, i27);
+            }
+            int i28 = y00Var2.e;
+            if (i28 != 0) {
+                bundle14.putInt(y00.n, i28);
+            }
+            boolean z9 = y00Var2.f;
+            if (z9) {
+                bundle14.putBoolean(y00.o, z9);
+            }
+            boolean z10 = y00Var2.g;
+            if (!z10) {
+                bundle14.putBoolean(y00.p, z10);
+            }
+            bundle.putBundle(Q, bundle14);
+        }
+        i73 i73Var = i73.d;
+        i73 i73Var2 = this.r;
+        if (!i73Var2.equals(i73Var)) {
+            Bundle bundle15 = new Bundle();
+            String str4 = i73.e;
+            fi9 fi9Var = i73Var2.a;
+            tu5 p = wu5.p();
+            for (int i29 = 0; i29 < fi9Var.d; i29++) {
+                if (((h73) fi9Var.get(i29)).d == null) {
+                    p.c((h73) fi9Var.get(i29));
+                }
+            }
+            fi9 f5 = p.f();
+            ArrayList<? extends Parcelable> arrayList9 = new ArrayList<>(f5.d);
+            uu5 listIterator = f5.listIterator(0);
+            while (listIterator.hasNext()) {
+                h73 h73Var = (h73) listIterator.next();
+                Bundle a = h73Var.a();
+                Bitmap bitmap = h73Var.d;
+                if (bitmap != null) {
+                    a.putParcelable(h73.w, bitmap);
+                }
+                arrayList9.add(a);
+            }
+            bundle15.putParcelableArrayList(str4, arrayList9);
+            bundle15.putLong(i73.f, i73Var2.b);
+            bundle.putBundle(g0, bundle15);
+        }
+        rh3 rh3Var = rh3.c;
+        rh3 rh3Var2 = this.s;
+        if (!rh3Var2.equals(rh3Var)) {
+            Bundle bundle16 = new Bundle();
+            int i30 = rh3Var2.a;
+            if (i30 != 0) {
+                bundle16.putInt(rh3.d, i30);
+            }
+            int i31 = rh3Var2.b;
+            if (i31 != 0) {
+                bundle16.putInt(rh3.e, i31);
+            }
+            bundle.putBundle(R, bundle16);
+        }
+        int i32 = this.t;
+        if (i32 != 0) {
+            bundle.putInt(S, i32);
+        }
+        boolean z11 = this.u;
+        if (z11) {
+            bundle.putBoolean(T, z11);
+        }
+        boolean z12 = this.v;
+        if (z12) {
+            bundle.putBoolean(U, z12);
+        }
+        int i33 = this.w;
+        if (i33 != 1) {
+            bundle.putInt(V, i33);
+        }
+        int i34 = this.z;
+        if (i34 != 0) {
+            bundle.putInt(W, i34);
+        }
+        int i35 = this.A;
+        if (i35 != 1) {
+            bundle.putInt(X, i35);
+        }
+        boolean z13 = this.x;
+        if (z13) {
+            bundle.putBoolean(Y, z13);
+        }
+        boolean z14 = this.y;
+        if (z14) {
+            bundle.putBoolean(Z, z14);
+        }
+        pz6 pz6Var3 = pz6.M;
+        pz6 pz6Var4 = this.B;
+        if (!pz6Var4.equals(pz6Var3)) {
+            bundle.putBundle(h0, pz6Var4.c(i));
+        }
+        if (i < 6) {
+            j = 0;
         } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
+            j = 5000;
         }
-        this.F.o(true, min);
-        if (min < 1.0f) {
-            i = 3;
-        } else if (this.w) {
-            i = 0;
+        long j14 = this.C;
+        if (j14 != j) {
+            bundle.putLong(i0, j14);
+        }
+        if (i < 6) {
+            j2 = 0;
         } else {
-            i = 4;
+            j2 = 15000;
         }
-        f(i, true);
-        this.d.invalidate();
-    }
-
-    public final void i(ArrayList arrayList, boolean z) {
-        int i;
-        if (arrayList != null) {
-            i = arrayList.size();
+        long j15 = this.D;
+        if (j15 != j2) {
+            bundle.putLong(j0, j15);
+        }
+        if (i < 6) {
+            j3 = 0;
         } else {
-            i = 0;
+            j3 = 3000;
         }
-        this.L = i;
-        this.b.d(arrayList, z);
-    }
-
-    public final void j(int i, boolean z) {
-        String str = null;
-        if (i > 0) {
-            str = jh6.S(null, i);
+        long j16 = this.E;
+        if (j16 != j3) {
+            bundle.putLong(k0, j16);
         }
-        this.a.t(str, z, true);
-    }
-
-    public final void k(int i) {
-        this.a.u(i);
-    }
-
-    @Override
-    public final void m(long j, long j2) {
-        float min;
-        int i;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
+        ecc eccVar = ecc.b;
+        ecc eccVar2 = this.F;
+        if (!eccVar2.equals(eccVar)) {
+            Bundle bundle17 = new Bundle();
+            bundle17.putParcelableArrayList(ecc.c, n41.c(eccVar2.a, new y41((byte) 20)));
+            bundle.putBundle(m0, bundle17);
         }
-        this.F.o(true, min);
-        if (min < 1.0f) {
-            i = 3;
-        } else if (this.w) {
-            i = 0;
-        } else {
-            i = 4;
+        bcc bccVar = bcc.J;
+        bcc bccVar2 = this.G;
+        if (!bccVar2.equals(bccVar)) {
+            bundle.putBundle(l0, bccVar2.c());
         }
-        f(i, true);
-        this.d.invalidate();
-    }
-
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void O(String str) {
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return bundle;
     }
 }

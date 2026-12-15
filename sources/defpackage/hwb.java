@@ -1,141 +1,71 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.util.SparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class hwb {
-    public int a;
-    public iwb b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public float p;
-    public boolean q;
-    public TLRPC.TL_theme r;
-    public TLRPC.TL_wallPaper s;
-    public int t;
-    public String u;
-    public String v;
-    public TLRPC.InputFile w;
-    public TLRPC.InputFile x;
-    public dwb y;
-    public boolean z;
-    public int n = 45;
-    public String o = "";
-    public final float[] A = new float[3];
+import android.graphics.Canvas;
+import android.text.Layout;
+public class hwb extends kwb {
+    public final ahb p0;
 
-    public static int a(SparseIntArray sparseIntArray, int... iArr) {
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < iArr.length; i5++) {
-            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
+    public hwb(ahb ahbVar, s83 s83Var) {
+        this.p0 = ahbVar;
+        this.g0 = s83Var;
+    }
+
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int u0 = vxb.u0(vxb.xe, this.g0);
+        this.o.setColor(u0);
+        this.p.setColor(u0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    }
+
+    @Override
+    public final void h(int i, nl2 nl2Var, boolean z) {
+        nl2Var.d = this.p0.getStaticTextLayout();
+        nl2Var.b = 0.0f;
+        nl2Var.c = 0.0f;
+        nl2Var.a = 0;
+    }
+
+    @Override
+    public final int j(int i, int i2, int i3, int i4, fwb fwbVar, boolean z) {
+        gwb gwbVar = (gwb) fwbVar;
+        if (i2 < 0) {
+            i2 = 1;
+        }
+        Layout staticTextLayout = gwbVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        nl2 nl2Var = this.a0;
+        Layout layout = (Layout) nl2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - nl2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 < layout.getLineCount()) {
+                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                        break;
+                    }
+                    i6++;
+                } else {
+                    i6 = -1;
+                    break;
+                }
+            }
+            if (i6 >= 0) {
                 try {
-                    int i6 = sparseIntArray.get(iArr[i5]);
-                    i2 += Color.red(i6);
-                    i3 += Color.green(i6);
-                    i4 += Color.blue(i6);
-                    i++;
-                } catch (Exception unused) {
+                    return nl2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    zf4.g(e, true);
                 }
             }
         }
-        if (i == 0) {
-            return 0;
-        }
-        return Color.argb(255, i2 / i, i3 / i, i4 / i);
+        return -1;
     }
 
-    public static int c(SparseIntArray sparseIntArray, int i) {
-        int i2;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey < 0 && (i2 = jwb.gm.get(i, -1)) >= 0) {
-            indexOfKey = sparseIntArray.indexOfKey(i2);
-        }
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        return jwb.fm[i];
-    }
-
-    public static void g(SparseIntArray sparseIntArray) {
-        for (int i = jwb.qb; i < jwb.xb; i++) {
-            sparseIntArray.delete(i);
-            sparseIntArray.put(i, jwb.fm[i]);
-        }
-        for (int i2 = jwb.yb; i2 < jwb.Kc; i2++) {
-            sparseIntArray.delete(i2);
-            sparseIntArray.put(i2, jwb.fm[i2]);
-        }
-        for (int i3 = jwb.Lc; i3 < jwb.Tc; i3++) {
-            sparseIntArray.delete(i3);
-            sparseIntArray.put(i3, jwb.fm[i3]);
-        }
-    }
-
-    public final int b(int i, int i2) {
-        float[] fArr = this.A;
-        Color.colorToHSV(i2, fArr);
-        float f = fArr[0];
-        Color.colorToHSV(i, fArr);
-        float f2 = fArr[1];
-        if (f2 <= 0.0f) {
-            fArr[0] = f;
-        }
-        fArr[1] = gwb.f(f2, 0.6f, 1.0f, 0.0f);
-        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
-        return Color.HSVToColor(30, fArr);
-    }
-
-    public final boolean d(android.util.SparseIntArray r21, android.util.SparseIntArray r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hwb.d(android.util.SparseIntArray, android.util.SparseIntArray):boolean");
-    }
-
-    public final int e(int i, int i2, boolean z) {
-        int f = vo2.f(0.25f, i, i2);
-        float[] fArr = this.A;
-        Color.colorToHSV(f, fArr);
-        float f2 = 0.1f;
-        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
-        float f3 = fArr[2];
-        if (!z) {
-            f2 = 0.0f;
-        }
-        fArr[2] = gwb.f(f3, f2, 1.0f, 0.0f);
-        return Color.HSVToColor(51, fArr);
-    }
-
-    public final int f(int i, float f, boolean z) {
-        if (z) {
-            return 520093695;
-        }
-        float[] fArr = this.A;
-        Color.colorToHSV(i, fArr);
-        if (fArr[1] > 0.0f) {
-            float f2 = fArr[2];
-            if (f2 < 1.0f && f2 > 0.0f) {
-                fArr[0] = i2f.a(fArr[0] + 0.22f, 0.0f, 1.0f);
-                fArr[1] = i2f.a(fArr[1] - 0.35f, 0.0f, 1.0f);
-                fArr[2] = i2f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-                return Color.HSVToColor(90, fArr);
-            }
-        }
-        fArr[0] = f;
-        fArr[1] = 0.2f;
-        fArr[2] = i2f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-        return Color.HSVToColor(90, fArr);
-    }
-
-    public final int h(int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hwb.h(int, int):int");
+    @Override
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

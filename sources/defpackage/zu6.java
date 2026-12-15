@@ -1,74 +1,127 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class zu6 implements Runnable {
-    public final byte a;
-    public final rx6 b;
-    public final String c;
-    public final boolean d;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.ParcelableVolumeInfo;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+public final class zu6 extends Binder implements rq5 {
+    public final WeakReference a;
 
-    public zu6(rx6 rx6Var, String str, boolean z, byte b) {
-        this.a = b;
-        this.b = rx6Var;
-        this.c = str;
-        this.d = z;
+    public zu6(z07 z07Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(z07Var);
     }
 
     @Override
-    public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                this.b.e1(this.c, this.d, false);
-                return;
-            default:
-                rx6 rx6Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = rx6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
-                }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        lf4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        rx6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th3;
-                    }
-                }
-                rx6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                return;
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        z07 z07Var = (z07) this.a.get();
+        if (z07Var != null) {
+            z07Var.e(2, playbackStateCompat, null);
         }
+    }
+
+    @Override
+    public final void g(int i) {
+        z07 z07Var = (z07) this.a.get();
+        if (z07Var != null) {
+            z07Var.e(9, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        z07 z07Var = (z07) this.a.get();
+        if (z07Var != null) {
+            z07Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        boolean z = false;
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) yze.a(parcel, Bundle.CREATOR);
+                z07 z07Var = (z07) this.a.get();
+                if (z07Var != null) {
+                    z07Var.e(1, readString, bundle);
+                    break;
+                }
+                break;
+            case 2:
+                e95.i();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) yze.a(parcel, PlaybackStateCompat.CREATOR));
+                break;
+            case 4:
+                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) yze.a(parcel, MediaMetadataCompat.CREATOR);
+                e95.i();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                e95.i();
+                return false;
+            case 6:
+                CharSequence charSequence = (CharSequence) yze.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
+                e95.i();
+                return false;
+            case 7:
+                Bundle bundle2 = (Bundle) yze.a(parcel, Bundle.CREATOR);
+                e95.i();
+                return false;
+            case 8:
+                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) yze.a(parcel, ParcelableVolumeInfo.CREATOR);
+                e95.i();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                break;
+            case 10:
+                parcel.readInt();
+                break;
+            case 11:
+                if (parcel.readInt() != 0) {
+                    z = true;
+                }
+                z07 z07Var2 = (z07) this.a.get();
+                if (z07Var2 != null) {
+                    z07Var2.e(11, Boolean.valueOf(z), null);
+                    break;
+                }
+                break;
+            case 12:
+                i(parcel.readInt());
+                break;
+            case 13:
+                z07 z07Var3 = (z07) this.a.get();
+                if (z07Var3 != null) {
+                    z07Var3.e(13, null, null);
+                    break;
+                }
+                break;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
+        return true;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

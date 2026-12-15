@@ -1,12 +1,19 @@
 package defpackage;
 public abstract class eef {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
+    public abstract void a();
+
+    public boolean b() {
         return false;
+    }
+
+    public abstract boolean c();
+
+    public abstract void e(boolean z);
+
+    public abstract void f();
+
+    public abstract void g();
+
+    public void d() {
     }
 }

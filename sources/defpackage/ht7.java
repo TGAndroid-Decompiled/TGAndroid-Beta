@@ -1,44 +1,27 @@
 package defpackage;
 
-import java.util.HashSet;
-public final class ht7 implements xkc {
-    public final byte a;
-    public final lt7 b;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
+public final class ht7 extends e09 implements n06 {
+    private final Path b;
+    public final Matrix c;
 
-    public ht7(lt7 lt7Var, byte b) {
-        this.a = b;
-        this.b = lt7Var;
+    public ht7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        lt7 lt7Var = this.b;
-        switch (b) {
-            case 0:
-                lt7Var.g0((HashSet) obj);
-                return;
-            case 1:
-                lt7Var.m0((String) obj);
-                return;
-            case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = lt7Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
-                }
-                lt7Var.e0();
-                return;
-            case 3:
-                lt7Var.h0((String) obj);
-                return;
-            case 4:
-                lt7Var.i0((String) obj);
-                return;
-            default:
-                lt7Var.f = true;
-                lt7Var.I = ((Integer) obj).intValue();
-                return;
+    public final void d(l06 l06Var) {
+        if (getAlpha() > 0.0f && (getBackground() instanceof rm0)) {
+            float scaleX = getScaleX();
+            float scaleY = getScaleY();
+            Matrix matrix = this.c;
+            matrix.setScale(scaleX, scaleY);
+            ((rm0) getBackground()).m().transform(matrix, this.b);
+            l06Var.a(this.b);
         }
     }
 }

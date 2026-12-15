@@ -22,19 +22,19 @@ public final class j52 implements Runnable {
                 }
                 return;
             case 1:
-                u52Var.n0();
+                u52Var.o0();
                 return;
             case 2:
                 EditTextBoldCursor editTextBoldCursor = u52Var.h0;
                 b32 b32Var = u52Var.d;
                 if (!u52Var.W && !u52Var.Y0 && !b32Var.N && u52Var.W0 && u52Var.e1 == null && editTextBoldCursor.hasFocus() && u52Var.isShown()) {
-                    b32Var.w(editTextBoldCursor);
+                    b32Var.v(editTextBoldCursor);
                     return;
                 }
                 return;
             case 3:
                 if (!u52Var.W && u52Var.W0 && u52Var.isShown()) {
-                    u52Var.q0();
+                    u52Var.r0();
                     return;
                 }
                 return;
@@ -42,12 +42,12 @@ public final class j52 implements Runnable {
                 if (!u52Var.W) {
                     float f = u52Var.y0;
                     if (f < 1.0f && u52Var.x0 == null) {
-                        zxa zxaVar = new zxa(new eo4(f));
-                        u52Var.x0 = zxaVar;
-                        aya ayaVar = new aya(1.0f);
-                        ayaVar.a(0.55f);
-                        ayaVar.b(65.0f);
-                        zxaVar.m = ayaVar;
+                        jza jzaVar = new jza(new so4(f));
+                        u52Var.x0 = jzaVar;
+                        kza kzaVar = new kza(1.0f);
+                        kzaVar.a(0.55f);
+                        kzaVar.b(65.0f);
+                        jzaVar.m = kzaVar;
                         u52Var.x0.f(0.001f);
                         u52Var.x0.b(new p20(u52Var, (byte) 3));
                         u52Var.x0.a(new qx0(u52Var, (byte) 5));
@@ -62,9 +62,9 @@ public final class j52 implements Runnable {
                 return;
             default:
                 if (u52Var.W0 && !u52Var.W) {
-                    u52Var.p0();
+                    u52Var.q0();
                     if (u52Var.X0) {
-                        u52Var.q0();
+                        u52Var.r0();
                         return;
                     }
                     return;

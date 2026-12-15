@@ -1,234 +1,141 @@
 package defpackage;
 
-import java.io.EOFException;
-import java.io.InterruptedIOException;
-import java.util.Arrays;
-public final class kd3 implements ma4 {
-    public final g93 b;
-    public final long c;
-    public long d;
-    public int f;
-    public int h;
-    public byte[] e = new byte[65536];
-    public final byte[] a = new byte[4096];
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+public final class kd3 {
+    public final hh6 a;
+    public final wha b;
+    public final int[] c;
+    public final int d;
+    public final ca3 e;
+    public final long f;
+    public final wo8 g;
+    public final id3[] h;
+    public aa4 i;
+    public u83 j;
+    public int k;
+    public ti0 l;
+    public boolean m;
 
-    static {
-        ny6.a("media3.extractor");
-    }
-
-    public kd3(g93 g93Var, long j, long j2) {
-        this.b = g93Var;
-        this.d = j;
-        this.c = j2;
-    }
-
-    public final boolean a(int i, boolean z) {
-        e(i);
-        int i2 = this.h - this.f;
-        while (i2 < i) {
-            kd3 kd3Var = this;
-            int i3 = i;
-            boolean z2 = z;
-            i2 = kd3Var.j(this.e, this.f, i3, i2, z2);
-            if (i2 == -1) {
-                return false;
-            }
-            kd3Var.h = kd3Var.f + i2;
-            this = kd3Var;
-            i = i3;
-            z = z2;
-        }
-        this.f += i;
-        return true;
-    }
-
-    @Override
-    public final void b(int i, int i2, byte[] bArr) {
-        d(bArr, i, i2, false);
-    }
-
-    @Override
-    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
-        int min;
-        int i3 = this.h;
-        if (i3 == 0) {
-            min = 0;
-        } else {
-            min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            m(min);
-        }
-        int i4 = min;
-        while (i4 < i2 && i4 != -1) {
-            i4 = j(bArr, i, i2, i4, z);
-        }
-        if (i4 != -1) {
-            this.d += i4;
-        }
-        if (i4 == -1) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
-        if (!a(i2, z)) {
-            return false;
-        }
-        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
-        return true;
-    }
-
-    public final void e(int i) {
-        int i2 = this.f + i;
-        byte[] bArr = this.e;
-        if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, nkc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
-        }
-    }
-
-    @Override
-    public final long f() {
-        return this.d + this.f;
-    }
-
-    @Override
-    public final void g(int i) {
-        a(i, false);
-    }
-
-    @Override
-    public final long getLength() {
-        return this.c;
-    }
-
-    @Override
-    public final long getPosition() {
-        return this.d;
-    }
-
-    public final int h(int i, int i2, byte[] bArr) {
-        kd3 kd3Var;
-        int min;
-        e(i2);
-        int i3 = this.h;
-        int i4 = this.f;
-        int i5 = i3 - i4;
-        if (i5 == 0) {
-            kd3Var = this;
-            min = kd3Var.j(this.e, i4, i2, 0, true);
-            if (min == -1) {
-                return -1;
-            }
-            kd3Var.h += min;
-        } else {
-            kd3Var = this;
-            min = Math.min(i2, i5);
-        }
-        System.arraycopy(kd3Var.e, kd3Var.f, bArr, i, min);
-        kd3Var.f += min;
-        return min;
-    }
-
-    @Override
-    public final void i() {
-        this.f = 0;
-    }
-
-    public final int j(byte[] bArr, int i, int i2, int i3, boolean z) {
-        if (!Thread.interrupted()) {
-            int read = this.b.read(bArr, i + i3, i2 - i3);
-            if (read == -1) {
-                if (i3 == 0 && z) {
-                    return -1;
+    public kd3(w41 w41Var, hh6 hh6Var, u83 u83Var, wha whaVar, int i, int[] iArr, aa4 aa4Var, int i2, ca3 ca3Var, long j, boolean z, fi9 fi9Var, wo8 wo8Var) {
+        int i3;
+        sk9 sk9Var;
+        id3[] id3VarArr;
+        za4 dv4Var;
+        fs4 fs4Var;
+        int i4;
+        x41 x41Var;
+        this.a = hh6Var;
+        this.j = u83Var;
+        this.b = whaVar;
+        this.c = iArr;
+        this.i = aa4Var;
+        this.d = i2;
+        this.e = ca3Var;
+        this.k = i;
+        this.f = j;
+        wo8 wo8Var2 = wo8Var;
+        this.g = wo8Var2;
+        long d = u83Var.d(i);
+        ArrayList a = a();
+        this.h = new id3[aa4Var.length()];
+        int i5 = 0;
+        int i6 = 0;
+        while (i6 < this.h.length) {
+            sk9 sk9Var2 = (sk9) a.get(aa4Var.j(i6));
+            gi0 b0 = whaVar.b0(sk9Var2.b);
+            id3[] id3VarArr2 = this.h;
+            gi0 gi0Var = b0 == null ? (gi0) sk9Var2.b.get(i5) : b0;
+            fs4 fs4Var2 = sk9Var2.a;
+            String str = fs4Var2.s;
+            if (qm7.l(str)) {
+                if (!w41Var.b) {
+                    x41Var = null;
+                    sk9Var = sk9Var2;
+                    id3VarArr = id3VarArr2;
+                    x41 x41Var2 = x41Var;
+                    long j2 = d;
+                    int i7 = i6;
+                    id3VarArr[i7] = new id3(j2, sk9Var, gi0Var, x41Var2, 0L, sk9Var.b());
+                    i6 = i7 + 1;
+                    wo8Var2 = wo8Var;
+                    d = j2;
+                    i5 = 0;
+                } else {
+                    dv4Var = new hob(((ktf) w41Var.c).p(fs4Var2), fs4Var2);
                 }
-                throw new EOFException();
+            } else {
+                if (str == null || (!str.startsWith("video/webm") && !str.startsWith("audio/webm") && !str.startsWith("application/webm") && !str.startsWith("video/x-matroska") && !str.startsWith("audio/x-matroska") && !str.startsWith("application/x-matroska"))) {
+                    if (Objects.equals(str, "image/jpeg")) {
+                        dv4Var = new em5(1, (byte) 1);
+                    } else if (Objects.equals(str, "image/png")) {
+                        dv4Var = new in0((byte) 1);
+                    } else {
+                        if (z) {
+                            i3 = 4;
+                        } else {
+                            i3 = 0;
+                        }
+                        sk9Var = sk9Var2;
+                        id3VarArr = id3VarArr2;
+                        dv4Var = new dv4((ktf) w41Var.c, (w41Var.b ? i3 : i3 | 32) | dv4.g(3), null, fi9Var, wo8Var2);
+                        fs4Var = fs4Var2;
+                    }
+                } else {
+                    sk9Var = sk9Var2;
+                    fs4Var = fs4Var2;
+                    id3VarArr = id3VarArr2;
+                    if (!w41Var.b) {
+                        i4 = 3;
+                    } else {
+                        i4 = 1;
+                    }
+                    dv4Var = new ls6((ktf) w41Var.c, i4);
+                }
+                x41Var = new x41(dv4Var, i2, fs4Var);
+                x41 x41Var22 = x41Var;
+                long j22 = d;
+                int i72 = i6;
+                id3VarArr[i72] = new id3(j22, sk9Var, gi0Var, x41Var22, 0L, sk9Var.b());
+                i6 = i72 + 1;
+                wo8Var2 = wo8Var;
+                d = j22;
+                i5 = 0;
             }
-            return i3 + read;
+            sk9Var = sk9Var2;
+            fs4Var = fs4Var2;
+            id3VarArr = id3VarArr2;
+            x41Var = new x41(dv4Var, i2, fs4Var);
+            x41 x41Var222 = x41Var;
+            long j222 = d;
+            int i722 = i6;
+            id3VarArr[i722] = new id3(j222, sk9Var, gi0Var, x41Var222, 0L, sk9Var.b());
+            i6 = i722 + 1;
+            wo8Var2 = wo8Var;
+            d = j222;
+            i5 = 0;
         }
-        throw new InterruptedIOException();
     }
 
-    public final int k(int i) {
-        kd3 kd3Var;
-        int min = Math.min(this.h, i);
-        m(min);
-        if (min == 0) {
-            byte[] bArr = this.a;
-            kd3Var = this;
-            min = kd3Var.j(bArr, 0, Math.min(i, bArr.length), 0, true);
-        } else {
-            kd3Var = this;
+    public final ArrayList a() {
+        List list = this.j.b(this.k).c;
+        ArrayList arrayList = new ArrayList();
+        for (int i : this.c) {
+            arrayList.addAll(((ia) list.get(i)).c);
         }
-        if (min != -1) {
-            kd3Var.d += min;
-        }
-        return min;
+        return arrayList;
     }
 
-    public final boolean l(int i, boolean z) {
-        int min = Math.min(this.h, i);
-        m(min);
-        int i2 = min;
-        while (i2 < i && i2 != -1) {
-            byte[] bArr = this.a;
-            i2 = j(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
+    public final id3 b(int i) {
+        id3[] id3VarArr = this.h;
+        id3 id3Var = id3VarArr[i];
+        gi0 b0 = this.b.b0(id3Var.b.b);
+        if (b0 != null && !b0.equals(id3Var.c)) {
+            id3 id3Var2 = new id3(id3Var.e, id3Var.b, b0, id3Var.a, id3Var.f, id3Var.d);
+            id3VarArr[i] = id3Var2;
+            return id3Var2;
         }
-        if (i2 != -1) {
-            this.d += i2;
-        }
-        if (i2 != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void m(int i) {
-        byte[] bArr;
-        int i2 = this.h - i;
-        this.h = i2;
-        this.f = 0;
-        byte[] bArr2 = this.e;
-        if (i2 < bArr2.length - 524288) {
-            bArr = new byte[65536 + i2];
-        } else {
-            bArr = bArr2;
-        }
-        System.arraycopy(bArr2, i, bArr, 0, i2);
-        this.e = bArr;
-    }
-
-    @Override
-    public final void p(int i) {
-        l(i, false);
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        kd3 kd3Var;
-        int i3 = this.h;
-        int i4 = 0;
-        if (i3 != 0) {
-            int min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            m(min);
-            i4 = min;
-        }
-        if (i4 == 0) {
-            kd3Var = this;
-            i4 = kd3Var.j(bArr, i, i2, 0, true);
-        } else {
-            kd3Var = this;
-        }
-        if (i4 != -1) {
-            kd3Var.d += i4;
-        }
-        return i4;
-    }
-
-    @Override
-    public final void readFully(byte[] bArr, int i, int i2) {
-        c(bArr, i, i2, false);
+        return id3Var;
     }
 }

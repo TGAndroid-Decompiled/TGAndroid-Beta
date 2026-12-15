@@ -1,48 +1,51 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class c93 extends b2 {
-    public final byte f;
-
-    public c93(String str, byte b) {
-        super(str);
-        this.f = b;
-    }
-
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(d());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                dze.f(0, allocate);
-                dze.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                c(writableByteChannel);
-                return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
-        }
-    }
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class c93 implements t68 {
+    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
     @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
+    public final Object s(Uri uri, ga3 ga3Var) {
+        long j;
+        long parseLong;
+        String readLine = new BufferedReader(new InputStreamReader(ga3Var, StandardCharsets.UTF_8)).readLine();
+        try {
+            Matcher matcher = a.matcher(readLine);
+            if (matcher.matches()) {
+                String group = matcher.group(1);
+                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+                simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+                long time = simpleDateFormat.parse(group).getTime();
+                if (!"Z".equals(matcher.group(2))) {
+                    if ("+".equals(matcher.group(4))) {
+                        j = 1;
+                    } else {
+                        j = -1;
+                    }
+                    long parseLong2 = Long.parseLong(matcher.group(5));
+                    String group2 = matcher.group(7);
+                    if (TextUtils.isEmpty(group2)) {
+                        parseLong = 0;
+                    } else {
+                        parseLong = Long.parseLong(group2);
+                    }
+                    time -= (((parseLong2 * 60) + parseLong) * 60000) * j;
                 }
-                return j + i;
-            default:
-                return super.getSize();
+                return Long.valueOf(time);
+            }
+            throw s68.b("Couldn't parse timestamp: " + readLine, null);
+        } catch (ParseException e) {
+            throw s68.b(null, e);
         }
     }
 }

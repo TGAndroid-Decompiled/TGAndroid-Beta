@@ -1,48 +1,26 @@
 package defpackage;
-public final class rtd implements wvd {
-    public final short a;
+public final class rtd extends kpd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public rtd(int i) {
-        this.a = i;
+    public rtd(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final Class annotationType() {
-        return wvd.class;
+    public final Object get(int i) {
+        lif.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof wvd) {
-                wvd wvdVar = (wvd) obj;
-                if (this.a == wvdVar.zza() && qvd.a.equals(wvdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (qvd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + qvd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final qvd zzb() {
-        return qvd.a;
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

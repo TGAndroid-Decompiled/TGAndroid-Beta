@@ -1,16 +1,60 @@
 package defpackage;
-public abstract class h2e {
-    public static boolean a(int i, int i2) {
-        if ((i & i2) != 0) {
-            return true;
-        }
-        return false;
+
+import java.util.Iterator;
+public final class h2e extends uxd {
+    public final transient Object s;
+
+    public h2e(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    public static int b(int i, int i2, boolean z) {
-        if (z) {
-            return i | i2;
+    @Override
+    public final exd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            kvd kvdVar = exd.n;
+            if (objArr[i] == null) {
+                oad.f(ms9.j(i, "at index "));
+                return null;
+            }
         }
-        return i & (~i2);
+        return exd.A(1, objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new ozd(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return go4.x("[", this.s.toString(), "]");
+    }
+
+    @Override
+    public final ujc u() {
+        return new ozd(this.s);
     }
 }

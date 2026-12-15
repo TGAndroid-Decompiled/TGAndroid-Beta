@@ -1,18 +1,15 @@
 package defpackage;
-
-import android.view.ViewGroup;
-public final class o5c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public o5c(o5c o5cVar) {
-        super((ViewGroup.MarginLayoutParams) o5cVar);
-        this.a = 0;
-        this.a = o5cVar.a;
+public enum o5c extends t6c {
+    public o5c() {
+        super("BogusComment", 42);
     }
 
-    public o5c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        ul1Var.q();
+        s3c s3cVar = new s3c();
+        s3cVar.e.append(ul1Var.f('>'));
+        d4cVar.g(s3cVar);
+        d4cVar.a(t6c.a);
     }
 }

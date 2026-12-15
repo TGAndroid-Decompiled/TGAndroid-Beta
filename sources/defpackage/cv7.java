@@ -1,10 +1,8 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public final class cv7 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+import java.util.List;
+public interface cv7 {
+    void a(int i);
+
+    List b();
 }

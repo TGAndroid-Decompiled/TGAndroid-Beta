@@ -1,20 +1,34 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class nsc implements RendererCommon.RendererEvents {
-    public final vsc a;
-
-    public nsc(vsc vscVar) {
-        this.a = vscVar;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class nsc {
+    public void b(View view, int i, int i2) {
+        sb7 sb7Var = (sb7) view;
+        sb7Var.i();
+        sb7Var.l(false);
     }
 
-    @Override
-    public final void onFirstFrameRendered() {
-        am.f3(new jnc(this, (byte) 9));
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        am.f3(new fta((byte) 15));
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

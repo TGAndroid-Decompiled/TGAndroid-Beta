@@ -1,33 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-public final class dj9 implements fj9 {
-    public final Runnable a;
-    public final m41 b;
-    public final Context c;
-    public final ewb d;
-    public final Runnable e;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class dj9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public double g;
+    public int h;
+    public int i;
+    public ByteBuffer j;
 
-    public dj9(Runnable runnable, m41 m41Var, Context context, ewb ewbVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = m41Var;
-        this.c = context;
-        this.d = ewbVar;
-        this.e = runnable2;
+    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
+        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
+            d();
+            return false;
+        }
+        if (i != -1) {
+            this.j.position(i * 20);
+        }
+        this.j.putFloat(pointF.x);
+        this.j.putFloat(pointF.y);
+        this.j.putFloat(f);
+        this.j.putFloat(f2);
+        this.j.putFloat(f3);
+        return true;
     }
 
-    @Override
+    public final void b(int i) {
+        int i2 = this.h + i;
+        if (i2 > this.i || this.j == null) {
+            d();
+        }
+        this.h = i2;
+    }
+
+    public final void c() {
+        this.h = 0;
+        if (this.j != null) {
+            return;
+        }
+        this.i = 256;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
+    }
+
     public final void d() {
-        am.g3(new bj9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
-    }
-
-    @Override
-    public final void f() {
-        am.g3(new yi9(this.a, this.b, (byte) 1), 200L);
-    }
-
-    @Override
-    public final void j() {
-        this.e.run();
+        if (this.j != null) {
+            this.j = null;
+        }
+        int max = Math.max(this.i << 1, 256);
+        this.i = max;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 }

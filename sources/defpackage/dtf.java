@@ -1,170 +1,125 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
+import java.io.Serializable;
 import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public final class dtf extends yqf implements RandomAccess, ftf {
-    public final List b;
+import java.util.Iterator;
+import java.util.Locale;
+public class dtf implements Iterable, Serializable {
+    public static final dtf c = new dtf(kuf.b);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        new dtf();
+        int i = tsf.a;
     }
 
-    public dtf(int i) {
-        super(true);
-        ArrayList arrayList = new ArrayList(i);
-        this.b = arrayList;
+    public dtf(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof ftf) {
-            collection = ((ftf) collection).zzh();
+    public static void k(int i) {
+        if ((47 | (i - 47)) >= 0) {
+            return;
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
+        tu3.g(ms9.j(i, "End index: 47 >= "));
     }
 
-    @Override
-    public final Object b(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final String get(int i) {
-        String str;
-        List list = this.b;
-        Object obj = list.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
-        }
-        if (obj instanceof krf) {
-            krf krfVar = (krf) obj;
-            Charset charset = rsf.a;
-            if (krfVar.j() == 0) {
-                str = "";
-            } else {
-                str = new String(krfVar.b, 0, krfVar.j(), charset);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof dtf) && j() == ((dtf) obj).j()) {
+                if (j() != 0) {
+                    if (obj instanceof dtf) {
+                        dtf dtfVar = (dtf) obj;
+                        int i = this.a;
+                        int i2 = dtfVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int j = j();
+                            if (j <= dtfVar.j()) {
+                                if (j <= dtfVar.j()) {
+                                    byte[] bArr = dtfVar.b;
+                                    int i3 = 0;
+                                    int i4 = 0;
+                                    while (i3 < j) {
+                                        if (this.b[i3] == bArr[i4]) {
+                                            i3++;
+                                            i4++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                ei6.j(o40.i(j, dtfVar.j(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            eqf.a(j, j());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
             }
-            int j = krfVar.j();
-            byte[] bArr = krfVar.b;
-            wuf.a.getClass();
-            if (dpd.b(j, bArr)) {
-                list.set(i, str);
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int j = j();
+            Charset charset = kuf.a;
+            int i2 = j;
+            for (int i3 = 0; i3 < j; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
             }
-            return str;
-        }
-        byte[] bArr2 = (byte[]) obj;
-        String str2 = new String(bArr2, rsf.a);
-        dpd dpdVar = wuf.a;
-        int length = bArr2.length;
-        dpdVar.getClass();
-        if (dpd.b(length, bArr2)) {
-            list.set(i, str2);
-        }
-        return str2;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof krf) {
-            krf krfVar = (krf) remove;
-            Charset charset = rsf.a;
-            if (krfVar.j() == 0) {
-                return "";
+            if (i2 == 0) {
+                i2 = 1;
             }
-            return new String(krfVar.b, 0, krfVar.j(), charset);
+            this.a = i2;
+            return i2;
         }
-        return new String((byte[]) remove, rsf.a);
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
     }
 
     @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
+    public final Iterator iterator() {
+        return new w61(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = plf.a(this);
+        } else {
+            k(j());
+            byte[] bArr = this.b;
+            dtf dtfVar = new dtf(bArr);
+            k(bArr.length);
+            concat = plf.a(dtfVar).concat("...");
         }
-        if (obj2 instanceof krf) {
-            krf krfVar = (krf) obj2;
-            Charset charset = rsf.a;
-            if (krfVar.j() == 0) {
-                return "";
-            }
-            return new String(krfVar.b, 0, krfVar.j(), charset);
-        }
-        return new String((byte[]) obj2, rsf.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override
-    public final ftf zzd() {
-        if (this.a) {
-            return new ruf(this);
-        }
-        return this;
-    }
-
-    @Override
-    public final qsf zzg(int i) {
-        List list = this.b;
-        if (i >= list.size()) {
-            ArrayList arrayList = new ArrayList(i);
-            arrayList.addAll(list);
-            return new dtf(arrayList);
-        }
-        dc8.i();
-        return null;
-    }
-
-    @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    public dtf(ArrayList arrayList) {
-        super(true);
-        this.b = arrayList;
-    }
-
-    public dtf() {
-        super(false);
-        this.b = Collections.EMPTY_LIST;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return o40.l(sb, concat, "\">");
     }
 }

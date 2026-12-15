@@ -1,40 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class vp2 extends FrameLayout implements bwb {
-    public final lf0 a;
+public final class vp2 extends wz0 {
+    public kjc O1;
+    public boolean P1;
+    public final FrameLayout Q1;
+    public final boolean R1;
+    public final boolean S1;
+    public int T1;
 
-    public vp2(Context context) {
-        super(context);
-        lf0 lf0Var = new lf0(context);
-        this.a = lf0Var;
-        lf0Var.setRoundRadius(am.M(20.0f));
-        addView(lf0Var, b1f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public vp2(android.content.Context r17, org.telegram.tgnet.TLRPC.Chat r18, long r19, defpackage.qmc r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, qmc):void");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = jwb.R0;
-        lf0 lf0Var = this.a;
-        kt3.a(canvas, drawable, (lf0Var.getWidth() / 2.0f) + lf0Var.getLeft(), (lf0Var.getHeight() / 2.0f) + lf0Var.getTop(), lf0Var.getHeight());
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, false, new la2(this, (byte) 7), this.H0);
+        this.O1 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(136.0f), 1073741824));
+    public final CharSequence E0() {
+        int i;
+        if (this.S1) {
+            i = 2131751941;
+        } else {
+            i = 2131751936;
+        }
+        return fi6.M0(i, null);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void T0(qmc qmcVar, boolean z, boolean z2) {
+        int i;
+        if (z2 && !z && !this.S1) {
+            Context context = getContext();
+            rxb rxbVar = this.H0;
+            String M0 = fi6.M0(2131751929, null);
+            if (this.R1) {
+                i = 2131751932;
+            } else {
+                i = 2131751931;
+            }
+            dk.M(context, rxbVar, M0, fi6.M0(i, null), fi6.M0(2131754479, null), new mg7(this, qmcVar, z, (byte) 15)).show();
+            return;
+        }
+        qmcVar.a(Boolean.valueOf(z));
+        dismiss();
     }
 
-    @Override
-    public final void updateColors() {
+    public final void U0(boolean z) {
+        boolean z2;
+        if (this.P1 != z) {
+            this.P1 = z;
+            ag9 ag9Var = this.j1;
+            View a1 = ag9Var.a1(this.T1 + 1);
+            if (a1 instanceof gb9) {
+                ((gb9) a1).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            View a12 = ag9Var.a1(this.T1 + 2);
+            if (a12 instanceof gb9) {
+                ((gb9) a12).a(z);
+            } else {
+                z2 = true;
+            }
+            if (z2) {
+                this.O1.O(true);
+            }
+        }
     }
 }

@@ -1,85 +1,104 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class j8a extends FrameLayout {
-    public final TextView a;
-    public final ca9 b;
-    public final ImageView c;
-    public float d;
-    public ValueAnimator e;
-    public final e9a f;
+import java.util.List;
+public final class j8a {
+    public final byte a;
+    public final List b;
+    public final wbc[] c;
+    public final oy4 d;
 
-    public j8a(e9a e9aVar, Context context, boolean z) {
-        super(context);
-        int i;
-        this.f = e9aVar;
-        LinearLayout j = gp9.j(context, 0);
-        if (z) {
-            i = 3;
-        } else {
-            i = 17;
+    public j8a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new wbc[list.size()];
+                oy4 oy4Var = new oy4(new v2c(this, (byte) 7));
+                this.d = oy4Var;
+                oy4Var.o(3);
+                return;
+            default:
+                this.b = list;
+                this.c = new wbc[list.size()];
+                this.d = new oy4(new qn9(this, (byte) 24));
+                return;
         }
-        addView(j, b1f.e(-2, -2, i));
-        ?? imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.f(2131624313, 20, 20, null);
-        int i2 = jwb.Lf;
-        ewb ewbVar = e9aVar.a1;
-        hxb.s(imageView, i2, ewbVar, PorterDuff.Mode.SRC_ATOP);
-        j.addView((View) imageView, b1f.o(20, 20));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hxb.X(textView, i2, ewbVar);
-        textView.setTypeface(am.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        j.addView(textView, b1f.r(-2, -2, 17));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232106);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        hxb.s(imageView2, jwb.Nf, ewbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView2, b1f.e(24, 24, 21));
     }
 
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        b(z);
+    public final void a(long j, p68 p68Var) {
+        if (p68Var.a() >= 9) {
+            int m = p68Var.m();
+            int m2 = p68Var.m();
+            int A = p68Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, p68Var);
+            }
+        }
     }
 
-    public final void b(boolean z) {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
+    public final void b(bb4 bb4Var, mgc mgcVar) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        List list = this.b;
+        wbc[] wbcVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < wbcVarArr.length; i++) {
+                    mgcVar.a();
+                    mgcVar.b();
+                    wbc m0 = bb4Var.m0(mgcVar.d, 3);
+                    fs4 fs4Var = (fs4) list.get(i);
+                    String str = fs4Var.t;
+                    if (!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    a7f.h(z, "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = fs4Var.a;
+                    if (str2 == null) {
+                        mgcVar.b();
+                        str2 = mgcVar.e;
+                    }
+                    es4 es4Var = new es4();
+                    es4Var.a = str2;
+                    es4Var.r = qm7.n("video/mp2t");
+                    es4Var.s = qm7.n(str);
+                    es4Var.e = fs4Var.e;
+                    es4Var.d = fs4Var.d;
+                    es4Var.S = fs4Var.T;
+                    es4Var.v = fs4Var.w;
+                    c4c.v(es4Var, m0);
+                    wbcVarArr[i] = m0;
+                }
+                return;
+            default:
+                for (int i2 = 0; i2 < wbcVarArr.length; i2++) {
+                    mgcVar.a();
+                    mgcVar.b();
+                    wbc m02 = bb4Var.m0(mgcVar.d, 3);
+                    fs4 fs4Var2 = (fs4) list.get(i2);
+                    String str3 = fs4Var2.t;
+                    if (!"application/cea-608".equals(str3) && !"application/cea-708".equals(str3)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    a7f.h(z2, "Invalid closed caption MIME type provided: %s", str3);
+                    es4 es4Var2 = new es4();
+                    mgcVar.b();
+                    es4Var2.a = mgcVar.e;
+                    es4Var2.r = qm7.n("video/mp2t");
+                    es4Var2.s = qm7.n(str3);
+                    es4Var2.e = fs4Var2.e;
+                    es4Var2.d = fs4Var2.d;
+                    es4Var2.S = fs4Var2.T;
+                    es4Var2.v = fs4Var2.w;
+                    c4c.v(es4Var2, m02);
+                    wbcVarArr[i2] = m02;
+                }
+                return;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = f;
-        float M = (1.0f - this.d) * am.M(-8.0f);
-        ca9 ca9Var = this.b;
-        ca9Var.setTranslationX(M);
-        this.a.setTranslationX((1.0f - this.d) * am.M(-8.0f));
-        ca9Var.setAlpha(this.d);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(30.0f), 1073741824));
     }
 }

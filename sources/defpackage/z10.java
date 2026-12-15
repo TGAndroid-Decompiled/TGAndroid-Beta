@@ -8,7 +8,7 @@ public final class z10 {
     public final boolean d;
     public final boolean e;
     public final int f;
-    public final x00 g;
+    public final y00 g;
     public final int h;
     public final int i;
     public final boolean j;

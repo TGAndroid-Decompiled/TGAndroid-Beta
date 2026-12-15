@@ -1,46 +1,46 @@
 package defpackage;
 
-import android.view.View;
-public final class pq1 implements View.OnAttachStateChangeListener {
-    public final byte a;
-    public final nm b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class pq1 implements i80 {
+    public final gw1 a;
 
-    public pq1(nm nmVar, byte b) {
-        this.a = b;
-        this.b = nmVar;
+    public pq1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        nm nmVar = this.b;
-        switch (b) {
-            case 0:
-                nmVar.a();
-                return;
-            case 1:
-                nmVar.a();
-                return;
-            default:
-                nmVar.a();
-                return;
+    public final void dismiss() {
+        o8 o8Var = this.a.i9;
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        nm nmVar = this.b;
-        switch (b) {
-            case 0:
-                nmVar.b();
+    public final void u(int i, int i2) {
+        int i3;
+        gw1 gw1Var = this.a;
+        gw1Var.getMessagesController().W4(i, gw1Var.l6);
+        if (gw1Var.t8 != null || gw1Var.s8 != null) {
+            gw1Var.h6();
+            UndoView undoView = gw1Var.N3;
+            if (undoView == null) {
                 return;
-            case 1:
-                nmVar.b();
-                return;
-            default:
-                nmVar.b();
-                return;
+            }
+            long j = gw1Var.l6;
+            TLRPC.User user = gw1Var.f;
+            TLRPC.UserFull userFull = gw1Var.t8;
+            if (userFull != null) {
+                i3 = userFull.ttl_period;
+            } else {
+                i3 = gw1Var.s8.ttl_period;
+            }
+            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
         }
+    }
+
+    @Override
+    public final void v() {
     }
 }

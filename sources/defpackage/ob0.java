@@ -1,35 +1,49 @@
 package defpackage;
-public final class ob0 {
-    public final long a;
-    public final bc0 b;
-    public final za0 c;
+public final class ob0 extends rr7 {
+    public final qr7 a;
+    public final pr7 b;
 
-    public ob0(long j, bc0 bc0Var, za0 za0Var) {
-        this.a = j;
-        this.b = bc0Var;
-        this.c = za0Var;
+    public ob0(qr7 qr7Var, pr7 pr7Var) {
+        this.a = qr7Var;
+        this.b = pr7Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ob0) {
-                ob0 ob0Var = (ob0) obj;
-                if (this.a == ob0Var.a && this.b.equals(ob0Var.b) && this.c.equals(ob0Var.c)) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof rr7) {
+            rr7 rr7Var = (rr7) obj;
+            qr7 qr7Var = this.a;
+            if (qr7Var != null ? qr7Var.equals(((ob0) rr7Var).a) : ((ob0) rr7Var).a == null) {
+                pr7 pr7Var = this.b;
+                ob0 ob0Var = (ob0) rr7Var;
+                if (pr7Var != null ? pr7Var.equals(ob0Var.b) : ob0Var.b == null) {
                     return true;
                 }
-                return false;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        int hashCode;
+        int i = 0;
+        qr7 qr7Var = this.a;
+        if (qr7Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = qr7Var.hashCode();
+        }
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        pr7 pr7Var = this.b;
+        if (pr7Var != null) {
+            i = pr7Var.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

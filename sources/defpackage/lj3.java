@@ -1,42 +1,34 @@
 package defpackage;
-
-import android.app.Activity;
-public final class lj3 implements xkc {
+public final class lj3 implements pl7 {
     public final byte a;
-    public final Activity b;
+    public final nm3 b;
 
-    public lj3(Activity activity, byte b) {
+    public lj3(nm3 nm3Var, byte b) {
         this.a = b;
-        this.b = activity;
+        this.b = nm3Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void a(int i) {
         byte b = this.a;
-        Activity activity = this.b;
-        Boolean bool = (Boolean) obj;
+        boolean z = true;
+        nm3 nm3Var = this.b;
         switch (b) {
             case 0:
-                if (bool.booleanValue()) {
-                    if (!t4f.a()) {
-                        t4f.f();
-                        return;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        return;
-                    }
+                if (i == 0) {
+                    z = false;
                 }
+                nm3Var.W1 = z;
+                ij7.f1().edit().putBoolean("askAboutContacts", nm3Var.W1).apply();
+                nm3Var.C2(false);
                 return;
             default:
-                if (bool.booleanValue()) {
-                    if (!t4f.a()) {
-                        t4f.f();
-                        return;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        return;
-                    }
+                if (i == 0) {
+                    z = false;
                 }
+                nm3Var.W1 = z;
+                ij7.f1().edit().putBoolean("askAboutContacts", nm3Var.W1).commit();
+                nm3Var.C2(false);
                 return;
         }
     }

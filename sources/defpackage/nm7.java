@@ -1,22 +1,26 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Method;
+import android.util.SparseArray;
 public final class nm7 {
-    public Method a;
-    public Method b;
-    public Method c;
+    public final SparseArray a;
+    public o04 b;
 
-    public nm7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public nm7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
+    public final void a(o04 o04Var, int i, int i2) {
+        int a = o04Var.a(i);
+        SparseArray sparseArray = this.a;
+        nm7 nm7Var = (nm7) sparseArray.get(a);
+        if (nm7Var == null) {
+            nm7Var = new nm7(1);
+            sparseArray.put(o04Var.a(i), nm7Var);
         }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+        if (i2 > i) {
+            nm7Var.a(o04Var, i + 1, i2);
+        } else {
+            nm7Var.b = o04Var;
+        }
     }
 }

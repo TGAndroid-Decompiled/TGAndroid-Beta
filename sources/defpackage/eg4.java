@@ -1,7 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 public final class eg4 {
-    public TLObject a;
-    public long b;
+    public final long a;
+    public final HashSet b;
+
+    public eg4(long j, HashSet hashSet) {
+        this.a = j;
+        this.b = hashSet;
+    }
 }

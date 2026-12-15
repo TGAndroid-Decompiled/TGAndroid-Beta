@@ -1,17 +1,11 @@
 package defpackage;
-public final class u6f implements fy7 {
-    public static final u6f a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+import android.os.Build;
+public abstract class u6f {
+    public static boolean a() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

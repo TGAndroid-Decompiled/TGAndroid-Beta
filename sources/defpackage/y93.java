@@ -1,18 +1,47 @@
 package defpackage;
-public final class y93 {
-    public final ip7 a;
-    public final gg9 b;
-    public final jg9 c;
-    public final va3 d;
 
-    public y93(ip7 ip7Var, gg9 gg9Var, jg9 jg9Var, va3 va3Var) {
-        this.a = ip7Var;
-        this.b = gg9Var;
-        this.c = jg9Var;
-        this.d = va3Var;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
+public final class y93 implements DialogInterface.OnClickListener {
+    public final DataSettingsActivity a;
+    public final SharedPreferences b;
+    public final int c;
+
+    public y93(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
-    public final java.lang.Object a(defpackage.f93 r9, defpackage.ez2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y93.a(f93, ez2):java.lang.Object");
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        i2 = -1;
+                    } else {
+                        i2 = 2;
+                    }
+                } else {
+                    i2 = 1;
+                }
+            }
+        } else {
+            i2 = 0;
+        }
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.V = true;
+        }
+        t82 t82Var = dataSettingsActivity.a;
+        if (t82Var != null) {
+            t82Var.g(this.c);
+        }
     }
 }

@@ -1,327 +1,171 @@
 package defpackage;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
-public final class kcd extends v7d {
-    public final LinkedList b;
-    public final ee8 c;
-    public boolean d;
-    public t7d e;
-    public boolean f;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.animation.Interpolator;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+public final class kcd implements View.OnApplyWindowInsetsListener {
+    public final ccd a;
+    public edd b;
 
-    public kcd(p7d p7dVar) {
-        super("WritingThread", p7dVar, 2);
-        this.b = new LinkedList();
-        this.c = p7dVar.u;
+    public kcd(FrameLayout frameLayout, ccd ccdVar) {
+        edd eddVar;
+        ucd qcdVar;
+        this.a = ccdVar;
+        WeakHashMap weakHashMap = jrc.a;
+        edd a = crc.a(frameLayout);
+        if (a != null) {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 34) {
+                qcdVar = new tcd(a);
+            } else if (i >= 30) {
+                qcdVar = new scd(a);
+            } else if (i >= 29) {
+                qcdVar = new rcd(a);
+            } else {
+                qcdVar = new qcd(a);
+            }
+            eddVar = qcdVar.b();
+        } else {
+            eddVar = null;
+        }
+        this.b = eddVar;
     }
 
     @Override
-    public final void a() {
-        try {
-            c();
-        } catch (Throwable th) {
-            q7d q7dVar = new q7d(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
-            hl4 hl4Var = this.a.d;
-            hl4Var.d(q7dVar);
-            ArrayList arrayList = (ArrayList) hl4Var.u();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                e95 e95Var = (e95) obj;
-                try {
-                    try {
-                        e95Var.getClass();
-                    } catch (Throwable unused) {
-                    }
-                } catch (Throwable unused2) {
-                    e95Var.getClass();
-                }
-            }
-        }
-        synchronized (this) {
-            this.f = true;
-            notifyAll();
-        }
-        d();
-    }
-
-    public final void b() {
-        try {
-            this.a.i.flush();
-            synchronized (this) {
-            }
-        } catch (IOException e) {
-            q7d q7dVar = new q7d(27, "Flushing frames to the server failed: " + e.getMessage(), e);
-            hl4 hl4Var = this.a.d;
-            hl4Var.d(q7dVar);
-            ArrayList arrayList = (ArrayList) hl4Var.u();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                e95 e95Var = (e95) obj;
-                try {
-                    try {
-                        e95Var.getClass();
-                    } catch (Throwable unused) {
-                        e95Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-            throw q7dVar;
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        p7d p7dVar = this.a;
-        synchronized (p7dVar.g) {
-            p7dVar.p = true;
-            z = p7dVar.o;
-        }
-        p7dVar.a();
-        if (z) {
-            p7dVar.f();
-        }
-        while (true) {
-            int i = i();
-            if (i != 1) {
-                if (i == 3) {
-                    try {
-                        this.a.i.flush();
-                    } catch (IOException unused) {
-                    }
-                } else if (i != 2) {
-                    try {
-                        h(false);
-                    } catch (q7d unused2) {
-                    }
-                } else {
-                    continue;
-                }
-            }
-            try {
-                h(true);
-                return;
-            } catch (q7d unused3) {
-                return;
-            }
-        }
-    }
-
-    public final void d() {
-        p7d p7dVar = this.a;
-        t7d t7dVar = this.e;
-        synchronized (p7dVar.g) {
-            p7dVar.r = true;
-            p7dVar.t = t7dVar;
-            if (!p7dVar.q) {
-                return;
-            }
-            p7dVar.d();
-        }
-    }
-
-    public final void e(t7d t7dVar) {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        Interpolator interpolator;
+        long j;
+        int[] iArr;
         boolean z;
         boolean z2;
-        boolean z3;
-        synchronized (this) {
-            if (this.f) {
-                return;
+        if (!view.isLaidOut()) {
+            this.b = edd.h(view, windowInsets);
+            if (view.getTag(2131296689) != null) {
+                return windowInsets;
             }
-            if (!this.d && this.e == null) {
-                int i = t7dVar.e;
-                if (8 <= i && i <= 15) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (!z3) {
-                    this.a.getClass();
-                }
+            return view.onApplyWindowInsets(windowInsets);
+        }
+        edd h = edd.h(view, windowInsets);
+        bdd bddVar = h.a;
+        edd eddVar = this.b;
+        if (eddVar == null) {
+            WeakHashMap weakHashMap = jrc.a;
+            eddVar = crc.a(view);
+            this.b = eddVar;
+        }
+        if (eddVar == null) {
+            this.b = h;
+            if (view.getTag(2131296689) == null) {
+                return view.onApplyWindowInsets(windowInsets);
             }
-            int i2 = t7dVar.e;
-            if (i2 == 9 || i2 == 10) {
-                z = true;
+        } else {
+            ccd i = lcd.i(view);
+            if (i != null && Objects.equals(i.a, h)) {
+                if (view.getTag(2131296689) == null) {
+                    return view.onApplyWindowInsets(windowInsets);
+                }
             } else {
-                z = false;
-            }
-            if (z) {
-                LinkedList linkedList = this.b;
-                Iterator it = linkedList.iterator();
-                int i3 = 0;
-                while (it.hasNext()) {
-                    int i4 = ((t7d) it.next()).e;
-                    if (i4 == 9 || i4 == 10) {
-                        z2 = true;
+                int[] iArr2 = new int[1];
+                int[] iArr3 = new int[1];
+                edd eddVar2 = this.b;
+                int i2 = 1;
+                while (i2 <= 512) {
+                    sw5 f = bddVar.f(i2);
+                    sw5 f2 = eddVar2.a.f(i2);
+                    int i3 = f.a;
+                    int i4 = f.d;
+                    int i5 = f.c;
+                    int i6 = f.b;
+                    int i7 = f2.a;
+                    int i8 = f2.d;
+                    int i9 = f2.c;
+                    int i10 = f2.b;
+                    if (i3 <= i7 && i6 <= i10 && i5 <= i9 && i4 <= i8) {
+                        iArr = iArr2;
+                        z = false;
                     } else {
+                        iArr = iArr2;
+                        z = true;
+                    }
+                    if (i3 >= i7 && i6 >= i10 && i5 >= i9 && i4 >= i8) {
                         z2 = false;
+                    } else {
+                        z2 = true;
                     }
-                    if (!z2) {
-                        break;
+                    if (z != z2) {
+                        if (z) {
+                            iArr[0] = iArr[0] | i2;
+                        } else {
+                            iArr3[0] = iArr3[0] | i2;
+                        }
                     }
-                    i3++;
+                    i2 <<= 1;
+                    iArr2 = iArr;
                 }
-                linkedList.add(i3, t7dVar);
-            } else {
-                this.b.addLast(t7dVar);
-            }
-            notifyAll();
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-            this.d = true;
-            notifyAll();
-        }
-    }
-
-    public final void g(t7d t7dVar) {
-        int i;
-        byte[] bArr;
-        byte[] bArr2;
-        ee8 ee8Var = this.c;
-        boolean z = true;
-        if (ee8Var != null && (((i = t7dVar.e) == 1 || i == 2) && t7dVar.a && !t7dVar.b && (bArr = t7dVar.g) != null && bArr.length != 0)) {
-            try {
-                bArr2 = ee8Var.b(bArr);
-            } catch (q7d unused) {
-                bArr2 = bArr;
-            }
-            if (bArr.length > bArr2.length) {
-                t7dVar.c(bArr2);
-                t7dVar.b = true;
-            }
-        }
-        ArrayList arrayList = (ArrayList) this.a.d.u();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            e95 e95Var = (e95) obj;
-            try {
-                try {
-                    e95Var.getClass();
-                } catch (Throwable unused2) {
-                    e95Var.getClass();
-                }
-            } catch (Throwable unused3) {
-            }
-        }
-        if (this.e != null) {
-            ArrayList arrayList2 = (ArrayList) this.a.d.u();
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                e95 e95Var2 = (e95) obj2;
-                try {
-                    try {
-                        e95Var2.getClass();
-                    } catch (Throwable unused4) {
-                        e95Var2.getClass();
-                    }
-                } catch (Throwable unused5) {
-                }
-            }
-            return;
-        }
-        int i4 = t7dVar.e;
-        if (i4 == 8) {
-            this.e = t7dVar;
-        }
-        if (i4 == 8) {
-            k89 k89Var = this.a.b;
-            synchronized (k89Var) {
-                int i5 = k89Var.b;
-                if (i5 != 4 && i5 != 5) {
-                    k89Var.b = 4;
-                    if (k89Var.c == 1) {
-                        k89Var.c = 3;
+                int i11 = iArr2[0];
+                int i12 = iArr3[0];
+                int i13 = i11 | i12;
+                if (i13 == 0) {
+                    this.b = h;
+                    if (view.getTag(2131296689) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
                     }
                 } else {
-                    z = false;
-                }
-            }
-            if (z) {
-                this.a.d.f();
-            }
-        }
-        try {
-            this.a.i.a(t7dVar);
-            ArrayList arrayList3 = (ArrayList) this.a.d.u();
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                e95 e95Var3 = (e95) obj3;
-                try {
-                    try {
-                        e95Var3.getClass();
-                    } catch (Throwable unused6) {
-                        e95Var3.getClass();
+                    edd eddVar3 = this.b;
+                    if ((i11 & 8) != 0) {
+                        interpolator = lcd.e;
+                    } else if ((i12 & 8) != 0) {
+                        interpolator = lcd.f;
+                    } else if ((i11 & 519) != 0) {
+                        interpolator = lcd.g;
+                    } else if ((i12 & 519) != 0) {
+                        interpolator = lcd.h;
+                    } else {
+                        interpolator = null;
                     }
-                } catch (Throwable unused7) {
-                }
-            }
-        } catch (IOException e) {
-            q7d q7dVar = new q7d(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
-            hl4 hl4Var = this.a.d;
-            hl4Var.d(q7dVar);
-            ArrayList arrayList4 = (ArrayList) hl4Var.u();
-            int size4 = arrayList4.size();
-            while (i2 < size4) {
-                Object obj4 = arrayList4.get(i2);
-                i2++;
-                e95 e95Var4 = (e95) obj4;
-                try {
-                    try {
-                        e95Var4.getClass();
-                    } catch (Throwable unused8) {
-                        e95Var4.getClass();
+                    if ((i13 & 8) != 0) {
+                        j = 160;
+                    } else {
+                        j = 250;
                     }
-                } catch (Throwable unused9) {
+                    pcd pcdVar = new pcd(i13, interpolator, j);
+                    pcdVar.a.d(0.0f);
+                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(pcdVar.a.a());
+                    sw5 f3 = bddVar.f(i13);
+                    sw5 f4 = eddVar3.a.f(i13);
+                    int min = Math.min(f3.a, f4.a);
+                    int i14 = f3.b;
+                    int i15 = f4.b;
+                    int min2 = Math.min(i14, i15);
+                    int i16 = f3.c;
+                    int i17 = f4.c;
+                    int min3 = Math.min(i16, i17);
+                    int i18 = f3.d;
+                    int i19 = f4.d;
+                    jgc jgcVar = new jgc(sw5.b(min, min2, min3, Math.min(i18, i19)), sw5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), (byte) 6);
+                    lcd.f(view, pcdVar, h, false);
+                    duration.addUpdateListener(new jcd(pcdVar, h, eddVar3, i13, view));
+                    duration.addListener(new w88((Object) pcdVar, view, (byte) 27));
+                    re1 re1Var = new re1(view, pcdVar, jgcVar, duration, (byte) 1);
+                    if (view != null) {
+                        z18 z18Var = new z18(view, re1Var);
+                        view.getViewTreeObserver().addOnPreDrawListener(z18Var);
+                        view.addOnAttachStateChangeListener(z18Var);
+                    } else {
+                        oad.f("view == null");
+                    }
+                    this.b = h;
+                    if (view.getTag(2131296689) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
                 }
             }
-            throw q7dVar;
         }
-    }
-
-    public final void h(boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kcd.h(boolean):void");
-    }
-
-    public final int i() {
-        synchronized (this) {
-            if (this.d) {
-                return 1;
-            }
-            if (this.e != null) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                }
-            }
-            if (this.d) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                return 2;
-            }
-            return 0;
-        }
+        return windowInsets;
     }
 }

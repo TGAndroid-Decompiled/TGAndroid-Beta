@@ -1,16 +1,7 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-public final class r9d {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public ao2 i;
+import android.net.Uri;
+import android.webkit.WebView;
+public interface r9d {
+    void i(WebView webView, oy oyVar, Uri uri, boolean z, n16 n16Var);
 }

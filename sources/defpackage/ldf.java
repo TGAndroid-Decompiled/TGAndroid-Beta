@@ -1,231 +1,38 @@
 package defpackage;
-
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class ldf extends yia {
-    public final byte b = 0;
-    public final AbstractMap c;
-
-    public ldf(jvf jvfVar, kr2 kr2Var) {
-        super((byte) 1);
-        kr2Var.getClass();
-        this.c = kr2Var;
-    }
-
-    @Override
-    public final void clear() {
-        switch (this.b) {
-            case 0:
-                ((e3) this.c).clear();
-                return;
-            default:
-                Iterator it = iterator();
-                while (true) {
-                    ukf ukfVar = (ukf) it;
-                    if (ukfVar.hasNext()) {
-                        ukfVar.next();
-                        ukfVar.remove();
-                    } else {
-                        return;
-                    }
-                }
-        }
-    }
+public final class ldf implements cz7 {
+    public static final ldf a = new Object();
+    public static final pe4 b = new pe4("appId", o40.o(c4c.p(nxd.class, new ivd(1))));
+    public static final pe4 c = new pe4("appVersion", o40.o(c4c.p(nxd.class, new ivd(2))));
+    public static final pe4 d = new pe4("firebaseProjectId", o40.o(c4c.p(nxd.class, new ivd(3))));
+    public static final pe4 e = new pe4("mlSdkVersion", o40.o(c4c.p(nxd.class, new ivd(4))));
+    public static final pe4 f = new pe4("tfliteSchemaVersion", o40.o(c4c.p(nxd.class, new ivd(5))));
+    public static final pe4 g = new pe4("gcmSenderId", o40.o(c4c.p(nxd.class, new ivd(6))));
+    public static final pe4 h = new pe4("apiKey", o40.o(c4c.p(nxd.class, new ivd(7))));
+    public static final pe4 i = new pe4("languages", o40.o(c4c.p(nxd.class, new ivd(8))));
+    public static final pe4 j = new pe4("mlSdkInstanceId", o40.o(c4c.p(nxd.class, new ivd(9))));
+    public static final pe4 k = new pe4("isClearcutClient", o40.o(c4c.p(nxd.class, new ivd(10))));
+    public static final pe4 l = new pe4("isStandaloneMlkit", o40.o(c4c.p(nxd.class, new ivd(11))));
+    public static final pe4 m = new pe4("isJsonLogging", o40.o(c4c.p(nxd.class, new ivd(12))));
+    public static final pe4 n = new pe4("buildLevel", o40.o(c4c.p(nxd.class, new ivd(13))));
+    public static final pe4 o = new pe4("optionalModuleVersion", o40.o(c4c.p(nxd.class, new ivd(14))));
 
     @Override
-    public final boolean contains(Object obj) {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    return ((kr2) ((e3) abstractMap).d).entrySet().contains(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            default:
-                return ((kr2) abstractMap).containsKey(obj);
-        }
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        switch (this.b) {
-            case 1:
-                return ((kr2) this.c).keySet().containsAll(collection);
-            default:
-                return super.containsAll(collection);
-        }
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        switch (this.b) {
-            case 1:
-                if (this != obj && !((kr2) this.c).keySet().equals(obj)) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.equals(obj);
-        }
-    }
-
-    @Override
-    public final int hashCode() {
-        switch (this.b) {
-            case 1:
-                return ((kr2) this.c).keySet().hashCode();
-            default:
-                return super.hashCode();
-        }
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((e3) abstractMap).isEmpty();
-            default:
-                return ((kr2) abstractMap).isEmpty();
-        }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return new d3((e3) abstractMap, (byte) 0);
-            default:
-                return new ukf(this, ((kr2) abstractMap).entrySet().iterator());
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                if (!contains(obj)) {
-                    return false;
-                }
-                Map.Entry entry = (Map.Entry) obj;
-                entry.getClass();
-                Object key = entry.getKey();
-                kr2 kr2Var = ((jvf) ((e3) abstractMap).e).c;
-                kr2Var.getClass();
-                try {
-                    obj2 = kr2Var.remove(key);
-                } catch (ClassCastException | NullPointerException unused) {
-                    obj2 = null;
-                }
-                Collection collection = (Collection) obj2;
-                if (collection != null) {
-                    collection.size();
-                    collection.clear();
-                }
-                return true;
-            default:
-                Collection collection2 = (Collection) ((kr2) abstractMap).remove(obj);
-                if (collection2 == null) {
-                    return false;
-                }
-                int size = collection2.size();
-                collection2.clear();
-                if (size <= 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return lef.a(this, collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    boolean z = false;
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
-                    return z;
-                }
-            default:
-                return super.removeAll(collection);
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        int i;
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return super.retainAll(collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    int size = collection.size();
-                    if (size < 3) {
-                        if (size >= 0) {
-                            i = size + 1;
-                        } else {
-                            ih6.i(gp9.k(size, "expectedSize cannot be negative but was: "));
-                            return false;
-                        }
-                    } else if (size < 1073741824) {
-                        i = (int) Math.ceil(size / 0.75d);
-                    } else {
-                        i = Integer.MAX_VALUE;
-                    }
-                    HashSet hashSet = new HashSet(i);
-                    for (Object obj : collection) {
-                        if (contains(obj) && (obj instanceof Map.Entry)) {
-                            hashSet.add(((Map.Entry) obj).getKey());
-                        }
-                    }
-                    jvf jvfVar = (jvf) ((e3) this.c).e;
-                    ldf ldfVar = jvfVar.a;
-                    if (ldfVar == null) {
-                        ldfVar = new ldf(jvfVar, jvfVar.c);
-                        jvfVar.a = ldfVar;
-                    }
-                    return ldfVar.retainAll(hashSet);
-                }
-            default:
-                return super.retainAll(collection);
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((kr2) ((e3) abstractMap).d).size();
-            default:
-                return ((kr2) abstractMap).size();
-        }
-    }
-
-    public ldf(e3 e3Var) {
-        super((byte) 1);
-        this.c = e3Var;
+    public final void a(Object obj, Object obj2) {
+        hsf hsfVar = (hsf) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, hsfVar.a);
+        dz7Var.a(c, hsfVar.b);
+        dz7Var.a(d, null);
+        dz7Var.a(e, hsfVar.c);
+        dz7Var.a(f, hsfVar.d);
+        dz7Var.a(g, null);
+        dz7Var.a(h, null);
+        dz7Var.a(i, hsfVar.e);
+        dz7Var.a(j, hsfVar.f);
+        dz7Var.a(k, hsfVar.g);
+        dz7Var.a(l, hsfVar.h);
+        dz7Var.a(m, hsfVar.i);
+        dz7Var.a(n, hsfVar.j);
+        dz7Var.a(o, hsfVar.k);
     }
 }

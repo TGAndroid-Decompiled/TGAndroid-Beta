@@ -1,36 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
-public final class ibc extends ye9 {
-    public final xbc g3;
+import org.telegram.tgnet.TLRPC;
+public final class ibc extends yhc {
+    public static final int b = 0;
 
-    public ibc(xbc xbcVar, Context context) {
-        super(context, null);
-        this.g3 = xbcVar;
+    static {
+        yhc.h(new yhc());
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            xbc xbcVar = this.g3;
-            if (y < xbcVar.B0(true) - getTop()) {
-                xbcVar.dismiss();
-                return true;
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        boolean z2;
+        jbc jbcVar = (jbc) view;
+        boolean z3 = false;
+        if (zhcVar.s) {
+            jbcVar.e();
+        } else {
+            Object obj = zhcVar.H;
+            if (obj == null) {
+                if (zhcVar.C == -2) {
+                    jbcVar.b(zhcVar.r, zhcVar.e);
+                } else {
+                    if ((zhcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    jbcVar.c(z2, zhcVar.r, zhcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (!zhcVar.J) {
+                    jbcVar.f((TLRPC.TL_forumTopic) obj, zhcVar.e);
+                } else {
+                    jbcVar.a(zhcVar.y, (TLRPC.TL_forumTopic) obj, zhcVar.e);
+                }
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (pjcVar != null && pjcVar.l3 && jbcVar.F) {
+            z3 = true;
+        }
+        jbcVar.setReorder(z3);
     }
 
     @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new jbc(i, rxbVar, context);
     }
 }

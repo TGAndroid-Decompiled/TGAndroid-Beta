@@ -1,53 +1,85 @@
 package defpackage;
-public final class pa3 extends hob implements rv4 {
+public final class pa3 extends spb implements ew4 {
     public final byte a;
-    public byte b;
-    public boolean c;
-    public final va3 d;
-    public final int e;
-    public Object f;
+    public boolean b;
+    public final Object c;
 
-    public pa3(va3 va3Var, int i, dz2 dz2Var, byte b) {
-        super(2, dz2Var);
+    public pa3(Object obj, qz2 qz2Var, byte b) {
+        super(2, qz2Var);
         this.a = b;
-        this.d = va3Var;
-        this.e = i;
+        this.c = obj;
     }
 
     @Override
-    public final dz2 create(Object obj, dz2 dz2Var) {
+    public final qz2 create(Object obj, qz2 qz2Var) {
         byte b = this.a;
-        int i = this.e;
-        va3 va3Var = this.d;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                pa3 pa3Var = new pa3(va3Var, i, dz2Var, (byte) 0);
-                pa3Var.c = ((Boolean) obj).booleanValue();
-                return pa3Var;
+                return new pa3((jb3) obj2, qz2Var, (byte) 0);
             default:
-                pa3 pa3Var2 = new pa3(va3Var, i, dz2Var, (byte) 1);
-                pa3Var2.c = ((Boolean) obj).booleanValue();
-                return pa3Var2;
+                return new pa3((l16) obj2, qz2Var, (byte) 1);
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        mhc mhcVar = mhc.a;
-        Boolean bool = (Boolean) obj;
-        bool.booleanValue();
-        dz2 dz2Var = (dz2) obj2;
+        fjc fjcVar = fjc.a;
         switch (b) {
             case 0:
-                return ((pa3) create(bool, dz2Var)).invokeSuspend(mhcVar);
+                return ((pa3) create((iq4) obj, (qz2) obj2)).invokeSuspend(fjcVar);
             default:
-                return ((pa3) create(bool, dz2Var)).invokeSuspend(mhcVar);
+                return ((pa3) create((l03) obj, (qz2) obj2)).invokeSuspend(fjcVar);
         }
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pa3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        m03 m03Var = m03.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        q8f.b(obj);
+                    } else {
+                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    q8f.b(obj);
+                    this.b = true;
+                    if (((jb3) obj2).e(this) == m03Var) {
+                        return m03Var;
+                    }
+                }
+                return fjc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        q8f.b(obj);
+                    } else {
+                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    q8f.b(obj);
+                    hq4 data = ((l16) obj2).c.a.getData();
+                    this.b = true;
+                    obj = uxe.b(data, this);
+                    if (obj == m03Var) {
+                        return m03Var;
+                    }
+                }
+                aq7 aq7Var = (aq7) obj;
+                if (aq7Var != null) {
+                    return aq7Var.a();
+                }
+                return w54.a;
+        }
     }
 }

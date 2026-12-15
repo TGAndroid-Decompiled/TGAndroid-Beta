@@ -1,7 +1,49 @@
 package defpackage;
-public final class qu extends vva {
+
+import org.telegram.ui.o;
+public final class qu extends k4e {
+    public final byte a;
+    public final Object b;
+
+    public qu(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
     @Override
-    public final int p() {
-        return -1;
+    public final void a() {
+        switch (this.a) {
+            case 3:
+                ((qna) this.b).P1 = true;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean b() {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                o oVar = (o) obj;
+                yvb yvbVar = oVar.R0;
+                if (yvbVar == null || !yvbVar.w()) {
+                    return true;
+                }
+                oVar.R0.e(false);
+                return false;
+            case 1:
+                z = ((ya5) obj).m;
+                break;
+            case 2:
+                z = ((qb5) obj).d;
+                break;
+            default:
+                return super.b();
+        }
+        return !z;
     }
 }

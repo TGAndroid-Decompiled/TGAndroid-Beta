@@ -1,50 +1,55 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class k1c extends mg0 {
-    public final byte i;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class k1c extends rb9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    public k1c(byte b) {
-        this.i = b;
+    static {
+        String str = gmc.a;
+        d = "1";
+        e = "2";
     }
 
-    public static void m(int i, ByteBuffer byteBuffer) {
-        int floatToIntBits;
-        float f = (float) (i * 4.656612875245797E-10d);
-        if (Float.isNaN(f)) {
-            floatToIntBits = 0;
-        } else {
-            floatToIntBits = Float.floatToIntBits(f);
-        }
-        byteBuffer.putInt(floatToIntBits);
-    }
-
-    @Override
-    public final void d(java.nio.ByteBuffer r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k1c.d(java.nio.ByteBuffer):void");
+    public k1c() {
+        this.b = false;
+        this.c = false;
     }
 
     @Override
-    public final s30 h(s30 s30Var) {
-        switch (this.i) {
-            case 0:
-                int i = s30Var.c;
-                if (nkc.N(i)) {
-                    if (i != 4) {
-                        return new s30(s30Var.a, s30Var.b, 4);
-                    }
-                    return s30.e;
-                }
-                throw new v30(s30Var);
-            default:
-                int i2 = s30Var.c;
-                if (nkc.N(i2)) {
-                    if (i2 != 2) {
-                        return new s30(s30Var.a, s30Var.b, 2);
-                    }
-                    return s30.e;
-                }
-                throw new v30(s30Var);
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(rb9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof k1c) {
+            k1c k1cVar = (k1c) obj;
+            if (this.c == k1cVar.c && this.b == k1cVar.b) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public k1c(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

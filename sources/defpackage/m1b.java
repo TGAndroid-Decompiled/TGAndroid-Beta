@@ -1,43 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class m1b extends LinearLayout {
+import org.telegram.tgnet.tl.TL_stars;
+public final class m1b implements Runnable {
     public final byte a;
-    public final d3b b;
+    public final s6b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public m1b(d3b d3bVar, Context context, byte b) {
-        super(context);
+    public m1b(s6b s6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = d3bVar;
+        this.b = s6bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final void run() {
         byte b = this.a;
-        d3b d3bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        s6b s6bVar = this.b;
         switch (b) {
             case 0:
-                if (!d3bVar.W2.c(0)) {
-                    return false;
+                if (s6bVar instanceof ul9) {
+                    ((ul9) s6bVar).s(tL_starGiftUnique);
+                    return;
                 }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!d3bVar.W2.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!d3bVar.W2.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                return;
             default:
-                if (!d3bVar.W2.c(3)) {
-                    return false;
+                if (s6bVar instanceof ul9) {
+                    ((ul9) s6bVar).s(tL_starGiftUnique);
+                    return;
                 }
-                return super.dispatchTouchEvent(motionEvent);
+                return;
         }
     }
 }

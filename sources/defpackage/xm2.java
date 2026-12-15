@@ -1,352 +1,207 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class xm2 {
-    public static final Logger f = Logger.getLogger(xm2.class.getName());
-    public static final boolean g = jic.e;
-    public a55 a;
-    public final byte[] b;
-    public final int c;
-    public int d;
-    public final tgc e;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public abstract class xm2 {
+    public static int c;
+    public static final qv8 a = new qv8(new p32((byte) 15), new p32((byte) 16));
+    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
+    public static final Object d = new Object();
+    public static final ArrayList e = new ArrayList();
 
-    public xm2(tgc tgcVar, int i) {
-        if (i >= 0) {
-            int max = Math.max(i, 20);
-            this.b = new byte[max];
-            this.c = max;
-            this.e = tgcVar;
+    public static void a(Spannable spannable, int i, int i2, w86 w86Var) {
+        Object[] spans;
+        qm2[] qm2VarArr;
+        Object[] spans2;
+        vm2[] vm2VarArr;
+        if (i != i2) {
+            boolean z = spannable instanceof rm2;
+            if (z) {
+                int i3 = rm2.b;
+                spans = ((rm2) spannable).c(i, i2, qm2.class);
+            } else {
+                spans = spannable.getSpans(i, i2, qm2.class);
+            }
+            for (qm2 qm2Var : (qm2[]) spans) {
+                d(spannable, i, i2, qm2Var);
+                spannable.removeSpan(qm2Var);
+            }
+            if (z) {
+                int i4 = rm2.b;
+                spans2 = ((rm2) spannable).c(i, i2, vm2.class);
+            } else {
+                spans2 = spannable.getSpans(i, i2, vm2.class);
+            }
+            for (vm2 vm2Var : (vm2[]) spans2) {
+                d(spannable, i, i2, vm2Var);
+                spannable.removeSpan(vm2Var);
+            }
+            if (w86Var != null) {
+                int[] b2 = w86Var.b();
+                for (int i5 = 0; i5 < b2.length; i5 += 3) {
+                    int i6 = b2[i5] + i;
+                    int i7 = b2[i5 + 1] + i;
+                    int i8 = b2[i5 + 2];
+                    if (i6 >= i && i7 <= i2 && i6 < i7) {
+                        int i9 = i8 & 255;
+                        if (i9 != 0) {
+                            spannable.setSpan(new qm2(i9), i6, i7, 33);
+                        }
+                        if ((i8 & 768) != 0) {
+                            spannable.setSpan(new vm2(i8), i6, i7, 33);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public static SpannableString b(CharSequence charSequence, String str) {
+        boolean z;
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        String b2 = qv8.b(str);
+        if (!b2.isEmpty() && charSequence.length() != 0) {
+            String charSequence2 = charSequence.toString();
+            pm2 pm2Var = new pm2(b2, charSequence2);
+            if (!(charSequence instanceof Spanned) && charSequence2.length() <= 65536) {
+                z = true;
+            } else {
+                z = false;
+            }
+            LinkedHashMap linkedHashMap = b;
+            synchronized (linkedHashMap) {
+                if (z) {
+                    SpannableString spannableString = (SpannableString) linkedHashMap.get(pm2Var);
+                    if (spannableString != null) {
+                        return spannableString;
+                    }
+                }
+                rm2 rm2Var = new rm2(charSequence);
+                if (z) {
+                    linkedHashMap.put(pm2Var, rm2Var);
+                    c += charSequence2.length();
+                    while (true) {
+                        LinkedHashMap linkedHashMap2 = b;
+                        if (linkedHashMap2.size() <= 8 && c <= 65536) {
+                            break;
+                        }
+                        Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+                        c -= ((pm2) entry.getKey()).b.length();
+                        linkedHashMap2.remove(entry.getKey());
+                    }
+                }
+                c(rm2Var, 0, rm2Var.length(), b2);
+                return rm2Var;
+            }
+        }
+        return new SpannableString(charSequence);
+    }
+
+    public static void c(Spannable spannable, final int i, final int i2, String str) {
+        wm2 wm2Var;
+        pv8 pv8Var;
+        if (spannable == null) {
             return;
         }
-        ih6.i("bufferSize must be >= 0");
-        throw null;
-    }
-
-    public static int f(String str) {
-        int length;
-        try {
-            length = mkc.a(str);
-        } catch (lkc unused) {
-            length = str.getBytes(ax5.a).length;
-        }
-        return h(length) + length;
-    }
-
-    public static int g(int i) {
-        return h(i << 3);
-    }
-
-    public static int h(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int i(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public final void A(int i, int i2) {
-        C((i << 3) | i2);
-    }
-
-    public final void B(int i, int i2) {
-        k(20);
-        c(i, 0);
-        d(i2);
-    }
-
-    public final void C(int i) {
-        k(5);
-        d(i);
-    }
-
-    public final void D(int i, long j) {
-        k(20);
-        c(i, 0);
-        e(j);
-    }
-
-    public final void E(long j) {
-        k(10);
-        e(j);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        int i3 = i2 + 1;
-        this.d = i3;
-        byte[] bArr = this.b;
-        bArr[i2] = (byte) (i & 255);
-        int i4 = i2 + 2;
-        this.d = i4;
-        bArr[i3] = (byte) ((i >> 8) & 255);
-        int i5 = i2 + 3;
-        this.d = i5;
-        bArr[i4] = (byte) ((i >> 16) & 255);
-        this.d = i2 + 4;
-        bArr[i5] = (byte) ((i >> 24) & 255);
-    }
-
-    public final void b(long j) {
-        int i = this.d;
-        int i2 = i + 1;
-        this.d = i2;
-        byte[] bArr = this.b;
-        bArr[i] = (byte) (j & 255);
-        int i3 = i + 2;
-        this.d = i3;
-        bArr[i2] = (byte) ((j >> 8) & 255);
-        int i4 = i + 3;
-        this.d = i4;
-        bArr[i3] = (byte) ((j >> 16) & 255);
-        int i5 = i + 4;
-        this.d = i5;
-        bArr[i4] = (byte) ((j >> 24) & 255);
-        int i6 = i + 5;
-        this.d = i6;
-        bArr[i5] = (byte) (((int) (j >> 32)) & 255);
-        int i7 = i + 6;
-        this.d = i7;
-        bArr[i6] = (byte) (((int) (j >> 40)) & 255);
-        int i8 = i + 7;
-        this.d = i8;
-        bArr[i7] = (byte) (((int) (j >> 48)) & 255);
-        this.d = i + 8;
-        bArr[i8] = (byte) (((int) (j >> 56)) & 255);
-    }
-
-    public final void c(int i, int i2) {
-        d((i << 3) | i2);
-    }
-
-    public final void d(int i) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                int i2 = i & (-128);
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    jic.j(bArr, i3, (byte) i);
-                    return;
+        if (i >= 0 && i2 >= i && i2 <= spannable.length()) {
+            final tm2 tm2Var = new tm2(spannable.subSequence(i, i2).toString());
+            final long j = (i << 32) | (i2 & 4294967295L);
+            synchronized (d) {
+                ArrayList arrayList = e;
+                Iterator it = arrayList.iterator();
+                while (true) {
+                    if (it.hasNext()) {
+                        wm2Var = (wm2) it.next();
+                        Spannable spannable2 = (Spannable) wm2Var.a.get();
+                        if (spannable2 == null) {
+                            it.remove();
+                        } else if (spannable2 == spannable) {
+                            break;
+                        }
+                    } else {
+                        wm2Var = new wm2(spannable);
+                        arrayList.add(wm2Var);
+                        break;
+                    }
                 }
-                this.d = i3 + 1;
-                jic.j(bArr, i3, (byte) ((i | 128) & 255));
-                i >>>= 7;
-            }
-        } else {
-            while (true) {
-                int i4 = i & (-128);
-                int i5 = this.d;
-                if (i4 == 0) {
-                    this.d = i5 + 1;
-                    bArr[i5] = (byte) i;
-                    return;
+                tm2 tm2Var2 = (tm2) wm2Var.b.put(Long.valueOf(j), tm2Var);
+                if (tm2Var2 != null && (pv8Var = tm2Var2.b) != null) {
+                    pv8Var.a = null;
                 }
-                this.d = i5 + 1;
-                bArr[i5] = (byte) ((i | 128) & 255);
-                i >>>= 7;
             }
-        }
-    }
-
-    public final void e(long j) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                int i = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
-                int i2 = this.d;
-                if (i == 0) {
-                    this.d = i2 + 1;
-                    jic.j(bArr, i2, (byte) j);
-                    return;
+            final wm2 wm2Var2 = wm2Var;
+            pv8 d2 = a.d(tm2Var.a, str, new nv8() {
+                @Override
+                public final void a(vt4 vt4Var) {
+                    boolean z;
+                    wm2 wm2Var3 = wm2.this;
+                    long j2 = j;
+                    tm2 tm2Var3 = tm2Var;
+                    int i3 = i;
+                    int i4 = i2;
+                    synchronized (xm2.d) {
+                        Spannable spannable3 = (Spannable) wm2Var3.a.get();
+                        if (spannable3 != null && wm2Var3.b.get(Long.valueOf(j2)) == tm2Var3) {
+                            if ((spannable3 instanceof rm2) && !((rm2) spannable3).a) {
+                                xm2.a(spannable3, i3, i4, (w86) vt4Var.b);
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            bm.f3(new nm2(wm2Var3, j2, tm2Var3, i3, i4, z, vt4Var));
+                        }
+                    }
                 }
-                this.d = i2 + 1;
-                jic.j(bArr, i2, (byte) ((((int) j) | 128) & 255));
-                j >>>= 7;
-            }
-        } else {
-            while (true) {
-                int i3 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
-                int i4 = this.d;
-                if (i3 == 0) {
-                    this.d = i4 + 1;
-                    bArr[i4] = (byte) j;
-                    return;
+            });
+            synchronized (d) {
+                if (wm2Var2.b.get(Long.valueOf(j)) == tm2Var) {
+                    tm2Var.b = d2;
+                } else {
+                    d2.a = null;
                 }
-                this.d = i4 + 1;
-                bArr[i4] = (byte) ((((int) j) | 128) & 255);
-                j >>>= 7;
             }
-        }
-    }
-
-    public final void j() {
-        this.e.a.write(this.b, 0, this.d);
-        this.d = 0;
-    }
-
-    public final void k(int i) {
-        if (this.c - this.d < i) {
-            j();
-        }
-    }
-
-    public final void l(byte b) {
-        if (this.d == this.c) {
-            j();
-        }
-        int i = this.d;
-        this.d = i + 1;
-        this.b[i] = b;
-    }
-
-    public final void m(byte[] bArr, int i, int i2) {
-        int i3 = this.d;
-        int i4 = this.c;
-        int i5 = i4 - i3;
-        byte[] bArr2 = this.b;
-        if (i5 >= i2) {
-            System.arraycopy(bArr, i, bArr2, i3, i2);
-            this.d += i2;
             return;
         }
-        System.arraycopy(bArr, i, bArr2, i3, i5);
-        int i6 = i + i5;
-        int i7 = i2 - i5;
-        this.d = i4;
-        j();
-        if (i7 <= i4) {
-            System.arraycopy(bArr, i6, bArr2, 0, i7);
-            this.d = i7;
-            return;
-        }
-        this.e.a.write(bArr, i6, i7);
+        throw new IndexOutOfBoundsException();
     }
 
-    public final void n(int i, boolean z) {
-        k(11);
-        c(i, 0);
-        byte b = z ? (byte) 1 : (byte) 0;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        this.b[i2] = b;
-    }
-
-    public final void o(int i, w61 w61Var) {
-        A(i, 2);
-        p(w61Var);
-    }
-
-    public final void p(w61 w61Var) {
-        C(w61Var.size());
-        w(w61Var.l(), w61Var.size(), w61Var.b);
-    }
-
-    public final void q(int i, int i2) {
-        k(14);
-        c(i, 5);
-        a(i2);
-    }
-
-    public final void r(int i) {
-        k(4);
-        a(i);
-    }
-
-    public final void s(int i, long j) {
-        k(18);
-        c(i, 1);
-        b(j);
-    }
-
-    public final void t(long j) {
-        k(8);
-        b(j);
-    }
-
-    public final void u(int i, int i2) {
-        k(20);
-        c(i, 0);
-        if (i2 >= 0) {
-            d(i2);
+    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
+        int spanStart;
+        int spanEnd;
+        Object vm2Var;
+        Object vm2Var2;
+        if (spannable instanceof rm2) {
+            rm2 rm2Var = (rm2) spannable;
+            int i3 = rm2.b;
+            spanStart = rm2Var.b(characterStyle);
+            spanEnd = rm2Var.a(characterStyle);
         } else {
-            e(i2);
+            spanStart = spannable.getSpanStart(characterStyle);
+            spanEnd = spannable.getSpanEnd(characterStyle);
         }
-    }
-
-    public final void v(int i) {
-        if (i >= 0) {
-            C(i);
-        } else {
-            E(i);
+        if (spanStart >= 0 && spanStart < i) {
+            if (characterStyle instanceof qm2) {
+                vm2Var2 = new qm2(((qm2) characterStyle).a);
+            } else {
+                vm2Var2 = new vm2(((vm2) characterStyle).b);
+            }
+            spannable.setSpan(vm2Var2, spanStart, Math.min(i, spanEnd), 33);
         }
-    }
-
-    public final void w(int i, int i2, byte[] bArr) {
-        m(bArr, i, i2);
-    }
-
-    public final void x(int i, p3 p3Var, t1a t1aVar) {
-        A(i, 2);
-        C(p3Var.a(t1aVar));
-        t1aVar.i(p3Var, this.a);
-    }
-
-    public final void y(int i, String str) {
-        A(i, 2);
-        z(str);
-    }
-
-    public final void z(String str) {
-        try {
-            int length = str.length() * 3;
-            int h = h(length);
-            int i = h + length;
-            int i2 = this.c;
-            if (i > i2) {
-                byte[] bArr = new byte[length];
-                int b = mkc.a.b(str, bArr, 0, length);
-                C(b);
-                m(bArr, 0, b);
-                return;
+        if (spanEnd > i2) {
+            if (characterStyle instanceof qm2) {
+                vm2Var = new qm2(((qm2) characterStyle).a);
+            } else {
+                vm2Var = new vm2(((vm2) characterStyle).b);
             }
-            if (i > i2 - this.d) {
-                j();
-            }
-            int h2 = h(str.length());
-            int i3 = this.d;
-            byte[] bArr2 = this.b;
-            try {
-                if (h2 == h) {
-                    int i4 = i3 + h2;
-                    this.d = i4;
-                    int b2 = mkc.a.b(str, bArr2, i4, i2 - i4);
-                    this.d = i3;
-                    d((b2 - i3) - h2);
-                    this.d = b2;
-                    return;
-                }
-                int a = mkc.a(str);
-                d(a);
-                this.d = mkc.a.b(str, bArr2, this.d, a);
-            } catch (ArrayIndexOutOfBoundsException e) {
-                throw new wm2(e);
-            } catch (lkc e2) {
-                this.d = i3;
-                throw e2;
-            }
-        } catch (lkc e3) {
-            f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(ax5.a);
-            try {
-                C(bytes.length);
-                w(0, bytes.length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new wm2(e4);
-            }
+            spannable.setSpan(vm2Var, Math.max(i2, spanStart), spanEnd, 33);
         }
     }
 }

@@ -1,26 +1,15 @@
 package defpackage;
-public final class l7d implements Runnable {
-    public final byte a;
-    public final o7d b;
 
-    public l7d(o7d o7dVar, byte b) {
-        this.a = b;
-        this.b = o7dVar;
-    }
+import java.util.TimeZone;
+public abstract class l7d {
+    public static String a;
+    public static k7d b;
 
-    private final void a() {
-        o7d o7dVar = this.b;
-        o7dVar.g();
-        synchronized (o7dVar.a) {
-            if (o7dVar.u) {
-                return;
-            }
-            am.g3(new l7d(o7dVar, (byte) 2), 1000L);
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
         }
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l7d.run():void");
+        return false;
     }
 }

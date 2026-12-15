@@ -1,12 +1,24 @@
 package defpackage;
-public interface gy7 {
-    gy7 a(be4 be4Var, Object obj);
+public final class gy7 extends n7a {
+    public final ly7 d;
 
-    gy7 d(be4 be4Var, boolean z);
+    public gy7(ly7 ly7Var) {
+        this.d = ly7Var;
+    }
 
-    gy7 e(be4 be4Var, int i);
+    @Override
+    public final void c(boolean z) {
+        this.d.a(!z);
+    }
 
-    gy7 f(be4 be4Var, double d);
-
-    gy7 g(be4 be4Var, long j);
+    @Override
+    public final CharSequence d() {
+        ly7 ly7Var = this.d;
+        rmc rmcVar = ly7Var.v0;
+        int i = ly7Var.I;
+        if (rmcVar != null) {
+            return (CharSequence) rmcVar.a(Integer.valueOf(i));
+        }
+        return ly7Var.d(i);
+    }
 }

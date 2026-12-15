@@ -1,36 +1,17 @@
 package defpackage;
+public final class bke implements cz7 {
+    public static final bke a = new Object();
 
-import java.util.Iterator;
-public final class bke extends fie {
-    public final transient nke s;
-    public final transient hke w;
-
-    public bke(nke nkeVar, hke hkeVar) {
-        super((byte) 5);
-        this.s = nkeVar;
-        this.w = hkeVar;
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

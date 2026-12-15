@@ -1,178 +1,89 @@
 package defpackage;
 
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
-public final class id3 extends m74 implements Runnable {
-    private static volatile Thread _thread;
-    private static volatile int debugStatus;
-    public static final id3 w;
-    public static final long x;
+import java.io.IOException;
+public final class id3 {
+    public final x41 a;
+    public final sk9 b;
+    public final gi0 c;
+    public final e93 d;
+    public final long e;
+    public final long f;
 
-    static {
-        Long l;
-        ?? m74Var = new m74();
-        w = m74Var;
-        m74Var.g(false);
-        try {
-            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
-        } catch (SecurityException unused) {
-            l = 1000L;
-        }
-        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    public id3(long j, sk9 sk9Var, gi0 gi0Var, x41 x41Var, long j2, e93 e93Var) {
+        this.e = j;
+        this.b = sk9Var;
+        this.c = gi0Var;
+        this.f = j2;
+        this.a = x41Var;
+        this.d = e93Var;
     }
 
-    @Override
-    public final nr3 a(long j, w0c w0cVar, qz2 qz2Var) {
-        long j2 = 0;
-        if (j > 0) {
-            if (j >= 9223372036854L) {
-                j2 = Long.MAX_VALUE;
+    public final id3 a(long j, sk9 sk9Var) {
+        long A0;
+        long j2;
+        e93 b = this.b.b();
+        e93 b2 = sk9Var.b();
+        if (b != null && b2 != null && b.i1() && b.Z1(j) != 0 && b2.Z1(j) != 0) {
+            long Z1 = b.Z1(j);
+            long P1 = b.P1();
+            long c = b.c(P1);
+            long j3 = Z1 + P1;
+            long j4 = j3 - 1;
+            long y = b.y(j4, j) + b.c(j4);
+            long P12 = b2.P1();
+            long c2 = b2.c(P12);
+            int i = (y > c2 ? 1 : (y == c2 ? 0 : -1));
+            long j5 = this.f;
+            if (i == 0) {
+                j2 = (j3 - P12) + j5;
+            } else if (i >= 0) {
+                if (c2 < c) {
+                    A0 = j5 - (b2.A0(c, j) - P1);
+                } else {
+                    A0 = (b.A0(c2, j) - P12) + j5;
+                }
+                j2 = A0;
             } else {
-                j2 = 1000000 * j;
+                throw new IOException();
             }
+            return new id3(j, sk9Var, this.c, this.a, j2, b2);
         }
-        if (j2 < 4611686018427387903L) {
-            long nanoTime = System.nanoTime();
-            j74 j74Var = new j74(j2 + nanoTime, w0cVar);
-            p(nanoTime, j74Var);
-            return j74Var;
-        }
-        return zt7.a;
+        return new id3(j, sk9Var, this.c, this.a, this.f, b2);
     }
 
-    @Override
-    public final void j(Runnable runnable) {
-        if (debugStatus != 4) {
-            super.j(runnable);
-            return;
+    public final long b(long j) {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        long j2 = this.e;
+        e93Var.getClass();
+        return (e93Var.g2(j2, j) + (e93Var.F(j2, j) + this.f)) - 1;
+    }
+
+    public final long c() {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.Z1(this.e);
+    }
+
+    public final long d(long j) {
+        long e = e(j);
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.y(j - this.f, this.e) + e;
+    }
+
+    public final long e(long j) {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.c(j - this.f);
+    }
+
+    public final boolean f(long j, long j2) {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        if (!e93Var.i1() && j2 != -9223372036854775807L && d(j) > j2) {
+            return false;
         }
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-    }
-
-    @Override
-    public final Thread m() {
-        Thread thread;
-        Thread thread2 = _thread;
-        if (thread2 == null) {
-            synchronized (this) {
-                thread = _thread;
-                if (thread == null) {
-                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
-                    _thread = thread;
-                    thread.setContextClassLoader(w.getClass().getClassLoader());
-                    thread.setDaemon(true);
-                    thread.start();
-                }
-            }
-            return thread;
-        }
-        return thread2;
-    }
-
-    @Override
-    public final void o(long j, k74 k74Var) {
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-    }
-
-    public final synchronized void q() {
-        boolean z;
-        int i = debugStatus;
-        if (i != 2 && i != 3) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            return;
-        }
-        debugStatus = 3;
-        Unsafe unsafe = ay.a;
-        unsafe.putObjectVolatile(this, m74.r, (Object) null);
-        unsafe.putObjectVolatile(this, m74.h, (Object) null);
-        notifyAll();
-    }
-
-    @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        boolean n;
-        mzb.a.set(this);
-        try {
-            synchronized (this) {
-                int i = debugStatus;
-                if (i != 2 && i != 3) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                if (z) {
-                    _thread = null;
-                    q();
-                    if (n()) {
-                    }
-                } else {
-                    debugStatus = 1;
-                    notifyAll();
-                    long j = Long.MAX_VALUE;
-                    while (true) {
-                        Thread.interrupted();
-                        long h = h();
-                        if (h == Long.MAX_VALUE) {
-                            long nanoTime = System.nanoTime();
-                            if (j == Long.MAX_VALUE) {
-                                j = x + nanoTime;
-                            }
-                            long j2 = j - nanoTime;
-                            if (j2 <= 0) {
-                                _thread = null;
-                                q();
-                                if (n()) {
-                                    return;
-                                }
-                            } else if (h > j2) {
-                                h = j2;
-                            }
-                        } else {
-                            j = Long.MAX_VALUE;
-                        }
-                        if (h > 0) {
-                            int i2 = debugStatus;
-                            if (i2 != 2 && i2 != 3) {
-                                z2 = false;
-                            } else {
-                                z2 = true;
-                            }
-                            if (z2) {
-                                if (n) {
-                                    return;
-                                }
-                            } else {
-                                LockSupport.parkNanos(this, h);
-                            }
-                        }
-                    }
-                }
-            }
-        } finally {
-            _thread = null;
-            q();
-            if (!n()) {
-                m();
-            }
-        }
-    }
-
-    @Override
-    public final void shutdown() {
-        debugStatus = 4;
-        super.shutdown();
-    }
-
-    @Override
-    public final String toString() {
-        return "DefaultExecutor";
+        return true;
     }
 }

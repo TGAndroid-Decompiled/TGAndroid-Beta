@@ -1,41 +1,47 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class q3b implements Runnable {
+public final class q3b {
     public final byte a;
-    public final r3b b;
+    public final byte b;
+    public float c;
 
-    public q3b(r3b r3bVar, byte b) {
-        this.a = b;
-        this.b = r3bVar;
+    public q3b(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        r3b r3bVar = this.b;
-        switch (b) {
-            case 0:
-                r3bVar.r = false;
-                r3bVar.invalidate();
-                r3bVar.a();
-                r3bVar.c();
-                return;
-            case 1:
-                r3bVar.invalidate();
-                return;
-            default:
-                r3bVar.setMessageCell(null);
-                ArrayList arrayList = r3bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((z99) obj).y(true);
-                }
-                arrayList.clear();
-                return;
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        } else if (b2 == i) {
+            return 1.0f - this.c;
+        } else {
+            return 0.0f;
         }
+    }
+
+    public final boolean b(int i) {
+        if (this.a != i && this.b != i) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
     }
 }

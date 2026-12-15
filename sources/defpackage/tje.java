@@ -1,24 +1,17 @@
 package defpackage;
+public final class tje implements cz7 {
+    public static final tje a = new Object();
 
-import android.os.Bundle;
-public final class tje extends cid {
-    public final rh0 g;
-
-    public tje(rh0 rh0Var, int i, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.g = rh0Var;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(av2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(av2 av2Var) {
-        rh0 rh0Var = this.g;
-        rh0Var.o.a(av2Var);
-        rh0Var.s(av2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

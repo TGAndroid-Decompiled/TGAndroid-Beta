@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class hj6 {
-    public static final zo a = zd4.r;
+
+import org.telegram.tgnet.TLRPC;
+public interface hj6 {
+    void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j);
 }

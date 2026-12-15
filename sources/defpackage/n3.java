@@ -10,7 +10,7 @@ public abstract class n3 implements Map.Entry {
             case 0:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
-                    if (z3f.a(getKey(), entry.getKey()) && z3f.a(getValue(), entry.getValue())) {
+                    if (w5f.a(getKey(), entry.getKey()) && w5f.a(getValue(), entry.getValue())) {
                         return true;
                     }
                 }
@@ -18,7 +18,7 @@ public abstract class n3 implements Map.Entry {
             case 1:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry2 = (Map.Entry) obj;
-                    if (aif.a(getKey(), entry2.getKey()) && aif.a(getValue(), entry2.getValue())) {
+                    if (ujf.a(getKey(), entry2.getKey()) && ujf.a(getValue(), entry2.getValue())) {
                         return true;
                     }
                 }
@@ -26,7 +26,7 @@ public abstract class n3 implements Map.Entry {
             default:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry3 = (Map.Entry) obj;
-                    if (iff.a(getKey(), entry3.getKey()) && iff.a(getValue(), entry3.getValue())) {
+                    if (bhf.a(getKey(), entry3.getKey()) && bhf.a(getValue(), entry3.getValue())) {
                         return true;
                     }
                 }
@@ -94,7 +94,7 @@ public abstract class n3 implements Map.Entry {
             case 1:
                 return getKey() + "=" + getValue();
             default:
-                return ah4.y(String.valueOf(getKey()), "=", String.valueOf(getValue()));
+                return go4.x(String.valueOf(getKey()), "=", String.valueOf(getValue()));
         }
     }
 }

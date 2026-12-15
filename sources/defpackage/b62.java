@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class b62 implements ak {
+public final class b62 implements bk {
     public final byte a;
     public final i62 b;
     public final TLRPC.TL_messageMediaVenue c;
@@ -13,7 +13,7 @@ public final class b62 implements ak {
     }
 
     @Override
-    public final void s(int i, int i2, boolean z) {
+    public final void H(int i, int i2, boolean z) {
         byte b = this.a;
         i62 i62Var = this.b;
         switch (b) {

@@ -1,33 +1,35 @@
 package defpackage;
 
-import java.util.function.LongSupplier;
-public final class iu2 extends zt2 {
-    public long d;
-    public long e;
-    public long f;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class iu2 implements RequestDelegate {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
 
-    public final ju2 u(nu2 nu2Var) {
-        boolean z;
-        long j = this.d;
-        if (j >= this.e && j <= this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r(z, Long.valueOf(j));
-        final long j2 = this.d;
-        ?? wn6Var = new wn6(s(), new LongSupplier() {
-            @Override
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(nu2Var, wn6Var);
-        return wn6Var;
+    public iu2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                return;
+        }
     }
 }

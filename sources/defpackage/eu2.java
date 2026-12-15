@@ -1,67 +1,78 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class eu2 extends cu2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+import android.os.SystemClock;
+public final class eu2 {
+    public final pqb a;
+    public boolean b;
 
-    public eu2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
+    public eu2() {
+        this(pqb.a);
     }
 
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
-                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-                if (max != this.f) {
-                    this.f = max;
-                    editor.putFloat(e(), max);
-                    return true;
+    public final synchronized void a() {
+        while (!this.b) {
+            this.a.getClass();
+            wait();
+        }
+    }
+
+    public final synchronized void b() {
+        boolean z = false;
+        while (!this.b) {
+            try {
+                this.a.getClass();
+                wait();
+            } catch (InterruptedException unused) {
+                z = true;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final synchronized boolean c(long j) {
+        if (j <= 0) {
+            return this.b;
+        }
+        this.a.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = j + elapsedRealtime;
+        if (j2 < elapsedRealtime) {
+            b();
+        } else {
+            boolean z = false;
+            while (!this.b && elapsedRealtime < j2) {
+                try {
+                    this.a.getClass();
+                    wait(j2 - elapsedRealtime);
+                } catch (InterruptedException unused) {
+                    z = true;
                 }
-                return false;
+                this.a.getClass();
+                elapsedRealtime = SystemClock.elapsedRealtime();
             }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        return this.b;
+    }
+
+    public final synchronized void d() {
+        this.b = false;
+    }
+
+    public final synchronized boolean e() {
+        if (this.b) {
             return false;
         }
-        return false;
+        this.b = true;
+        notifyAll();
+        return true;
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            float f = this.f;
-            float f2 = this.d;
-            if (f != f2) {
-                this.f = f2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            lf4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public eu2(pqb pqbVar) {
+        this.a = pqbVar;
     }
 }

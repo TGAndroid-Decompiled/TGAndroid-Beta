@@ -1,124 +1,97 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class dq7 {
-    public static volatile boolean a = false;
-    public static final StringBuilder b = new StringBuilder();
-    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class dq7 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final gn d;
+    public boolean e;
 
-    public static String a() {
-        String str = "mips";
-        String str2 = "armeabi";
-        try {
-            String str3 = Build.CPU_ABI;
-            if (str3.equalsIgnoreCase("x86_64")) {
-                str = "x86_64";
-            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
-                str = "arm64-v8a";
-            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
-                str = "armeabi-v7a";
+    public dq7(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new gn(new z97(this, (byte) 10), 200L, f73.g, 0);
+        this.a = o40.e(context, 2131231176);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(bm.O(1.566f));
+        paint.setColor(-1);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Join join = Paint.Join.ROUND;
+        paint.setStrokeJoin(join);
+        paint2.setStyle(style);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStrokeWidth(bm.O(4.5f));
+        paint2.setColor(-65536);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeJoin(join);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+        Drawable drawable = this.a;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float d = this.d.d(this.e);
+        if (d > 0.0f) {
+            float O = bm.O(0.783f);
+            float centerX = (bounds.centerX() - bm.M(9.0f)) + O;
+            float centerY = (bounds.centerY() - bm.M(9.0f)) + O;
+            float M = (bm.M(9.0f) + bounds.centerX()) - O;
+            float M2 = (bm.M(9.0f) + bounds.centerY()) - O;
+            if (this.e) {
+                centerX = bm.U1(M, centerX, d);
+                centerY = bm.U1(M2, centerY, d);
             } else {
-                if (!str3.equalsIgnoreCase("armeabi")) {
-                    if (str3.equalsIgnoreCase("x86")) {
-                        str = "x86";
-                    } else if (!str3.equalsIgnoreCase("mips")) {
-                        if (o21.a) {
-                            lf4.d("Unsupported arch: ".concat(str3));
-                        }
-                    }
-                }
-                str = "armeabi";
+                M = bm.U1(centerX, M, d);
+                M2 = bm.U1(centerY, M2, d);
             }
-            str2 = str;
-        } catch (Exception e) {
-            lf4.g(e, true);
+            float f = M2;
+            float f2 = centerX;
+            float f3 = centerY;
+            float f4 = M;
+            canvas.drawLine(f2, f3, f4, f, this.c);
+            Paint paint = this.b;
+            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
+            canvas.drawLine(f2, f3, f4, f, paint);
         }
-        String property = System.getProperty("os.arch");
-        if (property != null && property.contains("686")) {
-            return "x86";
-        }
-        return str2;
+        canvas.restore();
     }
 
-    public static void b(int i, o58 o58Var) {
-        o58Var.K(7);
-        byte[] bArr = o58Var.a;
-        bArr[0] = -84;
-        bArr[1] = 64;
-        bArr[2] = -1;
-        bArr[3] = -1;
-        bArr[4] = (byte) ((i >> 16) & 255);
-        bArr[5] = (byte) ((i >> 8) & 255);
-        bArr[6] = (byte) (i & 255);
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
     }
 
-    public static synchronized void c(android.content.Context r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dq7.c(android.content.Context):void");
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
     }
 
-    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dq7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static defpackage.j4 e(defpackage.jf1 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dq7.e(jf1):j4");
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    public static void f(jf1 jf1Var, i4 i4Var) {
-        int f = jf1Var.f(5);
-        jf1Var.n(2);
-        if (jf1Var.e()) {
-            jf1Var.n(5);
-        }
-        if (f >= 7 && f <= 10) {
-            jf1Var.m();
-        }
-        if (jf1Var.e()) {
-            int f2 = jf1Var.f(3);
-            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
-                i4Var.b = f;
-            }
-            if (jf1Var.e()) {
-                h(jf1Var);
-            }
-        }
-    }
-
-    public static void g(jf1 jf1Var, i4 i4Var) {
-        jf1Var.n(2);
-        boolean e = jf1Var.e();
-        int f = jf1Var.f(8);
-        for (int i = 0; i < f; i++) {
-            jf1Var.n(2);
-            if (jf1Var.e()) {
-                jf1Var.n(5);
-            }
-            if (e) {
-                jf1Var.n(24);
-            } else {
-                if (jf1Var.e()) {
-                    if (!jf1Var.e()) {
-                        jf1Var.n(4);
-                    }
-                    i4Var.c = jf1Var.f(6) + 1;
-                }
-                jf1Var.n(4);
-            }
-        }
-        if (jf1Var.e()) {
-            jf1Var.n(3);
-            if (jf1Var.e()) {
-                h(jf1Var);
-            }
-        }
-    }
-
-    public static void h(jf1 jf1Var) {
-        int f = jf1Var.f(6);
-        if (f >= 2 && f <= 42) {
-            jf1Var.n(f << 3);
-            return;
-        }
-        throw r58.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

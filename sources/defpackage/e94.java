@@ -1,20 +1,30 @@
 package defpackage;
-public final class e94 {
-    public final k94 a;
+public final class e94 implements pe6, ew2 {
+    public final byte a;
+    public final float b;
 
-    public e94(k94 k94Var) {
-        this.a = k94Var;
+    public e94(float f, byte b) {
+        this.a = b;
+        this.b = f;
     }
 
-    public final void a() {
-        k94 k94Var = this.a;
-        if (!k94Var.M) {
-            if (k94Var.U) {
-                k94Var.T.getClass();
-            } else if (!k94Var.k0) {
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        fp8 fp8Var = (fp8) obj;
+        switch (b) {
+            case 1:
+                fp8Var.c(f);
                 return;
-            }
+            default:
+                fp8Var.R(f);
+                return;
         }
-        k94Var.h.h(2);
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        ((so8) obj).q(this.b);
     }
 }

@@ -1,66 +1,97 @@
 package defpackage;
 
-import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ii1 implements skc {
-    public final fj1 a;
-    public final int b;
-    public final View c;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ii1 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public int g;
+    public TL_stories.TL_premium_myBoosts h;
+    public int i = 0;
+    public long j;
+    public TLRPC.Chat k;
+    public boolean l;
+    public boolean m;
 
-    public ii1(fj1 fj1Var, int i, View view) {
-        this.a = fj1Var;
-        this.b = i;
-        this.c = view;
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        boolean z;
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        fj1 fj1Var = this.a;
-        int i = fj1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            fj1Var.n = l.longValue();
-            fj1Var.i1(true);
-        } else if (i2 == fj1Var.d0) {
-            fj1Var.x = l.longValue();
-            fj1Var.j1();
-        } else if (i2 == fj1Var.g0) {
-            if (l.longValue() == 0) {
-                fj1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = li7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
-                }
-                fj1Var.E = p0;
-                fj1Var.s = -1;
-                fj1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
-                }
-                fj1Var.E = tL_emojiStatus;
+    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
+        this.h = tL_premium_myBoosts;
+        this.i = 0;
+        this.g = 0;
+        this.d = false;
+        this.a = false;
+        this.e = false;
+        this.c = 0L;
+        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
+            this.b = true;
+        }
+        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            if (this.j == ri3.n(tL_myBoost.peer)) {
+                this.i++;
             }
-            fj1Var.j1();
         }
-        fj1Var.f1(true);
-        ti1 ti1Var = (ti1) this.c;
-        long longValue = l.longValue();
-        if (tL_starGiftUnique != null) {
-            z = true;
+        if (this.i > 0) {
+            this.d = true;
+        }
+        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size2) {
+                break;
+            }
+            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
+            i2++;
+            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
+            if (tL_myBoost3.peer == null) {
+                this.g = tL_myBoost3.slot;
+                break;
+            }
+        }
+        if (this.g == 0) {
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
+                i3++;
+                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
+                TLRPC.Peer peer = tL_myBoost5.peer;
+                if (peer != null && ri3.n(peer) != (-this.k.id)) {
+                    arrayList3.add(tL_myBoost5);
+                }
+            }
+            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
+                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                this.c = ri3.n(tL_myBoost6.peer);
+                this.g = tL_myBoost6.slot;
+                this.a = true;
+            } else if (arrayList3.size() >= 1) {
+                this.e = true;
+                if (!xo0.k()) {
+                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                    this.c = ri3.n(tL_myBoost7.peer);
+                    this.g = tL_myBoost7.slot;
+                }
+                this.a = true;
+            } else {
+                this.a = false;
+            }
         } else {
-            z = false;
+            this.a = true;
         }
-        ti1Var.c(longValue, z, true);
-        fj1Var.h1(true);
+        if (this.m) {
+            this.a = false;
+        }
     }
 }

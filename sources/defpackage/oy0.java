@@ -62,7 +62,7 @@ public final class oy0 extends AnimatorListenerAdapter {
                     }
                 }
                 if (vy0Var.J0) {
-                    ru7.e().k(102, 512);
+                    ov7.e().k(102, 512);
                 }
                 vy0Var.K0.e();
                 return;
@@ -71,9 +71,9 @@ public final class oy0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     vy0Var.y0 = null;
                     vy0Var.z0 = (byte) 0;
-                    am.f3(new ct0(this, (byte) 8));
+                    bm.f3(new ct0(this, (byte) 8));
                 }
-                ru7.e().k(102, 512);
+                ov7.e().k(102, 512);
                 return;
         }
     }

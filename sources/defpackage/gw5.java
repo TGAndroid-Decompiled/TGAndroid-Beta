@@ -1,57 +1,27 @@
 package defpackage;
+public final class gw5 implements Runnable {
+    public final byte a;
+    public final iw5 b;
+    public final w98 c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.r;
-public final class gw5 extends kw5 {
-    public ImageReceiver a;
-    public float b;
-    public final r c;
-
-    public gw5(r rVar, Context context) {
-        super(context);
-        this.c = rVar;
-        setWillNotDraw(false);
+    public gw5(iw5 iw5Var, w98 w98Var, byte b) {
+        this.a = b;
+        this.b = iw5Var;
+        this.c = w98Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        r rVar = this.c;
-        FrameLayout frameLayout = rVar.y;
-        yv9 yv9Var = rVar.x;
-        fw5 fw5Var = rVar.E;
-        super.dispatchDraw(canvas);
-        if (this.a == null) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        w98 w98Var = this.c;
+        iw5 iw5Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new gw5(iw5Var, w98Var, (byte) 1));
+                return;
+            default:
+                iw5Var.i = w98Var.a;
+                return;
         }
-        float f = this.b;
-        if (f < 1.0f) {
-            this.b = Math.min(1.0f, f + 0.064f);
-            invalidate();
-        }
-        canvas.save();
-        canvas.translate(fw5Var.getLeft() + frameLayout.getLeft() + yv9Var.getLeft(), fw5Var.getTop() + frameLayout.getTop() + yv9Var.getTop());
-        if (this.a.N0 != fw5Var.getWidth()) {
-            float width = fw5Var.getWidth() / this.a.N0;
-            canvas.scale(width, width);
-        }
-        ImageReceiver imageReceiver = this.a;
-        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
-        float alpha = this.a.getAlpha();
-        this.a.setAlpha(this.b);
-        this.a.h(canvas, null);
-        this.a.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    @Override
-    public final void setImageReceiver(ImageReceiver imageReceiver) {
-        if (this.a == null) {
-            this.b = 0.0f;
-        }
-        this.a = imageReceiver;
-        invalidate();
     }
 }

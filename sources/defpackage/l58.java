@@ -1,43 +1,47 @@
 package defpackage;
-public final class l58 extends y1 {
-    public final k58 a = new uo6();
-    public final bc6 b = new bc6();
 
-    @Override
-    public final void a(java.lang.CharSequence r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l58.a(java.lang.CharSequence):void");
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class l58 extends FrameLayout {
+    Path a;
+    public final m58 b;
+
+    public l58(m58 m58Var, Context context) {
+        super(context);
+        this.b = m58Var;
+        this.a = new Path();
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        m58 m58Var = this.b;
+        if (m58Var.h != null) {
+            if (m58Var.f) {
+                if (view == m58Var.d) {
+                    f = m58Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == m58Var.c) {
+                f = 1.0f - m58Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
-    }
-
-    @Override
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(fv5 fv5Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            fv5Var.a(sb.toString(), this.a);
-        }
-    }
-
-    @Override
-    public final qm2 h(vr3 vr3Var) {
-        if (!vr3Var.h) {
-            return qm2.a(vr3Var.b);
-        }
-        return null;
+        return super.drawChild(canvas, view, j);
     }
 }

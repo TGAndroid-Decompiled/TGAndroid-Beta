@@ -1,20 +1,16 @@
 package defpackage;
-public final class jq4 extends ez2 {
-    public fq4 a;
-    public Object b;
-    public int c;
-    public final fq4 d;
+public final class jq4 extends rz2 {
+    public iq4 a;
+    public kx8 b;
+    public h21 c;
+    public boolean d;
     public Object e;
-
-    public jq4(fq4 fq4Var, dz2 dz2Var) {
-        super(dz2Var);
-        this.d = fq4Var;
-    }
+    public int f;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return ixe.a(null, null, false, this);
     }
 }

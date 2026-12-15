@@ -1,93 +1,99 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.content.res.ColorStateList;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
 import java.util.ArrayList;
-public final class jw7 implements Runnable {
-    public final byte a;
-    public final pw7 b;
-    public final int c;
+import java.util.Locale;
+public final class jw7 extends kw7 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final of8 g;
+    public String h;
+    public Boolean i;
 
-    public jw7(pw7 pw7Var, int i, byte b) {
-        this.a = b;
-        this.b = pw7Var;
-        this.c = i;
+    public jw7() {
+        ?? obj = new Object();
+        obj.a = "";
+        obj.b = null;
+        obj.c = null;
+        obj.d = null;
+        obj.e = false;
+        obj.f = false;
+        this.g = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        pw7 pw7Var = this.b;
-        switch (b) {
-            case 0:
-                pw7Var.getClass();
-                ru7.e().k(289, Integer.valueOf(pw7Var.currentAccount));
-                pw7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 1:
-                ru7.e().k(289, Integer.valueOf(pw7Var.currentAccount));
-                pw7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 2:
-                ru7.e().k(289, Integer.valueOf(pw7Var.currentAccount));
-                pw7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 3:
-                ru7.e().k(289, Integer.valueOf(pw7Var.currentAccount));
-                pw7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 4:
-                if (pw7Var.J == 0) {
-                    pw7Var.w.clear();
-                    ru7.e().k(260, new Object[0]);
-                }
-                ru7.e().k(289, Integer.valueOf(pw7Var.currentAccount));
-                pw7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 5:
-                vn6 vn6Var = pw7Var.c;
-                ArrayList arrayList = pw7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    ca7 ca7Var = (ca7) arrayList.get(i2);
-                    if (ca7Var.J && Math.abs(ca7Var.f1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) vn6Var.f(ca7.B0(ca7Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(ca7Var.f1());
-                            if (sparseArray.size() <= 0) {
-                                vn6Var.l(ca7.B0(ca7Var.k));
-                            }
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(ca7Var.f1()));
-                        pw7Var.getMessagesStorage().F(arrayList2, ca7.B0(ca7Var.k));
-                        i2--;
-                        z = true;
-                    }
-                    i2++;
-                }
-                if (z) {
-                    pw7Var.Z(false);
-                    return;
-                }
-                return;
-            case 6:
-                pw7Var.getClass();
-                vn6 vn6Var2 = new vn6();
-                vn6Var2.k(0L, q1f.a(Integer.valueOf(i)));
-                pw7Var.M(vn6Var2, false);
-                return;
-            case 7:
-                if (o21.a) {
-                    lf4.b("set last online from other device = " + i);
-                }
-                pw7Var.M = i;
-                return;
-            default:
-                pw7Var.h(i);
-                return;
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        of8 of8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", of8Var.a);
+        bundle.putBundle("android.messagingStyleUser", of8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
+        }
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", iw7.a(arrayList));
+        }
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", iw7.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
+        }
+    }
+
+    @Override
+    public final void b(defpackage.z41 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jw7.b(z41):void");
+    }
+
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    }
+
+    public final SpannableStringBuilder d(iw7 iw7Var) {
+        cj0 cj0Var;
+        String str = cj0.b;
+        if (TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1) {
+            cj0Var = cj0.e;
+        } else {
+            cj0Var = cj0.d;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = iw7Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
+            }
+        }
+        SpannableStringBuilder c = cj0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = iw7Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
+        }
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) cj0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public jw7(of8 of8Var) {
+        if (!TextUtils.isEmpty(of8Var.a)) {
+            this.g = of8Var;
+        } else {
+            ei6.j("User's name must not be empty.");
+            throw null;
         }
     }
 }

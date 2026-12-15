@@ -1,31 +1,30 @@
 package defpackage;
-public final class gd1 implements xkc {
+public final class gd1 implements Runnable {
     public final byte a;
-    public final rjb b;
+    public final hd1 b;
+    public final boolean c;
 
-    public gd1(rjb rjbVar, byte b) {
+    public gd1(hd1 hd1Var, boolean z, byte b) {
         this.a = b;
-        this.b = rjbVar;
+        this.b = hd1Var;
+        this.c = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        rjb rjbVar = this.b;
-        Integer num = (Integer) obj;
+        boolean z = this.c;
+        hd1 hd1Var = this.b;
         switch (b) {
             case 0:
-                rjbVar.setPeriod(num.intValue());
-                xkc xkcVar = rjbVar.B1;
-                if (xkcVar != null) {
-                    xkcVar.a(num);
+                if (!z) {
+                    hd1Var.V0.setVisibility(8);
                     return;
                 }
                 return;
             default:
-                xkc xkcVar2 = rjbVar.C1;
-                if (xkcVar2 != null) {
-                    xkcVar2.a(num);
+                if (!z) {
+                    hd1Var.Z0.setVisibility(8);
                     return;
                 }
                 return;

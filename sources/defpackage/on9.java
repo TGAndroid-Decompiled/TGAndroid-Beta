@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-public interface on9 {
-    void A();
+import android.content.Context;
+import android.view.View;
+public final class on9 extends yhc {
+    public static final int b = 0;
 
-    void G(CharSequence charSequence);
+    static {
+        yhc.h(new yhc());
+    }
 
-    void I(Editable editable);
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        ((pn9) view).h((wl0) zhcVar.H, (ar9) zhcVar.I);
+    }
 
-    void M(pn9 pn9Var);
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        pn9 pn9Var = new pn9(i, rxbVar, context);
+        pn9Var.setBackground(new mp9(vxb.u0(vxb.X5, rxbVar)));
+        return pn9Var;
+    }
 
-    boolean O(boolean z);
-
-    void d(pn9 pn9Var);
-
-    boolean h();
-
-    void k(int i, int i2);
-
-    void n(pn9 pn9Var, int i, int i2);
-
-    boolean x(pn9 pn9Var);
-
-    boolean z(pn9 pn9Var);
+    @Override
+    public final boolean f() {
+        return false;
+    }
 }

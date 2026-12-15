@@ -1,18 +1,17 @@
 package defpackage;
-public enum cl7 implements l49 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
+public final class cl7 implements Runnable {
     public final byte a;
+    public final Object b;
+    public final Object c;
 
-    cl7(int i) {
-        this.a = i;
+    public cl7(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cl7.run():void");
     }
 }

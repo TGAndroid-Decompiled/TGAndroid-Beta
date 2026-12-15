@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class kcf {
-    public abstract void a();
+public final class kcf implements cz7 {
+    public static final kcf a = new Object();
 
-    public boolean b() {
-        return false;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public abstract boolean c();
-
-    public abstract void e(boolean z);
-
-    public abstract void f();
-
-    public abstract void g();
-
-    public void d() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

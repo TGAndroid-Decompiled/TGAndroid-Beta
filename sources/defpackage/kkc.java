@@ -1,12 +1,12 @@
 package defpackage;
-public final class kkc {
-    public final byte a;
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kkc.a(int, int, byte[]):java.lang.String");
-    }
+import android.text.SpannableStringBuilder;
+public final class kkc extends o61 {
+    public SpannableStringBuilder m0;
 
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kkc.b(java.lang.String, byte[], int, int):int");
+    public void setLvlRequiredState(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) fi6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
+        g(spannableStringBuilder, true);
     }
 }

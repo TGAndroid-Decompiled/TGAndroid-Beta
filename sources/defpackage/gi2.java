@@ -1,38 +1,58 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class gi2 implements ud, vkc {
-    public final byte a;
-    public final ki2 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gi2 implements bq6, l4a {
+    public final ii2 a;
 
-    public gi2(ki2 ki2Var, byte b) {
-        this.a = b;
-        this.b = ki2Var;
+    public gi2(ii2 ii2Var) {
+        this.a = ii2Var;
     }
 
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.b.f0((ggc) obj, (View) obj2);
+    public final ro6 S0() {
+        return null;
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        ki2 ki2Var = this.b;
-        switch (b) {
-            case 0:
-                ki2Var.g0();
-                return;
-            case 1:
-                ki2Var.finishFragment();
-                return;
-            default:
-                ki2Var.g0();
-                return;
+    public final boolean T1(int i) {
+        return true;
+    }
+
+    @Override
+    public final boolean d(cq6 cq6Var, boolean z) {
+        int intValue = ((Integer) cq6Var.getTag()).intValue();
+        ii2 ii2Var = this.a;
+        TLObject E = ii2Var.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            return ii2Var.E.j0((TLRPC.ChannelParticipant) E, !z, cq6Var);
         }
+        return false;
+    }
+
+    @Override
+    public final void s(int i) {
+        ii2 ii2Var = this.a;
+        ji2 ji2Var = ii2Var.E;
+        if (!ii2Var.h.e()) {
+            int i2 = ii2Var.r;
+            ii2Var.f();
+            if (ii2Var.r > i2) {
+                ji2Var.D0(i2);
+            }
+            if (!ii2Var.s && ii2Var.r == 0 && i != 0) {
+                ji2Var.b.e(false, true);
+            }
+        }
+    }
+
+    @Override
+    public final ro6 u1() {
+        return null;
+    }
+
+    @Override
+    public final void l2(ArrayList arrayList) {
     }
 }

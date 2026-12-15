@@ -1,56 +1,39 @@
 package defpackage;
-public final class pb6 implements Runnable {
-    public final byte a;
-    public final wb6 b;
-    public final String c;
 
-    public pb6(wb6 wb6Var, String str, byte b) {
+import android.view.View;
+public final class pb6 implements View.OnClickListener {
+    public final byte a;
+    public final xb6 b;
+
+    public pb6(xb6 xb6Var, byte b) {
         this.a = b;
-        this.b = wb6Var;
-        this.c = str;
+        this.b = xb6Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        String str = this.c;
-        wb6 wb6Var = this.b;
+        xb6 xb6Var = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    wb6Var.y("disablePasscodeRow");
+                o8 o8Var = xb6Var.s;
+                if (o8Var != null) {
+                    o8Var.d(true);
                 }
-                if ("change".equalsIgnoreCase(str)) {
-                    wb6Var.y("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    wb6Var.y("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    wb6Var.y("fingerprintRow");
-                    return;
-                }
+                xb6Var.r.a();
                 return;
             case 1:
-                if (wb6Var.a()) {
-                    wb6Var.x(str);
-                    return;
-                }
+                xb6Var.g();
                 return;
             case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    wb6Var.y("turnPasswordOffRow");
+                o8 o8Var2 = xb6Var.s;
+                if (o8Var2 != null) {
+                    o8Var2.d(true);
                 }
-                if ("change".equalsIgnoreCase(str)) {
-                    wb6Var.y("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    wb6Var.y("emailRow");
-                    return;
-                }
+                xb6Var.d();
                 return;
             default:
-                wb6Var.x(str);
+                xb6Var.r.g();
                 return;
         }
     }

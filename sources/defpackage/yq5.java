@@ -1,30 +1,22 @@
 package defpackage;
+public final class yq5 {
+    public static final yq5 a;
+    public static final yq5 b;
+    public static final yq5[] c;
 
-import android.os.IInterface;
-public interface yq5 extends IInterface {
-    void B(int i, byte[] bArr);
+    static {
+        ?? r0 = new Enum("BACK", 0);
+        a = r0;
+        ?? r1 = new Enum("MENU", 1);
+        b = r1;
+        c = new yq5[]{r0, r1};
+    }
 
-    void E(int i, int i2, byte[] bArr);
+    public static yq5 valueOf(String str) {
+        return (yq5) Enum.valueOf(yq5.class, str);
+    }
 
-    void I(byte[] bArr);
-
-    void J(int i, float f);
-
-    void O(int i);
-
-    void m(int i, int i2, int i3, byte[] bArr);
-
-    byte[] n(int i, int i2, int i3, int i4, int i5);
-
-    void o(int i);
-
-    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
-
-    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
-
-    void w(byte[] bArr);
-
-    float y(int i, byte[] bArr);
-
-    void z(int i, int i2, int i3, int[] iArr);
+    public static yq5[] values() {
+        return (yq5[]) c.clone();
+    }
 }

@@ -1,78 +1,181 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.Arrays;
-import javax.crypto.Cipher;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
-public abstract class i5d {
-    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
-    public static final BigInteger b = BigInteger.valueOf(2);
-    public static vy0 c;
-    public static ao2 d;
-
-    public static byte[] a(ao2 ao2Var, String str, int i, boolean z) {
-        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.putInt(bytes.length);
-        allocate.put(bytes);
-        allocate.putInt(i);
-        allocate.put(z ? (byte) 1 : (byte) 0);
-        byte[] array = allocate.array();
-        byte[] bArr = new byte[12];
-        new SecureRandom().nextBytes(bArr);
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(1, new SecretKeySpec((byte[]) ao2Var.f, "AES"), new GCMParameterSpec(128, bArr));
-        byte[] doFinal = cipher.doFinal(array);
-        byte[] bArr2 = new byte[doFinal.length + 28];
-        System.arraycopy((byte[]) ao2Var.b, 0, bArr2, 0, 16);
-        System.arraycopy(bArr, 0, bArr2, 16, 12);
-        System.arraycopy(doFinal, 0, bArr2, 28, doFinal.length);
-        return bArr2;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class i5d extends mjc implements kv7 {
+    @Override
+    public final void a0(ArrayList arrayList, kjc kjcVar) {
+        cb5 cb5Var = c.D(this.currentAccount).g;
+        if (!cb5Var.d.isEmpty()) {
+            arrayList.add(zhc.v(fi6.M0(2131742759, null)));
+        }
+        ArrayList arrayList2 = cb5Var.d;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            int i2 = g5d.b;
+            zhc M = zhc.M(g5d.class);
+            M.H = (TL_wallet.tonConnectSession) obj;
+            arrayList.add(M);
+        }
+        arrayList.add(zhc.E(fi6.M0(2131742708, null)));
     }
 
-    public static byte[] b(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length == 256) {
-            return byteArray;
-        }
-        if (byteArray.length == 257 && byteArray[0] == 0) {
-            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
-        }
-        if (byteArray.length < 256) {
-            byte[] bArr = new byte[256];
-            System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
-            return bArr;
-        }
-        t8d.g(byteArray.length, "unexpected DH value size ");
-        return null;
+    @Override
+    public final CharSequence b0() {
+        return fi6.M0(2131742709, null);
     }
 
-    public static String c(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        int length = bArr.length;
-        for (int i = 0; i < length; i++) {
-            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
-        }
-        return sb.toString();
-    }
-
-    public static byte[] d(byte[]... bArr) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            for (byte[] bArr2 : bArr) {
-                messageDigest.update(bArr2);
+    @Override
+    public final void c0(zhc zhcVar, View view) {
+        String M0;
+        String str;
+        TLRPC.WebDocument webDocument;
+        Object obj = zhcVar.H;
+        if (obj instanceof TL_wallet.tonConnectSession) {
+            TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+            Activity parentActivity = getParentActivity();
+            rxb resourceProvider = getResourceProvider();
+            qo9 qo9Var = new qo9(this, tonconnectsession, (byte) 28);
+            LinearLayout k = zu2.k(parentActivity, 1);
+            FrameLayout frameLayout = new FrameLayout(parentActivity);
+            ImageView imageView = new ImageView(parentActivity);
+            imageView.setImageResource(2131231247);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            int i = vxb.c6;
+            tv9 c0 = vxb.c0(vxb.u0(i, resourceProvider), 1, -1);
+            tyb M = xyb.M(i);
+            imageView.setBackground(c0);
+            xyb.j(imageView, c0, null, M, resourceProvider);
+            int i2 = vxb.A6;
+            xyb.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
+            h9f.a(imageView);
+            frameLayout.addView(imageView, x2f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
+            mf0 mf0Var = new mf0(parentActivity);
+            mf0Var.setRoundRadius(bm.M(38.0f));
+            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
+                mf0Var.q(qt5.p(b8d.c(webDocument)), "76_76", null, tonconnectsession.manifest);
             }
-            return messageDigest.digest();
-        } catch (Exception e) {
-            xpb.f(e);
-            return null;
+            frameLayout.addView(mf0Var, x2f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+            k.addView(frameLayout, x2f.o(-1, -2));
+            TextView textView = new TextView(parentActivity);
+            textView.setTypeface(bm.o());
+            textView.setTextSize(1, 20.0f);
+            textView.setGravity(17);
+            TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
+            if (tonconnectmanifest2 != null) {
+                M0 = tonconnectmanifest2.name;
+            } else {
+                M0 = fi6.M0(2131742711, null);
+            }
+            textView.setText(M0);
+            xyb.X(textView, i2, resourceProvider);
+            k.addView(textView, x2f.t(-2, -2, 49, 36, 16, 36, 0));
+            TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
+            if (tonconnectmanifest3 != null) {
+                str = tonconnectmanifest3.url;
+            } else {
+                str = null;
+            }
+            String K0 = bm.K0(str, false);
+            if (!TextUtils.isEmpty(K0)) {
+                TextView textView2 = new TextView(parentActivity);
+                zs8.w(textView2, 1, 14.0f);
+                xyb.X(textView2, vxb.xi, resourceProvider);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                spannableStringBuilder.append((CharSequence) K0);
+                textView2.setText(spannableStringBuilder);
+                k.addView(textView2, x2f.t(-2, -2, 49, 36, 6, 36, 0));
+            }
+            TextView textView3 = new TextView(parentActivity);
+            textView3.setTextSize(1, 14.0f);
+            textView3.setGravity(17);
+            textView3.setText(fi6.M0(2131742710, null));
+            xyb.X(textView3, i2, resourceProvider);
+            k.addView(textView3, x2f.t(-2, -2, 49, 36, 16, 36, 28));
+            o61 o61Var = new o61(resourceProvider, parentActivity, true);
+            o61Var.setRoundRadius(24);
+            o61Var.setText(fi6.M0(2131742683, null));
+            int i3 = vxb.k7;
+            o61Var.setColor(vxb.u0(i3, resourceProvider));
+            if (o61Var.getBackground() != null) {
+                Drawable background = o61Var.getBackground();
+                tyb M2 = xyb.M(i3);
+                o61Var.setBackground(background);
+                xyb.j(o61Var, background, M2, null, resourceProvider);
+            }
+            k.addView(o61Var, x2f.t(-1, 44, 1, 16, 0, 16, 16));
+            ur7 ur7Var = new ur7(parentActivity, k, resourceProvider);
+            ur7Var.show();
+            imageView.setOnClickListener(new ga5(ur7Var, (byte) 1));
+            o61Var.setOnClickListener(new wg(o61Var, qo9Var, ur7Var, resourceProvider, (byte) 22));
         }
+    }
+
+    @Override
+    public final View createView(Context context) {
+        this.fragmentView = super.createView(context);
+        this.actionBar.setAdaptiveBackground(this.a);
+        this.a.y1();
+        this.a.setClipToPadding(false);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean d0(zhc zhcVar, View view) {
+        return false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        za zaVar;
+        if (i == ov7.e4 && (zaVar = this.a) != null) {
+            zaVar.h3.O(true);
+        }
+    }
+
+    public final void e0(TL_wallet.tonConnectSession tonconnectsession, qmc qmcVar) {
+        cb5 cb5Var = c.D(this.currentAccount).g;
+        cb5Var.getClass();
+        bm.f3(new mj4(cb5Var, tonconnectsession, qmcVar, (byte) 12));
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, ov7.e4);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, ov7.e4);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.a.setPadding(0, 0, 0, i4);
+        this.a.setClipToPadding(false);
     }
 }

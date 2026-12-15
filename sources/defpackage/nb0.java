@@ -1,49 +1,54 @@
 package defpackage;
-public final class nb0 extends vq7 {
-    public final uq7 a;
-    public final tq7 b;
 
-    public nb0(uq7 uq7Var, tq7 tq7Var) {
-        this.a = uq7Var;
-        this.b = tq7Var;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
+public final class nb0 {
+    public final long a;
+
+    public nb0(long j) {
+        this.a = j;
+    }
+
+    public static nb0 a(BufferedReader bufferedReader) {
+        nb0 nb0Var;
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    if (jsonReader.peek() == JsonToken.STRING) {
+                        nb0Var = new nb0(Long.parseLong(jsonReader.nextString()));
+                    } else {
+                        nb0Var = new nb0(jsonReader.nextLong());
+                    }
+                    return nb0Var;
+                }
+                jsonReader.skipValue();
+            }
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof vq7) {
-            vq7 vq7Var = (vq7) obj;
-            uq7 uq7Var = this.a;
-            if (uq7Var != null ? uq7Var.equals(((nb0) vq7Var).a) : ((nb0) vq7Var).a == null) {
-                tq7 tq7Var = this.b;
-                nb0 nb0Var = (nb0) vq7Var;
-                if (tq7Var != null ? tq7Var.equals(nb0Var.b) : nb0Var.b == null) {
-                    return true;
-                }
-            }
+        if ((obj instanceof nb0) && this.a == ((nb0) obj).a) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        uq7 uq7Var = this.a;
-        if (uq7Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = uq7Var.hashCode();
-        }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        tq7 tq7Var = this.b;
-        if (tq7Var != null) {
-            i = tq7Var.hashCode();
-        }
-        return i2 ^ i;
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        return a37.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

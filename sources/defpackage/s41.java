@@ -26,7 +26,7 @@ public final class s41 {
             return new s41(sharedMemory);
         } catch (Exception e2) {
             e = e2;
-            hod.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            zpd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
             if (sharedMemory != null) {
                 sharedMemory.close();
             }

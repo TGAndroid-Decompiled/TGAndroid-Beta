@@ -23,10 +23,10 @@ public final class s20 extends FrameLayout {
         switch (b) {
             case 0:
                 View[] viewArr = p30Var.c2;
-                int E = zr8.E(248.0f, i3 - i, 4);
+                int E = zs8.E(248.0f, i3 - i, 4);
                 for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + am.M((i5 * 48) + 4);
-                    int M2 = am.M(9.0f);
+                    int M = (E * i5) + bm.M((i5 * 48) + 4);
+                    int M2 = bm.M(9.0f);
                     View view = viewArr[i5];
                     view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
                 }
@@ -39,7 +39,7 @@ public final class s20 extends FrameLayout {
                 super.onLayout(z, i, i2, i3, i4);
                 t7 t7Var = p30Var.K1;
                 if (t7Var != null && (textView = p30Var.P1) != null) {
-                    int left = (textView.getLeft() - am.M(4.0f)) - t7Var.getMeasuredWidth();
+                    int left = (textView.getLeft() - bm.M(4.0f)) - t7Var.getMeasuredWidth();
                     t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
                     return;
                 }

@@ -1,28 +1,30 @@
 package defpackage;
-public final class mf3 extends sf3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class mf3 extends k84 {
+    public static final mf3 d;
+    public k03 c;
 
-    public mf3(int i, z9c z9cVar, int i2, pf3 pf3Var, int i3) {
-        super(i, z9cVar, i2);
-        int i4;
-        this.e = xz6.c(i3, pf3Var.B0) ? 1 : 0;
-        sr4 sr4Var = this.d;
-        int i5 = sr4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = sr4Var.B) != -1) {
-            i6 = i5 * i4;
-        }
-        this.f = i6;
+    static {
+        int i = ttb.c;
+        int i2 = ttb.d;
+        long j = ttb.e;
+        String str = ttb.a;
+        ?? g03Var = new g03();
+        g03Var.c = new k03(i, j, str, i2);
+        d = g03Var;
     }
 
     @Override
-    public final int a() {
-        return this.e;
+    public final void c(d03 d03Var, Runnable runnable) {
+        this.c.b(runnable, false);
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((mf3) obj).f);
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

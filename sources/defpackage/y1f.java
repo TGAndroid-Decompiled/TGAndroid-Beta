@@ -1,7 +1,44 @@
 package defpackage;
-public final class y1f extends tde {
-    public final void c(yye yyeVar) {
-        b();
-        g2f.q((g2f) this.b, yyeVar);
+
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class y1f extends ked {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public y1f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override
+    public final void P(Status status, xv5 xv5Var) {
+        switch (this.b) {
+            case 0:
+                return;
+            default:
+                status.getClass();
+                taf.a(status, xv5Var, this.c);
+                return;
+        }
+    }
+
+    @Override
+    public final void f(Status status, j84 j84Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                taf.a(status, j84Var, this.c);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void T(Status status, j84 j84Var) {
+    }
+
+    private final void U(Status status, xv5 xv5Var) {
     }
 }

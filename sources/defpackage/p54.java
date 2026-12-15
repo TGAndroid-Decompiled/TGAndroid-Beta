@@ -1,24 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class p54 extends fgc {
-    public static final int b = 0;
-
-    static {
-        fgc.h(new fgc());
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class p54 implements Application.ActivityLifecycleCallbacks {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        q54 q54Var = (q54) view;
-        q54Var.n = (xkc) ggcVar.H;
-        q54Var.r = ggcVar;
-        q54Var.b(ggcVar.A, false);
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new q54(context, ewbVar);
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

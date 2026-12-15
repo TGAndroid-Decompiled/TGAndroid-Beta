@@ -1,98 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.util.Log;
-import java.io.File;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public class xfc extends bbf {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+import org.telegram.tgnet.TLRPC;
+public final class xfc implements jeb {
+    public final dgc a;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            xpb.f(e2);
-            return false;
-        }
-    }
-
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
-            return;
-        }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+    public xfc(dgc dgcVar) {
+        this.a = dgcVar;
     }
 
     @Override
-    public Typeface a(Context context, kr4 kr4Var, Resources resources, int i) {
-        lr4[] lr4VarArr;
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (lr4 lr4Var : kr4Var.a) {
-                File c2 = ebf.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (ebf.a(c2, resources, lr4Var.f) && f(newInstance, c2.getPath(), lr4Var.b, lr4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
-            }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance(a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                xpb.f(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            xpb.f(e3);
-            return null;
-        }
+    public final boolean b() {
+        return this.a.b.a();
     }
 
     @Override
-    public android.graphics.Typeface b(android.content.Context r3, defpackage.or4[] r4, int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xfc.b(android.content.Context, or4[], int):android.graphics.Typeface");
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

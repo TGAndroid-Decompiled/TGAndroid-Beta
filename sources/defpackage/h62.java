@@ -43,8 +43,8 @@ public final class h62 implements TextureView.SurfaceTextureListener {
             surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
         }
         i62 i62Var = this.b;
-        if (i62Var.S && y35.f().a) {
-            i62Var.d.e.g();
+        if (i62Var.S && j45.f().a) {
+            i62Var.o();
         }
     }
 }

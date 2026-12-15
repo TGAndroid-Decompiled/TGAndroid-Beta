@@ -1,18 +1,46 @@
 package defpackage;
-public abstract class ff9 {
-    public abstract void a();
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class ff9 extends Drawable {
+    public int a = 255;
+    public final View b;
+    public final omc c;
+    public final RectF d;
+    public final float e;
+    public final float f;
+
+    public ff9(View view, omc omcVar, RectF rectF, float f, float f2) {
+        this.b = view;
+        this.c = omcVar;
+        this.d = rectF;
+        this.e = f;
+        this.f = f2;
     }
 
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        this.c.j(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
+        canvas.restore();
     }
 
-    public void e(int i, int i2) {
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

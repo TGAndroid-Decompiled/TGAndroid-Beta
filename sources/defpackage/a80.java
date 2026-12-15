@@ -1,12 +1,10 @@
 package defpackage;
+public final class a80 implements cz7 {
+    public static final a80 a = new Object();
+    public static final pe4 b = pe4.c("identifier");
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public final class a80 extends e71 {
-    public final long e;
-
-    public a80(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ((dz7) obj2).a(b, ((wa0) ((q23) obj)).a);
     }
 }

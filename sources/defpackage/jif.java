@@ -1,18 +1,18 @@
 package defpackage;
-public enum jif implements jvd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class jif {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    jif(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+    public jif(n4f n4fVar) {
+        this.a = n4fVar.a;
+        this.b = n4fVar.b;
+        this.c = n4fVar.c;
+        this.d = n4fVar.d;
+        this.e = n4fVar.e;
+        this.f = n4fVar.f;
     }
 }

@@ -1,272 +1,212 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.net.Uri;
+import android.os.SystemClock;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-public final class et7 {
-    public static final et7[] j = new et7[4];
-    public static final String[] k = {"ai", "psychology", "politics", "crypto", "biotech", "games", "sport", "health", "inspiration"};
-    public boolean c;
-    public boolean d;
-    public String e;
-    public HashSet f;
-    public TL_feed.TL_interestCategories h;
-    public boolean i;
-    public boolean a = true;
-    public final HashSet b = new HashSet();
-    public final ArrayList g = new ArrayList();
+public final class et7 extends pjc implements yc4, kc4 {
+    public static final int G3 = 0;
+    public float A3;
+    public float B3;
+    public VelocityTracker C3;
+    public boolean D3;
+    public boolean E3;
+    public final jt7 F3;
+    public final int o3;
+    public boolean p3;
+    public boolean q3;
+    public float r3;
+    public final yt7 s3;
+    public boolean t3;
+    public boolean u3;
+    public boolean v3;
+    public boolean w3;
+    public boolean x3;
+    public float y3;
+    public float z3;
 
-    public static void a(int i, TL_feed.FeedSettings feedSettings) {
-        HashSet hashSet;
-        if (feedSettings != null) {
-            if (Looper.myLooper() != Looper.getMainLooper()) {
-                am.f3(new jh7(i, feedSettings, (byte) 4));
-                return;
-            }
-            if (feedSettings.exclude_archive && !li7.s1(i).a4.getBoolean("news_src_archive_answered", false)) {
-                li7.s1(i).a4.edit().putBoolean("news_src_archive_answered", true).apply();
-            }
-            if (!feedSettings.filter_ids.isEmpty() && !li7.s1(i).a4.getBoolean("news_src_folders_answered", false)) {
-                li7.s1(i).a4.edit().putBoolean("news_src_folders_answered", true).apply();
-            }
-            if (!TextUtils.isEmpty(feedSettings.for_you_translate_to_lang) && !li7.s1(i).a4.getBoolean("news_tr_answered", false)) {
-                li7.s1(i).a4.edit().putBoolean("news_tr_answered", true).apply();
-            }
-            et7 e = e(i);
-            boolean z = !feedSettings.exclude_archive;
-            HashSet hashSet2 = new HashSet(feedSettings.filter_ids);
-            String str = feedSettings.for_you_translate_to_lang;
-            boolean isEmpty = TextUtils.isEmpty(str);
-            boolean z2 = !isEmpty;
-            if (feedSettings.for_you_do_not_translate_langs == null) {
-                hashSet = null;
-            } else {
-                hashSet = new HashSet(feedSettings.for_you_do_not_translate_langs);
-            }
-            boolean z3 = e.a;
-            HashSet hashSet3 = e.b;
-            if (z == z3 && hashSet2.equals(hashSet3) && feedSettings.open_added == e.c && z2 == e.d && (isEmpty || str.equals(e.e))) {
-                HashSet hashSet4 = e.f;
-                if (hashSet == null) {
-                    if (hashSet4 == null) {
-                        return;
-                    }
-                } else if (hashSet.equals(hashSet4)) {
-                    return;
-                }
-            }
-            e.a = z;
-            hashSet3.clear();
-            hashSet3.addAll(hashSet2);
-            e.c = feedSettings.open_added;
-            e.d = z2;
-            if (!isEmpty) {
-                e.e = str;
-            }
-            e.f = hashSet;
-            e.q(i);
-            ru7.f(i).k(ru7.R, new Object[0]);
-        }
+    public et7(jt7 jt7Var, Context context, int i, f fVar, wf wfVar, qh qhVar) {
+        super(context, jt7.d0(jt7Var), jt7.e0(jt7Var), false, fVar, wfVar, qhVar, jt7.f0(jt7Var));
+        this.F3 = jt7Var;
+        this.r3 = -1.0f;
+        this.s3 = new yt7(jt7Var, jt7.g0(jt7Var), new rs6(this, (byte) 18));
+        this.o3 = i;
+        ViewConfiguration.get(context).getScaledTouchSlop();
+        dt7 dt7Var = new dt7(this, i);
+        this.g3 = dt7Var;
+        setLayoutManager(dt7Var);
     }
 
-    public static int b(int i) {
-        li7 s1 = li7.s1(i);
-        ArrayList W0 = s1.W0(1);
-        int size = W0.size();
+    public static float Y1(int i, MotionEvent motionEvent) {
+        float f = 0.0f;
         int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = W0.get(i3);
-            i3++;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) obj;
-            if (dialog != null) {
-                long j2 = dialog.id;
-                if (j2 < 0) {
-                    TLRPC.Chat M0 = s1.M0(Long.valueOf(-j2));
-                    if (ve2.V(M0) && !ve2.r0(M0)) {
-                        i2++;
-                    }
-                }
+        for (int i3 = 0; i3 < motionEvent.getPointerCount() && i2 < 2; i3++) {
+            if (i3 != i) {
+                f += motionEvent.getY(i3);
+                i2++;
             }
         }
-        return i2;
+        if (i2 <= 0) {
+            return 0.0f;
+        }
+        return f / i2;
     }
 
-    public static HashSet c(int i) {
-        String lowerCase;
-        String locale;
-        HashSet hashSet = new HashSet();
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
-            for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
-                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
-                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
-                        if (Build.VERSION.SDK_INT >= 24 && !TextUtils.isEmpty(inputMethodSubtype.getLanguageTag())) {
-                            locale = inputMethodSubtype.getLanguageTag();
-                        } else {
-                            locale = inputMethodSubtype.getLocale();
-                        }
-                        String i2 = tt7.i(locale);
-                        if (!i2.isEmpty() && xbc.F0(i2, null, null, false) != null) {
-                            hashSet.add(i2);
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-        if (hashSet.isEmpty()) {
-            String language = Locale.getDefault().getLanguage();
-            if (TextUtils.isEmpty(language)) {
-                lowerCase = "en";
-            } else {
-                lowerCase = language.toLowerCase();
-            }
-            hashSet.add(lowerCase);
-        }
-        hashSet.remove(tt7.l(i));
-        return hashSet;
-    }
-
-    public static ArrayList d(int i) {
-        li7 s1 = li7.s1(i);
-        k5 a = k5.a(i);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(s1.y);
-        ArrayList T0 = s1.T0();
-        int size = T0.size();
+    public static float Z1(int i, MotionEvent motionEvent) {
+        float f = 0.0f;
+        float f2 = 0.0f;
         int i2 = 0;
-        while (i2 < size) {
-            int i3 = i2 + 1;
-            qh7 qh7Var = (qh7) T0.get(i2);
-            if (i(qh7Var)) {
-                int size2 = arrayList2.size();
-                int i4 = 0;
-                while (true) {
-                    if (i4 < size2) {
-                        int i5 = i4 + 1;
-                        TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i4);
-                        if (dialog != null) {
-                            long j2 = dialog.id;
-                            if (j2 < 0 && ve2.V(s1.M0(Long.valueOf(-j2))) && qh7Var.b(a, dialog.id, dialog, true)) {
-                                arrayList.add(qh7Var);
-                                break;
-                            }
-                        }
-                        i4 = i5;
-                    }
-                }
-            }
-            i2 = i3;
-        }
-        return arrayList;
-    }
-
-    public static et7 e(int i) {
-        et7[] et7VarArr = j;
-        if (et7VarArr[i] == null) {
-            et7 et7Var = new et7();
-            et7VarArr[i] = et7Var;
-            String str = null;
-            String string = li7.s1(i).a4.getString("news_settings_cache", null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    et7Var.a = serializedData.readBool(false);
-                    int readInt32 = serializedData.readInt32(false);
-                    for (int i2 = 0; i2 < readInt32; i2++) {
-                        et7Var.b.add(Integer.valueOf(serializedData.readInt32(false)));
-                    }
-                    et7Var.c = serializedData.readBool(false);
-                    et7Var.d = serializedData.readBool(false);
-                    String readString = serializedData.readString(false);
-                    if (!readString.isEmpty()) {
-                        str = readString;
-                    }
-                    et7Var.e = str;
-                    if (serializedData.readBool(false)) {
-                        et7Var.f = new HashSet();
-                        int readInt322 = serializedData.readInt32(false);
-                        for (int i3 = 0; i3 < readInt322; i3++) {
-                            et7Var.f.add(serializedData.readString(false));
-                        }
-                    }
-                    serializedData.cleanup();
-                } catch (Exception e) {
-                    lf4.g(e, true);
+        for (int i3 = 0; i3 < motionEvent.getPointerCount() && i2 < 2; i3++) {
+            if (i3 != i) {
+                if (i2 == 0) {
+                    f = motionEvent.getX(i3);
+                    f2 = motionEvent.getY(i3);
+                    i2++;
+                } else {
+                    return (float) Math.hypot(motionEvent.getX(i3) - f, motionEvent.getY(i3) - f2);
                 }
             }
         }
-        return et7VarArr[i];
+        return 0.0f;
     }
 
-    public static TL_feed.TL_interestCategories f(int i) {
-        et7 e = e(i);
-        if (!e.i) {
-            e.i = true;
-            String string = li7.s1(i).a4.getString("news_interests_cache", null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    TL_feed.InterestCategories TLdeserialize = TL_feed.InterestCategories.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                    if (TLdeserialize instanceof TL_feed.TL_interestCategories) {
-                        e.h = (TL_feed.TL_interestCategories) TLdeserialize;
-                    }
-                    serializedData.cleanup();
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                }
+    @Override
+    public final boolean N0(View view, float f, float f2) {
+        if (view instanceof cd4) {
+            cd4 cd4Var = (cd4) view;
+            tc4 tc4Var = cd4Var.K;
+            if (cd4Var.d0 > 0.0f && tc4Var.getVisibility() == 0 && f2 >= tc4Var.getTop() && f2 <= tc4Var.getBottom()) {
+                return false;
             }
+            return true;
         }
-        return e.h;
+        return true;
     }
 
-    public static HashSet g(int i) {
-        HashSet hashSet = e(i).f;
-        if (hashSet == null) {
-            return null;
+    public final void S1() {
+        int childCount;
+        View view;
+        float top;
+        float f;
+        jt7 jt7Var = this.F3;
+        boolean Y0 = jt7Var.Y0();
+        if ((!Y0 && !this.u3) || (childCount = getChildCount()) == 0) {
+            return;
         }
-        return new HashSet(hashSet);
+        if (!Y0) {
+            for (int i = 0; i < childCount; i++) {
+                getChildAt(i).setTranslationY(0.0f);
+            }
+            this.u3 = false;
+            return;
+        }
+        bt7 bt7Var = jt7Var.Y[this.o3];
+        if (bt7Var != null && bt7Var.c) {
+            view = this.g3.m(bt7Var.e);
+        } else {
+            view = null;
+        }
+        if (view != null) {
+            top = (bt7Var.a - Math.round(f)) + view.getTop();
+        } else {
+            view = getChildAt(0);
+            top = view.getTop();
+        }
+        int indexOfChild = indexOfChild(view);
+        float f2 = top;
+        for (int i2 = indexOfChild; i2 < childCount; i2++) {
+            View childAt = getChildAt(i2);
+            childAt.setTranslationY(f2 - childAt.getTop());
+            f2 += jt7.V0(childAt, -1.0f);
+        }
+        for (int i3 = indexOfChild - 1; i3 >= 0; i3--) {
+            View childAt2 = getChildAt(i3);
+            top -= jt7.V0(childAt2, -1.0f);
+            childAt2.setTranslationY(top - childAt2.getTop());
+        }
+        this.u3 = true;
     }
 
-    public static boolean h(int i, long j2) {
-        TLRPC.Dialog dialog;
-        li7 s1 = li7.s1(i);
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(-j2));
-        if (M0 != null && !M0.in_news && (dialog = (TLRPC.Dialog) s1.T.f(j2)) != null) {
-            if (dialog.folder_id != 1 || e(i).a) {
-                HashSet hashSet = e(i).b;
-                if (!hashSet.isEmpty()) {
-                    k5 a = k5.a(i);
-                    ArrayList T0 = s1.T0();
-                    int size = T0.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        int i3 = i2 + 1;
-                        qh7 qh7Var = (qh7) T0.get(i2);
-                        if (qh7Var != null && hashSet.contains(Integer.valueOf(qh7Var.a))) {
-                            long j3 = j2;
-                            if (!qh7Var.b(a, j3, dialog, true)) {
-                                j2 = j3;
-                            }
+    public final boolean T1(MotionEvent motionEvent) {
+        float Z1;
+        int actionMasked = motionEvent.getActionMasked();
+        boolean z = false;
+        if (actionMasked == 0) {
+            this.x3 = false;
+            this.w3 = false;
+            this.v3 = false;
+            return false;
+        }
+        int i = this.o3;
+        jt7 jt7Var = this.F3;
+        if (actionMasked == 5 && !this.v3 && motionEvent.getPointerCount() == 2 && !this.p3 && !jt7Var.X0(i)) {
+            if (Z1(-1, motionEvent) >= bm.M(16.0f)) {
+                this.v3 = true;
+                H0();
+                O0(true);
+                getParent().requestDisallowInterceptTouchEvent(true);
+                V1(motionEvent, -1, true);
+                return true;
+            }
+        } else if (this.v3) {
+            VelocityTracker velocityTracker = this.C3;
+            if (velocityTracker != null) {
+                velocityTracker.addMovement(motionEvent);
+            }
+            if (actionMasked == 5) {
+                if (motionEvent.getPointerCount() == 2 && !this.x3) {
+                    V1(motionEvent, -1, true);
+                    return true;
+                } else if (this.x3) {
+                    V1(motionEvent, -1, false);
+                    return true;
+                }
+            } else if (actionMasked == 2 && motionEvent.getPointerCount() >= 2) {
+                if (this.x3) {
+                    if (Z1(-1, motionEvent) > 0.0f) {
+                        float y = ms9.y(this.z3, (float) (Math.log(Z1 / this.y3) / 0.7884573820386862d), 1.0f, 0.0f);
+                        float Y1 = Y1(-1, motionEvent) + this.A3;
+                        bt7 bt7Var = jt7Var.Y[i];
+                        if (bt7Var != null && bt7Var.h && bt7Var.i != Y1) {
+                            z = true;
                         }
-                        i2 = i3;
+                        if (z) {
+                            bt7Var.i = Y1;
+                        }
+                        gt7 gt7Var = jt7Var.V;
+                        if (gt7Var.a != y) {
+                            gt7Var.c(y);
+                            return true;
+                        } else if (z) {
+                            jt7Var.o0(i);
+                            return true;
+                        }
                     }
+                }
+            } else if (actionMasked == 6) {
+                if (motionEvent.getPointerCount() == 2) {
+                    W1(motionEvent);
+                    return true;
+                } else if (this.x3) {
+                    V1(motionEvent, motionEvent.getActionIndex(), false);
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                W1(motionEvent);
+                this.v3 = false;
+                VelocityTracker velocityTracker2 = this.C3;
+                if (velocityTracker2 != null) {
+                    velocityTracker2.recycle();
+                    this.C3 = null;
                 }
             }
             return true;
@@ -274,160 +214,247 @@ public final class et7 {
         return false;
     }
 
-    public static boolean i(qh7 qh7Var) {
-        if (qh7Var != null && !qh7Var.d() && !qh7Var.p) {
-            if ((qh7Var.g & (li7.x5 | 96)) == 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static ArrayList j(List list) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(list);
-        for (int i = 0; i < 9; i++) {
-            String str = k[i];
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList2.size()) {
-                    break;
-                }
-                TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) arrayList2.get(i2);
-                String str2 = interestCategory.title;
-                if (str2 != null && str2.trim().equalsIgnoreCase(str)) {
-                    arrayList.add(interestCategory);
-                    arrayList2.remove(i2);
-                    break;
-                }
-                i2++;
-            }
-        }
-        arrayList.addAll(arrayList2);
-        return arrayList;
-    }
-
-    public static void k(int i, xkc xkcVar) {
-        ArrayList<String> arrayList;
-        et7 e = e(i);
-        TL_feed.TL_feed_setForYouSettings tL_feed_setForYouSettings = new TL_feed.TL_feed_setForYouSettings();
-        if (e.d) {
-            tL_feed_setForYouSettings.translate_to_lang = tt7.l(i);
-        }
-        if (e.f == null) {
-            arrayList = new ArrayList<>();
+    public final void U1(MotionEvent motionEvent) {
+        float f;
+        int actionMasked = motionEvent.getActionMasked();
+        if (fi6.a0) {
+            f = -1.0f;
         } else {
-            arrayList = new ArrayList<>(e.f);
+            f = 1.0f;
         }
-        tL_feed_setForYouSettings.do_not_translate_langs = arrayList;
-        ConnectionsManager.getInstance(i).sendRequest(tL_feed_setForYouSettings, new ct7(i, xkcVar, (byte) 1));
-    }
-
-    public static void l(int i, xkc xkcVar) {
-        et7 e = e(i);
-        TL_feed.TL_feed_getFeed tL_feed_getFeed = new TL_feed.TL_feed_getFeed();
-        tL_feed_getFeed.filter_id = 0;
-        tL_feed_getFeed.limit = 1;
-        TL_feed.FeedSourcesSettings feedSourcesSettings = new TL_feed.FeedSourcesSettings();
-        tL_feed_getFeed.settings = feedSourcesSettings;
-        feedSourcesSettings.exclude_archive = !e.a;
-        feedSourcesSettings.filter_ids = new ArrayList<>(e.b);
-        ConnectionsManager.getInstance(i).sendRequest(tL_feed_getFeed, new ct7(i, xkcVar, (byte) 0));
-    }
-
-    public static void m(int i, long j2, xkc xkcVar, boolean z) {
-        TLRPC.Chat Q;
-        if (z) {
-            ArrayList arrayList = e(i).g;
-            arrayList.remove(Long.valueOf(j2));
-            arrayList.add(0, Long.valueOf(j2));
+        boolean z = false;
+        if (actionMasked == 0) {
+            this.p3 = false;
+            getWidth();
+            boolean z2 = fi6.a0;
+            motionEvent.getX();
+            if (z2) {
+                getWidth();
+            }
+            G(motionEvent.getX(), motionEvent.getY());
+        } else if (actionMasked == 2) {
+            float x = (motionEvent.getX() - 0.0f) * f;
+            motionEvent.getY();
+            if (this.p3) {
+                float M = bm.M(88.0f);
+                float max = Math.max(0.0f, x);
+                if (max > M) {
+                    max = go4.z(max, M, 0.3f, M);
+                }
+                if (max >= M) {
+                    z = true;
+                }
+                if (z != this.q3) {
+                    this.q3 = z;
+                    if (z) {
+                        this.F3.R0();
+                    }
+                }
+                throw null;
+            }
+        } else if ((actionMasked != 1 && actionMasked != 3) || !this.p3) {
         } else {
-            e(i).g.remove(Long.valueOf(j2));
+            this.p3 = false;
+            throw null;
         }
-        li7 s1 = li7.s1(i);
-        if (s1.M0(Long.valueOf(j2)) == null && (Q = zk7.a0(i).Q(j2)) != null) {
-            s1.b4(Q, true);
-        }
-        TLRPC.InputChannel h1 = s1.h1(j2);
-        if (h1 instanceof TLRPC.TL_inputChannelEmpty) {
-            return;
-        }
-        TL_feed.TL_feed_setChannelHidden tL_feed_setChannelHidden = new TL_feed.TL_feed_setChannelHidden();
-        tL_feed_setChannelHidden.channel = h1;
-        tL_feed_setChannelHidden.hidden = z;
-        ConnectionsManager.getInstance(i).sendRequest(tL_feed_setChannelHidden, new w66(i, j2, xkcVar, z));
     }
 
-    public static void n(int i, HashSet hashSet, HashSet hashSet2) {
-        if (!li7.s1(i).a4.getBoolean("news_src_folders_answered", false)) {
-            li7.s1(i).a4.edit().putBoolean("news_src_folders_answered", true).apply();
-        }
-        HashSet hashSet3 = new HashSet(hashSet2);
-        if (hashSet3.containsAll(hashSet)) {
-            hashSet3.clear();
-        }
-        et7 e = e(i);
-        e.b.clear();
-        e.b.addAll(hashSet3);
-        e.q(i);
+    public final void V1(android.view.MotionEvent r20, int r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.et7.V1(android.view.MotionEvent, int, boolean):void");
     }
 
-    public static void o(int i, HashSet hashSet) {
-        et7 e = e(i);
-        e.f = new HashSet(hashSet);
-        e.q(i);
+    public final void W1(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.et7.W1(android.view.MotionEvent):void");
     }
 
-    public static TL_feed.FeedSettings p(TL_feed.FeedMessages feedMessages) {
-        if (feedMessages instanceof TL_feed.TL_feedMessages) {
-            return ((TL_feed.TL_feedMessages) feedMessages).settings;
-        }
-        if (feedMessages instanceof TL_feed.TL_feedMessagesNotModified) {
-            return ((TL_feed.TL_feedMessagesNotModified) feedMessages).settings;
-        }
-        return null;
-    }
-
-    public final void q(int i) {
+    public final boolean X1(xa7 xa7Var, ClickableSpan clickableSpan) {
+        TLRPC.User user;
+        String str;
         boolean z;
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeBool(this.a);
-        HashSet hashSet = this.b;
-        serializedData.writeInt32(hashSet.size());
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            serializedData.writeInt32(((Integer) it.next()).intValue());
+        boolean z2;
+        String str2;
+        String str3;
+        jt7 jt7Var = this.F3;
+        ke4 ke4Var = jt7Var.b0;
+        boolean z3 = clickableSpan instanceof gic;
+        if (z3) {
+            user = jt7Var.getMessagesController().X1(Utilities.A(((gic) clickableSpan).getURL()));
+        } else {
+            user = null;
         }
-        serializedData.writeBool(this.c);
-        serializedData.writeBool(this.d);
-        String str = this.e;
-        if (str == null) {
-            str = "";
+        if (z3) {
+            if (user != null) {
+                str = "@";
+            }
+            return true;
+        } else if ((clickableSpan instanceof URLSpan) && !(clickableSpan instanceof is4)) {
+            str = ((URLSpan) clickableSpan).getURL();
+        } else {
+            str = null;
         }
-        serializedData.writeString(str);
-        if (this.f != null) {
+        if (str != null && v11.h(str)) {
             z = true;
         } else {
             z = false;
         }
-        serializedData.writeBool(z);
-        HashSet hashSet2 = this.f;
-        if (hashSet2 != null) {
-            serializedData.writeInt32(hashSet2.size());
-            Iterator it2 = this.f.iterator();
-            while (it2.hasNext()) {
-                serializedData.writeString((String) it2.next());
-            }
+        String b = awe.b(str, z);
+        if (b != null && ke4Var.b != null && str.equals(jt7Var.c0) && SystemClock.uptimeMillis() - ke4Var.c < 1000) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        li7.s1(i).a4.edit().putString("news_settings_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-        serializedData.cleanup();
+        if (b != null && !z2) {
+            boolean equals = b.equals("iv");
+            if (equals) {
+                str2 = "open_iv";
+                b = null;
+            } else {
+                str2 = "open_link";
+            }
+            ee4 G0 = jt7Var.G0(this.o3, xa7Var, str2, b);
+            if (equals) {
+                str3 = v11.C(Uri.parse(str)).toString();
+            } else {
+                str3 = null;
+            }
+            jt7Var.s0(G0, false, str3);
+            jt7Var.c0 = str;
+        }
+        if (!z3) {
+            return false;
+        }
+        if (!z2) {
+            jt7Var.getMessagesController().J3(user, null, jt7Var, 0);
+        }
+        return true;
     }
 
-    public final void r(int i) {
-        SerializedData serializedData = new SerializedData();
-        this.h.serializeToStream(serializedData);
-        li7.s1(i).a4.edit().putString("news_interests_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-        serializedData.cleanup();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        jt7 jt7Var;
+        rs1 rs1Var;
+        int i = this.o3;
+        if (i != 2 && (rs1Var = (jt7Var = this.F3).x) != null && i == rs1Var.getCurrentPosition()) {
+            float N1 = jt7Var.N1(i);
+            if (N1 != this.r3) {
+                this.r3 = N1;
+                jt7Var.f2();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.D3 = false;
+        }
+        if (!this.D3) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        if (!this.E3) {
+            this.E3 = true;
+            MotionEvent obtain = MotionEvent.obtain(motionEvent);
+            obtain.setAction(3);
+            super.dispatchTouchEvent(obtain);
+            obtain.recycle();
+        }
+        if (actionMasked != 1 && actionMasked != 3) {
+            return true;
+        }
+        this.D3 = false;
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z = this.t3;
+        if (z || !(view instanceof cd4) || !((cd4) view).Q0) {
+            if (!z && (view instanceof mc4) && ((mc4) view).P) {
+                return false;
+            }
+            return super.drawChild(canvas, view, j);
+        }
+        return false;
+    }
+
+    @Override
+    public final void j0(View view) {
+        super.j0(view);
+        if (view instanceof cd4) {
+            cd4 cd4Var = (cd4) view;
+            if (cd4Var.F0 != doa.S0) {
+                xa7 xa7Var = cd4Var.Q;
+                if (xa7Var != null) {
+                    cd4Var.x(xa7Var, cd4Var.R);
+                } else {
+                    cd4Var.a();
+                }
+            }
+            cd4Var.B();
+        } else if (view instanceof mc4) {
+            ((mc4) view).p();
+        }
+    }
+
+    @Override
+    public final void k0(View view) {
+        if (this.u3) {
+            view.setTranslationY(0.0f);
+        }
+    }
+
+    @Override
+    public final void n(Canvas canvas, View view, long j) {
+        this.t3 = true;
+        drawChild(canvas, view, j);
+        this.t3 = false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (T1(motionEvent)) {
+            return true;
+        }
+        U1(motionEvent);
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        View view;
+        super.onLayout(z, i, i2, i3, i4);
+        S1();
+        Rect rect = this.F1;
+        if (!rect.isEmpty() && (view = this.E1) != null && view.getParent() == this) {
+            rect.set(this.E1.getLeft(), this.E1.getTop(), this.E1.getRight(), this.E1.getBottom());
+            tv9 tv9Var = this.C1;
+            if (tv9Var != null) {
+                tv9Var.setBounds(rect);
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (T1(motionEvent)) {
+            if (!this.w3) {
+                this.w3 = true;
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setAction(3);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+            }
+            return true;
+        } else if (this.p3) {
+            U1(motionEvent);
+            return true;
+        } else {
+            if (motionEvent.getActionMasked() != 0) {
+                U1(motionEvent);
+            }
+            return super.onTouchEvent(motionEvent);
+        }
     }
 }

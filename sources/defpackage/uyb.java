@@ -1,7 +1,6 @@
 package defpackage;
-public final class uyb extends ca7 {
-    @Override
-    public final boolean m5() {
-        return false;
-    }
+
+import android.view.View;
+public interface uyb {
+    int g(View view);
 }

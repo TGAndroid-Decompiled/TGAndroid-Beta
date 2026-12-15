@@ -1,69 +1,78 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-public abstract class j0f extends scd implements IInterface {
-    public final int b;
-
-    public j0f(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        boolean z;
-        if (bArr.length == 25) {
-            z = true;
-        } else {
-            z = false;
-        }
-        f5f.b(z);
-        this.b = Arrays.hashCode(bArr);
-    }
-
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            k47.b(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
-
-    @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(this.b);
-            return true;
-        }
-        hy7 hy7Var = new hy7(T());
-        parcel2.writeNoException();
-        cud.b(parcel2, hy7Var);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof j0f) {
-            try {
-                j0f j0fVar = (j0f) obj;
-                if (j0fVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) hy7.U(new hy7(j0fVar.T())));
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
+public abstract class j0f {
+    public static Icon a(IconCompat iconCompat, Context context) {
+        Icon createWithBitmap;
+        switch (iconCompat.a) {
+            case -1:
+                return (Icon) iconCompat.b;
+            case 0:
+            default:
+                ei6.j("Unknown type");
+                return null;
+            case 1:
+                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
+                break;
+            case 2:
+                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
+                break;
+            case 3:
+                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
+                break;
+            case 4:
+                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
+                break;
+            case 5:
+                int i = Build.VERSION.SDK_INT;
+                Object obj = iconCompat.b;
+                if (i >= 26) {
+                    createWithBitmap = q10.b((Bitmap) obj);
+                    break;
+                } else {
+                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
+                    break;
                 }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
+            case 6:
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 30) {
+                    createWithBitmap = tta.d(iconCompat.j());
+                    break;
+                } else if (context != null) {
+                    InputStream k = iconCompat.k(context);
+                    if (k != null) {
+                        if (i2 >= 26) {
+                            createWithBitmap = q10.b(BitmapFactory.decodeStream(k));
+                            break;
+                        } else {
+                            createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
+                            break;
+                        }
+                    } else {
+                        e95.q(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        return null;
+                    }
+                } else {
+                    p32.c(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                    return null;
+                }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+        ColorStateList colorStateList = iconCompat.g;
+        if (colorStateList != null) {
+            createWithBitmap.setTintList(colorStateList);
+        }
+        PorterDuff.Mode mode = iconCompat.h;
+        if (mode != IconCompat.k) {
+            createWithBitmap.setTintMode(mode);
+        }
+        return createWithBitmap;
     }
 }

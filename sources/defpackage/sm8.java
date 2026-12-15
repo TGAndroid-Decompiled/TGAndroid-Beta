@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class sm8 {
+public interface sm8 {
+    void b(float[] fArr);
 }

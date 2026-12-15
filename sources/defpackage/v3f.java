@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class v3f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                t8d.i(gp9.k(i2, "at index "));
-                return;
-            }
+public final class v3f implements cz7 {
+    public static final v3f a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

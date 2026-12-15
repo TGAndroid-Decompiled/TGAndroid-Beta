@@ -1,534 +1,185 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.webrtc.RendererCommon;
-public class puc extends FrameLayout {
-    public float E;
-    public boolean F;
-    public long G;
-    public final ArrayList H;
-    public int I;
-    public int J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public float P;
-    public float Q;
-    public float R;
-    public float S;
-    public float T;
-    public float U;
-    public float V;
-    public float W;
-    public final boolean a;
-    public float a0;
-    public float b;
-    public byte b0;
-    public boolean c;
-    public ValueAnimator c0;
-    public final ouc d;
-    public boolean d0;
-    public final TextureView e;
-    public float e0;
-    public final ImageView f;
-    public boolean f0;
-    public boolean g0;
-    public final View h;
-    public View n;
-    public final FrameLayout r;
-    public final ImageView s;
-    public final TextView w;
-    public Bitmap x;
-    public final Bitmap y;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.lang.reflect.Array;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
+import org.webrtc.GlShader;
+import org.webrtc.GlUtil;
+public final class puc {
+    public static final FloatBuffer m = GlUtil.createFloatBuffer(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f});
+    public static final FloatBuffer n = GlUtil.createFloatBuffer(new float[]{0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f});
+    public final GlShader[][] a = (GlShader[][]) Array.newInstance(GlShader.class, 3, 3);
+    public final int[][] b;
+    public final int[][] c;
+    public final int[][] d;
+    public final int[][] e;
+    public final int[] f;
+    public int[] g;
+    public float[] h;
+    public final int[] i;
+    public final int[] j;
+    public float[] k;
+    public float l;
 
-    public puc(Context context, boolean z, boolean z2, boolean z3, boolean z4) {
-        super(context);
-        this.E = 1.0f;
-        this.H = new ArrayList();
-        this.Q = 1.0f;
-        this.R = 1.0f;
-        this.S = 1.0f;
-        this.a = z2;
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        ouc oucVar = new ouc(this, context);
-        this.d = oucVar;
-        oucVar.setFpsReduction(30.0f);
-        oucVar.setOpaque(false);
-        oucVar.setEnableHardwareScaler(true);
-        oucVar.setIsCamera(!z2);
+    public puc() {
+        Class cls = Integer.TYPE;
+        this.b = (int[][]) Array.newInstance(cls, 3, 3);
+        this.c = (int[][]) Array.newInstance(cls, 3, 3);
+        this.d = (int[][]) Array.newInstance(cls, 3, 3);
+        this.e = (int[][]) Array.newInstance(cls, 3, 3);
+        this.f = new int[2];
+        this.i = new int[2];
+        this.j = new int[2];
+    }
+
+    public final GlShader a(int i, boolean z) {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        if (i == 0) {
+            sb.append("#extension GL_OES_EGL_image_external : require\n");
+        }
+        sb.append("precision highp float;\n");
         if (!z) {
-            if (z2) {
-                View view = new View(context);
-                this.h = view;
-                view.setBackgroundColor(-14999773);
-                addView(view, b1f.c(-1.0f, -1));
-                if (z4) {
-                    TextureView textureView = new TextureView(context);
-                    this.e = textureView;
-                    addView(textureView, b1f.e(-1, -2, 17));
-                }
-                oucVar.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
-                addView(oucVar, b1f.e(-1, -2, 17));
-            } else {
-                if (z4) {
-                    TextureView textureView2 = new TextureView(context);
-                    this.e = textureView2;
-                    addView(textureView2, b1f.e(-1, -2, 17));
-                }
-                addView(oucVar, b1f.e(-1, -2, 17));
-            }
+            sb.append("varying vec2 tc;\n");
+        }
+        if (i == 2) {
+            sb.append("uniform sampler2D y_tex;\nuniform sampler2D u_tex;\nuniform sampler2D v_tex;\nvec4 sample(vec2 p) {\n  float y = texture2D(y_tex, p).r * 1.16438;\n  float u = texture2D(u_tex, p).r;\n  float v = texture2D(v_tex, p).r;\n  return vec4(y + 1.59603 * v - 0.874202,\n    y - 0.391762 * u - 0.812968 * v + 0.531668,\n    y + 2.01723 * u - 1.08563, 1);\n}\nvoid main() {\n  gl_FragColor = sample(tc);\n}\n");
         } else {
-            if (z4) {
-                TextureView textureView3 = new TextureView(context);
-                this.e = textureView3;
-                addView(textureView3, b1f.e(-1, -2, 17));
-            }
-            addView(oucVar);
-        }
-        addView(imageView);
-        TextureView textureView4 = this.e;
-        if (textureView4 != null) {
-            textureView4.setOpaque(false);
-        }
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.r = frameLayout;
-        frameLayout.setBackground(new xm7(false, -14602694, -13935795, -14395293, -14203560));
-        addView(frameLayout, b1f.c(-1.0f, -1));
-        frameLayout.setVisibility(8);
-        ImageView imageView2 = new ImageView(getContext());
-        this.s = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131232705);
-        frameLayout.addView(imageView2, b1f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
-        TextView textView = new TextView(getContext());
-        this.w = textView;
-        textView.setText(jh6.M0(2131742793, null));
-        textView.setGravity(17);
-        textView.setLineSpacing(am.M(2.0f), 1.0f);
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(am.o());
-        frameLayout.addView(textView, b1f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
-        if (z3) {
-            setOutlineProvider(new lm0(this, (byte) 9));
-            setClipToOutline(true);
-        }
-        if (z && this.y == null) {
-            try {
-                Bitmap decodeFile = BitmapFactory.decodeFile(new File(a.h(), "voip_icthumb.jpg").getAbsolutePath());
-                this.y = decodeFile;
-                if (decodeFile == null) {
-                    decodeFile = BitmapFactory.decodeFile(new File(a.h(), "icthumb.jpg").getAbsolutePath());
-                    this.y = decodeFile;
-                }
-                imageView.setImageBitmap(decodeFile);
-                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-            } catch (Throwable unused) {
-            }
-        }
-        if (!z2) {
-            this.d.setScreenRotation(((WindowManager) getContext().getSystemService("window")).getDefaultDisplay().getRotation());
-        }
-    }
-
-    public void a() {
-        if (!this.F && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
-            this.I = getMeasuredHeight();
-            this.J = getMeasuredWidth();
-            if (this.g0 && getParent() != null) {
-                View view = (View) getParent();
-                this.K = view.getY();
-                this.L = view.getX();
+            if (i == 0) {
+                str = "samplerExternalOES";
             } else {
-                this.K = getY();
-                this.L = getX();
+                str = "sampler2D";
             }
-            this.Q = this.U;
-            this.R = this.V;
-            this.S = this.W;
-            ouc oucVar = this.d;
-            this.T = oucVar.getMeasuredWidth();
-            oucVar.getMeasuredHeight();
-            this.F = true;
-            requestLayout();
-        }
-    }
-
-    public void b() {
-        invalidate();
-        ouc oucVar = this.d;
-        if (oucVar.getAlpha() != 1.0f) {
-            oucVar.animate().setDuration(300L).alpha(1.0f);
-        }
-        TextureView textureView = this.e;
-        if (textureView != null && textureView.getAlpha() != 1.0f) {
-            textureView.animate().setDuration(300L).alpha(1.0f);
-        }
-    }
-
-    public final void c() {
-        Bitmap bitmap = this.d.getBitmap(150, 150);
-        if (bitmap != null && bitmap.getPixel(0, 0) != 0) {
-            Utilities.blurBitmap(bitmap, 3);
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(new File(a.h(), "voip_icthumb.jpg"));
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
-                fileOutputStream.close();
-            } catch (Throwable unused) {
+            zs8.A("uniform ", str, " tex;\n", sb);
+            if (z) {
+                sb.append("precision mediump float;\nvarying vec2 tc;\nconst mediump vec3 satLuminanceWeighting = vec3(0.2126, 0.7152, 0.0722);\nuniform float texelWidthOffset;\nuniform float texelHeightOffset;\nvoid main(){\nint rad = 3;\nint diameter = 2 * rad + 1;\nvec4 sampleTex = vec4(0, 0, 0, 0);\nvec3 col = vec3(0, 0, 0);\nfloat weightSum = 0.0;\nfor(int i = 0; i < diameter; i++) {\nvec2 offset = vec2(float(i - rad) * texelWidthOffset, float(i - rad) * texelHeightOffset);\nsampleTex = vec4(texture2D(tex, tc.st+offset));\nfloat index = float(i);\nfloat boxWeight = float(rad) + 1.0 - abs(index - float(rad));\ncol += sampleTex.rgb * boxWeight;\nweightSum += boxWeight;\n}\nvec3 result = col / weightSum;\nlowp float satLuminance = dot(result.rgb, satLuminanceWeighting);\nlowp vec3 greyScaleColor = vec3(satLuminance);\ngl_FragColor = vec4(clamp(mix(greyScaleColor, result.rgb, 1.1), 0.0, 1.0), 1.0);\n}\n");
+            } else {
+                sb.append("void main() {\n  gl_FragColor = sample(tc);\n}\n".replace("sample(", "texture2D(tex, "));
             }
         }
+        return new GlShader("varying vec2 tc;\nattribute vec4 in_pos;\nattribute vec4 in_tc;\nuniform mat4 tex_mat;\nvoid main() {\n  gl_Position = in_pos;\n  tc = (tex_mat * in_tc).xy;\n}\n", sb.toString());
     }
 
-    public final void d(boolean z, float f) {
-        float f2;
-        if (!this.c) {
-            return;
+    public final void b(int i, int i2, int i3) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.f;
+        if (iArr == null) {
+            int[] iArr3 = new int[2];
+            this.g = iArr3;
+            GLES20.glGenFramebuffers(2, iArr3, 0);
+            GLES20.glGenTextures(2, iArr2, 0);
+            for (int i4 : iArr2) {
+                GLES20.glBindTexture(3553, i4);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+            }
+            float[] fArr = new float[16];
+            this.h = fArr;
+            Matrix.setIdentityM(fArr, 0);
         }
-        float scaleX = ((View) getParent()).getScaleX();
-        this.w.setAlpha(1.0f - f);
-        if (!z) {
-            f2 = gp9.x(0.4f, scaleX, f, 1.0f / scaleX);
+        int[] iArr4 = this.i;
+        if (iArr4[i3] != i) {
+            this.l = Math.max(1.0f, Math.max(i, i2) / 50.0f);
+            GLES20.glBindTexture(3553, iArr2[i3]);
+            float f = this.l;
+            GLES20.glTexImage2D(3553, 0, 6408, (int) (i / f), (int) (i2 / f), 0, 6408, 5121, null);
+            iArr4[i3] = i;
+            this.j[i3] = i2;
+        }
+    }
+
+    public final void c(int i, float[] fArr, int i2, int i3, int i4) {
+        boolean z;
+        float f;
+        if (i4 != 0) {
+            z = true;
         } else {
-            f2 = 1.0f - (0.4f * f);
+            z = false;
         }
-        ImageView imageView = this.s;
-        imageView.setScaleX(f2);
-        imageView.setScaleY(f2);
-        imageView.setTranslationY(am.M(60.0f) * f);
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        boolean z = am.n0;
-        ouc oucVar = this.d;
-        if (z) {
-            TextureView textureView = this.e;
-            if (textureView != null) {
-                canvas.save();
-                canvas.translate(textureView.getX(), textureView.getY());
-                Bitmap bitmap = textureView.getBitmap();
-                if (bitmap != null) {
-                    canvas.scale(textureView.getWidth() / bitmap.getWidth(), textureView.getHeight() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                }
-                canvas.restore();
-            }
-            if (oucVar != null) {
-                canvas.save();
-                canvas.translate(oucVar.getX(), oucVar.getY());
-                Bitmap bitmap2 = oucVar.getBitmap();
-                if (bitmap2 != null) {
-                    canvas.scale(oucVar.getWidth() / bitmap2.getWidth(), oucVar.getHeight() / bitmap2.getHeight());
-                    canvas.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
-                }
-                canvas.restore();
-            }
-        }
-        ImageView imageView = this.f;
-        if (imageView.getVisibility() == 0 && oucVar.c.P) {
-            float f = this.E - 0.10666667f;
-            this.E = f;
-            if (f <= 0.0f) {
-                this.E = 0.0f;
-                imageView.setVisibility(8);
-                return;
-            }
-            invalidate();
-            imageView.setAlpha(this.E);
-        }
-    }
-
-    @Override
-    public boolean drawChild(Canvas canvas, View view, long j) {
-        if (am.n0 && (view == this.d || view == this.e)) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void e() {
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            ViewGroup.LayoutParams layoutParams = textureView.getLayoutParams();
-            ouc oucVar = this.d;
-            layoutParams.width = oucVar.getMeasuredWidth();
-            textureView.getLayoutParams().height = oucVar.getMeasuredHeight();
-        }
-    }
-
-    public View getPlaceholderView() {
-        if (this.n == null) {
-            View view = new View(getContext());
-            this.n = view;
-            addView(view, b1f.g());
-        }
-        return this.n;
-    }
-
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float top;
-        float left;
-        super.onLayout(z, i, i2, i3, i4);
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            this.V = Math.max(getMeasuredHeight() / textureView.getMeasuredHeight(), getMeasuredWidth() / textureView.getMeasuredWidth());
-        }
-        boolean z2 = this.a;
-        ouc oucVar = this.d;
-        if (!z2) {
-            oucVar.f();
-        }
-        if (this.b0 == 3) {
-            if (textureView != null) {
-                textureView.setScaleX(this.V);
-                textureView.setScaleY(this.V);
-                return;
-            }
-            return;
-        }
-        if (oucVar.getMeasuredHeight() != 0 && oucVar.getMeasuredWidth() != 0 && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
-            byte b = this.b0;
-            if (b == 0) {
-                this.U = Math.max(getMeasuredHeight() / oucVar.getMeasuredHeight(), getMeasuredWidth() / oucVar.getMeasuredWidth());
-            } else if (b == 2) {
-                if (Math.abs((getMeasuredHeight() / getMeasuredWidth()) - 1.0f) < 0.02f) {
-                    this.U = Math.max(getMeasuredHeight() / oucVar.getMeasuredHeight(), getMeasuredWidth() / oucVar.getMeasuredWidth());
-                } else if (getMeasuredWidth() > getMeasuredHeight() && oucVar.getMeasuredHeight() > oucVar.getMeasuredWidth()) {
-                    this.U = Math.max(getMeasuredHeight() / oucVar.getMeasuredHeight(), (getMeasuredWidth() / 2.0f) / oucVar.getMeasuredWidth());
+        GlShader[][] glShaderArr = this.a;
+        GlShader glShader = glShaderArr[i][i4];
+        int[][] iArr = this.d;
+        int[][] iArr2 = this.c;
+        int[][] iArr3 = this.b;
+        int[][] iArr4 = this.e;
+        if (glShader == null) {
+            try {
+                glShader = a(i, z);
+                glShaderArr[i][i4] = glShader;
+                glShader.useProgram();
+                if (i == 2) {
+                    GLES20.glUniform1i(glShader.getUniformLocation("y_tex"), 0);
+                    GLES20.glUniform1i(glShader.getUniformLocation("u_tex"), 1);
+                    GLES20.glUniform1i(glShader.getUniformLocation("v_tex"), 2);
                 } else {
-                    this.U = Math.min(getMeasuredHeight() / oucVar.getMeasuredHeight(), getMeasuredWidth() / oucVar.getMeasuredWidth());
+                    GLES20.glUniform1i(glShader.getUniformLocation("tex"), 0);
                 }
-            } else if (b == 1) {
-                this.U = Math.min(getMeasuredHeight() / oucVar.getMeasuredHeight(), getMeasuredWidth() / oucVar.getMeasuredWidth());
-                if (this.d0 && !this.g0 && this.c0 == null && !this.F) {
-                    this.P = (getMeasuredWidth() - oucVar.getMeasuredWidth()) / 2.0f;
-                    this.O = (getMeasuredHeight() - oucVar.getMeasuredHeight()) / 2.0f;
-                    invalidateOutline();
+                GlUtil.checkNoGLES2Error("Create shader");
+                if (z) {
+                    iArr4[i][0] = glShader.getUniformLocation("texelWidthOffset");
+                    iArr4[i][1] = glShader.getUniformLocation("texelHeightOffset");
                 }
-            }
-        } else {
-            this.U = 1.0f;
-            if (this.c0 == null && !this.F) {
-                this.P = 0.0f;
-                this.O = 0.0f;
+                iArr[i][i4] = glShader.getUniformLocation("tex_mat");
+                iArr3[i][i4] = glShader.getAttribLocation("in_pos");
+                iArr2[i][i4] = glShader.getAttribLocation("in_tc");
+            } catch (Exception e) {
+                zf4.g(e, true);
+                return;
             }
         }
-        if (this.x != null) {
-            this.W = Math.max(getMeasuredWidth() / this.x.getWidth(), getMeasuredHeight() / this.x.getHeight());
-        }
-        if (this.F) {
-            this.Q /= oucVar.getMeasuredWidth() / this.T;
-            this.R /= oucVar.getMeasuredWidth() / this.T;
-            this.F = false;
-            if (this.g0 && getParent() != null) {
-                View view = (View) getParent();
-                top = this.K - view.getTop();
-                left = this.L - view.getLeft();
-            } else {
-                top = this.K - getTop();
-                left = this.L - getLeft();
-            }
-            this.M = 0.0f;
-            this.N = 0.0f;
-            if (this.I != getMeasuredHeight()) {
-                float measuredHeight = (getMeasuredHeight() - this.I) / 2.0f;
-                this.M = measuredHeight;
-                top -= measuredHeight;
-            }
-            final float f = top;
-            if (this.J != getMeasuredWidth()) {
-                float measuredWidth = (getMeasuredWidth() - this.J) / 2.0f;
-                this.N = measuredWidth;
-                left -= measuredWidth;
-            }
-            final float f2 = left;
-            setTranslationY(f);
-            setTranslationX(f2);
-            ValueAnimator valueAnimator = this.c0;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.c0.cancel();
-            }
-            oucVar.setScaleX(this.Q);
-            oucVar.setScaleY(this.Q);
-            if (textureView != null) {
-                textureView.setScaleX(this.R);
-                textureView.setScaleY(this.R);
-            }
-            this.O = this.M;
-            this.P = this.N;
-            invalidateOutline();
-            invalidate();
-            final float f3 = this.Q;
-            final float f4 = this.R;
-            final float f5 = this.S;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            this.c0 = ofFloat;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f6 = 1.0f - floatValue;
-                    puc pucVar = puc.this;
-                    pucVar.e0 = f6;
-                    pucVar.O = pucVar.M * floatValue;
-                    pucVar.P = pucVar.N * floatValue;
-                    pucVar.invalidateOutline();
-                    pucVar.invalidate();
-                    float f7 = (pucVar.U * f6) + (f3 * floatValue);
-                    ouc oucVar2 = pucVar.d;
-                    oucVar2.setScaleX(f7);
-                    oucVar2.setScaleY(f7);
-                    float f8 = (pucVar.V * f6) + (f4 * floatValue);
-                    TextureView textureView2 = pucVar.e;
-                    if (textureView2 != null) {
-                        textureView2.setScaleX(f8);
-                        textureView2.setScaleY(f8);
-                    }
-                    pucVar.setTranslationX(f2 * floatValue);
-                    pucVar.setTranslationY(f * floatValue);
-                    pucVar.a0 = (pucVar.W * f6) + (f5 * floatValue);
-                }
-            });
-            long j = this.G;
-            int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            ValueAnimator valueAnimator2 = this.c0;
-            if (i5 != 0) {
-                valueAnimator2.setDuration(j);
-            } else {
-                valueAnimator2.setDuration(350L);
-            }
-            this.c0.setInterpolator(r63.f);
-            this.c0.addListener(new ocb(this, (byte) 26));
-            this.c0.start();
-            ArrayList arrayList = this.H;
-            if (!arrayList.isEmpty()) {
-                for (int i6 = 0; i6 < arrayList.size(); i6++) {
-                    ((Animator) arrayList.get(i6)).start();
-                }
-            }
-            arrayList.clear();
-            this.G = 0L;
-        } else if (this.c0 == null) {
-            oucVar.setScaleX(this.U);
-            oucVar.setScaleY(this.U);
-            if (textureView != null) {
-                textureView.setScaleX(this.V);
-                textureView.setScaleY(this.V);
-            }
-            this.a0 = this.W;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z = this.a;
-        ouc oucVar = this.d;
-        if (!z) {
-            this.f0 = true;
-            oucVar.setScreenRotation(((WindowManager) getContext().getSystemService("window")).getDefaultDisplay().getRotation());
-            this.f0 = false;
-        }
-        super.onMeasure(i, i2);
-        e();
-        super.onMeasure(i, i2);
-        oucVar.f();
-    }
-
-    @Override
-    public void requestLayout() {
-        if (this.f0) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setAnimateNextDuration(long j) {
-        this.G = j;
-    }
-
-    public void setAnimateWithParent(boolean z) {
-        this.g0 = z;
-    }
-
-    public void setIsScreencast(boolean z) {
-        int i;
-        this.c = z;
+        glShader.useProgram();
         if (z) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        this.r.setVisibility(i);
-        boolean z2 = this.c;
-        TextureView textureView = this.e;
-        ouc oucVar = this.d;
-        if (z2) {
-            oucVar.setVisibility(8);
-            if (textureView != null) {
-                textureView.setVisibility(8);
+            int i5 = iArr4[i][0];
+            float f2 = 0.0f;
+            if (i4 == 1) {
+                f = 1.0f / i2;
+            } else {
+                f = 0.0f;
             }
-            this.f.setVisibility(8);
-            return;
+            GLES20.glUniform1f(i5, f);
+            int i6 = iArr4[i][1];
+            if (i4 == 2) {
+                f2 = 1.0f / i3;
+            }
+            GLES20.glUniform1f(i6, f2);
         }
-        oucVar.setVisibility(0);
-        if (textureView != null) {
-            textureView.setVisibility(0);
-        }
+        GLES20.glEnableVertexAttribArray(iArr3[i][i4]);
+        GLES20.glVertexAttribPointer(iArr3[i][i4], 2, 5126, false, 0, (Buffer) m);
+        GLES20.glEnableVertexAttribArray(iArr2[i][i4]);
+        GLES20.glVertexAttribPointer(iArr2[i][i4], 2, 5126, false, 0, (Buffer) n);
+        GLES20.glUniformMatrix4fv(iArr[i][i4], 1, false, fArr, 0);
+        GlUtil.checkNoGLES2Error("Prepare shader");
     }
 
-    public void setRoundCorners(float f) {
-        if (this.b != f) {
-            this.b = f;
-            invalidateOutline();
+    public final void d() {
+        int i = 0;
+        while (true) {
+            GlShader[][] glShaderArr = this.a;
+            if (i >= glShaderArr.length) {
+                break;
+            }
+            int i2 = 0;
+            while (true) {
+                GlShader[] glShaderArr2 = glShaderArr[i];
+                if (i2 < glShaderArr2.length) {
+                    GlShader glShader = glShaderArr2[i2];
+                    if (glShader != null) {
+                        glShader.release();
+                        glShaderArr[i][i2] = null;
+                    }
+                    i2++;
+                }
+            }
+            i++;
         }
-    }
-
-    public void setStub(puc pucVar) {
-        if (this.c) {
-            return;
+        int[] iArr = this.g;
+        if (iArr != null) {
+            GLES20.glDeleteFramebuffers(2, iArr, 0);
+            GLES20.glDeleteTextures(2, this.f, 0);
         }
-        Bitmap bitmap = pucVar.d.getBitmap();
-        ImageView imageView = this.f;
-        if (bitmap != null && bitmap.getPixel(0, 0) != 0) {
-            imageView.setImageBitmap(bitmap);
-            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        } else {
-            imageView.setImageDrawable(pucVar.f.getDrawable());
-        }
-        this.E = 1.0f;
-        imageView.setVisibility(0);
-        imageView.setAlpha(1.0f);
-    }
-
-    public void setThumb(Bitmap bitmap) {
-        this.x = bitmap;
-    }
-
-    public puc(Context context, boolean z, boolean z2) {
-        this(context, z, z2, true, false);
     }
 }

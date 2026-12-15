@@ -1,37 +1,44 @@
 package defpackage;
+
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 public abstract class mcf {
-    public static final gga a(gga ggaVar, psf psfVar) {
-        ggaVar.getClass();
-        psfVar.getClass();
-        if (fx5.a(ggaVar.e(), iga.b)) {
-            fde.a(ggaVar);
-            return ggaVar;
-        } else if (ggaVar.isInline()) {
-            return a(ggaVar.i(0), psfVar);
-        } else {
-            return ggaVar;
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, 127);
         }
+        Trace.beginSection(str);
     }
 
-    public static final icd b(e26 e26Var, gga ggaVar) {
-        ggaVar.getClass();
-        s7f e = ggaVar.e();
-        if (e instanceof nq8) {
-            return icd.f;
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return lbc.a();
         }
-        if (fx5.a(e, cmb.c)) {
-            return icd.d;
-        }
-        if (fx5.a(e, cmb.d)) {
-            gga a = a(ggaVar.i(0), e26Var.b);
-            s7f e2 = a.e();
-            if (!(e2 instanceof hu8) && !fx5.a(e2, iga.c)) {
-                String a2 = a.a();
-                s7f e3 = a.e();
-                throw new IllegalArgumentException("Value of type '" + a2 + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + e3 + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
             }
-            return icd.e;
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (e instanceof InvocationTargetException) {
+                Throwable cause = e.getCause();
+                if (!(cause instanceof RuntimeException)) {
+                    irb.c(cause);
+                    return false;
+                }
+                throw ((RuntimeException) cause);
+            }
+            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+            return false;
         }
-        return icd.c;
     }
 }

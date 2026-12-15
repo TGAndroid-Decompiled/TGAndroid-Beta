@@ -1,37 +1,161 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
-public class znb extends ci3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class znb implements mob {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final p68 c = new p68();
 
-    @Override
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog == null) {
-            this.s0 = false;
-            AlertDialog alertDialog2 = this.D0;
-            if (alertDialog2 == null) {
-                Context n = n();
-                f5f.h(n);
-                AlertDialog create = new AlertDialog.Builder(n).create();
-                this.D0 = create;
-                return create;
-            }
-            return alertDialog2;
+    public static defpackage.h73 a(android.text.Spanned r21, java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.znb.a(android.text.Spanned, java.lang.String):h73");
+    }
+
+    public static long b(Matcher matcher, int i) {
+        long j;
+        String group = matcher.group(i + 1);
+        if (group != null) {
+            j = Long.parseLong(group) * 3600000;
+        } else {
+            j = 0;
         }
-        return alertDialog;
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong = (Long.parseLong(group2) * 60000) + j;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong2 += Long.parseLong(group4);
+        }
+        return parseLong2 * 1000;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    public final cob i(int i, int i2, byte[] bArr) {
+        return ms9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void l(byte[] bArr, int i, int i2, lob lobVar, ew2 ew2Var) {
+        ArrayList arrayList;
+        String n;
+        String str;
+        znb znbVar = this;
+        long j = lobVar.a;
+        p68 p68Var = znbVar.c;
+        p68Var.L(i + i2, bArr);
+        p68Var.N(i);
+        Charset J = p68Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
         }
+        long j2 = -9223372036854775807L;
+        if (j != -9223372036854775807L && lobVar.b) {
+            arrayList = new ArrayList();
+        } else {
+            arrayList = null;
+        }
+        while (true) {
+            String n2 = p68Var.n(J);
+            if (n2 == null) {
+                break;
+            } else if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = p68Var.n(J);
+                } catch (NumberFormatException unused) {
+                    zpd.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    zpd.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = znbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = znbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = p68Var.n(J); !TextUtils.isEmpty(n3); n3 = p68Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            str = (String) arrayList2.get(i4);
+                            if (str.matches("\\{\\\\an[1-9]\\}")) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            str = null;
+                            break;
+                        }
+                    }
+                    if (j4 != j3 && b2 < j4) {
+                        if (arrayList != null) {
+                            arrayList.add(new k73(b, b2 - b, wu5.u(a(fromHtml, str))));
+                        }
+                    } else {
+                        ew2Var.accept(new k73(b, b2 - b, wu5.u(a(fromHtml, str))));
+                    }
+                    znbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    zpd.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    znbVar = this;
+                }
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                ew2Var.accept((k73) obj);
+            }
+        }
+    }
+
+    @Override
+    public final int p() {
+        return 1;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

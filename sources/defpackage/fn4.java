@@ -1,58 +1,37 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
 public final class fn4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
-
-    public final boolean a() {
-        if (this.d > 15 && this.h == 0) {
-            return true;
+    public static jb3 a(pha phaVar, hx8 hx8Var, oz2 oz2Var, ov4 ov4Var) {
+        v54 v54Var = v54.a;
+        try {
+            System.loadLibrary("datastore_shared_counter");
+            return new jb3(new zg4(phaVar, new gb3(oz2Var, (byte) 1), ov4Var), fo2.a(new uj1(v54Var, null, (byte) 3)), hx8Var, oz2Var);
+        } catch (SecurityException | UnsatisfiedLinkError unused) {
+            return new jb3(new zg4(phaVar, xg4.c, ov4Var), fo2.a(new uj1(v54Var, null, (byte) 3)), hx8Var, oz2Var);
         }
-        return false;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
-        } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
-            boolean[] zArr = this.g;
-            if (i2 <= 0) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
+    public static void b(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile != null) {
+            if (parentFile.exists() && !parentFile.isDirectory() && by5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                vg.f(parentFile, "Failed to delete conflicting file: ");
+            } else if (!parentFile.isDirectory()) {
+                if (Build.VERSION.SDK_INT >= 26) {
+                    try {
+                        Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
+                    } catch (Exception e) {
+                        throw new IOException("Failed to create directory: " + parentFile, e);
+                    }
+                } else if (!parentFile.mkdirs() && !parentFile.isDirectory()) {
+                    vg.f(parentFile, "Failed to create directory: ");
                 }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
             }
         }
-        this.d++;
-        this.c = j;
-    }
-
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
     }
 }

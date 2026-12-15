@@ -1,75 +1,126 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class p94 {
-    public boolean a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public int d;
-    public int e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
+import org.telegram.ui.ActionBar.e;
+public final class p94 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
 
-    public final void a(td2 td2Var) {
-        TLRPC.Message message;
-        String str;
-        int parentWidth;
-        String str2;
-        SpannableStringBuilder e = cfb.e(new Object[0], 2131750833, false);
-        ca7 messageObject = td2Var.getMessageObject();
-        if (messageObject != null && (message = messageObject.k) != null) {
-            TLRPC.MessageMedia messageMedia = message.media;
-            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
-                TLRPC.User X1 = li7.s1(td2Var.c6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
-                if (X1 == null) {
-                    str = "DELETED";
-                } else {
-                    str = X1.first_name;
-                }
-                if (am.R1()) {
-                    parentWidth = am.R0();
-                } else {
-                    parentWidth = td2Var.getParentWidth();
-                }
-                int i = (int) (parentWidth * 0.4f);
-                int ceil = (int) Math.ceil(jwb.X2.measureText(jh6.M0(2131750463, null).concat(" ")));
-                if (str == null) {
-                    str = "";
-                }
-                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), jwb.Y2, i - ceil, TextUtils.TruncateAt.END);
-                String M0 = jh6.M0(2131750459, null);
-                int indexOf = M0.indexOf("%1$s");
-                String format = String.format(M0, str3);
-                if (indexOf >= 0) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new dgc(am.o()), indexOf, str3.length() + indexOf, 33);
-                    str2 = spannableStringBuilder;
-                } else {
-                    str2 = format;
-                }
-                TextPaint textPaint = jwb.Z2;
-                int M = am.M(10.0f);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.c = new StaticLayout(str2, textPaint, am.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.e = 0;
-                this.h = am.M(4.0f);
-                this.i = am.M(12.0f);
-                this.e = (int) ku2.g(this.h, 2.0f, am.M(4.0f) + this.c.getHeight() + am.M(2.0f) + this.b.getHeight() + am.M(4.0f), this.e);
-                this.d = td2Var.getExtraTextX() + am.M(20.0f) + am.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
+    public p94(Object obj, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = z;
+    }
+
+    @Override
+    public final void run() {
+        String G;
+        int i;
+        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab;
+        byte b = this.a;
+        int i2 = this.c;
+        boolean z = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                y94 y94Var = (y94) obj;
+                zc3 zc3Var = y94Var.N;
+                byte b2 = y94Var.a[i2].a.b;
+                ok U = zc3Var.U();
+                zc3Var.V(U, 1033, new yw2(U, i2, b2, z));
                 return;
-            }
+            case 1:
+                m41 b0 = m41.b0((kj4) obj);
+                if (z) {
+                    G = fi6.G(i2, "FolderLinkAddedChats", new Object[0]);
+                    i = 2131624026;
+                } else {
+                    G = fi6.G(i2, "FolderLinkRemovedChats", new Object[0]);
+                    i = 2131624027;
+                }
+                e41 I = b0.I(i, G, fi6.M0(2131750622, null));
+                I.j = 5000;
+                I.j();
+                return;
+            case 2:
+                ij7 ij7Var = (ij7) obj;
+                int i3 = 0;
+                while (i3 < ij7Var.I0.size()) {
+                    if (((ni7) ij7Var.I0.get(i3)).a == i2) {
+                        ij7Var.I0.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                ij7Var.J0 = null;
+                ij7Var.K0.clear();
+                ij7Var.getNotificationCenter().k(186, new Object[0]);
+                if (z) {
+                    ij7Var.getNotificationCenter().k(3, new Object[0]);
+                    return;
+                }
+                return;
+            case 3:
+                HashMap hashMap = ((nga) obj).I;
+                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
+                if (bool != null && bool.booleanValue() == z) {
+                    hashMap.remove(Integer.valueOf(i2));
+                    return;
+                }
+                return;
+            case 4:
+                nsa nsaVar = ((kqa) obj).a;
+                e eVar = nsaVar.y1;
+                if (eVar != null) {
+                    if (z) {
+                        TLRPC.TL_channels_setMainProfileTab tL_channels_setMainProfileTab = new TLRPC.TL_channels_setMainProfileTab();
+                        tL_channels_setMainProfileTab.tab = nsa.a0(i2, true);
+                        tL_channels_setMainProfileTab.channel = eVar.getMessagesController().h1(nsaVar.g1.id);
+                        TLRPC.ChatFull chatFull = nsaVar.g1;
+                        chatFull.flags2 |= 4194304;
+                        chatFull.main_tab = tL_channels_setMainProfileTab.tab;
+                        tL_account_setMainProfileTab = tL_channels_setMainProfileTab;
+                    } else {
+                        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab2 = new TLRPC.TL_account_setMainProfileTab();
+                        TLRPC.ProfileTab a0 = nsa.a0(i2, true);
+                        tL_account_setMainProfileTab2.tab = a0;
+                        TLRPC.UserFull userFull = nsaVar.h1;
+                        tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
+                        if (userFull != null) {
+                            userFull.flags2 |= 1048576;
+                            userFull.main_tab = a0;
+                            eVar.getMessagesStorage().o2(nsaVar.h1, true);
+                            tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
+                        }
+                    }
+                    eVar.getConnectionsManager().sendRequest(tL_account_setMainProfileTab, null);
+                    nsaVar.S1(true);
+                    return;
+                }
+                return;
+            default:
+                a7b a7bVar = (a7b) obj;
+                if (z) {
+                    a7bVar.Q.remove(Integer.valueOf(i2));
+                    Runnable runnable = (Runnable) a7bVar.R.remove(Integer.valueOf(i2));
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        this.h = am.M(4.0f);
-        this.i = am.M(12.0f);
-        this.e = 0;
-        this.d = 0;
+    }
+
+    public p94(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

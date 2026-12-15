@@ -1,149 +1,64 @@
 package defpackage;
 
-import java.util.Arrays;
 import java.util.HashMap;
 public final class za0 {
-    public final String a;
-    public final Integer b;
-    public final t54 c;
-    public final long d;
-    public final long e;
-    public final HashMap f;
-    public final Integer g;
-    public final String h;
-    public final byte[] i;
-    public final byte[] j;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new x1c();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public za0(String str, Integer num, t54 t54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
-        this.a = str;
-        this.b = num;
-        this.c = t54Var;
-        this.d = j;
-        this.e = j2;
-        this.f = hashMap;
-        this.g = num2;
-        this.h = str2;
-        this.i = bArr;
-        this.j = bArr2;
+    public za0(o94 o94Var, j94 j94Var, pqb pqbVar, int i, int i2, int i3, int i4) {
+        this.a = o94Var;
+        this.c = j94Var;
+        this.d = pqbVar;
+        this.f = pqbVar.a(o94Var.t, new nr3(this, (byte) 2));
+        this.g = new pnb(this, i);
+        this.h = new qnb(this, i2);
+        this.i = new rnb(this, i3);
+        this.j = new snb(this, i4);
+        j40 j40Var = new j40(this, (byte) 3);
+        this.b = j40Var;
+        o94Var.m.a(j40Var);
     }
 
-    public final String a(String str) {
-        String str2 = (String) this.f.get(str);
-        if (str2 == null) {
-            return "";
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
+        } else {
+            irb.b("Property \"autoMetadata\" has not been set");
         }
-        return str2;
     }
 
-    public final int b(String str) {
-        String str2 = (String) this.f.get(str);
-        if (str2 == null) {
-            return 0;
+    public final ab0 b() {
+        String str;
+        if (((String) this.a) == null) {
+            str = " transportName";
+        } else {
+            str = "";
         }
-        return Integer.valueOf(str2).intValue();
-    }
-
-    public final ya0 c() {
-        ?? obj = new Object();
-        String str = this.a;
-        if (str != null) {
-            obj.a = str;
-            obj.c = this.b;
-            obj.d = this.g;
-            obj.b = this.h;
-            obj.i = this.i;
-            obj.j = this.j;
-            t54 t54Var = this.c;
-            if (t54Var != null) {
-                obj.e = t54Var;
-                obj.f = Long.valueOf(this.d);
-                obj.g = Long.valueOf(this.e);
-                obj.h = new HashMap(this.f);
-                return obj;
-            }
-            t8d.i("Null encodedPayload");
-            return null;
+        if (((h64) this.e) == null) {
+            str = str.concat(" encodedPayload");
         }
-        t8d.i("Null transportName");
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
+        }
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new ab0((String) this.a, (Integer) this.c, (h64) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        irb.b("Missing required properties:".concat(str));
         return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof za0) {
-                za0 za0Var = (za0) obj;
-                if (this.a.equals(za0Var.a)) {
-                    Integer num = za0Var.b;
-                    Integer num2 = this.b;
-                    if (num2 == null) {
-                        if (num != null) {
-                            return false;
-                        }
-                    } else if (!num2.equals(num)) {
-                        return false;
-                    }
-                    if (this.c.equals(za0Var.c) && this.d == za0Var.d && this.e == za0Var.e && this.f.equals(za0Var.f)) {
-                        Integer num3 = za0Var.g;
-                        Integer num4 = this.g;
-                        if (num4 == null) {
-                            if (num3 != null) {
-                                return false;
-                            }
-                        } else if (!num4.equals(num3)) {
-                            return false;
-                        }
-                        String str = za0Var.h;
-                        String str2 = this.h;
-                        if (str2 == null) {
-                            if (str != null) {
-                                return false;
-                            }
-                        } else if (!str2.equals(str)) {
-                            return false;
-                        }
-                        if (Arrays.equals(this.i, za0Var.i) && Arrays.equals(this.j, za0Var.j)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3 = (this.a.hashCode() ^ 1000003) * 1000003;
-        int i = 0;
-        Integer num = this.b;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode4 = (((((((((hashCode3 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.f.hashCode()) * 1000003;
-        Integer num2 = this.g;
-        if (num2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = num2.hashCode();
-        }
-        int i2 = (hashCode4 ^ hashCode2) * 1000003;
-        String str = this.h;
-        if (str != null) {
-            i = str.hashCode();
-        }
-        return ((((i2 ^ i) * 1000003) ^ Arrays.hashCode(this.i)) * 1000003) ^ Arrays.hashCode(this.j);
-    }
-
-    public final String toString() {
-        return "EventInternal{transportName=" + this.a + ", code=" + this.b + ", encodedPayload=" + this.c + ", eventMillis=" + this.d + ", uptimeMillis=" + this.e + ", autoMetadata=" + this.f + ", productId=" + this.g + ", pseudonymousId=" + this.h + ", experimentIdsClear=" + Arrays.toString(this.i) + ", experimentIdsEncrypted=" + Arrays.toString(this.j) + "}";
     }
 }

@@ -1,79 +1,48 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.ui.Components.RadialProgressView;
-public final class yc2 extends FrameLayout implements bwb {
-    public final f6a a;
-    public final RadialProgressView b;
-    public final ewb c;
-    public float d;
-    public int e;
+public final class yc2 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final cd2 c;
+    public final View d;
 
-    public yc2(Context context, ewb ewbVar) {
-        super(context);
-        int i;
-        this.c = ewbVar;
-        f6a f6aVar = new f6a(this, context);
-        this.a = f6aVar;
-        f6aVar.setWillNotDraw(false);
-        addView(f6aVar, b1f.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, ewbVar);
-        this.b = radialProgressView;
-        radialProgressView.setSize(am.M(28.0f));
-        if (jwb.i1(ewbVar)) {
-            i = jwb.Ka;
-        } else {
-            i = jwb.Zc;
-        }
-        radialProgressView.setProgressColor(jwb.w0(i, ewbVar));
-        f6aVar.addView(radialProgressView, b1f.e(32, 32, 17));
-    }
-
-    public final void a(float f, int i) {
-        if (this.d != f) {
-            invalidate();
-        }
-        this.d = f;
-        this.e = i;
+    public yc2(cd2 cd2Var, View view, float f, byte b) {
+        this.a = b;
+        this.c = cd2Var;
+        this.d = view;
+        this.b = f;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), 1073741824));
-    }
-
-    public void setProgressVisible(boolean z) {
-        int i;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        float f2 = 0.0f;
+        View view = this.d;
+        cd2 cd2Var = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1 gw1Var = cd2Var.F;
+                nr0 nr0Var = (nr0) view;
+                float measuredHeight = ((((cd2Var.G.getMeasuredHeight() - gw1Var.R9) - gw1Var.db) / 2.0f) - (nr0Var.getMeasuredHeight() / 2.0f)) + gw1Var.R9;
+                if (nr0Var.getTop() > measuredHeight) {
+                    f2 = measuredHeight - nr0Var.getTop();
+                }
+                nr0Var.setTranslationY((f2 * floatValue) + ((1.0f - floatValue) * f));
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1 gw1Var2 = cd2Var.F;
+                flc flcVar = (flc) view;
+                float measuredHeight2 = ((((cd2Var.G.getMeasuredHeight() - gw1Var2.R9) - gw1Var2.db) / 2.0f) - (flcVar.getMeasuredHeight() / 2.0f)) + gw1Var2.R9;
+                if (flcVar.getTop() > measuredHeight2) {
+                    f2 = measuredHeight2 - flcVar.getTop();
+                }
+                flcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
+                return;
         }
-        this.a.setVisibility(i);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        ewb ewbVar = this.c;
-        try {
-            RadialProgressView radialProgressView = this.b;
-            if (jwb.i1(ewbVar)) {
-                i = jwb.Ka;
-            } else {
-                i = jwb.Zc;
-            }
-            radialProgressView.setProgressColor(jwb.w0(i, ewbVar));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

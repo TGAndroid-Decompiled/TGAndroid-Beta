@@ -1,17 +1,31 @@
 package defpackage;
-public final class f6f implements fy7 {
-    public static final f6f a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class f6f {
+    public static final p6f a = new Object();
+    public static final d7f b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public abstract void a(t2f t2fVar, t2f t2fVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) pff.l(obj, j);
+        if (list instanceof k6f) {
+            unmodifiableList = ((k6f) list).zze();
+        } else if (!p6f.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof ebf) && (list instanceof q4f)) {
+                q4f q4fVar = (q4f) list;
+                if (q4fVar.zza()) {
+                    q4fVar.zzb();
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        throw new ClassCastException();
+        pff.d(j, obj, unmodifiableList);
     }
 }

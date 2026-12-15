@@ -1,409 +1,222 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-public final class ntc implements am8 {
-    public static ntc h;
-    public dm8 a;
-    public bb1 b;
-    public long c;
-    public boolean d;
-    public final osa e = new osa(this, (byte) 14);
-    public boolean f;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLExt;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+import org.webrtc.EglBase;
+import org.webrtc.EglBase14;
+import org.webrtc.c;
+public final class ntc implements EglBase14 {
+    public EGLContext a;
+    public EGLConfig b;
+    public EGLDisplay c;
+    public EGLSurface d;
+    public EGLSurface e;
 
-    public static void c() {
-        boolean z;
-        ?? r5;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        boolean z2 = true;
-        if (vsc.m1 == null && mtc.d() == null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        mtc mtcVar = null;
-        if (sharedInstance != null && z) {
-            ntc ntcVar = h;
-            if (ntcVar == null) {
-                ntcVar = new ntc();
-                h = ntcVar;
-            }
-            dm8 dm8Var = ntcVar.a;
-            if (dm8Var == null || !dm8Var.f()) {
-                ntcVar.a = ne3.b().h(ntcVar);
-            }
-            dm8 dm8Var2 = ntcVar.a;
-            if (dm8Var2.c == 2) {
-                dm8Var2.e();
-                return;
-            }
-            if (vsc.m1 == null) {
-                mtcVar = mtc.d();
-            }
-            dm8 dm8Var3 = ntcVar.a;
-            if (mtcVar != null) {
-                r5 = 1;
-            } else {
-                r5 = 0;
-            }
-            if (mtcVar == null || !mtcVar.e) {
-                z2 = false;
-            }
-            byte b = dm8Var3.c;
-            if (b != 3) {
-                dm8Var3.g = r5;
-                dm8Var3.h = z2;
-                if (b == 2) {
-                    dm8Var3.d = r5;
-                } else {
-                    dm8Var3.c = r5;
-                }
-                dm8Var3.b.d();
-            }
-            ntcVar.a.e();
+    public final void a() {
+        if (this.c != EGL14.EGL_NO_DISPLAY && this.a != EGL14.EGL_NO_CONTEXT && this.b != null) {
             return;
         }
-        ntc ntcVar2 = h;
-        if (ntcVar2 != null) {
-            h = null;
-            dm8 dm8Var4 = ntcVar2.a;
-            if (dm8Var4 != null) {
-                ntcVar2.a = null;
-                dm8Var4.h();
-            }
+        im4.j("This object has been released");
+    }
+
+    public final void b(Object obj, boolean z) {
+        EGLSurface eGLSurface;
+        if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
+            irb.b("Input must be either a Surface or SurfaceTexture");
+            return;
         }
-    }
-
-    @Override
-    public final void B0(int i, ArrayList arrayList) {
-        va1.a(i, arrayList, false);
-    }
-
-    @Override
-    public final boolean G() {
-        return true;
-    }
-
-    @Override
-    public final boolean H(boolean z, float f, t6a t6aVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean H0() {
-        return true;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean K0() {
-        return true;
-    }
-
-    @Override
-    public final void L(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final void L0(int i) {
-        va1.b(i, false);
-        am.g3(new fta((byte) 15), 300L);
-    }
-
-    @Override
-    public final View M(LaunchActivity launchActivity) {
-        return new bb1(launchActivity);
-    }
-
-    @Override
-    public final void N(View view) {
-        am.r(this.e);
-        if (this.b == view) {
-            this.b = null;
-        }
-        bb1 bb1Var = (bb1) view;
-        bb1Var.f.b();
-        bb1Var.a.d.e();
-    }
-
-    @Override
-    public final void Q(View view) {
-        bb1 bb1Var;
-        vsc vscVar = vsc.m1;
-        if (vscVar != null && (bb1Var = this.b) == view && !this.f) {
-            this.f = true;
-            bb1Var.getClass();
-            bb1Var.r = SystemClock.elapsedRealtime();
-            bb1Var.b();
-            vscVar.k1 = this.b.a;
-            vscVar.l1 = true;
-            vscVar.y();
-            try {
-                ((WindowManager) vscVar.b.getSystemService("window")).removeView(vscVar.u0);
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-        }
-    }
-
-    @Override
-    public final View R() {
-        return null;
-    }
-
-    @Override
-    public final boolean S() {
-        vsc vscVar = vsc.m1;
-        if (vscVar != null && vscVar.d0.isAttachedToWindow()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int U() {
-        return 0;
-    }
-
-    @Override
-    public final int X() {
-        int i;
-        if (!bb1.a(VoIPService.getSharedInstance())) {
-            return 1;
-        }
-        ouc a = a();
-        if (a != null && (i = a.e) > 0) {
-            return i;
-        }
-        return 9;
-    }
-
-    public final ouc a() {
-        puc pucVar;
-        bb1 bb1Var = this.b;
-        if (bb1Var != null) {
-            ouc oucVar = bb1Var.a.d;
-            if (oucVar.e > 0) {
-                return oucVar;
-            }
-        }
-        vsc vscVar = vsc.m1;
-        if (vscVar != null && (pucVar = vscVar.d0) != null) {
-            return pucVar.d;
-        }
-        mtc d = mtc.d();
-        if (d != null) {
-            return d.s.d;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean a0() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && !sharedInstance.isHangingUp() && sharedInstance.getCallState() != 11 && sharedInstance.getCallState() != 10) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean b0() {
-        return false;
-    }
-
-    @Override
-    public final un8 e0() {
-        return null;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean j0() {
-        return false;
-    }
-
-    @Override
-    public final long k() {
-        return 0L;
-    }
-
-    @Override
-    public final void l(View view) {
-        va1.a = false;
-        am.r(this.e);
-        this.b = null;
-        vsc vscVar = vsc.m1;
-        if (vscVar != null) {
-            try {
-                if (vscVar.u0.getParent() == null) {
-                    osc oscVar = vscVar.u0;
-                    oscVar.getClass();
-                    ((WindowManager) vscVar.b.getSystemService("window")).addView(oscVar, yuc.a());
-                }
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-            vscVar.l1 = false;
-            vscVar.k1 = null;
-            vscVar.y();
-            vscVar.u0.invalidate();
-        } else if (mtc.d() != null) {
-            mtc d = mtc.d();
-            y2b y2bVar = d.a;
-            try {
-                if (y2bVar.getParent() == null) {
-                    d.c.addView(y2bVar, d.d);
-                }
-            } catch (Exception e2) {
-                lf4.g(e2, true);
-            }
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.setSinks(d.r.d, d.s.d);
-            }
-        }
-    }
-
-    @Override
-    public final void l0() {
-        this.a = null;
-        if (h == this) {
-            h = null;
-        }
-        vsc vscVar = vsc.m1;
-        if (vscVar != null) {
-            vscVar.G0 = true;
-            vscVar.d0.d.e();
-            vscVar.e0.d.e();
-            vscVar.c0.e();
-            vscVar.b();
-            vscVar.u0.d();
-            vsc.m1 = null;
-            c();
-        }
-        mtc.b();
-    }
-
-    @Override
-    public final int p() {
-        return 10;
-    }
-
-    @Override
-    public final void s(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final void s0(View view) {
-        boolean z;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
-            z = true;
+        a();
+        if (z) {
+            eGLSurface = this.e;
         } else {
-            z = false;
+            eGLSurface = this.d;
         }
-        va1.a = z;
-        bb1 bb1Var = (bb1) view;
-        this.b = bb1Var;
-        bb1Var.b();
-        this.c = va1.c();
-        this.d = bb1.a(VoIPService.getSharedInstance());
-        osa osaVar = this.e;
-        am.r(osaVar);
-        am.g3(osaVar, 500L);
-        this.f = false;
-        if (vsc.m1 == null && mtc.d() != null) {
-            mtc d = mtc.d();
-            puc pucVar = this.b.a;
-            d.getClass();
-            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-            if (sharedInstance2 != null) {
-                sharedInstance2.setSinks(d.r.d, pucVar.d);
+        if (eGLSurface == EGL14.EGL_NO_SURFACE) {
+            EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.c, this.b, obj, new int[]{12344}, 0);
+            if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
+                if (z) {
+                    this.e = eglCreateWindowSurface;
+                    return;
+                } else {
+                    this.d = eglCreateWindowSurface;
+                    return;
+                }
             }
-            try {
-                d.c.removeView(d.a);
-            } catch (Exception e) {
-                lf4.g(e, true);
+            gfc.k(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
+            return;
+        }
+        im4.j("Already has an EGLSurface");
+    }
+
+    public final void c(EGLSurface eGLSurface) {
+        a();
+        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
+            synchronized (EglBase.lock) {
+                if (!EGL14.eglMakeCurrent(this.c, eGLSurface, eGLSurface, this.a)) {
+                    throw new RuntimeException("eglMakeCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
+                }
+            }
+            return;
+        }
+        im4.j("No EGLSurface - can't make current");
+    }
+
+    @Override
+    public final void createDummyPbufferSurface() {
+        createPbufferSurface(1, 1);
+    }
+
+    @Override
+    public final void createPbufferSurface(int i, int i2) {
+        a();
+        if (this.d == EGL14.EGL_NO_SURFACE) {
+            EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.c, this.b, new int[]{12375, i, 12374, i2, 12344}, 0);
+            this.d = eglCreatePbufferSurface;
+            if (eglCreatePbufferSurface != EGL14.EGL_NO_SURFACE) {
+                return;
+            }
+            StringBuilder n = zu2.n("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
+            n.append(Integer.toHexString(EGL14.eglGetError()));
+            throw new RuntimeException(n.toString());
+        }
+        im4.j("Already has an EGLSurface");
+    }
+
+    @Override
+    public final void createSurface(Surface surface) {
+        b(surface, false);
+    }
+
+    public final void d(boolean z) {
+        if (z) {
+            EGLSurface eGLSurface = this.e;
+            if (eGLSurface != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(this.c, eGLSurface);
+                this.e = EGL14.EGL_NO_SURFACE;
+                return;
+            }
+            return;
+        }
+        EGLSurface eGLSurface2 = this.d;
+        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+            EGL14.eglDestroySurface(this.c, eGLSurface2);
+            this.d = EGL14.EGL_NO_SURFACE;
+        }
+    }
+
+    @Override
+    public final void detachCurrent() {
+        synchronized (EglBase.lock) {
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+            if (!EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT)) {
+                throw new RuntimeException("eglDetachCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
             }
         }
     }
 
-    @Override
-    public final int v0() {
-        int i;
-        if (!bb1.a(VoIPService.getSharedInstance())) {
-            return 1;
+    public final void e(boolean z) {
+        EGLSurface eGLSurface;
+        a();
+        if (z) {
+            eGLSurface = this.e;
+        } else {
+            eGLSurface = this.d;
         }
-        ouc a = a();
-        if (a != null && (i = a.f) > 0) {
-            return i;
+        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
+            synchronized (EglBase.lock) {
+                EGL14.eglSwapBuffers(this.c, eGLSurface);
+            }
+            return;
         }
-        return 16;
+        im4.j("No EGLSurface - can't swap buffers");
     }
 
     @Override
-    public final float x0() {
-        return 0.0f;
+    public final EglBase.Context getEglBaseContext() {
+        return new mtc(this.a);
     }
 
     @Override
-    public final boolean z() {
+    public final boolean hasSurface() {
+        if (this.d != EGL14.EGL_NO_SURFACE) {
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final void T(em8 em8Var) {
+    public final void makeCurrent() {
+        c(this.d);
     }
 
     @Override
-    public final void W() {
+    public final void release() {
+        a();
+        d(false);
+        d(true);
+        detachCurrent();
+        synchronized (EglBase.lock) {
+            EGL14.eglDestroyContext(this.c, this.a);
+        }
+        EGL14.eglReleaseThread();
+        EGL14.eglTerminate(this.c);
+        this.a = EGL14.EGL_NO_CONTEXT;
+        this.c = EGL14.EGL_NO_DISPLAY;
+        this.b = null;
     }
 
     @Override
-    public final void Y(float f) {
+    public final void releaseSurface() {
+        d(false);
     }
 
     @Override
-    public final void b() {
+    public final void setDetachSurfaceOnRelease(boolean z) {
+        int i = c.a;
     }
 
     @Override
-    public final void e(long j) {
+    public final int surfaceHeight() {
+        int[] iArr = new int[1];
+        EGL14.eglQuerySurface(this.c, this.d, 12374, iArr, 0);
+        return iArr[0];
     }
 
     @Override
-    public final void i() {
+    public final int surfaceWidth() {
+        int[] iArr = new int[1];
+        EGL14.eglQuerySurface(this.c, this.d, 12375, iArr, 0);
+        return iArr[0];
     }
 
     @Override
-    public final void t0() {
+    public final void swapBuffers(long j) {
+        a();
+        EGLSurface eGLSurface = this.d;
+        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
+            synchronized (EglBase.lock) {
+                EGLExt.eglPresentationTimeANDROID(this.c, eGLSurface, j);
+                EGL14.eglSwapBuffers(this.c, eGLSurface);
+            }
+            return;
+        }
+        im4.j("No EGLSurface - can't swap buffers");
     }
 
     @Override
-    public final void E0(Canvas canvas, int i, int i2) {
+    public final void createSurface(SurfaceTexture surfaceTexture) {
+        b(surfaceTexture, false);
+    }
+
+    @Override
+    public final void swapBuffers() {
+        e(false);
     }
 }

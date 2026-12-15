@@ -1,13 +1,18 @@
 package defpackage;
+public final class ddc extends ve3 {
+    public final qdc F;
 
-import java.util.ArrayList;
-public final class ddc {
-    public du0 a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+    public ddc(qdc qdcVar) {
+        this.F = qdcVar;
+    }
+
+    @Override
+    public final void O() {
+        this.F.b.invalidate();
+    }
+
+    @Override
+    public final void P(bh9 bh9Var) {
+        this.F.b.invalidate();
+    }
 }

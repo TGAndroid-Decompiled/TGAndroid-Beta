@@ -1,47 +1,47 @@
 package defpackage;
-
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class tef {
-    public static xsf j;
-    public static final ovf k;
-    public final String a;
-    public final String b;
-    public final kef c;
-    public final jra d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new ovf(objArr);
+public abstract class tef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                ei6.j(ms9.j(i2, "negative size: "));
+                return;
+            }
+            a = uef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = uef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public tef(Context context, jra jraVar, kef kefVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = hp2.a(context);
-        this.d = jraVar;
-        this.c = kefVar;
-        wff.M3();
-        this.g = "vision-common";
-        no6.P0();
-        this.e = no6.U0(new im7(this, (byte) 6));
-        no6.P0();
-        jraVar.getClass();
-        this.f = no6.U0(new waf(jraVar, (byte) 1));
-        ovf ovfVar = k;
-        if (ovfVar.containsKey("vision-common")) {
-            i = fv3.d(context, (String) ovfVar.get("vision-common"), false);
-        } else {
-            i = -1;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
-        this.h = i;
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = uef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return uef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return uef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ei6.j(ms9.j(i2, "negative size: "));
+        return null;
     }
 }

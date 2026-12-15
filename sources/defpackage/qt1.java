@@ -26,7 +26,7 @@ public final class qt1 implements Runnable {
                     ws1Var2.U0 = false;
                     tz1 tz1Var = ws1Var2.V0;
                     if (tz1Var != null) {
-                        tz1Var.t(false);
+                        tz1Var.s(false);
                         return;
                     }
                     return;

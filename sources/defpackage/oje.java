@@ -1,13 +1,17 @@
 package defpackage;
-public final class oje {
-    public final Throwable a;
+public final class oje implements cz7 {
+    public static final oje a = new Object();
 
     static {
-        new oje(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(3)), 4)), 5)));
     }
 
-    public oje(Throwable th) {
-        boolean z = mif.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

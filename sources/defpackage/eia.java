@@ -1,36 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
-public final class eia implements xkc {
-    public final byte a;
-    public final SessionsActivity b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class eia implements View.OnClickListener {
+    public final j02 a;
+    public final TLRPC.TL_authorization b;
+    public final hia c;
 
-    public eia(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public eia(hia hiaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = hiaVar;
+        this.a = j02Var;
+        this.b = tL_authorization;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.s0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                sessionsActivity.o0((Boolean) obj);
-                return;
-        }
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

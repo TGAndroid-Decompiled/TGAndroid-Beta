@@ -1,80 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class mp9 implements er9 {
-    public final w57 a;
-    public final wl0 b;
-    public final String c;
-    public final cq9 d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class mp9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final gn b = new gn(new f49(this, (byte) 23), 420, f73.h, 0);
+    public int d = 255;
 
-    public mp9(cq9 cq9Var, w57 w57Var, wl0 wl0Var, String str) {
-        this.d = cq9Var;
-        this.a = w57Var;
-        this.b = wl0Var;
-        this.c = str;
+    public mp9(int i) {
+        a(i);
+    }
+
+    public final void a(int i) {
+        this.a.setColor(i);
     }
 
     @Override
-    public final void a() {
-        w57 w57Var = this.a;
-        w57Var.a = (byte) 3;
-        cq9 cq9Var = this.d;
-        cq9Var.i4.remove(w57Var);
-        cq9Var.u3.remove(this.b);
-        cq9Var.h3.O(true);
-        cq9Var.q3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        cq9 cq9Var = this.d;
-        gf4.H(cq9Var.o3).g0(str, document);
-        w57 w57Var = this.a;
-        w57Var.h = document;
-        w57Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    public final void draw(Canvas canvas) {
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
+            return;
         }
-        cq9Var.i4.remove(w57Var);
-        cq9Var.h3.O(false);
-        cq9Var.q3.onContentChanged();
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(bm.M(12.0f) * d, 0.0f, bm.M(3.0f), vxb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float M = bm.M(8.0f) * d;
+        float M2 = bm.M(0.0f) * d;
+        float M3 = bm.M(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (bm.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
     }
 
     @Override
-    public final void g(float f) {
-        this.a.f = f;
-        wl0 wl0Var = this.b;
-        cq9 cq9Var = this.d;
-        View J1 = cq9Var.J1(wl0Var);
-        if (J1 instanceof jn9) {
-            jn9 jn9Var = (jn9) J1;
-            jn9Var.g(jn9Var.i());
-            jn9Var.l();
-            jn9Var.n(false);
-            jn9Var.requestLayout();
-            jn9Var.invalidate();
-        }
-        cq9Var.q3.onContentChanged();
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void c(TLRPC.Photo photo) {
+    public final void setAlpha(int i) {
+        this.d = i;
     }
 
     @Override
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void b(int i, int i2) {
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,39 +1,42 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.View;
-public final class xz4 extends he3 {
-    public final ColorDrawable F;
-    public final g05 G;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class xz4 implements jmc {
+    public final byte a;
+    public final qmc b;
 
-    public xz4(g05 g05Var) {
-        this.G = g05Var;
-        this.F = new ColorDrawable(g05Var.z1);
+    public xz4(qmc qmcVar, byte b) {
+        this.a = b;
+        this.b = qmcVar;
     }
 
     @Override
-    public final void m() {
-        this.G.m1 = false;
-        super.m();
-    }
-
-    @Override
-    public final boolean r(zf9 zf9Var, k89 k89Var, int i, int i2, int i3, int i4) {
-        if (this.G.m1) {
-            v(zf9Var);
-            return false;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        qmc qmcVar = this.b;
+        switch (b) {
+            case 0:
+                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (stargiftupgradeattributes != null) {
+                    qmcVar.a(stargiftupgradeattributes.attributes);
+                    return;
+                } else {
+                    qmcVar.a(null);
+                    return;
+                }
+            default:
+                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets) {
+                    qmcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
+                    return;
+                } else {
+                    qmcVar.a(new ArrayList());
+                    return;
+                }
         }
-        View view = zf9Var.a;
-        if (view instanceof d05) {
-            view.setBackground(this.F);
-            view.setTranslationZ(Math.abs(i4 - i2) / am.M(44.0f));
-        }
-        return super.r(zf9Var, k89Var, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void x(zf9 zf9Var) {
-        zf9Var.a.setTranslationZ(0.0f);
-        zf9Var.a.setBackground(null);
     }
 }

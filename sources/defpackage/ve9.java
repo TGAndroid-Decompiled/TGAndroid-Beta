@@ -1,6 +1,19 @@
 package defpackage;
 
+import android.os.Bundle;
 import java.util.ArrayList;
-public abstract class ve9 {
-    public static final ArrayList a = new ArrayList();
+import java.util.LinkedHashSet;
+public final class ve9 implements o2a {
+    public final LinkedHashSet a = new LinkedHashSet();
+
+    public ve9(op opVar) {
+        opVar.f("androidx.savedstate.Restarter", this);
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
+    }
 }

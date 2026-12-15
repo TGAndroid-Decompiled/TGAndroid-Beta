@@ -1,57 +1,35 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class u08 implements TextWatcher {
-    public final v08 a;
+import android.content.DialogInterface;
+public final class u08 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    public u08(v08 v08Var) {
-        this.a = v08Var;
+    public u08(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        boolean z;
-        hk i;
-        long j;
-        if (editable == null) {
-            obj = "";
-        } else {
-            obj = editable.toString();
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    a18.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    a18.g(j);
+                    return;
+                }
+                return;
         }
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
-        }
-        if (!obj.isEmpty() && !".".equals(obj)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            i = null;
-        } else {
-            i = hk.i(obj, ik.b);
-        }
-        if (!z && i == null) {
-            editable.delete(obj.length() - 1, obj.length());
-            return;
-        }
-        if (z) {
-            j = 0;
-        } else {
-            j = i.b;
-        }
-        this.a.z0(j);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

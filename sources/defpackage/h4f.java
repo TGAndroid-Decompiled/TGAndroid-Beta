@@ -1,17 +1,18 @@
 package defpackage;
-public final class h4f implements fy7 {
-    public static final h4f a = new Object();
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+public abstract class h4f {
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(ms9.j(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
-        throw new ClassCastException();
     }
 }

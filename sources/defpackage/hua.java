@@ -1,21 +1,21 @@
 package defpackage;
-public final class hua extends co4 {
-    public final fua a;
-    public final gua b;
-    public float c = 1.0f;
 
-    public hua(fua fuaVar, gua guaVar) {
-        this.a = fuaVar;
-        this.b = guaVar;
+import java.util.Arrays;
+public final class hua implements xo {
+    public static final hua a = new Object();
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof hua) && x5f.a(null, null) && x5f.a(null, null) && x5f.a(null, null) && x5f.a(null, null) && x5f.a(null, null)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        this.b.b(obj, f / this.c);
+    public final int hashCode() {
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
     }
 }

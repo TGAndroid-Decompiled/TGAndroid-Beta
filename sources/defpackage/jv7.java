@@ -1,13 +1,10 @@
 package defpackage;
+public final class jv7 {
+    public final int a;
+    public final Object[] b;
 
-import android.app.Notification;
-import android.net.Uri;
-public abstract class jv7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
-
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    public jv7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
     }
 }

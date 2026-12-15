@@ -1,50 +1,18 @@
 package defpackage;
-public abstract class jwd implements Cloneable {
-    public final lwd a;
-    public lwd b;
-    public boolean c = false;
 
-    public jwd(lwd lwdVar) {
-        this.a = lwdVar;
-        this.b = (lwd) lwdVar.a(4);
-    }
-
-    public final void a(lwd lwdVar) {
-        b();
-        lwd lwdVar2 = this.b;
-        i7e i7eVar = i7e.c;
-        i7eVar.getClass();
-        i7eVar.a(lwdVar2.getClass()).d(lwdVar2, lwdVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            lwd lwdVar = (lwd) this.b.a(4);
-            lwd lwdVar2 = this.b;
-            i7e i7eVar = i7e.c;
-            i7eVar.getClass();
-            i7eVar.a(lwdVar.getClass()).d(lwdVar, lwdVar2);
-            this.b = lwdVar;
-            this.c = false;
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class jwd extends ClassLoader {
+    @Override
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return p2e.class;
+            }
+            return p2e.class;
         }
-    }
-
-    public final lwd c() {
-        boolean z = this.c;
-        lwd lwdVar = this.b;
-        if (z) {
-            return lwdVar;
-        }
-        i7e i7eVar = i7e.c;
-        i7eVar.getClass();
-        i7eVar.a(lwdVar.getClass()).b(lwdVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final Object clone() {
-        jwd jwdVar = (jwd) this.a.a(5);
-        jwdVar.a(c());
-        return jwdVar;
+        return super.loadClass(str, z);
     }
 }

@@ -1,16 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-public final class r7a extends g8a {
-    public final e9a o3;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class r7a {
+    public final fv9 a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
 
-    public r7a(e9a e9aVar, Context context) {
-        super(e9aVar, context);
-        this.o3 = e9aVar;
-    }
-
-    @Override
-    public final void o0(int i) {
-        this.o3.f();
+    public r7a(fv9 fv9Var) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = fv9Var;
+        paint.setStrokeWidth(bm.M(1.33f));
     }
 }

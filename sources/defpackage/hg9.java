@@ -1,10 +1,18 @@
 package defpackage;
+public abstract class hg9 {
+    public abstract void a();
 
-import java.io.Serializable;
-public final class hg9 implements Serializable {
-    public int a;
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
+    }
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
+    }
+
+    public void e(int i, int i2) {
     }
 }

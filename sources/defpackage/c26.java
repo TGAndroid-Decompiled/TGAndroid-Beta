@@ -1,83 +1,22 @@
 package defpackage;
+public final class c26 extends qw4 implements gw4 {
+    public static final c26 a = new qw4(3, d26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-import java.util.List;
-public final class c26 implements iv3 {
-    public final byte a;
-    public String b;
-
-    public c26(String str) {
-        this.a = (byte) 0;
-        str.getClass();
-        this.b = str;
-    }
-
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(c(it.next()));
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        d26 d26Var = (d26) obj;
+        if (obj2 == null) {
+            int i = d26.c;
+            do {
+                v = d26Var.v();
+                if (!(v instanceof ov5)) {
+                    throw null;
                 }
-            }
-        } catch (IOException e) {
-            k47.b(e);
+            } while (d26Var.K(v) < 0);
+            i1f.c(d26Var, true, new mk6());
+            throw null;
         }
-    }
-
-    public final String b(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
-    }
-
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override
-    public final int f(int i) {
-        return -1;
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final boolean s(int i) {
-        return false;
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b;
-            default:
-                return super.toString();
-        }
-    }
-
-    public c26(byte b) {
-        this.a = b;
+        throw new ClassCastException();
     }
 }

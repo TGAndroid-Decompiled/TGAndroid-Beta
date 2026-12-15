@@ -1,247 +1,185 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.FiltersSetupActivity;
-public final class qj4 extends xz5 {
-    public final byte e;
-    public final Runnable f;
-    public final Object g;
+import android.opengl.GLES20;
+import java.util.Locale;
+public final class qj4 {
+    public final String a;
+    public final String b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public qj4(rj4 rj4Var) {
-        this.e = (byte) 0;
-        this.g = rj4Var;
-        this.f = new fy3(this, (byte) 25);
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, zf9 zf9Var) {
-        switch (this.e) {
-            case 0:
-                super.a(recyclerView, zf9Var);
-                View view = zf9Var.a;
-                view.setPressed(false);
-                view.setBackground(null);
-                view.setTag(2131296421, null);
-                return;
-            default:
-                super.a(recyclerView, zf9Var);
-                View view2 = zf9Var.a;
-                view2.setPressed(false);
-                view2.setTag(2131296421, null);
-                if (view2 instanceof pk4) {
-                    ((pk4) view2).setDragging(false);
-                    return;
-                }
-                return;
+    public qj4(float f, float f2, boolean z) {
+        int i;
+        float f3;
+        int i2;
+        double d;
+        double d2 = 6.283185307179586d;
+        if (z) {
+            f3 = Math.round(f);
+            if (f3 >= 1.0f) {
+                double d3 = f3;
+                int floor = (int) Math.floor(Math.sqrt(Math.log(Math.sqrt(Math.pow(d3, 2.0d) * 6.283185307179586d) * 0.00390625d) * Math.pow(d3, 2.0d) * (-2.0d)));
+                i = (floor % 2) + floor;
+            } else {
+                i = 0;
+            }
+        } else {
+            i = (int) f;
+            f3 = f2;
         }
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, zf9 zf9Var) {
-        switch (this.e) {
-            case 0:
-                rj4 rj4Var = (rj4) this.g;
-                if (li7.s1(djc.t0).N3() && (!rj4Var.n || (zf9Var.b() == 0 && ((nj4) rj4Var.h.get(0)).e && !djc.h(djc.t0).p()))) {
-                    return xz5.m(0, 0);
-                }
-                return xz5.m(12, 0);
-            default:
-                if (zf9Var.f != 2) {
-                    return xz5.m(0, 0);
-                }
-                return xz5.m(3, 0);
+        int i3 = 1;
+        int i4 = (i << 1) + 1;
+        float[] fArr = new float[i4];
+        int i5 = 0;
+        float f4 = 0.0f;
+        while (true) {
+            i2 = i + 1;
+            d = d2;
+            if (i5 >= i2) {
+                break;
+            }
+            double d4 = f3;
+            int i6 = i3;
+            float[] fArr2 = fArr;
+            float exp = (float) (Math.exp((-Math.pow(i5, 2.0d)) / (Math.pow(d4, 2.0d) * 2.0d)) * (1.0d / Math.sqrt(Math.pow(d4, 2.0d) * d)));
+            fArr2[i5] = exp;
+            if (i5 == 0) {
+                f4 += exp;
+            } else {
+                f4 = (float) ((exp * 2.0d) + f4);
+            }
+            i5++;
+            i3 = i6;
+            d2 = d;
+            fArr = fArr2;
         }
-    }
-
-    @Override
-    public final boolean l() {
-        switch (this.e) {
-            case 0:
-                return ((rj4) this.g).n;
-            default:
-                return true;
+        int i7 = i3;
+        float[] fArr3 = fArr;
+        for (int i8 = 0; i8 < i2; i8++) {
+            fArr3[i8] = fArr3[i8] / f4;
         }
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2) {
-        qh7 qh7Var;
-        qh7 qh7Var2;
-        byte b = this.e;
-        Object obj = this.g;
-        switch (b) {
-            case 0:
-                if (li7.s1(djc.t0).N3() && ((zf9Var.b() == 0 || zf9Var2.b() == 0) && !djc.h(djc.t0).p())) {
-                    return false;
-                }
-                t82 t82Var = ((rj4) obj).J;
-                int b2 = zf9Var.b();
-                int b3 = zf9Var2.b();
-                rj4 rj4Var = (rj4) t82Var.e;
-                ArrayList arrayList = rj4Var.h;
-                SparseIntArray sparseIntArray = rj4Var.m0;
-                int size = arrayList.size();
-                if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
-                    ArrayList T0 = li7.s1(djc.t0).T0();
-                    qh7 qh7Var3 = (qh7) T0.get(b2);
-                    qh7 qh7Var4 = (qh7) T0.get(b3);
-                    int i = qh7Var3.f;
-                    qh7Var3.f = qh7Var4.f;
-                    qh7Var4.f = i;
-                    T0.set(b2, qh7Var4);
-                    T0.set(b3, qh7Var3);
-                    nj4 nj4Var = (nj4) arrayList.get(b2);
-                    nj4 nj4Var2 = (nj4) arrayList.get(b3);
-                    int i2 = nj4Var.a;
-                    nj4Var.a = nj4Var2.a;
-                    nj4Var2.a = i2;
-                    int i3 = sparseIntArray.get(b2);
-                    sparseIntArray.put(b2, sparseIntArray.get(b3));
-                    sparseIntArray.put(b3, i3);
-                    rj4Var.K.j(nj4Var2.a, nj4Var.a);
-                    int i4 = rj4Var.L;
-                    if (i4 == b2) {
-                        rj4Var.L = b3;
-                        rj4Var.M = nj4Var.a;
-                    } else if (i4 == b3) {
-                        rj4Var.L = b2;
-                        rj4Var.M = nj4Var2.a;
-                    }
-                    int i5 = rj4Var.s0;
-                    if (i5 == b2) {
-                        rj4Var.s0 = b3;
-                        rj4Var.t0 = nj4Var.a;
-                    } else if (i5 == b3) {
-                        rj4Var.s0 = b2;
-                        rj4Var.t0 = nj4Var2.a;
-                    }
-                    arrayList.set(b2, nj4Var2);
-                    arrayList.set(b3, nj4Var);
-                    rj4Var.o();
-                    rj4Var.E = true;
-                    rj4Var.G.setItemAnimator(rj4Var.u0);
-                    t82Var.j(b2, b3);
-                }
-                return true;
-            default:
-                if (zf9Var.f != zf9Var2.f) {
-                    return false;
-                }
-                tk4 tk4Var = ((FiltersSetupActivity) obj).b;
-                int b4 = zf9Var.b();
-                int b5 = zf9Var2.b();
-                FiltersSetupActivity filtersSetupActivity = tk4Var.e;
-                int i6 = filtersSetupActivity.r;
-                ArrayList arrayList2 = filtersSetupActivity.n;
-                if (b4 >= i6 && b5 >= i6) {
-                    rk4 rk4Var = (rk4) arrayList2.get(b4);
-                    rk4 rk4Var2 = (rk4) arrayList2.get(b5);
-                    if (rk4Var != null && rk4Var2 != null && (qh7Var = rk4Var.d) != null && (qh7Var2 = rk4Var2.d) != null) {
-                        int i7 = qh7Var.f;
-                        qh7Var.f = qh7Var2.f;
-                        qh7Var2.f = i7;
-                        ArrayList arrayList3 = filtersSetupActivity.getMessagesController().I0;
-                        try {
-                            arrayList3.set(b4 - filtersSetupActivity.r, rk4Var2.d);
-                            arrayList3.set(b5 - filtersSetupActivity.r, rk4Var.d);
-                        } catch (Exception unused) {
-                        }
-                        filtersSetupActivity.e = true;
-                        filtersSetupActivity.h0(true);
-                    }
-                }
-                return true;
+        char c = 2;
+        int i9 = (i % 2) + (i / 2);
+        int min = Math.min(i9, 7);
+        StringBuilder sb = new StringBuilder("uniform sampler2D sTexture;\nuniform highp float texelWidthOffset;\nuniform highp float texelHeightOffset;\n");
+        Locale locale = Locale.US;
+        sb.append("varying highp vec2 blurCoordinates[" + ((min << 1) + 1) + "];\n");
+        sb.append("void main()\n{\nlowp vec4 sum = vec4(0.0);\n");
+        Object[] objArr = new Object[i7];
+        objArr[0] = Float.valueOf(fArr3[0]);
+        sb.append(String.format(locale, "sum += texture2D(sTexture, blurCoordinates[0]) * %f;\n", objArr));
+        for (int i10 = 0; i10 < min; i10++) {
+            int i11 = i10 << 1;
+            int i12 = i11 + 1;
+            int i13 = i11 + 2;
+            float f5 = fArr3[i12] + fArr3[i13];
+            Locale locale2 = Locale.US;
+            sb.append(String.format(locale2, "sum += texture2D(sTexture, blurCoordinates[%d]) * %f;\n", Integer.valueOf(i12), Float.valueOf(f5)));
+            sb.append(String.format(locale2, "sum += texture2D(sTexture, blurCoordinates[%d]) * %f;\n", Integer.valueOf(i13), Float.valueOf(f5)));
         }
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2, int i, int i2, int i3) {
-        switch (this.e) {
-            case 1:
-                return;
-            default:
-                super.p(recyclerView, zf9Var, zf9Var2, i, i2, i3);
-                return;
+        if (i9 > min) {
+            sb.append("highp vec2 singleStepOffset = vec2(texelWidthOffset, texelHeightOffset);\n");
+            while (min < i9) {
+                int i14 = min << 1;
+                int i15 = i14 + 1;
+                float f6 = fArr3[i15];
+                int i16 = i14 + 2;
+                float f7 = fArr3[i16];
+                float f8 = f6 + f7;
+                float A = o40.A(f7, i16, f6 * i15, f8);
+                Locale locale3 = Locale.US;
+                sb.append(String.format(locale3, "sum += texture2D(sTexture, blurCoordinates[0] + singleStepOffset * %f) * %f;\n", Float.valueOf(A), Float.valueOf(f8)));
+                sb.append(String.format(locale3, "sum += texture2D(sTexture, blurCoordinates[0] - singleStepOffset * %f) * %f;\n", Float.valueOf(A), Float.valueOf(f8)));
+                min++;
+            }
         }
-    }
-
-    @Override
-    public final void q(zf9 zf9Var, int i) {
-        byte b = this.e;
-        Boolean bool = null;
-        Object obj = this.g;
-        boolean z = false;
-        Runnable runnable = this.f;
-        switch (b) {
-            case 0:
-                fy3 fy3Var = (fy3) runnable;
-                rj4 rj4Var = (rj4) obj;
-                if (i != 0) {
-                    rj4Var.G.N0(false);
-                    zf9Var.a.setPressed(true);
-                    hxb.h(rj4Var.d0, rj4Var.a, zf9Var.a);
-                } else {
-                    am.r(fy3Var);
-                    am.g3(fy3Var, 320L);
-                }
-                if (zf9Var != null) {
-                    View view = zf9Var.a;
-                    if (i == 2) {
-                        bool = Boolean.TRUE;
-                    }
-                    view.setTag(2131296421, bool);
-                    return;
-                }
-                return;
-            default:
-                wk4 wk4Var = (wk4) runnable;
-                if (i != 0) {
-                    ((FiltersSetupActivity) obj).a.N0(false);
-                    zf9Var.a.setPressed(true);
-                } else {
-                    am.r(wk4Var);
-                    am.g3(wk4Var, 320L);
-                }
-                if (zf9Var != null) {
-                    View view2 = zf9Var.a;
-                    if (i == 2) {
-                        bool = Boolean.TRUE;
-                    }
-                    view2.setTag(2131296421, bool);
-                    if (view2 instanceof pk4) {
-                        pk4 pk4Var = (pk4) view2;
-                        if (i == 2) {
-                            z = true;
-                        }
-                        pk4Var.setDragging(z);
-                        return;
-                    }
-                    return;
-                }
-                return;
+        sb.append("gl_FragColor = sum;\n}\n");
+        this.b = sb.toString();
+        float[] fArr4 = new float[i4];
+        int i17 = 0;
+        float f9 = 0.0f;
+        while (i17 < i2) {
+            double d5 = f3;
+            char c2 = c;
+            float f10 = f9;
+            float exp2 = (float) (Math.exp((-Math.pow(i17, 2.0d)) / (Math.pow(d5, 2.0d) * 2.0d)) * (1.0d / Math.sqrt(Math.pow(d5, 2.0d) * d)));
+            fArr4[i17] = exp2;
+            if (i17 == 0) {
+                f9 = f10 + exp2;
+            } else {
+                f9 = (float) ((exp2 * 2.0d) + f10);
+            }
+            i17++;
+            c = c2;
         }
+        char c3 = c;
+        float f11 = f9;
+        for (int i18 = 0; i18 < i2; i18++) {
+            fArr4[i18] = fArr4[i18] / f11;
+        }
+        int min2 = Math.min(i9, 7);
+        float[] fArr5 = new float[min2];
+        for (int i19 = 0; i19 < min2; i19++) {
+            int i20 = i19 << 1;
+            int i21 = i20 + 1;
+            float f12 = fArr4[i21];
+            int i22 = i20 + 2;
+            float f13 = fArr4[i22];
+            fArr5[i19] = o40.A(f13, i22, f12 * i21, f12 + f13);
+        }
+        StringBuilder sb2 = new StringBuilder("attribute vec4 position;\nattribute vec4 inputTexCoord;\nuniform float texelWidthOffset;\nuniform float texelHeightOffset;\n");
+        Locale locale4 = Locale.US;
+        sb2.append("varying vec2 blurCoordinates[" + ((min2 << 1) + 1) + "];\n");
+        sb2.append("void main()\n{\ngl_Position = position;\nvec2 singleStepOffset = vec2(texelWidthOffset, texelHeightOffset);\nblurCoordinates[0] = inputTexCoord.xy;\n");
+        for (int i23 = 0; i23 < min2; i23++) {
+            Locale locale5 = Locale.US;
+            int i24 = i23 << 1;
+            Integer valueOf = Integer.valueOf(i24 + 1);
+            Float valueOf2 = Float.valueOf(fArr5[i23]);
+            Integer valueOf3 = Integer.valueOf(i24 + 2);
+            Float valueOf4 = Float.valueOf(fArr5[i23]);
+            Object[] objArr2 = new Object[4];
+            objArr2[0] = valueOf;
+            objArr2[1] = valueOf2;
+            objArr2[c3] = valueOf3;
+            objArr2[3] = valueOf4;
+            sb2.append(String.format(locale5, "blurCoordinates[%d] = inputTexCoord.xy + singleStepOffset * %f;\nblurCoordinates[%d] = inputTexCoord.xy - singleStepOffset * %f;\n", objArr2));
+        }
+        sb2.append("}");
+        this.a = sb2.toString();
     }
 
-    @Override
-    public final void r(zf9 zf9Var) {
-        byte b = this.e;
-    }
-
-    public qj4(FiltersSetupActivity filtersSetupActivity) {
-        this.e = (byte) 1;
-        this.g = filtersSetupActivity;
-        this.f = new wk4(this, (byte) 0);
-    }
-
-    private final void v(zf9 zf9Var) {
-    }
-
-    private final void w(zf9 zf9Var) {
-    }
-
-    private final void u(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2, int i, int i2, int i3) {
+    public final boolean a() {
+        int h = sj4.h(35633, this.a);
+        int h2 = sj4.h(35632, this.b);
+        if (h == 0 || h2 == 0) {
+            return false;
+        }
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.c = glCreateProgram;
+        GLES20.glAttachShader(glCreateProgram, h);
+        GLES20.glAttachShader(this.c, h2);
+        GLES20.glBindAttribLocation(this.c, 0, "position");
+        GLES20.glBindAttribLocation(this.c, 1, "inputTexCoord");
+        GLES20.glLinkProgram(this.c);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(this.c, 35714, iArr, 0);
+        int i = iArr[0];
+        int i2 = this.c;
+        if (i == 0) {
+            GLES20.glDeleteProgram(i2);
+            this.c = 0;
+            return true;
+        }
+        this.d = GLES20.glGetAttribLocation(i2, "position");
+        this.e = GLES20.glGetAttribLocation(this.c, "inputTexCoord");
+        this.f = GLES20.glGetUniformLocation(this.c, "sTexture");
+        this.g = GLES20.glGetUniformLocation(this.c, "texelWidthOffset");
+        this.h = GLES20.glGetUniformLocation(this.c, "texelHeightOffset");
+        return true;
     }
 }

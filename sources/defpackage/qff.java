@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class qff {
-    public final byte a = 1;
+public final class qff {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof qff)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1269983555;
+    }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((cqf) this).b.toString();
-            default:
-                return super.toString();
-        }
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

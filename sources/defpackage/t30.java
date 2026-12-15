@@ -6,7 +6,7 @@ import android.util.Log;
 import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
-public final class t30 implements dsf {
+public final class t30 implements wtf {
     public long a;
     public Object b;
     public Object c;
@@ -55,33 +55,33 @@ public final class t30 implements dsf {
     public final u30 a() {
         Object obj;
         boolean z;
-        if (!((j0c) this.b).p() && (obj = this.c) != null) {
-            if (((j0c) this.b).b(obj) != -1) {
+        if (!((a2c) this.b).p() && (obj = this.c) != null) {
+            if (((a2c) this.b).b(obj) != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            g5f.f(z);
+            a7f.f(z);
         }
         return new u30(this);
     }
 
     @Override
-    public final ny zza() {
+    public final oy zza() {
         long j = this.a;
         ?? obj = new Object();
-        obj.c = jif.TYPE_THIN;
-        r0e r0eVar = new r0e((byte) 12);
-        r0eVar.d = ((i0f) this.b).e.a();
-        r0eVar.b = (ajf) this.c;
-        r0eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        obj.e = new zof(r0eVar);
-        return new ny((qg4) obj, 0);
+        obj.c = bkf.TYPE_THIN;
+        pxd pxdVar = new pxd((byte) 13);
+        pxdVar.d = ((b2f) this.b).e.a();
+        pxdVar.b = (skf) this.c;
+        pxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new sqf(pxdVar);
+        return new oy((eh4) obj, 0);
     }
 
     public t30() {
         this.a = 0L;
-        this.b = j0c.a;
+        this.b = a2c.a;
         this.c = null;
     }
 

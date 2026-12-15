@@ -1,39 +1,24 @@
 package defpackage;
-public abstract class k17 {
-    public abstract void e(p17 p17Var);
 
-    public void h(r17 r17Var, p17 p17Var, int i) {
-        g(p17Var);
-    }
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class k17 extends bh9 {
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final l17 z;
 
-    public void j(r17 r17Var, p17 p17Var, int i) {
-        i();
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(p17 p17Var) {
-    }
-
-    public void f(p17 p17Var) {
-    }
-
-    public void g(p17 p17Var) {
-    }
-
-    public void k(p17 p17Var) {
-    }
-
-    public void l(t17 t17Var) {
+    public k17(l17 l17Var, View view) {
+        super(view);
+        this.z = l17Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296570);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296571);
+        j4f.i(l17Var.r.n, progressBar);
     }
 }

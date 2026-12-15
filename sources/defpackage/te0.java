@@ -1,112 +1,319 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+import android.util.Log;
+import java.io.PrintWriter;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
-public final class te0 implements Parcelable {
-    public static final Parcelable.Creator<te0> CREATOR = new p41((byte) 4);
-    public final boolean E;
-    public final int[] a;
-    public final ArrayList b;
-    public final int[] c;
-    public final int[] d;
-    public final int e;
-    public final String f;
-    public final int h;
-    public final int n;
-    public final CharSequence r;
-    public final int s;
-    public final CharSequence w;
-    public final ArrayList x;
-    public final ArrayList y;
+public final class te0 implements cu4 {
+    public final ArrayList a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public String h;
+    public int i;
+    public CharSequence j;
+    public int k;
+    public CharSequence l;
+    public ArrayList m;
+    public ArrayList n;
+    public boolean o;
+    public ArrayList p;
+    public final fu4 q;
+    public boolean r;
+    public int s;
 
-    public te0(se0 se0Var) {
-        String str;
-        int size = se0Var.a.size();
-        this.a = new int[size * 6];
-        if (se0Var.g) {
-            this.b = new ArrayList(size);
-            this.c = new int[size];
-            this.d = new int[size];
-            int i = 0;
-            for (int i2 = 0; i2 < size; i2++) {
-                iu4 iu4Var = (iu4) se0Var.a.get(i2);
-                int i3 = i + 1;
-                this.a[i] = iu4Var.a;
-                ArrayList arrayList = this.b;
-                os4 os4Var = iu4Var.b;
-                if (os4Var != null) {
-                    str = os4Var.e;
-                } else {
-                    str = null;
-                }
-                arrayList.add(str);
-                int[] iArr = this.a;
-                iArr[i3] = iu4Var.c ? 1 : 0;
-                iArr[i + 2] = iu4Var.d;
-                iArr[i + 3] = iu4Var.e;
-                int i4 = i + 5;
-                iArr[i + 4] = iu4Var.f;
-                i += 6;
-                iArr[i4] = iu4Var.g;
-                this.c[i2] = iu4Var.h.ordinal();
-                this.d[i2] = iu4Var.i.ordinal();
-            }
-            this.e = se0Var.f;
-            this.f = se0Var.h;
-            this.h = se0Var.s;
-            this.n = se0Var.i;
-            this.r = se0Var.j;
-            this.s = se0Var.k;
-            this.w = se0Var.l;
-            this.x = se0Var.m;
-            this.y = se0Var.n;
-            this.E = se0Var.o;
-            return;
+    public te0(fu4 fu4Var) {
+        fu4Var.H();
+        dt4 dt4Var = fu4Var.w;
+        if (dt4Var != null) {
+            dt4Var.b.getClassLoader();
         }
-        xpb.d("Not on back stack");
-        throw null;
+        this.a = new ArrayList();
+        this.o = false;
+        this.s = -1;
+        this.q = fu4Var;
     }
 
     @Override
-    public final int describeContents() {
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        if (fu4.K(2)) {
+            Log.v("FragmentManager", "Run: " + this);
+        }
+        arrayList.add(this);
+        arrayList2.add(Boolean.FALSE);
+        if (this.g) {
+            this.q.d.add(this);
+            return true;
+        }
+        return true;
+    }
+
+    public final void b(vu4 vu4Var) {
+        this.a.add(vu4Var);
+        vu4Var.d = this.b;
+        vu4Var.e = this.c;
+        vu4Var.f = this.d;
+        vu4Var.g = this.e;
+    }
+
+    public final void c(int i) {
+        vu4 vu4Var;
+        if (this.g) {
+            if (fu4.K(2)) {
+                Log.v("FragmentManager", "Bump nesting in " + this + " by " + i);
+            }
+            ArrayList arrayList = this.a;
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                bt4 bt4Var = ((vu4) arrayList.get(i2)).b;
+                if (bt4Var != null) {
+                    bt4Var.J += i;
+                    if (fu4.K(2)) {
+                        Log.v("FragmentManager", "Bump nesting of " + vu4Var.b + " to " + vu4Var.b.J);
+                    }
+                }
+            }
+        }
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            vu4 vu4Var = (vu4) arrayList.get(size);
+            if (vu4Var.c) {
+                if (vu4Var.a == 8) {
+                    vu4Var.c = false;
+                    arrayList.remove(size - 1);
+                    size--;
+                } else {
+                    int i = vu4Var.b.P;
+                    vu4Var.a = 2;
+                    vu4Var.c = false;
+                    for (int i2 = size - 1; i2 >= 0; i2--) {
+                        vu4 vu4Var2 = (vu4) arrayList.get(i2);
+                        if (vu4Var2.c && vu4Var2.b.P == i) {
+                            arrayList.remove(i2);
+                            size--;
+                        }
+                    }
+                }
+            }
+            size--;
+        }
+    }
+
+    public final int e(boolean z, boolean z2) {
+        if (!this.r) {
+            if (fu4.K(2)) {
+                Log.v("FragmentManager", "Commit: " + this);
+                PrintWriter printWriter = new PrintWriter(new xk6());
+                g("  ", printWriter, true);
+                printWriter.close();
+            }
+            this.r = true;
+            boolean z3 = this.g;
+            fu4 fu4Var = this.q;
+            if (z3) {
+                this.s = fu4Var.k.getAndIncrement();
+            } else {
+                this.s = -1;
+            }
+            if (z2) {
+                fu4Var.y(this, z);
+            }
+            return this.s;
+        }
+        irb.b("commit already called");
         return 0;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeIntArray(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeIntArray(this.c);
-        parcel.writeIntArray(this.d);
-        parcel.writeInt(this.e);
-        parcel.writeString(this.f);
-        parcel.writeInt(this.h);
-        parcel.writeInt(this.n);
-        TextUtils.writeToParcel(this.r, parcel, 0);
-        parcel.writeInt(this.s);
-        TextUtils.writeToParcel(this.w, parcel, 0);
-        parcel.writeStringList(this.x);
-        parcel.writeStringList(this.y);
-        parcel.writeInt(this.E ? 1 : 0);
+    public final void f(int i, bt4 bt4Var, String str) {
+        String str2 = bt4Var.c0;
+        if (str2 != null) {
+            uu4.c(bt4Var, str2);
+        }
+        Class<?> cls = bt4Var.getClass();
+        int modifiers = cls.getModifiers();
+        if (!cls.isAnonymousClass() && Modifier.isPublic(modifiers) && (!cls.isMemberClass() || Modifier.isStatic(modifiers))) {
+            if (str != null) {
+                String str3 = bt4Var.Q;
+                if (str3 != null && !str.equals(str3)) {
+                    StringBuilder sb = new StringBuilder("Can't change tag of fragment ");
+                    sb.append(bt4Var);
+                    sb.append(": was ");
+                    irb.b(a37.o(bt4Var.Q, " now ", str, sb));
+                    return;
+                }
+                bt4Var.Q = str;
+            }
+            if (i != 0) {
+                if (i != -1) {
+                    int i2 = bt4Var.O;
+                    if (i2 != 0 && i2 != i) {
+                        StringBuilder sb2 = new StringBuilder("Can't change container ID of fragment ");
+                        sb2.append(bt4Var);
+                        int i3 = bt4Var.O;
+                        sb2.append(": was ");
+                        sb2.append(i3);
+                        sb2.append(" now ");
+                        sb2.append(i);
+                        throw new IllegalStateException(sb2.toString());
+                    }
+                    bt4Var.O = i;
+                    bt4Var.P = i;
+                } else {
+                    throw new IllegalArgumentException("Can't add fragment " + bt4Var + " with tag " + str + " to container view with no id");
+                }
+            }
+            b(new vu4(1, bt4Var));
+            bt4Var.K = this.q;
+            return;
+        }
+        String canonicalName = cls.getCanonicalName();
+        throw new IllegalStateException("Fragment " + canonicalName + " must be a public static class to be  properly recreated from instance state.");
     }
 
-    public te0(Parcel parcel) {
-        this.a = parcel.createIntArray();
-        this.b = parcel.createStringArrayList();
-        this.c = parcel.createIntArray();
-        this.d = parcel.createIntArray();
-        this.e = parcel.readInt();
-        this.f = parcel.readString();
-        this.h = parcel.readInt();
-        this.n = parcel.readInt();
-        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
-        this.r = (CharSequence) creator.createFromParcel(parcel);
-        this.s = parcel.readInt();
-        this.w = (CharSequence) creator.createFromParcel(parcel);
-        this.x = parcel.createStringArrayList();
-        this.y = parcel.createStringArrayList();
-        this.E = parcel.readInt() != 0;
+    public final void g(String str, PrintWriter printWriter, boolean z) {
+        String str2;
+        if (z) {
+            printWriter.print(str);
+            printWriter.print("mName=");
+            printWriter.print(this.h);
+            printWriter.print(" mIndex=");
+            printWriter.print(this.s);
+            printWriter.print(" mCommitted=");
+            printWriter.println(this.r);
+            if (this.f != 0) {
+                printWriter.print(str);
+                printWriter.print("mTransition=#");
+                printWriter.print(Integer.toHexString(this.f));
+            }
+            if (this.b != 0 || this.c != 0) {
+                printWriter.print(str);
+                printWriter.print("mEnterAnim=#");
+                printWriter.print(Integer.toHexString(this.b));
+                printWriter.print(" mExitAnim=#");
+                printWriter.println(Integer.toHexString(this.c));
+            }
+            if (this.d != 0 || this.e != 0) {
+                printWriter.print(str);
+                printWriter.print("mPopEnterAnim=#");
+                printWriter.print(Integer.toHexString(this.d));
+                printWriter.print(" mPopExitAnim=#");
+                printWriter.println(Integer.toHexString(this.e));
+            }
+            if (this.i != 0 || this.j != null) {
+                printWriter.print(str);
+                printWriter.print("mBreadCrumbTitleRes=#");
+                printWriter.print(Integer.toHexString(this.i));
+                printWriter.print(" mBreadCrumbTitleText=");
+                printWriter.println(this.j);
+            }
+            if (this.k != 0 || this.l != null) {
+                printWriter.print(str);
+                printWriter.print("mBreadCrumbShortTitleRes=#");
+                printWriter.print(Integer.toHexString(this.k));
+                printWriter.print(" mBreadCrumbShortTitleText=");
+                printWriter.println(this.l);
+            }
+        }
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            printWriter.print(str);
+            printWriter.println("Operations:");
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                vu4 vu4Var = (vu4) arrayList.get(i);
+                switch (vu4Var.a) {
+                    case 0:
+                        str2 = "NULL";
+                        break;
+                    case 1:
+                        str2 = "ADD";
+                        break;
+                    case 2:
+                        str2 = "REPLACE";
+                        break;
+                    case 3:
+                        str2 = "REMOVE";
+                        break;
+                    case 4:
+                        str2 = "HIDE";
+                        break;
+                    case 5:
+                        str2 = "SHOW";
+                        break;
+                    case 6:
+                        str2 = "DETACH";
+                        break;
+                    case 7:
+                        str2 = "ATTACH";
+                        break;
+                    case 8:
+                        str2 = "SET_PRIMARY_NAV";
+                        break;
+                    case 9:
+                        str2 = "UNSET_PRIMARY_NAV";
+                        break;
+                    case 10:
+                        str2 = "OP_SET_MAX_LIFECYCLE";
+                        break;
+                    default:
+                        str2 = "cmd=" + vu4Var.a;
+                        break;
+                }
+                printWriter.print(str);
+                printWriter.print("  Op #");
+                printWriter.print(i);
+                printWriter.print(": ");
+                printWriter.print(str2);
+                printWriter.print(" ");
+                printWriter.println(vu4Var.b);
+                if (z) {
+                    if (vu4Var.d != 0 || vu4Var.e != 0) {
+                        printWriter.print(str);
+                        printWriter.print("enterAnim=#");
+                        printWriter.print(Integer.toHexString(vu4Var.d));
+                        printWriter.print(" exitAnim=#");
+                        printWriter.println(Integer.toHexString(vu4Var.e));
+                    }
+                    if (vu4Var.f != 0 || vu4Var.g != 0) {
+                        printWriter.print(str);
+                        printWriter.print("popEnterAnim=#");
+                        printWriter.print(Integer.toHexString(vu4Var.f));
+                        printWriter.print(" popExitAnim=#");
+                        printWriter.println(Integer.toHexString(vu4Var.g));
+                    }
+                }
+            }
+        }
+    }
+
+    public final void h(bt4 bt4Var) {
+        fu4 fu4Var = bt4Var.K;
+        if (fu4Var != null && fu4Var != this.q) {
+            throw new IllegalStateException("Cannot remove Fragment attached to a different FragmentManager. Fragment " + bt4Var.toString() + " is already attached to a FragmentManager.");
+        }
+        b(new vu4(3, bt4Var));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("BackStackEntry{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        if (this.s >= 0) {
+            sb.append(" #");
+            sb.append(this.s);
+        }
+        if (this.h != null) {
+            sb.append(" ");
+            sb.append(this.h);
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

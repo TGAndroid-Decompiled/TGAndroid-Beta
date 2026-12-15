@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class pmf {
+public final class pmf extends led {
 }

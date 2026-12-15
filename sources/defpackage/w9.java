@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashMap;
-public final class w9 implements w86 {
-    public final String a;
-    public final t9 b;
-    public final v9 c;
-    public final is2 d;
+import android.content.Intent;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class w9 {
+    public final byte a;
 
-    public w9(is2 is2Var, String str, t9 t9Var, v9 v9Var) {
-        this.d = is2Var;
-        this.a = str;
-        this.b = t9Var;
-        this.c = v9Var;
-    }
-
-    @Override
-    public final void b(z86 z86Var, p86 p86Var) {
-        boolean equals = p86.ON_START.equals(p86Var);
-        String str = this.a;
-        is2 is2Var = this.d;
-        if (equals) {
-            HashMap hashMap = is2Var.e;
-            Bundle bundle = is2Var.g;
-            HashMap hashMap2 = is2Var.f;
-            t9 t9Var = this.b;
-            v9 v9Var = this.c;
-            hashMap.put(str, new y9(t9Var, v9Var));
-            if (hashMap2.containsKey(str)) {
-                Object obj = hashMap2.get(str);
-                hashMap2.remove(str);
-                t9Var.n(obj);
-            }
-            s9 s9Var = (s9) bundle.getParcelable(str);
-            if (s9Var != null) {
-                bundle.remove(str);
-                t9Var.n(v9Var.a(s9Var.b, s9Var.a));
-            }
-        } else if (p86.ON_STOP.equals(p86Var)) {
-            is2Var.e.remove(str);
-        } else if (p86.ON_DESTROY.equals(p86Var)) {
-            is2Var.e(str);
+    public final Object a(Intent intent, int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                if (i == -1 && intent != null) {
+                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
+                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
+                    if (intArrayExtra != null && stringArrayExtra != null) {
+                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
+                        for (int i2 : intArrayExtra) {
+                            if (i2 == 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            arrayList.add(Boolean.valueOf(z));
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        for (String str : stringArrayExtra) {
+                            if (str != null) {
+                                arrayList2.add(str);
+                            }
+                        }
+                        Iterator it = arrayList2.iterator();
+                        Iterator it2 = arrayList.iterator();
+                        ArrayList arrayList3 = new ArrayList(Math.min(go2.c(arrayList2, 10), go2.c(arrayList, 10)));
+                        while (it.hasNext() && it2.hasNext()) {
+                            arrayList3.add(new c68(it.next(), it2.next()));
+                        }
+                        return lr6.e(arrayList3);
+                    }
+                }
+                return w54.a;
+            case 1:
+                return new t9(intent, i);
+            case 2:
+                return new t9(intent, i);
+            default:
+                return new t9(intent, i);
         }
     }
 }

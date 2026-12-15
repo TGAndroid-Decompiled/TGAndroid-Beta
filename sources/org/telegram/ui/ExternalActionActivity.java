@@ -18,31 +18,31 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ExternalActionActivity;
-public class ExternalActionActivity extends Activity implements eq5 {
+public class ExternalActionActivity extends Activity implements zq5 {
     public boolean a;
-    public q68 b;
+    public q78 b;
     public ActionBarLayout c;
     public ActionBarLayout d;
-    public bva e;
-    public mt3 f;
+    public jwa e;
+    public au3 f;
     public Intent h;
     public boolean n;
     public int r;
     public boolean s;
     public boolean w;
-    public ow3 x;
+    public bx3 x;
     public static final ArrayList y = new ArrayList();
     public static final ArrayList E = new ArrayList();
 
     @Override
     public final void b(ActionBarLayout actionBarLayout, boolean z) {
-        if (am.R1() && actionBarLayout == this.d) {
+        if (bm.R1() && actionBarLayout == this.d) {
             this.c.V(z, z);
         }
     }
 
     public final boolean c(Intent intent, boolean z, boolean z2, boolean z3, int i, int i2) {
-        if (z3 || (!am.q2(true) && !uma.B)) {
+        if (z3 || (!bm.q2(true) && !doa.B)) {
             return true;
         }
         i();
@@ -51,7 +51,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
         this.w = z2;
         this.r = i;
         this.s = i2;
-        djc.h(i).u(false);
+        wkc.h(i).u(false);
         return false;
     }
 
@@ -61,35 +61,35 @@ public class ExternalActionActivity extends Activity implements eq5 {
         }
         if ("org.telegram.passport.AUTHORIZE".equals(intent.getAction())) {
             if (i2 == 0) {
-                int c = djc.c();
+                int c = wkc.c();
                 if (c == 0) {
                     this.h = intent;
                     this.n = z;
                     this.w = z2;
                     this.r = i;
                     this.s = i2;
-                    nn6 nn6Var = new nn6();
-                    if (am.R1()) {
-                        this.d.b(-1, nn6Var);
+                    io6 io6Var = new io6();
+                    if (bm.R1()) {
+                        this.d.b(-1, io6Var);
                     } else {
-                        this.c.b(-1, nn6Var);
+                        this.c.b(-1, io6Var);
                     }
-                    if (!am.R1()) {
+                    if (!bm.R1()) {
                         this.e.setVisibility(8);
                     }
                     this.c.d0();
-                    if (am.R1()) {
+                    if (bm.R1()) {
                         this.d.d0();
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-                    String M0 = jh6.M0(2131689472, null);
-                    ce ceVar = alertDialog$Builder.a;
-                    ceVar.S = M0;
-                    ceVar.U = jh6.M0(2131746864, null);
-                    j10.u(null, 2131747489, alertDialog$Builder, null);
+                    String M0 = fi6.M0(2131689472, null);
+                    de deVar = alertDialog$Builder.a;
+                    deVar.S = M0;
+                    deVar.U = fi6.M0(2131746848, null);
+                    o40.v(null, 2131747473, alertDialog$Builder, null);
                     return;
                 } else if (c >= 2) {
-                    ce i3 = ck.i(this, new yj() {
+                    de i3 = dk.i(this, new zj() {
                         @Override
                         public final void a(int i4) {
                             int i5;
@@ -100,12 +100,12 @@ public class ExternalActionActivity extends Activity implements eq5 {
                             boolean z5 = z2;
                             boolean z6 = z3;
                             ArrayList arrayList = ExternalActionActivity.y;
-                            if (i4 != i6 && i4 != (i5 = djc.t0)) {
+                            if (i4 != i6 && i4 != (i5 = wkc.t0)) {
                                 ConnectionsManager.getInstance(i5).setAppPaused(true, false);
-                                djc.t0 = i4;
-                                djc.h(0).u(false);
+                                wkc.t0 = i4;
+                                wkc.h(0).u(false);
                                 if (!a.x) {
-                                    ConnectionsManager.getInstance(djc.t0).setAppPaused(false, false);
+                                    ConnectionsManager.getInstance(wkc.t0).setAppPaused(false, false);
                                 }
                             }
                             externalActionActivity.d(intent2, z4, z5, z6, i4, 1);
@@ -126,27 +126,27 @@ public class ExternalActionActivity extends Activity implements eq5 {
             getauthorizationform.public_key = intent.getStringExtra("public_key");
             if (longExtra != 0 && ((!TextUtils.isEmpty(stringExtra2) || !TextUtils.isEmpty(stringExtra)) && !TextUtils.isEmpty(getauthorizationform.scope) && !TextUtils.isEmpty(getauthorizationform.public_key))) {
                 int[] iArr = {0};
-                ce ceVar2 = new ce(3, null, this);
-                ceVar2.setOnCancelListener(new ha4((byte) 0, i, iArr));
-                ceVar2.show();
-                iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getauthorizationform, new fa1(this, iArr, i, ceVar2, getauthorizationform, stringExtra2, stringExtra, (byte) 1), 10);
+                de deVar2 = new de(3, null, this);
+                deVar2.setOnCancelListener(new va4((byte) 0, i, iArr));
+                deVar2.show();
+                iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getauthorizationform, new ia1(this, iArr, i, deVar2, getauthorizationform, stringExtra2, stringExtra, (byte) 1), 10);
                 return;
             }
             finish();
             return;
         }
-        if (am.R1()) {
+        if (bm.R1()) {
             if (this.d.getFragmentStack().isEmpty()) {
-                this.d.b(-1, new i81());
+                this.d.b(-1, new l81());
             }
         } else if (this.c.getFragmentStack().isEmpty()) {
-            this.c.b(-1, new i81());
+            this.c.b(-1, new l81());
         }
-        if (!am.R1()) {
+        if (!bm.R1()) {
             this.e.setVisibility(8);
         }
         this.c.d0();
-        if (am.R1()) {
+        if (bm.R1()) {
             this.d.d0();
         }
         intent.setAction(null);
@@ -154,14 +154,14 @@ public class ExternalActionActivity extends Activity implements eq5 {
 
     public final void f() {
         ActionBarLayout actionBarLayout;
-        if (am.R1() && (actionBarLayout = this.d) != null) {
+        if (bm.R1() && (actionBarLayout = this.d) != null) {
             RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) actionBarLayout.getView().getLayoutParams();
-            Point point = am.q;
+            Point point = bm.q;
             layoutParams.leftMargin = (point.x - layoutParams.width) / 2;
-            int i = am.m;
+            int i = bm.m;
             layoutParams.topMargin = (((point.y - layoutParams.height) - i) / 2) + i;
             this.d.getView().setLayoutParams(layoutParams);
-            if (am.Q1() && getResources().getConfiguration().orientation != 2) {
+            if (bm.Q1() && getResources().getConfiguration().orientation != 2) {
                 RelativeLayout.LayoutParams layoutParams2 = (RelativeLayout.LayoutParams) this.c.getView().getLayoutParams();
                 layoutParams2.width = -1;
                 layoutParams2.height = -1;
@@ -169,14 +169,14 @@ public class ExternalActionActivity extends Activity implements eq5 {
                 return;
             }
             int i2 = (point.x / 100) * 35;
-            if (i2 < am.M(320.0f)) {
-                i2 = am.M(320.0f);
+            if (i2 < bm.M(320.0f)) {
+                i2 = bm.M(320.0f);
             }
             RelativeLayout.LayoutParams layoutParams3 = (RelativeLayout.LayoutParams) this.c.getView().getLayoutParams();
             layoutParams3.width = i2;
             layoutParams3.height = -1;
             this.c.getView().setLayoutParams(layoutParams3);
-            if (am.Q1() && this.c.getFragmentStack().size() == 2) {
+            if (bm.Q1() && this.c.getFragmentStack().size() == 2) {
                 ((org.telegram.ui.ActionBar.e) this.c.getFragmentStack().get(1)).onPause();
                 this.c.getFragmentStack().remove(1);
                 this.c.d0();
@@ -188,9 +188,9 @@ public class ExternalActionActivity extends Activity implements eq5 {
         if (this.a) {
             return;
         }
-        ow3 ow3Var = this.x;
-        if (ow3Var != null) {
-            am.r(ow3Var);
+        bx3 bx3Var = this.x;
+        if (bx3Var != null) {
+            bm.r(bx3Var);
             this.x = null;
         }
         this.a = true;
@@ -205,7 +205,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
         if (this.b == null) {
             return;
         }
-        uma.w = true;
+        doa.w = true;
         if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
             SecretMediaViewer.d().c(false, false);
         } else if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
@@ -214,8 +214,8 @@ public class ExternalActionActivity extends Activity implements eq5 {
             o.u().l(false, true);
         }
         this.b.m(false, -1, -1, null);
-        uma.B = true;
-        this.b.setDelegate(new lw3(this, (byte) 17));
+        doa.B = true;
+        this.b.setDelegate(new ex3(this, (byte) 16));
     }
 
     @Override
@@ -225,7 +225,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
 
     @Override
     public final boolean k(ActionBarLayout actionBarLayout) {
-        if (am.R1()) {
+        if (bm.R1()) {
             if (actionBarLayout == this.c && actionBarLayout.getFragmentStack().size() <= 1) {
                 g();
                 finish();
@@ -244,8 +244,8 @@ public class ExternalActionActivity extends Activity implements eq5 {
     }
 
     @Override
-    public final boolean l(ActionBarLayout actionBarLayout, fq5 fq5Var) {
-        org.telegram.ui.ActionBar.e eVar = fq5Var.a;
+    public final boolean l(ActionBarLayout actionBarLayout, ar5 ar5Var) {
+        org.telegram.ui.ActionBar.e eVar = ar5Var.a;
         return true;
     }
 
@@ -256,7 +256,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
             finish();
         } else if (PhotoViewer.r0().V0()) {
             PhotoViewer.r0().A(true, false);
-        } else if (am.R1() && (actionBarLayout = this.d) != null) {
+        } else if (bm.R1() && (actionBarLayout = this.d) != null) {
             if (actionBarLayout.getView().getVisibility() == 0) {
                 this.d.F();
             } else {
@@ -270,13 +270,13 @@ public class ExternalActionActivity extends Activity implements eq5 {
     @Override
     public final void onConfigurationChanged(Configuration configuration) {
         ActionBarLayout actionBarLayout;
-        am.v(this, configuration);
-        am.u3(getWindow());
+        bm.v(this, configuration);
+        bm.u3(getWindow());
         super.onConfigurationChanged(configuration);
-        if (!am.R1() || (actionBarLayout = this.c) == null) {
+        if (!bm.R1() || (actionBarLayout = this.c) == null) {
             return;
         }
-        actionBarLayout.getView().getViewTreeObserver().addOnGlobalLayoutListener(new tq(this, (byte) 3));
+        actionBarLayout.getView().getViewTreeObserver().addOnGlobalLayoutListener(new uq(this, (byte) 3));
     }
 
     @Override
@@ -286,27 +286,27 @@ public class ExternalActionActivity extends Activity implements eq5 {
         org.telegram.messenger.a.v();
         requestWindowFeature(1);
         setTheme(2131755318);
-        getWindow().setBackgroundDrawable(new aa((byte) 0));
-        if (!uma.r.isEmpty() && !uma.z) {
+        getWindow().setBackgroundDrawable(new ba((byte) 0));
+        if (!doa.r.isEmpty() && !doa.z) {
             try {
                 getWindow().setFlags(8192, 8192);
-                am.i2();
+                bm.i2();
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
         }
         super.onCreate(bundle);
-        if (!uma.r.isEmpty() && uma.w) {
-            uma.A = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (!doa.r.isEmpty() && doa.w) {
+            doa.A = (int) (SystemClock.elapsedRealtime() / 1000);
         }
-        Typeface typeface = am.a;
-        jwb.S(this);
-        jwb.J(this, false);
+        Typeface typeface = bm.a;
+        vxb.P(this);
+        vxb.G(this, false);
         this.c = new ActionBarLayout(this, false);
-        mt3 mt3Var = new mt3(this);
-        this.f = mt3Var;
-        setContentView(mt3Var, new ViewGroup.LayoutParams(-1, -1));
-        if (am.R1()) {
+        au3 au3Var = new au3(this);
+        this.f = au3Var;
+        setContentView(au3Var, new ViewGroup.LayoutParams(-1, -1));
+        if (bm.R1()) {
             getWindow().setSoftInputMode(16);
             RelativeLayout relativeLayout = new RelativeLayout(this);
             this.f.addView(relativeLayout);
@@ -314,15 +314,15 @@ public class ExternalActionActivity extends Activity implements eq5 {
             layoutParams.width = -1;
             layoutParams.height = -1;
             relativeLayout.setLayoutParams(layoutParams);
-            ia4 ia4Var = new ia4(this, null, (byte) 0);
-            this.e = ia4Var;
-            ia4Var.setOccupyStatusBar(false);
-            this.e.P(jwb.r0());
-            relativeLayout.addView(this.e, b1f.w(-1, -1));
-            relativeLayout.addView(this.c.getView(), b1f.w(-1, -1));
+            wa4 wa4Var = new wa4(this, null, (byte) 0);
+            this.e = wa4Var;
+            wa4Var.setOccupyStatusBar(false);
+            this.e.P(vxb.p0());
+            relativeLayout.addView(this.e, x2f.w(-1, -1));
+            relativeLayout.addView(this.c.getView(), x2f.w(-1, -1));
             FrameLayout frameLayout = new FrameLayout(this);
             frameLayout.setBackgroundColor(2130706432);
-            relativeLayout.addView(frameLayout, b1f.w(-1, -1));
+            relativeLayout.addView(frameLayout, x2f.w(-1, -1));
             frameLayout.setOnTouchListener(new c7(this, (byte) 5));
             frameLayout.setOnClickListener(new f20((byte) 4));
             ActionBarLayout actionBarLayout = new ActionBarLayout(this, false);
@@ -332,33 +332,33 @@ public class ExternalActionActivity extends Activity implements eq5 {
             this.d.setUseAlphaAnimations(true);
             this.d.getView().setBackgroundResource(2131230903);
             ViewGroup view = this.d.getView();
-            if (am.Q1()) {
+            if (bm.Q1()) {
                 i = 528;
             } else {
                 i = 700;
             }
-            relativeLayout.addView(view, b1f.w(530, i));
+            relativeLayout.addView(view, x2f.w(530, i));
             this.d.setFragmentStack(E);
             this.d.setDelegate(this);
             this.d.setDrawerLayoutContainer(this.f);
         } else {
             RelativeLayout relativeLayout2 = new RelativeLayout(this);
-            this.f.addView(relativeLayout2, b1f.c(-1.0f, -1));
-            ia4 ia4Var2 = new ia4(this, null, (byte) 1);
-            this.e = ia4Var2;
-            ia4Var2.setOccupyStatusBar(false);
-            this.e.P(jwb.r0());
-            relativeLayout2.addView(this.e, b1f.w(-1, -1));
-            relativeLayout2.addView(this.c.getView(), b1f.w(-1, -1));
+            this.f.addView(relativeLayout2, x2f.c(-1.0f, -1));
+            wa4 wa4Var2 = new wa4(this, null, (byte) 1);
+            this.e = wa4Var2;
+            wa4Var2.setOccupyStatusBar(false);
+            this.e.P(vxb.p0());
+            relativeLayout2.addView(this.e, x2f.w(-1, -1));
+            relativeLayout2.addView(this.c.getView(), x2f.w(-1, -1));
         }
         this.f.setParentActionBarLayout(this.c);
         this.c.setDrawerLayoutContainer(this.f);
         this.c.setFragmentStack(y);
         this.c.setDelegate(this);
-        q68 q68Var = new q68(this);
-        this.b = q68Var;
-        this.f.addView(q68Var, b1f.c(-1.0f, -1));
-        ru7.e().k(ru7.p4, this);
+        q78 q78Var = new q78(this);
+        this.b = q78Var;
+        this.f.addView(q78Var, x2f.c(-1.0f, -1));
+        ov7.e().k(ov7.p4, this);
         this.c.Y();
         ActionBarLayout actionBarLayout2 = this.d;
         if (actionBarLayout2 != null) {
@@ -370,7 +370,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
         } else {
             z = false;
         }
-        d(intent, false, z, false, djc.t0, 0);
+        d(intent, false, z, false, wkc.t0, 0);
         f();
     }
 
@@ -385,7 +385,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
         ActionBarLayout actionBarLayout;
         super.onLowMemory();
         this.c.J();
-        if (am.R1() && (actionBarLayout = this.d) != null) {
+        if (bm.R1() && (actionBarLayout = this.d) != null) {
             actionBarLayout.J();
         }
     }
@@ -393,7 +393,7 @@ public class ExternalActionActivity extends Activity implements eq5 {
     @Override
     public final void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        d(intent, true, false, false, djc.t0, 0);
+        d(intent, true, false, false, wkc.t0, 0);
     }
 
     @Override
@@ -401,34 +401,34 @@ public class ExternalActionActivity extends Activity implements eq5 {
         ActionBarLayout actionBarLayout;
         super.onPause();
         this.c.L();
-        if (am.R1() && (actionBarLayout = this.d) != null) {
+        if (bm.R1() && (actionBarLayout = this.d) != null) {
             actionBarLayout.L();
         }
         org.telegram.messenger.a.E = true;
-        ow3 ow3Var = this.x;
-        if (ow3Var != null) {
-            am.r(ow3Var);
+        bx3 bx3Var = this.x;
+        if (bx3Var != null) {
+            bm.r(bx3Var);
             this.x = null;
         }
-        if (!uma.r.isEmpty()) {
-            uma.A = (int) (SystemClock.elapsedRealtime() / 1000);
-            ow3 ow3Var2 = new ow3(this, (byte) 3);
-            this.x = ow3Var2;
-            if (uma.w) {
-                am.g3(ow3Var2, 1000L);
+        if (!doa.r.isEmpty()) {
+            doa.A = (int) (SystemClock.elapsedRealtime() / 1000);
+            bx3 bx3Var2 = new bx3(this, (byte) 3);
+            this.x = bx3Var2;
+            if (doa.w) {
+                bm.g3(bx3Var2, 1000L);
             } else {
-                int i = uma.x;
+                int i = doa.x;
                 if (i != 0) {
-                    am.g3(ow3Var2, (i * 1000) + 1000);
+                    bm.g3(bx3Var2, (i * 1000) + 1000);
                 }
             }
         } else {
-            uma.A = 0;
+            doa.A = 0;
         }
-        uma.x();
-        q68 q68Var = this.b;
-        if (q68Var != null) {
-            q68Var.k();
+        doa.x();
+        q78 q78Var = this.b;
+        if (q78Var != null) {
+            q78Var.k();
         }
     }
 
@@ -439,34 +439,34 @@ public class ExternalActionActivity extends Activity implements eq5 {
         ActionBarLayout actionBarLayout3;
         super.onResume();
         this.c.M();
-        if (am.R1() && (actionBarLayout3 = this.d) != null) {
+        if (bm.R1() && (actionBarLayout3 = this.d) != null) {
             actionBarLayout3.M();
         }
         org.telegram.messenger.a.E = false;
-        ow3 ow3Var = this.x;
-        if (ow3Var != null) {
-            am.r(ow3Var);
+        bx3 bx3Var = this.x;
+        if (bx3Var != null) {
+            bm.r(bx3Var);
             this.x = null;
         }
-        if (am.q2(true)) {
+        if (bm.q2(true)) {
             i();
         }
-        if (uma.A != 0) {
-            uma.A = 0;
-            uma.x();
+        if (doa.A != 0) {
+            doa.A = 0;
+            doa.x();
         }
         int visibility = this.b.getVisibility();
         ActionBarLayout actionBarLayout4 = this.c;
         if (visibility != 0) {
             actionBarLayout4.M();
-            if (am.R1() && (actionBarLayout2 = this.d) != null) {
+            if (bm.R1() && (actionBarLayout2 = this.d) != null) {
                 actionBarLayout2.M();
                 return;
             }
             return;
         }
         actionBarLayout4.l();
-        if (am.R1() && (actionBarLayout = this.d) != null) {
+        if (bm.R1() && (actionBarLayout = this.d) != null) {
             actionBarLayout.l();
         }
         this.b.l();

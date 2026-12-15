@@ -1,41 +1,40 @@
 package defpackage;
-public final class t33 implements Runnable {
-    public final byte a;
-    public final x33 b;
-    public final b33 c;
 
-    public t33(x33 x33Var, b33 b33Var, byte b) {
-        this.a = b;
-        this.b = x33Var;
-        this.c = b33Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+public final class t33 extends c4 {
+    public static final Parcelable.Creator<t33> CREATOR = new p41((byte) 11);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final ResultReceiver f;
+
+    public t33(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = resultReceiver;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        x33 x33Var = this.b;
-        switch (b) {
-            case 0:
-                n43 n43Var = x33Var.f;
-                if (n43Var != null) {
-                    n43Var.D(obj);
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
-            default:
-                n43 n43Var2 = x33Var.f;
-                if (n43Var2 != null) {
-                    if (obj == null) {
-                        obj = new a33("No provider data returned", (byte) 2);
-                    }
-                    n43Var2.D(obj);
-                    return;
-                }
-                fx5.e("callback");
-                throw null;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.b(parcel, 2, this.b);
+        c9f.b(parcel, 3, this.c);
+        c9f.l(parcel, 4, this.d);
+        c9f.l(parcel, 5, this.e);
+        c9f.k(parcel, 6, this.f, i);
+        c9f.s(parcel, r);
     }
 }

@@ -1,82 +1,24 @@
 package defpackage;
+public final class uq4 implements iq4 {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final spb d;
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class uq4 extends FrameLayout {
-    public final io a;
-    public final io b;
-
-    public uq4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        io ioVar = new io(context, true, true, false);
-        this.a = ioVar;
-        ioVar.setTextSize(am.M(15.0f));
-        ioVar.setTypeface(am.o());
-        int i4 = jwb.L6;
-        hxb.U(ioVar, i4, null);
-        if (jh6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        ioVar.setGravity(i);
-        if (jh6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(ioVar, b1f.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        io ioVar2 = new io(context, true, true, true);
-        this.b = ioVar2;
-        ioVar2.b(0.45f, 250L, r63.h);
-        ioVar2.setTextSize(am.M(15.0f));
-        hxb.U(ioVar2, i4, null);
-        if (jh6.a0) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        ioVar2.setGravity(i3);
-        addView(ioVar2, b1f.d(-2, 20.0f, (jh6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = qpc.a;
-        new epc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
-    }
-
-    public final void a(String str, Runnable runnable) {
-        io ioVar = this.b;
-        ioVar.c(str, !jh6.a0, true);
-        ioVar.setOnClickListener(new kn3(runnable, (byte) 3));
-    }
-
-    public final void b(String str, boolean z) {
-        boolean z2;
-        io ioVar = this.a;
-        if (z) {
-            ioVar.a();
-            if (!jh6.a0) {
-                z2 = true;
-                ioVar.c(str, z2, true);
-            }
-        }
-        z2 = false;
-        ioVar.c(str, z2, true);
+    public uq4(iq4 iq4Var, d03 d03Var) {
+        this.b = d03Var;
+        this.c = usd.b(d03Var);
+        this.d = new uj1(iq4Var, null, (byte) 8);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
+    public final java.lang.Object c(java.lang.Object r12, defpackage.qz2 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq4.c(java.lang.Object, qz2):java.lang.Object");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public uq4(ih9 ih9Var, iq4 iq4Var, ra3 ra3Var) {
+        this.b = ih9Var;
+        this.c = iq4Var;
+        this.d = ra3Var;
     }
 }

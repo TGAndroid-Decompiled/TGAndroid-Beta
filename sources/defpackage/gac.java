@@ -1,40 +1,48 @@
 package defpackage;
-public final class gac {
-    public static final gac d = new gac(new b12());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
 
-    static {
-        String str = nkc.a;
-        e = "1";
-        f = "2";
-        g = "3";
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class gac extends zf9 {
+    public final ArrayList c = new ArrayList();
+    public String d;
+    public final lac e;
+
+    public gac(lac lacVar) {
+        this.e = lacVar;
     }
 
-    public gac(b12 b12Var) {
-        this.a = b12Var.a;
-        this.b = b12Var.b;
-        this.c = b12Var.c;
+    @Override
+    public final boolean D(bh9 bh9Var) {
+        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void E(ArrayList arrayList, boolean z) {
+        ag9 ag9Var = this.e.r;
+        if (!z) {
+            f();
+            return;
         }
-        if (obj != null && gac.class == obj.getClass()) {
-            gac gacVar = (gac) obj;
-            if (this.a == gacVar.a && this.b == gacVar.b && this.c == gacVar.c) {
-                return true;
-            }
+        boolean canScrollVertically = ag9Var.canScrollVertically(-1);
+        n68.a(new z62(this, arrayList, (byte) 7), true).c(this);
+        if (!canScrollVertically) {
+            ag9Var.A0(0);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.bh9 r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gac.t(bh9, int):void");
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        kac kacVar = new kac(this.e, viewGroup.getContext());
+        kacVar.setLayoutParams(new ng9(-1, -2));
+        return new bh9(kacVar);
     }
 }

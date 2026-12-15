@@ -1,29 +1,34 @@
 package defpackage;
 
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.SessionsActivity;
-public final class hia implements Runnable {
-    public final byte a;
-    public final SessionsActivity b;
-    public final boolean c;
-
-    public hia(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
-    }
+public final class hia extends vy0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public db9 j1;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.q0(z);
-                return;
-            default:
-                sessionsActivity.q0(z);
-                return;
-        }
+    public final void show() {
+        super.show();
+        this.j1.d();
+    }
+
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{fi6.M0(2131751726, null)}, new ii(this, str, (byte) 11));
+        alertDialog$Builder.o();
+    }
+
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new eh2((byte) 0));
     }
 }

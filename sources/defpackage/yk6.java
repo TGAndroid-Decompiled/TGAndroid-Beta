@@ -1,25 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ViewSwitcher;
-public final class yk6 extends ViewSwitcher {
-    public final byte a;
-
-    public yk6(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(100.0f), Integer.MIN_VALUE));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(100.0f), Integer.MIN_VALUE));
-                return;
+import java.util.logging.Logger;
+public abstract class yk6 {
+    public static yk6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            zk zkVar = new zk((byte) 0);
+            zkVar.b = simpleName;
+            return zkVar;
         }
+        String simpleName2 = cls.getSimpleName();
+        zk zkVar2 = new zk((byte) 1);
+        zkVar2.b = Logger.getLogger(simpleName2);
+        return zkVar2;
     }
+
+    public abstract void b(String str);
 }

@@ -1,16 +1,18 @@
 package defpackage;
+public enum yl7 implements n59 {
+    UNKNOWN(0),
+    DATA_MESSAGE(1),
+    TOPIC(2),
+    DISPLAY_NOTIFICATION(3);
+    
+    public final byte a;
 
-import java.util.ArrayList;
-public final class yl7 extends jga {
-    public final ArrayList a;
-
-    public yl7(java.lang.String r3, java.util.ArrayList r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl7.<init>(java.lang.String, java.util.ArrayList):void");
+    yl7(int i) {
+        this.a = i;
     }
 
-    public yl7(ArrayList arrayList, String str, yl7 yl7Var) {
-        super(str, yl7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

@@ -1,93 +1,96 @@
 package defpackage;
 
+import java.util.AbstractSet;
 import java.util.Iterator;
-public final class lt implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final byte d;
-    public final Object e;
+import java.util.Map;
+public final class lt extends AbstractSet {
+    public final byte a;
+    public final Map b;
 
-    public lt(ot otVar, byte b) {
-        this(otVar.c);
-        this.d = b;
-        switch (b) {
+    public lt(Map map, byte b) {
+        this.a = b;
+        this.b = map;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
             case 1:
-                this.e = otVar;
-                this(otVar.c);
+                Map.Entry entry = (Map.Entry) obj;
+                if (!contains(entry)) {
+                    ((axa) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                    return true;
+                }
+                return false;
+            default:
+                return super.add(obj);
+        }
+    }
+
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 1:
+                ((axa) this.b).clear();
                 return;
             default:
-                this.e = otVar;
+                super.clear();
                 return;
         }
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
+    public final boolean contains(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                Object obj2 = ((axa) this.b).get(entry.getKey());
+                Object value = entry.getValue();
+                if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.contains(obj);
         }
-        return false;
     }
 
     @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((ot) obj).f(i);
-                    break;
-                case 1:
-                    f = ((ot) obj).i(i);
-                    break;
-                default:
-                    f = ((qt) obj).b[i];
-                    break;
-            }
-            this.b++;
-            this.c = true;
-            return f;
+    public final Iterator iterator() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return new ot((pt) map);
+            default:
+                return new cxa((axa) map);
         }
-        pb5.n();
-        return null;
     }
 
     @Override
-    public final void remove() {
-        if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((ot) obj).g(i);
-                    break;
-                case 1:
-                    ((ot) obj).g(i);
-                    break;
-                default:
-                    ((qt) obj).h(i);
-                    break;
-            }
-            this.a--;
-            this.c = false;
-            return;
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (contains(entry)) {
+                    ((axa) this.b).remove(entry.getKey());
+                    return true;
+                }
+                return false;
+            default:
+                return super.remove(obj);
         }
-        xpb.d("Call next() before removing an element.");
     }
 
-    public lt(qt qtVar) {
-        this(qtVar.c);
-        this.d = (byte) 2;
-        this.e = qtVar;
-    }
-
-    public lt(int i) {
-        this.a = i;
+    @Override
+    public final int size() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return ((pt) map).c;
+            default:
+                return ((axa) map).size();
+        }
     }
 }

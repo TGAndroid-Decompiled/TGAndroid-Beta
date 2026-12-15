@@ -1,889 +1,240 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.AbstractMap;
-import java.util.AbstractSet;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-public final class kr2 extends AbstractMap implements Serializable {
-    public static final Object w = new Object();
-    public static final Object x = new Object();
-    public static final Object y = new Object();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class kr2 implements qmc {
     public final byte a;
-    public transient Object b;
-    public transient int[] c;
-    public transient Object[] d;
-    public transient Object[] e;
-    public transient int f;
-    public transient int h;
-    public transient AbstractSet n;
-    public transient AbstractSet r;
-    public transient AbstractCollection s;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public kr2(byte b) {
+    public kr2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, m1b m1bVar) {
+        this.a = (byte) 4;
+        this.b = i;
+        this.c = tL_starGiftUnique;
+        this.d = str;
+        this.e = m1bVar;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                e eVar = (e) obj4;
+                TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                long j = ((TLRPC.Chat) obj2).id;
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                boolean T = bf2.T(chat);
+                int i2 = this.b;
+                if (!T) {
+                    de deVar = new de(3, null, eVar.getContext());
+                    deVar.r(250L);
+                    ij7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new lr2(deVar, eVar, i2, j, booleanValue), null);
+                    return;
+                }
+                long j2 = chat.id;
+                ij7.s1(i2).Z2(-j2, j, false, booleanValue, new tz(eVar, j2, (byte) 1));
+                return;
+            case 1:
+                j14 j14Var = (j14) obj4;
+                int[] iArr = (int[]) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                e eVar2 = j14Var.i1;
+                iArr[0] = iArr[0] + 1;
+                if (((Boolean) obj).booleanValue()) {
+                    iArr[1] = iArr[1] + 1;
+                }
+                if (iArr[0] == i && iArr[1] > 0) {
+                    j14Var.dismiss();
+                    e41.g(eVar2, new gdb(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
+                    return;
+                }
+                return;
+            case 2:
+                e eVar3 = (e) obj4;
+                g18 g18Var = (g18) obj2;
+                ((qmc) obj3).a(Boolean.FALSE);
+                if (!((Boolean) obj).booleanValue()) {
+                    e41 Q = m41.Y().Q(2131624012, 36, fi6.M0(2131749247, null));
+                    Q.j = 5000;
+                    Q.j();
+                    return;
+                } else if (LaunchActivity.S() == eVar3 && wkc.t0 == i) {
+                    g18Var.run();
+                    return;
+                } else {
+                    e41 Q2 = m41.Y().Q(2131623990, 36, fi6.M0(2131749248, null));
+                    Q2.j = 5000;
+                    Q2.j();
+                    return;
+                }
+            case 3:
+                LaunchActivity launchActivity = (LaunchActivity) obj4;
+                x76 x76Var = (x76) obj3;
+                Long l = (Long) obj2;
+                TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
+                String str = LaunchActivity.D1;
+                try {
+                    x76Var.run();
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                LaunchActivity.Q();
+                if (tL_storyAlbum == null) {
+                    m41 Y = m41.Y();
+                    if (Y != null) {
+                        zu2.u(null, 2131744290, Y, 2131624234, 36);
+                        return;
+                    }
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                if (l.longValue() > 0) {
+                    bundle.putLong("user_id", l.longValue());
+                    if (l.longValue() == wkc.h(launchActivity.P).e()) {
+                        z = true;
+                    }
+                    bundle.putBoolean("my_profile", z);
+                } else {
+                    bundle.putLong("chat_id", -l.longValue());
+                }
+                bundle.putInt("open_story_album_id", i);
+                launchActivity.t0(new ProfileActivity(bundle, null));
+                return;
+            case 4:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
+                String str2 = (String) obj3;
+                m1b m1bVar = (m1b) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    s18.q(i, tL_starGiftUnique.slug, false);
+                    s18.x(tL_starGiftUnique, fi6.a0(null, null, 2131749551, str2), null);
+                    return;
+                }
+                a7b.v(i, false).O(tL_starGiftUnique.slug);
+                m1bVar.run();
+                s18.x(tL_starGiftUnique, fi6.a0(null, null, 2131749351, str2), null);
+                return;
+            case 5:
+                PhotoViewer photoViewer = (PhotoViewer) obj4;
+                afc afcVar = (afc) obj3;
+                xa7 xa7Var = (xa7) obj2;
+                String str3 = (String) obj;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                if (i == photoViewer.P4) {
+                    photoViewer.n5 = str3;
+                    if (afcVar.s() && afcVar.b(xa7Var, photoViewer.n5)) {
+                        boolean z2 = photoViewer.m5;
+                        t7 t7Var = photoViewer.p0;
+                        if (z2) {
+                            t7Var.S(20);
+                            photoViewer.p0.u(19);
+                            return;
+                        }
+                        t7Var.S(19);
+                        photoViewer.p0.u(20);
+                        return;
+                    }
+                    photoViewer.p0.u(19);
+                    photoViewer.p0.u(20);
+                    return;
+                }
+                return;
+            case 6:
+                cv9 cv9Var = (cv9) obj4;
+                wl0 wl0Var = (wl0) obj3;
+                String str4 = (String) obj2;
+                SpannableString spannableString = (SpannableString) obj;
+                if (i == cv9Var.J && cv9Var.y == wl0Var) {
+                    Editable text = cv9Var.f.getText();
+                    if (TextUtils.equals(str4, text)) {
+                        for (qm2 qm2Var : (qm2[]) text.getSpans(0, text.length(), qm2.class)) {
+                            text.removeSpan(qm2Var);
+                        }
+                        qm2[] qm2VarArr = (qm2[]) spannableString.getSpans(0, spannableString.length(), qm2.class);
+                        int length = text.length();
+                        for (int i3 = 0; i3 < qm2VarArr.length; i3++) {
+                            int spanStart = spannableString.getSpanStart(qm2VarArr[i3]);
+                            int spanEnd = spannableString.getSpanEnd(qm2VarArr[i3]);
+                            if (spanStart >= 0 && spanEnd <= length && spanStart < spanEnd) {
+                                text.setSpan(qm2VarArr[i3], spanStart, spanEnd, 33);
+                            }
+                        }
+                        cv9Var.I = str4;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 7:
+                k61 k61Var = (k61) obj4;
+                Context context = (Context) obj3;
+                rxb rxbVar = (rxb) obj2;
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                if (savedStarGift != null) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k61Var.getText());
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l61.b(fi6.M0(2131744779, null), new mla(this.b, context, rxbVar, savedStarGift, (byte) 7), rxbVar, null));
+                    k61Var.setText(spannableStringBuilder);
+                    return;
+                }
+                return;
+            default:
+                DictationAsr.r0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
+                ((qmc) obj2).a(Integer.valueOf(i));
+                return;
+        }
+    }
+
+    public kr2(j14 j14Var, int[] iArr, int i, ArrayList arrayList) {
+        this.a = (byte) 1;
+        this.c = j14Var;
+        this.d = iArr;
+        this.b = i;
+        this.e = arrayList;
+    }
+
+    public kr2(qmc qmcVar, e eVar, int i, g18 g18Var) {
+        this.a = (byte) 2;
+        this.d = qmcVar;
+        this.c = eVar;
+        this.b = i;
+        this.e = g18Var;
+    }
+
+    public kr2(Object obj, int i, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.f = 12;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
     }
 
-    public static kr2 b() {
-        kr2 kr2Var = new kr2();
-        kr2Var.f = 3;
-        return kr2Var;
-    }
-
-    public static kr2 c(int i) {
-        boolean z;
-        kr2 kr2Var = new kr2();
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        g5f.e("Expected size must be >= 0", z);
-        kr2Var.f = Math.min(Math.max(i, 1), 1073741823);
-        return kr2Var;
-    }
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                if (!i()) {
-                    this.f += 32;
-                    Map d = d();
-                    if (d != null) {
-                        this.f = Math.min(Math.max(size(), 3), 1073741823);
-                        d.clear();
-                        this.b = null;
-                        this.h = 0;
-                        return;
-                    }
-                    Object[] objArr = this.d;
-                    Objects.requireNonNull(objArr);
-                    Arrays.fill(objArr, 0, this.h, (Object) null);
-                    Object[] objArr2 = this.e;
-                    Objects.requireNonNull(objArr2);
-                    Arrays.fill(objArr2, 0, this.h, (Object) null);
-                    Object obj = this.b;
-                    Objects.requireNonNull(obj);
-                    if (obj instanceof byte[]) {
-                        Arrays.fill((byte[]) obj, (byte) 0);
-                    } else if (obj instanceof short[]) {
-                        Arrays.fill((short[]) obj, (short) 0);
-                    } else {
-                        Arrays.fill((int[]) obj, 0);
-                    }
-                    int[] iArr = this.c;
-                    Objects.requireNonNull(iArr);
-                    Arrays.fill(iArr, 0, this.h, 0);
-                    this.h = 0;
-                    return;
-                }
-                return;
-            case 1:
-                if (!p()) {
-                    this.f += 32;
-                    Map m = m();
-                    if (m == null) {
-                        Object[] objArr3 = this.d;
-                        objArr3.getClass();
-                        Arrays.fill(objArr3, 0, this.h, (Object) null);
-                        Object[] objArr4 = this.e;
-                        objArr4.getClass();
-                        Arrays.fill(objArr4, 0, this.h, (Object) null);
-                        Object obj2 = this.b;
-                        obj2.getClass();
-                        if (obj2 instanceof byte[]) {
-                            Arrays.fill((byte[]) obj2, (byte) 0);
-                        } else if (obj2 instanceof short[]) {
-                            Arrays.fill((short[]) obj2, (short) 0);
-                        } else {
-                            Arrays.fill((int[]) obj2, 0);
-                        }
-                        int[] iArr2 = this.c;
-                        iArr2.getClass();
-                        Arrays.fill(iArr2, 0, this.h, 0);
-                        this.h = 0;
-                        return;
-                    }
-                    this.f = Math.min(Math.max(size(), 3), 1073741823);
-                    m.clear();
-                    this.b = null;
-                    this.h = 0;
-                    return;
-                }
-                return;
-            default:
-                if (!t()) {
-                    this.f += 32;
-                    Map n = n();
-                    if (n != null) {
-                        this.f = Math.min(Math.max(size(), 3), 1073741823);
-                        n.clear();
-                        this.b = null;
-                        this.h = 0;
-                        return;
-                    }
-                    Object[] objArr5 = this.d;
-                    objArr5.getClass();
-                    Arrays.fill(objArr5, 0, this.h, (Object) null);
-                    Object[] objArr6 = this.e;
-                    objArr6.getClass();
-                    Arrays.fill(objArr6, 0, this.h, (Object) null);
-                    Object obj3 = this.b;
-                    obj3.getClass();
-                    if (obj3 instanceof byte[]) {
-                        Arrays.fill((byte[]) obj3, (byte) 0);
-                    } else if (obj3 instanceof short[]) {
-                        Arrays.fill((short[]) obj3, (short) 0);
-                    } else {
-                        Arrays.fill((int[]) obj3, 0);
-                    }
-                    int[] iArr3 = this.c;
-                    iArr3.getClass();
-                    Arrays.fill(iArr3, 0, this.h, 0);
-                    this.h = 0;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        switch (this.a) {
-            case 0:
-                Map d = d();
-                if (d != null) {
-                    return d.containsKey(obj);
-                }
-                if (f(obj) != -1) {
-                    return true;
-                }
-                return false;
-            case 1:
-                Map m = m();
-                if (m != null) {
-                    return m.containsKey(obj);
-                }
-                if (s(obj) != -1) {
-                    return true;
-                }
-                return false;
-            default:
-                Map n = n();
-                if (n != null) {
-                    return n.containsKey(obj);
-                }
-                if (x(obj) != -1) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean containsValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                Map d = d();
-                if (d != null) {
-                    return d.containsValue(obj);
-                }
-                for (int i = 0; i < this.h; i++) {
-                    if (z3f.a(obj, l(i))) {
-                        return true;
-                    }
-                }
-                return false;
-            case 1:
-                Map m = m();
-                if (m == null) {
-                    for (int i2 = 0; i2 < this.h; i2++) {
-                        Object[] objArr = this.e;
-                        objArr.getClass();
-                        if (iff.a(obj, objArr[i2])) {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return m.containsValue(obj);
-            default:
-                Map n = n();
-                if (n == null) {
-                    for (int i3 = 0; i3 < this.h; i3++) {
-                        Object[] objArr2 = this.e;
-                        objArr2.getClass();
-                        if (aif.a(obj, objArr2[i3])) {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return n.containsValue(obj);
-        }
-    }
-
-    public final Map d() {
-        Object obj = this.b;
-        if (obj instanceof Map) {
-            return (Map) obj;
-        }
-        return null;
-    }
-
-    public final int e() {
-        return (1 << (this.f & 31)) - 1;
-    }
-
-    @Override
-    public final Set entrySet() {
-        switch (this.a) {
-            case 0:
-                hr2 hr2Var = (hr2) this.r;
-                if (hr2Var == null) {
-                    hr2 hr2Var2 = new hr2(this, (byte) 0);
-                    this.r = hr2Var2;
-                    return hr2Var2;
-                }
-                return hr2Var;
-            case 1:
-                ckd ckdVar = (ckd) this.r;
-                if (ckdVar == null) {
-                    ckd ckdVar2 = new ckd(this, (byte) 0);
-                    this.r = ckdVar2;
-                    return ckdVar2;
-                }
-                return ckdVar;
-            default:
-                lmd lmdVar = (lmd) this.r;
-                if (lmdVar == null) {
-                    lmd lmdVar2 = new lmd(this, (byte) 0);
-                    this.r = lmdVar2;
-                    return lmdVar2;
-                }
-                return lmdVar;
-        }
-    }
-
-    public final int f(Object obj) {
-        if (i()) {
-            return -1;
-        }
-        int b = fxe.b(obj);
-        int e = e();
-        Object obj2 = this.b;
-        Objects.requireNonNull(obj2);
-        int d = g7e.d(b & e, obj2);
-        if (d == 0) {
-            return -1;
-        }
-        int i = ~e;
-        int i2 = b & i;
-        do {
-            int i3 = d - 1;
-            int[] iArr = this.c;
-            Objects.requireNonNull(iArr);
-            int i4 = iArr[i3];
-            if ((i4 & i) == i2 && z3f.a(obj, g(i3))) {
-                return i3;
-            }
-            d = i4 & e;
-        } while (d != 0);
-        return -1;
-    }
-
-    public final Object g(int i) {
-        Object[] objArr = this.d;
-        Objects.requireNonNull(objArr);
-        return objArr[i];
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                Map d = d();
-                if (d != null) {
-                    return d.get(obj);
-                }
-                int f = f(obj);
-                if (f == -1) {
-                    return null;
-                }
-                return l(f);
-            case 1:
-                Map m = m();
-                if (m != null) {
-                    return m.get(obj);
-                }
-                int s = s(obj);
-                if (s == -1) {
-                    return null;
-                }
-                Object[] objArr = this.e;
-                objArr.getClass();
-                return objArr[s];
-            default:
-                Map n = n();
-                if (n != null) {
-                    return n.get(obj);
-                }
-                int x2 = x(obj);
-                if (x2 == -1) {
-                    return null;
-                }
-                Object[] objArr2 = this.e;
-                objArr2.getClass();
-                return objArr2[x2];
-        }
-    }
-
-    public final void h(int i, int i2) {
-        Object obj = this.b;
-        Objects.requireNonNull(obj);
-        int[] iArr = this.c;
-        Objects.requireNonNull(iArr);
-        Object[] objArr = this.d;
-        Objects.requireNonNull(objArr);
-        Object[] objArr2 = this.e;
-        Objects.requireNonNull(objArr2);
-        int size = size();
-        int i3 = size - 1;
-        if (i < i3) {
-            Object obj2 = objArr[i3];
-            objArr[i] = obj2;
-            objArr2[i] = objArr2[i3];
-            objArr[i3] = null;
-            objArr2[i3] = null;
-            iArr[i] = iArr[i3];
-            iArr[i3] = 0;
-            int b = fxe.b(obj2) & i2;
-            int d = g7e.d(b, obj);
-            if (d == size) {
-                g7e.e(b, i + 1, obj);
-                return;
-            }
-            while (true) {
-                int i4 = d - 1;
-                int i5 = iArr[i4];
-                int i6 = i5 & i2;
-                if (i6 == size) {
-                    iArr[i4] = g7e.b(i5, i + 1, i2);
-                    return;
-                }
-                d = i6;
-            }
-        } else {
-            objArr[i] = null;
-            objArr2[i] = null;
-            iArr[i] = 0;
-        }
-    }
-
-    public final boolean i() {
-        if (this.b == null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        switch (this.a) {
-            case 0:
-                if (size() == 0) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (size() == 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (size() == 0) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    public final Object j(Object obj) {
-        if (!i()) {
-            int e = e();
-            Object obj2 = this.b;
-            Objects.requireNonNull(obj2);
-            int[] iArr = this.c;
-            Objects.requireNonNull(iArr);
-            Object[] objArr = this.d;
-            Objects.requireNonNull(objArr);
-            int c = g7e.c(obj, null, e, obj2, iArr, objArr, null);
-            if (c != -1) {
-                Object l = l(c);
-                h(c, e);
-                this.h--;
-                this.f += 32;
-                return l;
-            }
-        }
-        return w;
-    }
-
-    public final int k(int i, int i2, int i3, int i4) {
-        Object a = g7e.a(i2);
-        int i5 = i2 - 1;
-        if (i4 != 0) {
-            g7e.e(i3 & i5, i4 + 1, a);
-        }
-        Object obj = this.b;
-        Objects.requireNonNull(obj);
-        int[] iArr = this.c;
-        Objects.requireNonNull(iArr);
-        for (int i6 = 0; i6 <= i; i6++) {
-            int d = g7e.d(i6, obj);
-            while (d != 0) {
-                int i7 = d - 1;
-                int i8 = iArr[i7];
-                int i9 = ((~i) & i8) | i6;
-                int i10 = i9 & i5;
-                int d2 = g7e.d(i10, a);
-                g7e.e(i10, d, a);
-                iArr[i7] = g7e.b(i9, d2, i5);
-                d = i8 & i;
-            }
-        }
-        this.b = a;
-        this.f = g7e.b(this.f, 32 - Integer.numberOfLeadingZeros(i5), 31);
-        return i5;
-    }
-
-    @Override
-    public final Set keySet() {
-        switch (this.a) {
-            case 0:
-                hr2 hr2Var = (hr2) this.n;
-                if (hr2Var == null) {
-                    hr2 hr2Var2 = new hr2(this, (byte) 1);
-                    this.n = hr2Var2;
-                    return hr2Var2;
-                }
-                return hr2Var;
-            case 1:
-                ckd ckdVar = (ckd) this.n;
-                if (ckdVar == null) {
-                    ckd ckdVar2 = new ckd(this, (byte) 1);
-                    this.n = ckdVar2;
-                    return ckdVar2;
-                }
-                return ckdVar;
-            default:
-                lmd lmdVar = (lmd) this.n;
-                if (lmdVar == null) {
-                    lmd lmdVar2 = new lmd(this, (byte) 1);
-                    this.n = lmdVar2;
-                    return lmdVar2;
-                }
-                return lmdVar;
-        }
-    }
-
-    public final Object l(int i) {
-        Object[] objArr = this.e;
-        Objects.requireNonNull(objArr);
-        return objArr[i];
-    }
-
-    public final Map m() {
-        Object obj = this.b;
-        if (obj instanceof Map) {
-            return (Map) obj;
-        }
-        return null;
-    }
-
-    public final Map n() {
-        Object obj = this.b;
-        if (obj instanceof Map) {
-            return (Map) obj;
-        }
-        return null;
-    }
-
-    public final void o(int i, int i2) {
-        Object obj = this.b;
-        obj.getClass();
-        int[] iArr = this.c;
-        iArr.getClass();
-        Object[] objArr = this.d;
-        objArr.getClass();
-        Object[] objArr2 = this.e;
-        objArr2.getClass();
-        int size = size();
-        int i3 = size - 1;
-        if (i < i3) {
-            int i4 = i + 1;
-            Object obj2 = objArr[i3];
-            objArr[i] = obj2;
-            objArr2[i] = objArr2[i3];
-            objArr[i3] = null;
-            objArr2[i3] = null;
-            iArr[i] = iArr[i3];
-            iArr[i3] = 0;
-            int a = jdf.a(obj2) & i2;
-            int b = hdf.b(a, obj);
-            if (b == size) {
-                hdf.d(a, i4, obj);
-                return;
-            }
-            while (true) {
-                int i5 = b - 1;
-                int i6 = iArr[i5];
-                int i7 = i6 & i2;
-                if (i7 != size) {
-                    b = i7;
-                } else {
-                    iArr[i5] = (i6 & (~i2)) | (i4 & i2);
-                    return;
-                }
-            }
-        } else {
-            objArr[i] = null;
-            objArr2[i] = null;
-            iArr[i] = 0;
-        }
-    }
-
-    public final boolean p() {
-        if (this.b == null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final java.lang.Object put(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr2.put(java.lang.Object, java.lang.Object):java.lang.Object");
-    }
-
-    public final int q() {
-        return (1 << (this.f & 31)) - 1;
-    }
-
-    public final void r(int i, int i2) {
-        Object obj = this.b;
-        obj.getClass();
-        int[] iArr = this.c;
-        iArr.getClass();
-        Object[] objArr = this.d;
-        objArr.getClass();
-        Object[] objArr2 = this.e;
-        objArr2.getClass();
-        int size = size();
-        int i3 = size - 1;
-        if (i < i3) {
-            Object obj2 = objArr[i3];
-            objArr[i] = obj2;
-            objArr2[i] = objArr2[i3];
-            objArr[i3] = null;
-            objArr2[i3] = null;
-            iArr[i] = iArr[i3];
-            iArr[i3] = 0;
-            int a = wdf.a(obj2) & i2;
-            int b = vdf.b(a, obj);
-            if (b == size) {
-                vdf.d(a, i + 1, obj);
-                return;
-            }
-            while (true) {
-                int i4 = b - 1;
-                int i5 = iArr[i4];
-                int i6 = i5 & i2;
-                if (i6 != size) {
-                    b = i6;
-                } else {
-                    iArr[i4] = (i5 & (~i2)) | ((i + 1) & i2);
-                    return;
-                }
-            }
-        } else {
-            objArr[i] = null;
-            objArr2[i] = null;
-            iArr[i] = 0;
-        }
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                Map d = d();
-                if (d != null) {
-                    return d.remove(obj);
-                }
-                Object j = j(obj);
-                if (j == w) {
-                    return null;
-                }
-                return j;
-            case 1:
-                Map m = m();
-                if (m != null) {
-                    return m.remove(obj);
-                }
-                Object v = v(obj);
-                if (v == x) {
-                    return null;
-                }
-                return v;
-            default:
-                Map n = n();
-                if (n != null) {
-                    return n.remove(obj);
-                }
-                Object z = z(obj);
-                if (z == y) {
-                    return null;
-                }
-                return z;
-        }
-    }
-
-    public final int s(Object obj) {
-        if (p()) {
-            return -1;
-        }
-        int a = jdf.a(obj);
-        int q = q();
-        Object obj2 = this.b;
-        obj2.getClass();
-        int b = hdf.b(a & q, obj2);
-        if (b == 0) {
-            return -1;
-        }
-        int i = ~q;
-        int i2 = a & i;
-        do {
-            int i3 = b - 1;
-            int[] iArr = this.c;
-            iArr.getClass();
-            int i4 = iArr[i3];
-            if ((i4 & i) == i2) {
-                Object[] objArr = this.d;
-                objArr.getClass();
-                if (iff.a(obj, objArr[i3])) {
-                    return i3;
-                }
-            }
-            b = i4 & q;
-        } while (b != 0);
-        return -1;
-    }
-
-    @Override
-    public final int size() {
-        switch (this.a) {
-            case 0:
-                Map d = d();
-                if (d != null) {
-                    return d.size();
-                }
-                return this.h;
-            case 1:
-                Map m = m();
-                if (m != null) {
-                    return m.size();
-                }
-                return this.h;
-            default:
-                Map n = n();
-                if (n != null) {
-                    return n.size();
-                }
-                return this.h;
-        }
-    }
-
-    public final boolean t() {
-        if (this.b == null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int u(int i, int i2, int i3, int i4) {
-        int i5 = i2 - 1;
-        Object c = hdf.c(i2);
-        if (i4 != 0) {
-            hdf.d(i3 & i5, i4 + 1, c);
-        }
-        Object obj = this.b;
-        obj.getClass();
-        int[] iArr = this.c;
-        iArr.getClass();
-        for (int i6 = 0; i6 <= i; i6++) {
-            int b = hdf.b(i6, obj);
-            while (b != 0) {
-                int i7 = b - 1;
-                int i8 = iArr[i7];
-                int i9 = ((~i) & i8) | i6;
-                int i10 = i9 & i5;
-                int b2 = hdf.b(i10, c);
-                hdf.d(i10, b, c);
-                iArr[i7] = (i9 & (~i5)) | (b2 & i5);
-                b = i8 & i;
-            }
-        }
-        this.b = c;
-        this.f = (this.f & (-32)) | ((32 - Integer.numberOfLeadingZeros(i5)) & 31);
-        return i5;
-    }
-
-    public final Object v(Object obj) {
-        if (!p()) {
-            int q = q();
-            Object obj2 = this.b;
-            obj2.getClass();
-            int[] iArr = this.c;
-            iArr.getClass();
-            Object[] objArr = this.d;
-            objArr.getClass();
-            int a = hdf.a(obj, null, q, obj2, iArr, objArr, null);
-            if (a != -1) {
-                Object[] objArr2 = this.e;
-                objArr2.getClass();
-                Object obj3 = objArr2[a];
-                o(a, q);
-                this.h--;
-                this.f += 32;
-                return obj3;
-            }
-        }
-        return x;
-    }
-
-    @Override
-    public final Collection values() {
-        switch (this.a) {
-            case 0:
-                q3 q3Var = (q3) this.s;
-                if (q3Var == null) {
-                    q3 q3Var2 = new q3((Object) this, (byte) 2);
-                    this.s = q3Var2;
-                    return q3Var2;
-                }
-                return q3Var;
-            case 1:
-                q3 q3Var3 = (q3) this.s;
-                if (q3Var3 == null) {
-                    q3 q3Var4 = new q3((Object) this, (byte) 4);
-                    this.s = q3Var4;
-                    return q3Var4;
-                }
-                return q3Var3;
-            default:
-                q3 q3Var5 = (q3) this.s;
-                if (q3Var5 == null) {
-                    q3 q3Var6 = new q3((Object) this, (byte) 5);
-                    this.s = q3Var6;
-                    return q3Var6;
-                }
-                return q3Var5;
-        }
-    }
-
-    public final int w() {
-        return (1 << (this.f & 31)) - 1;
-    }
-
-    public final int x(Object obj) {
-        if (t()) {
-            return -1;
-        }
-        int a = wdf.a(obj);
-        int w2 = w();
-        Object obj2 = this.b;
-        obj2.getClass();
-        int b = vdf.b(a & w2, obj2);
-        if (b == 0) {
-            return -1;
-        }
-        int i = ~w2;
-        int i2 = a & i;
-        do {
-            int i3 = b - 1;
-            int[] iArr = this.c;
-            iArr.getClass();
-            int i4 = iArr[i3];
-            if ((i4 & i) == i2) {
-                Object[] objArr = this.d;
-                objArr.getClass();
-                if (aif.a(obj, objArr[i3])) {
-                    return i3;
-                }
-            }
-            b = i4 & w2;
-        } while (b != 0);
-        return -1;
-    }
-
-    public final int y(int i, int i2, int i3, int i4) {
-        Object c = vdf.c(i2);
-        int i5 = i2 - 1;
-        if (i4 != 0) {
-            vdf.d(i3 & i5, i4 + 1, c);
-        }
-        Object obj = this.b;
-        obj.getClass();
-        int[] iArr = this.c;
-        iArr.getClass();
-        for (int i6 = 0; i6 <= i; i6++) {
-            int b = vdf.b(i6, obj);
-            while (b != 0) {
-                int i7 = b - 1;
-                int i8 = iArr[i7];
-                int i9 = ((~i) & i8) | i6;
-                int i10 = i9 & i5;
-                int b2 = vdf.b(i10, c);
-                vdf.d(i10, b, c);
-                iArr[i7] = (i9 & (~i5)) | (b2 & i5);
-                b = i8 & i;
-            }
-        }
-        this.b = c;
-        this.f = (this.f & (-32)) | ((32 - Integer.numberOfLeadingZeros(i5)) & 31);
-        return i5;
-    }
-
-    public final Object z(Object obj) {
-        if (!t()) {
-            int w2 = w();
-            Object obj2 = this.b;
-            obj2.getClass();
-            int[] iArr = this.c;
-            iArr.getClass();
-            Object[] objArr = this.d;
-            objArr.getClass();
-            int a = vdf.a(obj, null, w2, obj2, iArr, objArr, null);
-            if (a != -1) {
-                Object[] objArr2 = this.e;
-                objArr2.getClass();
-                Object obj3 = objArr2[a];
-                r(a, w2);
-                this.h--;
-                this.f += 32;
-                return obj3;
-            }
-        }
-        return y;
-    }
-
-    public kr2() {
-        this.a = (byte) 0;
+    public kr2(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

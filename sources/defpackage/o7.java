@@ -1,4 +1,4 @@
 package defpackage;
 public interface o7 {
-    void j(int i);
+    void l(int i);
 }

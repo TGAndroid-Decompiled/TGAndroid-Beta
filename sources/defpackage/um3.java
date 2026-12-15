@@ -1,64 +1,70 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class um3 extends rhc {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final kf3 f0;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class um3 extends fvb {
+    public long E;
+    public int F;
+    public int G;
+    public final ym3 H;
+    public boolean x;
+    public float y;
 
-    public um3(ye9 ye9Var, Activity activity, int i, int i2) {
-        super(ye9Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        x4a x4aVar = (x4a) this;
-        this.f0 = new kf3(x4aVar, (byte) 12);
-        this.w = new ia2(x4aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
+    public um3(ym3 ym3Var, Context context) {
+        super(context);
+        this.H = ym3Var;
     }
 
-    public final void W(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um3.W(boolean):void");
+    @Override
+    public final void a() {
+        ym3 ym3Var = this.H;
+        Drawable drawable = ym3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = ym3Var.P;
+            int i = this.F;
+            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
+        }
     }
 
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = li7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = li7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && ve2.V(M0) && ve2.t0(M0) && !ve2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
+    @Override
+    public final void b() {
+        ym3 ym3Var = this.H;
+        Drawable drawable = ym3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * bm.M(3.0f));
+            int i = bounds.left;
+            this.F = i;
+            int i2 = bounds.top;
+            this.G = i2;
+            ym3Var.P.setBounds(i + M, bm.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + bm.M(1.0f) + this.G);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.E;
+            if (j > 17) {
+                j = 17;
+            }
+            this.E = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (!z) {
+                float f2 = (((float) j) / 664.0f) + f;
+                this.y = f2;
+                if (f2 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
+                }
+            } else {
+                float f3 = f - (((float) j) / 664.0f);
+                this.y = f3;
+                if (f3 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
                 }
             }
+            getTextView().invalidate();
         }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

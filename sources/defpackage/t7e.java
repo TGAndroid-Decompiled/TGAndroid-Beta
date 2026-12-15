@@ -1,32 +1,17 @@
 package defpackage;
-public final class t7e extends o8e {
-    public final int d;
+public final class t7e implements cz7 {
+    public static final t7e a = new Object();
 
-    public t7e(int i, byte[] bArr) {
-        super(bArr);
-        o8e.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(gp9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(j10.h(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

@@ -1,62 +1,62 @@
 package defpackage;
 
 import java.util.List;
-public final class in0 implements la4 {
+public final class in0 implements za4 {
     public final byte a;
-    public final rua b;
+    public final zva b;
 
     public in0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new rua(35152, 2, "image/png");
+                this.b = new zva(35152, 2, "image/png");
                 return;
             default:
-                this.b = new rua(16973, 2, "image/bmp");
+                this.b = new zva(16973, 2, "image/bmp");
                 return;
         }
     }
 
     @Override
-    public final la4 a() {
+    public final za4 a() {
         byte b = this.a;
         return this;
     }
 
     @Override
-    public final int b(ma4 ma4Var, e31 e31Var) {
+    public final int b(ab4 ab4Var, e31 e31Var) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
             case 0:
-                return ruaVar.b(ma4Var, e31Var);
+                return zvaVar.b(ab4Var, e31Var);
             default:
-                return ruaVar.b(ma4Var, e31Var);
+                return zvaVar.b(ab4Var, e31Var);
         }
     }
 
     @Override
-    public final boolean c(ma4 ma4Var) {
+    public final boolean c(ab4 ab4Var) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
             case 0:
-                return ruaVar.c(ma4Var);
+                return zvaVar.c(ab4Var);
             default:
-                return ruaVar.c(ma4Var);
+                return zvaVar.c(ab4Var);
         }
     }
 
     @Override
     public final void d(long j, long j2) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
             case 0:
-                ruaVar.d(j, j2);
+                zvaVar.d(j, j2);
                 return;
             default:
-                ruaVar.d(j, j2);
+                zvaVar.d(j, j2);
                 return;
         }
     }
@@ -64,20 +64,20 @@ public final class in0 implements la4 {
     @Override
     public final List e() {
         byte b = this.a;
-        zt5 zt5Var = bu5.b;
-        return dh9.e;
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
     }
 
     @Override
-    public final void f(na4 na4Var) {
+    public final void f(bb4 bb4Var) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
             case 0:
-                ruaVar.f(na4Var);
+                zvaVar.f(bb4Var);
                 return;
             default:
-                ruaVar.f(na4Var);
+                zvaVar.f(bb4Var);
                 return;
         }
     }

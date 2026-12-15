@@ -41,7 +41,7 @@ class JniUniquePtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> impleme
         if (j != 0) {
             return j;
         }
-        xpb.d("Safe JNI Pointer violation: Attempted to access a JniUniquePtr after it was destroyed.");
+        irb.b("Safe JNI Pointer violation: Attempted to access a JniUniquePtr after it was destroyed.");
         return 0L;
     }
 

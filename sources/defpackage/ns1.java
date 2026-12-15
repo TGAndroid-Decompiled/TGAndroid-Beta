@@ -5,22 +5,22 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class ns1 extends mm1 {
-    public final hw1 y2;
+public final class ns1 extends lm1 {
+    public final gw1 y0;
 
-    public ns1(hw1 hw1Var, ewb ewbVar, Context context) {
-        super(ewbVar, context, false);
-        this.y2 = hw1Var;
+    public ns1(gw1 gw1Var, rxb rxbVar, Context context) {
+        super(rxbVar, context, false);
+        this.y0 = gw1Var;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         a aVar;
-        hw1 hw1Var = this.y2;
-        if (hw1Var.T8 == null) {
-            float y = ((hw1Var.A0.getY() + hw1Var.R9) - getY()) - am.M(4.0f);
-            aVar = ((e) hw1Var).actionBar;
-            if (aVar.getVisibility() == 0 || hw1Var.Ga != null) {
+        gw1 gw1Var = this.y0;
+        if (gw1Var.T8 == null) {
+            float y = ((gw1Var.A0.getY() + gw1Var.R9) - getY()) - bm.M(4.0f);
+            aVar = ((e) gw1Var).actionBar;
+            if (aVar.getVisibility() == 0 || gw1Var.Fa != null) {
                 y -= a.getCurrentActionBarHeight() / 2.0f;
             }
             if (y > 0.0f) {
@@ -41,9 +41,9 @@ public final class ns1 extends mm1 {
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         a aVar;
         if (getAlpha() != 0.0f) {
-            hw1 hw1Var = this.y2;
-            aVar = ((e) hw1Var).actionBar;
-            if (!aVar.C() && !hw1Var.c8()) {
+            gw1 gw1Var = this.y0;
+            aVar = ((e) gw1Var).actionBar;
+            if (!aVar.C() && !gw1Var.Y7()) {
                 return super.onInterceptTouchEvent(motionEvent);
             }
             return false;
@@ -55,9 +55,9 @@ public final class ns1 extends mm1 {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         a aVar;
         if (getAlpha() != 0.0f) {
-            hw1 hw1Var = this.y2;
-            aVar = ((e) hw1Var).actionBar;
-            if (!aVar.C() && !hw1Var.c8()) {
+            gw1 gw1Var = this.y0;
+            aVar = ((e) gw1Var).actionBar;
+            if (!aVar.C() && !gw1Var.Y7()) {
                 return super.onTouchEvent(motionEvent);
             }
             return false;

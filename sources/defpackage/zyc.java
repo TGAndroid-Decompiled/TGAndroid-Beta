@@ -1,31 +1,30 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class zyc extends fgc {
-    public static final int b = 0;
+public final class zyc implements Runnable {
+    public final byte a;
+    public final dzc b;
 
-    static {
-        fgc.h(new fgc());
+    public zyc(dzc dzcVar, byte b) {
+        this.a = b;
+        this.b = dzcVar;
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ((azc) view).a(ggcVar.k, ggcVar.m, ggcVar.n);
-    }
-
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new azc(context, ewbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
+    public final void run() {
+        byte b = this.a;
+        dzc dzcVar = this.b;
+        switch (b) {
+            case 0:
+                li2 li2Var = dzcVar.a;
+                if (li2Var.getParent() instanceof View) {
+                    ((View) li2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                dzcVar.v();
+                return;
+        }
     }
 }

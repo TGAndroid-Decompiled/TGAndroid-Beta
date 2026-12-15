@@ -1,182 +1,167 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.EOFException;
-import java.math.BigInteger;
+import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class hm5 extends as6 {
-    public static final AtomicInteger d0 = new AtomicInteger();
-    public final boolean E;
-    public final int F;
-    public final o93 G;
-    public final u93 H;
-    public final z41 I;
-    public final boolean J;
-    public final boolean K;
-    public final d1c L;
-    public final qd3 M;
-    public final List N;
-    public final qt3 O;
-    public final ir5 P;
-    public final o58 Q;
-    public final boolean R;
-    public final boolean S;
-    public z41 T;
-    public hn5 U;
-    public int V;
-    public boolean W;
-    public volatile boolean X;
-    public boolean Y;
-    public dh9 Z;
-    public boolean a0;
-    public long b0;
-    public boolean c0;
-    public final int w;
-    public final int x;
-    public final Uri y;
+public final class hm5 {
+    public final List a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final float l;
+    public final int m;
+    public final String n;
+    public final wha o;
 
-    public hm5(qd3 qd3Var, o93 o93Var, u93 u93Var, sr4 sr4Var, boolean z, o93 o93Var2, u93 u93Var2, boolean z2, Uri uri, List list, int i, Object obj, long j, long j2, long j3, int i2, boolean z3, int i3, boolean z4, boolean z5, d1c d1cVar, qt3 qt3Var, z41 z41Var, ir5 ir5Var, o58 o58Var, boolean z6, boolean z7, zn8 zn8Var, String str) {
-        super(o93Var, u93Var, sr4Var, i, obj, j, j2, j3, str);
-        this.R = z;
-        this.F = i2;
-        this.b0 = z3 ? j2 - j : -9223372036854775807L;
-        this.x = i3;
-        this.H = u93Var2;
-        this.G = o93Var2;
-        this.W = u93Var2 != null;
-        this.S = z2;
-        this.y = uri;
-        this.J = z5;
-        this.L = d1cVar;
-        this.K = z4;
-        this.M = qd3Var;
-        this.N = list;
-        this.O = qt3Var;
-        this.I = z41Var;
-        this.P = ir5Var;
-        this.Q = o58Var;
-        this.c0 = z6;
-        this.E = z7;
-        zt5 zt5Var = bu5.b;
-        this.Z = dh9.e;
-        this.w = d0.getAndIncrement();
+    public hm5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, wha whaVar) {
+        this.a = list;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = i10;
+        this.l = f;
+        this.m = i11;
+        this.n = str;
+        this.o = whaVar;
     }
 
-    public static byte[] f(String str) {
-        int i;
-        if (m0e.c(str).startsWith("0x")) {
-            str = str.substring(2);
-        }
-        byte[] byteArray = new BigInteger(str, 16).toByteArray();
-        byte[] bArr = new byte[16];
-        if (byteArray.length > 16) {
-            i = byteArray.length - 16;
-        } else {
-            i = 0;
-        }
-        System.arraycopy(byteArray, i, bArr, (16 - byteArray.length) + i, byteArray.length - i);
-        return bArr;
-    }
-
-    @Override
-    public final void a() {
-        z41 z41Var;
-        this.U.getClass();
-        if (this.T == null && (z41Var = this.I) != null) {
-            la4 a = ((la4) z41Var.b).a();
-            if ((a instanceof rec) || (a instanceof pu4)) {
-                this.T = this.I;
-                this.W = false;
-            }
-        }
-        u93 u93Var = this.H;
-        o93 o93Var = this.G;
-        if (this.W) {
-            o93Var.getClass();
-            u93Var.getClass();
-            e(o93Var, u93Var, this.S);
-            this.V = 0;
-            this.W = false;
-        }
-        if (!this.X) {
-            if (!this.K) {
-                e(this.r, this.b, this.R);
-            }
-            this.Y = !this.X;
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.X = true;
-    }
-
-    public final void e(o93 o93Var, u93 u93Var, boolean z) {
-        u93 b;
+    public static hm5 a(p68 p68Var, boolean z, wha whaVar) {
+        String str;
         boolean z2;
-        boolean z3;
-        int i = this.V;
-        if (z) {
-            if (i != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            z2 = z3;
-            b = u93Var;
-        } else {
-            b = u93Var.b(i);
-            z2 = false;
-        }
+        List singletonList;
+        p40 h;
+        int i;
+        int i2 = 4;
         try {
-            kd3 i2 = i(o93Var, b);
-            if (z2) {
-                i2.l(this.V, false);
+            if (z) {
+                p68Var.O(4);
+            } else {
+                p68Var.O(21);
             }
-            do {
-                try {
-                    if (this.X) {
-                        break;
-                    }
-                } catch (EOFException e) {
-                    if ((this.d.f & 16384) != 0) {
-                        ((la4) this.T.b).d(0L, 0L);
-                    } else {
-                        long j = u93Var.f;
-                        if (j != -1 && i2.d >= u93Var.e + j) {
-                            throw r58.a(null, e);
-                        }
-                        throw e;
-                    }
+            int A = p68Var.A() & 3;
+            int A2 = p68Var.A();
+            int i3 = p68Var.b;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                z2 = true;
+                if (i5 >= A2) {
+                    break;
                 }
-            } while (((la4) this.T.b).b(i2, z41.f) == 0);
-            this.V = (int) (i2.d - u93Var.e);
-        } catch (Exception unused) {
-        } catch (Throwable th) {
-            hqe.a(o93Var);
-            throw th;
+                p68Var.O(1);
+                int H = p68Var.H();
+                for (int i7 = 0; i7 < H; i7++) {
+                    int H2 = p68Var.H();
+                    i6 += H2 + 4;
+                    p68Var.O(H2);
+                }
+                i5++;
+            }
+            p68Var.N(i3);
+            byte[] bArr = new byte[i6];
+            wha whaVar2 = whaVar;
+            int i8 = -1;
+            int i9 = -1;
+            int i10 = -1;
+            int i11 = -1;
+            int i12 = -1;
+            int i13 = -1;
+            int i14 = -1;
+            int i15 = -1;
+            int i16 = -1;
+            int i17 = -1;
+            float f = 1.0f;
+            String str2 = null;
+            int i18 = 0;
+            int i19 = 0;
+            while (i18 < A2) {
+                int A3 = p68Var.A() & 63;
+                int H3 = p68Var.H();
+                int i20 = i4;
+                wha whaVar3 = whaVar2;
+                while (i20 < H3) {
+                    boolean z3 = z2;
+                    int H4 = p68Var.H();
+                    int i21 = A;
+                    System.arraycopy(jqd.a, i4, bArr, i19, i2);
+                    int i22 = i19 + 4;
+                    System.arraycopy(p68Var.a, p68Var.b, bArr, i22, H4);
+                    if (A3 == 32 && i20 == 0) {
+                        whaVar3 = jqd.j(i22, i22 + H4, bArr);
+                    } else {
+                        if (A3 == 33 && i20 == 0) {
+                            mq7 i23 = jqd.i(bArr, i22, i22 + H4, whaVar3);
+                            i8 = i23.a + 1;
+                            i9 = i23.g;
+                            int i24 = i23.h;
+                            i11 = i23.c + 8;
+                            i12 = i23.d + 8;
+                            int i25 = i23.k;
+                            i10 = i24;
+                            int i26 = i23.l;
+                            int i27 = i23.m;
+                            float f2 = i23.i;
+                            int i28 = i23.j;
+                            jq7 jq7Var = i23.b;
+                            if (jq7Var != null) {
+                                i = i28;
+                                str2 = dn2.a(jq7Var.a, jq7Var.c, jq7Var.d, jq7Var.f, jq7Var.b, jq7Var.e);
+                            } else {
+                                i = i28;
+                            }
+                            i17 = i;
+                            f = f2;
+                            i15 = i27;
+                            i14 = i26;
+                            i13 = i25;
+                        } else if (A3 == 39 && i20 == 0 && (h = jqd.h(i22, i22 + H4, bArr)) != null && whaVar3 != null) {
+                            i4 = 0;
+                            if (h.a == ((iq7) ((wu5) whaVar3.b).get(0)).b) {
+                                i16 = 4;
+                            } else {
+                                i16 = 5;
+                            }
+                        }
+                        i4 = 0;
+                    }
+                    i19 = i22 + H4;
+                    p68Var.O(H4);
+                    i20++;
+                    z2 = z3;
+                    A = i21;
+                    i2 = 4;
+                }
+                i18++;
+                whaVar2 = whaVar3;
+                i2 = 4;
+            }
+            int i29 = A;
+            if (i6 == 0) {
+                singletonList = Collections.EMPTY_LIST;
+            } else {
+                singletonList = Collections.singletonList(bArr);
+            }
+            return new hm5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, whaVar2);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            if (z) {
+                str = "L-HEVC config";
+            } else {
+                str = "HEVC config";
+            }
+            throw s68.a("Error parsing".concat(str), e);
         }
-        hqe.a(o93Var);
-    }
-
-    public final int g(int i) {
-        g5f.p(!this.c0);
-        dh9 dh9Var = this.Z;
-        if (i >= dh9Var.d) {
-            return 0;
-        }
-        return ((Integer) dh9Var.get(i)).intValue();
-    }
-
-    public final boolean h() {
-        if (this.b0 != -9223372036854775807L) {
-            return true;
-        }
-        return false;
-    }
-
-    public final defpackage.kd3 i(defpackage.o93 r33, defpackage.u93 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hm5.i(o93, u93):kd3");
     }
 }

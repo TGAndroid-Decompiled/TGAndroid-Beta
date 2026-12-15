@@ -1,75 +1,61 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Map;
 public final class an2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+    public final HashMap a;
 
-    public an2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
+    public an2(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new HashMap();
+                return;
+            case 2:
+                this.a = new HashMap();
+                return;
+            default:
+                this.a = new HashMap();
+                return;
         }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new zm2(this, i4, i3));
+    }
+
+    public final void a(Runnable runnable) {
+        Runnable runnable2 = (Runnable) this.a.remove(runnable);
+        if (runnable2 != null) {
+            bm.r(runnable2);
+        }
+    }
+
+    public final void b() {
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            bm.r((Runnable) entry.getValue());
+        }
+        hashMap.clear();
+    }
+
+    public final void c(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new gkd();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() == null) {
+                    try {
+                        throw null;
+                        break;
+                    } catch (RemoteException unused) {
+                        String valueOf = String.valueOf(entry.getKey());
+                        Log.w("WearableClient", "onPostInitHandler: Didn't add: " + valueOf + "/null");
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
             }
         }
-    }
-
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new an2("./."));
-            f.add(new an2(".."));
-            f.add(new an2("../."));
-            f.add(new an2("./.."));
-            f.add(new an2("././."));
-            f.add(new an2("..."));
-            f.add(new an2("../.."));
-            f.add(new an2("./../.."));
-            f.add(new an2("../../."));
-            f.add(new an2("../../.."));
-            boolean z = o21.a;
-        }
-        return f;
-    }
-
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((an2) obj).e.size());
-        }
-        return i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof an2) {
-            return TextUtils.equals(this.a, ((an2) obj).a);
-        }
-        return false;
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

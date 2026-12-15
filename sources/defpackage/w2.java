@@ -29,7 +29,7 @@ public class w2 implements Iterator {
                 }
                 return true;
             default:
-                if (this.b >= ((oz) obj).a) {
+                if (this.b >= ((pz) obj).a) {
                     return false;
                 }
                 return true;
@@ -47,7 +47,7 @@ public class w2 implements Iterator {
                     this.b = i + 1;
                     return ((z2) obj).get(i);
                 }
-                pb5.n();
+                e95.p();
                 return null;
             case 1:
                 try {
@@ -59,11 +59,11 @@ public class w2 implements Iterator {
                     throw new NoSuchElementException(e.getMessage());
                 }
             default:
-                oz ozVar = (oz) obj;
-                String[] strArr = ozVar.c;
+                pz pzVar = (pz) obj;
+                String[] strArr = pzVar.c;
                 int i3 = this.b;
                 String str = strArr[i3];
-                String str2 = ozVar.b[i3];
+                String str2 = pzVar.b[i3];
                 if (str == null) {
                     str = "";
                 }
@@ -72,14 +72,14 @@ public class w2 implements Iterator {
                     obj2.a = str2.trim();
                     if (str2.length() != 0) {
                         obj2.b = str;
-                        obj2.c = ozVar;
+                        obj2.c = pzVar;
                         this.b++;
                         return obj2;
                     }
-                    ih6.i("String must not be empty");
+                    ei6.j("String must not be empty");
                     return null;
                 }
-                ih6.i("Object must not be null");
+                ei6.j("Object must not be null");
                 return null;
         }
     }
@@ -92,26 +92,26 @@ public class w2 implements Iterator {
             case 1:
                 throw new UnsupportedOperationException("Operation is not supported for read-only collection");
             default:
-                oz ozVar = (oz) this.c;
+                pz pzVar = (pz) this.c;
                 int i = this.b;
                 int i2 = i - 1;
                 this.b = i2;
-                int i3 = ozVar.a;
+                int i3 = pzVar.a;
                 if (i2 < i3) {
                     int i4 = (i3 - i2) - 1;
                     if (i4 > 0) {
-                        String[] strArr = ozVar.b;
+                        String[] strArr = pzVar.b;
                         System.arraycopy(strArr, i, strArr, i2, i4);
-                        String[] strArr2 = ozVar.c;
+                        String[] strArr2 = pzVar.c;
                         System.arraycopy(strArr2, i, strArr2, i2, i4);
                     }
-                    int i5 = ozVar.a - 1;
-                    ozVar.a = i5;
-                    ozVar.b[i5] = null;
-                    ozVar.c[i5] = null;
+                    int i5 = pzVar.a - 1;
+                    pzVar.a = i5;
+                    pzVar.b[i5] = null;
+                    pzVar.c[i5] = null;
                     return;
                 }
-                ih6.i("Must be false");
+                ei6.j("Must be false");
                 return;
         }
     }
@@ -121,9 +121,9 @@ public class w2 implements Iterator {
         this.c = z2Var;
     }
 
-    public w2(oz ozVar) {
+    public w2(pz pzVar) {
         this.a = (byte) 2;
-        this.c = ozVar;
+        this.c = pzVar;
         this.b = 0;
     }
 }

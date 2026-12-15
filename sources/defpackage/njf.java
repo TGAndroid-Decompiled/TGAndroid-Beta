@@ -1,60 +1,60 @@
 package defpackage;
+public final class njf extends buf {
+    private static final njf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class njf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = zr8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
+    static {
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(njf.class, bufVar);
+    }
+
+    public static mjf l() {
+        return (mjf) zzb.j();
+    }
+
+    public static void m(njf njfVar, int i) {
+        njfVar.zzd |= 2;
+        njfVar.zzf = i;
+    }
+
+    public static void n(njf njfVar, int i) {
+        njfVar.zzd |= 4;
+        njfVar.zzg = i;
+    }
+
+    public static void o(njf njfVar, boolean z) {
+        njfVar.zzd |= 8;
+        njfVar.zzh = z;
+    }
+
+    public static void p(njf njfVar, int i) {
+        njfVar.zze = i - 1;
+        njfVar.zzd |= 1;
+    }
+
+    @Override
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new auf(zzb);
                 }
+                return new buf();
             }
-            objArr[i2] = sb;
-            i2++;
+            return new yvf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", bm2.x, "zzf", "zzg", "zzh"});
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+        return (byte) 1;
     }
 }

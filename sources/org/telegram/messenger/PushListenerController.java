@@ -466,164 +466,164 @@ public class PushListenerController {
         }
         switch (c) {
             case 0:
-                return jh6.a0(null, null, 2131746232, objArr);
+                return fi6.a0(null, null, 2131746216, objArr);
             case 1:
-                return jh6.a0(null, null, 2131746169, objArr);
+                return fi6.a0(null, null, 2131746153, objArr);
             case 2:
-                return jh6.a0(null, null, 2131746221, objArr);
+                return fi6.a0(null, null, 2131746205, objArr);
             case 3:
-                return jh6.a0(null, null, 2131746205, objArr);
+                return fi6.a0(null, null, 2131746189, objArr);
             case 4:
-                return jh6.a0(null, null, 2131746207, objArr);
+                return fi6.a0(null, null, 2131746191, objArr);
             case 5:
-                return jh6.a0(null, null, 2131746181, objArr);
+                return fi6.a0(null, null, 2131746165, objArr);
             case 6:
             case 'F':
-                return jh6.a0(null, null, 2131746213, objArr);
+                return fi6.a0(null, null, 2131746197, objArr);
             case 7:
-                return jh6.a0(null, null, 2131746191, objArr);
+                return fi6.a0(null, null, 2131746175, objArr);
             case '\b':
-                return jh6.a0(null, null, 2131746184, objArr);
+                return fi6.a0(null, null, 2131746168, objArr);
             case '\t':
-                return jh6.a0(null, null, 2131746200, objArr);
+                return fi6.a0(null, null, 2131746184, objArr);
             case '\n':
-                return jh6.a0(null, null, 2131746224, objArr);
+                return fi6.a0(null, null, 2131746208, objArr);
             case 11:
-                return jh6.a0(null, null, 2131746229, objArr);
+                return fi6.a0(null, null, 2131746213, objArr);
             case '\f':
-                return jh6.a0(null, null, 2131746198, objArr);
+                return fi6.a0(null, null, 2131746182, objArr);
             case '\r':
-                return jh6.a0(null, null, 2131746195, objArr);
+                return fi6.a0(null, null, 2131746179, objArr);
             case 14:
-                return jh6.a0(null, null, 2131746168, objArr);
+                return fi6.a0(null, null, 2131746152, objArr);
             case 15:
-                return jh6.a0(null, null, 2131746225, objArr);
+                return fi6.a0(null, null, 2131746209, objArr);
             case 16:
             case '*':
-                return jh6.a0(null, null, 2131746215, objArr);
+                return fi6.a0(null, null, 2131746199, objArr);
             case 17:
-                return jh6.a0(null, null, 2131746210, objArr);
+                return fi6.a0(null, null, 2131746194, objArr);
             case 18:
-                return jh6.a0(null, null, 2131746186, objArr);
+                return fi6.a0(null, null, 2131746170, objArr);
             case 19:
-                return jh6.a0(null, null, 2131746218, objArr);
+                return fi6.a0(null, null, 2131746202, objArr);
             case 20:
-                return jh6.a0(null, null, 2131746189, objArr);
+                return fi6.a0(null, null, 2131746173, objArr);
             case 21:
-                return jh6.a0(null, null, 2131746201, objArr);
+                return fi6.a0(null, null, 2131746185, objArr);
             case 22:
-                return jh6.a0(null, null, 2131746208, objArr);
+                return fi6.a0(null, null, 2131746192, objArr);
             case 23:
-                return jh6.a0(null, null, 2131746194, objArr);
+                return fi6.a0(null, null, 2131746178, objArr);
             case 24:
-                return jh6.a0(null, null, 2131746192, objArr);
+                return fi6.a0(null, null, 2131746176, objArr);
             case 25:
-                return jh6.a0(null, null, 2131746176, objArr);
+                return fi6.a0(null, null, 2131746160, objArr);
             case 26:
-                return jh6.a0(null, null, 2131746174, objArr);
+                return fi6.a0(null, null, 2131746158, objArr);
             case 27:
-                return jh6.a0(null, null, 2131746199, objArr);
+                return fi6.a0(null, null, 2131746183, objArr);
             case 28:
-                return jh6.a0(null, null, 2131746188, objArr);
+                return fi6.a0(null, null, 2131746172, objArr);
             case 29:
-                return jh6.a0(null, null, 2131746231, objArr);
+                return fi6.a0(null, null, 2131746215, objArr);
             case 30:
-                return jh6.a0(null, null, 2131746228, objArr);
+                return fi6.a0(null, null, 2131746212, objArr);
             case 31:
-                return jh6.a0(null, null, 2131746226, objArr);
+                return fi6.a0(null, null, 2131746210, objArr);
             case ' ':
             case 'G':
-                return jh6.a0(null, null, 2131746173, objArr);
+                return fi6.a0(null, null, 2131746157, objArr);
             case '!':
             case ';':
             case 'H':
-                return jh6.a0(null, null, 2131746175, objArr);
+                return fi6.a0(null, null, 2131746159, objArr);
             case '\"':
-                return jh6.a0(null, null, 2131746202, objArr);
+                return fi6.a0(null, null, 2131746186, objArr);
             case '#':
-                return jh6.a0(null, null, 2131746185, objArr);
+                return fi6.a0(null, null, 2131746169, objArr);
             case '$':
-                return jh6.a0(null, null, 2131746203, objArr);
+                return fi6.a0(null, null, 2131746187, objArr);
             case '%':
-                return jh6.a0(null, null, 2131746183, objArr);
+                return fi6.a0(null, null, 2131746167, objArr);
             case '&':
-                return jh6.a0(null, null, 2131746233, objArr);
+                return fi6.a0(null, null, 2131746217, objArr);
             case '\'':
-                return jh6.a0(null, null, 2131746223, objArr);
+                return fi6.a0(null, null, 2131746207, objArr);
             case '(':
-                return jh6.a0(null, null, 2131746219, objArr);
+                return fi6.a0(null, null, 2131746203, objArr);
             case ')':
-                return jh6.a0(null, null, 2131746217, objArr);
+                return fi6.a0(null, null, 2131746201, objArr);
             case '+':
-                return jh6.a0(null, null, 2131746212, objArr);
+                return fi6.a0(null, null, 2131746196, objArr);
             case ',':
-                return jh6.a0(null, null, 2131747707, objArr);
+                return fi6.a0(null, null, 2131747691, objArr);
             case '-':
-                return jh6.a0(null, null, 2131746172, objArr);
+                return fi6.a0(null, null, 2131746156, objArr);
             case '.':
-                return jh6.a0(null, null, 2131746179, objArr);
+                return fi6.a0(null, null, 2131746163, objArr);
             case '/':
-                return jh6.a0(null, null, 2131747595, objArr);
+                return fi6.a0(null, null, 2131747579, objArr);
             case '0':
-                return jh6.a0(null, null, 2131747595, objArr);
+                return fi6.a0(null, null, 2131747579, objArr);
             case '1':
-                return jh6.a0(null, null, 2131746187, objArr);
+                return fi6.a0(null, null, 2131746171, objArr);
             case '2':
-                return jh6.a0(null, null, 2131746227, objArr);
+                return fi6.a0(null, null, 2131746211, objArr);
             case '3':
-                return jh6.a0(null, null, 2131746170, objArr);
+                return fi6.a0(null, null, 2131746154, objArr);
             case '4':
-                return jh6.a0(null, null, 2131746178, objArr);
+                return fi6.a0(null, null, 2131746162, objArr);
             case '5':
-                return jh6.a0(null, null, 2131746193, objArr);
+                return fi6.a0(null, null, 2131746177, objArr);
             case '6':
-                return jh6.a0(null, null, 2131746197, objArr);
+                return fi6.a0(null, null, 2131746181, objArr);
             case '7':
-                return jh6.a0(null, null, 2131746211, objArr);
+                return fi6.a0(null, null, 2131746195, objArr);
             case '8':
-                return jh6.a0(null, null, 2131746196, objArr);
+                return fi6.a0(null, null, 2131746180, objArr);
             case '9':
-                return jh6.a0(null, null, 2131746190, objArr);
+                return fi6.a0(null, null, 2131746174, objArr);
             case ':':
-                return jh6.a0(null, null, 2131746182, objArr);
+                return fi6.a0(null, null, 2131746166, objArr);
             case '<':
-                return jh6.a0(null, null, 2131746171, objArr);
+                return fi6.a0(null, null, 2131746155, objArr);
             case '=':
-                return jh6.a0(null, null, 2131746177, objArr);
+                return fi6.a0(null, null, 2131746161, objArr);
             case '>':
-                return jh6.a0(null, null, 2131746209, objArr);
+                return fi6.a0(null, null, 2131746193, objArr);
             case '?':
-                return jh6.a0(null, null, 2131746206, objArr);
+                return fi6.a0(null, null, 2131746190, objArr);
             case '@':
-                return jh6.a0(null, null, 2131746204, objArr);
+                return fi6.a0(null, null, 2131746188, objArr);
             case 'A':
-                return jh6.a0(null, null, 2131746230, objArr);
+                return fi6.a0(null, null, 2131746214, objArr);
             case 'B':
-                return jh6.a0(null, null, 2131746222, objArr);
+                return fi6.a0(null, null, 2131746206, objArr);
             case 'C':
-                return jh6.a0(null, null, 2131746220, objArr);
+                return fi6.a0(null, null, 2131746204, objArr);
             case 'D':
-                return jh6.a0(null, null, 2131746216, objArr);
+                return fi6.a0(null, null, 2131746200, objArr);
             case 'E':
-                return jh6.a0(null, null, 2131746214, objArr);
+                return fi6.a0(null, null, 2131746198, objArr);
             default:
                 return null;
         }
     }
 
     public static void lambda$processRemoteMessage$2(int i, TLRPC.TL_updates tL_updates) {
-        li7.s1(i).Z3(tL_updates, false);
+        ij7.s1(i).Z3(tL_updates, false);
     }
 
     public static void lambda$processRemoteMessage$3(int i) {
-        if (djc.h(i).e() != 0) {
-            djc.h(i).b();
-            li7.s1(i).K3(0);
+        if (wkc.h(i).e() != 0) {
+            wkc.h(i).b();
+            ij7.s1(i).K3(0);
         }
     }
 
     public static void lambda$processRemoteMessage$4(int i) {
-        dj6 f = dj6.f(i);
+        zj6 f = zj6.f(i);
         if (f.b.isEmpty()) {
             return;
         }
@@ -632,7 +632,7 @@ public class PushListenerController {
     }
 
     public static void lambda$processRemoteMessage$5(int i, long j, int i2) {
-        li7.s1(i).z4(i2, j, true);
+        ij7.s1(i).z4(i2, j, true);
     }
 
     public static void lambda$processRemoteMessage$6(java.lang.String r86, java.lang.String r87, long r88) {
@@ -641,34 +641,34 @@ public class PushListenerController {
 
     public static void lambda$processRemoteMessage$7(String str, String str2, long j) {
         if (o21.a) {
-            lf4.b(str + " PRE INIT APP");
+            zf4.b(str + " PRE INIT APP");
         }
         a.v();
         if (o21.a) {
-            lf4.b(str + " POST INIT APP");
+            zf4.b(str + " POST INIT APP");
         }
-        Utilities.d.b(new j69(str, str2, j, (byte) 0));
+        Utilities.d.b(new k79(str, str2, j, (byte) 0));
     }
 
     public static void lambda$sendRegistrationToServer$0(int i, int i2, String str) {
-        li7.s1(i).l4(i2, str);
+        ij7.s1(i).l4(i2, str);
     }
 
     public static void lambda$sendRegistrationToServer$1(String str, int i) {
         boolean z;
         String str2;
-        ConnectionsManager.setRegId(str, i, uma.g);
+        ConnectionsManager.setRegId(str, i, doa.g);
         if (str != null) {
-            if (uma.h != 0 && uma.i != 0 && (!uma.j || !TextUtils.equals(uma.f, str))) {
-                uma.j = false;
+            if (doa.h != 0 && doa.i != 0 && (!doa.j || !TextUtils.equals(doa.f, str))) {
+                doa.j = false;
                 z = true;
             } else {
                 z = false;
             }
-            uma.f = str;
-            uma.e = i;
+            doa.f = str;
+            doa.e = i;
             for (int i2 = 0; i2 < 4; i2++) {
-                djc h = djc.h(i2);
+                wkc h = wkc.h(i2);
                 h.d = false;
                 h.u(false);
                 if (h.e() != 0) {
@@ -680,23 +680,23 @@ public class PushListenerController {
                         }
                         TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
                         TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                        tL_inputAppEvent.time = uma.h;
+                        tL_inputAppEvent.time = doa.h;
                         tL_inputAppEvent.type = str2.concat("_token_request");
                         tL_inputAppEvent.peer = 0L;
                         tL_inputAppEvent.data = new TLRPC.TL_jsonNull();
                         tL_help_saveAppLog.events.add(tL_inputAppEvent);
                         TLRPC.TL_inputAppEvent tL_inputAppEvent2 = new TLRPC.TL_inputAppEvent();
-                        tL_inputAppEvent2.time = uma.i;
+                        tL_inputAppEvent2.time = doa.i;
                         tL_inputAppEvent2.type = str2.concat("_token_response");
-                        tL_inputAppEvent2.peer = uma.i - uma.h;
+                        tL_inputAppEvent2.peer = doa.i - doa.h;
                         tL_inputAppEvent2.data = new TLRPC.TL_jsonNull();
                         tL_help_saveAppLog.events.add(tL_inputAppEvent2);
-                        uma.j = true;
-                        uma.x();
+                        doa.j = true;
+                        doa.x();
                         ConnectionsManager.getInstance(i2).sendRequest(tL_help_saveAppLog, null);
                         z = false;
                     }
-                    am.f3(new zt(i2, i, str, (byte) 13));
+                    bm.f3(new au(i2, i, str, (byte) 13));
                 }
             }
         }
@@ -704,7 +704,7 @@ public class PushListenerController {
 
     private static void onDecryptError() {
         for (int i = 0; i < 4; i++) {
-            if (djc.h(i).o()) {
+            if (wkc.h(i).o()) {
                 ConnectionsManager.onInternalPushReceived(i);
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
             }
@@ -721,21 +721,21 @@ public class PushListenerController {
         }
         String str3 = str2;
         if (o21.a) {
-            lf4.b(str3.concat(" PRE START PROCESSING"));
+            zf4.b(str3.concat(" PRE START PROCESSING"));
         }
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        am.f3(new j69(str3, str, j, (byte) 1));
+        bm.f3(new k79(str3, str, j, (byte) 1));
         try {
             countDownLatch.await();
         } catch (Throwable unused) {
         }
         boolean z = o21.a;
-        StringBuilder p = zr8.p("finished ", str3, " service, time = ");
+        StringBuilder p = zs8.p("finished ", str3, " service, time = ");
         p.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-        lf4.b(p.toString());
+        zf4.b(p.toString());
     }
 
     public static void sendRegistrationToServer(int i, String str) {
-        Utilities.d.b(new uz7(str, i));
+        Utilities.d.b(new t08(str, i));
     }
 }

@@ -1,52 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.HashMap;
-public abstract class jkd {
-    public static final dk6 a = new dk6("CastDynamiteModule", null);
+import java.util.Set;
+public final class jkd implements et2, OnSuccessListener, OnFailureListener {
+    public final byte a;
 
-    public static dld a(Context context, ve1 ve1Var, gqd gqdVar, HashMap hashMap) {
-        dld tcdVar;
-        fld b = b(context);
-        hy7 hy7Var = new hy7(context.getApplicationContext());
-        Parcel R = b.R();
-        ztd.d(R, hy7Var);
-        ztd.c(R, ve1Var);
-        ztd.d(R, gqdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = zkd.b;
-        if (readStrongBinder == null) {
-            tcdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            if (queryLocalInterface instanceof dld) {
-                tcdVar = (dld) queryLocalInterface;
-            } else {
-                tcdVar = new tcd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-            }
-        }
-        T.recycle();
-        return tcdVar;
+    public jkd(we1 we1Var) {
+        this.a = (byte) 3;
     }
 
-    public static fld b(Context context) {
-        try {
-            IBinder b = fv3.c(context, fv3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            if (queryLocalInterface instanceof fld) {
-                return (fld) queryLocalInterface;
-            }
-            return new tcd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (cv3 e) {
-            throw new Exception(e);
+    @Override
+    public final Object H(mo2 mo2Var) {
+        switch (this.a) {
+            case 0:
+                wm7 wm7Var = (wm7) mo2Var.a(wm7.class);
+                return new en7((byte) 0);
+            default:
+                Set<ti9> H = mo2Var.H(ti9.class);
+                ?? obj = new Object();
+                obj.a = new HashMap();
+                for (ti9 ti9Var : H) {
+                    ti9Var.getClass();
+                    ((HashMap) obj.a).put(i83.class, ti9Var.a);
+                }
+                return obj;
         }
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        xef.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public jkd(byte b) {
+        this.a = b;
     }
 }

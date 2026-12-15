@@ -1,50 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-public final class w1b extends View {
-    public final Paint a;
-    public final fn b;
-    public final fn c;
-    public float d;
-    public float e;
+import android.widget.TextView;
+public final class w1b implements View.OnLayoutChangeListener {
+    public final byte a;
+    public final TextView b;
+    public final Object c;
 
-    public w1b(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        jia jiaVar = new jia(this, (byte) 21);
-        r63 r63Var = r63.h;
-        this.b = new fn(jiaVar, 420L, r63Var, 0);
-        this.c = new fn(new jia(this, (byte) 21), 420L, r63Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public w1b(TextView textView, Object obj, byte b) {
+        this.a = b;
+        this.b = textView;
+        this.c = obj;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = false;
-        float e = this.b.e(false, this.d);
-        if (this.d > 0.0f) {
-            z = true;
-        }
-        float d = this.c.d(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.e;
-        RectF rectF = am.P;
-        rectF.set(width - f, height - f, width + f, height + f);
-        int r1 = jwb.r1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(r1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (d > 0.0f) {
-            paint.setColor(jwb.r1(d, -1));
-            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    bm.f3(new hra(textView, charSequence, (byte) 12));
+                    return;
+                }
+                return;
+            default:
+                dd6 dd6Var = (dd6) textView;
+                k61 k61Var = (k61) obj;
+                if (dd6Var.getLayout() != null && dd6Var.getLayout().getLineCount() > 0) {
+                    int left = dd6Var.getLeft();
+                    k61Var.setTranslationX(Math.min(0.0f, ((dd6Var.getLayout().getLineRight(0) + (dd6Var.getPaddingLeft() + left)) + bm.M(6.0f)) - k61Var.getLeft()));
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Calendar;
-public final class yn0 implements kx7 {
+public final class yn0 implements hy7 {
     public final byte a;
     public final long b;
     public final Calendar c;
@@ -15,7 +15,7 @@ public final class yn0 implements kx7 {
     }
 
     @Override
-    public final String d(int i) {
+    public final String c(int i) {
         byte b = this.a;
         int i2 = this.d;
         Calendar calendar = this.c;
@@ -23,24 +23,24 @@ public final class yn0 implements kx7 {
         switch (b) {
             case 0:
                 if (i == 0) {
-                    return jh6.M0(2131748258, "MessageScheduleToday");
+                    return fi6.M0(2131748249, "MessageScheduleToday");
                 }
                 long j2 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j2);
                 if (calendar.get(1) == i2) {
-                    return jh6.D0().v0().format(j2);
+                    return fi6.D0().v0().format(j2);
                 }
-                return jh6.D0().x0().format(j2);
+                return fi6.D0().x0().format(j2);
             default:
                 if (i == 0) {
-                    return jh6.M0(2131748258, null);
+                    return fi6.M0(2131748249, null);
                 }
                 long j3 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j3);
                 if (calendar.get(1) == i2) {
-                    return jh6.D0().z0().format(j3) + " " + jh6.D0().v0().format(j3);
+                    return fi6.D0().z0().format(j3) + " " + fi6.D0().v0().format(j3);
                 }
-                return jh6.D0().x0().format(j3);
+                return fi6.D0().x0().format(j3);
         }
     }
 }

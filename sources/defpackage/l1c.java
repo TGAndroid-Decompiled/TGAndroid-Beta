@@ -1,27 +1,40 @@
 package defpackage;
-public final class l1c implements Runnable {
-    public final byte a;
-    public final t1c b;
+public final class l1c implements fm7 {
+    public final long a;
 
-    public l1c(t1c t1cVar, byte b) {
-        this.a = b;
-        this.b = t1cVar;
+    public l1c(long j) {
+        this.a = j;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t1c t1cVar = this.b;
-        switch (b) {
-            case 0:
-                t1cVar.b(false);
-                return;
-            case 1:
-                t1cVar.c();
-                return;
-            default:
-                t1cVar.b(false);
-                return;
+    public final fs4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && l1c.class == obj.getClass() && this.a == ((l1c) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return t3f.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override
+    public final void b(nz6 nz6Var) {
     }
 }

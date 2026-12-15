@@ -1,5 +1,17 @@
 package defpackage;
+public final class oae implements cz7 {
+    public static final oae a = new Object();
 
-import java.util.RandomAccess;
-public abstract class oae extends r5e implements RandomAccess {
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

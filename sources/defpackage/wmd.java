@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class wmd extends scd implements fnd {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface wmd extends IInterface {
 }

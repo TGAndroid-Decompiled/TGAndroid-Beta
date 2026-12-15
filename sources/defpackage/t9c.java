@@ -1,24 +1,21 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class t9c {
-    public static final int a = 0;
+import java.util.Iterator;
+public final class t9c implements vd {
+    public final v9c a;
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
+    public t9c(v9c v9cVar) {
+        this.a = v9cVar;
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        y9c y9cVar = this.a.a;
+        Iterator it = y9cVar.e.iterator();
+        while (it.hasNext()) {
+            y9cVar.a0(((Integer) it.next()).intValue());
         }
+        y9cVar.e.clear();
+        y9cVar.b0();
     }
 }

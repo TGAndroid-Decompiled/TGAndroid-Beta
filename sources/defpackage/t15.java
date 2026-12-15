@@ -1,53 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class t15 implements xkc {
-    public final byte a;
-    public final d25 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class t15 extends jwa {
+    public final y15 U;
 
-    public t15(d25 d25Var, byte b) {
-        this.a = b;
-        this.b = d25Var;
+    public t15(y15 y15Var, Context context) {
+        super(context, null);
+        this.U = y15Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        byte b = this.a;
-        d25 d25Var = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                d25Var.dismiss();
-                return;
-            case 1:
-                ArrayList arrayList = d25Var.d2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = li7.s1(d25Var.a).Y1(djc.h(d25Var.a).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
-                }
-                ConnectionsManager.getInstance(d25Var.a).sendRequest(updatebirthday, new oo0(d25Var, Y1, tL_birthday, (byte) 27), 1024);
-                li7.s1(d25Var.a).j2();
-                li7.s1(d25Var.a).w4(0L, "BIRTHDAY_SETUP");
-                ru7.f(d25Var.a).k(110, new Object[0]);
-                d25Var.e2.O(true);
-                return;
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final void N(Drawable drawable) {
+        y15 y15Var = this.U;
+        y15Var.j1.a = y15Var.i1.c(drawable);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            y15 y15Var = this.U;
+            b55 b55Var = y15Var.j1.a;
+            if (b55Var instanceof f55) {
+                f55 f55Var = (f55) b55Var;
+                int width = getWidth();
+                int height = getHeight();
+                f55Var.h = width;
+                f55Var.n = height;
+            }
+            y15Var.j1.J(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+            return false;
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.U.t1;
+        if (drawable != null) {
+            return drawable;
+        }
+        return super.getNewDrawable();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.U.y0();
     }
 }

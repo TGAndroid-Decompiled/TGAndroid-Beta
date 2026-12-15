@@ -1,23 +1,18 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class gl2 {
-    public static final int e = 0;
-    public final e0c a;
-    public final List b;
-    public final f55 c;
-    public final String d;
+import android.app.Activity;
+import android.widget.LinearLayout;
+public final class gl2 extends LinearLayout {
+    public final jl2 a;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public gl2(jl2 jl2Var, Activity activity) {
+        super(activity);
+        this.a = jl2Var;
     }
 
-    public gl2(e0c e0cVar, List list, f55 f55Var, String str) {
-        this.a = e0cVar;
-        this.b = list;
-        this.c = f55Var;
-        this.d = str;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.y0();
     }
 }

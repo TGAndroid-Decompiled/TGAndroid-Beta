@@ -1,11 +1,15 @@
 package defpackage;
+public final class jqc extends x43 {
+    public final p68 b;
+    public final p68 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-import android.view.ViewGroup;
-public final class jqc extends ViewGroup.LayoutParams {
-    public boolean a;
-    public int b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
+    public jqc(wbc wbcVar) {
+        super(wbcVar);
+        this.b = new p68(jqd.a);
+        this.c = new p68(4);
+    }
 }

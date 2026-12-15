@@ -1,19 +1,17 @@
 package defpackage;
+public final class odf implements cz7 {
+    public static final odf a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class odf extends c4 {
-    public static final Parcelable.Creator<odf> CREATOR = new qdf((byte) 4);
-    public final byte[] a;
-
-    public odf(byte[] bArr) {
-        this.a = bArr;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.c(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

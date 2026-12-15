@@ -1,65 +1,30 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-public final class il implements PixelCopy.OnPixelCopyFinishedListener {
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class il implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final View b;
 
-    public il(Object obj, Object obj2, byte b) {
+    public il(View view, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = view;
     }
 
     @Override
-    public final void onPixelCopyFinished(int i) {
-        boolean z;
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                zArr[0] = z;
-                countDownLatch.countDown();
-                return;
-            case 1:
-                zs0 zs0Var = (zs0) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                zs0Var.getClass();
-                if (i == 0) {
-                    float f = 0.0f;
-                    for (int i2 = 0; i2 < 16; i2++) {
-                        for (int i3 = 0; i3 < 4; i3++) {
-                            f += am.B(bitmap.getPixel(i2, i3));
-                        }
-                    }
-                    float f2 = f / 64.0f;
-                    bitmap.recycle();
-                    if (Math.abs(f2 - zs0Var.r) >= 0.02f) {
-                        zs0Var.r = f2;
-                        zs0Var.checkSystemBarColors();
-                        return;
-                    }
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
+                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * bm.M(4.0f)));
                 return;
             default:
-                gq6 gq6Var = (gq6) this.b;
-                Bitmap bitmap2 = (Bitmap) this.c;
-                gq6Var.h = false;
-                if (!gq6Var.i && i == 0) {
-                    gq6Var.f = gq6Var.e;
-                    gq6Var.e = bitmap2;
-                    gq6Var.a.run();
-                    return;
-                }
+                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin2);
+                view.setScaleY(sin2);
                 return;
         }
     }

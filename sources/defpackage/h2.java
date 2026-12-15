@@ -2,15 +2,15 @@ package defpackage;
 
 import java.nio.ByteBuffer;
 public abstract class h2 extends z1 {
-    public static final fj4 c;
-    public static final fj4 d;
+    public static final vl4 c;
+    public static final vl4 d;
     public int a;
     public int b;
 
     static {
-        bb4 bb4Var = new bb4(h2.class, "AbstractFullBox.java");
-        c = bb4Var.e(bb4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
-        d = bb4Var.e(bb4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
+        pb4 pb4Var = new pb4(h2.class, "AbstractFullBox.java");
+        c = pb4Var.e(pb4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
+        d = pb4Var.e(pb4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
     }
 
     @Override
@@ -33,12 +33,12 @@ public abstract class h2 extends z1 {
     }
 
     public final void f(ByteBuffer byteBuffer) {
-        this.a = cze.i(byteBuffer);
-        this.b = cze.a(byteBuffer.get()) + (cze.f(byteBuffer) << 8);
+        this.a = w0f.i(byteBuffer);
+        this.b = w0f.a(byteBuffer.get()) + (w0f.f(byteBuffer) << 8);
     }
 
     public final void g(int i) {
-        kq1.s(bb4.c(d, this, this, new Integer(i)));
+        ds1.s(pb4.c(d, this, this, new Integer(i)));
         this.b = i;
     }
 
@@ -48,12 +48,12 @@ public abstract class h2 extends z1 {
     }
 
     public final void h() {
-        kq1.s(bb4.c(c, this, this, new Integer(1)));
+        ds1.s(pb4.c(c, this, this, new Integer(1)));
         this.a = 1;
     }
 
     public final void i(ByteBuffer byteBuffer) {
-        dze.f(this.a, byteBuffer);
-        dze.e(this.b, byteBuffer);
+        x0f.f(this.a, byteBuffer);
+        x0f.e(this.b, byteBuffer);
     }
 }

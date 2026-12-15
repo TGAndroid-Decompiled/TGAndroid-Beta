@@ -1,265 +1,181 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.Locale;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-public final class ma8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final lf0 d;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.p;
+public final class ma8 implements View.OnClickListener {
+    public final byte a;
+    public final p b;
 
-    public ma8(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        int i6;
-        float f5;
-        float f6;
-        lf0 lf0Var = new lf0(context);
-        this.d = lf0Var;
-        lf0Var.getImageReceiver().q0(am.M(8.0f));
-        if (jh6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(lf0Var, b1f.d(100, 100.0f, i, 10.0f, 10.0f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        int i7 = jwb.G6;
-        hxb.X(textView, i7, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setTypeface(am.o());
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        if (jh6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        textView.setGravity(i2 | 48);
-        boolean z = jh6.a0;
-        if (z) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i8 = i3 | 48;
-        if (z) {
-            f = 10.0f;
-        } else {
-            f = 123.0f;
-        }
-        if (z) {
-            f2 = 123.0f;
-        } else {
-            f2 = 10.0f;
-        }
-        addView(textView, b1f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        hxb.X(textView2, i7, null);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setMaxLines(3);
-        textView2.setEllipsize(truncateAt);
-        if (jh6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        textView2.setGravity(i4 | 48);
-        boolean z2 = jh6.a0;
-        if (z2) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        int i9 = i5 | 48;
-        if (z2) {
-            f3 = 10.0f;
-        } else {
-            f3 = 123.0f;
-        }
-        if (z2) {
-            f4 = 123.0f;
-        } else {
-            f4 = 10.0f;
-        }
-        addView(textView2, b1f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.c = textView3;
-        hxb.X(textView3, jwb.z6, null);
-        zr8.w(textView3, 1, 14.0f, 1, 1);
-        textView3.setSingleLine(true);
-        textView3.setEllipsize(truncateAt);
-        if (jh6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        textView3.setGravity(i6 | 48);
-        boolean z3 = jh6.a0;
-        int i10 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            f5 = 10.0f;
-        } else {
-            f5 = 123.0f;
-        }
-        if (z3) {
-            f6 = 123.0f;
-        } else {
-            f6 = 10.0f;
-        }
-        addView(textView3, b1f.d(-1, -2.0f, i10, f5, 90.0f, f6, 9.0f));
-    }
-
-    public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
-        int min;
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        TextView textView3 = this.c;
-        textView3.setText(str3);
-        if (am.R1()) {
-            min = am.R0();
-        } else {
-            Point point = am.q;
-            min = Math.min(point.x, point.y);
-        }
-        float M = 640.0f / (((int) (min * 0.7f)) - am.M(2.0f));
-        int i5 = (int) (640.0f / M);
-        int i6 = (int) (360.0f / M);
-        lf0 lf0Var = this.d;
-        int i7 = 3;
-        if (webDocument != null && webDocument.mime_type.startsWith("image/")) {
-            boolean z = jh6.a0;
-            if (z) {
-                i3 = 5;
-            } else {
-                i3 = 3;
-            }
-            int i8 = i3 | 48;
-            if (z) {
-                f = 10.0f;
-            } else {
-                f = 123.0f;
-            }
-            if (z) {
-                f2 = 123.0f;
-            } else {
-                f2 = 10.0f;
-            }
-            textView.setLayoutParams(b1f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
-            boolean z2 = jh6.a0;
-            if (z2) {
-                i4 = 5;
-            } else {
-                i4 = 3;
-            }
-            int i9 = i4 | 48;
-            if (z2) {
-                f3 = 10.0f;
-            } else {
-                f3 = 123.0f;
-            }
-            if (z2) {
-                f4 = 123.0f;
-            } else {
-                f4 = 10.0f;
-            }
-            textView2.setLayoutParams(b1f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
-            boolean z3 = jh6.a0;
-            if (z3) {
-                i7 = 5;
-            }
-            int i10 = i7 | 48;
-            if (z3) {
-                f5 = 10.0f;
-            } else {
-                f5 = 123.0f;
-            }
-            if (z3) {
-                f6 = 123.0f;
-            } else {
-                f6 = 10.0f;
-            }
-            textView3.setLayoutParams(b1f.d(-1, -2.0f, i10, f5, 90.0f, f6, 0.0f));
-            lf0Var.setVisibility(0);
-            Locale locale = Locale.US;
-            lf0Var.getImageReceiver().Z(vs5.p(g6d.c(webDocument)), ah4.m(i5, i6, "_"), null, null, null, -1L, null, obj, 1);
-            return;
-        }
-        if (jh6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setLayoutParams(b1f.d(-1, -2.0f, i | 48, 17.0f, 9.0f, 17.0f, 0.0f));
-        if (jh6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        textView2.setLayoutParams(b1f.d(-1, -2.0f, i2 | 48, 17.0f, 33.0f, 17.0f, 0.0f));
-        if (jh6.a0) {
-            i7 = 5;
-        }
-        textView3.setLayoutParams(b1f.d(-1, -2.0f, i7 | 48, 17.0f, 90.0f, 17.0f, 9.0f));
-        lf0Var.setVisibility(8);
-    }
-
-    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
-        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
-    }
-
-    public final void c(TLRPC.PaymentReceipt paymentReceipt, String str) {
-        a(paymentReceipt.title, paymentReceipt.description, paymentReceipt.photo, str, paymentReceipt);
+    public ma8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ma8 ma8Var;
-        int i3;
-        int i4;
-        if (this.d.getVisibility() != 8) {
-            i4 = View.MeasureSpec.makeMeasureSpec(am.M(120.0f), 1073741824);
-            ma8Var = this;
-            i3 = i;
-        } else {
-            TextView textView = this.b;
-            ma8Var = this;
-            i3 = i;
-            ma8Var.measureChildWithMargins(textView, i3, 0, i2, 0);
-            ((FrameLayout.LayoutParams) ma8Var.c.getLayoutParams()).topMargin = am.M(3.0f) + textView.getMeasuredHeight() + am.M(33.0f);
-            i4 = 0;
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.w0 = false;
+                pVar.j0();
+                return;
+            case 1:
+                pVar.f[0].requestFocus();
+                bm.H3(pVar.f[0]);
+                return;
+            case 2:
+                if (pVar.getParentActivity() != null) {
+                    pVar.N0(null);
+                    return;
+                }
+                return;
+            case 3:
+                p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar2.d1 = pVar.d1;
+                pVar2.e1 = pVar.e1;
+                pVar2.U = new va8(pVar);
+                pVar.presentFragment(pVar2);
+                return;
+            case 4:
+                p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar3.d1 = pVar.d1;
+                pVar3.e1 = pVar.e1;
+                pVar3.U = new wa8(pVar);
+                pVar.presentFragment(pVar3);
+                return;
+            case 5:
+                p pVar4 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar4.d1 = pVar.d1;
+                pVar4.e1 = pVar.e1;
+                pVar4.U = new xa8(pVar);
+                pVar.presentFragment(pVar4);
+                return;
+            case 6:
+                p pVar5 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar5.d1 = pVar.d1;
+                pVar5.e1 = pVar.e1;
+                pVar5.U = new ya8(pVar);
+                pVar.presentFragment(pVar5);
+                return;
+            case 7:
+                if (!pVar.Q0) {
+                    boolean z2 = !pVar.G;
+                    pVar.G = z2;
+                    pVar.W.setChecked(z2);
+                    pVar.X.a(pVar.G, true);
+                    return;
+                }
+                return;
+            case 8:
+                pVar.q0();
+                return;
+            case 9:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pVar.getParentActivity());
+                String M0 = fi6.M0(2131743498, null);
+                if (pVar.b0.has_secure_values) {
+                    StringBuilder m = o40.m(M0, "\n\n");
+                    m.append(fi6.M0(2131743499, null));
+                    M0 = m.toString();
+                }
+                de deVar = alertDialog$Builder.a;
+                deVar.U = M0;
+                deVar.S = fi6.M0(2131743497, null);
+                alertDialog$Builder.j(fi6.M0(2131751394, null), new oa8(pVar, (byte) 3));
+                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                pVar.showDialog(deVar);
+                TextView textView = (TextView) deVar.d(-1);
+                if (textView != null) {
+                    xyb.X(textView, vxb.k7, pVar.Z0);
+                    return;
+                }
+                return;
+            case 10:
+                boolean z3 = !pVar.U0;
+                pVar.U0 = z3;
+                pVar.M.setChecked(z3);
+                return;
+            case 11:
+                boolean z4 = !pVar.V0;
+                pVar.V0 = z4;
+                pVar.M.setChecked(z4);
+                return;
+            case 12:
+                boolean z5 = !pVar.V0;
+                pVar.V0 = z5;
+                pVar.M.setChecked(z5);
+                return;
+            case 13:
+                int intValue = ((Integer) view.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    hb9[] hb9VarArr = pVar.h;
+                    if (i < hb9VarArr.length) {
+                        hb9 hb9Var = hb9VarArr[i];
+                        if (intValue == i) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        hb9Var.a(z, true);
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
+            default:
+                pVar.Q.setClickable(false);
+                try {
+                    JSONObject put = new JSONObject().put("apiVersion", 2).put("apiVersionMinor", 0);
+                    JSONObject e0 = p.e0();
+                    if (pVar.L0 != null && pVar.N0 == null) {
+                        e0.put("tokenizationSpecification", new cm7(pVar, (byte) 2));
+                    } else {
+                        e0.put("tokenizationSpecification", new cm7(pVar, (byte) 4));
+                    }
+                    put.put("allowedPaymentMethods", new JSONArray().put(e0));
+                    JSONObject jSONObject = new JSONObject();
+                    ArrayList arrayList = new ArrayList(pVar.D0.invoice.prices);
+                    TLRPC.TL_shippingOption tL_shippingOption = pVar.H0;
+                    if (tL_shippingOption != null) {
+                        arrayList.addAll(tL_shippingOption.prices);
+                    }
+                    jSONObject.put("totalPrice", pVar.h0(arrayList));
+                    jSONObject.put("totalPriceStatus", "FINAL");
+                    if (!TextUtils.isEmpty(pVar.M0)) {
+                        jSONObject.put("countryCode", pVar.M0);
+                    }
+                    jSONObject.put("currencyCode", pVar.D0.invoice.currency);
+                    jSONObject.put("checkoutOption", "COMPLETE_IMMEDIATE_PURCHASE");
+                    put.put("transactionInfo", jSONObject);
+                    put.put("merchantInfo", new JSONObject().put("merchantName", pVar.q0));
+                    String jSONObject2 = put.toString();
+                    ?? obj = new Object();
+                    obj.r = true;
+                    z6f.i(jSONObject2, "paymentDataRequestJson cannot be null!");
+                    obj.s = jSONObject2;
+                    ne4 ne4Var = pVar.e;
+                    ne4Var.getClass();
+                    qtb b2 = rtb.b();
+                    b2.a = new rid((Object) obj, (byte) 2);
+                    b2.c = new vb4[]{tzd.a};
+                    b2.b = true;
+                    b2.d = (char) 23707;
+                    w80.a(ne4Var.e(1, b2.a()), pVar.getParentActivity());
+                    return;
+                } catch (JSONException e) {
+                    zf4.g(e, true);
+                    return;
+                }
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), 1073741824), i4);
     }
 }

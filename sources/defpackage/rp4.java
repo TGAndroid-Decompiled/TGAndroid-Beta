@@ -1,680 +1,425 @@
 package defpackage;
 
 import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.util.Size;
-import android.view.MenuItem;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.provider.Settings;
+import android.view.ScaleGestureDetector;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AnimationSet;
-import android.view.animation.AnimationUtils;
-import android.view.animation.Interpolator;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
+import android.view.WindowManager;
 import android.widget.ImageView;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
+import org.telegram.messenger.a;
 public final class rp4 {
-    public final Rect A = new Rect();
-    public final Point B = new Point();
-    public final int[] C = new int[2];
-    public final Region D = new Region();
-    public final int E;
-    public boolean F;
-    public boolean G;
-    public final Size H;
-    public Size I;
-    public Size J;
-    public MenuItem.OnMenuItemClickListener K;
-    public final h6 L;
-    public boolean M;
+    public static final pva W = new pva(new im4((byte) 8), new im4((byte) 9));
+    public static final pva X = new pva(new im4((byte) 10), new im4((byte) 11));
+    public int A;
+    public int B;
+    public float E;
+    public float F;
+    public jza G;
+    public jza H;
+    public x7a J;
+    public boolean K;
+    public float L;
+    public float M;
     public boolean N;
-    public int O;
-    public int P;
-    public final tp4 Q;
-    public final Context a;
-    public final View b;
-    public final PopupWindow c;
-    public final int d;
-    public final int e;
-    public final RelativeLayout f;
-    public final xwb g;
-    public final pp4 h;
-    public final FrameLayout i;
-    public final View j;
-    public final mp4 k;
-    public final TextView l;
-    public final Drawable m;
-    public final Drawable n;
-    public final AnimatedVectorDrawable o;
-    public final AnimatedVectorDrawable p;
-    public final qp4 q;
-    public final op4 r;
-    public final Interpolator s;
-    public final Interpolator t;
-    public final Interpolator u;
-    public final AnimatorSet v;
-    public final AnimatorSet w;
-    public final AnimatorSet x;
-    public final AnimationSet y;
-    public final AnimationSet z;
+    public boolean O;
+    public boolean P;
+    public AnimatorSet Q;
+    public boolean R;
+    public final dn8 a;
+    public final an8 b;
+    public final Activity c;
+    public final boolean d;
+    public WindowManager e;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public qp4 j;
+    public kp4 k;
+    public en8 l;
+    public View m;
+    public ImageView n;
+    public kp4 o;
+    public ImageView p;
+    public ls1 q;
+    public pp4 r;
+    public ScaleGestureDetector s;
+    public vl4 t;
+    public boolean u;
+    public boolean v;
+    public View w;
+    public boolean x;
+    public ValueAnimator y;
+    public boolean z;
+    public final WindowManager.LayoutParams f = new WindowManager.LayoutParams();
+    public float C = 1.0f;
+    public float D = 1.4f;
+    public final toc I = new toc(false);
+    public final float[] S = new float[2];
+    public final ip4 T = new ip4(this, (byte) 2);
+    public final lp4 U = new lp4(this, (byte) 0);
+    public final lp4 V = new lp4(this, (byte) 1);
 
-    public rp4(tp4 tp4Var, Context context, View view) {
-        float f;
+    public rp4(dn8 dn8Var, Activity activity) {
+        this.a = dn8Var;
+        an8 an8Var = dn8Var.a;
+        this.b = an8Var;
+        this.c = activity;
+        this.d = an8Var.L0() == 1;
+    }
+
+    public static float e(float f, float f2) {
+        return c4f.a(f, n(), (bm.q.y - f2) - n());
+    }
+
+    public static int j(float f) {
         float f2;
-        int i;
-        int i2;
-        int w0;
-        int i3;
-        this.Q = tp4Var;
-        new ow3(this, (byte) 7);
-        this.F = true;
-        this.L = new h6(this, (byte) 6);
-        this.P = -4;
-        this.b = view;
-        this.a = context;
-        ewb ewbVar = tp4Var.n;
-        int i4 = tp4Var.i;
-        RelativeLayout relativeLayout = new RelativeLayout(context);
-        ViewGroup.MarginLayoutParams marginLayoutParams = new ViewGroup.MarginLayoutParams(-2, -2);
-        int M = am.M(20.0f);
-        marginLayoutParams.rightMargin = M;
-        marginLayoutParams.topMargin = M;
-        marginLayoutParams.leftMargin = M;
-        marginLayoutParams.bottomMargin = M;
-        relativeLayout.setLayoutParams(marginLayoutParams);
-        relativeLayout.setElevation(am.M(1.0f));
-        relativeLayout.setFocusable(true);
-        relativeLayout.setFocusableInTouchMode(true);
-        tm0 tm0Var = tp4Var.o;
-        if (tm0Var != null) {
-            rm0 c = tm0Var.c(relativeLayout, null, true);
-            xm0 xm0Var = new xm0(ewbVar);
-            f = 1.0f;
-            f2 = 12.0f;
-            xm0Var.e = new f10((byte) 18);
-            xm0Var.d(687865855, 687865855);
-            xm0Var.c(352321535, 352321535);
-            float O = am.O(0.6666667f);
-            float O2 = am.O(0.6666667f);
-            xm0Var.f = O;
-            xm0Var.h = O2;
-            c.q(xm0Var);
-            c.s(am.M(12.0f));
-            relativeLayout.setBackground(c);
+        Point point = bm.q;
+        float min = Math.min(point.x, point.y);
+        if (f >= 1.0f) {
+            f2 = 0.35f;
         } else {
-            f = 1.0f;
-            f2 = 12.0f;
-            GradientDrawable gradientDrawable = new GradientDrawable();
-            gradientDrawable.setShape(0);
-            float M2 = am.M(12.0f);
-            gradientDrawable.setCornerRadii(new float[]{M2, M2, M2, M2, M2, M2, M2, M2});
-            if (i4 == 0) {
-                i = jwb.h5;
-            } else {
-                if (i4 == 2) {
-                    gradientDrawable.setColor(-115203550);
-                } else if (i4 == 1) {
-                    i = jwb.d6;
-                }
-                i = -1;
-            }
-            if (i >= 0) {
-                gradientDrawable.setColor(-1);
-            }
-            relativeLayout.setBackground(gradientDrawable);
-            if (i >= 0) {
-                hxb.x(relativeLayout, gradientDrawable, i, ewbVar, PorterDuff.Mode.SRC_IN);
-            }
+            f2 = 0.6f;
         }
-        relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-        relativeLayout.setClipToOutline(true);
-        this.f = relativeLayout;
-        h7 h7Var = new h7(relativeLayout.getContext());
-        PopupWindow popupWindow = new PopupWindow(h7Var);
-        popupWindow.setClippingEnabled(false);
-        popupWindow.setAnimationStyle(0);
-        popupWindow.setBackgroundDrawable(new ColorDrawable(0));
-        popupWindow.setSplitTouchEnabled(true);
-        relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-        h7Var.addView(relativeLayout);
-        this.c = popupWindow;
-        this.d = am.M(16.0f);
-        this.e = am.M(8.0f);
-        this.E = am.M(48.0f);
-        int M3 = am.M(8.0f);
-        this.r = new op4();
-        this.s = AnimationUtils.loadInterpolator(context, 17563661);
-        this.t = AnimationUtils.loadInterpolator(context, 17563662);
-        this.u = AnimationUtils.loadInterpolator(context, 17563663);
-        Drawable mutate = context.getDrawable(2131231218).mutate();
-        this.m = mutate;
-        mutate.setAutoMirrored(true);
-        Drawable mutate2 = context.getDrawable(2131231216).mutate();
-        this.n = mutate2;
-        mutate2.setAutoMirrored(true);
-        AnimatedVectorDrawable animatedVectorDrawable = (AnimatedVectorDrawable) context.getDrawable(2131231217).mutate();
-        this.o = animatedVectorDrawable;
-        animatedVectorDrawable.setAutoMirrored(true);
-        AnimatedVectorDrawable animatedVectorDrawable2 = (AnimatedVectorDrawable) context.getDrawable(2131231219).mutate();
-        this.p = animatedVectorDrawable2;
-        animatedVectorDrawable2.setAutoMirrored(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.i = frameLayout;
-        mp4 mp4Var = new mp4(this, context);
-        this.k = mp4Var;
-        mp4Var.setLayoutParams(new ViewGroup.LayoutParams(am.M(56.0f), am.M(48.0f)));
-        mp4Var.setPaddingRelative(am.M(16.0f), am.M(f2), am.M(16.0f), am.M(f2));
-        mp4Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        mp4Var.setImageDrawable(mutate2);
-        TextView textView = new TextView(context);
-        this.l = textView;
-        ah4.u(16.0f, 2131753742, 1, textView, null);
-        textView.setAlpha(0.0f);
-        View view2 = new View(context);
-        this.j = view2;
-        if (i4 == 0) {
-            int i5 = jwb.j5;
-            int w02 = jwb.w0(i5, ewbVar);
-            int i6 = jwb.i6;
-            i2 = M3;
-            pg0 f0 = jwb.f0(jwb.w0(i6, ewbVar), 1, -1);
-            dxb M4 = hxb.M(i6);
-            mp4Var.setBackground(f0);
-            hxb.j(mp4Var, f0, null, M4, ewbVar);
-            pg0 f02 = jwb.f0(jwb.w0(i6, ewbVar), 2, -1);
-            dxb M5 = hxb.M(i6);
-            frameLayout.setBackground(f02);
-            hxb.j(frameLayout, f02, null, M5, ewbVar);
-            hxb.i(view2, hxb.K(0.4f, i5), ewbVar);
-            w0 = w02;
+        return (int) (min * f2);
+    }
+
+    public static void k(RectF rectF, int i, int i2) {
+        float f;
+        float n;
+        float n2;
+        if (i > 0 && i2 > 0) {
+            f = i2 / i;
         } else {
-            i2 = M3;
-            if (i4 == 2) {
-                mp4Var.setBackground(jwb.f0(553648127, 1, -1));
-                frameLayout.setBackground(jwb.f0(553648127, 2, -1));
-                view2.setBackgroundColor(553648127);
-                w0 = -328966;
-            } else {
-                w0 = jwb.w0(jwb.G6, ewbVar);
-                int i7 = jwb.i6;
-                pg0 f03 = jwb.f0(jwb.w0(i7, ewbVar), 1, -1);
-                dxb M6 = hxb.M(i7);
-                mp4Var.setBackground(f03);
-                hxb.j(mp4Var, f03, null, M6, ewbVar);
-                pg0 f04 = jwb.f0(jwb.w0(i7, ewbVar), 2, -1);
-                dxb M7 = hxb.M(i7);
-                frameLayout.setBackground(f04);
-                hxb.j(frameLayout, f04, null, M7, ewbVar);
-                hxb.h(jwb.d7, ewbVar, view2);
-            }
+            f = 0.5625f;
         }
-        mutate2.setTint(w0);
-        mutate.setTint(w0);
-        animatedVectorDrawable.setTint(w0);
-        animatedVectorDrawable2.setTint(w0);
-        textView.setTextColor(w0);
-        if (i4 != 2) {
-            if (i4 == 0) {
-                i3 = jwb.j5;
-            } else {
-                i3 = jwb.G6;
-            }
-            hxb.X(textView, i3, ewbVar);
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            hxb.x(mp4Var, mutate2, i3, ewbVar, mode);
-            hxb.x(mp4Var, mutate, i3, ewbVar, mode);
-            hxb.x(mp4Var, animatedVectorDrawable, i3, ewbVar, mode);
-            hxb.x(mp4Var, animatedVectorDrawable2, i3, ewbVar, mode);
-        }
-        mp4Var.setOnClickListener(new hp4(this, (byte) 2));
-        frameLayout.addView(mp4Var, b1f.e(-2, -2, 19));
-        frameLayout.addView(textView, b1f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
-        frameLayout.addView(view2, b1f.a(-1.0f, f / am.p, 55));
-        mp4Var.measure(0, 0);
-        this.H = new Size(mp4Var.getMeasuredWidth(), mp4Var.getMeasuredHeight());
-        this.g = new xwb((byte) 6, context, this);
-        this.q = new qp4(this, context, i2);
-        final pp4 pp4Var = new pp4(this);
-        pp4Var.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        pp4Var.setDivider(null);
-        pp4Var.setDividerHeight(0);
-        lp4 lp4Var = new lp4(this, context);
-        pp4Var.setPadding(0, am.M(4.0f), 0, am.M(2.0f));
-        pp4Var.setClipToPadding(false);
-        pp4Var.setAdapter((ListAdapter) lp4Var);
-        pp4Var.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public final void onItemClick(AdapterView adapterView, View view3, int i8, long j) {
-                MenuItem menuItem = (MenuItem) pp4Var.getAdapter().getItem(i8);
-                rp4 rp4Var = rp4.this;
-                tp4 tp4Var2 = rp4Var.Q;
-                if (tp4Var2.j != null && tp4.r.contains(Integer.valueOf(menuItem.getItemId()))) {
-                    int i9 = -rp4Var.P;
-                    rp4Var.P = i9;
-                    am.D3(i9, view3, null);
-                    gy0.APP_ERROR.a();
-                    tp4Var2.j.run();
-                    return;
-                }
-                MenuItem.OnMenuItemClickListener onMenuItemClickListener = rp4Var.K;
-                if (onMenuItemClickListener != null) {
-                    onMenuItemClickListener.onMenuItemClick(menuItem);
-                }
-            }
-        });
-        this.h = pp4Var;
-        ge geVar = new ge(this, (byte) 1);
-        AnimationSet animationSet = new AnimationSet(true);
-        this.y = animationSet;
-        animationSet.setAnimationListener(geVar);
-        AnimationSet animationSet2 = new AnimationSet(true);
-        this.z = animationSet2;
-        animationSet2.setAnimationListener(geVar);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, View.ALPHA, 0.0f, 1.0f).setDuration(150L));
-        this.v = animatorSet;
-        this.w = tp4.a(relativeLayout, 150, new np4(this, (byte) 0));
-        this.x = tp4.a(relativeLayout, 0, new np4(this, (byte) 1));
-    }
-
-    public static void l(View view, int i, int i2) {
-        view.setMinimumWidth(i);
-        view.setMinimumHeight(i2);
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (layoutParams == null) {
-            layoutParams = new ViewGroup.LayoutParams(0, 0);
-        }
-        layoutParams.width = i;
-        layoutParams.height = i2;
-        view.setLayoutParams(layoutParams);
-    }
-
-    public static void m(View view, Size size) {
-        l(view, size.getWidth(), size.getHeight());
-    }
-
-    public final int a(int i) {
-        int i2;
-        int max = Math.max(2, i);
-        pp4 pp4Var = this.h;
-        int min = Math.min(4, Math.min(max, pp4Var.getCount()));
-        int count = pp4Var.getCount();
-        int i3 = this.E;
-        if (min < count) {
-            i2 = (int) (i3 * 0.5f);
+        SharedPreferences sharedPreferences = (SharedPreferences) pd3.z(false).b;
+        float f2 = sharedPreferences.getFloat("scale_factor", 1.0f);
+        float j = j(f) * f2;
+        float j2 = ((int) (j(f) * f)) * f2;
+        float f3 = sharedPreferences.getFloat("x", -1.0f);
+        float f4 = sharedPreferences.getFloat("y", -1.0f);
+        if (f3 != -1.0f) {
+            n = p(f3, j);
         } else {
-            i2 = 0;
+            n = (bm.q.x - j) - n();
         }
-        return this.H.getHeight() + (min * i3) + i2;
+        if (f4 != -1.0f) {
+            n2 = e(f4, j2);
+        } else {
+            n2 = n();
+        }
+        float f5 = n2 + bm.m;
+        rectF.set(n, f5, j + n, j2 + f5);
     }
 
-    public final void b() {
-        this.f.clearAnimation();
-        this.g.animate().cancel();
-        this.h.animate().cancel();
-        this.o.stop();
-        this.p.stop();
+    public static float n() {
+        return bm.M(16.0f);
     }
 
-    public final int c() {
-        int i = this.O;
-        if (i < 150) {
-            return 200;
+    public static float p(float f, float f2) {
+        float f3 = (f2 / 2.0f) + f;
+        int i = bm.q.x;
+        if (f3 >= i / 2.0f) {
+            return (i - f2) - n();
         }
-        if (i > 300) {
-            return 300;
-        }
-        return 250;
+        return n();
     }
 
-    public final boolean d() {
+    public final void a() {
         boolean z;
-        boolean z2;
-        AnimationSet animationSet = this.y;
-        if (animationSet.hasStarted() && !animationSet.hasEnded()) {
+        Context context;
+        int i;
+        if (this.h) {
+            return;
+        }
+        if (!this.d && this.b.S() && Settings.canDrawOverlays(this.c)) {
             z = true;
         } else {
             z = false;
         }
-        AnimationSet animationSet2 = this.z;
-        if (animationSet2.hasStarted() && !animationSet2.hasEnded()) {
-            z2 = true;
+        this.g = z;
+        if (z) {
+            context = a.b;
         } else {
-            z2 = false;
+            context = this.c;
         }
-        if (!z && !z2) {
-            return false;
+        this.e = (WindowManager) context.getSystemService("window");
+        WindowManager.LayoutParams layoutParams = this.f;
+        layoutParams.token = null;
+        layoutParams.gravity = 51;
+        layoutParams.format = -3;
+        if (this.g) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                i = 2038;
+            } else {
+                i = 2002;
+            }
+            layoutParams.type = i;
+        } else {
+            layoutParams.type = 2;
         }
-        return true;
+        boolean F = this.b.F();
+        this.i = F;
+        WindowManager.LayoutParams layoutParams2 = this.f;
+        layoutParams2.flags = 520;
+        if (F) {
+            layoutParams2.flags = 8712;
+        }
+        layoutParams2.dimAmount = 0.0f;
+        layoutParams2.width = this.A;
+        layoutParams2.height = this.B;
+        layoutParams2.x = (int) this.E;
+        layoutParams2.y = (int) this.F;
+        try {
+            bm.v3(this.e, this.j, layoutParams2);
+            this.e.addView(this.j, this.f);
+            this.h = true;
+            bf3.h("floating window added, overlay=" + this.g);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
-    public final boolean e() {
-        if (!this.F && !this.G) {
+    public final boolean b() {
+        if (!this.N && !this.K && !this.u && !this.s.isInProgress() && this.R) {
             return true;
         }
         return false;
     }
 
-    public final void f() {
-        boolean z = this.N;
-        Interpolator interpolator = this.t;
-        pp4 pp4Var = this.h;
-        xwb xwbVar = this.g;
-        op4 op4Var = this.r;
-        Interpolator interpolator2 = this.s;
-        FrameLayout frameLayout = this.i;
-        RelativeLayout relativeLayout = this.f;
-        mp4 mp4Var = this.k;
-        if (z) {
-            AnimatedVectorDrawable animatedVectorDrawable = this.p;
-            mp4Var.setImageDrawable(animatedVectorDrawable);
-            animatedVectorDrawable.start();
-            int width = this.J.getWidth();
-            int width2 = relativeLayout.getWidth();
-            float x = relativeLayout.getX();
-            jp4 jp4Var = new jp4(this, width, width2, x, relativeLayout.getWidth() + x, (byte) 3);
-            jp4 jp4Var2 = new jp4(this, this.J.getHeight(), relativeLayout.getHeight(), relativeLayout.getY() + relativeLayout.getHeight(), (byte) 0);
-            float x2 = frameLayout.getX();
-            kp4 kp4Var = new kp4(this, x2, (width2 + x2) - mp4Var.getWidth(), width2, (byte) 0);
-            jp4Var.setInterpolator(interpolator2);
-            jp4Var.setDuration(c());
-            jp4Var2.setInterpolator(op4Var);
-            jp4Var2.setDuration(c());
-            kp4Var.setInterpolator(interpolator2);
-            kp4Var.setDuration(c());
-            AnimationSet animationSet = this.z;
-            animationSet.getAnimations().clear();
-            animationSet.addAnimation(jp4Var);
-            animationSet.addAnimation(jp4Var2);
-            animationSet.addAnimation(kp4Var);
-            relativeLayout.startAnimation(animationSet);
-            this.N = false;
-            n();
-            xwbVar.animate().alpha(1.0f).withLayer().setInterpolator(this.u).setDuration(100L).start();
-            pp4Var.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(150L).start();
+    public final boolean c() {
+        an8 an8Var = this.b;
+        if (!an8Var.C2()) {
+            return false;
+        }
+        long n = an8Var.n();
+        long duration = an8Var.getDuration();
+        if (n == -9223372036854775807L || duration < 15000) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void d() {
+        ValueAnimator valueAnimator = this.y;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.z) {
+            bm.r(this.V);
+            this.z = false;
+        }
+        bm.r(this.U);
+        bm.r(this.T);
+        pp4 pp4Var = this.r;
+        if (pp4Var != null) {
+            pp4Var.removeCallbacks(pp4Var.b);
+        }
+        this.R = false;
+        this.u = false;
+        this.w = null;
+        this.b.P0();
+    }
+
+    public final void f(dl8 dl8Var) {
+        m();
+        en8 en8Var = this.l;
+        this.l = null;
+        if (en8Var != null) {
+            bm.E2(en8Var);
+        }
+        View view = this.m;
+        if (view != null) {
+            bm.E2(view);
+            this.m = null;
+        }
+        dl8Var.run();
+        if (en8Var != null) {
+            SurfaceTexture surfaceTexture = en8Var.a;
+            en8Var.a = null;
+            if (surfaceTexture != null) {
+                surfaceTexture.release();
+            }
+        }
+    }
+
+    public final void g(RectF rectF) {
+        qp4 qp4Var = this.j;
+        if (qp4Var != null && qp4Var.isAttachedToWindow()) {
+            int[] iArr = new int[2];
+            this.j.getLocationOnScreen(iArr);
+            int i = iArr[0];
+            int i2 = iArr[1];
+            rectF.set(i, i2, i + this.A, i2 + this.B);
             return;
         }
-        AnimatedVectorDrawable animatedVectorDrawable2 = this.o;
-        mp4Var.setImageDrawable(animatedVectorDrawable2);
-        animatedVectorDrawable2.start();
-        int width3 = this.I.getWidth();
-        int height = this.I.getHeight();
-        int width4 = relativeLayout.getWidth();
-        int height2 = relativeLayout.getHeight();
-        float y = relativeLayout.getY();
-        float x3 = relativeLayout.getX();
-        jp4 jp4Var3 = new jp4(this, width3, width4, x3, x3 + relativeLayout.getWidth(), (byte) 1);
-        jp4 jp4Var4 = new jp4(this, height, height2, y, (byte) 2);
-        float x4 = frameLayout.getX();
-        kp4 kp4Var2 = new kp4(this, x4, mp4Var.getWidth() + (x4 - width3), width4, (byte) 1);
-        jp4Var3.setInterpolator(op4Var);
-        jp4Var3.setDuration(c());
-        jp4Var4.setInterpolator(interpolator2);
-        jp4Var4.setDuration(c());
-        kp4Var2.setInterpolator(interpolator2);
-        kp4Var2.setDuration(c());
-        AnimationSet animationSet2 = this.y;
-        animationSet2.getAnimations().clear();
-        animationSet2.addAnimation(jp4Var3);
-        animationSet2.addAnimation(jp4Var4);
-        animationSet2.addAnimation(kp4Var2);
-        relativeLayout.startAnimation(animationSet2);
-        this.N = true;
-        n();
-        xwbVar.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(250L).start();
-        RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) frameLayout.getLayoutParams();
-        layoutParams.width = pp4Var.getWidth();
-        frameLayout.setLayoutParams(layoutParams);
-        pp4Var.setAlpha(1.0f);
+        float f = this.E;
+        float f2 = this.F + bm.m;
+        rectF.set(f, f2, this.A + f, this.B + f2);
     }
 
-    public final void g() {
-        if (this.M) {
-            RelativeLayout relativeLayout = this.f;
-            this.g.setY(relativeLayout.getHeight() - this.J.getHeight());
-            int height = relativeLayout.getHeight();
-            FrameLayout frameLayout = this.i;
-            frameLayout.setY(height - frameLayout.getHeight());
-            this.h.setY(relativeLayout.getHeight() - this.I.getHeight());
-        }
+    public final float h() {
+        return Math.max(Math.max(0.0f, -this.E), (this.E + this.A) - bm.q.x);
     }
 
-    public final void h() {
-        RelativeLayout relativeLayout = this.f;
-        relativeLayout.removeAllViews();
-        if (this.I != null) {
-            relativeLayout.addView(this.h);
-        }
-        relativeLayout.addView(this.g);
-        if (this.I != null) {
-            relativeLayout.addView(this.i);
-        }
-        k();
-        j();
-    }
-
-    public final void i(Rect rect) {
-        View view = this.b;
-        Rect rect2 = this.A;
-        view.getWindowVisibleDisplayFrame(rect2);
-        int centerX = rect.centerX();
-        PopupWindow popupWindow = this.c;
-        int min = Math.min(centerX - (popupWindow.getWidth() / 2), rect2.right - popupWindow.getWidth());
-        int i = rect.top;
-        int i2 = rect2.top;
-        int i3 = i - i2;
-        int i4 = rect2.bottom;
-        int i5 = rect.bottom;
-        int i6 = i4 - i5;
-        int i7 = this.e;
-        int i8 = i7 << 1;
-        int i9 = this.E;
-        int i10 = i9 + i8;
-        if (this.I != null) {
-            int a = a(2) + i8;
-            int i11 = (rect2.bottom - rect.top) + i10;
-            int i12 = (rect.bottom - rect2.top) + i10;
-            if (i3 >= a) {
-                o(i3 - i8);
-                i5 = rect.top - popupWindow.getHeight();
-                this.M = true;
-            } else if (i3 >= i10 && i11 >= a) {
-                o(i11 - i8);
-                i5 = rect.top - i10;
-                this.M = false;
-            } else if (i6 >= a) {
-                o(i6 - i8);
-                i5 = rect.bottom;
-                this.M = false;
-            } else if (i6 >= i10 && rect2.height() >= a) {
-                o(i12 - i8);
-                i5 = (rect.bottom + i10) - popupWindow.getHeight();
-                this.M = true;
-            } else {
-                o(rect2.height() - i8);
-                i5 = rect2.top;
-                this.M = false;
-            }
-        } else if (i3 >= i10) {
-            i5 = i - i10;
-        } else if (i6 < i10) {
-            if (i6 >= i9) {
-                i5 -= i7;
-            } else {
-                i5 = Math.max(i2, i - i10);
-            }
-        }
-        View rootView = view.getRootView();
-        int[] iArr = this.C;
-        rootView.getLocationOnScreen(iArr);
-        int i13 = iArr[0];
-        int i14 = iArr[1];
-        view.getRootView().getLocationInWindow(iArr);
-        this.B.set(Math.max(0, min - (i13 - iArr[0])), Math.max(0, i5 - (i14 - iArr[1])));
-    }
-
-    public final void j() {
-        int width;
-        int height;
-        if (this.N) {
-            width = this.I.getWidth();
-            height = this.I.getHeight();
+    public final int i() {
+        float f;
+        an8 an8Var = this.b;
+        int U0 = an8Var.U0();
+        int R1 = an8Var.R1();
+        if (U0 > 0 && R1 > 0) {
+            f = R1 / U0;
         } else {
-            width = this.J.getWidth();
-            height = this.J.getHeight();
+            f = 0.5625f;
         }
-        RelativeLayout relativeLayout = this.f;
-        this.D.set((int) relativeLayout.getX(), (int) relativeLayout.getY(), ((int) relativeLayout.getX()) + width, ((int) relativeLayout.getY()) + height);
+        return j(f);
     }
 
-    public final void k() {
-        FrameLayout frameLayout = this.i;
-        frameLayout.setEnabled(true);
-        pp4 pp4Var = this.h;
-        pp4Var.awakenScrollBars();
-        boolean z = this.N;
-        PopupWindow popupWindow = this.c;
-        mp4 mp4Var = this.k;
-        int i = this.d;
-        Size size = this.H;
-        int i2 = this.e;
-        RelativeLayout relativeLayout = this.f;
-        xwb xwbVar = this.g;
+    public final void l() {
+        if (this.b.k()) {
+            this.K = false;
+        }
+        u();
+        s();
+        t();
+        pp4 pp4Var = this.r;
+        if (pp4Var != null) {
+            pp4Var.invalidate();
+        }
+    }
+
+    public final void m() {
+        if (!this.h) {
+            return;
+        }
+        this.h = false;
+        try {
+            this.e.removeViewImmediate(this.j);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    public final void o() {
+        this.O = true;
+        d();
+        this.G.d();
+        this.H.d();
+        float f = this.E;
+        int i = this.A;
+        float f2 = bm.q.x;
+        if ((i / 2.0f) + f < f2 / 2.0f) {
+            f2 = -i;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, f2);
+        ofFloat.addUpdateListener(new yn1(this, this.j.getAlpha(), (byte) 5));
+        ofFloat.addListener(new mp4(this, (byte) 0));
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(f73.f);
+        ofFloat.start();
+    }
+
+    public final void q(boolean z) {
+        if (this.o == null) {
+            return;
+        }
+        float f = 1.0f;
+        float f2 = 0.0f;
+        if (!z) {
+            f2 = 1.0f;
+            f = 0.0f;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+        this.y = duration;
+        duration.setInterpolator(f73.f);
+        this.y.addUpdateListener(new kd4(this, (byte) 9));
+        this.y.addListener(new mp4(this, (byte) 1));
+        this.y.start();
+    }
+
+    public final void r() {
+        an8 an8Var = this.b;
+        if (an8Var.k()) {
+            an8Var.f();
+        } else {
+            if (this.K) {
+                an8Var.g(0L);
+                this.K = false;
+            }
+            an8Var.l();
+        }
+        l();
+        this.a.b.d();
+    }
+
+    public final void s() {
+        if (this.p == null) {
+            return;
+        }
+        lp4 lp4Var = this.U;
+        bm.r(lp4Var);
+        if (this.b.k()) {
+            this.p.setImageResource(2131232570);
+            bm.g3(lp4Var, 500L);
+            return;
+        }
+        boolean z = this.K;
+        ImageView imageView = this.p;
         if (z) {
-            Size size2 = this.I;
-            m(relativeLayout, size2);
-            xwbVar.setAlpha(0.0f);
-            xwbVar.setVisibility(4);
-            pp4Var.setAlpha(1.0f);
-            pp4Var.setVisibility(0);
-            mp4Var.setImageDrawable(this.m);
-            frameLayout.setContentDescription(jh6.M0(2131754834, null));
-            relativeLayout.setX((popupWindow.getWidth() - size2.getWidth()) - i);
-            xwbVar.setX(-relativeLayout.getX());
-            frameLayout.setX(0.0f);
-            pp4Var.setX(0.0f);
-            if (this.M) {
-                relativeLayout.setY(i2);
-                xwbVar.setY(size2.getHeight() - relativeLayout.getHeight());
-                frameLayout.setY(size2.getHeight() - size.getHeight());
-                pp4Var.setY(0.0f);
-                return;
-            }
-            relativeLayout.setY(i2);
-            xwbVar.setY(0.0f);
-            frameLayout.setY(0.0f);
-            pp4Var.setY(size.getHeight());
-            return;
+            imageView.setImageResource(2131232572);
+        } else {
+            imageView.setImageResource(2131232571);
         }
-        Size size3 = this.J;
-        m(relativeLayout, size3);
-        xwbVar.setAlpha(1.0f);
-        xwbVar.setVisibility(0);
-        pp4Var.setAlpha(0.0f);
-        pp4Var.setVisibility(4);
-        mp4Var.setImageDrawable(this.n);
-        frameLayout.setContentDescription(jh6.M0(2131754834, null));
-        if (this.I != null) {
-            relativeLayout.setX((popupWindow.getWidth() - size3.getWidth()) - i);
-            xwbVar.setX(0.0f);
-            frameLayout.setX(size3.getWidth() - size.getWidth());
-            pp4Var.setX(size3.getWidth() - this.I.getWidth());
-            if (this.M) {
-                relativeLayout.setY((this.I.getHeight() + i2) - size3.getHeight());
-                xwbVar.setY(0.0f);
-                frameLayout.setY(0.0f);
-                pp4Var.setY(size3.getHeight() - this.I.getHeight());
-                return;
-            }
-            relativeLayout.setY(i2);
-            xwbVar.setY(0.0f);
-            frameLayout.setY(0.0f);
-            pp4Var.setY(size.getHeight());
-            return;
-        }
-        relativeLayout.setX(i);
-        relativeLayout.setY(i2);
-        xwbVar.setX(0.0f);
-        xwbVar.setY(0.0f);
     }
 
-    public final void n() {
-        boolean z = this.N;
-        mp4 mp4Var = this.k;
-        FrameLayout frameLayout = this.i;
-        if (z) {
-            frameLayout.setClickable(true);
-            frameLayout.setOnClickListener(new hp4(this, (byte) 0));
-            mp4Var.setClickable(false);
-            mp4Var.setOnClickListener(null);
-            return;
+    public final void t() {
+        if (this.q != null && !this.K) {
+            an8 an8Var = this.b;
+            long duration = an8Var.getDuration();
+            if (duration > 0) {
+                this.L = ((float) an8Var.n()) / ((float) duration);
+            }
+            this.M = Math.max(this.M, an8Var.Z1());
+            this.q.invalidate();
         }
-        frameLayout.setClickable(false);
-        frameLayout.setOnClickListener(null);
-        mp4Var.setClickable(true);
-        mp4Var.setOnClickListener(new hp4(this, (byte) 1));
     }
 
-    public final void o(int i) {
-        if (this.I != null) {
-            int a = a((i - this.H.getHeight()) / this.E);
-            if (this.I.getHeight() != a) {
-                this.I = new Size(this.I.getWidth(), a);
-            }
-            m(this.h, this.I);
-            boolean z = this.N;
-            RelativeLayout relativeLayout = this.f;
-            if (z) {
-                m(relativeLayout, this.I);
-                if (this.M) {
-                    float height = this.I.getHeight() - a;
-                    relativeLayout.setY(relativeLayout.getY() + height);
-                    FrameLayout frameLayout = this.i;
-                    frameLayout.setY(frameLayout.getY() - height);
+    public final void u() {
+        if (this.h) {
+            boolean F = this.b.F();
+            boolean z = this.i;
+            if (F != z) {
+                this.i = !z;
+                WindowManager.LayoutParams layoutParams = this.f;
+                if (!z) {
+                    layoutParams.flags |= 8192;
+                } else {
+                    layoutParams.flags &= -8193;
                 }
-            } else {
-                m(relativeLayout, this.J);
+                v();
             }
-            p();
         }
     }
 
-    public final void p() {
-        int i;
-        Size size = this.J;
-        int i2 = 0;
-        if (size != null) {
-            i2 = Math.max(0, size.getWidth());
-            i = Math.max(0, this.J.getHeight());
-        } else {
-            i = 0;
-        }
-        Size size2 = this.I;
-        if (size2 != null) {
-            i2 = Math.max(i2, size2.getWidth());
-            i = Math.max(i, this.I.getHeight());
-        }
-        int i3 = i2 + (this.d << 1);
-        PopupWindow popupWindow = this.c;
-        popupWindow.setWidth(i3);
-        popupWindow.setHeight(i + (this.e << 1));
-        Size size3 = this.J;
-        if (size3 != null && this.I != null) {
-            int width = size3.getWidth() - this.I.getWidth();
-            int height = this.I.getHeight() - this.J.getHeight();
-            this.O = (int) (Math.sqrt((height * height) + (width * width)) / this.f.getContext().getResources().getDisplayMetrics().density);
+    public final void v() {
+        if (this.h) {
+            try {
+                this.e.updateViewLayout(this.j, this.f);
+            } catch (IllegalArgumentException unused) {
+                jza jzaVar = this.G;
+                if (jzaVar != null) {
+                    jzaVar.d();
+                    this.H.d();
+                }
+            }
         }
     }
 }

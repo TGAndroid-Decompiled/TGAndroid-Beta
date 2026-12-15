@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public class p27 extends n27 {
-    @Override
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return em1.f(context, str, bundle);
-    }
+import android.media.MediaRouter;
+public interface p27 {
+    void a(MediaRouter.RouteInfo routeInfo, int i);
+
+    void b(MediaRouter.RouteInfo routeInfo, int i);
 }

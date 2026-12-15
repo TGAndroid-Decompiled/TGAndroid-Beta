@@ -1,78 +1,28 @@
 package defpackage;
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
-public final class b73 extends DataSetObserver {
-    public final byte a;
-    public final Object b;
+import android.media.MediaCodec;
+import android.os.Build;
+public final class b73 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final a73 j;
 
-    public b73(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pnb pnbVar = (pnb) obj;
-                pnbVar.a = true;
-                pnbVar.notifyDataSetChanged();
-                return;
-            case 1:
-                kd6 kd6Var = (kd6) obj;
-                if (kd6Var.P.isShowing()) {
-                    kd6Var.f();
-                    return;
-                }
-                return;
-            case 2:
-                wz8 wz8Var = (wz8) obj;
-                ProfileActivity profileActivity = wz8Var.n;
-                int realCount = profileActivity.o0.getRealCount();
-                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
-                    profileActivity.B0 = (byte) 1;
-                }
-                wz8Var.a(false);
-                wz8Var.b(1.0f);
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        am.g3(new ok8(wz8Var, (byte) 22), 500L);
-                        return;
-                    } else {
-                        wz8Var.c();
-                        return;
-                    }
-                }
-                return;
-            default:
-                ((mqc) obj).f();
-                return;
+    public b73() {
+        a73 a73Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            a73Var = new a73(cryptoInfo);
+        } else {
+            a73Var = null;
         }
-    }
-
-    @Override
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pnb pnbVar = (pnb) obj;
-                pnbVar.a = false;
-                pnbVar.notifyDataSetInvalidated();
-                return;
-            case 1:
-                ((kd6) obj).dismiss();
-                return;
-            case 2:
-            default:
-                super.onInvalidated();
-                return;
-            case 3:
-                ((mqc) obj).f();
-                return;
-        }
+        this.j = a73Var;
     }
 }

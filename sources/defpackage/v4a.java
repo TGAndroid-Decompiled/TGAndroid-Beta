@@ -1,31 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-public final class v4a extends yn3 {
-    public final am3 J0;
-    public final Activity K0;
-    public final hl3 L0;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class v4a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public v4a(hl3 hl3Var, Activity activity, am3 am3Var, int i, int i2, he3 he3Var, boolean z, am3 am3Var2, Activity activity2) {
-        super(activity, am3Var, i, i2, he3Var, z);
-        this.L0 = hl3Var;
-        this.J0 = am3Var2;
-        this.K0 = activity2;
+    public v4a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override
-    public final void f() {
-        k3a k3aVar;
-        int i = this.C0;
-        super.f();
-        hl3 hl3Var = this.L0;
-        if (!hl3Var.L0 && (k3aVar = hl3Var.b0) != null) {
-            k3aVar.z0(0);
-            hl3Var.L0 = true;
+    public static v4a a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new v4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
         }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
+        return (v4a) b.get(Utilities.j(doa.l0, b.size() - 1, 0));
+    }
+
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(fi6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(fi6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(fi6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(fi6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new v4a(c, c2, c3));
+                i++;
+            }
         }
-        hl3Var.c0.e(false, false);
+        return d;
+    }
+
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
+        }
+        return null;
     }
 }

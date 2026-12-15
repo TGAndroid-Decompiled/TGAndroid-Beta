@@ -1,214 +1,164 @@
 package defpackage;
 
-import android.net.Uri;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-public final class mj2 {
-    public int a;
-    public int b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import org.telegram.tgnet.TLRPC;
+public final class mj2 extends mjc {
+    public final blc e;
+    public final long f;
+    public final ykc h;
+    public String n;
+    public fva r;
+    public boolean s = false;
 
-    public mj2(RecyclerView recyclerView) {
-        this.h = recyclerView;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = DesugarCollections.unmodifiableList(arrayList);
-        this.a = 2;
-        this.b = 2;
-    }
-
-    public final void a(zf9 zf9Var, boolean z) {
-        RecyclerView.n(zf9Var);
-        if (zf9Var.e(16384)) {
-            zf9Var.p(0, 16384);
-            qpc.l(zf9Var.a, null);
-        }
-        if (z) {
-            RecyclerView recyclerView = (RecyclerView) this.h;
-            df9 df9Var = recyclerView.x;
-            if (df9Var != null) {
-                df9Var.A(zf9Var);
-            }
-            if (recyclerView.v0 != null) {
-                recyclerView.f.v(zf9Var);
-            }
-        }
-        zf9Var.t = null;
-        rf9 rf9Var = (rf9) this.g;
-        if (rf9Var == null) {
-            rf9Var = new rf9();
-            this.g = rf9Var;
-        }
-        int i = zf9Var.f;
-        ArrayList arrayList = rf9Var.b(i).a;
-        if (((qf9) rf9Var.a.get(i)).b <= arrayList.size()) {
-            return;
-        }
-        zf9Var.o();
-        arrayList.add(zf9Var);
-    }
-
-    public final int b(int i) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        wf9 wf9Var = recyclerView.v0;
-        if (i >= 0 && i < wf9Var.b()) {
-            if (!wf9Var.g) {
-                return i;
-            }
-            return recyclerView.d.f(i, 0);
-        }
-        StringBuilder m = gp9.m(i, "invalid position ", ". State item count is ");
-        m.append(wf9Var.b());
-        m.append(recyclerView.D());
-        throw new IndexOutOfBoundsException(m.toString());
-    }
-
-    public final mj2 c(z10 z10Var) {
-        return new mj2((sr4) this.c, (sr4) this.d, this.a, this.b, z10Var, (r30) this.f, (j0c) this.g, this.h);
-    }
-
-    public final boolean d() {
-        return Objects.equals(((sr4) this.c).t, "audio/raw");
-    }
-
-    public final void e(df9 df9Var, df9 df9Var2) {
-        ((ArrayList) this.c).clear();
-        f();
-        rf9 rf9Var = (rf9) this.g;
-        if (rf9Var == null) {
-            rf9Var = new rf9();
-            this.g = rf9Var;
-        }
-        if (df9Var != null) {
-            rf9Var.b--;
-        }
-        if (rf9Var.b == 0) {
-            rf9Var.a();
-        }
-        if (df9Var2 != null) {
-            rf9Var.b++;
-        }
-    }
-
-    public final void f() {
-        ArrayList arrayList = (ArrayList) this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            g(size);
-        }
-        arrayList.clear();
-        int[] iArr = RecyclerView.R0;
-        po poVar = ((RecyclerView) this.h).u0;
-        int[] iArr2 = poVar.b;
-        if (iArr2 != null) {
-            Arrays.fill(iArr2, -1);
-        }
-        poVar.e = 0;
-    }
-
-    public final void g(int i) {
-        ArrayList arrayList = (ArrayList) this.e;
-        a((zf9) arrayList.get(i), true);
-        arrayList.remove(i);
-    }
-
-    public final void h(View view) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        zf9 V = RecyclerView.V(view);
-        if (V.l()) {
-            recyclerView.removeDetachedView(view, false);
-        }
-        if (V.k()) {
-            V.p.l(V);
-        } else if (V.s()) {
-            V.l &= -33;
-        }
-        i(V);
-        if (recyclerView.d0 != null && !V.i()) {
-            recyclerView.d0.f(V);
-        }
-    }
-
-    public final void i(defpackage.zf9 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj2.i(zf9):void");
-    }
-
-    public final void j(View view) {
-        if9 if9Var;
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        zf9 V = RecyclerView.V(view);
-        if (!V.e(12) && V.m() && (if9Var = recyclerView.d0) != null && !if9Var.c(V, V.d())) {
-            ArrayList arrayList = (ArrayList) this.d;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                this.d = arrayList;
-            }
-            V.p = this;
-            V.q = true;
-            arrayList.add(V);
-        } else if (V.h() && !V.j() && !recyclerView.x.b) {
-            ih6.i("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.D()));
+    public mj2(blc blcVar, long j, ykc ykcVar) {
+        this.e = blcVar;
+        this.f = j;
+        this.h = ykcVar;
+        lj2 lj2Var = new lj2(this, (byte) 0);
+        if (blcVar.b) {
+            lj2Var.run();
         } else {
-            V.p = this;
-            V.q = false;
-            ((ArrayList) this.c).add(V);
+            blcVar.e.add(lj2Var);
         }
     }
 
-    public final defpackage.zf9 k(int r29, long r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj2.k(int, long):zf9");
-    }
-
-    public final void l(zf9 zf9Var) {
-        if (zf9Var.q) {
-            ((ArrayList) this.d).remove(zf9Var);
-        } else {
-            ((ArrayList) this.c).remove(zf9Var);
-        }
-        zf9Var.p = null;
-        zf9Var.q = false;
-        zf9Var.l &= -33;
-    }
-
-    public final void m() {
+    @Override
+    public final void a0(ArrayList arrayList, kjc kjcVar) {
         int i;
-        ArrayList arrayList = (ArrayList) this.e;
-        kf9 kf9Var = ((RecyclerView) this.h).y;
-        if (kf9Var != null) {
-            i = kf9Var.i;
-        } else {
-            i = 0;
+        boolean z;
+        boolean isEmpty = TextUtils.isEmpty(this.n);
+        long j = this.f;
+        if (isEmpty && j != 0) {
+            zhc c = zhc.c(1, 2131232063, fi6.M0(2131751194, null));
+            c.s = true;
+            arrayList.add(c);
+            arrayList.add(zhc.E(null));
         }
-        this.b = this.a + i;
-        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
-            g(size);
+        if (TextUtils.isEmpty(this.n)) {
+            arrayList.add(zhc.v(fi6.M0(2131751193, null)));
+        }
+        ArrayList arrayList2 = this.e.d;
+        int size = arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList2.get(i3);
+            i3++;
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            if (chat != null && !bf2.n0(chat)) {
+                i2++;
+                if (!TextUtils.isEmpty(this.n)) {
+                    String lowerCase = this.n.toLowerCase();
+                    String L3 = bm.L3(lowerCase);
+                    String lowerCase2 = chat.title.toLowerCase();
+                    String L32 = bm.L3(lowerCase2);
+                    if (!lowerCase2.startsWith(lowerCase) && !ms9.s(" ", lowerCase, lowerCase2) && !L32.startsWith(L3) && !L32.contains(" ".concat(L3))) {
+                    }
+                }
+                long j2 = chat.id;
+                zhc zhcVar = new zhc(11);
+                zhcVar.x = true;
+                zhcVar.y = -j2;
+                if (j == j2) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                zhcVar.N(z);
+                arrayList.add(zhcVar);
+            }
+        }
+        if (TextUtils.isEmpty(this.n) && i2 == 0) {
+            zhc c2 = zhc.c(2, 2131232099, fi6.M0(2131751191, null));
+            c2.r = true;
+            arrayList.add(c2);
+        }
+        arrayList.add(zhc.E(null));
+        fva fvaVar = this.r;
+        if (fvaVar != null) {
+            if (i2 > 5) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            fvaVar.setVisibility(i);
         }
     }
 
-    public mj2(sr4 sr4Var, sr4 sr4Var2, int i, int i2, z10 z10Var, r30 r30Var, j0c j0cVar, Object obj) {
-        this.c = sr4Var;
-        this.d = sr4Var2;
-        this.a = i;
-        this.b = i2;
-        this.e = z10Var;
-        this.f = r30Var;
-        this.g = j0cVar;
-        this.h = obj;
+    @Override
+    public final CharSequence b0() {
+        return fi6.M0(2131751190, null);
     }
 
-    public mj2(String str, Uri uri, String str2) {
-        this.c = str;
-        this.g = uri;
-        this.d = str2;
+    @Override
+    public final void c0(zhc zhcVar, View view) {
+        int i = zhcVar.d;
+        ykc ykcVar = this.h;
+        if (i == 1) {
+            ykcVar.a(null);
+            finishFragment();
+        } else if (i == 2) {
+            this.s = true;
+            SharedPreferences e1 = ij7.e1();
+            boolean z = o21.a;
+            presentFragment(new x8(0));
+            e1.edit().putBoolean("channel_intro", true).apply();
+        } else if (zhcVar.a == 12) {
+            finishFragment();
+            ykcVar.a(getMessagesController().M0(Long.valueOf(-zhcVar.y)));
+        }
+    }
+
+    @Override
+    public final View createView(Context context) {
+        eva D = this.simpleActionBar.D();
+        getResourceProvider();
+        fva a = D.a(0, 2131232512);
+        a.N();
+        a.E0 = new y20(this, (byte) 6);
+        this.r = a;
+        a.setSearchFieldHint(fi6.M0(2131745476, null));
+        this.r.setContentDescription(fi6.M0(2131745476, null));
+        this.r.setVisibility(8);
+        setHasOwnBackground(true);
+        super.createView(context);
+        this.a.y1();
+        this.a.setSectionsDrawBackground(true);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean d0(zhc zhcVar, View view) {
+        return false;
+    }
+
+    @Override
+    public final ag9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        if (this.s) {
+            blc blcVar = this.e;
+            blcVar.b = false;
+            blcVar.e.add(new lj2(this, (byte) 1));
+            this.s = false;
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

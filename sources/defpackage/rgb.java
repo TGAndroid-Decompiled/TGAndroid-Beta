@@ -1,17 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class rgb extends zb6 {
-    public final tgb u0;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class rgb extends FrameLayout {
+    public bf8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final wlb e;
 
-    public rgb(tgb tgbVar, Context context, float f) {
-        super(context, f);
-        this.u0 = tgbVar;
+    public rgb(wlb wlbVar, Context context) {
+        super(context);
+        this.e = wlbVar;
+    }
+
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
+        }
     }
 
     @Override
-    public final void invalidate() {
-        this.u0.d.invalidate();
-        super.invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        if (!this.d) {
+            return;
+        }
+        super.dispatchDraw(canvas);
     }
 }

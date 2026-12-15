@@ -1,105 +1,88 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class nj6 extends o64 {
-    public final Paint n;
-    private Path r;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class nj6 extends yh0 {
+    public final Context x;
+    public final rxb y;
 
-    public nj6(oj6 oj6Var, Context context) {
-        super(oj6Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public nj6(rxb rxbVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = rxbVar;
+        new oo4(context, null).setIsSingleCell(true);
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = am.M(19.5f);
-        float M2 = am.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float y = kq1.y(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
-            return 1;
+    public final boolean D(bh9 bh9Var) {
+        return true;
+    }
+
+    public final TLRPC.TL_messageMediaVenue H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty() && i - 1 >= 0 && i2 < arrayList.size()) {
+            return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
         }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
-            return 2;
+        return null;
+    }
+
+    @Override
+    public final int b() {
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            if (this.w) {
+                return 3;
+            }
+            return 0;
+        }
+        return arrayList.size() + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0 && !this.f.isEmpty()) {
+            return 1;
         }
         return 0;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    public final void t(bh9 bh9Var, int i) {
+        int i2;
+        int i3 = bh9Var.f;
+        View view = bh9Var.a;
+        boolean z = true;
+        if (i3 == 0) {
+            TLRPC.TL_messageMediaVenue H = H(i);
+            pj6 pj6Var = (pj6) view;
+            if (H != null) {
+                i2 = 2;
+            } else {
+                i2 = i;
+            }
+            if (i == b() - 1) {
+                z = false;
+            }
+            pj6Var.a(H, i2, z, false);
+        } else if (i3 == 1) {
+            ((sb5) view).setText(fi6.M0(2131748470, null));
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+    }
+
+    @Override
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View sb5Var;
+        rxb rxbVar = this.y;
+        Context context = this.x;
+        if (i == 0) {
+            sb5Var = new pj6(context, rxbVar);
         } else {
-            canvas2 = canvas;
+            sb5Var = new sb5(context, rxbVar);
         }
-        float O = am.O(5.66f);
-        float M = am.M(2.0f) + O + am.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = am.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = am.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - am.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - am.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (am.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + am.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        return new bh9(sb5Var);
     }
 }

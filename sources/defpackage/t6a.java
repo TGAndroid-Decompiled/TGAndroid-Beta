@@ -1,248 +1,63 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Locale;
-public final class t6a extends Drawable {
-    public final boolean a;
-    public final Runnable b;
-    public final Paint c = new Paint(1);
-    public final Paint d;
-    public z99 e;
-    private final Path f;
-    public final ysb g;
-    private final Path h;
-    private final Path i;
-    public boolean j;
-    public int k;
-    public final fn l;
-    public final fn m;
-    public final fn n;
-    public final fn o;
-    public final bn4 p;
-    public boolean q;
-    public final RectF r;
-    public final RectF s;
-    public float t;
-    public long u;
-    public float v;
-    public boolean w;
-    public final mw9 x;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class t6a extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public t6a(Runnable runnable, boolean z) {
-        boolean z2 = true;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.f = path;
-        this.g = new ysb(jh6.M0(2131745331, null), 14.0f, null);
-        Path path2 = new Path();
-        this.h = path2;
-        Path path3 = new Path();
-        this.i = path3;
-        this.k = 1;
-        this.r = new RectF();
-        this.s = new RectF();
-        this.x = new mw9(this, (byte) 18);
-        this.b = runnable;
-        this.a = z;
-        r63 r63Var = r63.h;
-        fn fnVar = new fn(runnable, 360L, r63Var, 0);
-        this.l = fnVar;
-        fnVar.e(true, 0.0f);
-        this.m = new fn(runnable, 320L, r63Var, 0);
-        this.n = new fn(runnable, 200L, r63Var, 0);
-        fn fnVar2 = new fn(runnable, 360L, r63Var, 0);
-        this.o = fnVar2;
-        fnVar2.e(true, 0.0f);
-        bn4 bn4Var = new bn4(runnable);
-        this.p = bn4Var;
-        bn4Var.B = 0.3f;
-        bn4Var.m(0.4f, 650L, 1.6f, r63Var);
-        bn4Var.x(am.q1("fonts/num.otf"));
-        bn4Var.w(am.M(16.0f));
-        c(false, 2.0f);
-        bn4Var.u(-1);
-        bn4Var.b = 17;
-        paint.setPathEffect(new CornerPathEffect(am.M(1.66f)));
-        path2.moveTo(am.M(8.66f), -am.M(6.33f));
-        path2.lineTo(0.0f, 0.0f);
-        path2.lineTo(am.M(8.66f), am.M(6.33f));
-        path2.close();
-        path3.moveTo(0.0f, -am.M(6.33f));
-        path3.lineTo(am.M(8.66f), 0.0f);
-        path3.lineTo(0.0f, am.M(6.33f));
-        path3.close();
-        this.q = (z || li7.e1().getBoolean("seekSpeedHintShowed", false)) ? false : z2;
-        path.moveTo(-am.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -am.M(6.33f));
-        path.lineTo(am.M(6.5f), 0.0f);
-        path.close();
-    }
-
-    public final boolean a() {
-        if (!this.j && this.l.c <= 0.0f) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void b(boolean z) {
-        this.j = z;
-        this.b.run();
-        z99 z99Var = this.e;
-        if (z99Var != null && this.q) {
-            if (z) {
-                z99Var.D(false);
-            } else {
-                z99Var.stop();
-            }
-        }
-    }
-
-    public final void c(boolean z, float f) {
-        int i;
-        if (Math.floor(this.v * 10.0f) != Math.floor(10.0f * f)) {
-            bn4 bn4Var = this.p;
-            bn4Var.a();
-            bn4Var.t(String.format(Locale.US, "%.1fx", Float.valueOf(Math.abs(f))), z, true);
-            this.v = f;
-        }
-        if (f > 0.0f) {
-            i = 1;
-        } else {
-            i = -1;
-        }
-        this.k = i;
-        if (!z) {
-            this.m.e(true, i);
-        }
-        this.b.run();
-        if (this.q && Math.abs(f) > 3.0f && !this.w) {
-            this.w = true;
-            am.g3(this.x, 2500L);
-            li7.e1().edit().putBoolean("seekSpeedHintShowed", true).apply();
+    public t6a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        boolean z;
-        Rect bounds = getBounds();
-        float c = this.p.c() + am.M(46.0f);
-        float d = this.l.d(this.j);
-        float e = this.m.e(false, this.k);
-        if (d > 0.0f) {
-            float e2 = this.n.e(false, Math.abs(this.v));
-            long currentTimeMillis = System.currentTimeMillis();
-            float min = Math.min(0.016f, ((float) (currentTimeMillis - this.u)) / 1000.0f);
-            this.u = currentTimeMillis;
-            this.t = (Math.min(e2, 4.0f) * 1.5f * min) + this.t;
-            this.b.run();
-            float f = c / 2.0f;
-            this.r.set(bounds.centerX() - f, am.M(9.0f) + bounds.top, bounds.centerX() + f, am.M(37.0f) + bounds.top);
-            canvas.save();
-            float f2 = d * 0.4f;
-            float f3 = 0.6f + f2;
-            if (bounds.width() < am.q.x * 0.7f) {
-                f3 *= 0.75f;
-                if (this.a) {
-                    canvas.translate(-am.M(45.0f), 0.0f);
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new w09(this, (byte) 13));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new b29(this, (byte) 24));
                 }
-            }
-            canvas.scale(f3, f3, this.r.centerX(), this.r.top);
-            canvas.translate(0.0f, (1.0f - d) * (-am.M(15.0f)));
-            canvas.clipRect(this.r);
-            this.c.setColor(jwb.r1(f2, -16777216));
-            RectF rectF = this.r;
-            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, this.r.height() / 2.0f, this.c);
-            this.p.p(this.r);
-            canvas.save();
-            float f4 = -e;
-            canvas.translate(((this.r.centerX() - f) + am.M(9.0f)) - ((1.0f - Math.max(0.0f, f4)) * am.M(30.0f)), this.r.centerY());
-            this.d.setColor(jwb.r1(((((((float) Math.sin(this.t * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, f4) * d, -1));
-            canvas.drawPath(this.h, this.d);
-            canvas.translate(am.M(10.66f), 0.0f);
-            this.d.setColor(jwb.r1(((((((float) Math.sin((this.t + 0.17f) * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, f4) * d, -1));
-            canvas.drawPath(this.h, this.d);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((-am.M(28.0f)) / 2.0f) * e, 0.0f);
-            bn4 bn4Var = this.p;
-            bn4Var.C = (int) (d * 255.0f);
-            bn4Var.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((1.0f - Math.max(0.0f, e)) * am.M(30.0f)) + ((this.r.centerX() + f) - am.M(30.0f)), this.r.centerY());
-            this.d.setColor(jwb.r1(((((((float) Math.sin(this.t * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, e) * d, -1));
-            canvas.drawPath(this.i, this.d);
-            canvas.translate(am.M(10.66f), 0.0f);
-            this.d.setColor(jwb.r1(((((((float) Math.sin((this.t - 0.17f) * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, e) * d, -1));
-            canvas.drawPath(this.i, this.d);
-            canvas.restore();
-            canvas.restore();
-            fn fnVar = this.o;
-            if (this.q && this.j) {
-                z = true;
-            } else {
-                z = false;
-            }
-            float d2 = fnVar.d(z);
-            if (d2 > 0.0f) {
-                if (this.e == null) {
-                    z99 z99Var = new z99(2131624189, am.M(24.0f), am.M(24.0f), true, null);
-                    this.e = z99Var;
-                    z99Var.F(true);
-                    this.e.setCallback(new jo(this, (byte) 10));
-                    this.e.G(1);
-                    this.e.start();
-                }
-                float M = this.g.c + am.M(54.0f);
-                RectF rectF2 = this.s;
-                float f5 = M / 2.0f;
-                float centerX = bounds.centerX() - f5;
-                RectF rectF3 = this.r;
-                float height = (rectF3.height() * d) + rectF3.top + am.M(11.0f);
-                float centerX2 = bounds.centerX() + f5;
-                RectF rectF4 = this.r;
-                rectF2.set(centerX, height, centerX2, (rectF4.height() * d) + rectF4.top + am.M(11.0f) + am.M(32.0f));
-                canvas.save();
-                float f6 = (0.25f * d2) + 0.75f;
-                canvas.scale(f6, f6, this.s.centerX(), this.s.top);
-                this.c.setColor(jwb.r1(d2 * 0.4f, -16777216));
-                canvas.save();
-                canvas.translate(this.s.centerX(), this.s.top);
-                canvas.drawPath(this.f, this.c);
-                canvas.restore();
-                canvas.drawRoundRect(this.s, am.M(8.0f), am.M(8.0f), this.c);
-                this.e.setBounds(am.M(11.0f) + ((int) this.s.left), ((int) this.s.centerY()) - (am.M(24.0f) / 2), am.M(35.0f) + ((int) this.s.left), (am.M(24.0f) / 2) + ((int) this.s.centerY()));
-                this.e.setAlpha((int) (255.0f * d2));
-                if (!this.e.l0) {
-                    this.e.D(true);
-                }
-                this.e.draw(canvas);
-                this.g.c(this.s.left + am.M(39.0f), this.s.centerY(), d2, -1, canvas);
-                canvas.restore();
-            }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new w09(this, (byte) 14));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new b29(this, (byte) 25));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+        }
     }
 }

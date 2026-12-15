@@ -1,136 +1,128 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class yb extends rhc {
-    public final byte Q;
-    public final Object R;
+public final class yb extends w4b {
+    public final byte r;
 
-    public yb(KeyEvent.Callback callback, ye9 ye9Var, Context context, int i, qkc qkcVar, ewb ewbVar, byte b) {
-        super(ye9Var, context, i, 0, false, qkcVar, ewbVar);
-        this.Q = b;
-        this.R = callback;
+    public yb(Context context, byte b) {
+        super(context);
+        this.r = b;
     }
 
     @Override
-    public final void t(zf9 zf9Var, int i) {
-        cf6 cf6Var;
-        hf6 hf6Var;
-        switch (this.Q) {
-            case 2:
-                super.t(zf9Var, i);
-                nc8 nc8Var = (nc8) this.R;
-                if (nc8Var.E) {
-                    View view = zf9Var.a;
-                    if ((view instanceof cf6) && (hf6Var = (cf6Var = (cf6) view).L) != null && hf6Var.a == nc8Var.y) {
-                        cf6Var.a();
-                        nc8Var.E = false;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.t(zf9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        ewb ewbVar;
-        ewb ewbVar2;
-        ewb ewbVar3;
-        byte b = this.Q;
-        Object obj = this.R;
-        switch (b) {
+    public final void a() {
+        switch (this.r) {
             case 0:
-                ec ecVar = (ec) obj;
-                if (i == 42) {
-                    Activity parentActivity = ecVar.getParentActivity();
-                    int i2 = jwb.L6;
-                    ewbVar = ((e) ecVar).resourceProvider;
-                    yk5 yk5Var = new yk5(parentActivity, i2, 21, 0, false, ewbVar);
-                    yk5Var.setHeight(25);
-                    return new zf9(yk5Var);
-                }
-                return super.x(viewGroup, i);
+                super.a();
+                v4b v4bVar = this.a;
+                v4bVar.q = true;
+                v4bVar.J = false;
+                v4bVar.K = true;
+                v4bVar.H = true;
+                v4bVar.c();
+                return;
             case 1:
-                wh1 wh1Var = (wh1) obj;
-                if (i == 42) {
-                    yk5 yk5Var2 = new yk5(wh1Var.getParentActivity(), jwb.L6, 21, 0, false, wh1.D0(wh1Var));
-                    yk5Var2.setHeight(25);
-                    return new zf9(yk5Var2);
-                }
-                return super.x(viewGroup, i);
+                super.a();
+                v4b v4bVar2 = this.a;
+                v4bVar2.q = true;
+                v4bVar2.J = false;
+                v4bVar2.K = true;
+                v4bVar2.H = true;
+                v4bVar2.c();
+                return;
             case 2:
-            default:
-                return super.x(viewGroup, i);
+                v4b v4bVar3 = this.a;
+                v4bVar3.q = true;
+                v4bVar3.J = false;
+                v4bVar3.H = true;
+                v4bVar3.I = true;
+                v4bVar3.k = bm.M(-14.0f);
+                v4b v4bVar4 = this.a;
+                v4bVar4.x = (short) 2000;
+                v4bVar4.y = (short) 3000;
+                v4bVar4.r = (byte) 16;
+                v4bVar4.G = false;
+                v4bVar4.N = 28;
+                v4bVar4.P = vxb.vk;
+                v4bVar4.c();
+                return;
             case 3:
-                al9 al9Var = (al9) obj;
-                if (i == 0) {
-                    return new zf9(new yk5(al9Var.getContext(), jwb.L6, 13, 12, 4, false, false, al9Var.H0));
-                }
-                if (i == 42) {
-                    return new zf9(new yk5(al9Var.getContext(), jwb.L6, 13, 12, 4, false, true, al9Var.H0));
-                }
-                return super.x(viewGroup, i);
+                v4b v4bVar5 = new v4b(50);
+                this.a = v4bVar5;
+                v4bVar5.N = 100;
+                v4bVar5.L = false;
+                v4bVar5.G = false;
+                v4bVar5.J = true;
+                v4bVar5.H = true;
+                v4bVar5.I = false;
+                v4bVar5.r = (byte) 4;
+                v4bVar5.w = 0.98f;
+                v4bVar5.v = 0.98f;
+                v4bVar5.u = 0.98f;
+                v4bVar5.c();
+                return;
             case 4:
-                t7b t7bVar = (t7b) obj;
-                if (i == 42) {
-                    Activity parentActivity2 = t7bVar.getParentActivity();
-                    int i3 = jwb.L6;
-                    ewbVar2 = ((e) t7bVar).resourceProvider;
-                    yk5 yk5Var3 = new yk5(parentActivity2, i3, 21, 0, false, ewbVar2);
-                    yk5Var3.setHeight(25);
-                    return new zf9(yk5Var3);
-                }
-                return super.x(viewGroup, i);
-            case 5:
-                cqb cqbVar = (cqb) obj;
-                if (i == 42) {
-                    Activity parentActivity3 = cqbVar.getParentActivity();
-                    int i4 = jwb.L6;
-                    ewbVar3 = ((e) cqbVar).resourceProvider;
-                    yk5 yk5Var4 = new yk5(parentActivity3, i4, 21, 0, false, ewbVar3);
-                    yk5Var4.setHeight(25);
-                    return new zf9(yk5Var4);
-                }
-                return super.x(viewGroup, i);
+                v4b v4bVar6 = this.a;
+                v4bVar6.q = true;
+                v4bVar6.J = false;
+                v4bVar6.H = true;
+                v4bVar6.I = true;
+                v4bVar6.k = bm.M(-14.0f);
+                v4b v4bVar7 = this.a;
+                v4bVar7.x = (short) 2000;
+                v4bVar7.y = (short) 3000;
+                v4bVar7.r = (byte) 16;
+                v4bVar7.G = false;
+                v4bVar7.N = 28;
+                v4bVar7.P = vxb.vk;
+                v4bVar7.c();
+                return;
+            default:
+                super.a();
+                v4b v4bVar8 = this.a;
+                v4bVar8.q = true;
+                v4bVar8.J = false;
+                v4bVar8.K = true;
+                v4bVar8.H = true;
+                v4bVar8.c();
+                return;
         }
     }
 
     @Override
-    public final void y(zf9 zf9Var) {
-        cf6 cf6Var;
-        hf6 hf6Var;
-        switch (this.Q) {
+    public final int getStarsRectWidth() {
+        switch (this.r) {
+            case 0:
+                return getMeasuredWidth();
+            case 1:
+                return getMeasuredWidth();
             case 2:
-                super.y(zf9Var);
-                nc8 nc8Var = (nc8) this.R;
-                if (nc8Var.E) {
-                    View view = zf9Var.a;
-                    if ((view instanceof cf6) && (hf6Var = (cf6Var = (cf6) view).L) != null && hf6Var.a == nc8Var.y) {
-                        cf6Var.a();
-                        nc8Var.E = false;
-                        return;
-                    }
-                    return;
-                }
-                return;
             default:
-                super.y(zf9Var);
-                return;
+                return super.getStarsRectWidth();
+            case 3:
+                return getMeasuredWidth();
         }
     }
 
-    public yb(p65 p65Var, ye9 ye9Var, Activity activity, int i, int i2, qkc qkcVar, ewb ewbVar, byte b) {
-        super(ye9Var, activity, i, i2, true, qkcVar, ewbVar);
-        this.Q = b;
-        this.R = p65Var;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.r) {
+            case 2:
+                super.onMeasure(i, i2);
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
+                return;
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 4:
+                super.onMeasure(i, i2);
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
+                return;
+            case 5:
+                super.onMeasure(i, i2);
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
+                return;
+        }
     }
 }

@@ -1,18 +1,25 @@
 package defpackage;
-public final class fa3 extends ez2 {
-    public Object a;
-    public int b;
-    public final ga3 c;
 
-    public fa3(ga3 ga3Var, dz2 dz2Var) {
-        super(dz2Var);
-        this.c = ga3Var;
+import java.io.IOException;
+public class fa3 extends IOException {
+    public final int a;
+
+    public fa3(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+    public fa3(Exception exc, int i) {
+        super(exc);
+        this.a = i;
+    }
+
+    public fa3(String str, int i) {
+        super(str);
+        this.a = i;
+    }
+
+    public fa3(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

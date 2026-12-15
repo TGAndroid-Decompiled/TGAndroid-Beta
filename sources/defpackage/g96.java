@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class g96 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final j96 b;
-    public final i96 c;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class g96 extends FrameLayout {
+    public TextView a;
 
-    public g96(j96 j96Var, i96 i96Var, byte b) {
-        this.a = b;
-        this.b = j96Var;
-        this.c = i96Var;
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(bm.M(54.0f), i));
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        i96 i96Var = this.c;
-        j96 j96Var = this.b;
-        switch (b) {
-            case 0:
-                i96Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                j96Var.invalidate();
-                return;
-            default:
-                j96Var.getClass();
-                i96Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                j96Var.invalidate();
-                return;
-        }
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
+    }
+
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-bm.M(10.0f)));
+    }
+
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
     }
 }

@@ -1,409 +1,289 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
+import android.graphics.Region;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-public final class t28 extends FrameLayout implements nu7 {
-    public static final List x = Arrays.asList(new q28(0, 1, 20, 0), new q28(0, 2, 20, 40), new q28(1, 0, 0, 20), new q28(1, 2, 60, 40), new q28(2, 0, 40, 20), new q28(2, 1, 40, 60));
-    public int a;
-    public final ca9 b;
-    public final ImageView c;
-    public final ImageView d;
-    public final View e;
-    public final s28 f;
-    public r28 h;
-    public int n;
-    public int r;
-    public int s;
-    public String w;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class t28 extends FrameLayout implements oxb {
+    public static final pva J;
+    public static final pva K;
+    public static final pva L;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final rxb H;
+    public float I;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final jza e;
+    public float f;
+    public final jza h;
+    public float n;
+    public final jza r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
 
-    public t28(Context context) {
+    static {
+        pva pvaVar = new pva(new ms7((byte) 10), new ms7((byte) 11));
+        pvaVar.c = 100.0f;
+        J = pvaVar;
+        pva pvaVar2 = new pva(new ms7((byte) 12), new ms7((byte) 13));
+        pvaVar2.c = 100.0f;
+        K = pvaVar2;
+        pva pvaVar3 = new pva(new ms7((byte) 14), new ms7((byte) 15));
+        pvaVar3.c = 100.0f;
+        L = pvaVar3;
+    }
+
+    public t28(Context context, rxb rxbVar) {
         super(context);
-        this.a = 0;
+        this.a = new RectF();
+        this.b = "";
+        Paint paint = new Paint(1);
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new jza(this, J);
+        this.h = new jza(this, K);
+        this.r = new jza(this, L);
+        float max = Math.max(2, bm.M(0.5f));
+        this.w = max;
+        this.x = bm.M(1.6667f);
+        this.H = rxbVar;
         setWillNotDraw(false);
-        View view = new View(context);
-        this.e = view;
-        view.setOnClickListener(new View.OnClickListener(this) {
-            public final t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                t28 t28Var = this.b;
-                switch (b) {
-                    case 0:
-                        t28Var.h.a();
-                        return;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        t28Var.h.b();
-                        return;
-                    case 3:
-                        t28Var.h.t();
-                        return;
-                    default:
-                        t28Var.h.D();
-                        return;
-                }
-            }
-        });
-        addView(view, b1f.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
-        ?? imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.f(2131624137, 24, 24, null);
-        z99 animatedDrawable = imageView.getAnimatedDrawable();
-        animatedDrawable.h = true;
-        animatedDrawable.L(20);
-        animatedDrawable.I(20);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                t28 t28Var = this.b;
-                switch (b) {
-                    case 0:
-                        t28Var.h.a();
-                        return;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        t28Var.h.b();
-                        return;
-                    case 3:
-                        t28Var.h.t();
-                        return;
-                    default:
-                        t28Var.h.D();
-                        return;
-                }
-            }
-        });
-        imageView.setPadding(am.M(2.0f), am.M(2.0f), am.M(2.0f), am.M(2.0f));
-        addView((View) imageView, b1f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232409);
-        imageView2.setPadding(am.M(1.0f), am.M(1.0f), am.M(1.0f), am.M(1.0f));
-        imageView2.setOnClickListener(new View.OnClickListener(this) {
-            public final t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                t28 t28Var = this.b;
-                switch (b) {
-                    case 0:
-                        t28Var.h.a();
-                        return;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        t28Var.h.b();
-                        return;
-                    case 3:
-                        t28Var.h.t();
-                        return;
-                    default:
-                        t28Var.h.D();
-                        return;
-                }
-            }
-        });
-        addView(imageView2, b1f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(2131232052);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView3.setBackground(jwb.f0(1090519039, 1, -1));
-        imageView3.setOnClickListener(new View.OnClickListener(this) {
-            public final t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                t28 t28Var = this.b;
-                switch (b) {
-                    case 0:
-                        t28Var.h.a();
-                        return;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        t28Var.h.b();
-                        return;
-                    case 3:
-                        t28Var.h.t();
-                        return;
-                    default:
-                        t28Var.h.D();
-                        return;
-                }
-            }
-        });
-        imageView3.setPadding(am.M(2.0f), am.M(2.0f), am.M(2.0f), am.M(2.0f));
-        addView(imageView3, b1f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        s28 s28Var = new s28(context);
-        this.f = s28Var;
-        s28Var.setCurrent(true);
-        s28Var.setOnClickListener(new View.OnClickListener(this) {
-            public final t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                t28 t28Var = this.b;
-                switch (b) {
-                    case 0:
-                        t28Var.h.a();
-                        return;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        t28Var.h.b();
-                        return;
-                    case 3:
-                        t28Var.h.t();
-                        return;
-                    default:
-                        t28Var.h.D();
-                        return;
-                }
-            }
-        });
-        addView(s28Var, b1f.p(-2, -2, 0.0f, 21));
+        textPaint.setTextSize(bm.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, bm.M(6.0f), 0, 0);
     }
 
-    public final void a(int i) {
-        if (i == 0) {
-            i = 2131232052;
-        }
-        if (this.s != i) {
-            this.s = i;
-            am.O3(this.d, i);
-        }
-    }
-
-    public final void b(RectF rectF) {
-        s28 s28Var = this.f;
-        rectF.set(am.M(8.0f) + s28Var.getLeft(), s28Var.getTop(), am.M(8.0f) + s28Var.getRight(), s28Var.getBottom());
-    }
-
-    public final void c(View view) {
-        if (view.getVisibility() != 8) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
-            int i = this.r + layoutParams.leftMargin;
-            this.r = i;
-            view.layout(i, (getMeasuredHeight() - layoutParams.height) / 2, this.r + layoutParams.width, (getMeasuredHeight() + layoutParams.height) / 2);
-            this.r = layoutParams.width + layoutParams.rightMargin + this.r;
-        }
-    }
-
-    public final void d(int i, boolean z) {
-        int i2 = this.a;
-        this.a = i;
-        List list = x;
-        ca9 ca9Var = this.b;
-        if (i2 == i) {
-            z99 animatedDrawable = ca9Var.getAnimatedDrawable();
-            q28 q28Var = (q28) list.get(0);
-            Iterator it = list.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                }
-                q28 q28Var2 = (q28) it.next();
-                if (this.a == q28Var2.b) {
-                    q28Var = q28Var2;
-                    break;
-                }
-            }
-            animatedDrawable.I(q28Var.d);
-            animatedDrawable.L(q28Var.d);
-            if (z) {
-                this.h.c(i);
-                return;
-            }
+    public static void d(jza jzaVar, float f) {
+        float f2 = f * 100.0f;
+        kza kzaVar = jzaVar.m;
+        if (kzaVar != null && f2 == ((float) kzaVar.i)) {
             return;
         }
-        q28 q28Var3 = (q28) list.get(0);
-        Iterator it2 = list.iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            q28 q28Var4 = (q28) it2.next();
-            if (i2 == q28Var4.a && this.a == q28Var4.b) {
-                q28Var3 = q28Var4;
-                break;
-            }
-        }
-        z99 animatedDrawable2 = ca9Var.getAnimatedDrawable();
-        animatedDrawable2.I(q28Var3.c);
-        animatedDrawable2.L(q28Var3.d);
-        animatedDrawable2.start();
-        if (z) {
-            this.h.c(i);
-        }
+        jzaVar.d();
+        kza kzaVar2 = new kza(f2);
+        kzaVar2.b(500.0f);
+        kzaVar2.a(1.0f);
+        kzaVar2.i = f2;
+        jzaVar.m = kzaVar2;
+        jzaVar.h();
+    }
+
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public final void a(float f) {
+        d(this.r, f);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        String str;
-        if (i == ru7.H5 && (str = this.w) != null) {
-            setTypeface(str);
-            this.w = null;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.B6));
+        hashSet.add(Integer.valueOf(vxb.C6));
+        hashSet.add(Integer.valueOf(vxb.k7));
+        hashSet.add(Integer.valueOf(vxb.e6));
+        hashSet.add(Integer.valueOf(vxb.f6));
     }
 
-    public final void e(int i, boolean z) {
-        int i2;
-        if (this.n == i) {
+    public final void b(float f, float f2, boolean z) {
+        if (!z) {
+            this.f = f;
+            this.n = f2;
+            if (!this.E) {
+                float f3 = this.x;
+                float f4 = this.w;
+                this.c.setStrokeWidth(((f3 - f4) * f) + f4);
+            }
+            f();
             return;
         }
-        this.n = i;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    i2 = 2131232297;
-                } else {
-                    i2 = 2131232300;
-                }
-            } else {
-                i2 = 2131232299;
-            }
-        } else {
-            i2 = 2131232298;
-        }
-        ImageView imageView = this.c;
+        d(this.e, f);
+        d(this.h, f2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        float f;
+        float f2 = 0.0f;
         if (z) {
-            am.O3(imageView, i2);
+            f = 1.0f;
         } else {
-            imageView.setImageResource(i2);
+            f = 0.0f;
         }
-    }
-
-    public View getColorClickableView() {
-        return this.e;
-    }
-
-    public p02 getEmojiButton() {
-        return null;
-    }
-
-    public s28 getTypefaceCell() {
-        return this.f;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ru7.e().b(this, ru7.H5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ru7.e().n(this, ru7.H5);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.r = getPaddingLeft();
-        c(this.e);
-        c(this.b);
-        c(this.c);
-        c(this.d);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        s28 s28Var = this.f;
-        s28Var.layout(measuredWidth - s28Var.getMeasuredWidth(), (getMeasuredHeight() - s28Var.getMeasuredHeight()) / 2, getMeasuredWidth() - getPaddingRight(), (s28Var.getMeasuredHeight() + getMeasuredHeight()) / 2);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            s28 s28Var = this.f;
-            if (childAt == s28Var) {
-                s28Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-            } else {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, 1073741824), View.MeasureSpec.makeMeasureSpec(layoutParams.height, 1073741824));
-                paddingLeft -= (childAt.getMeasuredWidth() + layoutParams.leftMargin) + layoutParams.rightMargin;
-            }
+        if (z2) {
+            f2 = 1.0f;
         }
-        setMeasuredDimension(size, size2);
+        b(f, f2, true);
     }
 
-    public void setAlignment(int i) {
-        d(i, false);
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
     }
 
-    public void setDelegate(r28 r28Var) {
-        this.h = r28Var;
-    }
-
-    public void setOutlineType(int i) {
-        e(i, false);
-    }
-
-    public void setTypeface(String str) {
-        this.w = str;
-        s28 s28Var = this.f;
-        if (s28Var != null) {
-            for (c38 c38Var : c38.a()) {
-                if (c38Var.a.equals(str)) {
-                    s28Var.setTypeface(c38Var.b());
-                    String str2 = c38Var.c;
-                    if (str2 == null) {
-                        str2 = jh6.N0(c38Var.b);
-                    }
-                    s28Var.setText(str2);
-                    return;
-                }
-            }
+    public final void f() {
+        float f;
+        int i = vxb.B6;
+        rxb rxbVar = this.H;
+        int u0 = vxb.u0(i, rxbVar);
+        int u02 = vxb.u0(vxb.C6, rxbVar);
+        float f2 = 0.0f;
+        if (this.E && !this.G) {
+            f = 0.0f;
+        } else {
+            f = this.n;
         }
+        int f3 = hp2.f(f, u0, u02);
+        int i2 = vxb.k7;
+        this.d.setColor(hp2.f(this.s, f3, vxb.u0(i2, rxbVar)));
+        int u03 = vxb.u0(vxb.e6, rxbVar);
+        int u04 = vxb.u0(vxb.f6, rxbVar);
+        if (!this.E || this.G) {
+            f2 = this.f;
+        }
+        setColor(hp2.f(this.s, hp2.f(f2, u03, u04), vxb.u0(i2, rxbVar)));
     }
 
-    public void setTypefaceListView(e38 e38Var) {
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        boolean z;
+        float f3;
+        float f4;
+        float f5;
+        super.onDraw(canvas);
+        int i = vxb.B6;
+        rxb rxbVar = this.H;
+        int u0 = vxb.u0(i, rxbVar);
+        int u02 = vxb.u0(vxb.C6, rxbVar);
+        if (this.E && !this.G) {
+            f = 0.0f;
+        } else {
+            f = this.n;
+        }
+        int f6 = hp2.f(f, u0, u02);
+        int i2 = vxb.k7;
+        int f7 = hp2.f(this.s, f6, vxb.u0(i2, rxbVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f7);
+        int u03 = vxb.u0(vxb.e6, rxbVar);
+        int u04 = vxb.u0(vxb.f6, rxbVar);
+        if (this.E && !this.G) {
+            f2 = 0.0f;
+        } else {
+            f2 = this.f;
+        }
+        int f8 = hp2.f(this.s, hp2.f(f2, u03, u04), vxb.u0(i2, rxbVar));
+        Paint paint = this.c;
+        paint.setColor(f8);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - bm.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        if ((editTextBoldCursor == null || editTextBoldCursor.length() != 0 || !TextUtils.isEmpty(this.y.getHint())) && !this.E && !this.F) {
+            z = false;
+        } else {
+            z = true;
+        }
+        boolean z2 = z;
+        if (z2) {
+            float f9 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f9;
+            f3 = f9 * this.I;
+        } else {
+            f3 = 0.0f;
+        }
+        float f10 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float f11 = 0.75f;
+        if (z2) {
+            f11 = go4.z(1.0f, this.n, 0.25f, 0.75f);
+        }
+        float f12 = f11;
+        float measureText = textPaint.measureText(this.b) * f12;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(bm.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - bm.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.restore();
+        float M = bm.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float width = ((getWidth() - strokeWidth) - getPaddingRight()) - bm.M(6.0f);
+        float f13 = (measureText / 2.0f) + M;
+        float M2 = ((M + measureText) + bm.M(10.0f)) - f13;
+        if (z2) {
+            f4 = this.n;
+        } else {
+            f4 = 1.0f;
+        }
+        canvas.drawLine((M2 * f4) + f13, paddingTop2, width, paddingTop2, paint);
+        float M3 = f13 + bm.M(4.0f);
+        float f14 = M - M3;
+        if (z2) {
+            f5 = this.n;
+        } else {
+            f5 = 1.0f;
+        }
+        canvas.drawLine(M, paddingTop2, (f14 * f5) + M3, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(f12, f12, bm.M(18.0f) + getPaddingLeft(), f10);
+        canvas.drawText(this.b, bm.M(14.0f) + getPaddingLeft() + f3, f10, textPaint);
+        canvas.restore();
+    }
+
+    public void setForceForceUseCenter(boolean z) {
+        this.E = z;
+        this.G = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter(boolean z) {
+        this.E = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter2(boolean z) {
+        this.F = z;
+    }
+
+    public void setLeftPadding(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
+    }
+
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

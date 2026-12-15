@@ -1,15 +1,9 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class jhb extends pf9 {
-    public final lhb a;
+import android.media.MediaExtractor;
+import java.io.Closeable;
+public interface jhb {
+    String f();
 
-    public jhb(lhb lhbVar) {
-        this.a = lhbVar;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
-    }
+    Closeable n(MediaExtractor mediaExtractor);
 }

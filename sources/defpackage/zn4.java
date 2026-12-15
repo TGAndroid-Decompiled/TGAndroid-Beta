@@ -1,140 +1,78 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-public final class zn4 extends View {
-    public int E;
-    public int F;
-    public RectF G;
-    public float H;
-    public ValueAnimator I;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public TextPaint e;
-    public Paint f;
-    public Paint h;
-    public Paint n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+import java.util.List;
+public final class zn4 implements za4 {
+    public bb4 f;
+    public wbc g;
+    public hm7 i;
+    public bo4 j;
+    public int k;
+    public int l;
+    public yn4 m;
+    public int n;
+    public long o;
+    public final byte[] a = new byte[42];
+    public final p68 b = new p68(0, new byte[32768]);
+    public final boolean c = false;
+    public final boolean d = false;
+    public final e31 e = new Object();
+    public byte h = 0;
 
-    public final void a(boolean z, boolean z2) {
-        this.b = z;
-        float f = 0.0f;
-        if (this.a && z2) {
-            ValueAnimator valueAnimator = this.I;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.I.cancel();
+    @Override
+    public final int b(defpackage.ab4 r32, defpackage.e31 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zn4.b(ab4, e31):int");
+    }
+
+    @Override
+    public final boolean c(ab4 ab4Var) {
+        yd3 yd3Var = (yd3) ab4Var;
+        qwe.a(yd3Var, false, false);
+        p68 p68Var = new p68(4);
+        yd3Var.f(p68Var.a, 0, 4, false);
+        if (p68Var.C() != 1716281667) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        long j3 = 0;
+        if (j == 0) {
+            this.h = (byte) 0;
+        } else {
+            yn4 yn4Var = this.m;
+            if (yn4Var != null) {
+                yn4Var.d(j2);
             }
-            float f2 = this.H;
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.I = ofFloat;
-            ofFloat.addUpdateListener(new wc4(this, (byte) 8));
-            this.I.setDuration(300L);
-            this.I.start();
-            return;
         }
-        if (z) {
-            f = 1.0f;
+        if (j2 != 0) {
+            j3 = -1;
         }
-        this.H = f;
+        this.o = j3;
+        this.n = 0;
+        this.b.K(0);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Canvas canvas2;
-        int i = this.x;
-        RectF rectF = this.G;
-        Paint paint = this.h;
-        Paint paint2 = this.n;
-        Paint paint3 = this.f;
-        TextPaint textPaint = this.e;
-        super.draw(canvas);
-        float f2 = this.H;
-        if (f2 <= 0.5f) {
-            f = f2 / 0.5f;
-            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
-            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
-        } else {
-            textPaint.setColor(this.w);
-            paint3.setColor(this.s);
-            f = 1.0f;
-        }
-        int measuredHeight = getMeasuredHeight() >> 1;
-        paint.setColor(this.s);
-        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
-        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
-        String str = this.d;
-        if (str != null) {
-            canvas.drawText(str, (f * this.E) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
-        }
-        float f3 = 2.0f - (this.H / 0.5f);
-        canvas.save();
-        canvas.scale(0.9f, 0.9f, am.O(7.0f), measuredHeight);
-        canvas.translate(am.M(12.0f), measuredHeight - am.M(9.0f));
-        if (this.H > 0.5f) {
-            paint2.setColor(this.w);
-            float f4 = 1.0f - f3;
-            canvas2 = canvas;
-            canvas2.drawLine(am.O(7.0f), (int) am.O(13.0f), (int) (am.O(7.0f) - (am.M(4.0f) * f4)), (int) (am.O(13.0f) - (am.M(4.0f) * f4)), paint2);
-            canvas2.drawLine((int) am.O(7.0f), (int) am.O(13.0f), (int) ((am.M(8.0f) * f4) + am.O(7.0f)), (int) (am.O(13.0f) - (am.M(8.0f) * f4)), paint2);
-        } else {
-            canvas2 = canvas;
-        }
-        canvas2.restore();
+    public final List e() {
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a = true;
+    public final void f(bb4 bb4Var) {
+        this.f = bb4Var;
+        this.g = bb4Var.m0(0, 1);
+        bb4Var.C();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a = false;
+    public final za4 a() {
+        return this;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int measureText;
-        Paint paint = this.h;
-        RectF rectF = this.G;
-        int i3 = this.F;
-        String str = this.d;
-        if (str == null) {
-            measureText = 0;
-        } else {
-            measureText = (int) this.e.measureText(str);
-        }
-        setMeasuredDimension(measureText + (this.y << 1) + (i3 << 1), am.M(4.0f) + this.x);
-        if (getMeasuredWidth() != 0) {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
-        }
-    }
-
-    public void setChecked(boolean z) {
-        a(z, true);
-    }
-
-    public void setText(String str) {
-        this.d = str;
-        requestLayout();
+    public final void release() {
     }
 }

@@ -1,46 +1,45 @@
 package defpackage;
-
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class i5c extends xe9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public h5c e;
-    public int f;
-    public final j5c h;
-
-    public i5c(j5c j5cVar) {
-        this.h = j5cVar;
+public enum i5c extends t6c {
+    public i5c() {
+        super("AttributeValue_doubleQuoted", 37);
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(zf9 zf9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        mi5 mi5Var = (mi5) zf9Var.a;
-        String str2 = chat.title;
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        String g = ul1Var.g(t6c.G0);
+        int length = g.length();
+        x3c x3cVar = d4cVar.i;
+        if (length > 0) {
+            x3cVar.w(g);
+        } else {
+            x3cVar.j = true;
         }
-        mi5Var.e(chat, str2, str, z);
-        mi5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        return new zf9(new mi5(viewGroup.getContext(), 1, 0, false));
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                if (d != '&') {
+                    if (d != 65535) {
+                        d4cVar.i.v(d);
+                        return;
+                    }
+                    d4cVar.l(this);
+                    d4cVar.c = t6c.a;
+                    return;
+                }
+                int[] c = d4cVar.c('\"', true);
+                x3c x3cVar2 = d4cVar.i;
+                if (c != null) {
+                    x3cVar2.x(c);
+                    return;
+                } else {
+                    x3cVar2.v('&');
+                    return;
+                }
+            }
+            d4cVar.c = t6c.e0;
+            return;
+        }
+        d4cVar.m(this);
+        d4cVar.i.v((char) 65533);
     }
 }

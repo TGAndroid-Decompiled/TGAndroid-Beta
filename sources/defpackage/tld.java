@@ -1,15 +1,46 @@
 package defpackage;
-public final class tld {
-    public static final tld a;
-    public static final tld[] b;
+public final class tld extends bmd {
+    public final transient int r;
+    public final transient int s;
+    public final bmd w;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new tld[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    public tld(bmd bmdVar, int i, int i2) {
+        super((byte) 2);
+        this.w = bmdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static tld[] values() {
-        return (tld[]) b.clone();
+    @Override
+    public final Object get(int i) {
+        flf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final bmd subList(int i, int i2) {
+        flf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

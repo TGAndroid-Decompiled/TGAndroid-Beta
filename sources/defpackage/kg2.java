@@ -1,72 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class kg2 extends xe9 {
-    public final ewb c;
-    public ArrayList d;
-    public WeakReference e;
-    public final int h;
-    public final boolean n;
-    public final long r;
-    public int f = -1;
-    public final HashMap s = new HashMap();
-    public final HashMap w = new HashMap();
+import org.telegram.tgnet.TLRPC;
+public final class kg2 implements o0c {
+    public final byte a;
+    public final b32 b;
+    public final mi1 c;
 
-    public kg2(int i, long j, ewb ewbVar, int i2) {
-        this.n = i2;
-        this.r = j;
-        this.c = ewbVar;
-        this.h = i;
+    public kg2(b32 b32Var, mi1 mi1Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = mi1Var;
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        return false;
-    }
-
-    public final void E(int i) {
-        jzb jzbVar;
-        int i2 = this.f;
-        if (i2 == i) {
-            return;
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        mi1 mi1Var = this.c;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                b32Var.d();
+                mi1Var.a(wallPaper);
+                return;
+            default:
+                b32Var.d();
+                mi1Var.a(wallPaper);
+                return;
         }
-        if (i2 >= 0) {
-            g(i2);
-            WeakReference weakReference = this.e;
-            if (weakReference == null) {
-                jzbVar = null;
-            } else {
-                jzbVar = (jzb) weakReference.get();
-            }
-            if (jzbVar != null) {
-                jzbVar.setSelected(false);
-            }
-        }
-        this.f = i;
-        g(i);
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
-    }
-
-    @Override
-    public final void t(defpackage.zf9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.t(zf9, int):void");
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new zf9(new jzb(this.h, this.n ? 1 : 0, this.c, context));
     }
 }

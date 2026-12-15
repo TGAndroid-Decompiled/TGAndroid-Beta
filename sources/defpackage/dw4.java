@@ -1,6 +1,3 @@
 package defpackage;
-public abstract class dw4 extends cw4 {
-    public dw4(int i, Class cls, String str, String str2, int i2) {
-        super(i, db1.NO_RECEIVER, cls, str, str2, i2);
-    }
+public interface dw4 extends fw4 {
 }

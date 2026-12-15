@@ -1,50 +1,31 @@
 package defpackage;
-public final class ajb implements Runnable {
-    public final byte a = 1;
-    public final bjb b;
-    public final Runnable c;
-    public final boolean d;
 
-    public ajb(bjb bjbVar, Runnable runnable, boolean z) {
-        this.b = bjbVar;
-        this.c = runnable;
-        this.d = z;
-    }
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ajb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    @Override
-    public final void run() {
+    public ajb(rxb rxbVar, Context context, boolean z) {
+        super(context);
         int i;
-        byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        bjb bjbVar = this.b;
-        switch (b) {
-            case 0:
-                bjbVar.g(runnable, z);
-                return;
-            default:
-                runnable.run();
-                bkb bkbVar = bjbVar.a;
-                tl5 tl5Var = bkbVar.U0;
-                if (z) {
-                    i = 2131744233;
-                } else {
-                    i = 2131744234;
-                }
-                tl5Var.a.t(jh6.M0(i, null), false, true);
-                tl5Var.invalidate();
-                bkbVar.f(true, true);
-                bkbVar.d0(true);
-                bkbVar.J0.a(false, true);
-                bkbVar.K0.b(true, true);
-                bkbVar.i0(true, true);
-                return;
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zu2.s(textView, vxb.d5, rxbVar, 1, 20.0f);
+        if (z) {
+            i = 4;
+        } else {
+            i = 13;
         }
-    }
-
-    public ajb(bjb bjbVar, boolean z, Runnable runnable) {
-        this.b = bjbVar;
-        this.d = z;
-        this.c = runnable;
+        addView(textView, x2f.t(-1, -2, 55, 27, 16, 27, i));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        xyb.X(textView2, vxb.k5, rxbVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, x2f.t(-1, -2, 55, 27, 0, 27, 13));
+        }
     }
 }

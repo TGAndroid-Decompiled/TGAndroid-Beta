@@ -1,77 +1,94 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class np9 implements er9 {
-    public final w57 a;
-    public final wl0 b;
-    public final cq9 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class np9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
 
-    public np9(cq9 cq9Var, w57 w57Var, wl0 wl0Var) {
-        this.c = cq9Var;
-        this.a = w57Var;
-        this.b = wl0Var;
+    public np9(Context context, int i) {
+        Drawable e = o40.e(context, i);
+        this.d = vxb.X5;
+        this.g = true;
+        this.a = context;
+        this.b = e;
     }
 
-    @Override
-    public final void a() {
-        w57 w57Var = this.a;
-        w57Var.a = (byte) 3;
-        cq9 cq9Var = this.c;
-        cq9Var.i4.remove(w57Var);
-        ArrayList arrayList = cq9Var.u3;
-        int indexOf = arrayList.indexOf(this.b);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-            cq9Var.h3.O(true);
+    public final void a(boolean z) {
+        if (this.g == z) {
+            return;
         }
-        cq9Var.q3.onContentChanged();
+        this.g = z;
+        invalidateSelf();
     }
 
     @Override
-    public final void f(TLRPC.Document document) {
-        w57 w57Var = this.a;
-        w57Var.h = document;
-        w57Var.i = document;
-        w57Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockAudio) {
-            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(ds1.A(2, centerX, drawable), ds1.z(2, centerY, drawable), ds1.x(2, centerX, drawable), ds1.m(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int M = bm.M(9.0f) + centerX;
+            int M2 = bm.M(9.0f) + centerY;
+            int v0 = vxb.v0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = o40.e(context, 2131232784);
+                this.c = e;
+                this.e = v0;
+                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            if (v0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = v0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = o40.e(context, 2131232783);
+            }
+            this.c.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
+            this.c.draw(canvas);
+            this.f.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
+            this.f.draw(canvas);
         }
-        cq9 cq9Var = this.c;
-        cq9Var.i4.remove(w57Var);
-        cq9Var.h3.O(false);
-        cq9Var.q3.onContentChanged();
     }
 
     @Override
-    public final void g(float f) {
-        this.a.f = f;
-        wl0 wl0Var = this.b;
-        cq9 cq9Var = this.c;
-        View J1 = cq9Var.J1(wl0Var);
-        if (J1 instanceof lm9) {
-            ((lm9) J1).o(false);
-            J1.invalidate();
-        }
-        cq9Var.q3.onContentChanged();
+    public final int getIntrinsicHeight() {
+        return Math.max(bm.M(38.0f), this.b.getIntrinsicHeight());
     }
 
     @Override
-    public final void c(TLRPC.Photo photo) {
+    public final int getIntrinsicWidth() {
+        return Math.max(bm.M(38.0f), this.b.getIntrinsicWidth());
     }
 
     @Override
-    public final void d(TLRPC.Document document) {
+    public final int getOpacity() {
+        return this.b.getOpacity();
     }
 
     @Override
-    public final void e(TLRPC.Document document) {
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
     }
 
     @Override
-    public final void b(int i, int i2) {
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

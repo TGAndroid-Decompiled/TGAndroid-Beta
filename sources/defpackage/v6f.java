@@ -1,45 +1,17 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class v6f {
-    public static n6f a(Object obj, Object obj2) {
-        n6f n6fVar = (n6f) obj;
-        n6f n6fVar2 = (n6f) obj2;
-        if (!n6fVar2.isEmpty()) {
-            if (!n6fVar.a) {
-                if (n6fVar.isEmpty()) {
-                    n6fVar = new n6f();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(n6fVar);
-                    linkedHashMap.a = true;
-                    n6fVar = linkedHashMap;
-                }
+import java.util.ArrayList;
+public abstract class v6f {
+    public static final void a(int i, int i2, lha lhaVar) {
+        lhaVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(lhaVar.g(i4));
             }
-            n6fVar.c();
-            if (!n6fVar2.isEmpty()) {
-                n6fVar.putAll(n6fVar2);
-            }
+            i3 >>>= 1;
         }
-        return n6fVar;
-    }
-
-    public static void b(Object obj, Object obj2) {
-        n6f n6fVar = (n6f) obj;
-        if (obj2 == null) {
-            if (!n6fVar.isEmpty()) {
-                Iterator it = n6fVar.entrySet().iterator();
-                if (!it.hasNext()) {
-                    return;
-                }
-                Map.Entry entry = (Map.Entry) it.next();
-                entry.getKey();
-                entry.getValue();
-                throw new NoSuchMethodError();
-            }
-            return;
-        }
-        odc.d();
+        throw new vm7(lhaVar.a(), arrayList);
     }
 }

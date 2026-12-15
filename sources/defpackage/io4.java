@@ -1,39 +1,48 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.view.View;
-public final class io4 {
-    public final tp4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+public final class io4 extends View {
+    public final byte a;
+    public final mo4 b;
 
-    public io4(tp4 tp4Var) {
-        this.a = tp4Var;
+    public io4(mo4 mo4Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = mo4Var;
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            tp4 tp4Var = this.a;
-            if (!z && !this.c && !this.d && this.e) {
-                View view = tp4Var.a;
-                gp4 gp4Var = tp4Var.l;
-                view.removeOnLayoutChangeListener(gp4Var);
-                tp4Var.a.addOnLayoutChangeListener(gp4Var);
-                tp4Var.c();
-                this.g = System.currentTimeMillis();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        mo4 mo4Var = this.b;
+        switch (b) {
+            case 0:
+                mo4Var.q.reset();
+                mo4Var.b(canvas, true);
                 return;
-            }
-            rp4 rp4Var = tp4Var.b;
-            if (!rp4Var.e()) {
+            default:
+                Matrix matrix = mo4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + bm.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                mo4Var.b(canvas, false);
                 return;
-            }
-            rp4Var.G = true;
-            rp4Var.x.start();
-            rp4Var.D.setEmpty();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
     }
 }

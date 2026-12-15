@@ -1,39 +1,47 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class ma1 extends gma {
-    public final vy0 Q2;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class ma1 extends FragmentContextView {
+    public final byte X0 = 1;
+    public final e Y0;
 
-    public ma1(Context context, String str, String str2, ewb ewbVar, vy0 vy0Var) {
-        super(context, null, str, false, str2, false, ewbVar);
-        this.Q2 = vy0Var;
+    public ma1(s9c s9cVar, Context context, s9c s9cVar2) {
+        super(context, s9cVar2, null, false, null);
+        this.Y0 = s9cVar;
     }
 
     @Override
-    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int m;
-        String a0;
-        if (!z) {
-            return;
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        boolean z = false;
+        e eVar = this.Y0;
+        switch (b) {
+            case 0:
+                wa1 wa1Var = (wa1) eVar;
+                qm3 qm3Var = wa1Var.I;
+                FrameLayout frameLayout = wa1Var.J;
+                if (i == 0) {
+                    z = true;
+                }
+                qm3Var.j(frameLayout, z, true);
+                return;
+            default:
+                s9c s9cVar = (s9c) eVar;
+                qm3 qm3Var2 = s9cVar.V0;
+                FrameLayout frameLayout2 = s9cVar.G0;
+                if (i == 0) {
+                    z = true;
+                }
+                qm3Var2.j(frameLayout2, z, true);
+                return;
         }
-        if (vn6Var != null && vn6Var.m() == 1) {
-            long j = ((TLRPC.Dialog) vn6Var.n(0)).id;
-            if (j != 0 && j != djc.h(this.a).e()) {
-                a0 = jh6.a0(null, null, 2131748914, li7.s1(this.a).A1(j, true));
-            } else {
-                a0 = jh6.M0(2131748915, null);
-            }
-        } else {
-            if (vn6Var == null) {
-                m = 1;
-            } else {
-                m = vn6Var.m();
-            }
-            a0 = jh6.a0(null, null, 2131748917, jh6.G(m, "Chats", new Object[0]));
-        }
-        e41 Q = new m41(this.Q2.E, this.H0).Q(2131624029, 36, am.V2(a0));
-        Q.s = false;
-        Q.j();
+    }
+
+    public ma1(wa1 wa1Var, Context context, wa1 wa1Var2, ka1 ka1Var, rxb rxbVar) {
+        super(context, wa1Var2, ka1Var, false, rxbVar);
+        this.Y0 = wa1Var;
     }
 }

@@ -1,19 +1,51 @@
 package defpackage;
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
-public final class pwa implements Spatializer$OnSpatializerStateChangedListener {
-    public final Runnable a;
-
-    public pwa(Runnable runnable) {
-        this.a = runnable;
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class pwa extends LinearLayout {
+    public boolean a() {
+        return this instanceof vl6;
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    public boolean b() {
+        return this instanceof vl6;
     }
 
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void d() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void updateColors() {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

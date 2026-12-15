@@ -1,139 +1,135 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrixColorFilter;
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class g29 implements i29 {
-    public Bitmap a;
-    public Canvas b;
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final j29 i;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public final class g29 extends qk2 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final Context e;
+    public final Paint f;
+    public mf0 g;
+    public final h29 h;
 
-    public g29(j29 j29Var) {
-        this.i = j29Var;
-        Paint paint = new Paint();
-        this.c = paint;
-        Paint paint2 = new Paint();
-        this.d = paint2;
-        paint.setFlags(7);
-        paint.setFilterBitmap(true);
-        paint2.setFlags(7);
-        paint2.setFilterBitmap(true);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
+    public g29(h29 h29Var, Context context, dz8 dz8Var) {
+        this.h = h29Var;
+        this.e = context;
+        this.g = dz8Var;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        paint.setColor(-16777216);
     }
 
     @Override
-    public final void a(e68 e68Var, Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        int i2;
-        j29 j29Var = (j29) e68Var.b;
-        j29 j29Var2 = this.i;
-        Paint paint = j29Var2.a;
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            int a = (int) ((1.0f - ((i2f.a(j29Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
-            float width = (j29Var2.getWidth() - this.f) / 2.0f;
-            canvas.save();
-            canvas.translate(0.0f, -am.M(32.0f));
-            if (a != 255) {
-                this.a.eraseColor(0);
-                this.b.save();
-                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-                float f = -width;
-                this.b.translate(f, 0.0f);
-                j29Var.b(this.b);
-                this.b.restore();
-                this.b.save();
-                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-                cu7 cu7Var = j29Var2.n;
-                Canvas canvas3 = this.b;
-                if (cu7Var != null) {
-                    canvas3.save();
-                    this.b.translate(f, am.M(32.0f));
-                    cu7 cu7Var2 = j29Var2.n;
-                    if (cu7Var2.c) {
-                        Canvas canvas4 = this.b;
-                        float centerX = j29Var2.n.e.centerX();
-                        RectF rectF = j29Var2.n.e;
-                        canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), Math.min(cu7Var2.e.width(), j29Var2.n.e.height()) / 2.0f, paint);
-                    } else if (cu7Var2.b) {
-                        this.b.drawPath(cu7Var2.d, paint);
-                    } else {
-                        float max = Math.max(cu7Var2.e.width(), j29Var2.n.e.height()) / 2.0f;
-                        this.b.drawRoundRect(j29Var2.n.e, max, max, paint);
-                    }
-                    this.b.restore();
-                } else {
-                    canvas3.drawRect(0.0f, 0.0f, this.f, am.M(32.0f), paint);
-                }
-                this.b.restore();
-                Utilities.stackBlurBitmap(this.a, (int) ((j29Var2.d * 2.0f) / 6.0f));
-                canvas.save();
-                canvas.translate(width, 0.0f);
-                i = 255;
-                canvas2 = canvas;
-                canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
-                canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
-                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
-                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
-                canvas2.restore();
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-                i = 255;
+    public final void a(fsc fscVar, Object obj) {
+        e29 e29Var = (e29) obj;
+        View view = e29Var.b;
+        if (view != null) {
+            fscVar.removeView(view);
+        }
+        if (e29Var.a) {
+            return;
+        }
+        c29 c29Var = e29Var.c;
+        if (c29Var.getImageReceiver().n0 != null) {
+            Drawable t = c29Var.getImageReceiver().t();
+            if (t instanceof fn) {
+                ((fn) t).w(c29Var);
             }
-            if (a != 0) {
-                if (a != i) {
-                    Canvas canvas5 = canvas2;
-                    i2 = a;
-                    canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
-                    canvas2 = canvas5;
-                } else {
-                    i2 = a;
-                }
-                j29Var.b(canvas2);
-                if (i2 != i) {
-                    canvas2.restore();
-                }
+        }
+        c29Var.setRoundRadius(0);
+        fscVar.removeView(c29Var);
+        c29Var.getImageReceiver().c();
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final int c(Object obj) {
+        int indexOf = this.c.indexOf((e29) obj);
+        if (indexOf == -1) {
+            return -2;
+        }
+        return indexOf;
+    }
+
+    @Override
+    public final CharSequence d(int i) {
+        return (k(i) + 1) + "/" + this.h.getRealCount();
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.fsc r46, int r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g29.e(fsc, int):java.lang.Object");
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        e29 e29Var = (e29) obj;
+        if (e29Var.a) {
+            if (view == e29Var.b) {
+                return true;
             }
-            canvas2.restore();
+            return false;
+        } else if (view == e29Var.c) {
+            return true;
+        } else {
+            return false;
         }
     }
 
     @Override
-    public final void d(int i, int i2) {
-        Bitmap bitmap = this.a;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.a = null;
+    public final void g() {
+        ArrayList arrayList;
+        int size;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i) != null) {
+                ((mf0) arrayList.get(i)).getImageReceiver().c();
+            }
+            i++;
         }
-        this.f = Math.min(am.M(120.0f), i);
-        int min = Math.min(am.M(220.0f), i2);
-        this.e = min;
-        this.g = this.f;
-        int M = am.M(32.0f) + min;
-        this.h = M;
-        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
-        this.b = new Canvas(this.a);
+        ArrayList arrayList2 = this.c;
+        arrayList2.clear();
+        arrayList.clear();
+        h29 h29Var = this.h;
+        int size2 = h29Var.Y0.size();
+        if (h29Var.j1) {
+            size2++;
+        }
+        qi7 qi7Var = h29Var.T0;
+        if (qi7Var == null) {
+            size = 0;
+        } else {
+            size = qi7Var.b.size();
+        }
+        int max = Math.max(size, size2) + (j() << 1);
+        for (int i2 = 0; i2 < max; i2++) {
+            arrayList2.add(new Object());
+            arrayList.add(null);
+        }
+        super.g();
     }
 
     @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(float f) {
+    public final int j() {
+        h29 h29Var = this.h;
+        int size = h29Var.Y0.size();
+        if (h29Var.j1) {
+            size++;
+        }
+        if (size >= 2) {
+            return h29Var.getOffscreenPageLimit();
+        }
+        return 0;
     }
 }

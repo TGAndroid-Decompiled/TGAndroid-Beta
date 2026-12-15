@@ -11,9 +11,9 @@ public final class zw1 implements ValueAnimator.AnimatorUpdateListener {
     public final Object d;
     public final Object e;
 
-    public zw1(nv5 nv5Var, mo8 mo8Var, e21 e21Var, float f) {
-        this.c = nv5Var;
-        this.d = mo8Var;
+    public zw1(iw5 iw5Var, mp8 mp8Var, e21 e21Var, float f) {
+        this.c = iw5Var;
+        this.d = mp8Var;
         this.e = e21Var;
         this.b = f;
     }
@@ -32,7 +32,7 @@ public final class zw1 implements ValueAnimator.AnimatorUpdateListener {
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
                 g02 g02Var = (g02) obj2;
                 ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 int i2 = (chatActivityEnterView.M5 > 0.0f ? 1 : (chatActivityEnterView.M5 == 0.0f ? 0 : -1));
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (i2 != 0) {
@@ -44,7 +44,7 @@ public final class zw1 implements ValueAnimator.AnimatorUpdateListener {
                     floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
                 }
                 chatActivityEnterView.T5 = floatValue;
-                float interpolation = r63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float interpolation = f73.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
                 float f3 = chatActivityEnterView.U5;
                 float i3 = Utilities.i((floatValue - f3) / Math.max(60.0f, chatActivityEnterView.V5 - f3), 1.0f, 0.0f);
                 g02Var.w = interpolation;
@@ -58,31 +58,31 @@ public final class zw1 implements ValueAnimator.AnimatorUpdateListener {
                     float min = Math.min(1.0f, (floatValue - f4) / 260.0f);
                     g02Var.y = min;
                     g02Var.invalidate();
-                    chatActivityEnterView.t(min);
+                    chatActivityEnterView.s(min);
                     if (!chatActivityEnterView.Y5) {
                         chatActivityEnterView.Y5 = true;
-                        chatActivityEnterView.G2(true);
+                        chatActivityEnterView.F2(true);
                     }
                 }
                 recordCircle.invalidate();
                 return;
             default:
                 e21 e21Var = (e21) obj;
-                ji9 ji9Var = ((nv5) obj3).a;
+                lj9 lj9Var = ((iw5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u88 u88Var = new u88(new mo8[]{(mo8) obj2});
+                w98 w98Var = new w98(new mp8[]{(mp8) obj2});
                 e21Var.getClass();
                 if (e21Var instanceof a21) {
                     currentColor = -1;
                 } else {
-                    currentColor = ji9Var.getCurrentColor();
+                    currentColor = lj9Var.getCurrentColor();
                 }
-                u88Var.c = currentColor;
-                u88Var.d = floatValue2 * f2;
-                u88Var.e = e21Var;
-                x48 painting = ji9Var.getPainting();
+                w98Var.c = currentColor;
+                w98Var.d = floatValue2 * f2;
+                w98Var.e = e21Var;
+                y58 painting = lj9Var.getPainting();
                 if (painting.L == null) {
-                    painting.f.f(new s37(painting, u88Var, true, true, null, (byte) 1));
+                    painting.f.f(new o47(painting, w98Var, true, true, null, (byte) 1));
                     return;
                 }
                 return;

@@ -1,132 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import java.util.ArrayList;
-public final class ia6 extends xg0 {
-    @Override
-    public final ga6 h(wl1 wl1Var) {
-        return new ga6(wl1Var, false, null);
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ia6 implements RequestDelegate {
+    public final byte a;
+    public final za6 b;
+
+    public ia6(za6 za6Var, byte b) {
+        this.a = b;
+        this.b = za6Var;
     }
 
     @Override
-    public final void k(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ia6.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                ga6 ga6Var = (ga6) arrayList3.get(i3);
-                boolean z2 = ga6Var.n;
-                float[] fArr = ga6Var.l;
-                Paint paint = ga6Var.b;
-                float f4 = 0.0f;
-                if (!z2 && ga6Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                } else {
-                    ga6Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = ga6Var.a.a;
-                    ga6Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = xg0.B1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            xl1 xl1Var = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = xl1Var.b[i4] * this.D0;
-                            if (xg0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = (float) xl1Var.e;
-                                f2 = (float) xl1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = ga6Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    ga6Var.j = i5;
-                    if (ga6Var.n || ga6Var.o != f9) {
-                        paint.setAlpha((int) (ga6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, ga6Var.j, paint);
-                        } else {
-                            canvas.drawPath(ga6Var.e, paint);
-                        }
-                    }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String G;
+        byte b = this.a;
+        za6 za6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new x76(za6Var, tLObject, (byte) 2));
+                return;
+            case 1:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    bm.f3(za6Var.y2);
+                    return;
                 }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
-            }
+                return;
+            default:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
+                    int i = 0;
+                    while (true) {
+                        za6 za6Var2 = this.b;
+                        if (i < min) {
+                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
+                            int currentTime = (ConnectionsManager.getInstance(za6Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
+                            if (currentTime < 30) {
+                                G = fi6.G(currentTime, "Days", new Object[0]);
+                            } else if (currentTime < 365) {
+                                G = fi6.G(currentTime / 30, "Months", new Object[0]);
+                            } else {
+                                G = fi6.G(currentTime / 365, "Years", new Object[0]);
+                            }
+                            if (bf2.n0(chat)) {
+                                arrayList.add(fi6.a0("InactiveChatSignature", null, 2131748932, fi6.G(chat.participants_count, "Members", new Object[0]), G));
+                            } else if (bf2.T(chat)) {
+                                arrayList.add(fi6.a0("InactiveChannelSignature", null, 2131748933, G));
+                            } else {
+                                arrayList.add(fi6.a0("InactiveChatSignature", null, 2131748932, fi6.G(chat.participants_count, "Members", new Object[0]), G));
+                            }
+                            i++;
+                        } else {
+                            bm.f3(new la6(za6Var2, arrayList, min, tL_messages_inactiveChats, (byte) 0));
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
     }
 }

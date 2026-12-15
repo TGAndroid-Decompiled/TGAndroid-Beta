@@ -1,18 +1,26 @@
 package defpackage;
-public final class kz9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = nkc.a;
-        c = "0";
-        d = "1";
+import android.content.DialogInterface;
+public final class kz9 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final zz9 b;
+
+    public kz9(zz9 zz9Var, byte b) {
+        this.a = b;
+        this.b = zz9Var;
     }
 
-    public kz9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        zz9 zz9Var = this.b;
+        switch (b) {
+            case 0:
+                zz9Var.K0 = null;
+                return;
+            default:
+                zz9Var.dismiss();
+                return;
+        }
     }
 }

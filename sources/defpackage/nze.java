@@ -1,25 +1,17 @@
 package defpackage;
-public abstract class nze {
-    public static final void a(qz2 qz2Var) {
-        t06 t06Var = (t06) qz2Var.get(cl5.c);
-        if (t06Var != null && !t06Var.isActive()) {
-            throw t06Var.getCancellationException();
-        }
+public final class nze implements cz7 {
+    public static final nze a = new Object();
+
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
     }
 
-    public static final t06 b(qz2 qz2Var) {
-        t06 t06Var = (t06) qz2Var.get(cl5.c);
-        if (t06Var != null) {
-            return t06Var;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        pb5.i(qz2Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final nr3 c(t06 t06Var, boolean z, x06 x06Var) {
-        if (t06Var instanceof h16) {
-            return ((h16) t06Var).z(z, x06Var);
-        }
-        return t06Var.invokeOnCompletion(x06Var.k(), z, new cw4(1, x06Var, x06.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
+        throw new ClassCastException();
     }
 }

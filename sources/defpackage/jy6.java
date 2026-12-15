@@ -1,3 +1,6 @@
 package defpackage;
-public final class jy6 extends ly6 {
+
+import java.util.ArrayList;
+public interface jy6 {
+    void i(String str, ArrayList arrayList);
 }

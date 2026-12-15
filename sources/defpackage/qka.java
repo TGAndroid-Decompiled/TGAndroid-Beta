@@ -1,14 +1,37 @@
 package defpackage;
-public final class qka {
-    public double a;
-    public double b;
 
-    public qka(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import android.content.Context;
+import android.view.View;
+public final class qka extends yhc {
+    public static final int b = 0;
+
+    static {
+        yhc.h(new yhc());
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    @Override
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        ((rka) view).set(zhcVar.A);
+    }
+
+    @Override
+    public final boolean c(zhc zhcVar, zhc zhcVar2) {
+        if (zhcVar.A == zhcVar2.A) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new rka(context, rxbVar);
+    }
+
+    @Override
+    public final boolean e(zhc zhcVar, zhc zhcVar2) {
+        if (zhcVar.d == zhcVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

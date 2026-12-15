@@ -1,44 +1,29 @@
 package defpackage;
+public final class xic implements b03, c03 {
+    public static final xic a = new Object();
 
-import j$.util.Objects;
-public final class xic extends jr5 {
-    public final String b;
-    public final String c;
-
-    public xic(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && xic.class == obj.getClass()) {
-                xic xicVar = (xic) obj;
-                if (this.a.equals(xicVar.a) && Objects.equals(this.b, xicVar.b) && this.c.equals(xicVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = ku2.i(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((i2 + i) * 31);
+    @Override
+    public final Object fold(Object obj, ew4 ew4Var) {
+        return ew4Var.invoke(obj, this);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    public final b03 get(c03 c03Var) {
+        return noe.a(this, c03Var);
+    }
+
+    @Override
+    public final d03 minusKey(c03 c03Var) {
+        return noe.b(this, c03Var);
+    }
+
+    @Override
+    public final d03 plus(d03 d03Var) {
+        return noe.c(this, d03Var);
+    }
+
+    @Override
+    public final c03 getKey() {
+        return this;
     }
 }

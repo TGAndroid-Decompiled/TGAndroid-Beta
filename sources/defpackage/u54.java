@@ -1,45 +1,52 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class u54 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class u54 implements ListIterator {
+    public static final u54 a = new Object();
 
-    public static void a(java.lang.String r8, defpackage.fm7 r9, defpackage.al0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u54.a(java.lang.String, fm7, al0, java.nio.charset.Charset):void");
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public static defpackage.jac b(java.lang.String r27, defpackage.a74 r28, java.util.AbstractMap r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u54.b(java.lang.String, a74, java.util.AbstractMap):jac");
+    @Override
+    public final boolean hasNext() {
+        return false;
     }
 
-    public static boolean c(String str) {
-        byte[] bytes = str.getBytes(klb.b);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
-        }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
-            }
-        }
-        return true;
+    @Override
+    public final boolean hasPrevious() {
+        return false;
     }
 
-    public static boolean d(int i, fmc fmcVar, a74 a74Var) {
-        int i2 = fmcVar.d;
-        oj0 oj0Var = fmcVar.c[a74Var.ordinal()];
-        byte b2 = oj0Var.a;
-        int i3 = 0;
-        for (emc emcVar : (emc[]) oj0Var.b) {
-            i3 += emcVar.a;
-        }
-        if (i2 - (i3 * b2) < (i + 7) / 8) {
-            return false;
-        }
-        return true;
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int nextIndex() {
+        return 0;
+    }
+
+    @Override
+    public final Object previous() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int previousIndex() {
+        return -1;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

@@ -1,32 +1,80 @@
 package defpackage;
 
-import java.util.Set;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 public final class j8d {
-    public String a;
-    public String b;
-    public Set c;
+    public final int a;
+    public boolean b;
+    public boolean c;
     public String d;
-    public String e;
-    public int f;
+    public float e;
+    public boolean f;
     public boolean g;
-    public int h;
+    public TLRPC.WebPage h;
     public boolean i;
-    public int j;
+    public TLRPC.TL_webPage j;
     public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+    public wn1 l;
+    public final ArrayList m = new ArrayList();
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (!str.isEmpty() && i != -1) {
-            if (!str.equals(str2)) {
-                return -1;
+    public j8d(int i) {
+        this.a = i;
+    }
+
+    public final void a() {
+        wn1 wn1Var;
+        if (!this.c) {
+            this.c = true;
+            if (!this.g) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
             }
-            return i + i2;
+            if (!this.i && (wn1Var = this.l) != null) {
+                wn1Var.run();
+            }
         }
-        return i;
+    }
+
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!doa.s0 && (webPage = this.h) != null) {
+            return webPage;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
+        }
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void d(uw0 uw0Var) {
+        if (this.c) {
+            return;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            l8d.o(tL_webPage);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = uw0Var.getUrl();
+        this.e = uw0Var.getProgress();
+        this.f = uw0Var.b;
+        wn1 wn1Var = this.l;
+        if (wn1Var != null) {
+            wn1Var.run();
+        }
+        this.l = l8d.e(uw0Var, new h8d(this, (byte) 1));
     }
 }

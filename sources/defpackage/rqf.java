@@ -1,60 +1,35 @@
 package defpackage;
+public final class rqf extends buf {
+    private static final rqf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private long zzg;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-public final class rqf extends ipf implements RunnableFuture {
-    public volatile oec n;
-
-    public rqf(Callable callable) {
-        this.n = new oec(this, callable);
+    static {
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(rqf.class, bufVar);
     }
 
     @Override
-    public final String a() {
-        oec oecVar = this.n;
-        if (oecVar != null) {
-            return ah4.y("task=[", oecVar.toString(), "]");
-        }
-        return super.a();
-    }
-
-    @Override
-    public final void d() {
-        oec oecVar;
-        Object obj = this.a;
-        if ((obj instanceof apf) && ((apf) obj).a && (oecVar = this.n) != null) {
-            ow owVar = oec.h;
-            ow owVar2 = oec.f;
-            Runnable runnable = (Runnable) oecVar.get();
-            if (runnable instanceof Thread) {
-                wpf wpfVar = new wpf(oecVar);
-                wpf.a(wpfVar, Thread.currentThread());
-                if (oecVar.compareAndSet(runnable, wpfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) oecVar.getAndSet(owVar2)) == owVar) {
-                            LockSupport.unpark(thread);
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } catch (Throwable th) {
-                        if (((Runnable) oecVar.getAndSet(owVar2)) == owVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
+                        return zzb;
                     }
+                    return new auf(zzb);
                 }
+                return new buf();
             }
+            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", ukf.E, "zzf", "zzg"});
         }
-        this.n = null;
-    }
-
-    @Override
-    public final void run() {
-        oec oecVar = this.n;
-        if (oecVar != null) {
-            oecVar.run();
-        }
-        this.n = null;
+        return (byte) 1;
     }
 }

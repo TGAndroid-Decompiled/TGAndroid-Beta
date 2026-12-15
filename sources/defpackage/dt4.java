@@ -1,27 +1,56 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.messenger.voip.GroupCallMessage;
-public final class dt4 implements eh3 {
-    public final b6 a;
-    public final jf5 b;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
+public final class dt4 extends cye implements trc, v96, p2a, ju4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final gu4 d;
+    public final et4 e;
 
-    public dt4(b6 b6Var, GroupCallMessage groupCallMessage) {
-        jf5 jf5Var = new jf5(b6Var.getContext());
-        this.b = jf5Var;
-        jf5Var.setBackgroundColor(vo2.o(-16777216, 34));
-        xxa xxaVar = jf5Var.w;
-        xxaVar.setMaxLines(1);
-        xxaVar.setSingleLine(true);
-        xxaVar.setEllipsize(TextUtils.TruncateAt.END);
-        jf5Var.set(groupCallMessage);
-        jf5Var.setAlpha(0.0f);
-        this.a = b6Var;
-        b6Var.addView(jf5Var);
+    public dt4(et4 et4Var) {
+        this.e = et4Var;
+        Handler handler = new Handler();
+        this.a = et4Var;
+        this.b = et4Var;
+        this.c = handler;
+        this.d = new fu4();
+    }
+
+    @Override
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        if (window != null && window.peekDecorView() != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final src f() {
+        return this.e.f();
+    }
+
+    @Override
+    public final op g() {
+        return (op) this.e.e.d;
+    }
+
+    @Override
+    public final x96 m() {
+        return this.e.L;
     }
 
     @Override
     public final void a() {
-        this.a.removeView(this.b);
     }
 }

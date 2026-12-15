@@ -1,10 +1,17 @@
 package defpackage;
-public final class vce implements fy7 {
+public final class vce implements cz7 {
     public static final vce a = new Object();
-    public static final be4 b = new be4("identifiedLanguage", j10.n(gwb.o(zld.class, new rkd(1))));
+
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((gy7) obj2).a(b, ((u0f) obj).a);
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

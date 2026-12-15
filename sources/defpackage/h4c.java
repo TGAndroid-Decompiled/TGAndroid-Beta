@@ -1,29 +1,43 @@
 package defpackage;
-public enum h4c extends a5c {
+public enum h4c extends t6c {
     public h4c() {
-        super("AfterDoctypeName", 53);
+        super("RCDATAEndTagName", 12);
+    }
+
+    public static void e(d4c d4cVar, ul1 ul1Var) {
+        d4cVar.h("</".concat(d4cVar.h.toString()));
+        ul1Var.q();
+        d4cVar.c = t6c.c;
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        boolean j = rl1Var.j();
-        v2c v2cVar = a5c.a;
-        if (j) {
-            k2cVar.l(this);
-            k2cVar.j();
-            k2cVar.c = v2cVar;
-        } else if (rl1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            rl1Var.a();
-        } else if (rl1Var.m('>')) {
-            k2cVar.j();
-            k2cVar.a(v2cVar);
-        } else if (rl1Var.l("PUBLIC")) {
-            k2cVar.c = a5c.s0;
-        } else if (rl1Var.l("SYSTEM")) {
-            k2cVar.c = a5c.y0;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            String e = ul1Var.e();
+            d4cVar.i.y(e);
+            d4cVar.h.append(e);
+            return;
+        }
+        char d = ul1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                if (d != '>') {
+                    e(d4cVar, ul1Var);
+                } else if (d4cVar.n()) {
+                    d4cVar.k();
+                    d4cVar.c = t6c.a;
+                } else {
+                    e(d4cVar, ul1Var);
+                }
+            } else if (d4cVar.n()) {
+                d4cVar.c = t6c.f0;
+            } else {
+                e(d4cVar, ul1Var);
+            }
+        } else if (d4cVar.n()) {
+            d4cVar.c = t6c.X;
         } else {
-            k2cVar.m(this);
-            k2cVar.a(a5c.D0);
+            e(d4cVar, ul1Var);
         }
     }
 }

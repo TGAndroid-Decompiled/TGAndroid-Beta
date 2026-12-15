@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class oy1 implements oe9 {
+public final class oy1 implements qf9 {
     public final ChatActivityEnterView a;
 
     public oy1(ChatActivityEnterView chatActivityEnterView) {
@@ -10,7 +10,7 @@ public final class oy1 implements oe9 {
     }
 
     @Override
-    public final boolean d(int i, View view) {
+    public final boolean c(int i, View view) {
         if (view instanceof lq0) {
             ChatActivityEnterView chatActivityEnterView = this.a;
             chatActivityEnterView.setFieldText(((lq0) view).getCommand() + " ");

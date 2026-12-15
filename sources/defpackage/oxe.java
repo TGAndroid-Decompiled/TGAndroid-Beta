@@ -1,17 +1,6 @@
 package defpackage;
-public final class oxe implements fy7 {
-    public static final oxe a = new Object();
-
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class oxe {
+    public static final java.lang.Object a(defpackage.i1c r4, defpackage.sa3 r5, java.lang.Throwable r6, defpackage.qz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxe.a(i1c, sa3, java.lang.Throwable, qz2):java.lang.Object");
     }
 }

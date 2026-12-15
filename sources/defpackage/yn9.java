@@ -1,17 +1,60 @@
 package defpackage;
-public final class yn9 implements xkc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public yn9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class yn9 implements iwb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final ao9 d;
+
+    public yn9(ao9 ao9Var, Layout layout, int i, int i2) {
+        this.d = ao9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void a(java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn9.a(java.lang.Object):void");
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        wl0 V0 = this.d.c.V0();
+        if (V0 != null && (pageBlock = V0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
+            return ev9.r(richText, null, true);
+        }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

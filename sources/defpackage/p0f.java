@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.util.Log;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 public abstract class p0f {
-    public static void a(Exception exc, String str, Object... objArr) {
-        if (Log.isLoggable("Vision", 6)) {
-            if (Log.isLoggable("Vision", 3)) {
-                Log.e("Vision", String.format(str, objArr), exc);
-                return;
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, nw5 nw5Var) {
+        if (editorInfo != null) {
+            if (Build.VERSION.SDK_INT >= 25) {
+                return new lw5(inputConnection, nw5Var);
             }
-            String format = String.format(str, objArr);
-            String valueOf = String.valueOf(exc);
-            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
-            sb.append(format);
-            sb.append(": ");
-            sb.append(valueOf);
-            Log.e("Vision", sb.toString());
+            if (sx3.a(editorInfo).length == 0) {
+                return inputConnection;
+            }
+            return new mw5(inputConnection, nw5Var);
         }
+        oad.f("editorInfo must be non-null");
+        return null;
     }
 }

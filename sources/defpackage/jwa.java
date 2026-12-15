@@ -1,260 +1,401 @@
 package defpackage;
-public final class jwa {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final hwa i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
 
-    public jwa(int i, int i2, float f, float f2, int i3, boolean z) {
-        hwa iwaVar;
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        if (z) {
-            iwaVar = new gwa(this);
-        } else {
-            iwaVar = new iwa(this);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+public class jwa extends FrameLayout implements oxb {
+    public static final int T = 0;
+    public float E;
+    public int F;
+    public boolean G;
+    public final dr5 H;
+    public kb I;
+    public int J;
+    public boolean K;
+    public jxa L;
+    public gwa M;
+    public hwa N;
+    public gwa O;
+    public boolean P;
+    public float Q;
+    public final tn7 R;
+    public final wea S;
+    public final Rect a;
+    public Drawable b;
+    public boolean c;
+    public Drawable d;
+    public boolean e;
+    public int f;
+    public int h;
+    public iwa n;
+    public final ArrayList r;
+    public boolean s;
+    public f6d w;
+    public float x;
+    public float y;
+
+    public jwa(Context context, dr5 dr5Var) {
+        super(context);
+        this.a = new Rect();
+        this.r = new ArrayList();
+        this.s = true;
+        this.E = 1.0f;
+        this.G = true;
+        this.Q = 1.0f;
+        this.R = new Object();
+        this.S = new wea(this, (byte) 16);
+        setWillNotDraw(false);
+        this.H = dr5Var;
+        this.I = null;
+    }
+
+    public static void O(View view, int i, int i2) {
+        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        if (layoutParams.width == i && layoutParams.height == i2 && view.getWidth() == i && view.getHeight() == i2) {
+            return;
         }
-        this.i = iwaVar;
+        layoutParams.width = i;
+        layoutParams.height = i2;
+        view.requestLayout();
+        view.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, 1073741824));
+        view.layout(view.getLeft(), view.getTop(), view.getLeft() + i, view.getTop() + i2);
     }
 
-    public final void a(int i, int i2) {
-        hwa hwaVar = this.i;
-        hwaVar.i(i2);
-        Object g = hwaVar.g();
-        int i3 = this.b;
-        System.arraycopy(g, i * i3, hwaVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
-    }
-
-    public final void b() {
+    public final void E() {
         int i;
-        float f;
-        int i2;
-        int i3;
-        double d;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        long j;
-        long j2;
-        int i11;
-        boolean z;
-        int i12 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i13 = (d2 > 1.0000100135803223d ? 1 : (d2 == 1.0000100135803223d ? 0 : -1));
-        int i14 = this.a;
-        int i15 = 1;
-        hwa hwaVar = this.i;
-        int i16 = this.b;
-        if (i13 <= 0 && d2 >= 0.9999899864196777d) {
-            a(0, this.j);
-            this.j = 0;
-        } else {
-            int i17 = this.j;
-            int i18 = this.h;
-            if (i17 >= i18) {
-                int i19 = 0;
-                while (true) {
-                    int i20 = this.o;
-                    if (i20 > 0) {
-                        int min = Math.min(i18, i20);
-                        a(i19, min);
-                        this.o -= min;
-                        i19 += min;
-                        f = f4;
-                        d = d2;
-                        i6 = i15;
-                        i4 = i18;
-                    } else {
-                        if (i14 > 4000) {
-                            i = i14 / 4000;
-                        } else {
-                            i = i15;
-                        }
-                        int i21 = this.g;
-                        int i22 = this.f;
-                        if (i16 == i15 && i == i15) {
-                            i2 = hwaVar.e(i19, i22, i21);
-                            f = f4;
-                        } else {
-                            hwaVar.d(i19, i);
-                            f = f4;
-                            int q = hwaVar.q(i22 / i, i21 / i);
-                            if (i != i15) {
-                                int i23 = q * i;
-                                int i24 = i << 2;
-                                int i25 = i23 - i24;
-                                int i26 = i23 + i24;
-                                if (i25 >= i22) {
-                                    i22 = i25;
-                                }
-                                if (i26 <= i21) {
-                                    i21 = i26;
-                                }
-                                if (i16 == i15) {
-                                    i2 = hwaVar.e(i19, i22, i21);
-                                } else {
-                                    hwaVar.d(i19, i15);
-                                    i2 = hwaVar.q(i22, i21);
-                                }
-                            } else {
-                                i2 = q;
-                            }
-                        }
-                        if (hwaVar.j()) {
-                            i3 = this.p;
-                        } else {
-                            i3 = i2;
-                        }
-                        hwaVar.f();
-                        this.p = i2;
-                        int i27 = (d2 > 1.0d ? 1 : (d2 == 1.0d ? 0 : -1));
-                        double d3 = this.q;
-                        if (i27 > 0) {
-                            if (d2 >= 2.0d) {
-                                i7 = i15;
-                                double d4 = (i3 / (d2 - 1.0d)) + d3;
-                                i8 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i8;
-                                hwaVar = hwaVar;
-                            } else {
-                                d = d2;
-                                i7 = i15;
-                                double d5 = (((2.0d - d) * i3) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i8 = i3;
-                            }
-                            hwaVar.i(i8);
-                            int i28 = i18;
-                            int i29 = i8;
-                            hwaVar.m(i29, this.b, this.k, i19, i19 + i3);
-                            this.k += i29;
-                            i19 = i3 + i29 + i19;
-                            i4 = i28;
-                            i6 = i7;
-                        } else {
-                            d = d2;
-                            int i30 = i15;
-                            i4 = i18;
-                            if (d < 0.5d) {
-                                double d6 = ((i3 * d) / (1.0d - d)) + d3;
-                                i5 = (int) Math.round(d6);
-                                this.q = d6 - i5;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i3) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i5 = i3;
-                            }
-                            int i31 = i3 + i5;
-                            hwaVar.i(i31);
-                            i6 = i30;
-                            System.arraycopy(hwaVar.g(), i19 * i16, hwaVar.h(), this.k * i16, i3 * i16);
-                            int i32 = i19;
-                            hwaVar.m(i5, this.b, this.k + i3, i3 + i19, i32);
-                            this.k += i31;
-                            i19 = i32 + i5;
-                        }
-                    }
-                    if (i19 + i4 > i17) {
-                        break;
-                    }
-                    i18 = i4;
-                    f4 = f;
-                    i15 = i6;
-                    d2 = d;
-                }
-                int i33 = this.j - i19;
-                System.arraycopy(hwaVar.g(), i19 * i16, hwaVar.g(), 0, i33 * i16);
-                this.j = i33;
-                if (f == 1.0f && this.k != i12) {
-                    long j3 = i14 / f;
-                    long j4 = i14;
-                    while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                        j3 /= 2;
-                        j4 /= 2;
-                    }
-                    int i34 = this.k - i12;
-                    hwaVar.n(i34);
-                    System.arraycopy(hwaVar.h(), i12 * i16, hwaVar.l(), this.l * i16, i34 * i16);
-                    this.k = i12;
-                    this.l += i34;
-                    int i35 = 0;
-                    while (true) {
-                        i9 = this.l - 1;
-                        if (i35 >= i9) {
-                            break;
-                        }
-                        while (true) {
-                            i10 = this.m + 1;
-                            j = i10;
-                            j2 = this.n;
-                            i11 = i6;
-                            if (j * j3 <= j2 * j4) {
-                                break;
-                            }
-                            hwaVar.i(i11);
-                            hwaVar.k(j4, i35, j3);
-                            this.n += i11;
-                            this.k += i11;
-                        }
-                        this.m = i10;
-                        if (j == j4) {
-                            this.m = 0;
-                            if (j2 == j3) {
-                                z = i11;
-                            } else {
-                                z = 0;
-                            }
-                            g5f.p(z);
-                            this.n = 0;
-                        }
-                        i35++;
-                        i6 = i11;
-                    }
-                    if (i9 != 0) {
-                        System.arraycopy(hwaVar.l(), i9 * i16, hwaVar.l(), 0, (this.l - i9) * i16);
-                        this.l -= i9;
-                        return;
-                    }
-                    return;
-                }
+        if (this.M != null) {
+            Drawable drawable = this.b;
+            if ((drawable instanceof un7) && ((un7) drawable).l() && this.w == null && this.d == null && this.L == null) {
+                i = 2;
+            } else {
+                i = 0;
+            }
+            if (this.M.getLayerType() != i) {
+                this.M.setLayerType(i, null);
             }
         }
-        f = f4;
-        i6 = 1;
-        if (f == 1.0f) {
+    }
+
+    public final void F() {
+        if (!this.e && !this.c) {
+            f6d f6dVar = this.w;
+            if (f6dVar != null) {
+                f6dVar.b(false);
+                this.w = null;
+                this.E = 1.0f;
+                this.x = 0.0f;
+                this.y = 0.0f;
+            }
+        } else {
+            if (this.w == null) {
+                f6d f6dVar2 = new f6d(getContext());
+                this.w = f6dVar2;
+                f6dVar2.n = new jpa(this, (byte) 2);
+                if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
+                    f6d f6dVar3 = this.w;
+                    int measuredWidth = getMeasuredWidth();
+                    int measuredHeight = getMeasuredHeight();
+                    f6dVar3.getClass();
+                    this.E = f6d.a(measuredWidth, measuredHeight);
+                }
+            }
+            if (!this.G) {
+                this.w.b(true);
+            }
         }
+        bm.f3(this.S);
+    }
+
+    public final void G(Canvas canvas) {
+        if (this.M != null && vxb.E1 && we6.e(32)) {
+            if (this.L == null) {
+                jxa jxaVar = new jxa(1);
+                this.L = jxaVar;
+                jxaVar.g = -1;
+                jxaVar.c();
+            }
+            this.L.b(canvas, this.M);
+        }
+    }
+
+    public boolean H() {
+        return !(this instanceof zg1);
+    }
+
+    public boolean I() {
+        return !(this instanceof zg1);
+    }
+
+    public int J() {
+        int i;
+        View rootView = getRootView();
+        Rect rect = this.a;
+        getWindowVisibleDisplayFrame(rect);
+        if (rect.bottom == 0 && rect.top == 0) {
+            return 0;
+        }
+        int height = rootView.getHeight();
+        if (rect.top != 0) {
+            i = bm.m;
+        } else {
+            i = 0;
+        }
+        int max = Math.max(0, ((height - i) - bm.r1(rootView)) - (rect.bottom - rect.top));
+        this.f = max;
+        return max;
+    }
+
+    public void K() {
+        boolean z;
+        if (this.w != null) {
+            this.E = f6d.a(getMeasuredWidth(), getMeasuredHeight());
+        }
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.f = J();
+        Point point = bm.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        post(new ec8((byte) 12, this, z));
+    }
+
+    public final void P(Drawable drawable) {
+        if (this.b == drawable) {
+            return;
+        }
+        if (this.M == null) {
+            gwa gwaVar = new gwa(this, getContext(), (byte) 0);
+            this.M = gwaVar;
+            addView(gwaVar, 0, x2f.c(-1.0f, -1));
+            hwa hwaVar = new hwa(this, getContext());
+            this.N = hwaVar;
+            addView(hwaVar, 1, new FrameLayout.LayoutParams(0, 0, 51));
+            this.O = this.N.a;
+            E();
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof un7) {
+            ((un7) drawable2).s(null);
+            ((un7) this.b).r(null);
+        }
+        if (drawable instanceof un7) {
+            un7 un7Var = (un7) drawable;
+            un7Var.t(this.M);
+            un7Var.s(this.S);
+            un7Var.r(this.O);
+        }
+        if (this.P) {
+            Drawable drawable3 = this.b;
+            if (drawable3 instanceof ba2) {
+                ((ba2) drawable3).g(this.M);
+            }
+        }
+        this.b = drawable;
+        if (this.P && (drawable instanceof ba2)) {
+            ((ba2) drawable).f(this.M);
+        }
+        if (this.P) {
+            Drawable drawable4 = this.b;
+            if (drawable4 instanceof un7) {
+                ((un7) drawable4).n();
+            }
+        }
+        if (this.P) {
+            Drawable drawable5 = this.b;
+            if (drawable5 instanceof un7) {
+                ((un7) drawable5).m();
+            }
+        }
+        N(this.b);
+        F();
+        this.M.invalidate();
+        E();
+    }
+
+    public boolean Q() {
+        return !(this instanceof pda);
+    }
+
+    public Drawable getBackgroundImage() {
+        return this.b;
+    }
+
+    public int getBackgroundSizeY() {
+        int i;
+        if (this.b instanceof ba2) {
+            i = this.F;
+        } else {
+            i = 0;
+        }
+        return getMeasuredHeight() - i;
+    }
+
+    public int getBackgroundTranslationY() {
+        Drawable drawable = this.b;
+        if (drawable instanceof un7) {
+            return this.F;
+        }
+        if (drawable instanceof ba2) {
+            return this.F;
+        }
+        return 0;
+    }
+
+    public int getBottomPadding() {
+        return 0;
+    }
+
+    public int getHeightWithKeyboard() {
+        return getMeasuredHeight() + this.f;
+    }
+
+    public int getKeyboardHeight() {
+        return this.f;
+    }
+
+    public Drawable getNewDrawable() {
+        return vxb.q0();
+    }
+
+    public boolean getNewDrawableMotion() {
+        return vxb.f0;
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.P = true;
+        Drawable drawable = this.b;
+        if (drawable instanceof un7) {
+            ((un7) drawable).s(this.S);
+            E();
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof ba2) {
+            ((ba2) drawable2).f(this.M);
+        }
+        Drawable drawable3 = this.b;
+        if (drawable3 instanceof un7) {
+            ((un7) drawable3).m();
+        }
+        Drawable drawable4 = this.d;
+        if (drawable4 instanceof ba2) {
+            ((ba2) drawable4).f(this.M);
+        }
+        Drawable drawable5 = this.d;
+        if (drawable5 instanceof un7) {
+            ((un7) drawable5).m();
+        }
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.P = false;
+        Drawable drawable = this.b;
+        if (drawable instanceof un7) {
+            ((un7) drawable).s(null);
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof ba2) {
+            ((ba2) drawable2).g(this.M);
+        }
+        Drawable drawable3 = this.d;
+        if (drawable3 instanceof ba2) {
+            ((ba2) drawable3).g(this.M);
+        }
+        Drawable drawable4 = this.b;
+        if (drawable4 instanceof un7) {
+            ((un7) drawable4).n();
+        }
+        Drawable drawable5 = this.d;
+        if (drawable5 instanceof un7) {
+            ((un7) drawable5).n();
+        }
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setBackgroundTranslation(int i) {
+        if (i != this.F) {
+            this.F = i;
+            gwa gwaVar = this.M;
+            if (gwaVar != null) {
+                gwaVar.invalidate();
+            }
+        }
+    }
+
+    public void setBottomClip(int i) {
+        if (i != this.h) {
+            this.h = i;
+            gwa gwaVar = this.M;
+            if (gwaVar != null) {
+                gwaVar.invalidate();
+            }
+        }
+    }
+
+    public void setDelegate(iwa iwaVar) {
+        this.n = iwaVar;
+    }
+
+    public void setEmojiKeyboardHeight(int i) {
+        if (this.J != i) {
+            this.J = i;
+            gwa gwaVar = this.M;
+            if (gwaVar != null) {
+                gwaVar.invalidate();
+            }
+        }
+    }
+
+    public void setOccupyStatusBar(boolean z) {
+        this.s = z;
+    }
+
+    public void setSkipBackgroundDrawing(boolean z) {
+        if (this.K != z) {
+            this.K = z;
+            gwa gwaVar = this.M;
+            if (gwaVar != null) {
+                gwaVar.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != getBackgroundImage() && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void L() {
+    }
+
+    public void N(Drawable drawable) {
+    }
+
+    public void addColorKeys(HashSet hashSet) {
+    }
+
+    public void updateColors() {
     }
 }

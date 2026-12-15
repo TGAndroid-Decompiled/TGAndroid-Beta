@@ -2,73 +2,73 @@ package defpackage;
 
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class ps1 implements ty2 {
-    public final hw1 a;
+public final class ps1 implements gz2 {
+    public final gw1 a;
 
-    public ps1(hw1 hw1Var) {
-        this.a = hw1Var;
+    public ps1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     @Override
-    public final boolean B() {
+    public final boolean A() {
         return false;
     }
 
     @Override
-    public final boolean C(TLRPC.Document document) {
+    public final boolean B(TLRPC.Document document) {
         return false;
     }
 
     @Override
-    public final String E(boolean z) {
+    public final String D(boolean z) {
         return null;
     }
 
     @Override
-    public final boolean H() {
+    public final boolean F() {
         return false;
     }
 
     @Override
-    public final uz5 I(ViewGroup viewGroup) {
+    public final q06 G(ViewGroup viewGroup) {
         return null;
     }
 
     @Override
-    public final boolean M() {
+    public final boolean L() {
         return false;
     }
 
     @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
         if (inputStickerSet != null) {
-            hw1 hw1Var = this.a;
-            if (hw1Var.getParentActivity() != null) {
+            gw1 gw1Var = this.a;
+            if (gw1Var.getParentActivity() != null) {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                adb adbVar = new adb(hw1Var.getParentActivity(), hw1Var, tL_inputStickerSetID, null, hw1Var.a0, hw1Var.Ha);
-                boolean Y7 = hw1Var.Y7();
-                adbVar.g0 = Y7;
-                adbVar.h = Y7;
-                adbVar.Y1 = z;
-                hw1Var.showDialog(adbVar);
+                meb mebVar = new meb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
+                boolean U7 = gw1Var.U7();
+                mebVar.g0 = U7;
+                mebVar.h = U7;
+                mebVar.Y1 = z;
+                gw1Var.showDialog(mebVar);
             }
         }
     }
 
     @Override
-    public final boolean R(TLRPC.Document document) {
+    public final boolean Q(TLRPC.Document document) {
         return false;
     }
 
     @Override
-    public final Boolean T(TLRPC.Document document) {
+    public final Boolean S(TLRPC.Document document) {
         return null;
     }
 
     @Override
-    public final boolean U() {
+    public final boolean T() {
         return true;
     }
 
@@ -79,7 +79,7 @@ public final class ps1 implements ty2 {
 
     @Override
     public final boolean b() {
-        return this.a.N4();
+        return this.a.L4();
     }
 
     @Override
@@ -141,7 +141,7 @@ public final class ps1 implements ty2 {
     }
 
     @Override
-    public final ca7 x() {
+    public final xa7 x() {
         return null;
     }
 
@@ -151,27 +151,27 @@ public final class ps1 implements ty2 {
     }
 
     @Override
-    public final void D(TLRPC.Document document) {
+    public final void C(TLRPC.Document document) {
     }
 
     @Override
-    public final void G(TLRPC.Document document) {
+    public final void E(TLRPC.Document document) {
     }
 
     @Override
-    public final void J(bfa bfaVar) {
+    public final void J(gga ggaVar) {
     }
 
     @Override
-    public final void N() {
+    public final void M() {
     }
 
     @Override
-    public final void P() {
+    public final void O() {
     }
 
     @Override
-    public final void S(String str) {
+    public final void R(String str) {
     }
 
     @Override
@@ -207,7 +207,7 @@ public final class ps1 implements ty2 {
     }
 
     @Override
-    public final void L(Object obj, Object obj2) {
+    public final void K(Object obj, Object obj2) {
     }
 
     @Override

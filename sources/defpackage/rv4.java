@@ -1,4 +1,3 @@
 package defpackage;
-public interface rv4 extends sv4 {
-    Object invoke(Object obj, Object obj2);
+public interface rv4 extends fw4 {
 }

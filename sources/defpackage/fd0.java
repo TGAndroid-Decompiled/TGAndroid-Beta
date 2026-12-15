@@ -1,3 +1,4 @@
 package defpackage;
-public final class fd0 extends id0 {
+public interface fd0 {
+    void i(nd0 nd0Var);
 }

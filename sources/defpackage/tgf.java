@@ -1,13 +1,15 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.os.StrictMode;
+import java.util.concurrent.Callable;
 public abstract class tgf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, mif mifVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(mifVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(mifVar) != obj && atomicReferenceFieldUpdater.get(mifVar) != obj) {
-                return false;
-            }
+    public static Object a(Callable callable) {
+        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
+        try {
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
+            return callable.call();
+        } finally {
+            StrictMode.setThreadPolicy(threadPolicy);
         }
-        return true;
     }
 }

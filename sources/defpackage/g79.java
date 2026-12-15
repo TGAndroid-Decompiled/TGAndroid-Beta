@@ -1,42 +1,69 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class g79 implements Runnable {
-    public final byte a = 1;
-    public final String b;
-    public final xkc c;
-    public final e d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public final class g79 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    public g79(String str, xkc xkcVar, e eVar) {
-        this.b = str;
-        this.c = xkcVar;
-        this.d = eVar;
+    public g79() {
+        a();
+    }
+
+    public final void a() {
+        int M = bm.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, bm.O(4.98f));
+        this.a.lineTo(bm.O(4.95f), bm.O(9.0f));
+        this.a.lineTo(M - bm.O(4.95f), bm.O(9.0f));
+        this.a.lineTo(f, bm.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.O(1.0f));
+        this.c = bm.p;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.d;
-        xkc xkcVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                i79.p(eVar, 0, new g79(str, xkcVar, eVar));
-                return;
-            default:
-                if (str != null) {
-                    xkcVar.a(str);
-                    return;
-                } else {
-                    m41.b0(eVar).N(jh6.M0(2131745517, null), jh6.M0(2131751064, null)).j();
-                    return;
-                }
+    public final void draw(Canvas canvas) {
+        if (this.c != bm.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(bm.O(7.56f), bm.O(8.0f), bm.M(18.0f) - bm.O(7.56f), bm.O(11.1f), paint);
+        canvas.restore();
     }
 
-    public g79(e eVar, String str, xkc xkcVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = xkcVar;
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,69 +1,108 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class ex8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import java.util.ArrayList;
+import java.util.List;
+public final class ex8 {
+    public static final ex8 a = new Object();
 
-    public ex8(String str, ykc ykcVar, e eVar, xkc xkcVar) {
-        this.a = (byte) 7;
-        this.d = str;
-        this.b = ykcVar;
-        this.c = eVar;
-        this.e = xkcVar;
-    }
-
-    private final void a() {
-        d3b d3bVar = (d3b) this.b;
-        TLObject tLObject = (TLObject) this.c;
-        ep9 ep9Var = (ep9) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-        if (tLObject instanceof TLRPC.TL_messages_chatFull) {
-            TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject;
-            li7.s1(d3bVar.a).k4(tL_messages_chatFull.users, false);
-            li7.s1(d3bVar.a).d4(tL_messages_chatFull.chats, false);
-            li7.s1(d3bVar.a).c4(tL_messages_chatFull.full_chat);
-            if (!tL_messages_chatFull.full_chat.stargifts_available) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, d3bVar.H0, d3bVar.getContext());
-                String M0 = jh6.M0(2131750215, null);
-                ce ceVar = alertDialog$Builder.a;
-                ceVar.S = M0;
-                ceVar.U = jh6.M0(2131750216, null);
-                j10.u(null, 2131747489, alertDialog$Builder, null);
-                return;
-            }
-            ep9Var.run();
-            return;
+    public static ArrayList a(Context context) {
+        ActivityManager activityManager;
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        if (systemService instanceof ActivityManager) {
+            activityManager = (ActivityManager) systemService;
+        } else {
+            activityManager = null;
         }
-        e41 Z = d3bVar.j().Z(tL_error);
-        Z.u = true;
-        Z.j();
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = v54.a;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(go2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            ?? obj4 = new Object();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 != null) {
+                obj4.e = str2;
+                obj4.a = runningAppProcessInfo.pid;
+                obj4.b = runningAppProcessInfo.importance;
+                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
+                obj4.c = by5.a(str2, str);
+                obj4.d = (byte) (obj4.d | 4);
+                arrayList3.add(obj4.a());
+            } else {
+                oad.f("Null processName");
+                return null;
+            }
+        }
+        return arrayList3;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex8.run():void");
-    }
-
-    public ex8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public ex8(nu7 nu7Var, TLObject tLObject, Object obj, String str, byte b) {
-        this.a = b;
-        this.b = nu7Var;
-        this.c = tLObject;
-        this.e = obj;
-        this.d = str;
+    public final h23 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                obj = a2.get(i);
+                i++;
+                if (((ma0) ((h23) obj)).b == myPid) {
+                    break;
+                }
+            } else {
+                obj = null;
+                break;
+            }
+        }
+        h23 h23Var = (h23) obj;
+        if (h23Var == null) {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 > 33) {
+                str = Process.myProcessName();
+                str.getClass();
+            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+                str = "";
+            }
+            ?? obj2 = new Object();
+            obj2.e = str;
+            obj2.a = myPid;
+            obj2.b = 0;
+            obj2.c = false;
+            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
+            return obj2.a();
+        }
+        return h23Var;
     }
 }

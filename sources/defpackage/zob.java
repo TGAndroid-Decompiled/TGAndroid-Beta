@@ -1,78 +1,20 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class zob extends BroadcastReceiver {
-    public final byte a = 0;
-    public Context b;
-    public Object c;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class zob {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    public zob(ucf ucfVar) {
-        this.c = ucfVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        xs0 xs0Var = (xs0) this.c;
-        if (xs0Var != null) {
-            Context context = ((FirebaseMessaging) xs0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
-    }
-
-    @Override
-    public final void onReceive(Context context, Intent intent) {
-        String str = null;
-        switch (this.a) {
-            case 0:
-                xs0 xs0Var = (xs0) this.c;
-                if (xs0Var != null && xs0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    xs0 xs0Var2 = (xs0) this.c;
-                    Object obj = xs0Var2.d;
-                    FirebaseMessaging.b(xs0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    return;
-                }
-                return;
-            default:
-                Uri data = intent.getData();
-                if (data != null) {
-                    str = data.getSchemeSpecificPart();
-                }
-                if ("com.google.android.gms".equals(str)) {
-                    ((ucf) this.c).a();
-                    b();
-                    return;
-                }
-                return;
-        }
-    }
-
-    public zob() {
+    public zob(View view) {
+        this.a = (TextView) view.findViewById(16908308);
+        this.b = (TextView) view.findViewById(16908309);
+        this.c = (ImageView) view.findViewById(16908295);
+        this.d = (ImageView) view.findViewById(16908296);
+        this.e = (ImageView) view.findViewById(2131296422);
     }
 }

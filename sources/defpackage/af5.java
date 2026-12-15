@@ -1,69 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class af5 extends xre {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final df5 c;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import org.telegram.ui.LaunchActivity;
+public final class af5 extends sva {
+    public LinearGradient O0;
+    public int P0;
+    public final Matrix Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public float V0;
+    public long W0;
+    public final sf5 X0;
 
-    public af5(df5 df5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = df5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public af5(sf5 sf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.X0 = sf5Var;
+        this.Q0 = new Matrix();
+        this.R0 = -1.0f;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return true;
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.P0) {
+            float f = textWidth;
+            this.V0 = 1.3f * f;
+            float f2 = f * 2.0f;
+            int v0 = vxb.v0(null, vxb.Rh, false);
+            int v02 = vxb.v0(null, vxb.Th, false);
+            int i2 = vxb.Sh;
+            this.O0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, vxb.v0(null, i2, false), vxb.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.O0);
+            this.P0 = textWidth;
+        }
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        TLRPC.GroupCallParticipant groupCallParticipant2;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        df5 df5Var = this.c;
-        if (i < size && i2 < df5Var.e.size()) {
-            return ((ue2) arrayList.get(i)).equals(df5Var.e.get(i2));
-        }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = df5Var.e;
-        ArrayList arrayList3 = df5Var.e;
-        ArrayList arrayList4 = df5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
-            if (ca7.C1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == ca7.C1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
-                return true;
-            }
-            return false;
-        }
-        if (i < arrayList.size()) {
-            groupCallParticipant = ((ue2) arrayList.get(i)).a;
-        } else {
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList5.get(size2);
-        }
-        if (i2 < arrayList3.size()) {
-            groupCallParticipant2 = ((ue2) arrayList3.get(i2)).a;
-        } else {
-            groupCallParticipant2 = (TLRPC.GroupCallParticipant) arrayList4.get(size3);
-        }
-        if (ca7.C1(groupCallParticipant.peer) == ca7.C1(groupCallParticipant2.peer)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        df5 df5Var = this.c;
-        return df5Var.f.size() + df5Var.e.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.b.size() + this.a.size();
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.af5.onDraw(android.graphics.Canvas):void");
     }
 }

@@ -1,42 +1,39 @@
 package defpackage;
-public final class hlb {
-    public static final hlb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
+import android.graphics.Canvas;
+import org.telegram.ui.LaunchActivity;
+public final class hlb extends ilb {
+    public final jj3 g;
+    public final float h;
+
+    public hlb(jj3 jj3Var, float f) {
+        this.g = jj3Var;
+        this.h = f;
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
+    @Override
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        jj3 jj3Var = this.g;
+        float f2 = this.h;
+        jj3Var.c(canvas, f2, f2, pow);
+    }
+
+    @Override
+    public final void e() {
+        jj3 jj3Var = this.g;
+        jj3Var.post(new ij3(jj3Var, (byte) 1));
+    }
+
+    @Override
+    public final void f(boolean z) {
+        jj3 jj3Var = this.g;
+        jj3Var.x = true;
+        jj3Var.invalidate();
+        if (z) {
+            int[] iArr = new int[2];
+            jj3Var.getLocationInWindow(iArr);
+            LaunchActivity.a0((jj3Var.getWidth() / 2.0f) + iArr[0], (jj3Var.getHeight() / 2.0f) + iArr[1], 1.0f);
         }
     }
 }

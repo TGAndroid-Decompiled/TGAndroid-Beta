@@ -1,54 +1,66 @@
 package defpackage;
-public abstract class kjf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ih6.i(gp9.k(i2, "negative size: "));
-                return;
+public final class kjf extends buf {
+    private static final kjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+
+    static {
+        ?? bufVar = new buf();
+        zzb = bufVar;
+        buf.e(kjf.class, bufVar);
+    }
+
+    public static ijf l() {
+        return (ijf) zzb.j();
+    }
+
+    public static void m(kjf kjfVar, int i) {
+        kjfVar.zzd |= 2;
+        kjfVar.zzf = i;
+    }
+
+    public static void n(kjf kjfVar, int i) {
+        kjfVar.zzd |= 4;
+        kjfVar.zzg = i;
+    }
+
+    public static void o(kjf kjfVar, int i) {
+        kjfVar.zzd |= 8;
+        kjfVar.zzh = i;
+    }
+
+    public static void p(kjf kjfVar, int i) {
+        kjfVar.zzd |= 16;
+        kjfVar.zzi = i;
+    }
+
+    public static void q(kjf kjfVar, int i) {
+        kjfVar.zze = i - 1;
+        kjfVar.zzd |= 1;
+    }
+
+    @Override
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new auf(zzb);
+                }
+                return new buf();
             }
-            a = sjf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = sjf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            return new yvf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", iuf.y, "zzf", "zzg", "zzh", "zzi"});
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        fu3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = sjf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return sjf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return sjf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ih6.i(gp9.k(i2, "negative size: "));
-        return null;
+        return (byte) 1;
     }
 }

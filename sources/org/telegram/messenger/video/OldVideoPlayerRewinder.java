@@ -8,8 +8,8 @@ public class OldVideoPlayerRewinder {
     private long rewindLastUpdatePlayerTime;
     private long startRewindFrom;
     private Runnable updateRewindRunnable;
-    private tnc videoPlayer;
-    private gl8 webView;
+    private mpc videoPlayer;
+    private gm8 webView;
     private float playSpeed = 1.0f;
     private final Runnable backSeek = new Runnable() {
         {
@@ -71,7 +71,7 @@ public class OldVideoPlayerRewinder {
                     }
                     OldVideoPlayerRewinder oldVideoPlayerRewinder10 = OldVideoPlayerRewinder.this;
                     if (oldVideoPlayerRewinder10.rewindCount > 0) {
-                        am.g3(oldVideoPlayerRewinder10.backSeek, 16L);
+                        bm.g3(oldVideoPlayerRewinder10.backSeek, 16L);
                         return;
                     }
                     return;
@@ -82,27 +82,27 @@ public class OldVideoPlayerRewinder {
     };
 
     private long getCurrentPosition() {
-        gl8 gl8Var = this.webView;
-        if (gl8Var != null) {
-            return gl8Var.getCurrentPosition();
+        gm8 gm8Var = this.webView;
+        if (gm8Var != null) {
+            return gm8Var.getCurrentPosition();
         }
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             return 0L;
         }
-        return tncVar.S();
+        return mpcVar.S();
     }
 
     public long getDuration() {
-        gl8 gl8Var = this.webView;
-        if (gl8Var != null) {
-            return gl8Var.getVideoDuration();
+        gm8 gm8Var = this.webView;
+        if (gm8Var != null) {
+            return gm8Var.getVideoDuration();
         }
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             return 0L;
         }
-        return tncVar.U();
+        return mpcVar.U();
     }
 
     private void incrementRewindCount() {
@@ -110,15 +110,15 @@ public class OldVideoPlayerRewinder {
     }
 
     private boolean isPlaying() {
-        gl8 gl8Var = this.webView;
-        if (gl8Var != null) {
-            return gl8Var.H;
+        gm8 gm8Var = this.webView;
+        if (gm8Var != null) {
+            return gm8Var.H;
         }
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             return false;
         }
-        return tncVar.c0();
+        return mpcVar.c0();
     }
 
     public void lambda$incrementRewindCount$0() {
@@ -127,29 +127,29 @@ public class OldVideoPlayerRewinder {
     }
 
     public void seekTo(long j) {
-        gl8 gl8Var = this.webView;
-        if (gl8Var != null) {
-            gl8Var.i(j);
+        gm8 gm8Var = this.webView;
+        if (gm8Var != null) {
+            gm8Var.i(j);
             return;
         }
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             return;
         }
-        tncVar.o0(j);
+        mpcVar.o0(j);
     }
 
     private void setPlaybackSpeed(float f) {
-        gl8 gl8Var = this.webView;
-        if (gl8Var != null) {
-            gl8Var.setPlaybackSpeed(f);
+        gm8 gm8Var = this.webView;
+        if (gm8Var != null) {
+            gm8Var.setPlaybackSpeed(f);
             return;
         }
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             return;
         }
-        tncVar.u0(f);
+        mpcVar.u0(f);
     }
 
     public void cancelRewind() {
@@ -164,10 +164,10 @@ public class OldVideoPlayerRewinder {
                 setPlaybackSpeed(this.playSpeed);
             }
         }
-        am.r(this.backSeek);
+        bm.r(this.backSeek);
         Runnable runnable = this.updateRewindRunnable;
         if (runnable != null) {
-            am.r(runnable);
+            bm.r(runnable);
             this.updateRewindRunnable = null;
         }
         onRewindCanceled();
@@ -177,16 +177,16 @@ public class OldVideoPlayerRewinder {
         return ((float) this.rewindBackSeekPlayerPosition) / ((float) getDuration());
     }
 
-    public void startRewind(gl8 gl8Var, boolean z, float f) {
-        this.webView = gl8Var;
+    public void startRewind(gm8 gm8Var, boolean z, float f) {
+        this.webView = gm8Var;
         this.playSpeed = f;
         this.rewindForward = z;
         cancelRewind();
         incrementRewindCount();
     }
 
-    public void startRewind(tnc tncVar, boolean z, float f) {
-        this.videoPlayer = tncVar;
+    public void startRewind(mpc mpcVar, boolean z, float f) {
+        this.videoPlayer = mpcVar;
         this.playSpeed = f;
         this.rewindForward = z;
         cancelRewind();

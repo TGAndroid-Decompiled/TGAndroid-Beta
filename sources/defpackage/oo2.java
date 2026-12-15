@@ -1,131 +1,177 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-public final class oo2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final to2 n;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class oo2 {
+    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
+    public static final HashMap d;
 
-    public oo2(to2 to2Var, Context context) {
-        super(context);
-        this.n = to2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(am.M(14.0f), am.M(3.0f), am.M(14.0f), am.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(am.M(3.0f));
-        this.f = context.getDrawable(2131231606);
+    static {
+        HashMap hashMap = new HashMap();
+        d = hashMap;
+        ds1.r(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
+        hashMap.put("aqua", -16711681);
+        hashMap.put("aquamarine", -8388652);
+        ds1.r(-983041, hashMap, "azure", -657956, "beige");
+        ds1.r(-6972, hashMap, "bisque", -16777216, "black");
+        ds1.r(-5171, hashMap, "blanchedalmond", -16776961, "blue");
+        ds1.r(-7722014, hashMap, "blueviolet", -5952982, "brown");
+        ds1.r(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
+        ds1.r(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
+        ds1.r(-32944, hashMap, "coral", -10185235, "cornflowerblue");
+        ds1.r(-1828, hashMap, "cornsilk", -2354116, "crimson");
+        hashMap.put("cyan", -16711681);
+        hashMap.put("darkblue", -16777077);
+        ds1.r(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
+        hashMap.put("darkgray", -5658199);
+        hashMap.put("darkgreen", -16751616);
+        hashMap.put("darkgrey", -5658199);
+        hashMap.put("darkkhaki", -4343957);
+        ds1.r(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
+        ds1.r(-29696, hashMap, "darkorange", -6737204, "darkorchid");
+        ds1.r(-7667712, hashMap, "darkred", -1468806, "darksalmon");
+        ds1.r(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
+        hashMap.put("darkslategray", -13676721);
+        hashMap.put("darkslategrey", -13676721);
+        hashMap.put("darkturquoise", -16724271);
+        hashMap.put("darkviolet", -7077677);
+        ds1.r(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
+        hashMap.put("dimgray", -9868951);
+        hashMap.put("dimgrey", -9868951);
+        hashMap.put("dodgerblue", -14774017);
+        hashMap.put("firebrick", -5103070);
+        ds1.r(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
+        hashMap.put("fuchsia", -65281);
+        hashMap.put("gainsboro", -2302756);
+        ds1.r(-460545, hashMap, "ghostwhite", -10496, "gold");
+        hashMap.put("goldenrod", -2448096);
+        hashMap.put("gray", -8355712);
+        ds1.r(-16744448, hashMap, "green", -5374161, "greenyellow");
+        hashMap.put("grey", -8355712);
+        hashMap.put("honeydew", -983056);
+        ds1.r(-38476, hashMap, "hotpink", -3318692, "indianred");
+        ds1.r(-11861886, hashMap, "indigo", -16, "ivory");
+        ds1.r(-989556, hashMap, "khaki", -1644806, "lavender");
+        ds1.r(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
+        ds1.r(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
+        ds1.r(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
+        hashMap.put("lightgoldenrodyellow", -329006);
+        hashMap.put("lightgray", -2894893);
+        hashMap.put("lightgreen", -7278960);
+        hashMap.put("lightgrey", -2894893);
+        ds1.r(-18751, hashMap, "lightpink", -24454, "lightsalmon");
+        ds1.r(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
+        hashMap.put("lightslategray", -8943463);
+        hashMap.put("lightslategrey", -8943463);
+        hashMap.put("lightsteelblue", -5192482);
+        hashMap.put("lightyellow", -32);
+        ds1.r(-16711936, hashMap, "lime", -13447886, "limegreen");
+        hashMap.put("linen", -331546);
+        hashMap.put("magenta", -65281);
+        ds1.r(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
+        ds1.r(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
+        ds1.r(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
+        ds1.r(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
+        ds1.r(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
+        ds1.r(-15132304, hashMap, "midnightblue", -655366, "mintcream");
+        ds1.r(-6943, hashMap, "mistyrose", -6987, "moccasin");
+        ds1.r(-8531, hashMap, "navajowhite", -16777088, "navy");
+        ds1.r(-133658, hashMap, "oldlace", -8355840, "olive");
+        ds1.r(-9728477, hashMap, "olivedrab", -23296, "orange");
+        ds1.r(-47872, hashMap, "orangered", -2461482, "orchid");
+        ds1.r(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
+        ds1.r(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
+        ds1.r(-4139, hashMap, "papayawhip", -9543, "peachpuff");
+        ds1.r(-3308225, hashMap, "peru", -16181, "pink");
+        ds1.r(-2252579, hashMap, "plum", -5185306, "powderblue");
+        ds1.r(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
+        ds1.r(-65536, hashMap, "red", -4419697, "rosybrown");
+        ds1.r(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
+        ds1.r(-360334, hashMap, "salmon", -744352, "sandybrown");
+        ds1.r(-13726889, hashMap, "seagreen", -2578, "seashell");
+        ds1.r(-6270419, hashMap, "sienna", -4144960, "silver");
+        ds1.r(-7876885, hashMap, "skyblue", -9807155, "slateblue");
+        hashMap.put("slategray", -9404272);
+        hashMap.put("slategrey", -9404272);
+        hashMap.put("snow", -1286);
+        hashMap.put("springgreen", -16711809);
+        ds1.r(-12156236, hashMap, "steelblue", -2968436, "tan");
+        ds1.r(-16744320, hashMap, "teal", -2572328, "thistle");
+        ds1.r(-40121, hashMap, "tomato", 0, "transparent");
+        ds1.r(-12525360, hashMap, "turquoise", -1146130, "violet");
+        ds1.r(-663885, hashMap, "wheat", -1, "white");
+        ds1.r(-657931, hashMap, "whitesmoke", -256, "yellow");
+        hashMap.put("yellowgreen", -6632142);
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        float f3 = 1.0f;
-        if (f2 > 0.22f) {
-            if (f2 >= 0.78f) {
-                f = (f2 - 0.78f) / 0.22000003f;
-            } else {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                to2 to2Var = this.n;
-                to2Var.l1 = HSVToColor;
-                to2Var.z0(HSVToColor, 0);
-                invalidate();
+    public static int a(String str, boolean z) {
+        Pattern pattern;
+        int parseInt;
+        a7f.f(!TextUtils.isEmpty(str));
+        String replace = str.replace(" ", "");
+        if (replace.charAt(0) == '#') {
+            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
+            if (replace.length() == 7) {
+                return parseLong | (-16777216);
             }
-        } else {
-            f = 1.0f - (f2 / 0.22f);
+            if (replace.length() == 9) {
+                return ((parseLong & 255) << 24) | (parseLong >>> 8);
+            }
+            fd8.h();
+            return 0;
         }
-        fArr[1] = am.U1(1.0f, 0.0f, f);
-        float f4 = this.d;
-        if (f4 > 0.22f) {
-            f3 = am.U1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
-        }
-        fArr[2] = f3;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        to2 to2Var2 = this.n;
-        to2Var2.l1 = HSVToColor2;
-        to2Var2.z0(HSVToColor2, 0);
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = am.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.b);
-        float M = am.M(13.0f);
-        Paint paint = this.c;
-        float M2 = am.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = i2f.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = i2f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = am.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        float f3 = rect.bottom;
-        drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        m28.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), vo2.o(this.n.l1, 255), canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
-                    }
+        if (replace.startsWith("rgba")) {
+            if (z) {
+                pattern = c;
+            } else {
+                pattern = b;
+            }
+            Matcher matcher = pattern.matcher(replace);
+            if (matcher.matches()) {
+                if (z) {
+                    String group = matcher.group(4);
+                    group.getClass();
+                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
                 } else {
-                    a(motionEvent);
+                    String group2 = matcher.group(4);
+                    group2.getClass();
+                    parseInt = Integer.parseInt(group2, 10);
                 }
-            } else {
-                getParent().requestDisallowInterceptTouchEvent(false);
-                a(motionEvent);
+                String group3 = matcher.group(1);
+                group3.getClass();
+                int parseInt2 = Integer.parseInt(group3, 10);
+                String group4 = matcher.group(2);
+                group4.getClass();
+                int parseInt3 = Integer.parseInt(group4, 10);
+                String group5 = matcher.group(3);
+                group5.getClass();
+                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
+            }
+        } else if (replace.startsWith("rgb")) {
+            Matcher matcher2 = a.matcher(replace);
+            if (matcher2.matches()) {
+                String group6 = matcher2.group(1);
+                group6.getClass();
+                int parseInt4 = Integer.parseInt(group6, 10);
+                String group7 = matcher2.group(2);
+                group7.getClass();
+                int parseInt5 = Integer.parseInt(group7, 10);
+                String group8 = matcher2.group(3);
+                group8.getClass();
+                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
             }
         } else {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
+            Integer num = (Integer) d.get(f2e.c(replace));
+            if (num != null) {
+                return num.intValue();
+            }
         }
-        return true;
+        fd8.h();
+        return 0;
     }
 }

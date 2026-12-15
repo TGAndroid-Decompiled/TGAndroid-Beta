@@ -1,33 +1,37 @@
 package defpackage;
 public final class u40 implements Runnable {
     public final byte a;
-    public final jj2 b;
-    public final cl5 c;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
 
-    public u40(jj2 jj2Var, cl5 cl5Var, byte b) {
-        this.a = b;
-        this.b = jj2Var;
-        this.c = cl5Var;
+    public u40(int i, long j, long j2, String str) {
+        this.a = (byte) 2;
+        this.b = i;
+        this.e = str;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        cl5 cl5Var = this.c;
-        jj2 jj2Var = this.b;
-        switch (b) {
-            case 0:
-                String str = nkc.a;
-                lc3 lc3Var = ((v84) ((w40) jj2Var.c)).a.s;
-                nk U = lc3Var.U();
-                lc3Var.V(U, 1032, new kc3(U, cl5Var, (byte) 7));
-                return;
-            default:
-                String str2 = nkc.a;
-                lc3 lc3Var2 = ((v84) ((w40) jj2Var.c)).a.s;
-                nk U2 = lc3Var2.U();
-                lc3Var2.V(U2, 1031, new hc3(U2, cl5Var, (byte) 20));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u40.run():void");
+    }
+
+    public u40(zg0 zg0Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.e = zg0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+    }
+
+    public u40(Object obj, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

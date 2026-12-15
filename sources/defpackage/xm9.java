@@ -1,90 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class xm9 {
-    public static ArrayList d;
-    public final int a;
-    public final String b;
-    public final List c;
+import java.io.Serializable;
+public final class xm9 implements Serializable {
+    public final Throwable a;
 
-    public xm9(int i, String str, String... strArr) {
-        this.a = i;
-        this.b = str;
-        this.c = Arrays.asList(strArr);
+    public xm9(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 
-    public static ArrayList a(String str) {
-        String trim;
-        if (str == null) {
-            trim = "";
-        } else {
-            trim = str.trim();
-        }
-        if (trim.startsWith("/")) {
-            trim = trim.substring(1);
-        }
-        String lowerCase = trim.toLowerCase();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            ArrayList arrayList3 = new ArrayList();
-            d = arrayList3;
-            arrayList3.add(new xm9(2131231565, jh6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
-            d.add(new xm9(2131231566, jh6.M0(2131754014, null), "##", "/h2"));
-            d.add(new xm9(2131231567, jh6.M0(2131754013, null), "###", "/h3"));
-            d.add(new xm9(2131231568, jh6.M0(2131754012, null), "####", "/h4"));
-            d.add(new xm9(2131231569, jh6.M0(2131754011, null), "#####", "/h5"));
-            d.add(new xm9(2131231570, jh6.M0(2131754010, null), "######", "/h6"));
-            d.add(new xm9(2131231587, jh6.M0(2131753981, null), "|", "/quote"));
-            d.add(new xm9(2131231586, jh6.M0(2131753982, null), "/pullquote"));
-            d.add(new xm9(2131231558, jh6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
-            d.add(new xm9(2131231561, jh6.M0(2131754017, null), "/footer"));
-            d.add(new xm9(2131231571, jh6.M0(2131754036, null), "-", "/list"));
-            d.add(new xm9(2131231583, jh6.M0(2131754033, null), "1."));
-            d.add(new xm9(2131231604, jh6.M0(2131753989, null), "[]", "/todo", "/checklist"));
-            d.add(new xm9(2131231559, jh6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new xm9(2131231555, jh6.M0(2131745666, null), "/button"));
-            d.add(new xm9(2131231591, jh6.M0(2131754032, null), "/table"));
-            d.add(new xm9(2131231576, jh6.M0(2131754034, null), "/math", "/latex", "/expression"));
-            d.add(new xm9(2131231560, jh6.M0(2131754038, null), "---"));
-            d.add(new xm9(2131231577, jh6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
-            d.add(new xm9(2131231577, jh6.M0(2131754030, null), "/video", "/vid", "/media"));
-            d.add(new xm9(2131231553, jh6.M0(2131754039, null), "/audio", "/music", "/media"));
-            d.add(new xm9(2131231575, jh6.M0(2131754035, null), "/map", "/location", "/venue"));
-            arrayList2 = d;
-        }
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            xm9 xm9Var = (xm9) obj;
-            if (!lowerCase.isEmpty()) {
-                String[] split = xm9Var.b.toLowerCase().split(" ");
-                int length = split.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length) {
-                        if (split[i2].startsWith(lowerCase)) {
-                            break;
-                        }
-                        i2++;
-                    } else {
-                        for (String str2 : xm9Var.c) {
-                            String lowerCase2 = str2.toLowerCase();
-                            if (lowerCase2.startsWith("/")) {
-                                lowerCase2 = lowerCase2.substring(1);
-                            }
-                            if (lowerCase2.startsWith(lowerCase)) {
-                            }
-                        }
-                    }
-                }
+    public final boolean equals(Object obj) {
+        if (obj instanceof xm9) {
+            if (by5.a(this.a, ((xm9) obj).a)) {
+                return true;
             }
-            arrayList.add(xm9Var);
+            return false;
         }
-        return arrayList;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "Failure(" + this.a + ')';
     }
 }

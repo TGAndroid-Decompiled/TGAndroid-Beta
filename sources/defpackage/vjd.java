@@ -1,53 +1,97 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class vjd implements Continuation, rd6, ss2, bve {
-    public static final vjd b = new vjd((byte) 0);
-    public final byte a;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class vjd extends Fragment implements t96 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final gn8 a = new gn8();
 
-    public vjd(byte b2) {
-        this.a = b2;
+    @Override
+    public final void a(String str, p96 p96Var) {
+        this.a.a(str, p96Var);
     }
 
     @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final p96 b(Class cls, String str) {
+        return (p96) cls.cast(((Map) this.a.b).get(str));
     }
 
     @Override
-    public final void c(Object obj) {
-        ((u55) obj).getClass();
-    }
-
-    @Override
-    public final Object d0(ao2 ao2Var) {
-        switch (this.a) {
-            case 2:
-                zl7 zl7Var = (zl7) ao2Var.a(zl7.class);
-                synchronized (mrf.class) {
-                    mrf.a(new Object());
-                }
-                return new Object();
-            default:
-                return new jra((Context) ao2Var.a(Context.class));
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        for (p96 p96Var : ((Map) this.a.b).values()) {
+            p96Var.dump(str, fileDescriptor, printWriter, strArr);
         }
     }
 
     @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        for (p96 p96Var : ((Map) this.a.b).values()) {
+            p96Var.onActivityResult(i, i2, intent);
         }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override
+    public final void onDestroy() {
+        super.onDestroy();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 5;
+        for (p96 p96Var : ((Map) gn8Var.b).values()) {
+            p96Var.onDestroy();
         }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 3;
+        for (p96 p96Var : ((Map) gn8Var.b).values()) {
+            p96Var.onResume();
+        }
+    }
+
+    @Override
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 2;
+        for (p96 p96Var : ((Map) gn8Var.b).values()) {
+            p96Var.onStart();
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 4;
+        for (p96 p96Var : ((Map) gn8Var.b).values()) {
+            p96Var.onStop();
+        }
     }
 }

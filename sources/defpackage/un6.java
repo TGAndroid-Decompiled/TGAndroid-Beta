@@ -1,20 +1,29 @@
 package defpackage;
-public final class un6 implements v26 {
-    public static final un6 a = new Object();
-    public static final iu8 b = new iu8("kotlin.Long", hu8.e);
 
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        k40Var.e(((Number) obj).longValue());
+import android.view.View;
+public final class un6 implements View.OnClickListener {
+    public final byte a = 0;
+    public final xn6 b;
+
+    public un6(xn6 xn6Var) {
+        this.b = xn6Var;
     }
 
     @Override
-    public final Object c(vtf vtfVar) {
-        return Long.valueOf(vtfVar.f());
+    public final void onClick(View view) {
+        byte b = this.a;
+        xn6 xn6Var = this.b;
+        switch (b) {
+            case 0:
+                xn6Var.a();
+                return;
+            default:
+                xn6Var.a();
+                return;
+        }
     }
 
-    @Override
-    public final gga d() {
-        return b;
+    public un6(xn6 xn6Var, pd3 pd3Var) {
+        this.b = xn6Var;
     }
 }

@@ -1,36 +1,67 @@
 package defpackage;
-public final class a93 {
-    public final z83 a;
-    public final z83 b;
-    public final double c;
 
-    public a93(z83 z83Var, z83 z83Var2, double d) {
-        this.a = z83Var;
-        this.b = z83Var2;
-        this.c = d;
+import java.io.IOException;
+public final class a93 implements bh6 {
+    public final d93 a;
+
+    public a93(d93 d93Var) {
+        this.a = d93Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof a93) {
-                a93 a93Var = (a93) obj;
-                if (this.a != a93Var.a || this.b != a93Var.b || Double.compare(this.c, a93Var.c) != 0) {
-                    return false;
-                }
-                return true;
+    public final void a() {
+        long j;
+        d93 d93Var = this.a;
+        synchronized (nsd.b) {
+            if (nsd.c) {
+                j = nsd.d;
+            } else {
+                j = -9223372036854775807L;
             }
-            return false;
         }
-        return true;
+        d93Var.N = j;
+        d93Var.z(true);
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    @Override
+    public final void i(eh6 eh6Var, long j, long j2, boolean z) {
+        this.a.x((u68) eh6Var, j, j2);
     }
 
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final void l(eh6 eh6Var, long j, long j2) {
+        u68 u68Var = (u68) eh6Var;
+        d93 d93Var = this.a;
+        yg6 yg6Var = new yg6(u68Var.a, u68Var.b, j);
+        ubb ubbVar = u68Var.d;
+        yg6Var.d = ubbVar.c;
+        yg6Var.e = ubbVar.d;
+        yg6Var.f = j2;
+        yg6Var.g = ubbVar.b;
+        zg6 zg6Var = new zg6(yg6Var);
+        d93Var.n.getClass();
+        d93Var.r.p(zg6Var, u68Var.c);
+        d93Var.N = ((Long) u68Var.f).longValue() - j;
+        d93Var.z(true);
+    }
+
+    @Override
+    public final ch6 z(eh6 eh6Var, long j, long j2, IOException iOException, int i) {
+        u68 u68Var = (u68) eh6Var;
+        d93 d93Var = this.a;
+        kq kqVar = d93Var.r;
+        yg6 yg6Var = new yg6(u68Var.a, u68Var.b, j);
+        ubb ubbVar = u68Var.d;
+        yg6Var.d = ubbVar.c;
+        yg6Var.e = ubbVar.d;
+        yg6Var.f = j2;
+        yg6Var.g = ubbVar.b;
+        kqVar.s(new zg6(yg6Var), u68Var.c, iOException, true);
+        d93Var.n.getClass();
+        d93Var.y(iOException);
+        return s37.y;
+    }
+
+    @Override
+    public final void r(eh6 eh6Var, long j, long j2, int i) {
     }
 }

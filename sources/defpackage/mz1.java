@@ -1,12 +1,12 @@
 package defpackage;
-public final class mz1 extends ca7 {
+public final class mz1 extends xa7 {
     @Override
-    public final boolean P3() {
+    public final boolean Q3() {
         return true;
     }
 
     @Override
-    public final boolean q5() {
+    public final boolean s5() {
         return false;
     }
 }

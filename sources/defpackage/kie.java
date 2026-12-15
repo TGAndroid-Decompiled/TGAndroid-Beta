@@ -1,28 +1,17 @@
 package defpackage;
-public final class kie extends bic {
-    public boolean b;
-    public final Object c;
+public final class kie implements cz7 {
+    public static final kie a = new Object();
 
-    public kie(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        pb5.n();
-        return null;
+        throw new ClassCastException();
     }
 }

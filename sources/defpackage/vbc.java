@@ -1,52 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class vbc extends View {
+import java.util.Arrays;
+public final class vbc {
     public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public vbc(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public vbc(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (jh6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = am.M(20.0f);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vbc.class == obj.getClass()) {
+                vbc vbcVar = (vbc) obj;
+                if (this.a == vbcVar.a && this.c == vbcVar.c && this.d == vbcVar.d && Arrays.equals(this.b, vbcVar.b)) {
+                    return true;
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (jh6.a0) {
-                    i = am.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, jwb.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (am.q.y * 0.4f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

@@ -1,50 +1,49 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class ru2 extends zt2 {
+import java.util.function.IntSupplier;
+public final class ru2 extends lu2 {
     public int d;
-    public es e;
-    public TimeUnit f;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public final su2 u(nu2 nu2Var) {
+    public final void u() {
+        this.h = 25;
+    }
+
+    public final su2 v(yu2 yu2Var) {
         boolean z;
-        if (this.e == null) {
-            long j = this.d;
-            if (j >= 0 && j <= Long.MAX_VALUE) {
+        jz9 jz9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            jz9Var = intSupplier;
+        } else {
+            int i = this.d;
+            if (i >= this.f && i <= this.g) {
                 z = true;
             } else {
                 z = false;
             }
-            r(z, Long.valueOf(j));
+            r(z, Integer.valueOf(i));
+            jz9Var = new jz9(this.d);
         }
-        if (this.f != null) {
-            String s = s();
-            es esVar = this.e;
-            if (esVar == null) {
-                final long j2 = this.d;
-                esVar = new LongSupplier(j2) {
-                    public final int a;
-
-                    {
-                        this.a = (int) j2;
-                    }
-
-                    @Override
-                    public final long getAsLong() {
-                        return this.a;
-                    }
-                };
-            }
-            su2 su2Var = new su2(s, esVar, this.f, this.a);
-            q(nu2Var, su2Var);
-            return su2Var;
-        }
-        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        su2 su2Var = new su2(s(), jz9Var, this.f, this.g, this.h, this.a);
+        q(yu2Var, su2Var);
+        return su2Var;
     }
 
-    public final void v(long j) {
-        this.d = (int) j;
+    public final void w(int i) {
+        this.d = i;
         this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i <= i2) {
+            this.f = i;
+            this.g = i2;
+            return;
+        }
+        ei6.j(o40.i(i, i2, "range ", ".."));
     }
 }

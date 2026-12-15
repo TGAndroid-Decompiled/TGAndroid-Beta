@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.io.FileInputStream;
-public interface kga {
-    Object d();
-
-    void o(Object obj, tgc tgcVar);
-
-    Object s(FileInputStream fileInputStream);
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class kga {
+    public volatile TLRPC.TL_photo a;
+    public volatile String b;
+    public CountDownLatch c;
 }

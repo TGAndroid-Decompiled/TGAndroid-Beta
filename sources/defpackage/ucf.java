@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class ucf {
-    public void a() {
-        throw null;
+public final class ucf implements cz7 {
+    public static final ucf a = new Object();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

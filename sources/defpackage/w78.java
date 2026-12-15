@@ -1,158 +1,118 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.p;
-public final class w78 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class w78 extends FrameLayout implements oxb {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final rxb d;
+    public final FrameLayout e;
+    public final mf0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public w78(rca rcaVar, TLObject tLObject, TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
-        this.a = (byte) 21;
-        this.c = rcaVar;
-        this.d = tLObject;
-        this.e = tL_inputStorePaymentGiftPremium;
-        this.b = tL_error;
-        this.f = tL_payments_canPurchaseStore;
+    public w78(int i, rxb rxbVar, Context context) {
+        super(context);
+        this.c = i;
+        this.d = rxbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, x2f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        this.f = mf0Var;
+        mf0Var.setImageResource(2131232042);
+        a();
+        frameLayout.addView(mf0Var, x2f.e(36, 36, 17));
+        TextView b = abf.b(context, 15.0f, vxb.A6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, x2f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = vxb.s6;
+        TextView b2 = abf.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, x2f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231250);
+        xyb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = vxb.c6;
+        tv9 c0 = vxb.c0(vxb.u0(i3, rxbVar), 1, -1);
+        tyb M = xyb.M(i3);
+        imageView.setBackground(c0);
+        xyb.j(imageView, c0, null, M, rxbVar);
+        addView(imageView, x2f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
-    private final void a() {
-        ifa ifaVar = (ifa) this.c;
-        uea ueaVar = (uea) this.b;
-        TLRPC.Document document = (TLRPC.Document) this.e;
-        ca7 ca7Var = (ca7) this.f;
-        ueaVar.l = null;
-        ueaVar.m.k.attachPath = ((File) this.d).toString();
-        if (!document.thumbs.isEmpty()) {
-            TLRPC.PhotoSize photoSize = document.thumbs.get(0);
-            if (!(photoSize instanceof TLRPC.TL_photoStrippedSize)) {
-                ueaVar.g = photoSize;
-                ueaVar.h = document;
-            }
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(ca7Var.k);
-        ifaVar.getMessagesStorage().l1(arrayList, false, true, false, 0, false, ca7Var.r1 ? 1 : 0, 0L);
-        ueaVar.p = true;
-        ifaVar.L(ueaVar, -1);
-        ifaVar.getNotificationCenter().k(ru7.n0, ueaVar.m.k);
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w78.b():void");
-    }
-
-    private final void c() {
-        o5b o5bVar = (o5b) this.c;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
-        og2 og2Var = (og2) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) this.f;
-        if (tL_error != null) {
-            og2Var.a(Boolean.FALSE, tL_error.text);
-            return;
-        }
-        p pVar = null;
-        if (tLObject instanceof TLRPC.PaymentForm) {
-            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            paymentForm.invoice.recurring = true;
-            li7.s1(o5bVar.a).k4(paymentForm.users, false);
-            pVar = new p(paymentForm, tL_inputInvoiceStars, null);
-        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
-            pVar = new p((TLRPC.PaymentReceipt) tLObject);
-        }
-        if (pVar != null) {
-            pVar.a1 = new una(og2Var, (byte) 11);
-            e Q = LaunchActivity.Q();
-            if (Q == 0) {
-                return;
-            }
-            if (am.v1(Q)) {
-                ?? obj = new Object();
-                obj.a = true;
-                Q.showAsSheet(pVar, obj);
-                return;
-            }
-            Q.presentFragment(pVar);
-            return;
-        }
-        og2Var.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
-    }
-
-    private final void d() {
-        o5b o5bVar = (o5b) this.c;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
-        iz4 iz4Var = (iz4) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) this.f;
-        if (tL_error != null) {
-            iz4Var.a(Boolean.FALSE, tL_error.text);
-            return;
-        }
-        p pVar = null;
-        if (tLObject instanceof TLRPC.PaymentForm) {
-            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            paymentForm.invoice.recurring = true;
-            li7.s1(o5bVar.a).k4(paymentForm.users, false);
-            pVar = new p(paymentForm, tL_inputInvoiceStars, null);
-        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
-            pVar = new p((TLRPC.PaymentReceipt) tLObject);
-        }
-        if (pVar != null) {
-            pVar.a1 = new una(iz4Var, (byte) 10);
-            e Q = LaunchActivity.Q();
-            if (Q == 0) {
-                return;
-            }
-            if (am.v1(Q)) {
-                ?? obj = new Object();
-                obj.a = true;
-                Q.showAsSheet(pVar, obj);
-                return;
-            }
-            Q.presentFragment(pVar);
-            return;
-        }
-        iz4Var.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
+    public final void a() {
+        this.b = vxb.p1(0.3f, vxb.u0(vxb.A6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w78.run():void");
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint T0 = vxb.T0(this.d);
+            if (T0 == null) {
+                T0 = vxb.h0;
+            }
+            Paint paint = T0;
+            float f2 = 72.0f;
+            if (fi6.a0) {
+                f = 0.0f;
+            } else {
+                f = 72.0f;
+            }
+            float M = bm.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width = getWidth();
+            if (!fi6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width - bm.M(f2), getMeasuredHeight(), paint);
+        }
     }
 
-    public w78(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = tL_error;
-        this.e = obj3;
-        this.f = obj4;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
     }
 
-    public w78(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    @Override
+    public final void updateColors() {
+        mf0 mf0Var;
+        int p1;
+        try {
+            if (this.a && (mf0Var = this.f) != null && (p1 = vxb.p1(0.3f, vxb.u0(vxb.A6, this.d))) != this.b) {
+                this.b = p1;
+                mf0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
-    public w78(Object obj, TLObject tLObject, Object obj2, Object obj3, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = tLObject;
-        this.e = obj2;
-        this.f = obj3;
-        this.b = tL_error;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

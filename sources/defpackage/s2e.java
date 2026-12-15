@@ -1,11 +1,7 @@
 package defpackage;
-public abstract class s2e implements qy0 {
+public final class s2e extends bn7 implements xnb {
     @Override
-    public boolean b() {
-        return true;
-    }
-
-    @Override
-    public void a() {
+    public final vb4[] a() {
+        return new vb4[]{i28.c};
     }
 }

@@ -1,17 +1,170 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class h33 {
-    public final Bundle a;
-    public final Bundle b;
-    public final f33 c;
+import android.text.TextUtils;
+import java.util.TreeSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+public final class h33 implements Runnable {
+    public final int E;
+    public final f33 F;
+    public final vy0 G;
+    public final boolean[] a;
+    public final int[] b;
+    public final jv6 c;
+    public final String[] d;
+    public final o61 e;
+    public final xw3 f;
+    public final TreeSet h;
+    public final g33 n;
+    public final fvb r;
+    public final rxb s;
+    public final int[] w;
+    public final Runnable[] x;
+    public final int[] y;
 
-    public h33(Bundle bundle, Bundle bundle2, f33 f33Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = f33Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    public h33(boolean[] zArr, int[] iArr, jv6 jv6Var, String[] strArr, o61 o61Var, xw3 xw3Var, TreeSet treeSet, g33 g33Var, fvb fvbVar, rxb rxbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, f33 f33Var, vy0 vy0Var) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = jv6Var;
+        this.d = strArr;
+        this.e = o61Var;
+        this.f = xw3Var;
+        this.h = treeSet;
+        this.n = g33Var;
+        this.r = fvbVar;
+        this.s = rxbVar;
+        this.w = iArr2;
+        this.x = runnableArr;
+        this.y = iArr3;
+        this.E = i;
+        this.F = f33Var;
+        this.G = vy0Var;
+    }
+
+    @Override
+    public final void run() {
+        int i;
+        final boolean[] zArr = this.a;
+        if (!zArr[0] && this.b[0] < 0) {
+            this.c.run();
+            final String[] strArr = this.d;
+            strArr[0] = null;
+            final o61 o61Var = this.e;
+            o61Var.setLoading(false);
+            o61Var.setEnabled(false);
+            String charSequence = this.f.getText().toString();
+            StringBuilder r = go4.r(charSequence);
+            String str = "bot";
+            boolean a = l33.a(charSequence, "bot");
+            final TreeSet treeSet = this.h;
+            r.append((a || l33.c(charSequence, treeSet) != null) ? "" : "");
+            final String sb = r.toString();
+            boolean isEmpty = TextUtils.isEmpty(charSequence);
+            final g33 g33Var = this.n;
+            if (isEmpty) {
+                g33Var.run();
+                return;
+            }
+            int length = sb.length();
+            final fvb fvbVar = this.r;
+            final rxb rxbVar = this.s;
+            if (length >= 4 && sb.length() <= 32) {
+                fvbVar.setText(fi6.M0(2131743224, null));
+                xyb.X(fvbVar.getTextView(), vxb.v6, rxbVar);
+                final int[] iArr = this.w;
+                final int i2 = iArr[0];
+                final Runnable[] runnableArr = this.x;
+                final int[] iArr2 = this.y;
+                final int i3 = this.E;
+                final f33 f33Var = this.F;
+                final vy0 vy0Var = this.G;
+                Runnable runnable = new Runnable() {
+                    @Override
+                    public final void run() {
+                        runnableArr[0] = null;
+                        final boolean[] zArr2 = zArr;
+                        if (!zArr2[0]) {
+                            final int[] iArr3 = iArr;
+                            int i4 = iArr3[0];
+                            final int i5 = i2;
+                            if (i5 == i4) {
+                                TL_bots.checkUsername checkusername = new TL_bots.checkUsername();
+                                final String str2 = sb;
+                                checkusername.username = str2;
+                                final int i6 = i3;
+                                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i6);
+                                tc tcVar = new tc((byte) 0);
+                                final int[] iArr4 = iArr2;
+                                final String[] strArr2 = strArr;
+                                final o61 o61Var2 = o61Var;
+                                final g33 g33Var2 = g33Var;
+                                final TreeSet treeSet2 = treeSet;
+                                final f33 f33Var2 = f33Var;
+                                final rxb rxbVar2 = rxbVar;
+                                final fvb fvbVar2 = fvbVar;
+                                final vy0 vy0Var2 = vy0Var;
+                                iArr4[0] = connectionsManager.sendRequestTyped(checkusername, tcVar, new jmc() {
+                                    @Override
+                                    public final void a(Object obj, Object obj2) {
+                                        String str3;
+                                        CharSequence M0;
+                                        TLRPC.Bool bool = (TLRPC.Bool) obj;
+                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                                        if (!zArr2[0]) {
+                                            if (i5 == iArr3[0]) {
+                                                iArr4[0] = -1;
+                                                boolean z = bool instanceof TLRPC.TL_boolTrue;
+                                                String str4 = str2;
+                                                o61 o61Var3 = o61Var2;
+                                                if (z) {
+                                                    strArr2[0] = str4;
+                                                    o61Var3.setEnabled(true);
+                                                    g33Var2.run();
+                                                    return;
+                                                }
+                                                if (tL_error == null) {
+                                                    str3 = "USERNAME_OCCUPIED";
+                                                } else {
+                                                    str3 = tL_error.text;
+                                                }
+                                                String str5 = str3;
+                                                int i7 = i6;
+                                                TreeSet treeSet3 = treeSet2;
+                                                f33 f33Var3 = f33Var2;
+                                                rxb rxbVar3 = rxbVar2;
+                                                CharSequence d = l33.d(i7, str4, treeSet3, str5, f33Var3, rxbVar3);
+                                                if (d != null) {
+                                                    M0 = d;
+                                                } else {
+                                                    M0 = fi6.M0(2131751686, null);
+                                                }
+                                                fvb fvbVar3 = fvbVar2;
+                                                fvbVar3.setText(M0);
+                                                xyb.X(fvbVar3.getTextView(), vxb.k7, rxbVar3);
+                                                if (d == null && tL_error != null) {
+                                                    o61Var3.setEnabled(true);
+                                                    zs8.v(vy0Var2.E, rxbVar3, tL_error, false);
+                                                }
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }
+                };
+                runnableArr[0] = runnable;
+                bm.g3(runnable, 300L);
+                return;
+            }
+            if (sb.length() < 4) {
+                i = 2131743212;
+            } else {
+                i = 2131743213;
+            }
+            fvbVar.setText(fi6.M0(i, null));
+            xyb.X(fvbVar.getTextView(), vxb.k7, rxbVar);
+        }
     }
 }

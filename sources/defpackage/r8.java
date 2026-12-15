@@ -1,53 +1,37 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class r8 implements View.OnTouchListener {
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+public final class r8 implements vd {
     public final byte a;
+    public final x8 b;
+
+    public r8(x8 x8Var, byte b) {
+        this.a = b;
+        this.b = x8Var;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        x8 x8Var = this.b;
+        switch (b) {
             case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-                break;
-            case 26:
-                int i = ChatActivityEnterView.W7;
-                break;
-            case 27:
-                if (motionEvent.getActionMasked() == 0 && view.getParent() != null) {
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    return false;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    x8Var.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
                 }
-                return false;
             default:
-                return true;
+                io6 io6Var = new io6();
+                io6Var.G = (byte) 2;
+                x8Var.presentFragment(io6Var, true);
+                return;
         }
-        return true;
     }
 }

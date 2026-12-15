@@ -1,29 +1,44 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class bx4 extends pf9 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bx4 extends AnimatorListenerAdapter {
     public final byte a;
-    public final kx4 b;
+    public final ex4 b;
 
-    public bx4(kx4 kx4Var, byte b) {
+    public bx4(ex4 ex4Var, byte b) {
         this.a = b;
-        this.b = kx4Var;
+        this.b = ex4Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        kx4 kx4Var = this.b;
+        ex4 ex4Var = this.b;
         switch (b) {
             case 0:
-                kx4Var.invalidate();
+                super.onAnimationEnd(animator);
+                ex4Var.b.d = 0.0f;
+                ex4Var.e0 = null;
+                ex4Var.j(ex4Var.M);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                ex4Var.b.d = 0.0f;
+                ex4Var.e0 = null;
+                ex4Var.j(ex4Var.M);
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                ex4Var.b.d = 0.0f;
+                ex4Var.e0 = null;
+                ex4Var.j(ex4Var.M);
                 return;
             default:
-                t7 t7Var = kx4Var.H;
-                if (kx4Var.n.J1 && t7Var != null && t7Var.getSearchField() != null) {
-                    am.w1(t7Var.getSearchContainer());
-                    return;
-                }
+                super.onAnimationEnd(animator);
+                ex4Var.b.d = 0.0f;
+                ex4Var.e0 = null;
+                ex4Var.j(ex4Var.M);
                 return;
         }
     }

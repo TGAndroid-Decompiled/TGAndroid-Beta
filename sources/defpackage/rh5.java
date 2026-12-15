@@ -1,45 +1,40 @@
 package defpackage;
 
-import android.view.View;
-public final class rh5 implements au4, ud, ty7 {
+import android.animation.ValueAnimator;
+public final class rh5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ei5 b;
+    public final uh5 b;
 
-    public rh5(ei5 ei5Var, byte b) {
+    public rh5(uh5 uh5Var, byte b) {
         this.a = b;
-        this.b = ei5Var;
+        this.b = uh5Var;
     }
 
     @Override
-    public final kbd F0(View view, kbd kbdVar) {
-        int i = am.I0(kbdVar, false).d;
-        ei5 ei5Var = this.b;
-        ei5Var.n0 = i;
-        m91 m91Var = ei5Var.G;
-        if (m91Var != null) {
-            m91Var.setPadding(0, 0, 0, i);
-        }
-        ei5Var.m0();
-        ei5Var.k0();
-        return kbd.b;
-    }
-
-    @Override
-    public final void a(int i) {
-        ei5 ei5Var = this.b;
-        ei5Var.b.a(Math.min(i, ei5Var.d0));
-    }
-
-    @Override
-    public final void p(ce ceVar, int i) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
         byte b = this.a;
-        ei5 ei5Var = this.b;
+        uh5 uh5Var = this.b;
         switch (b) {
-            case 1:
-                ei5Var.t0();
+            case 0:
+                uh5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uh5Var.invalidate();
                 return;
             default:
-                ei5Var.finishFragment();
+                uh5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uh5Var.c = floatValue;
+                sf5 sf5Var = uh5Var.k0;
+                sf5Var.q3.setAlpha(1.0f - floatValue);
+                me5 me5Var = sf5Var.D1;
+                if (me5Var.getTag() != null) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                me5Var.setAlpha((1.0f - sf5Var.P3.c) * f);
+                sf5Var.t1(sf5Var.o2);
+                uh5Var.j();
                 return;
         }
     }

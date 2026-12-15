@@ -7,12 +7,12 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class zs1 extends FrameLayout {
     public final byte a;
-    public final hw1 b;
+    public final gw1 b;
 
-    public zs1(hw1 hw1Var, Context context, byte b) {
+    public zs1(gw1 gw1Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.b = hw1Var;
+        this.b = gw1Var;
     }
 
     @Override
@@ -20,19 +20,19 @@ public final class zs1 extends FrameLayout {
         int i5;
         switch (this.a) {
             case 1:
-                hw1 hw1Var = this.b;
-                if (view == hw1Var.j3) {
-                    ImageView imageView = hw1Var.h3;
+                gw1 gw1Var = this.b;
+                if (view == gw1Var.j3) {
+                    ImageView imageView = gw1Var.h3;
                     if (imageView != null && imageView.getVisibility() != 8) {
                         i5 = 66;
                     } else {
                         i5 = 18;
                     }
-                    ImageView imageView2 = hw1Var.i3;
+                    ImageView imageView2 = gw1Var.i3;
                     if (imageView2 != null && imageView2.getVisibility() != 8) {
                         i5 += 48;
                     }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = am.M(i5);
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = bm.M(i5);
                 }
                 super.measureChildWithMargins(view, i, i2, i3, i4);
                 return;
@@ -61,7 +61,7 @@ public final class zs1 extends FrameLayout {
         switch (this.a) {
             case 0:
                 super.setVisibility(i);
-                vtf vtfVar = this.b.Kd;
+                ovf ovfVar = this.b.Jd;
                 boolean z2 = false;
                 if (i == 0) {
                     z = true;
@@ -71,7 +71,7 @@ public final class zs1 extends FrameLayout {
                 if (getMeasuredWidth() > 0) {
                     z2 = true;
                 }
-                vtfVar.s(2, z, z2);
+                ovfVar.s(2, z, z2);
                 return;
             default:
                 super.setVisibility(i);

@@ -31,7 +31,7 @@ public final class CallAudioDevice {
             return 0L;
         }
         try {
-            boolean z2 = uma.U;
+            boolean z2 = doa.U;
             JavaAudioDeviceModule.Builder builder = JavaAudioDeviceModule.builder(org.telegram.messenger.a.b);
             boolean z3 = false;
             if (!z2 && JavaAudioDeviceModule.isBuiltInAcousticEchoCancelerSupported()) {
@@ -46,32 +46,32 @@ public final class CallAudioDevice {
             JavaAudioDeviceModule createAudioDeviceModule = useHardwareAcousticEchoCanceler.setUseHardwareNoiseSuppressor(z3).setAudioAttributes(new AudioAttributes.Builder().setUsage(playoutUsage).setContentType(1).build()).setSamplesReadyCallback(new ao0((byte) 16)).setAudioRecordErrorCallback(new JavaAudioDeviceModule.AudioRecordErrorCallback() {
                 @Override
                 public void onWebRtcAudioRecordError(String str) {
-                    lf4.d("CallAudioDevice record: " + str);
+                    zf4.d("CallAudioDevice record: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioRecordInitError(String str) {
-                    lf4.d("CallAudioDevice record init: " + str);
+                    zf4.d("CallAudioDevice record init: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioRecordStartError(JavaAudioDeviceModule.AudioRecordStartErrorCode audioRecordStartErrorCode, String str) {
-                    lf4.d("CallAudioDevice record start: " + audioRecordStartErrorCode + " " + str);
+                    zf4.d("CallAudioDevice record start: " + audioRecordStartErrorCode + " " + str);
                 }
             }).setAudioTrackErrorCallback(new JavaAudioDeviceModule.AudioTrackErrorCallback() {
                 @Override
                 public void onWebRtcAudioTrackError(String str) {
-                    lf4.d("CallAudioDevice track: " + str);
+                    zf4.d("CallAudioDevice track: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioTrackInitError(String str) {
-                    lf4.d("CallAudioDevice track init: " + str);
+                    zf4.d("CallAudioDevice track init: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioTrackStartError(JavaAudioDeviceModule.AudioTrackStartErrorCode audioTrackStartErrorCode, String str) {
-                    lf4.d("CallAudioDevice track start: " + audioTrackStartErrorCode + " " + str);
+                    zf4.d("CallAudioDevice track start: " + audioTrackStartErrorCode + " " + str);
                 }
             }).createAudioDeviceModule();
             createAudioDeviceModule.setSpeakerMute(speakerMuted);
@@ -85,13 +85,13 @@ public final class CallAudioDevice {
             javaModule = createAudioDeviceModule;
             return j2;
         } catch (Throwable th) {
-            lf4.g(th, true);
+            zf4.g(th, true);
             return 0L;
         }
     }
 
     public static String getDebugOverride() {
-        return li7.e1().getString("dbg_call_audio_device", "");
+        return ij7.e1().getString("dbg_call_audio_device", "");
     }
 
     public static int getMediaMode() {
@@ -105,9 +105,9 @@ public final class CallAudioDevice {
             i2 = 1;
         }
         if (o21.a) {
-            StringBuilder p = zr8.p("CallAudioDevice: ", modeName, " -> ");
+            StringBuilder p = zs8.p("CallAudioDevice: ", modeName, " -> ");
             p.append(modeToString(i2));
-            lf4.b(p.toString());
+            zf4.b(p.toString());
         }
         return prepare(i2);
     }
@@ -117,7 +117,7 @@ public final class CallAudioDevice {
         if (!TextUtils.isEmpty(debugOverride)) {
             return debugOverride;
         }
-        String str = li7.s1(i).n4.J.f;
+        String str = ij7.s1(i).n4.J.f;
         if (TextUtils.isEmpty(str)) {
             return "java";
         }
@@ -152,7 +152,7 @@ public final class CallAudioDevice {
     }
 
     public static void setDebugOverride(String str) {
-        SharedPreferences.Editor edit = li7.e1().edit();
+        SharedPreferences.Editor edit = ij7.e1().edit();
         if (TextUtils.isEmpty(str)) {
             edit.remove("dbg_call_audio_device");
         } else {

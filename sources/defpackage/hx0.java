@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class hx0 implements xkc {
+public final class hx0 implements qmc {
     public final byte a;
     public final fy0 b;
 
@@ -30,7 +30,7 @@ public final class hx0 implements xkc {
                 }
                 return;
             default:
-                am.f3(new d40(fy0Var, (TLRPC.UserFull) obj, (byte) 21));
+                bm.f3(new d40(fy0Var, (TLRPC.UserFull) obj, (byte) 21));
                 return;
         }
     }

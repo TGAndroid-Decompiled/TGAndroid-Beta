@@ -1,42 +1,42 @@
 package defpackage;
-public enum f4c extends a5c {
+
+import java.util.Locale;
+public enum f4c extends t6c {
     public f4c() {
-        super("BeforeDoctypeName", 51);
+        super("RcdataLessthanSign", 10);
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        b2c b2cVar = k2cVar.m;
-        boolean o = rl1Var.o();
-        g4c g4cVar = a5c.q0;
-        if (o) {
-            b2cVar.s();
-            k2cVar.c = g4cVar;
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        String str;
+        if (ul1Var.m('/')) {
+            d4cVar.e();
+            d4cVar.a(t6c.w);
             return;
         }
-        char d = rl1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        b2cVar.s();
-                        b2cVar.e.append(d);
-                        k2cVar.c = g4cVar;
-                        return;
-                    }
-                    return;
+        if (ul1Var.o() && d4cVar.o != null) {
+            String str2 = "</" + d4cVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (ul1Var.p(lowerCase) <= -1 && ul1Var.p(upperCase) <= -1) {
+                x3c d = d4cVar.d(false);
+                String str3 = d4cVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
+                } else {
+                    str = "";
                 }
-                k2cVar.l(this);
-                b2cVar.s();
-                k2cVar.j();
-                k2cVar.c = a5c.a;
+                d.f = str;
+                d4cVar.i = d;
+                d4cVar.k();
+                ul1Var.q();
+                d4cVar.c = t6c.a;
                 return;
             }
-            return;
         }
-        k2cVar.m(this);
-        b2cVar.s();
-        b2cVar.e.append((char) 65533);
-        k2cVar.c = g4cVar;
+        d4cVar.h("<");
+        d4cVar.c = t6c.c;
     }
 }

@@ -1,37 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vca implements Runnable {
-    public final byte a;
-    public final ifa b;
-    public final TLRPC.Updates c;
-    public final TLRPC.Message d;
-    public final boolean e;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
+public final class vca extends cca {
+    public final gmb O;
+    public final bda P;
 
-    public vca(ifa ifaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = ifaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public vca(bda bdaVar, gmb gmbVar, Context context) {
+        super(context);
+        this.P = bdaVar;
+        this.O = gmbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new aca(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, hp2.o(-16777216, 160)});
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        ifa ifaVar = this.b;
-        switch (b) {
-            case 0:
-                ifaVar.getMessagesController().Z3(updates, false);
-                am.f3(new jda(ifaVar, message, z, (byte) 1));
-                return;
-            default:
-                ifaVar.getMessagesController().Z3(updates, false);
-                am.f3(new jda(ifaVar, message, z, (byte) 0));
-                return;
+    public final void b(int i) {
+        cmb cmbVar;
+        bda bdaVar = this.P;
+        wca wcaVar = bdaVar.F;
+        if (!bdaVar.x) {
+            if (wcaVar.getCurrentItem() != i) {
+                try {
+                    wcaVar.x(i, false);
+                } catch (Throwable th) {
+                    zf4.g(th, true);
+                    wcaVar.getAdapter().g();
+                    wcaVar.x(i, false);
+                }
+            }
+            gmb gmbVar = this.O;
+            if (gmbVar.O0 != null && (cmbVar = gmbVar.u0) != null) {
+                if (i < 10) {
+                    cmbVar.i(false);
+                } else if (i >= this.F.size() - 10) {
+                    gmbVar.u0.i(true);
+                }
+            }
         }
     }
 }

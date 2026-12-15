@@ -6,13 +6,18 @@ import android.widget.LinearLayout;
 public abstract class yy0 extends wz0 {
     public final LinearLayout O1;
     public FrameLayout P1;
-    public l61 Q1;
+    public o61 Q1;
 
-    public yy0(Context context, ewb ewbVar) {
-        super(context, null, false, false, ewbVar);
+    public yy0(Context context, rxb rxbVar) {
+        super(context, null, false, false, rxbVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.O1 = linearLayout;
         linearLayout.setOrientation(1);
+    }
+
+    @Override
+    public final zf9 B0(ag9 ag9Var) {
+        return new wy0(this, (byte) 0);
     }
 
     @Override

@@ -1,19 +1,13 @@
 package defpackage;
-public final class gw7 implements Runnable {
-    public final byte a;
-    public final pw7 b;
-    public final long c;
-    public final int d;
 
-    public gw7(pw7 pw7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = pw7Var;
-        this.c = j;
-        this.d = i;
+import android.app.Notification;
+import android.net.Uri;
+public abstract class gw7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gw7.run():void");
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

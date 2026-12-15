@@ -9,14 +9,14 @@ import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
+public final class p32 implements nva, ova, bz4, by4, vd, kmc, aa3, pmc, ft2 {
     public final byte a;
 
     public p32(byte b) {
         this.a = b;
     }
 
-    public static cm2 a() {
+    public static om2 a() {
         InputStream open = a.b.getAssets().open("grammars.dat");
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -29,7 +29,7 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
                     byteArrayOutputStream.close();
                     open.close();
-                    return new cm2(new PrismaHighlighter(byteArray));
+                    return new om2(new PrismaHighlighter(byteArray));
                 }
             }
         } catch (Throwable th) {
@@ -48,7 +48,7 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
         throw new IllegalArgumentException(str + obj);
     }
 
-    public static void f(String str, Object obj, Object obj2, Object obj3) {
+    public static void g(String str, Object obj, Object obj2, Object obj3) {
         throw new IllegalArgumentException(str + obj + obj2 + obj3);
     }
 
@@ -62,34 +62,34 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
                 ((v32) obj).setSwipeOffsetY(f);
                 return;
             case 18:
-                nm2 nm2Var = (nm2) obj;
-                nm2Var.N1 = f;
-                if (nm2Var.getParent() != null) {
-                    ((View) nm2Var.getParent()).invalidate();
+                zm2 zm2Var = (zm2) obj;
+                zm2Var.N1 = f;
+                if (zm2Var.getParent() != null) {
+                    ((View) zm2Var.getParent()).invalidate();
                     return;
                 }
                 return;
             case 20:
-                nm2 nm2Var2 = (nm2) obj;
-                nm2Var2.O1 = f;
-                if (nm2Var2.getParent() != null) {
-                    ((View) nm2Var2.getParent()).invalidate();
+                zm2 zm2Var2 = (zm2) obj;
+                zm2Var2.O1 = f;
+                if (zm2Var2.getParent() != null) {
+                    ((View) zm2Var2.getParent()).invalidate();
                     return;
                 }
                 return;
             case 22:
-                nm2 nm2Var3 = (nm2) obj;
-                nm2Var3.P1 = f;
-                if (nm2Var3.getParent() != null) {
-                    ((View) nm2Var3.getParent()).invalidate();
+                zm2 zm2Var3 = (zm2) obj;
+                zm2Var3.P1 = f;
+                if (zm2Var3.getParent() != null) {
+                    ((View) zm2Var3.getParent()).invalidate();
                     return;
                 }
                 return;
             default:
-                nm2 nm2Var4 = (nm2) obj;
-                nm2Var4.Q1 = f;
-                if (nm2Var4.getParent() != null) {
-                    ((View) nm2Var4.getParent()).invalidate();
+                zm2 zm2Var4 = (zm2) obj;
+                zm2Var4.Q1 = f;
+                if (zm2Var4.getParent() != null) {
+                    ((View) zm2Var4.getParent()).invalidate();
                     return;
                 }
                 return;
@@ -97,17 +97,17 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
     }
 
     @Override
-    public final o93 createDataSource() {
-        return new hy(a.b);
+    public final ca3 createDataSource() {
+        return new iy(a.b);
     }
 
     @Override
-    public final boolean d(vt6 vt6Var) {
+    public final boolean d(qu6 qu6Var) {
         switch (this.a) {
             case 5:
                 return false;
             default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(vt6Var);
+                return ChatAttachAlertPhotoLayout.Y1.containsValue(qu6Var);
         }
     }
 
@@ -117,10 +117,10 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
     }
 
     @Override
-    public final Object g(Integer num, Object obj) {
+    public final Object f(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
         if (num.intValue() == 0) {
-            return jh6.H(',', "Stars", num2.intValue());
+            return fi6.H(',', "Stars", num2.intValue());
         }
         return String.valueOf(num2);
     }
@@ -133,28 +133,28 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
             case 2:
                 return ((v32) obj).getSwipeOffsetY();
             case 17:
-                return ((nm2) obj).N1;
+                return ((zm2) obj).N1;
             case 19:
-                return ((nm2) obj).O1;
+                return ((zm2) obj).O1;
             case 21:
-                return ((nm2) obj).P1;
+                return ((zm2) obj).P1;
             default:
-                return ((nm2) obj).Q1;
+                return ((zm2) obj).Q1;
         }
     }
 
     @Override
-    public final Boolean h(ggc ggcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
     @Override
-    public final Object j(Object obj) {
+    public final Object n(Object obj) {
         Void r1 = (Void) obj;
         switch (this.a) {
             case 4:
-                hua huaVar = v32.c0;
+                pva pvaVar = v32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;
@@ -162,13 +162,13 @@ public final class p32 implements fua, gua, ny4, nx4, ud, rkc, m93, wkc, ts2 {
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
+    public final void o(de deVar, int i) {
         switch (this.a) {
             case 6:
-                ceVar.dismiss();
+                deVar.dismiss();
                 return;
             default:
-                ceVar.dismiss();
+                deVar.dismiss();
                 return;
         }
     }

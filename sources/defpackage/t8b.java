@@ -1,38 +1,139 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class t8b extends rj2 {
-    public static final fj4 h;
-    public static final fj4 n;
-    public long[] f;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.SpannableString;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class t8b extends LinearLayout implements kv7 {
+    public long a;
+    public final int b;
+    public final bj2 c;
+    public SpannableString d;
+    public long e;
+    public ValueAnimator f;
 
-    static {
-        bb4 bb4Var = new bb4(t8b.class, "StaticChunkOffsetBox.java");
-        h = bb4Var.e(bb4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
-        n = bb4Var.e(bb4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    public t8b(int i, rxb rxbVar, Context context) {
+        super(context);
+        this.e = -1L;
+        this.b = i;
+        this.a = wkc.h(i).e();
+        setOrientation(1);
+        setGravity(21);
+        TextView textView = new TextView(context);
+        int i2 = vxb.A6;
+        xyb.X(textView, i2, rxbVar);
+        zu2.p(13.0f, 1, 2131744715, textView, null);
+        textView.setGravity(5);
+        textView.setTypeface(bm.o());
+        addView(textView, x2f.r(-2, -2, 5));
+        bj2 bj2Var = new bj2(this, context, context.getResources().getDrawable(2131232786).mutate());
+        this.c = bj2Var;
+        bj2Var.n = true;
+        bj2Var.getDrawable().r(false, true);
+        bj2Var.setTypeface(bm.o());
+        xyb.U(bj2Var, i2, rxbVar);
+        bj2Var.setTextSize(bm.M(13.0f));
+        bj2Var.setGravity(5);
+        bj2Var.setPadding(bm.M(19.0f), 0, 0, 0);
+        addView(bj2Var, x2f.t(-2, 20, 5, 0, -2, 0, 0));
+        a(false);
+        setPadding(bm.M(15.0f), bm.M(4.0f), bm.M(15.0f), bm.M(4.0f));
+    }
+
+    public final void a(boolean z) {
+        boolean z2;
+        long j;
+        boolean z3;
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        int i = this.b;
+        a7b v = a7b.v(i, false);
+        bj2 bj2Var = this.c;
+        bj2Var.a();
+        if (this.a == wkc.h(i).e()) {
+            z3 = !v.e;
+            j = v.m().amount;
+        } else {
+            TLRPC.TL_payments_starsRevenueStats h = tu0.g(i).h(this.a, false);
+            if (h != null && h.status != null) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
+                j = tL_starsRevenueStatus.current_balance.amount;
+            } else {
+                j = 0;
+            }
+            z3 = z2;
+        }
+        long j2 = this.e;
+        if (j > j2 && j2 != -1) {
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new aaa(this, (byte) 18));
+            this.f.addListener(new w09(this, (byte) 28));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(new OvershootInterpolator());
+            this.f.start();
+        }
+        if (z3) {
+            if (this.d == null) {
+                SpannableString spannableString = new SpannableString("x");
+                this.d = spannableString;
+                spannableString.setSpan(new oh6(bm.M(48.0f), bj2Var), 0, this.d.length(), 33);
+            }
+            bj2Var.c(this.d, z, true);
+            this.e = -1L;
+            return;
+        }
+        bj2Var.setText(fi6.E(j, ' '));
+        this.e = j;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = l4e.a(cze.g(byteBuffer));
-        this.f = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.f[i] = cze.g(byteBuffer);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ov7.B3) {
+            a(true);
+        } else if (i == ov7.F3 && ((Long) objArr[0]).longValue() == this.a) {
+            a(true);
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.f.length);
-        for (long j : this.f) {
-            byteBuffer.putInt((int) j);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
+        int i = this.b;
+        ov7.f(i).b(this, ov7.B3);
+        ov7.f(i).b(this, ov7.F3);
     }
 
     @Override
-    public final long getContentSize() {
-        return (this.f.length << 2) + 8;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.b;
+        ov7.f(i).n(this, ov7.B3);
+        ov7.f(i).n(this, ov7.F3);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+    }
+
+    public void setDialogId(long j) {
+        if (this.a != j) {
+            this.a = j;
+            a(true);
+        }
     }
 }

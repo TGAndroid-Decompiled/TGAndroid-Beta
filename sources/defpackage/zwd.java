@@ -1,20 +1,17 @@
 package defpackage;
-public final class zwd implements Runnable {
-    public final i2e a;
-    public final n0e b;
+public final class zwd implements cz7 {
+    public static final zwd a = new Object();
 
-    public zwd(i2e i2eVar, n0e n0eVar) {
-        this.a = i2eVar;
-        this.b = n0eVar;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            n0e n0eVar = this.b;
-            if (qxd.h.f(this.a, this, i2e.h(n0eVar))) {
-                i2e.j(this.a);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

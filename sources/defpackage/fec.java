@@ -1,43 +1,24 @@
 package defpackage;
+public final class fec implements p56, o56 {
+    public final afc a;
+    public final xa7 b;
+    public final e31 c;
+    public final kr2 d;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fec implements ycb {
-    public final TLRPC.InputStickerSet a;
-    public final kec b;
-
-    public fec(kec kecVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = kecVar;
-        this.a = inputStickerSet;
+    public fec(afc afcVar, xa7 xa7Var, e31 e31Var, kr2 kr2Var) {
+        this.a = afcVar;
+        this.b = xa7Var;
+        this.c = e31Var;
+        this.d = kr2Var;
     }
 
     @Override
-    public final void a() {
-        kec kecVar = this.b;
-        df9 adapter = kecVar.n.getAdapter();
-        jec jecVar = kecVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == jecVar) {
-            while (i < jecVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) jecVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    jecVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        hdb hdbVar = kecVar.w;
-        ArrayList arrayList = hdbVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                hdbVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
+    public final void a(String str) {
+        bm.f3(new k6b(this.a, this.b, str, this.c, this.d, (byte) 9));
+    }
+
+    @Override
+    public final void k(Exception exc) {
+        bm.f3(new x1b(this.a, this.b, this.c, this.d, (byte) 17));
     }
 }

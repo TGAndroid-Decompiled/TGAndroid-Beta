@@ -1,10 +1,8 @@
 package defpackage;
 
-import java.util.concurrent.TimeoutException;
-public final class w1e extends TimeoutException {
-    @Override
-    public final synchronized Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
+import java.util.List;
+public interface w1e extends List {
+    List c();
+
+    w1e g();
 }

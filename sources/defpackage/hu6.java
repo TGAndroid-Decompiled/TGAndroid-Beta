@@ -1,5 +1,8 @@
 package defpackage;
-
-import android.support.v4.media.session.a;
-public final class hu6 extends a {
+public final class hu6 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public xa7 e;
 }

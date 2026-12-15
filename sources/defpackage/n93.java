@@ -1,8 +1,20 @@
 package defpackage;
+public enum n93 implements ny7 {
+    COLLECTION_UNKNOWN(0),
+    COLLECTION_SDK_NOT_INSTALLED(1),
+    COLLECTION_ENABLED(2),
+    COLLECTION_DISABLED(3),
+    COLLECTION_DISABLED_REMOTE(4),
+    COLLECTION_SAMPLED(5);
+    
+    public final byte a;
 
-import java.io.Closeable;
-public interface n93 extends Closeable {
-    long position();
+    n93(int i) {
+        this.a = i;
+    }
 
-    void m15position();
+    @Override
+    public final int a() {
+        return this.a;
+    }
 }

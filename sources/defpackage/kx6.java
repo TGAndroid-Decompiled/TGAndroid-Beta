@@ -1,43 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class kx6 implements Runnable {
+public final class kx6 implements qmc {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final my6 b;
+    public final TLRPC.StickerSet c;
 
-    public kx6(TLObject tLObject, li7 li7Var, haa haaVar) {
-        this.a = (byte) 21;
-        this.d = tLObject;
-        this.c = li7Var;
-        this.b = haaVar;
+    public kx6(my6 my6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = my6Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kx6.run():void");
-    }
-
-    public kx6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-    }
-
-    public kx6(byte b, Object obj, Object obj2, TLObject tLObject) {
-        this.a = b;
-        this.c = obj;
-        this.d = tLObject;
-        this.b = obj2;
-    }
-
-    public kx6(TLRPC.TL_error tL_error, xkc xkcVar, xkc xkcVar2) {
-        this.a = (byte) 19;
-        this.b = tL_error;
-        this.c = xkcVar;
-        this.d = xkcVar2;
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        my6 my6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
+        switch (b) {
+            case 0:
+                my6Var.h1(stickerSet.id, false);
+                return;
+            default:
+                my6Var.i1(stickerSet.id, false);
+                return;
+        }
     }
 }

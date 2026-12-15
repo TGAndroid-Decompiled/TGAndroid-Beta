@@ -1,49 +1,62 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class he4 implements Runnable {
-    public final byte a;
-    public final qe4 b;
-    public final re4 c;
+public final class he4 {
+    public final de4 a;
+    public final long c;
+    public long d;
+    public long e;
+    public long f;
+    public long g;
+    public boolean h;
+    public float j;
+    public float k;
+    public float m;
+    public float n;
+    public float o;
+    public long p;
+    public final ie4 q;
+    public final long b = ie4.g.nextLong();
+    public final ArrayList i = new ArrayList();
+    public float l = Float.MAX_VALUE;
 
-    public he4(qe4 qe4Var, re4 re4Var, byte b) {
-        this.a = b;
-        this.b = qe4Var;
-        this.c = re4Var;
+    public he4(ie4 ie4Var, de4 de4Var, long j) {
+        this.q = ie4Var;
+        this.a = de4Var;
+        this.p = j;
+        this.f = j;
+        this.c = j;
+        b(de4Var, j);
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                qe4 qe4Var = this.b;
-                re4 re4Var = this.c;
-                ArrayList arrayList = qe4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    qe4Var.m = arrayList;
-                }
-                if (re4Var != null && !arrayList.contains(re4Var)) {
-                    qe4Var.m.add(re4Var);
-                }
-                if (!qe4Var.m.isEmpty()) {
-                    Utilities.d.a(qe4Var.f1);
-                }
-                if (re4Var != null && qe4Var.Y != 1 && qe4Var.Y != 0) {
-                    re4Var.a();
-                    return;
-                }
-                return;
-            default:
-                qe4 qe4Var2 = this.b;
-                re4 re4Var2 = this.c;
-                if (qe4Var2.m != null) {
-                    lf4.d("FileLoadOperation " + qe4Var2.r + " removing stream listener " + re4Var2);
-                    qe4Var2.m.remove(re4Var2);
-                    return;
-                }
-                return;
+    public final void a(long j) {
+        long j2 = this.f;
+        if (j2 >= 0 && !this.h) {
+            this.d = (j - j2) + this.d;
+            this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
+            this.f = j;
         }
+    }
+
+    public final void b(de4 de4Var, long j) {
+        float f = de4Var.g;
+        float f2 = de4Var.f;
+        float f3 = this.m;
+        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
+            if (j - this.p >= 300) {
+                this.i.add(new float[]{this.l, f3});
+            }
+            this.l = Float.MAX_VALUE;
+            this.m = 0.0f;
+            this.p = j;
+        }
+        float f4 = this.l;
+        this.n = f2;
+        this.l = Math.min(f4, f2);
+        float f5 = this.m;
+        this.o = f;
+        this.m = Math.max(f5, f);
+        this.j = de4Var.h;
+        this.k = de4Var.i;
     }
 }

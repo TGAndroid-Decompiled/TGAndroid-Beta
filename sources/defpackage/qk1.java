@@ -1,126 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.RelativeSizeSpan;
+import android.app.Activity;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class qk1 extends LinearLayout {
-    public final LinearLayout a;
-    public final LinearLayout[] b;
-    public final zm[] c;
-    public final TextView[] d;
-    public final TextView e;
-    public final DecimalFormat f;
+import java.util.ArrayList;
+public final class qk1 extends nsc {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final rxb d;
+    public final ArrayList e = new ArrayList();
+    public final rk1 f;
 
-    public qk1(Context context, ewb ewbVar) {
-        super(context);
-        this.b = new LinearLayout[2];
-        this.c = new zm[2];
-        this.d = new TextView[2];
-        setOrientation(1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        addView(linearLayout, b1f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
-        for (int i = 0; i < 2; i++) {
-            this.b[i] = new LinearLayout(context);
-            this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], b1f.p(-1, -2, 1.0f, 119));
-            this.c[i] = new zm(context);
-            this.c[i].setTypeface(am.o());
-            this.c[i].setTextSize(1, 16.0f);
-            hxb.X(this.c[i], jwb.G6, ewbVar);
-            this.b[i].addView(this.c[i], b1f.t(-2, -2, 80, 0, 0, 5, 0));
-            this.d[i] = new zm(context);
-            this.d[i].setTextSize(1, 11.5f);
-            hxb.X(this.d[i], jwb.y6, ewbVar);
-            this.b[i].addView(this.d[i], b1f.r(-2, -2, 80));
-        }
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 13.0f);
-        hxb.X(textView, jwb.y6, ewbVar);
-        addView(textView, b1f.t(-1, -2, 55, 22, 5, 22, 9));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.f = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public qk1(rk1 rk1Var, Activity activity, int i, long j, int i2, rxb rxbVar) {
+        this.f = rk1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = rxbVar;
+        i();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void b(View view, int i, int i2) {
+        this.f.b.L(view);
     }
 
-    public void set(pk1 pk1Var) {
-        String str;
-        long j;
-        int i;
-        int indexOf;
-        this.e.setText(pk1Var.c);
-        int i2 = 0;
-        while (i2 < 2) {
-            if (i2 == 0) {
-                str = pk1Var.b;
-                j = pk1Var.e;
-            } else {
-                str = pk1Var.h;
-                j = pk1Var.j;
+    @Override
+    public final View d(int i) {
+        return new pk1(this.f, this.a, i, this.b, this.c, new be(this, i, (byte) 14), this.d);
+    }
+
+    @Override
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                return "";
             }
-            LinearLayout[] linearLayoutArr = this.b;
-            if (i2 == 0 && !pk1Var.a) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else if (i2 == 1 && !pk1Var.g) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ah4.o(str, " "));
-                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
-                TextView[] textViewArr = this.c;
-                if (equalsIgnoreCase) {
-                    String format = this.f.format(pk1Var.d / 1.0E9d);
-                    int indexOf2 = format.indexOf(46);
-                    i = i2;
-                    if (indexOf2 >= 0) {
-                        spannableStringBuilder.append((CharSequence) jh6.E((long) Math.floor(pk1Var.d / 1.0E9d), ' '));
-                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
-                    } else {
-                        spannableStringBuilder.append((CharSequence) format);
-                    }
-                    spannableStringBuilder = sk1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
-                } else {
-                    i = i2;
-                    if ("XTR".equalsIgnoreCase(str)) {
-                        if (i == 0) {
-                            spannableStringBuilder.append((CharSequence) jh6.E(pk1Var.d, ' '));
-                        } else {
-                            spannableStringBuilder.append((CharSequence) t7b.I0(pk1Var.i, 0.8f, ' '));
-                        }
-                        spannableStringBuilder = t7b.c1(false, spannableStringBuilder, 0.7f, null);
-                    } else {
-                        spannableStringBuilder.append((CharSequence) Long.toString(pk1Var.d));
-                    }
-                }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
-                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
-                }
-                linearLayoutArr[i].setVisibility(0);
-                textViewArr[i].setText(spannableStringBuilder2);
-                TextView textView = this.d[i];
-                textView.setText("≈" + mj0.h().e(j, pk1Var.f));
-                i2 = i + 1;
+            return fi6.M0(2131748063, null);
+        }
+        return fi6.M0(2131748064, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return ((zhc) arrayList.get(i)).A;
             }
-            i = i2;
-            i2 = i + 1;
+            return 1;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        rk1 rk1Var = this.f;
+        if (!rk1Var.r.isEmpty()) {
+            arrayList.add(zhc.F(1));
+        }
+        if (!rk1Var.s.isEmpty()) {
+            arrayList.add(zhc.F(0));
         }
     }
 }

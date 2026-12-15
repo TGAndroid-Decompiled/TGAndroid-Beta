@@ -1,36 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stories;
-public final class ji1 implements xkc {
-    public final byte a;
-    public final fj1 b;
+public final class ji1 {
+    public final ij7 a;
+    public final ConnectionsManager b;
 
-    public ji1(fj1 fj1Var, byte b) {
-        this.a = b;
-        this.b = fj1Var;
+    public ji1(int i) {
+        this.a = ij7.s1(i);
+        this.b = ConnectionsManager.getInstance(i);
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        fj1 fj1Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
-                fj1Var.F = wallPaper;
-                fj1Var.G = wallPaper;
-                fj1Var.H = wallPaper;
-                fj1Var.f1(false);
-                fj1Var.i1(false);
-                am.g3(new ki1(fj1Var, (byte) 0), 350L);
-                return;
-            case 1:
-                fj1Var.Y0((fi1) obj);
-                return;
-            default:
-                fj1Var.e1((TL_stories.TL_premium_boostsStatus) obj);
-                return;
-        }
+    public final void a(long j, qmc qmcVar) {
+        TL_stories.TL_premium_getBoostsStatus tL_premium_getBoostsStatus = new TL_stories.TL_premium_getBoostsStatus();
+        tL_premium_getBoostsStatus.peer = this.a.j1(j);
+        this.b.sendRequest(tL_premium_getBoostsStatus, new gi1(qmcVar, (byte) 0));
+    }
+
+    public final void b(long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, qmc qmcVar) {
+        ii1 ii1Var = new ii1();
+        ij7 ij7Var = this.a;
+        ij7Var.y1(j);
+        ii1Var.j = j;
+        ii1Var.k = ij7Var.M0(Long.valueOf(-j));
+        rd rdVar = new rd(ii1Var, tL_premium_boostsStatus, qmcVar, (byte) 7);
+        y0 y0Var = new y0(ii1Var, qmcVar, (byte) 14);
+        ConnectionsManager.getInstance(wkc.t0).sendRequest(new TL_stories.TL_premium_getMyBoosts(), new oo0((qmc) y0Var, ij7.s1(wkc.t0), (qmc) rdVar, (byte) 1));
     }
 }

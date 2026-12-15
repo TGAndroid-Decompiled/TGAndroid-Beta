@@ -1,98 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class pqd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+import java.util.Arrays;
+public enum pqd {
+    RESPONSE_CODE_UNSPECIFIED(-999),
+    SERVICE_TIMEOUT(-3),
+    FEATURE_NOT_SUPPORTED(-2),
+    SERVICE_DISCONNECTED(-1),
+    OK(0),
+    USER_CANCELED(1),
+    SERVICE_UNAVAILABLE(2),
+    BILLING_UNAVAILABLE(3),
+    ITEM_UNAVAILABLE(4),
+    DEVELOPER_ERROR(5),
+    ERROR(6),
+    ITEM_ALREADY_OWNED(7),
+    ITEM_NOT_OWNED(8),
+    EXPIRED_OFFER_TOKEN(11),
+    NETWORK_ERROR(12);
+    
+    public static final yxd c;
+    public final int a;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        if (attributeValue == null) {
-            return xmlResourceParser.getAttributeValue(null, str);
-        }
-        return attributeValue;
-    }
-
-    public static mma b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next == 2) {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (!name.equals("data")) {
-                        if (name.equals("category")) {
-                            arrayList2.add(a(xmlResourceParser, "name"));
-                        }
-                    } else {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new lma(a(xmlResourceParser, "mimeType")));
-                    }
-                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new mma((lma[]) arrayList.toArray(new lma[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
-        }
-        return null;
-    }
-
-    public static ArrayList c(Context context) {
-        mma b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            for (ResolveInfo resolveInfo : queryIntentActivities) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData != null) {
-                        while (true) {
-                            try {
-                                int next = loadXmlMetaData.next();
-                                if (next == 1) {
-                                    break;
-                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                    arrayList2.add(b2);
-                                }
-                            } catch (Exception e) {
-                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                            }
-                        }
-                        loadXmlMetaData.close();
-                        arrayList.addAll(arrayList2);
-                    } else {
-                        p32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
+    static {
+        pqd[] values;
+        kq kqVar = new kq((byte) 19, false);
+        kqVar.c = new Object[8];
+        kqVar.b = 0;
+        for (pqd pqdVar : values()) {
+            Integer valueOf = Integer.valueOf(pqdVar.a);
+            Object[] objArr = (Object[]) kqVar.c;
+            int length = objArr.length;
+            int i = (kqVar.b + 1) << 1;
+            if (i > length) {
+                if (i > length) {
+                    length = length + (length >> 1) + 1;
+                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
+                    if (length < 0) {
+                        length = Integer.MAX_VALUE;
                     }
                 }
+                objArr = Arrays.copyOf(objArr, length);
+                kqVar.c = objArr;
             }
+            int i2 = kqVar.b;
+            int i3 = i2 << 1;
+            objArr[i3] = valueOf;
+            objArr[i3 + 1] = pqdVar;
+            kqVar.b = i2 + 1;
         }
-        return arrayList;
+        qud qudVar = (qud) kqVar.d;
+        if (qudVar == null) {
+            yxd c2 = yxd.c(kqVar.b, (Object[]) kqVar.c, kqVar);
+            qud qudVar2 = (qud) kqVar.d;
+            if (qudVar2 == null) {
+                c = c2;
+                return;
+            }
+            throw qudVar2.a();
+        }
+        throw qudVar.a();
+    }
+
+    pqd(int i) {
+        this.a = i;
     }
 }

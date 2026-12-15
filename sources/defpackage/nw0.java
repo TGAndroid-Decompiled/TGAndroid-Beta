@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.webkit.JsResult;
-public final class nw0 implements ud {
+public final class nw0 implements vd {
     public final byte a;
     public final boolean[] b;
     public final JsResult c;
@@ -13,7 +13,7 @@ public final class nw0 implements ud {
     }
 
     @Override
-    public final void p(ce ceVar, int i) {
+    public final void o(de deVar, int i) {
         byte b = this.a;
         JsResult jsResult = this.c;
         boolean[] zArr = this.b;

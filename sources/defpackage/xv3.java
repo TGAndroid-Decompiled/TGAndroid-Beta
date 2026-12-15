@@ -1,58 +1,36 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-public final class xv3 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final KeyEvent.Callback b;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+public final class xv3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
 
-    public xv3(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public xv3(Handler handler) {
+        this.a = handler;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                yv3 yv3Var = (yv3) callback;
-                yv3Var.n = z;
-                if (yv3Var.h) {
-                    yv3Var.c();
-                    return;
-                }
-                return;
-            case 1:
-                jw3 jw3Var = (jw3) callback;
-                jw3Var.s = z;
-                if (jw3Var.n) {
-                    jw3Var.c();
-                }
-                jw3Var.a(z);
-                return;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    i9a i9aVar = (i9a) callback;
-                    i9aVar.Z1 = true;
-                    ra6 ra6Var = new ra6(i9aVar.getContext(), 2);
-                    ra6Var.a = 1;
-                    ra6Var.p = (a.getCurrentActionBarHeight() + am.m) - am.M(1.0f);
-                    ((pa6) i9aVar.j1.getLayoutManager()).v0(ra6Var);
-                    return;
-                }
-                return;
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
+
+    @Override
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
         }
     }
 }

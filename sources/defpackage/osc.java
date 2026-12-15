@@ -1,100 +1,45 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class osc extends yuc {
-    private final Path s;
-    public final RectF w;
-    public tp x;
-    public final vsc y;
+import android.view.View;
+public final class osc implements pf9, qf9 {
+    public final usc a;
 
-    public osc(Activity activity, boolean z, vsc vscVar) {
-        super(activity);
-        this.y = vscVar;
-        this.c = new po((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        am.h2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public osc(usc uscVar) {
+        this.a = uscVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        vsc vscVar = this.y;
-        if (vscVar.E0 && getAlpha() != 0.0f) {
-            float scaleX = vscVar.d0.getScaleX() * vscVar.d0.getWidth();
-            float scaleY = vscVar.d0.getScaleY() * vscVar.d0.getHeight();
-            float x = vscVar.d0.getX() + ((vscVar.d0.getWidth() - scaleX) / 2.0f);
-            float y = vscVar.d0.getY() + ((vscVar.d0.getHeight() - scaleY) / 2.0f);
-            canvas.save();
-            this.s.rewind();
-            RectF rectF = this.w;
-            rectF.set(x, y, scaleX + x, scaleY + y);
-            float M = am.M(4.0f);
-            this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-            this.s.close();
-            canvas.clipPath(this.s);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
+    public final boolean c(int i, View view) {
+        kmc kmcVar = this.a.b;
+        if (kmcVar == null) {
+            return false;
         }
-        super.dispatchDraw(canvas);
+        return ((Boolean) kmcVar.f(Integer.valueOf(((ssc) view).a.a), view)).booleanValue();
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        vsc vscVar = this.y;
-        if (!vscVar.G0 && !vscVar.E0) {
-            int keyCode = keyEvent.getKeyCode();
-            if (keyCode == 4 && keyEvent.getAction() == 1) {
-                vscVar.g();
-                return true;
-            } else if ((keyCode == 25 || keyCode == 24) && vscVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
-                sharedState.stopRinging();
-                return true;
-            } else {
-                return super.dispatchKeyEvent(keyEvent);
+    public final void g(float f, float f2, int i, View view) {
+        usc uscVar = this.a;
+        tsc tscVar = uscVar.E;
+        if (tscVar == null || tscVar.b()) {
+            ssc sscVar = (ssc) view;
+            if (i == uscVar.G && uscVar.E != null) {
+                return;
             }
+            kmc kmcVar = uscVar.m0;
+            if (kmcVar != null && ((Boolean) kmcVar.f(Integer.valueOf(sscVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                return;
+            }
+            uscVar.f(sscVar.a.a, i);
         }
+    }
+
+    @Override
+    public final boolean z(View view) {
         return false;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.y.l1) {
-            return;
-        }
-        super.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
-            this.x = t4.k(this, new gsc(this.y, (byte) 14));
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        tp tpVar;
-        if (Build.VERSION.SDK_INT >= 33 && (tpVar = this.x) != null) {
-            t4.m(this, tpVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
+    public final void l(View view, float f, float f2) {
     }
 }

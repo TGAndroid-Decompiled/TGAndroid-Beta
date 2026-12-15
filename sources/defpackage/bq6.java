@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class bq6 {
+public interface bq6 {
+    boolean d(cq6 cq6Var, boolean z);
 }

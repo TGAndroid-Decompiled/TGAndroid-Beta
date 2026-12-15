@@ -1,18 +1,13 @@
 package defpackage;
+public final class va5 extends k4e {
+    public final o61 a;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ScrollView;
-public final class va5 extends ScrollView {
-    public final short a;
-
-    public va5(Context context, int i) {
-        super(context);
-        this.a = i;
+    public va5(o61 o61Var) {
+        this.a = o61Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), am.M(this.a)), Integer.MIN_VALUE));
+    public final boolean b() {
+        return !this.a.R;
     }
 }

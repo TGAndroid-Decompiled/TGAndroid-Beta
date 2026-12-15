@@ -1,83 +1,252 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class v15 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+public final class v15 implements e02 {
+    public final TL_stars.TL_starGiftUnique a;
+    public final y15 b;
 
-    public v15(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
-        this.a = b;
-        this.b = obj;
-        this.f = tL_error;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    private final void a() {
-        fr7 fr7Var = (fr7) this.b;
-        TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) this.c;
-        TLRPC.TL_inputPhoneContact tL_inputPhoneContact = (TLRPC.TL_inputPhoneContact) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-        TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.e;
-        e eVar = fr7Var.B1;
-        fr7Var.w1 = false;
-        if (tL_contacts_importedContacts != null) {
-            if (!tL_contacts_importedContacts.users.isEmpty()) {
-                li7.s1(fr7Var.a).k4(tL_contacts_importedContacts.users, false);
-                li7.s1(fr7Var.a).J3(tL_contacts_importedContacts.users.get(0), null, eVar, 1);
-                fr7Var.dismiss();
-                return;
-            } else if (eVar.getParentActivity() == null) {
-                return;
-            } else {
-                am.W3(fr7Var.M1, true, 0.5f, true, true);
-                am.W3(fr7Var.N1, false, 0.5f, true, true);
-                ck.u(eVar, tL_inputPhoneContact.first_name, tL_inputPhoneContact.last_name, tL_inputPhoneContact.phone);
-                return;
-            }
-        }
-        am.W3(fr7Var.M1, true, 0.5f, true, true);
-        am.W3(fr7Var.N1, false, 0.5f, true, true);
-        ck.c0(fr7Var.a, tL_error, eVar, tL_contacts_importContacts, new Object[0]);
+    public v15(y15 y15Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.b = y15Var;
+        this.a = tL_starGiftUnique;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v15.run():void");
+    public final vv1 A() {
+        return null;
     }
 
-    public v15(KeyEvent.Callback callback, TLObject tLObject, Object obj, TLRPC.TL_error tL_error, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = tLObject;
-        this.d = obj;
-        this.f = tL_error;
-        this.e = tLObject2;
+    @Override
+    public final boolean E0() {
+        return false;
     }
 
-    public v15(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    @Override
+    public final boolean I() {
+        return true;
     }
 
-    public v15(Object obj, Object obj2, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
-        this.e = tLObject2;
-        this.f = tL_error;
+    @Override
+    public final void T0(CharSequence charSequence) {
+        a(charSequence);
+    }
+
+    @Override
+    public final boolean U0() {
+        return false;
+    }
+
+    public final void a(CharSequence charSequence) {
+        int i;
+        boolean z;
+        y15 y15Var = this.b;
+        jo joVar = y15Var.r1;
+        y15Var.h1.a(this.a, wkc.h(y15Var.a).e(), y15Var.n1.getTextWithEntities(), fi6.M0(2131749660, null), true);
+        int codePointCount = Character.codePointCount(charSequence, 0, charSequence.length());
+        y15Var.v1 = codePointCount;
+        int i2 = y15Var.u1;
+        if (i2 > 0 && (i = i2 - codePointCount) <= 15) {
+            if (i < -9999) {
+                i = -9999;
+            }
+            String E = fi6.E(i, ',');
+            if (joVar.getVisibility() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            joVar.c(E, z, true);
+            if (joVar.getVisibility() != 0) {
+                joVar.setVisibility(0);
+                joVar.setAlpha(0.0f);
+                joVar.setScaleX(0.5f);
+                joVar.setScaleY(0.5f);
+            }
+            joVar.animate().setListener(null).cancel();
+            joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                xyb.U(joVar, vxb.j7, y15Var.H0);
+                return;
+            } else {
+                xyb.U(joVar, vxb.s6, y15Var.H0);
+                return;
+            }
+        }
+        joVar.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new nx4(this, (byte) 3));
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final TLRPC.Peer g() {
+        return null;
+    }
+
+    @Override
+    public final int p0() {
+        return 0;
+    }
+
+    @Override
+    public final TL_stories.StoryItem q0() {
+        return null;
+    }
+
+    @Override
+    public final TLRPC.TL_channels_sendAsPeers s() {
+        return null;
+    }
+
+    @Override
+    public final boolean s0(long j) {
+        return false;
+    }
+
+    @Override
+    public final boolean v0() {
+        return false;
+    }
+
+    @Override
+    public final void w0(CharSequence charSequence, boolean z, boolean z2) {
+        a(charSequence);
+    }
+
+    @Override
+    public final void B0() {
+    }
+
+    @Override
+    public final void C1() {
+    }
+
+    @Override
+    public final void F() {
+    }
+
+    @Override
+    public final void L() {
+    }
+
+    @Override
+    public final void L0() {
+    }
+
+    @Override
+    public final void O0() {
+    }
+
+    @Override
+    public final void P0() {
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void V() {
+    }
+
+    @Override
+    public final void V0() {
+    }
+
+    @Override
+    public final void Y0() {
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public final void h() {
+    }
+
+    @Override
+    public final void i1() {
+    }
+
+    @Override
+    public final void j(float f) {
+    }
+
+    @Override
+    public final void k(boolean z) {
+    }
+
+    @Override
+    public final void l() {
+    }
+
+    @Override
+    public final void l1(int i) {
+    }
+
+    @Override
+    public final void m0(int i) {
+    }
+
+    @Override
+    public final void m1() {
+    }
+
+    @Override
+    public final void o() {
+    }
+
+    @Override
+    public final void q1(boolean z) {
+    }
+
+    @Override
+    public final void u1() {
+    }
+
+    @Override
+    public final void w() {
+    }
+
+    @Override
+    public final void x1() {
+    }
+
+    @Override
+    public final void y(boolean z) {
+    }
+
+    @Override
+    public final void z() {
+    }
+
+    @Override
+    public final void v(float f, int i) {
+    }
+
+    @Override
+    public final void S0(View view, CharSequence charSequence, boolean z) {
+    }
+
+    @Override
+    public final void p(CharSequence charSequence, boolean z, int i, int i2, long j) {
+    }
+
+    @Override
+    public final void r1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

@@ -1,41 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class zi6 implements Runnable {
-    public final byte a;
-    public final dj6 b;
-    public final ArrayList c;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class zi6 extends d6 {
+    public final lj6 a;
 
-    public zi6(dj6 dj6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = dj6Var;
-        this.c = arrayList;
+    public zi6(lj6 lj6Var) {
+        this.a = lj6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        dj6 dj6Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList2 = dj6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    cj6 cj6Var = (cj6) arrayList2.get(i);
-                    dj6Var.a.k(cj6Var.a, cj6Var);
+    public final void b(int i) {
+        lj6 lj6Var = this.a;
+        if (i == -1) {
+            lj6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = lj6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                lj6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        } else if (i == 5) {
+            lj6Var.D0(false);
+        } else if (i == 6) {
+            lj6Var.C0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && lj6Var.F != null) {
+            lj6Var.E0();
+            q65 q65Var = lj6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
                 }
-                am.f3(new zi6(dj6Var, arrayList, (byte) 1));
-                return;
-            default:
-                dj6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    cj6 cj6Var2 = (cj6) arrayList.get(i2);
-                    dj6Var.K.k(cj6Var2.a, cj6Var2);
-                }
-                dj6.q();
-                ru7.e().k(286, new Object[0]);
-                return;
+            }
+            q65Var.j(i2);
         }
     }
 }

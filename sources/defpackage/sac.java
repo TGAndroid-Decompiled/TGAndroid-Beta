@@ -1,21 +1,33 @@
 package defpackage;
+public final class sac implements Runnable {
+    public final byte a;
+    public final kbc b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sac extends c4 {
-    public static final Parcelable.Creator<sac> CREATOR = new jid((byte) 25);
-    public int a;
-    public String b;
-    public String c;
+    public sac(kbc kbcVar, byte b) {
+        this.a = b;
+        this.b = kbcVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        int i2 = this.a;
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        i7f.l(parcel, 2, this.b);
-        i7f.l(parcel, 3, this.c);
-        i7f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        kbc kbcVar = this.b;
+        switch (b) {
+            case 0:
+                if (kbcVar.i()) {
+                    kbcVar.j();
+                    return;
+                }
+                return;
+            default:
+                abc abcVar = kbcVar.K;
+                abcVar.G1(true);
+                yac yacVar = kbcVar.y;
+                yacVar.G1(true);
+                kbcVar.N.a(true, true);
+                bm.Y3(yacVar);
+                bm.Y3(abcVar);
+                return;
+        }
     }
 }

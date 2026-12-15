@@ -1,59 +1,37 @@
 package defpackage;
+public final class ls5 extends pp6 {
+    public final byte g;
+    public final String h;
+    public final String i;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-public final class ls5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final us5 i;
-
-    public ls5(us5 us5Var, String str, File file, String str2, int i) {
-        this.i = us5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
+    public ls5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+    @Override
+    public final void a(z0e z0eVar) {
+        switch (this.g) {
+            case 0:
+                z0eVar.i(this);
                 return;
-            }
+            default:
+                z0eVar.s(this);
+                return;
         }
-        this.g = elapsedRealtime;
-        Utilities.d.b(new ks5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ls5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        am.f3(new bf4(this.i, this, 2, (byte) 4));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        int i;
-        if (((Boolean) obj).booleanValue()) {
-            i = 2;
-        } else {
-            i = 1;
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
         }
-        am.f3(new bf4(this.i, this, i, (byte) 4));
     }
 }

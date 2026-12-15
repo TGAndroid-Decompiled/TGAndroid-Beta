@@ -1,11 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class im3 {
-    public HashSet a;
-    public HashSet b;
-    public HashSet c;
-    public ArrayList d;
-    public uc e;
+import org.telegram.tgnet.TLRPC;
+public final class im3 extends TLRPC.Dialog {
+    public final byte a;
+
+    public im3(int i) {
+        this.a = i;
+    }
 }

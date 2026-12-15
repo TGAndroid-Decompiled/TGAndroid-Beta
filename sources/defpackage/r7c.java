@@ -1,87 +1,125 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class r7c extends na {
-    public final z7c d;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class r7c extends LinearLayout implements oxb {
+    public final rxb a;
+    public final mf0 b;
+    public final dd6 c;
+    public final dd6 d;
+    public int e;
+    public int f;
 
-    public r7c(z7c z7cVar) {
-        this.d = z7cVar;
+    public r7c(Context context, rxb rxbVar) {
+        super(context);
+        this.e = 90;
+        this.a = rxbVar;
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.getImageReceiver().N(1);
+        mf0Var.getImageReceiver().M(1);
+        mf0Var.setOnClickListener(new jra(this, (byte) 25));
+        addView(mf0Var, x2f.t(90, 90, 17, 0, 9, 0, 9));
+        dd6 dd6Var = new dd6(context, null);
+        this.c = dd6Var;
+        dd6Var.setTextSize(1, 20.0f);
+        dd6Var.setGravity(17);
+        dd6Var.setTypeface(bm.o());
+        dd6Var.setTextAlignment(4);
+        addView(dd6Var, x2f.t(-1, -2, 17, 48, 0, 48, 10));
+        dd6 dd6Var2 = new dd6(context, null);
+        this.d = dd6Var2;
+        dd6Var2.setTextSize(1, 14.0f);
+        dd6Var2.setGravity(17);
+        dd6Var2.setTextAlignment(4);
+        addView(dd6Var2, x2f.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
+    }
+
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        dd6 dd6Var = this.c;
+        dd6Var.setText(charSequence);
+        dd6Var.setVisibility(0);
+        dd6 dd6Var2 = this.d;
+        dd6Var2.setText(charSequence2);
+        dd6Var2.setMaxWidth(sm5.a(charSequence2, dd6Var2.getPaint()));
+        dd6Var2.requestLayout();
+        updateColors();
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        int i = zf9Var.f;
-        if (i != 0 && i != 3) {
-            return false;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(vxb.Rc));
+        hashSet.add(Integer.valueOf(vxb.v6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            ab9 ab9Var = new ab9(i, bm.M(90.0f), bm.M(90.0f));
+            mf0 mf0Var = this.b;
+            mf0Var.setImageDrawable(ab9Var);
+            mf0Var.getImageReceiver().M(2);
         }
-        return true;
     }
 
-    @Override
-    public final int b() {
-        return this.d.b.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == b() - 1) {
-            return 2;
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
         }
-        return ((s7c) this.d.b.get(i)).a;
     }
 
-    @Override
-    public final void f() {
-        this.d.c = b();
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.zf9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r7c.t(zf9, int):void");
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        z7c z7cVar = this.d;
-        if (i != 0 && i != 3) {
-            if (i == 2) {
-                q7c q7cVar = new q7c(this, z7cVar.getParentActivity());
-                z7cVar.F0 = q7cVar;
-                return new zf9(q7cVar);
-            }
-            ao4 ao4Var = new ao4(viewGroup.getContext(), null);
-            ao4Var.setViewType(24);
-            ao4Var.setIsSingleCell(true);
-            ao4Var.x = true;
-            return new zf9(ao4Var);
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            mf0 mf0Var = this.b;
+            mf0Var.c();
+            this.f = i;
+            mf0Var.setImageResource(i);
         }
-        w7c w7cVar = new w7c(z7cVar, viewGroup.getContext(), false);
-        if (i == 3) {
-            i2 = ((e) z7cVar).currentAccount;
-            boolean x = rjc.x(li7.s1(i2).X1(Long.valueOf(-z7cVar.a)));
-            w7cVar.setForumIcon(zr4.e(wr4.k[0], ""));
-            if (!x) {
-                i3 = 2131753053;
-            } else {
-                i3 = 2131753055;
-            }
-            w7cVar.setTitleOverride(jh6.M0(i3, null));
-            if (!x) {
-                i4 = 2131753054;
-            } else {
-                i4 = 2131753056;
-            }
-            w7cVar.setCustomMessage(jh6.M0(i4, null));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        dd6 dd6Var = this.d;
+        dd6Var.setText(charSequence);
+        dd6Var.setMaxWidth(sm5.a(charSequence, dd6Var.getPaint()));
+        dd6Var.requestLayout();
+        updateColors();
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        int i2 = vxb.A6;
+        rxb rxbVar = this.a;
+        int u0 = vxb.u0(i2, rxbVar);
+        dd6 dd6Var = this.c;
+        dd6Var.setTextColor(u0);
+        int i3 = vxb.Rc;
+        dd6Var.setLinkTextColor(vxb.u0(i3, rxbVar));
+        if (dd6Var.getVisibility() != 0) {
+            i2 = vxb.v6;
         }
-        z = ((e) z7cVar).inPreviewMode;
-        w7cVar.k0 = z;
-        w7cVar.setArchivedPullAnimation(z7cVar.x);
-        return new zf9(w7cVar);
+        int u02 = vxb.u0(i2, rxbVar);
+        dd6 dd6Var2 = this.d;
+        dd6Var2.setTextColor(u02);
+        dd6Var2.setLinkTextColor(vxb.u0(i3, rxbVar));
+        int i4 = this.e;
+        if (dd6Var.getVisibility() == 0) {
+            i = 0;
+        } else {
+            i = 9;
+        }
+        this.b.setLayoutParams(x2f.t(i4, i4, 17, 0, i, 0, 9));
     }
 }

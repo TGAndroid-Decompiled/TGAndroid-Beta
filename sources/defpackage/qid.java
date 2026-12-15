@@ -1,34 +1,64 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class qid extends c4 {
-    public static final Parcelable.Creator<qid> CREATOR = new bnd((byte) 16);
-    public final String a;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class qid extends w55 {
+    public final gub F;
 
-    public qid(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof qid)) {
-            return false;
-        }
-        return af1.d(this.a, ((qid) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public qid(Context context, Looper looper, eh4 eh4Var, gub gubVar, d65 d65Var, e65 e65Var) {
+        super(270, eh4Var, d65Var, e65Var, context, looper);
+        this.F = gubVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.s(parcel, r);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof hid) {
+            return (hid) queryLocalInterface;
+        }
+        return new led(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final vb4[] f() {
+        return itd.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        gub gubVar = this.F;
+        gubVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = gubVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

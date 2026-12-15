@@ -21,7 +21,7 @@ public final class uo0 implements Comparator {
             case 1:
                 return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             default:
-                return comparator.compare(((k03) obj).a, ((k03) obj2).a);
+                return comparator.compare(((x03) obj).a, ((x03) obj2).a);
         }
     }
 }

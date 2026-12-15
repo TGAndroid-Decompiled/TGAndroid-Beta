@@ -1,20 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-public final class t4a extends qk5 {
-    public final hl3 f0;
+import android.view.View;
+public final class t4a implements View.OnClickListener {
+    public final wy0 a;
 
-    public t4a(hl3 hl3Var, ye9 ye9Var, Activity activity, int i) {
-        super(ye9Var, activity, i);
-        this.f0 = hl3Var;
+    public t4a(wy0 wy0Var) {
+        this.a = wy0Var;
     }
 
     @Override
-    public final void O(boolean z) {
-        super.O(z);
-        p4a p4aVar = this.f0.v0;
-        p4aVar.e(false, z);
-        p4aVar.d.setText(jh6.M0(2131747829, null));
-        p4aVar.e.setVisibility(8);
+    public final void onClick(View view) {
+        u4a u4aVar = (u4a) this.a.d;
+        for (int i = 0; i < u4aVar.e.size(); i++) {
+            xa7 xa7Var = (xa7) u4aVar.e.get(i);
+            boolean z = u4aVar.I;
+            int i2 = wkc.t0;
+            if (z) {
+                uf4.H(k5.a(i2).a).g(xa7Var.F0());
+            } else {
+                uf4.H(k5.a(i2).a).Z(xa7Var.F0(), xa7Var, 0, 0);
+                it3.q(u4aVar.d).y();
+            }
+        }
+        u4aVar.d(true);
     }
 }

@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class jg9 implements Serializable {
-    public Object a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class jg9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
     }
 }

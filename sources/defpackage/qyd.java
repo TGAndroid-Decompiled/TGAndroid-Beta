@@ -1,27 +1,22 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class qyd implements Executor {
-    public static final qyd a;
-    public static final qyd[] b;
+public final class qyd {
+    public static final qyd c;
+    public static final qyd d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new qyd[]{r0};
+        if (izd.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new qyd(false, null);
+        c = new qyd(true, null);
     }
 
-    public static qyd[] values() {
-        return (qyd[]) b.clone();
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public qyd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

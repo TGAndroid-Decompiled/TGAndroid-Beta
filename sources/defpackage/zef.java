@@ -1,16 +1,11 @@
 package defpackage;
 public abstract class zef {
-    public static int a(cwd cwdVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : cwdVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                oad.f(ms9.j(i2, "at index "));
+                return;
             }
-            i2 += i;
         }
-        return i2;
     }
 }

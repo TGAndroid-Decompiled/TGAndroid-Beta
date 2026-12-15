@@ -1,24 +1,36 @@
 package defpackage;
+public final class k1b implements qmc {
+    public final byte a;
+    public final p4b b;
+    public final y15 c;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class k1b extends ClickableSpan {
-    public final long a;
-    public final d3b b;
-
-    public k1b(d3b d3bVar, long j) {
-        this.b = d3bVar;
-        this.a = j;
+    public k1b(p4b p4bVar, y15 y15Var, byte b) {
+        this.a = b;
+        this.b = p4bVar;
+        this.c = y15Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.b.V1(this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final void a(Object obj) {
+        byte b = this.a;
+        y15 y15Var = this.c;
+        p4b p4bVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                p4bVar.b2.setLoading(bool.booleanValue());
+                if (y15Var != null) {
+                    y15Var.z0(bool.booleanValue());
+                    return;
+                }
+                return;
+            default:
+                p4bVar.b2.setLoading(bool.booleanValue());
+                if (y15Var != null) {
+                    y15Var.z0(bool.booleanValue());
+                    return;
+                }
+                return;
+        }
     }
 }

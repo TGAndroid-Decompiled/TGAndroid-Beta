@@ -1,65 +1,45 @@
 package defpackage;
+public final class lm4 {
+    public final String a;
+    public final String b;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.CancellationException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class lm4 implements n43 {
-    public final CancellationToken a;
-    public final TaskCompletionSource b;
-    public final jn6 c;
-    public final int d;
-    public final Runnable[] e;
-
-    public lm4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, jn6 jn6Var, int i, Runnable[] runnableArr) {
-        this.a = cancellationToken;
-        this.b = taskCompletionSource;
-        this.c = jn6Var;
-        this.d = i;
-        this.e = runnableArr;
+    public lm4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final void D(Object obj) {
-        yy4 yy4Var = (yy4) obj;
-        if (this.a.isCancellationRequested()) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        boolean z = yy4Var instanceof wt7;
-        TaskCompletionSource taskCompletionSource = this.b;
-        if (z) {
-            taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if (!(yy4Var instanceof vy4) && !(yy4Var instanceof zy4)) {
-            taskCompletionSource.trySetException(yy4Var);
+        if (!(obj instanceof lm4)) {
+            return false;
+        }
+        lm4 lm4Var = (lm4) obj;
+        if (by5.a(this.a, lm4Var.a) && by5.a(this.b, lm4Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            taskCompletionSource.trySetException(new CancellationException());
+            hashCode = str.hashCode();
         }
+        int i2 = hashCode * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 + i;
     }
 
-    @Override
-    public final void onResult(Object obj) {
-        bz4 bz4Var = (bz4) obj;
-        TaskCompletionSource taskCompletionSource = this.b;
-        CancellationToken cancellationToken = this.a;
-        if (!cancellationToken.isCancellationRequested()) {
-            try {
-                String string = new JSONObject(((Bundle) bz4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
-                this.c.run();
-                TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
-                tL_auth_finishFirebasePnvLogin.google_token = string;
-                int i = this.d;
-                dv2 dv2Var = new dv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new sc((byte) 0), new og2(cancellationToken, taskCompletionSource, (byte) 13), 8), (byte) 3);
-                Runnable[] runnableArr = this.e;
-                runnableArr[0] = dv2Var;
-                if (cancellationToken.isCancellationRequested()) {
-                    runnableArr[0].run();
-                }
-            } catch (Exception e) {
-                taskCompletionSource.trySetException(e);
-            }
-        }
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

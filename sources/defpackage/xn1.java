@@ -1,58 +1,34 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class xn1 implements Runnable {
+import android.text.style.CharacterStyle;
+public final class xn1 implements jmc {
     public final byte a;
-    public final boolean[] b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public xn1(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public xn1(gw1 gw1Var, kr1 kr1Var, yd2 yd2Var, String str, CharacterStyle characterStyle) {
+        this.a = (byte) 1;
+        this.b = gw1Var;
+        this.c = kr1Var;
+        this.d = yd2Var;
+        this.e = str;
+        this.f = characterStyle;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                return;
-            case 1:
-                uo3[] uo3VarArr = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 2:
-                uo3[] uo3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 3:
-                zArr[0] = true;
-                return;
-            case 4:
-                zArr[0] = true;
-                return;
-            case 5:
-                zArr[0] = true;
-                return;
-            case 6:
-                zArr[0] = true;
-                return;
-            case 7:
-                zArr[0] = true;
-                return;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences e1 = li7.e1();
-                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
-                    return;
-                }
-                return;
-            default:
-                zArr[0] = true;
-                return;
-        }
+    public final void a(java.lang.Object r30, java.lang.Object r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn1.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public xn1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 }

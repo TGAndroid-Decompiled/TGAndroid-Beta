@@ -1,15 +1,20 @@
 package defpackage;
+public final class ya3 extends rz2 {
+    public jb3 a;
+    public gq7 b;
+    public Object c;
+    public final jb3 d;
+    public int e;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class ya3 extends MetricAffectingSpan {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public ya3(jb3 jb3Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = jb3Var;
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(this);
     }
 }

@@ -1,18 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class j04 extends w04 {
-    public final w04 M1;
-
-    public j04(w04 w04Var, e eVar, Context context, ewb ewbVar, ArrayList arrayList) {
-        super(eVar, context, ewbVar, arrayList);
-        this.M1 = w04Var;
-    }
+import android.text.Editable;
+public final class j04 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile j04 b;
+    public static Class c;
 
     @Override
-    public final void B0() {
-        this.M1.dismiss();
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new wxa(cls, charSequence);
+        }
+        return super.newEditable(charSequence);
     }
 }

@@ -1,21 +1,16 @@
 package defpackage;
+public final class h8a extends i8a {
+    public final long d;
+    public final long e;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class h8a extends FrameLayout {
-    public FrameLayout a;
-    public lj b;
-    public fs8 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+    public h8a(mb9 mb9Var, long j, long j2, long j3, long j4) {
+        super(mb9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(am.M(5.0f), am.M(8.0f), am.M(5.0f), am.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + am.M(44.0f), 1073741824));
+    public final i8a a() {
+        return new h8a(this.a, this.b, 0L, this.d, this.e);
     }
 }

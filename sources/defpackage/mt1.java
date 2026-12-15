@@ -4,13 +4,13 @@ import android.animation.LayoutTransition;
 import android.view.View;
 import android.view.ViewGroup;
 public final class mt1 implements LayoutTransition.TransitionListener {
-    public md a;
+    public nd a;
     public int b;
     public final s6 c;
-    public final hw1 d;
+    public final gw1 d;
 
-    public mt1(hw1 hw1Var, s6 s6Var) {
-        this.d = hw1Var;
+    public mt1(gw1 gw1Var, s6 s6Var) {
+        this.d = gw1Var;
         this.c = s6Var;
     }
 
@@ -27,7 +27,7 @@ public final class mt1 implements LayoutTransition.TransitionListener {
     @Override
     public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
         if (this.b == 0 && this.a == null) {
-            this.a = new md(this, (byte) 2);
+            this.a = new nd(this, (byte) 2);
             this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
         }
         this.b++;

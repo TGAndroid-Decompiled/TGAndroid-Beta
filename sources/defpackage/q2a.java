@@ -1,132 +1,123 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-public abstract class q2a extends HorizontalScrollView {
-    public boolean a;
-    public LinearLayout b;
-    public ValueAnimator c;
-    public boolean d;
-    public int e;
-    public ValueAnimator f;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+public final class q2a implements rrc {
+    public final Application a;
+    public final qrc b;
+    public final Bundle c;
+    public final n96 d;
+    public final op e;
 
-    public q2a(Context context) {
-        super(context);
-        this.e = -1;
-    }
-
-    public final void a(int i) {
-        if (this.e != i) {
-            this.e = i;
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    public q2a(Application application, p2a p2aVar, Bundle bundle) {
+        qrc qrcVar;
+        this.e = p2aVar.g();
+        this.d = p2aVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            qrcVar = qrc.H;
+            if (qrcVar == null) {
+                qrcVar = new qrc(application);
+                qrc.H = qrcVar;
             }
-            if (getScrollX() == i) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new e39(this, (byte) 21));
-            this.f.setInterpolator(r63.h);
-            this.f.setDuration(250L);
-            this.f.addListener(new w29(this, (byte) 10));
-            this.f.start();
+        } else {
+            qrcVar = new qrc(null);
         }
+        this.b = qrcVar;
     }
 
-    public final void b(int i, int i2) {
-        int measuredWidth;
-        if (getChildCount() > 0) {
-            int M = am.M(50.0f);
-            if (i < getScrollX() + M) {
-                measuredWidth = i - M;
-            } else {
-                if (i2 > (getMeasuredWidth() - M) + getScrollX()) {
-                    measuredWidth = (i2 - getMeasuredWidth()) + M;
+    @Override
+    public final orc e(Class cls, x43 x43Var) {
+        Constructor a;
+        orc b;
+        AutoCloseable autoCloseable;
+        Application application;
+        Constructor a2;
+        x43Var.getClass();
+        String str = (String) x43Var.b(oef.e);
+        if (str != null) {
+            if (x43Var.b(csd.a) != null && x43Var.b(csd.b) != null) {
+                Application application2 = (Application) x43Var.b(qrc.I);
+                boolean isAssignableFrom = cm.class.isAssignableFrom(cls);
+                if (isAssignableFrom && application2 != null) {
+                    a2 = r2a.a(cls, r2a.a);
                 } else {
-                    return;
+                    a2 = r2a.a(cls, r2a.b);
                 }
-            }
-            a(i2f.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        boolean z2;
-        pm pmVar;
-        gm gmVar;
-        z99 z99Var;
-        ValueAnimator valueAnimator;
-        int childCount = this.b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = this.b.getChildAt(i);
-            if (childAt instanceof f14) {
-                f14 f14Var = (f14) childAt;
-                if (childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth()) {
-                    z = true;
-                } else {
-                    z = false;
+                if (a2 == null) {
+                    return this.b.e(cls, x43Var);
                 }
-                if (this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning())) {
-                    z2 = true;
-                } else {
-                    z2 = false;
+                if (isAssignableFrom && application2 != null) {
+                    return r2a.b(cls, a2, application2, csd.a(x43Var));
                 }
-                if (!f14Var.E && z && (z99Var = f14Var.e) != null && !z99Var.l0 && !z2) {
-                    f14Var.e.P(true, 0.0f);
-                    f14Var.e.start();
-                }
-                if (f14Var.E != z) {
-                    f14Var.E = z;
-                    if (z) {
-                        f14Var.invalidate();
-                        ts8 ts8Var = f14Var.f;
-                        if (ts8Var != null) {
-                            ts8Var.invalidate();
-                        }
-                        ts8 ts8Var2 = f14Var.f;
-                        if (ts8Var2 != null && (pmVar = f14Var.x) != null && (gmVar = pmVar.k) != null) {
-                            ts8Var2.setImageReceiver(gmVar);
-                        }
-                        lf0 lf0Var = f14Var.d;
-                        if (lf0Var != null) {
-                            lf0Var.invalidate();
-                        }
+                return r2a.b(cls, a2, csd.a(x43Var));
+            } else if (this.d != null) {
+                n96 n96Var = this.d;
+                if (n96Var != null) {
+                    boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
+                    if (isAssignableFrom2 && this.a != null) {
+                        a = r2a.a(cls, r2a.a);
                     } else {
-                        f14Var.b();
+                        a = r2a.a(cls, r2a.b);
                     }
-                    f14Var.c();
+                    if (a == null) {
+                        if (this.a != null) {
+                            return this.b.g(cls);
+                        }
+                        xl5 xl5Var = xl5.F;
+                        if (xl5Var == null) {
+                            xl5Var = new xl5((byte) 29);
+                            xl5.F = xl5Var;
+                        }
+                        return xl5Var.g(cls);
+                    }
+                    op opVar = this.e;
+                    opVar.getClass();
+                    Bundle bundle = this.c;
+                    Bundle c = opVar.c(str);
+                    Class[] clsArr = i2a.f;
+                    i2a a3 = g9f.a(c, bundle);
+                    j2a j2aVar = new j2a(str, a3);
+                    j2aVar.a(opVar, n96Var);
+                    m96 m96Var = ((x96) n96Var).b;
+                    if (m96Var != m96.b && m96Var.compareTo(m96.d) < 0) {
+                        n96Var.a(new xe3(n96Var, opVar, (byte) 1));
+                    } else {
+                        opVar.g();
+                    }
+                    if (isAssignableFrom2 && (application = this.a) != null) {
+                        b = r2a.b(cls, a, application, a3);
+                    } else {
+                        b = r2a.b(cls, a, a3);
+                    }
+                    orc orcVar = b;
+                    orcVar.getClass();
+                    prc prcVar = orcVar.a;
+                    if (prcVar.d) {
+                        prc.a(j2aVar);
+                        return orcVar;
+                    }
+                    synchronized (prcVar.a) {
+                        autoCloseable = (AutoCloseable) prcVar.b.put("androidx.lifecycle.savedstate.vm.tag", j2aVar);
+                    }
+                    prc.a(autoCloseable);
+                    return orcVar;
                 }
+                gfc.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                return null;
+            } else {
+                irb.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+                return null;
             }
         }
+        irb.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+        return null;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
-            requestDisallowInterceptTouchEvent(false);
-        }
-        c();
-    }
-
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
-            motionEvent.getAction();
-        }
-        return super.onTouchEvent(motionEvent);
+    public final orc f(uk2 uk2Var, x43 x43Var) {
+        return c4c.a(this, uk2Var, x43Var);
     }
 }

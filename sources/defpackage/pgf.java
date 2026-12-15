@@ -1,37 +1,13 @@
 package defpackage;
-public final class pgf extends isf {
-    private static final pgf zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
 
-    static {
-        ?? isfVar = new isf();
-        zzb = isfVar;
-        isf.e(pgf.class, isfVar);
-    }
-
-    @Override
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hsf(zzb);
-                }
-                return new isf();
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public abstract class pgf {
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, izd izdVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(izdVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(izdVar) != obj && atomicReferenceFieldUpdater.get(izdVar) != obj) {
+                return false;
             }
-            return new fuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
-        return (byte) 1;
+        return true;
     }
 }

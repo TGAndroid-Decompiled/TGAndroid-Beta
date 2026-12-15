@@ -27,17 +27,17 @@ public final class pz1 extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.f;
         boolean z = this.a;
         if (z) {
-            int i2 = ChatActivityEnterView.W7;
+            int i2 = ChatActivityEnterView.U7;
             chatActivityEnterView.i0();
         }
-        ufa ufaVar = chatActivityEnterView.q0;
-        if (ufaVar != null) {
+        zga zgaVar = chatActivityEnterView.q0;
+        if (zgaVar != null) {
             if (z) {
                 i = 0;
             } else {
                 i = 8;
             }
-            ufaVar.setVisibility(i);
+            zgaVar.setVisibility(i);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -54,9 +54,9 @@ public final class pz1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         if (!this.a) {
             ChatActivityEnterView chatActivityEnterView = this.f;
-            ufa ufaVar = chatActivityEnterView.q0;
-            if (ufaVar != null) {
-                ufaVar.setVisibility(8);
+            zga zgaVar = chatActivityEnterView.q0;
+            if (zgaVar != null) {
+                zgaVar.setVisibility(8);
             }
             chatActivityEnterView.R0.setTranslationX(0.0f);
             chatActivityEnterView.H = 0.0f;
@@ -70,13 +70,13 @@ public final class pz1 extends AnimatorListenerAdapter {
         boolean z = this.a;
         ChatActivityEnterView chatActivityEnterView = this.f;
         if (z) {
-            int i = ChatActivityEnterView.W7;
+            int i = ChatActivityEnterView.U7;
             chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        ufa ufaVar = chatActivityEnterView.q0;
-        if (ufaVar != null) {
-            ufaVar.setAlpha(this.b);
+        zga zgaVar = chatActivityEnterView.q0;
+        if (zgaVar != null) {
+            zgaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {

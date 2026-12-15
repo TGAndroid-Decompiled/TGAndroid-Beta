@@ -1,53 +1,56 @@
 package defpackage;
-public abstract class tlb extends slb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
-        str.getClass();
-        int length = str.length();
-        if (length != 0) {
-            int i3 = 0;
-            char charAt = str.charAt(0);
-            int i4 = -2147483647;
-            if (fx5.b(charAt, 48) < 0) {
-                i = 1;
-                if (length != 1) {
-                    if (charAt != '+') {
-                        if (charAt == '-') {
-                            i4 = Integer.MIN_VALUE;
-                            z = true;
-                        } else {
-                            return null;
-                        }
-                    } else {
-                        z = false;
-                    }
-                } else {
-                    return null;
-                }
-            } else {
-                z = false;
-                i = 0;
-            }
-            int i5 = -59652323;
-            while (i < length) {
-                int digit = Character.digit((int) str.charAt(i), 10);
-                if (digit >= 0) {
-                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                        return null;
-                    }
-                    i3 = i2 - digit;
-                    i++;
-                } else {
-                    return null;
-                }
-            }
-            if (z) {
-                return Integer.valueOf(i3);
-            }
-            return Integer.valueOf(-i3);
+public final class tlb implements a31 {
+    public final float[] a = new float[2];
+    public final ulb b;
+
+    public tlb(ulb ulbVar) {
+        this.b = ulbVar;
+    }
+
+    @Override
+    public final boolean a() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        ulb ulbVar = this.b;
+        gmb gmbVar = ulbVar.j0;
+        bf8 w = gmbVar.w();
+        if (w == null) {
+            return 0;
         }
-        return null;
+        he8 he8Var = w.D0;
+        ulb ulbVar2 = gmbVar.s;
+        float[] fArr = this.a;
+        bm.s1(he8Var, ulbVar2, fArr);
+        return (int) (ulbVar.getMeasuredHeight() - (fArr[1] + he8Var.getMeasuredHeight()));
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(e41 e41Var) {
+    }
+
+    @Override
+    public final void g(e41 e41Var) {
     }
 }

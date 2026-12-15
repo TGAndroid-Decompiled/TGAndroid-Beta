@@ -4,14 +4,14 @@ import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
-public final class vt1 extends lf0 {
-    public final qxa H;
+public final class vt1 extends mf0 {
+    public final zya H;
     private Path I;
     public final float[] J;
 
     public vt1(Activity activity) {
         super(activity);
-        this.H = new qxa();
+        this.H = new zya();
         this.I = new Path();
         this.J = new float[8];
     }
@@ -21,7 +21,7 @@ public final class vt1 extends lf0 {
         super.onDraw(canvas);
         if (this.r) {
             canvas.save();
-            RectF rectF = am.P;
+            RectF rectF = bm.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
             int[] iArr = this.a.X0;
             float f = iArr[0];
@@ -40,11 +40,11 @@ public final class vt1 extends lf0 {
             this.I.rewind();
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
-            int o = vo2.o(-1, 82);
-            qxa qxaVar = this.H;
-            qxaVar.h(o);
-            qxaVar.setBounds(0, 0, getWidth(), getHeight());
-            qxaVar.draw(canvas);
+            int o = hp2.o(-1, 82);
+            zya zyaVar = this.H;
+            zyaVar.h(o);
+            zyaVar.setBounds(0, 0, getWidth(), getHeight());
+            zyaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

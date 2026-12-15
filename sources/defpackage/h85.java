@@ -1,208 +1,85 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
-public final class h85 implements qkc {
+public final class h85 implements jmc {
     public final byte a;
-    public final b b;
-    public final TL_wallet.getTransactions c;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public h85(b bVar, TL_wallet.getTransactions gettransactions, byte b) {
+    public h85(Object obj, Object obj2, Object obj3, boolean z, byte b) {
         this.a = b;
-        this.b = bVar;
-        this.c = gettransactions;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        byte b = this.a;
-        TL_wallet.getTransactions gettransactions = this.c;
-        b bVar = this.b;
-        switch (b) {
+        String str;
+        switch (this.a) {
             case 0:
-                TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
+                c cVar = (c) this.c;
+                w85 w85Var = (w85) this.d;
+                jmc jmcVar = (jmc) this.e;
+                boolean z = this.b;
+                TL_wallet.proofChallenge proofchallenge = (TL_wallet.proofChallenge) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                int i = bVar.n.a;
-                bVar.m = -1;
-                int i2 = 0;
-                bVar.l = false;
-                if (wallettransactions != null) {
-                    li7.s1(i).k4(wallettransactions.users, false);
-                    li7.s1(i).d4(wallettransactions.chats, false);
-                    int size = wallettransactions.transactions.size();
-                    c.o(wallettransactions.transactions);
-                    ArrayList<TL_wallet.walletTransaction> arrayList = wallettransactions.transactions;
-                    int size2 = arrayList.size();
-                    while (i2 < size2) {
-                        TL_wallet.walletTransaction wallettransaction = arrayList.get(i2);
-                        i2++;
-                        TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
-                        if (wallettransaction2 != null) {
-                            TL_wallet.walletTransaction c = bVar.c(wallettransaction2);
-                            bVar.e(wallettransaction2);
-                            if (c != null) {
-                                c.set(wallettransaction2);
-                                if (!TextUtils.equals(c.id, wallettransaction2.id)) {
-                                    c.id = wallettransaction2.id;
-                                }
-                            } else {
-                                bVar.b.add(wallettransaction2);
-                            }
-                        }
+                if (proofchallenge == null) {
+                    w85Var.close();
+                    if (tL_error == null) {
+                        str = "NULL_ERROR";
+                    } else {
+                        str = tL_error.text;
                     }
-                    String str = wallettransactions.next_offset;
-                    bVar.h = str;
-                    if (size < gettransactions.limit || TextUtils.isEmpty(str)) {
-                        bVar.i = true;
-                    }
-                } else {
-                    bVar.i = true;
-                }
-                bVar.l();
-                bVar.j();
-                return;
-            default:
-                HashMap hashMap = bVar.f;
-                HashSet hashSet = bVar.d;
-                TL_wallet.walletTransactions wallettransactions2 = (TL_wallet.walletTransactions) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                ArrayList arrayList2 = bVar.b;
-                c cVar = bVar.n;
-                int i3 = cVar.a;
-                d75 d75Var = cVar.I;
-                bVar.k = -1;
-                bVar.j = false;
-                if (wallettransactions2 != null) {
-                    li7.s1(i3).k4(wallettransactions2.users, false);
-                    li7.s1(i3).d4(wallettransactions2.chats, false);
-                    int size3 = wallettransactions2.transactions.size();
-                    c.o(wallettransactions2.transactions);
-                    ArrayList<TL_wallet.walletTransaction> arrayList3 = wallettransactions2.transactions;
-                    int size4 = arrayList3.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size4) {
-                            TL_wallet.walletTransaction wallettransaction3 = arrayList3.get(i4);
-                            i4++;
-                            if (bVar.c(wallettransaction3) != null) {
-                                boolean z4 = false;
-                                for (int size5 = wallettransactions2.transactions.size() - 1; size5 >= 0; size5--) {
-                                    TL_wallet.walletTransaction wallettransaction4 = wallettransactions2.transactions.get(size5);
-                                    TL_wallet.walletTransaction c2 = bVar.c(wallettransaction4);
-                                    bVar.e(wallettransaction4);
-                                    if (c2 != null) {
-                                        boolean w0 = c.w0(c2);
-                                        boolean z5 = c2.set(wallettransaction4);
-                                        if (!TextUtils.equals(c2.id, wallettransaction4.id)) {
-                                            c2.id = wallettransaction4.id;
-                                            z5 = true;
-                                        }
-                                        if (z5) {
-                                            z4 = true;
-                                        }
-                                        if (!w0 && c.w0(c2)) {
-                                            am.r(d75Var);
-                                            am.g3(d75Var, 300L);
-                                        }
-                                    } else {
-                                        arrayList2.add(0, wallettransaction4);
-                                        if (c.w0(wallettransaction4)) {
-                                            am.r(d75Var);
-                                            am.g3(d75Var, 300L);
-                                        }
-                                        z4 = true;
-                                    }
-                                }
-                                z = z4;
-                            }
-                        } else {
-                            if (arrayList2.isEmpty() && !bVar.i) {
-                                z2 = false;
-                            } else {
-                                z2 = true;
-                            }
-                            boolean z6 = bVar.l;
-                            if (z6) {
-                                bVar.a();
-                            }
-                            ArrayList arrayList4 = new ArrayList();
-                            int size6 = arrayList2.size();
-                            int i5 = 0;
-                            while (i5 < size6) {
-                                Object obj3 = arrayList2.get(i5);
-                                i5++;
-                                TL_wallet.walletTransaction wallettransaction5 = (TL_wallet.walletTransaction) obj3;
-                                Iterator it = hashSet.iterator();
-                                while (true) {
-                                    if (!it.hasNext()) {
-                                        break;
-                                    } else if (hashMap.get((String) it.next()) == wallettransaction5) {
-                                        arrayList4.add(wallettransaction5);
-                                    }
-                                }
-                            }
-                            ArrayList<TL_wallet.walletTransaction> arrayList5 = wallettransactions2.transactions;
-                            int size7 = arrayList5.size();
-                            int i6 = 0;
-                            while (i6 < size7) {
-                                TL_wallet.walletTransaction wallettransaction6 = arrayList5.get(i6);
-                                i6++;
-                                TL_wallet.walletTransaction wallettransaction7 = wallettransaction6;
-                                bVar.e(wallettransaction7);
-                                if (z2 && c.w0(wallettransaction7)) {
-                                    am.r(d75Var);
-                                    am.g3(d75Var, 300L);
-                                }
-                            }
-                            arrayList2.clear();
-                            arrayList2.addAll(wallettransactions2.transactions);
-                            int size8 = arrayList4.size();
-                            int i7 = 0;
-                            while (i7 < size8) {
-                                Object obj4 = arrayList4.get(i7);
-                                i7++;
-                                TL_wallet.walletTransaction wallettransaction8 = (TL_wallet.walletTransaction) obj4;
-                                Iterator it2 = hashSet.iterator();
-                                while (true) {
-                                    if (!it2.hasNext()) {
-                                        break;
-                                    } else if (hashMap.get((String) it2.next()) == wallettransaction8) {
-                                        bVar.g(wallettransaction8);
-                                    }
-                                }
-                            }
-                            String str2 = wallettransactions2.next_offset;
-                            bVar.h = str2;
-                            if (size3 >= gettransactions.limit && !TextUtils.isEmpty(str2)) {
-                                z3 = false;
-                            } else {
-                                z3 = true;
-                            }
-                            bVar.i = z3;
-                            if (z6) {
-                                bVar.i();
-                            }
-                            z = true;
-                        }
-                    }
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    bVar.l();
-                    bVar.j();
+                    jmcVar.a(null, str);
                     return;
                 }
+                int currentTime = ConnectionsManager.getInstance(cVar.a).getCurrentTime();
+                StringBuilder sb = new StringBuilder("received proof challenge, expires at ");
+                zu2.v(sb, proofchallenge.expires, ", now = ", currentTime, ", expires in ");
+                sb.append(proofchallenge.expires - currentTime);
+                sb.append("s");
+                c.S(sb.toString());
+                Utilities.d.b(new k85(cVar, z, w85Var, proofchallenge, currentTime, jmcVar));
+                return;
+            default:
+                cb5 cb5Var = (cb5) this.c;
+                rd rdVar = (rd) this.d;
+                ya5 ya5Var = (ya5) this.e;
+                boolean z2 = this.b;
+                w85 w85Var2 = (w85) obj;
+                String str2 = (String) obj2;
+                if (w85Var2 != null && str2 == null) {
+                    w85 b = w85Var2.b();
+                    j85 j85Var = new j85(b, rdVar, (byte) 6);
+                    String str3 = ya5Var.e;
+                    TL_wallet.tonConnectSession tonconnectsession = ya5Var.a;
+                    if ("sendTransaction".equals(str3) && ij7.s1(cb5Var.a).a4.contains(cb5.k(tonconnectsession.id, ya5Var.b).concat(".transfer"))) {
+                        cb5Var.B(ya5Var, b, j85Var);
+                        return;
+                    }
+                    ua5 ua5Var = new ua5(cb5Var, ya5Var, j85Var, z2, b);
+                    if (tonconnectsession.closed) {
+                        ua5Var.a(null);
+                        return;
+                    }
+                    TL_wallet.tonConnectRegisterKey tonconnectregisterkey = new TL_wallet.tonConnectRegisterKey();
+                    tonconnectregisterkey.session_id = tonconnectsession.id;
+                    tonconnectregisterkey.client_id = tonconnectsession.client_id;
+                    cb5Var.f.sendRequestTyped(tonconnectregisterkey, new tc((byte) 0), new wv0(j85Var, b, ya5Var, ua5Var, (byte) 10));
+                    return;
+                }
+                if (str2 == null) {
+                    str2 = "Recovery phrase is unavailable";
+                }
+                rdVar.a(str2);
                 return;
         }
     }

@@ -31,15 +31,15 @@ public abstract class a extends Application {
     public static boolean G = false;
     public static volatile long H = 0;
     public static b I = null;
-    public static wcf J = null;
-    public static wo3 K = null;
+    public static oef J = null;
+    public static jp3 K = null;
     public static a a = null;
     public static volatile Context b = null;
     public static volatile NetworkInfo c = null;
     public static volatile Handler d = null;
     public static ConnectivityManager e = null;
     public static volatile boolean f = false;
-    public static volatile ts h = null;
+    public static volatile us h = null;
     public static long n = 0;
     public static int r = -1;
     public static long s = 0;
@@ -50,20 +50,20 @@ public abstract class a extends Application {
     public static void a(Throwable th) {
         ((ApplicationLoaderImpl) a).getClass();
         try {
-            vl4 vl4Var = (vl4) sl4.c().b(vl4.class);
-            if (vl4Var != null) {
+            jm4 jm4Var = (jm4) gm4.c().b(jm4.class);
+            if (jm4Var != null) {
                 if (th == null) {
                     Log.w("FirebaseCrashlytics", "A null value was passed to recordException. Ignoring.", null);
                     return;
                 }
-                je1 je1Var = vl4Var.a;
+                ne1 ne1Var = jm4Var.a;
                 Map map = Collections.EMPTY_MAP;
-                ((m23) ((x27) je1Var.n).b).a(new gx2(je1Var, th));
+                ((y23) ((s37) ne1Var.n).b).a(new ty2(ne1Var, th));
                 return;
             }
             throw new NullPointerException("FirebaseCrashlytics component is not present.");
         } catch (Throwable th2) {
-            lf4.g(th2, false);
+            zf4.g(th2, false);
         }
     }
 
@@ -112,7 +112,7 @@ public abstract class a extends Application {
             }
             return 0;
         } catch (Exception e2) {
-            lf4.g(e2, true);
+            zf4.g(e2, true);
             return 0;
         }
     }
@@ -139,7 +139,7 @@ public abstract class a extends Application {
             file.mkdirs();
             return file;
         } catch (Exception e2) {
-            lf4.g(e2, true);
+            zf4.g(e2, true);
             return new File("/data/data/org.telegram.messenger/files");
         }
     }
@@ -147,22 +147,22 @@ public abstract class a extends Application {
     public static ILocationServiceProvider i() {
         if (K == null) {
             a.getClass();
-            wo3 wo3Var = new wo3((byte) 7);
-            K = wo3Var;
-            wo3Var.init(b);
+            jp3 jp3Var = new jp3((byte) 7);
+            K = jp3Var;
+            jp3Var.init(b);
         }
         return K;
     }
 
     public static IMapsProvider j() {
-        wcf wcfVar = J;
-        if (wcfVar == null) {
+        oef oefVar = J;
+        if (oefVar == null) {
             a.getClass();
-            wcf wcfVar2 = new wcf((byte) 20);
-            J = wcfVar2;
-            return wcfVar2;
+            oef oefVar2 = new oef((byte) 20);
+            J = oefVar2;
+            return oefVar2;
         }
-        return wcfVar;
+        return oefVar;
     }
 
     public static PushListenerController.IPushListenerServiceProvider k() {
@@ -197,7 +197,7 @@ public abstract class a extends Application {
             }
             return false;
         } catch (Exception e2) {
-            lf4.g(e2, true);
+            zf4.g(e2, true);
             return false;
         }
     }
@@ -212,7 +212,7 @@ public abstract class a extends Application {
             }
             return false;
         } catch (Exception e2) {
-            lf4.g(e2, true);
+            zf4.g(e2, true);
             return false;
         }
     }
@@ -249,7 +249,7 @@ public abstract class a extends Application {
             }
             return false;
         } catch (Exception e2) {
-            lf4.g(e2, true);
+            zf4.g(e2, true);
             return false;
         }
     }
@@ -261,83 +261,83 @@ public abstract class a extends Application {
     public static void v() {
         if (!f && b != null) {
             f = true;
-            dq7.c(b);
+            zq7.c(b);
             try {
-                jh6.D0();
+                fi6.D0();
             } catch (Exception e2) {
                 e2.printStackTrace();
             }
             try {
                 e = (ConnectivityManager) b.getSystemService("connectivity");
-                b.registerReceiver(new rs((byte) 0), new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
+                b.registerReceiver(new ss((byte) 0), new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
             } catch (Exception e3) {
                 e3.printStackTrace();
             }
             try {
                 IntentFilter intentFilter = new IntentFilter("android.intent.action.SCREEN_ON");
                 intentFilter.addAction("android.intent.action.SCREEN_OFF");
-                b.registerReceiver(new rs((byte) 3), intentFilter);
+                b.registerReceiver(new ss((byte) 3), intentFilter);
             } catch (Exception e4) {
                 e4.printStackTrace();
             }
             try {
-                ae6.h(b.registerReceiver(new rs((byte) 1), new IntentFilter("android.intent.action.BATTERY_CHANGED")));
+                we6.h(b.registerReceiver(new ss((byte) 1), new IntentFilter("android.intent.action.BATTERY_CHANGED")));
             } catch (Throwable th) {
-                lf4.g(th, true);
+                zf4.g(th, true);
             }
             try {
                 w = ((PowerManager) b.getSystemService("power")).isScreenOn();
                 if (o21.a) {
-                    lf4.b("screen state = " + w);
+                    zf4.b("screen state = " + w);
                 }
             } catch (Exception e5) {
                 e5.printStackTrace();
             }
-            uma.s();
-            a8f.a = b.getSharedPreferences("webview_bots", 0);
+            doa.s();
+            u9f.a = b.getSharedPreferences("webview_bots", 0);
             for (int i = 0; i < 4; i++) {
-                djc.h(i).r();
-                li7.s1(i);
+                wkc.h(i).r();
+                ij7.s1(i);
                 if (i == 0) {
-                    uma.g = "__FIREBASE_GENERATING_SINCE_" + ConnectionsManager.getInstance(i).getCurrentTime() + "__";
+                    doa.g = "__FIREBASE_GENERATING_SINCE_" + ConnectionsManager.getInstance(i).getCurrentTime() + "__";
                 } else {
                     ConnectionsManager.getInstance(i);
                 }
-                TLRPC.User f2 = djc.h(i).f();
+                TLRPC.User f2 = wkc.h(i).f();
                 if (f2 != null) {
-                    li7.s1(i).j4(f2, true, false);
-                    zk7 messagesStorage = ifa.B(i).getMessagesStorage();
-                    messagesStorage.a.b(new xi7(messagesStorage, (byte) 26));
-                    String i2 = nd4.i(i);
+                    ij7.s1(i).j4(f2, true, false);
+                    wl7 messagesStorage = nga.B(i).getMessagesStorage();
+                    messagesStorage.a.b(new uj7(messagesStorage, (byte) 26));
+                    String i2 = be4.i(i);
                     if (i2 != null) {
-                        nd4.e.postRunnable(new vw2(i2, (byte) 1));
+                        be4.e.postRunnable(new ix2(i2, (byte) 1));
                     }
                 }
             }
             ((a) b).getClass();
-            am.g3(new uc((byte) 8), 1000L);
+            bm.g3(new vc((byte) 8), 1000L);
             if (o21.a) {
-                lf4.b("app initied");
+                zf4.b("app initied");
             }
             MediaController.y();
             for (int i3 = 0; i3 < 4; i3++) {
-                px2 r2 = px2.r(i3);
+                by2 r2 = by2.r(i3);
                 r2.a = null;
-                Utilities.e.b(new uw2(r2, (byte) 0));
-                us3.q(i3);
+                Utilities.e.b(new hx2(r2, (byte) 0));
+                it3.q(i3);
             }
             mj0.h().q();
-            am.g3(new uc((byte) 4), 3000L);
+            bm.g3(new vc((byte) 4), 3000L);
         }
     }
 
     public static void w() {
         boolean z;
-        SharedPreferences f1 = li7.f1();
+        SharedPreferences f1 = ij7.f1();
         if (f1.contains("pushService")) {
             z = f1.getBoolean("pushService", true);
         } else {
-            z = li7.s1(djc.t0).a4.getBoolean("keepAliveService", false);
+            z = ij7.s1(wkc.t0).a4.getBoolean("keepAliveService", false);
         }
         if (z) {
             try {
@@ -357,7 +357,7 @@ public abstract class a extends Application {
 
     public final boolean b(Context context) {
         if (Build.VERSION.SDK_INT >= 26 && !b.getPackageManager().canRequestPackageInstalls()) {
-            ck.j(context, null).show();
+            dk.j(context, null).show();
             return false;
         }
         return true;
@@ -384,10 +384,10 @@ public abstract class a extends Application {
             return;
         }
         try {
-            jh6.D0().W0(configuration);
-            am.v(b, configuration);
+            fi6.D0().W0(configuration);
+            bm.v(b, configuration);
             VideoCapturerDevice.checkScreenCapturerSize();
-            am.b3();
+            bm.b3();
         } catch (Exception e2) {
             e2.printStackTrace();
         }
@@ -405,13 +405,13 @@ public abstract class a extends Application {
         if (WidgetEngineService.d()) {
             return;
         }
-        Typeface typeface = am.a;
+        Typeface typeface = bm.a;
         if (o21.a) {
-            lf4.b("Hello World!");
+            zf4.b("Hello World!");
             StringBuilder sb = new StringBuilder("app start time = ");
             long elapsedRealtime = SystemClock.elapsedRealtime();
             s = elapsedRealtime;
-            zr8.q(elapsedRealtime, sb);
+            zs8.r(elapsedRealtime, sb);
             try {
                 PackageInfo packageInfo = b.getPackageManager().getPackageInfo(b.getPackageName(), 0);
                 int i = packageInfo.versionCode % 10;
@@ -424,9 +424,9 @@ public abstract class a extends Application {
                 Locale locale = Locale.US;
                 String str2 = packageInfo.versionName;
                 int i2 = packageInfo.versionCode;
-                lf4.b("buildVersion = ".concat("v" + str2 + " (" + (i2 / 10) + "[" + (i2 % 10) + "]) " + str));
+                zf4.b("buildVersion = ".concat("v" + str2 + " (" + (i2 / 10) + "[" + (i2 % 10) + "]) " + str));
             } catch (Exception e2) {
-                lf4.g(e2, true);
+                zf4.g(e2, true);
             }
             StringBuilder sb2 = new StringBuilder("device = manufacturer=");
             sb2.append(Build.MANUFACTURER);
@@ -435,43 +435,43 @@ public abstract class a extends Application {
             sb2.append(", model=");
             sb2.append(Build.MODEL);
             sb2.append(", product=");
-            gp9.s(Build.PRODUCT, sb2);
+            ms9.r(Build.PRODUCT, sb2);
         }
         if (b == null) {
             b = getApplicationContext();
         }
-        dq7.c(b);
+        zq7.c(b);
         try {
             ConnectionsManager.native_setJava(false);
-            new ss(this);
-            new e1(new uc((byte) 5));
+            new ts(this);
+            new e1(new vc((byte) 5));
             if (o21.a) {
-                lf4.b("load libs time = " + (SystemClock.elapsedRealtime() - s));
+                zf4.b("load libs time = " + (SystemClock.elapsedRealtime() - s));
             }
             d = new Handler(b.getMainLooper());
-            am.f3(new uc((byte) 6));
-            x76[] values = x76.values();
+            bm.f3(new vc((byte) 6));
+            t86[] values = t86.values();
             int length = values.length;
             int i3 = 0;
             while (true) {
                 if (i3 < length) {
-                    if (y0f.a(values[i3])) {
+                    if (u2f.a(values[i3])) {
                         break;
                     }
                     i3++;
                 } else {
-                    y0f.b(x76.DEFAULT);
+                    u2f.b(t86.DEFAULT);
                     break;
                 }
             }
-            j59 j59Var = j59.c;
+            k69 k69Var = k69.c;
             for (int i4 = 0; i4 < 4; i4++) {
-                ru7.f(i4).a(j59Var, ru7.V1);
+                ov7.f(i4).a(k69Var, ov7.V1);
             }
-            ru7.e().a(j59Var, ru7.G4);
-            ru7.e().a(j59Var, ru7.F4);
+            ov7.e().a(k69Var, ov7.G4);
+            ov7.e().a(k69Var, ov7.F4);
         } catch (UnsatisfiedLinkError unused2) {
-            throw new RuntimeException("can't load native libraries " + Build.CPU_ABI + " lookup folder " + dq7.a());
+            throw new RuntimeException("can't load native libraries " + Build.CPU_ABI + " lookup folder " + zq7.a());
         }
     }
 

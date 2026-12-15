@@ -1,27 +1,25 @@
 package defpackage;
+public final class yo4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final so f;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class yo4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ep4 b;
-
-    public yo4(ep4 ep4Var, byte b) {
-        this.a = b;
-        this.b = ep4Var;
+    public yo4(String str, float f, float f2, so soVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = soVar;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ep4 ep4Var = this.b;
-        switch (b) {
-            case 0:
-                ep4Var.a.c(false, true);
-                return;
-            default:
-                ep4Var.y = null;
-                return;
-        }
+    public yo4(String str) {
+        this.a = str;
+    }
+
+    public yo4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

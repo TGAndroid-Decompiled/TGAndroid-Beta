@@ -1,15 +1,15 @@
 package defpackage;
 
 import org.telegram.ui.Wallet.c;
-public final class tx1 implements xkc {
+public final class tx1 implements qmc {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public tx1(c cVar, d85 d85Var, p1d p1dVar) {
+    public tx1(c cVar, t85 t85Var, j3d j3dVar) {
         this.a = (byte) 29;
-        this.b = d85Var;
-        this.c = p1dVar;
+        this.b = t85Var;
+        this.c = j3dVar;
     }
 
     @Override

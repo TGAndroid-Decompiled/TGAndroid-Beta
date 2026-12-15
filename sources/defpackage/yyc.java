@@ -1,13 +1,6 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class yyc extends CharacterStyle implements UpdateAppearance {
-    public int a;
-
+public final class yyc implements kv7 {
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
     }
 }

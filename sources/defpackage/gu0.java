@@ -7,7 +7,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 public final class gu0 extends EditTextBoldCursor {
     public final byte N1;
 
-    public gu0(r3a r3aVar, Context context) {
+    public gu0(w4a w4aVar, Context context) {
         super(context);
         this.N1 = (byte) 5;
     }
@@ -27,11 +27,11 @@ public final class gu0 extends EditTextBoldCursor {
         switch (this.N1) {
             case 0:
                 super.onDetachedFromWindow();
-                am.w1(this);
+                bm.w1(this);
                 return;
             case 1:
                 super.onDetachedFromWindow();
-                am.w1(this);
+                bm.w1(this);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -43,7 +43,7 @@ public final class gu0 extends EditTextBoldCursor {
     public final void onMeasure(int i, int i2) {
         switch (this.N1) {
             case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(64.0f), 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -70,13 +70,13 @@ public final class gu0 extends EditTextBoldCursor {
                 motionEvent.getAction();
                 return super.onTouchEvent(motionEvent);
             case 6:
-                if (motionEvent.getAction() == 0 && !am.H3(this)) {
+                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
                     clearFocus();
                     requestFocus();
                 }
                 return super.onTouchEvent(motionEvent);
             case 7:
-                if (motionEvent.getAction() == 0 && !am.H3(this)) {
+                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
                     clearFocus();
                     requestFocus();
                 }

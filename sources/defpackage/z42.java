@@ -7,7 +7,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-public final class z42 extends xe9 {
+public final class z42 extends zf9 {
     public final byte c;
     public final Context d;
     public ArrayList e;
@@ -15,23 +15,23 @@ public final class z42 extends xe9 {
     public Object h;
     public final Object n;
 
-    public z42(o03 o03Var, Context context, HashMap hashMap) {
+    public z42(b13 b13Var, Context context, HashMap hashMap) {
         this.c = (byte) 1;
-        this.n = o03Var;
+        this.n = b13Var;
         this.f = new ArrayList();
         this.d = context;
-        for (List<k03> list : hashMap.values()) {
-            for (k03 k03Var : list) {
-                this.f.add(k03Var);
+        for (List<x03> list : hashMap.values()) {
+            for (x03 x03Var : list) {
+                this.f.add(x03Var);
             }
         }
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
+    public final boolean D(bh9 bh9Var) {
         switch (this.c) {
             case 0:
-                if (zf9Var.f == 1) {
+                if (bh9Var.f == 1) {
                     return true;
                 }
                 return false;
@@ -41,15 +41,15 @@ public final class z42 extends xe9 {
     }
 
     public final a52 E(int i) {
-        int j;
+        int i2;
         ArrayList arrayList = (ArrayList) this.h;
         ArrayList arrayList2 = this.e;
         int size = arrayList2.size();
         if (i < size) {
             return (a52) arrayList2.get(i);
         }
-        if (this.f.isEmpty() && !arrayList.isEmpty() && i != size && i != size + 1 && (j = ku2.j(2, i, arrayList2)) < arrayList.size()) {
-            return (a52) arrayList.get(j);
+        if (this.f.isEmpty() && !arrayList.isEmpty() && i != size && i != size + 1 && (i2 = zu2.i(2, i, arrayList2)) < arrayList.size()) {
+            return (a52) arrayList.get(i2);
         }
         return null;
     }
@@ -98,7 +98,7 @@ public final class z42 extends xe9 {
         switch (this.c) {
             case 0:
                 super.f();
-                ((h52) this.n).l0();
+                ((h52) this.n).m0();
                 return;
             default:
                 super.f();
@@ -107,7 +107,7 @@ public final class z42 extends xe9 {
     }
 
     @Override
-    public final void t(zf9 zf9Var, int i) {
+    public final void t(bh9 bh9Var, int i) {
         boolean z;
         byte b = this.c;
         Object obj = this.n;
@@ -115,12 +115,12 @@ public final class z42 extends xe9 {
         switch (b) {
             case 0:
                 h52 h52Var = (h52) obj;
-                int i2 = zf9Var.f;
-                View view = zf9Var.a;
+                int i2 = bh9Var.f;
+                View view = bh9Var.a;
                 if (i2 != 0) {
                     if (i2 == 1) {
                         a52 E = E(i);
-                        wma wmaVar = (wma) view;
+                        foa foaVar = (foa) view;
                         int i3 = E.a;
                         if (i3 != 0) {
                             String str2 = E.b;
@@ -130,66 +130,66 @@ public final class z42 extends xe9 {
                             } else {
                                 z = false;
                             }
-                            wmaVar.d(str2, str3, null, null, i3, z);
+                            foaVar.d(str2, str3, null, null, i3, z);
                         } else {
-                            wmaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
+                            foaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
                         }
                         File file = E.f;
                         if (file != null) {
-                            wmaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
+                            foaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
                             return;
                         } else {
-                            wmaVar.b(false, !h52Var.j0);
+                            foaVar.b(false, !h52Var.j0);
                             return;
                         }
                     }
                     return;
                 }
-                yk5 yk5Var = (yk5) view;
+                tl5 tl5Var = (tl5) view;
                 if (h52Var.q0) {
-                    yk5Var.setText(jh6.M0(2131746025, null));
+                    tl5Var.setText(fi6.M0(2131746009, null));
                     return;
                 } else {
-                    yk5Var.setText(jh6.M0(2131746026, null));
+                    tl5Var.setText(fi6.M0(2131746010, null));
                     return;
                 }
             default:
-                k03 k03Var = (k03) this.e.get(i);
-                avb avbVar = (avb) zf9Var.a;
-                CharSequence m = ay3.m(o03.b0(k03Var), avbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
-                if (((o03) obj).h) {
-                    str = "+" + k03Var.c;
+                x03 x03Var = (x03) this.e.get(i);
+                nwb nwbVar = (nwb) bh9Var.a;
+                CharSequence m = oy3.m(b13.b0(x03Var), nwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+                if (((b13) obj).h) {
+                    str = "+" + x03Var.c;
                 }
-                avbVar.c(m, str, false, false);
+                nwbVar.c(m, str, false, false);
                 return;
         }
     }
 
     @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View yk5Var;
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View tl5Var;
         byte b = this.c;
         Context context = this.d;
         switch (b) {
             case 0:
-                ewb ewbVar = ((h52) this.n).c;
+                rxb rxbVar = ((h52) this.n).c;
                 if (i != 0) {
                     if (i != 1) {
                         if (i != 2) {
-                            yk5Var = new View(context);
-                            yk5Var.setTag(-33024);
+                            tl5Var = new View(context);
+                            tl5Var.setTag(-33024);
                         } else {
-                            yk5Var = new mka(context, (gp9) null);
+                            tl5Var = new wla(context, (ms9) null);
                         }
                     } else {
-                        yk5Var = new wma(1, ewbVar, context);
+                        tl5Var = new foa(1, rxbVar, context);
                     }
                 } else {
-                    yk5Var = new yk5(context, ewbVar);
+                    tl5Var = new tl5(context, rxbVar);
                 }
-                return new zf9(yk5Var);
+                return new bh9(tl5Var);
             default:
-                return new zf9(o03.a0(context));
+                return new bh9(b13.a0(context));
         }
     }
 

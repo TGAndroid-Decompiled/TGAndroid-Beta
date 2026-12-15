@@ -1,14 +1,11 @@
 package defpackage;
 public abstract class jtd {
-    public static final atd a = new Object();
-    public static final atd b;
+    public static final vb4 a;
+    public static final vb4[] b;
 
     static {
-        atd atdVar = null;
-        try {
-            atdVar = (atd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = atdVar;
+        vb4 vb4Var = new vb4("moduleinstall", 7L);
+        a = vb4Var;
+        b = new vb4[]{vb4Var};
     }
 }

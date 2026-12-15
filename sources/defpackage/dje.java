@@ -1,29 +1,17 @@
 package defpackage;
+public final class dje implements cz7 {
+    public static final dje a = new Object();
 
-import java.util.AbstractMap;
-public final class dje extends jhe {
-    public final jje r;
-
-    public dje(jje jjeVar) {
-        super((byte) 5);
-        this.r = jjeVar;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        jje jjeVar = this.r;
-        lff.a(i, jjeVar.x);
-        Object[] objArr = jjeVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface jv4 extends sv4 {
+public final class jv4 extends Exception {
 }

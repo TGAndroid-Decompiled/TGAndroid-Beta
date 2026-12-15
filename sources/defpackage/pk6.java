@@ -1,146 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import java.util.HashSet;
-public class pk6 extends TextView implements bwb {
-    public final pg0 a;
-    public final pg6 b;
-    public int c;
-    public final nn6 d;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
+public final class pk6 {
+    public static final vk9 e;
+    public static final long f;
+    public static final long g;
+    private volatile Object _next$volatile;
+    private volatile long _state$volatile;
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final AtomicReferenceArray d;
 
-    public pk6(nn6 nn6Var, Context context) {
-        super(context);
-        this.d = nn6Var;
-        int i = jwb.I6;
-        pg0 f0 = jwb.f0(jwb.r1(0.1f, jwb.x0(null, i, false)), 7, -1);
-        this.a = f0;
-        pg6 pg6Var = new pg6();
-        this.b = pg6Var;
-        gxb gxbVar = hxb.a;
-        this.c = jwb.r1(0.1f, jwb.x0(null, i, false));
-        f0.setCallback(this);
-        pg6Var.D = true;
-        pg6Var.u = 0.8f;
+    static {
+        Unsafe unsafe = cy.a;
+        f = unsafe.objectFieldOffset(pk6.class.getDeclaredField("_next$volatile"));
+        g = unsafe.objectFieldOffset(pk6.class.getDeclaredField("_state$volatile"));
+        e = new vk9("REMOVE_FROZEN", (byte) 1);
     }
 
-    public boolean a() {
-        return false;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.I6));
-        hashSet.add(Integer.valueOf(jwb.Ce));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
-        }
-        xb6 xb6Var = new xb6(true);
-        xb6Var.q = am.M(3.0f);
-        xb6Var.r = am.M(6.0f);
-        int length = text.length();
-        xb6Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, xb6Var);
-        RectF rectF = am.P;
-        rectF.set(xb6Var.s, xb6Var.u, xb6Var.t, xb6Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        pg6 pg6Var = this.b;
-        pg6Var.l(xb6Var);
-        pg6Var.j(4.0f);
-        int themedColor = this.d.getThemedColor(jwb.Ce);
-        pg6Var.g(jwb.r1(0.85f, themedColor), jwb.r1(2.0f, themedColor), jwb.r1(3.5f, themedColor), jwb.r1(6.0f, themedColor));
-        pg6Var.k();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
-        canvas.save();
-        if ((getGravity() & 16) != 0 && getLayout() != null) {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        } else {
-            paddingTop = getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        pg6 pg6Var = this.b;
-        if (!a && !pg6Var.d()) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(getPaddingLeft(), paddingTop);
-        pg6Var.draw(canvas);
-        canvas.restore();
-        invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        pg0 pg0Var = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            pg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            pg0Var.setState(new int[]{16842910, 16842919});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            pg0Var.setState(new int[0]);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int r1 = jwb.r1(0.1f, jwb.x0(null, jwb.I6, false));
-            pg0 pg0Var = this.a;
-            if (pg0Var != null && r1 != this.c) {
-                jwb.H1(pg0Var, r1, true);
+    public pk6(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        int i2 = i - 1;
+        this.c = i2;
+        this.d = new AtomicReferenceArray(i);
+        if (i2 <= 1073741823) {
+            if ((i & i2) == 0) {
+                return;
             }
-            this.c = r1;
-            pg6 pg6Var = this.b;
-            if (pg6Var != null) {
-                int themedColor = this.d.getThemedColor(jwb.Ce);
-                pg6Var.g(jwb.r1(0.85f, themedColor), jwb.r1(2.0f, themedColor), jwb.r1(3.5f, themedColor), jwb.r1(6.0f, themedColor));
+            irb.b("Check failed.");
+            throw null;
+        }
+        irb.b("Check failed.");
+        throw null;
+    }
+
+    public final int a(Runnable runnable) {
+        pk6 pk6Var = this;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = g;
+            long longVolatile = unsafe.getLongVolatile(pk6Var, j);
+            if ((3458764513820540928L & longVolatile) != 0) {
+                if ((longVolatile & 2305843009213693952L) != 0) {
+                    return 2;
+                }
+                return 1;
             }
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+            int i = (int) (1073741823 & longVolatile);
+            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
+            int i3 = pk6Var.c;
+            if (((i2 + 2) & i3) != (i & i3)) {
+                boolean z = pk6Var.b;
+                AtomicReferenceArray atomicReferenceArray = pk6Var.d;
+                if (!z && atomicReferenceArray.get(i2 & i3) != null) {
+                    int i4 = pk6Var.a;
+                    if (i4 < 1024 || ((i2 - i) & 1073741823) > (i4 >> 1)) {
+                        return 1;
+                    }
+                } else {
+                    if (unsafe.compareAndSwapLong(pk6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
+                        atomicReferenceArray.set(i3 & i2, runnable);
+                        pk6 pk6Var2 = this;
+                        while ((cy.a.getLongVolatile(pk6Var2, j) & 1152921504606846976L) != 0) {
+                            pk6Var2 = pk6Var2.c();
+                            AtomicReferenceArray atomicReferenceArray2 = pk6Var2.d;
+                            int i5 = pk6Var2.c & i2;
+                            Object obj = atomicReferenceArray2.get(i5);
+                            if ((obj instanceof ok6) && ((ok6) obj).a == i2) {
+                                atomicReferenceArray2.set(i5, runnable);
+                                continue;
+                            } else {
+                                pk6Var2 = null;
+                                continue;
+                            }
+                            if (pk6Var2 == null) {
+                                return 0;
+                            }
+                        }
+                        return 0;
+                    }
+                    pk6Var = this;
+                }
+            } else {
+                return 1;
+            }
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final boolean b() {
+        while (true) {
+            long longVolatile = cy.a.getLongVolatile(this, g);
+            if ((longVolatile & 2305843009213693952L) != 0) {
+                return true;
+            }
+            if ((1152921504606846976L & longVolatile) != 0) {
+                return false;
+            }
+            pk6 pk6Var = this;
+            if (cy.a.compareAndSwapLong(pk6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
+                return true;
+            }
+            this = pk6Var;
         }
-        return true;
+    }
+
+    public final pk6 c() {
+        long j;
+        Unsafe unsafe;
+        while (true) {
+            Unsafe unsafe2 = cy.a;
+            long j2 = g;
+            long longVolatile = unsafe2.getLongVolatile(this, j2);
+            if ((longVolatile & 1152921504606846976L) != 0) {
+                j = longVolatile;
+                break;
+            }
+            j = 1152921504606846976L | longVolatile;
+            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
+                break;
+            }
+        }
+        while (true) {
+            Unsafe unsafe3 = cy.a;
+            long j3 = f;
+            pk6 pk6Var = (pk6) unsafe3.getObjectVolatile(this, j3);
+            if (pk6Var != null) {
+                return pk6Var;
+            }
+            pk6 pk6Var2 = new pk6(this.a << 1, this.b);
+            int i = (int) (1073741823 & j);
+            int i2 = (int) ((1152921503533105152L & j) >> 30);
+            while (true) {
+                int i3 = this.c;
+                int i4 = i & i3;
+                if (i4 == (i3 & i2)) {
+                    break;
+                }
+                Object obj = this.d.get(i4);
+                if (obj == null) {
+                    obj = new ok6(i);
+                }
+                pk6Var2.d.set(pk6Var2.c & i, obj);
+                i++;
+            }
+            cy.a.putLongVolatile(pk6Var2, g, j & (-1152921504606846977L));
+            do {
+                unsafe = cy.a;
+                if (!unsafe.compareAndSwapObject(this, f, (Object) null, pk6Var2)) {
+                }
+            } while (unsafe.getObjectVolatile(this, j3) == null);
+        }
+    }
+
+    public final java.lang.Object d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk6.d():java.lang.Object");
     }
 }

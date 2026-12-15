@@ -1,33 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-public final class kb2 implements ab6 {
-    public final Context a;
-    public final rb2 b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class kb2 implements View.OnClickListener {
+    public final byte a;
+    public final ub2 b;
 
-    public kb2(rb2 rb2Var, Context context) {
-        this.b = rb2Var;
-        this.a = context;
+    public kb2(ub2 ub2Var, byte b) {
+        this.a = b;
+        this.b = ub2Var;
     }
 
     @Override
-    public final void e() {
-        this.b.e0(true);
-    }
-
-    @Override
-    public final void f() {
-        rb2 rb2Var = this.b;
-        ny5 ny5Var = new ny5(this.a, rb2Var.m0, rb2Var.Z, rb2Var.p0, rb2Var, rb2Var.a0, true, ve2.T(rb2Var.Y));
-        rb2Var.q0 = ny5Var;
-        ny5Var.show();
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void h() {
+    public final void onClick(View view) {
+        byte b = this.a;
+        ub2 ub2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ub2Var.getParentActivity());
+                String M0 = fi6.M0(2131689472, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                if (ub2Var.b0) {
+                    deVar.U = bm.V2(fi6.a0("RevokeLinkAlertChannel", null, 2131745660, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
+                } else {
+                    deVar.U = bm.V2(fi6.a0("RevokeLinkAlert", null, 2131745661, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
+                }
+                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                alertDialog$Builder.j(fi6.M0(2131745663, null), new l92(ub2Var, currentChannel, (byte) 2));
+                ub2Var.showDialog(deVar);
+                return;
+            case 1:
+                if (!ub2Var.W) {
+                    ub2Var.W = true;
+                    ub2Var.i0();
+                    return;
+                }
+                return;
+            case 2:
+                if (ub2Var.W) {
+                    if (!ub2Var.d0) {
+                        ub2Var.g0();
+                        return;
+                    }
+                    ub2Var.W = false;
+                    ub2Var.i0();
+                    return;
+                }
+                return;
+            case 3:
+                tq6 tq6Var = new tq6(ub2Var.a0, 0, 0L);
+                tq6Var.n0(ub2Var.Z, ub2Var.m0);
+                ub2Var.presentFragment(tq6Var);
+                return;
+            default:
+                boolean z = !ub2Var.c0;
+                ub2Var.c0 = z;
+                ((tub) view).setChecked(z);
+                return;
+        }
     }
 }

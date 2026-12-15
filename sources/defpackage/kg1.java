@@ -1,14 +1,8 @@
 package defpackage;
-public final class kg1 implements be9, u35 {
-    public final fh1 a;
 
-    @Override
-    public final void e() {
-        this.a.i1();
-    }
+import java.util.concurrent.CancellationException;
+public interface kg1 extends jda {
+    public static final jg1 p = jg1.a;
 
-    @Override
-    public final void o(int i) {
-        this.a.S0(i);
-    }
+    void cancel(CancellationException cancellationException);
 }

@@ -1,190 +1,132 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class hba extends h9 {
-    public final iba c;
+import org.telegram.tgnet.TLRPC;
+public final class hba extends na {
+    public TLRPC.User c;
+    public TLRPC.InputPeer d;
+    public TLRPC.TL_help_country e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public yrb l;
+    public yrb m;
+    public nlc n;
+    public nlc o;
+    public View p;
 
-    public hba(iba ibaVar, Context context, e83 e83Var) {
-        super(context, e83Var, false);
-        this.c = ibaVar;
+    public hba(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
+    }
+
+    public static hba b(String str) {
+        hba hbaVar = new hba(8, false);
+        hbaVar.f = str;
+        return hbaVar;
+    }
+
+    public static hba c(TLRPC.User user, boolean z) {
+        hba hbaVar = new hba(3, true);
+        hbaVar.c = user;
+        hbaVar.d = null;
+        hbaVar.j = z;
+        return hbaVar;
     }
 
     @Override
-    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+    public final boolean a(na naVar) {
         boolean z;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(vo2.f(0.18f, -16777216, -1));
-        iba ibaVar = this.c;
-        qba qbaVar = ibaVar.y;
-        pba pbaVar = qbaVar.F;
-        if (pbaVar != null && pbaVar.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i = 2131231930;
-        } else if (qbaVar.P.a) {
-            i = 2131231925;
-        } else {
-            i = 2131231924;
-        }
-        int i5 = i;
-        if (z) {
-            i2 = 2131744939;
-        } else {
-            i2 = 2131744940;
-        }
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i5, jh6.M0(i2, null), false, qbaVar.s);
-        if (!qbaVar.P.a) {
-            c.setAlpha(0.5f);
-        }
-        c.setOnClickListener(new View.OnClickListener(this) {
-            public final hba b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                hba hbaVar = this.b;
-                switch (b) {
-                    case 0:
-                        qba qbaVar2 = hbaVar.c.y;
-                        eba ebaVar = qbaVar2.P;
-                        if (!ebaVar.a) {
-                            eba ebaVar2 = qbaVar2.N;
-                            if (ebaVar2 != null) {
-                                ebaVar.a = true;
-                                ebaVar2.a = true;
+        boolean z2;
+        if (this != naVar) {
+            if (hba.class == naVar.getClass()) {
+                hba hbaVar = (hba) naVar;
+                if (this.j == hbaVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, hbaVar.g)) {
+                            if (this.l == null) {
+                                z = true;
                             } else {
-                                ebaVar.a = true;
+                                z = false;
                             }
-                            qbaVar2.g(true);
-                            qbaVar2.e();
-                            qbaVar2.O.a(qbaVar2);
-                        }
-                        hba hbaVar2 = qbaVar2.f;
-                        if (hbaVar2 != null) {
-                            hbaVar2.a();
-                            return;
-                        }
-                        return;
-                    default:
-                        qba qbaVar3 = hbaVar.c.y;
-                        eba ebaVar3 = qbaVar3.P;
-                        if (ebaVar3.a) {
-                            eba ebaVar4 = qbaVar3.N;
-                            if (ebaVar4 != null) {
-                                ebaVar3.a = false;
-                                ebaVar4.a = false;
+                            if (hbaVar.l == null) {
+                                z2 = true;
                             } else {
-                                ebaVar3.a = false;
+                                z2 = false;
                             }
-                            qbaVar3.g(true);
-                            qbaVar3.e();
-                            qbaVar3.O.a(qbaVar3);
+                            if (z != z2) {
+                            }
                         }
-                        hba hbaVar3 = qbaVar3.f;
-                        if (hbaVar3 != null) {
-                            hbaVar3.a();
-                            return;
-                        }
-                        return;
+                    }
                 }
             }
-        });
-        if (!qbaVar.P.a) {
-            i3 = 2131231928;
-        } else {
-            i3 = 2131231927;
+            return false;
         }
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i3, jh6.M0(2131744938, null), false, qbaVar.s);
-        if (qbaVar.P.a) {
-            c2.setAlpha(0.5f);
-        }
-        c2.setOnClickListener(new View.OnClickListener(this) {
-            public final hba b;
+        return true;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                hba hbaVar = this.b;
-                switch (b) {
-                    case 0:
-                        qba qbaVar2 = hbaVar.c.y;
-                        eba ebaVar = qbaVar2.P;
-                        if (!ebaVar.a) {
-                            eba ebaVar2 = qbaVar2.N;
-                            if (ebaVar2 != null) {
-                                ebaVar.a = true;
-                                ebaVar2.a = true;
+    public final boolean equals(Object obj) {
+        long j;
+        if (this != obj) {
+            if (obj != null && hba.class == obj.getClass()) {
+                hba hbaVar = (hba) obj;
+                int i = this.a;
+                if (i == hbaVar.a) {
+                    if (i != -1 || this.k == hbaVar.k) {
+                        if (i == 3) {
+                            TLRPC.User user = this.c;
+                            long j2 = 0;
+                            if (user != null) {
+                                j = user.id;
                             } else {
-                                ebaVar.a = true;
+                                TLRPC.InputPeer inputPeer = this.d;
+                                if (inputPeer != null) {
+                                    j = ri3.m(inputPeer);
+                                } else {
+                                    j = 0;
+                                }
                             }
-                            qbaVar2.g(true);
-                            qbaVar2.e();
-                            qbaVar2.O.a(qbaVar2);
-                        }
-                        hba hbaVar2 = qbaVar2.f;
-                        if (hbaVar2 != null) {
-                            hbaVar2.a();
-                            return;
-                        }
-                        return;
-                    default:
-                        qba qbaVar3 = hbaVar.c.y;
-                        eba ebaVar3 = qbaVar3.P;
-                        if (ebaVar3.a) {
-                            eba ebaVar4 = qbaVar3.N;
-                            if (ebaVar4 != null) {
-                                ebaVar3.a = false;
-                                ebaVar4.a = false;
+                            TLRPC.User user2 = hbaVar.c;
+                            if (user2 != null) {
+                                j2 = user2.id;
                             } else {
-                                ebaVar3.a = false;
+                                TLRPC.InputPeer inputPeer2 = hbaVar.d;
+                                if (inputPeer2 != null) {
+                                    j2 = ri3.m(inputPeer2);
+                                }
                             }
-                            qbaVar3.g(true);
-                            qbaVar3.e();
-                            qbaVar3.O.a(qbaVar3);
+                            if (j != j2) {
+                                return false;
+                            }
                         }
-                        hba hbaVar3 = qbaVar3.f;
-                        if (hbaVar3 != null) {
-                            hbaVar3.a();
-                            return;
+                        int i2 = this.a;
+                        if (i2 != 6 || this.e == hbaVar.e) {
+                            if (i2 != 7 || TextUtils.equals(this.f, hbaVar.f)) {
+                                if (this.a != 8 || TextUtils.equals(this.f, hbaVar.f)) {
+                                    if (this.a != 9 || (TextUtils.equals(this.f, hbaVar.f) && this.h == hbaVar.h && this.i == hbaVar.i)) {
+                                        if (this.a != 10 || this.p == hbaVar.p) {
+                                            return true;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
                         }
-                        return;
+                        return false;
+                    }
+                    return false;
                 }
+                return false;
             }
-        });
-        View l8Var = new l8(jwb.H8, qbaVar.s, ibaVar.getContext());
-        l8Var.setTag(2131296439, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, b1f.o(-1, 8));
-        if (z) {
-            i4 = 2131744075;
-        } else {
-            i4 = 2131744018;
+            return false;
         }
-        String M0 = jh6.M0(i4, null);
-        e83 e83Var = qbaVar.s;
-        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
-        textView.setTextSize(1, 13.0f);
-        hxb.X(textView, jwb.j5, e83Var);
-        textView.setPadding(am.M(13.0f), am.M(8.0f), am.M(13.0f), am.M(8.0f));
-        textView.setText(M0);
-        textView.setTag(2131296439, 1);
-        textView.setMaxWidth(am.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, b1f.o(-1, -2));
+        return true;
     }
 }

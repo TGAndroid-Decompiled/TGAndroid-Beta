@@ -1,195 +1,182 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Handler;
-import android.os.Looper;
-import com.google.android.gms.common.api.GoogleApiActivity;
-import com.google.android.gms.common.api.Status;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class q55 implements Handler.Callback {
-    public static final Status F = new Status(4, "Sign-out occurred while this API call was in progress.", null, null);
-    public static final Status G = new Status(4, "The user must be signed in to make this API call.", null, null);
-    public static final Object H = new Object();
-    public static q55 I;
-    public volatile boolean E;
-    public int a;
-    public boolean b;
-    public rsb c;
-    public zd4 d;
-    public final Context e;
-    public final l55 f;
-    public final qec h;
-    public final AtomicInteger n;
-    public final AtomicInteger r;
-    public final ConcurrentHashMap s;
-    public final qt w;
-    public final qt x;
-    public final vg9 y;
+import android.os.Message;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+public final class q55 extends Handler {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final t55 c;
 
-    public q55(Context context, Looper looper) {
-        l55 l55Var = l55.e;
-        this.a = 10000;
-        this.b = false;
-        boolean z = true;
-        this.n = new AtomicInteger(1);
-        this.r = new AtomicInteger(0);
-        this.s = new ConcurrentHashMap(5, 0.75f, 1);
-        this.w = new qt(0);
-        this.x = new qt(0);
-        this.E = true;
-        this.e = context;
-        vg9 vg9Var = new vg9(looper, this);
-        this.y = vg9Var;
-        this.f = l55Var;
-        this.h = new qec(l55Var);
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = fre.d;
-        if (bool == null) {
-            bool = Boolean.valueOf((a5f.a() && packageManager.hasSystemFeature("android.hardware.type.automotive")) ? z : false);
-            fre.d = bool;
-        }
-        if (bool.booleanValue()) {
-            this.E = false;
-        }
-        vg9Var.sendMessage(vg9Var.obtainMessage(6));
+    public q55(t55 t55Var) {
+        this.c = t55Var;
     }
 
-    public static void a() {
-        synchronized (H) {
-            q55 q55Var = I;
-            if (q55Var != null) {
-                q55Var.r.incrementAndGet();
-                vg9 vg9Var = q55Var.y;
-                vg9Var.sendMessageAtFrontOfQueue(vg9Var.obtainMessage(10));
-            }
-        }
-    }
-
-    public static Status d(gp gpVar, av2 av2Var) {
-        String str = gpVar.b.c;
-        String valueOf = String.valueOf(av2Var);
-        StringBuilder sb = new StringBuilder(str.length() + 63 + valueOf.length());
-        sb.append("API: ");
-        sb.append(str);
-        sb.append(" is not available on this device. Connection failed with: ");
-        sb.append(valueOf);
-        return new Status(17, sb.toString(), av2Var.c, av2Var);
-    }
-
-    public static q55 e(Context context) {
-        q55 q55Var;
-        synchronized (H) {
-            q55Var = I;
-            if (q55Var == null) {
-                Looper looper = xmf.a().getLooper();
-                Context applicationContext = context.getApplicationContext();
-                Object obj = l55.d;
-                q55 q55Var2 = new q55(applicationContext, looper);
-                I = q55Var2;
-                q55Var = q55Var2;
-            }
-        }
-        return q55Var;
-    }
-
-    public final jfd b(k55 k55Var) {
-        gp gpVar = k55Var.f;
-        ConcurrentHashMap concurrentHashMap = this.s;
-        jfd jfdVar = (jfd) concurrentHashMap.get(gpVar);
-        if (jfdVar == null) {
-            jfdVar = new jfd(this, k55Var);
-            concurrentHashMap.put(gpVar, jfdVar);
-        }
-        if (jfdVar.b.w()) {
-            this.x.add(gpVar);
-        }
-        jfdVar.o();
-        return jfdVar;
-    }
-
-    public final void c(com.google.android.gms.tasks.TaskCompletionSource r9, int r10, defpackage.k55 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q55.c(com.google.android.gms.tasks.TaskCompletionSource, int, k55):void");
-    }
-
-    public final boolean f() {
-        if (!this.b) {
-            pu9 pu9Var = (pu9) ou9.B().b;
-            if (pu9Var == null || pu9Var.b) {
-                int z = this.h.z(203400000);
-                if (z != -1 && z != 0) {
-                    return false;
+    public static void a(f27 f27Var, int i, Object obj, int i2) {
+        j27 j27Var;
+        j27 j27Var2;
+        boolean z;
+        l27 l27Var = f27Var.a;
+        e27 e27Var = f27Var.b;
+        int i3 = 65280 & i;
+        if (i3 != 256) {
+            if (i3 != 512) {
+                if (i3 == 768 && i == 769) {
+                    e27Var.l((n27) obj);
+                    return;
                 }
-                return true;
+                return;
             }
-            return false;
+            i27 i27Var = (i27) obj;
+            switch (i) {
+                case 513:
+                    e27Var.a();
+                    return;
+                case 514:
+                    e27Var.c();
+                    return;
+                case 515:
+                    e27Var.b();
+                    return;
+                default:
+                    return;
+            }
         }
-        return false;
-    }
-
-    public final boolean g(av2 av2Var, int i) {
-        PendingIntent pendingIntent;
-        int intValue;
-        l55 l55Var = this.f;
-        l55Var.getClass();
-        Context context = this.e;
-        if (!aw5.f(context)) {
-            boolean b = av2Var.b();
-            int i2 = av2Var.b;
-            if (b) {
-                pendingIntent = av2Var.c;
-            } else {
-                pendingIntent = null;
-                Intent a = l55Var.a(i2, context, null);
-                if (a != null) {
-                    pendingIntent = PendingIntent.getActivity(context, 0, a, 201326592);
-                }
-            }
-            if (pendingIntent != null) {
-                int i3 = GoogleApiActivity.b;
-                Intent intent = new Intent(context, GoogleApiActivity.class);
-                intent.putExtra("pending_intent", pendingIntent);
-                intent.putExtra("failing_client_id", i);
-                intent.putExtra("notify_manager", true);
-                l55Var.g(context, i2, PendingIntent.getActivity(context, 0, intent, qgd.a | 134217728));
-                Integer num = av2Var.e;
-                if (num == null) {
-                    intValue = -1;
+        if (i != 264 && i != 262) {
+            j27Var = (j27) obj;
+        } else {
+            j27Var = (j27) ((d68) obj).b;
+        }
+        if (i != 264 && i != 262) {
+            j27Var2 = null;
+        } else {
+            j27Var2 = (j27) ((d68) obj).a;
+        }
+        if (j27Var != null) {
+            boolean z2 = true;
+            if ((f27Var.d & 2) == 0 && !j27Var.h(f27Var.c)) {
+                n27 n27Var = l27.c().u;
+                if (n27Var == null) {
+                    z = false;
                 } else {
-                    intValue = num.intValue();
+                    z = n27Var.d;
                 }
-                int i4 = intValue;
-                cfd cfdVar = new cfd(i4, av2Var.b, System.currentTimeMillis(), context.getPackageName(), false);
-                zd4 zd4Var = l55Var.c;
-                zd4 zd4Var2 = zd4Var;
-                if (zd4Var == null) {
-                    ?? k55Var = new k55(context, zd4.n, wo.g, j55.c);
-                    l55Var.c = k55Var;
-                    zd4Var2 = k55Var;
+                z2 = (z && j27Var.d() && i == 262 && i2 == 3 && j27Var2 != null) ? true ^ j27Var2.d() : false;
+            }
+            if (z2) {
+                switch (i) {
+                    case 257:
+                        e27Var.d(j27Var);
+                        return;
+                    case 258:
+                        e27Var.f(j27Var);
+                        return;
+                    case 259:
+                        e27Var.e(j27Var);
+                        return;
+                    case 260:
+                        e27Var.k(j27Var);
+                        return;
+                    case 261:
+                        e27Var.getClass();
+                        return;
+                    case 262:
+                        e27Var.h(l27Var, j27Var, i2);
+                        return;
+                    case 263:
+                        e27Var.j(l27Var, j27Var, i2);
+                        return;
+                    case 264:
+                        e27Var.h(l27Var, j27Var, i2);
+                        return;
+                    default:
+                        return;
                 }
-                esb b2 = fsb.b();
-                b2.c = new hb4[]{rrd.b};
-                b2.b = false;
-                b2.a = new uj9(cfdVar, (byte) 21);
-                zd4Var2.e(2, b2.a());
-                return true;
             }
         }
-        return false;
     }
 
-    public final void h(av2 av2Var, int i) {
-        if (!g(av2Var, i)) {
-            vg9 vg9Var = this.y;
-            vg9Var.sendMessage(vg9Var.obtainMessage(5, i, 0, av2Var));
-        }
+    public final void b(int i, Object obj) {
+        obtainMessage(i, obj).sendToTarget();
     }
 
     @Override
-    public final boolean handleMessage(android.os.Message r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q55.handleMessage(android.os.Message):boolean");
+    public final void handleMessage(Message message) {
+        int q;
+        ArrayList arrayList = this.a;
+        t55 t55Var = this.c;
+        ArrayList arrayList2 = t55Var.i;
+        bo8 bo8Var = t55Var.s;
+        int i = message.what;
+        Object obj = message.obj;
+        int i2 = message.arg1;
+        if (i == 259 && t55Var.e().c.equals(((j27) obj).c)) {
+            t55Var.o(true);
+        }
+        int i3 = 0;
+        ArrayList arrayList3 = this.b;
+        if (i != 262) {
+            if (i != 264) {
+                switch (i) {
+                    case 257:
+                        bo8Var.v((j27) obj);
+                        break;
+                    case 258:
+                        bo8Var.w((j27) obj);
+                        break;
+                    case 259:
+                        j27 j27Var = (j27) obj;
+                        bo8Var.getClass();
+                        if (j27Var.c() != bo8Var && (q = bo8Var.q(j27Var)) >= 0) {
+                            bo8Var.C((ao8) bo8Var.I.get(q));
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                j27 j27Var2 = (j27) ((d68) obj).b;
+                arrayList3.add(j27Var2);
+                bo8Var.v(j27Var2);
+                bo8Var.x(j27Var2);
+            }
+        } else {
+            j27 j27Var3 = (j27) ((d68) obj).b;
+            bo8Var.x(j27Var3);
+            if (t55Var.v != null && j27Var3.d()) {
+                int size = arrayList3.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj2 = arrayList3.get(i4);
+                    i4++;
+                    bo8Var.w((j27) obj2);
+                }
+                arrayList3.clear();
+            }
+        }
+        try {
+            int size2 = arrayList2.size();
+            while (true) {
+                size2--;
+                if (size2 >= 0) {
+                    l27 l27Var = (l27) ((WeakReference) arrayList2.get(size2)).get();
+                    if (l27Var == null) {
+                        arrayList2.remove(size2);
+                    } else {
+                        arrayList.addAll(l27Var.b);
+                    }
+                } else {
+                    int size3 = arrayList.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList.get(i3);
+                        i3++;
+                        a((f27) obj3, i, obj, i2);
+                    }
+                    return;
+                }
+            }
+        } finally {
+            arrayList.clear();
+        }
     }
 }

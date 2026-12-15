@@ -1,14 +1,17 @@
 package defpackage;
-public final class uve {
-    public final o6f a;
-    public final wue b;
-    public final iue c;
-    public final u1f d;
+public final class uve implements cz7 {
+    public static final uve a = new Object();
 
-    public uve(k7d k7dVar) {
-        this.a = (o6f) k7dVar.a;
-        this.b = (wue) k7dVar.b;
-        this.c = (iue) k7dVar.c;
-        this.d = (u1f) k7dVar.d;
+    static {
+        c4c.y(c4c.q(szd.class, new kyd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,16 +1,40 @@
 package defpackage;
 public final class jb0 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public Object i;
+    public final String a;
+    public final String b;
 
-    public final void a(defpackage.bc0 r47, int r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb0.a(bc0, int):void");
+    public jb0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            oad.f("Null version");
+            throw null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof jb0) {
+                jb0 jb0Var = (jb0) obj;
+                if (this.a.equals(jb0Var.a) && this.b.equals(jb0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return o40.l(sb, this.b, "}");
     }
 }

@@ -1,11 +1,10 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class z9 {
-    public final r86 a;
-    public final ArrayList b = new ArrayList();
+    public final u9 a;
+    public final w9 b;
 
-    public z9(r86 r86Var) {
-        this.a = r86Var;
+    public z9(u9 u9Var, w9 w9Var) {
+        this.a = u9Var;
+        this.b = w9Var;
     }
 }

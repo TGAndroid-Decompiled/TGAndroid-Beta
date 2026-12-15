@@ -1,50 +1,42 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class vo6 {
-    public static final xj5 a;
+import java.util.HashMap;
+public final class vo6 extends zdd {
+    public final HashMap l;
+    public final HashMap m;
 
-    static {
-        Object obj;
-        int i = lpb.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
+    public vo6(bi0 bi0Var) {
+        super(new cs6(bi0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
+    }
+
+    @Override
+    public final zz6 c(w57 w57Var, s37 s37Var, long j) {
+        return this.k.c(w57Var, s37Var, j);
+    }
+
+    @Override
+    public final a2c h() {
+        return new uo6(((cs6) this.k).o, (byte) 0);
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final void o(zz6 zz6Var) {
+        this.k.o(zz6Var);
+        w57 w57Var = (w57) this.m.remove(zz6Var);
+        if (w57Var != null) {
+            this.l.remove(w57Var);
         }
-        try {
-            Iterator it = Arrays.asList(new Object()).iterator();
-            it.getClass();
-            Iterator it2 = cga.a(new pv2(new dga(it, (byte) 1))).iterator();
-            if (!it2.hasNext()) {
-                obj = null;
-            } else {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((wk) next).getClass();
-                    do {
-                        ((wk) it2.next()).getClass();
-                    } while (it2.hasNext());
-                    obj = next;
-                } else {
-                    obj = next;
-                }
-            }
-            if (((wk) obj) != null) {
-                Looper mainLooper = Looper.getMainLooper();
-                if (mainLooper != null) {
-                    a = new xj5(yj5.a(mainLooper), false);
-                    return;
-                } else {
-                    xpb.d("The main looper is not available");
-                    return;
-                }
-            }
-            xpb.d("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    }
+
+    @Override
+    public final w57 z(w57 w57Var) {
+        return w57Var;
     }
 }

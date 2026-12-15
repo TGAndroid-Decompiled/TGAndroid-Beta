@@ -1,74 +1,69 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ba1 implements ValueAnimator.AnimatorUpdateListener {
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ba1 implements RequestDelegate {
     public final byte a;
-    public final AtomicBoolean b;
-    public final View c;
-    public final Object d;
-    public final Object e;
+    public final wa1 b;
+    public final de c;
+    public final HashSet d;
+    public final TLRPC.TL_inputGroupCallInviteMessage e;
+    public final boolean f;
 
-    public ba1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+    public ba1(wa1 wa1Var, de deVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
         this.a = b;
-        this.c = view;
-        this.b = atomicBoolean;
-        this.d = obj;
-        this.e = obj2;
+        this.b = wa1Var;
+        this.c = deVar;
+        this.d = hashSet;
+        this.e = tL_inputGroupCallInviteMessage;
+        this.f = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        AtomicBoolean atomicBoolean = this.b;
-        View view = this.c;
-        switch (b) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                FrameLayout frameLayout = (FrameLayout) view;
-                hc6 hc6Var = (hc6) obj2;
-                String str = (String) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
-                frameLayout.setScaleX(abs);
-                frameLayout.setScaleY(abs);
-                if (floatValue >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    hc6Var.setText(str);
-                    return;
-                }
+                final wa1 wa1Var = this.b;
+                wa1Var.getClass();
+                final de deVar = this.c;
+                final HashSet hashSet = this.d;
+                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
+                final boolean z = this.f;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        switch (r8) {
+                            case 0:
+                                wa1Var.j0(deVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                return;
+                            default:
+                                wa1Var.i0(deVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                ImageView imageView = (ImageView) view;
-                boolean[] zArr = (boolean[]) obj2;
-                ewb ewbVar = (ewb) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
-                imageView.setScaleX(abs2);
-                imageView.setScaleY(abs2);
-                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    if (zArr[0]) {
-                        i = jwb.Di;
-                    } else {
-                        i = jwb.z6;
+                final wa1 wa1Var2 = this.b;
+                final de deVar2 = this.c;
+                final HashSet hashSet2 = this.d;
+                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
+                final boolean z2 = this.f;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        switch (r8) {
+                            case 0:
+                                wa1Var2.j0(deVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                return;
+                            default:
+                                wa1Var2.i0(deVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                return;
+                        }
                     }
-                    hxb.s(imageView, i, ewbVar, PorterDuff.Mode.SRC_IN);
-                    if (zArr[0]) {
-                        i2 = 2131232847;
-                    } else {
-                        i2 = 2131232848;
-                    }
-                    imageView.setImageResource(i2);
-                    return;
-                }
+                });
                 return;
         }
     }

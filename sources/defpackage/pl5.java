@@ -1,16 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-public final class pl5 extends h8b {
-    public final xkc[] n0;
+public final class pl5 extends w4b {
+    public final sl5 r;
 
-    public pl5(Context context, e83 e83Var, xkc[] xkcVarArr) {
-        super(context, e83Var);
-        this.n0 = xkcVarArr;
+    public pl5(sl5 sl5Var, Context context) {
+        super(context);
+        this.r = sl5Var;
     }
 
     @Override
-    public final void e(int i) {
-        this.n0[0].a(Integer.valueOf(i));
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.r.b.setPaused(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.r.b.setPaused(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
     }
 }

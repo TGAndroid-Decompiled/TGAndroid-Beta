@@ -1,84 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ae5 extends LinearLayout {
-    public final byte a = 1;
-    public final LinearLayout b;
-    public final LinearLayout c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
+public final class ae5 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final sf5 e;
 
-    public ae5(Context context) {
-        super(context);
-        setOrientation(0);
-        setGravity(17);
-        setPadding(am.M(3.0f), am.M(3.0f), am.M(3.0f), am.M(3.0f));
-        LinearLayout a = a(2131232341, jh6.M0(2131745927, null));
-        this.c = a;
-        addView(a, b1f.o(-2, -1));
-        LinearLayout a2 = a(2131231736, jh6.M0(2131751294, null));
-        this.b = a2;
-        addView(a2, b1f.o(-2, -1));
-    }
-
-    public final LinearLayout a(int i, String str) {
-        Context context = getContext();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        linearLayout.setPadding(am.M(25.0f), am.M(7.0f), am.M(25.0f), am.M(7.0f));
-        linearLayout.addView(ah4.k(context, i), b1f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
-        TextView textView = new TextView(context);
-        textView.setGravity(16);
-        textView.setText(str);
-        textView.setTextSize(2, 14.0f);
-        textView.setSingleLine(true);
-        textView.setTextColor(-1);
-        linearLayout.addView(textView, b1f.o(-2, -2));
-        n7f.a(linearLayout);
-        return linearLayout;
+    public ae5(sf5 sf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = sf5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        LinearLayout linearLayout2 = this.b;
-        switch (b) {
-            case 0:
-                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
-                if (linearLayout != null) {
-                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
-                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
-                    return;
-                }
-                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
-                return;
-            default:
-                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
-                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                int paddingRight = getPaddingRight() + getPaddingLeft();
-                int paddingTop = getPaddingTop();
-                int max = Math.max(0, size - paddingRight);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
-                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
-                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
-                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
-                layoutParams2.width = min;
-                layoutParams.width = min;
-                super.onMeasure(i, i2);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        sf5 sf5Var = this.e;
+        be5 be5Var = sf5Var.u1;
+        float y = be5Var.getY() + be5Var.getMeasuredHeight();
+        ob4 ob4Var = sf5Var.m5;
+        RectF rectF = this.a;
+        rectF.set(0.0f, y - ob4Var.f, getMeasuredWidth(), getMeasuredHeight());
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, be5Var.getY() + be5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        float y2 = be5Var.getY() + be5Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, (be5Var.getY() + be5Var.getMeasuredHeight()) - ob4Var.f, getMeasuredWidth(), y2);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i >= 29 && sf5Var.C4 != null && canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f = sf5Var.D4;
+            canvas.scale(f, f);
+            canvas.drawRenderNode(sf5Var.C4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
+        } else {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(hp2.k(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
         }
-    }
-
-    public ae5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
-        super(context);
-        this.b = linearLayout;
-        this.c = linearLayout2;
+        super.dispatchDraw(canvas);
     }
 }

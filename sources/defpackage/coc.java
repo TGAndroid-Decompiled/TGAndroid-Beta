@@ -1,41 +1,46 @@
 package defpackage;
-public final class coc implements Runnable {
-    public final byte a = 0;
-    public final qec b;
-    public final long c;
-    public final int d;
 
-    public coc(qec qecVar, int i, long j) {
-        this.b = qecVar;
-        this.d = i;
-        this.c = j;
+import android.graphics.Point;
+import android.view.View;
+public final class coc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final ym9 c;
+
+    public coc(ym9 ym9Var, View view) {
+        this.c = ym9Var;
+        jza jzaVar = new jza((Object) view, (qo4) jza.p, 0.0f);
+        ym9Var.c = jzaVar;
+        jzaVar.m.a(1.0f);
+        ((jza) ym9Var.c).m.b(350.0f);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        qec qecVar = this.b;
-        switch (b) {
-            case 0:
-                String str = nkc.a;
-                lc3 lc3Var = ((v84) ((eoc) qecVar.c)).a.s;
-                nk R = lc3Var.R((b57) lc3Var.d.e);
-                lc3Var.V(R, 1018, new hc3(R, i, j));
-                return;
-            default:
-                String str2 = nkc.a;
-                lc3 lc3Var2 = ((v84) ((eoc) qecVar.c)).a.s;
-                nk R2 = lc3Var2.R((b57) lc3Var2.d.e);
-                lc3Var2.V(R2, 1021, new hc3(R2, j, i));
-                return;
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        Point point = bm.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public coc(qec qecVar, long j, int i) {
-        this.b = qecVar;
-        this.c = j;
-        this.d = i;
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
+        }
+        if (i6 != 0 && i6 != i2 && !this.b) {
+            ym9 ym9Var = this.c;
+            ((jza) ym9Var.c).d();
+            if (view.getVisibility() != 0) {
+                view.setTranslationY(0.0f);
+                return;
+            }
+            ((jza) ym9Var.c).m.i = 0.0d;
+            view.setTranslationY((i6 - i2) + 0.0f);
+            ((jza) ym9Var.c).h();
+            return;
+        }
+        this.b = false;
     }
 }

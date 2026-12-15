@@ -25,15 +25,15 @@ public final class f20 implements View.OnClickListener {
     @Override
     public final void onClick(View view) {
         int i;
-        ri2 ri2Var;
+        dj2 dj2Var;
         switch (this.a) {
             case 0:
                 if (!MediaController.y().B0) {
-                    if (MediaController.y().H()) {
-                        MediaController.y().R(MediaController.y().v0);
+                    if (MediaController.y().G()) {
+                        MediaController.y().Q(MediaController.y().v0);
                         return;
                     } else {
-                        MediaController.y().Q(MediaController.y().v0, true);
+                        MediaController.y().P(MediaController.y().v0, true);
                         return;
                     }
                 }
@@ -48,7 +48,7 @@ public final class f20 implements View.OnClickListener {
                 }
                 return;
             case 3:
-                d25.a1(false, null);
+                r25.a1(false, null);
                 return;
             case 4:
                 ArrayList arrayList = ExternalActionActivity.y;
@@ -59,18 +59,18 @@ public final class f20 implements View.OnClickListener {
             case 7:
                 float[] fArr = FragmentContextView.W0;
                 MediaController y = MediaController.y();
-                tnc tncVar = y.F0;
-                if (tncVar != null) {
-                    tncVar.r0(false);
+                mpc mpcVar = y.F0;
+                if (mpcVar != null) {
+                    mpcVar.r0(false);
                 }
-                y.m0();
+                y.l0();
                 y.h();
-                ca7 ca7Var = y.v0;
-                if (ca7Var != null) {
-                    ru7 f = ru7.f(ca7Var.K1);
-                    ca7 ca7Var2 = y.v0;
-                    if (ca7Var2 != null) {
-                        i = ca7Var2.f1();
+                xa7 xa7Var = y.v0;
+                if (xa7Var != null) {
+                    ov7 f = ov7.f(xa7Var.K1);
+                    xa7 xa7Var2 = y.v0;
+                    if (xa7Var2 != null) {
+                        i = xa7Var2.f1();
                     } else {
                         i = 0;
                     }
@@ -87,14 +87,14 @@ public final class f20 implements View.OnClickListener {
             case 10:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(new hzc());
+                    S.presentFragment(new z0d());
                     return;
                 }
                 return;
             case 11:
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new hzc());
+                    S2.presentFragment(new z0d());
                     return;
                 }
                 return;
@@ -107,14 +107,14 @@ public final class f20 implements View.OnClickListener {
                     view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
                     return;
                 } catch (ActivityNotFoundException e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                     return;
                 }
             case 14:
             case 15:
                 return;
             case 16:
-                ((ri2) view).c(!ri2Var.b(), true);
+                ((dj2) view).c(!dj2Var.b(), true);
                 return;
             default:
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
@@ -122,7 +122,7 @@ public final class f20 implements View.OnClickListener {
                     sharedInstance.hangUp();
                     return;
                 } else {
-                    mtc.b();
+                    fvc.b();
                     return;
                 }
         }

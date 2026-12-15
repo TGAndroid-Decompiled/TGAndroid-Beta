@@ -1,22 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-public final class zp {
-    public int a;
-    public int b;
-    public byte c;
-    public int d;
-    public yp e;
-    public View f;
-    public View g;
-    public m77 h;
-    public ed6 i;
-    public cz2 j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public Bundle p;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import androidx.appcompat.widget.ContentFrameLayout;
+public final class zp extends ContentFrameLayout {
+    public final bq r;
+
+    public zp(bq bqVar, pz2 pz2Var) {
+        super(pz2Var);
+        this.r = bqVar;
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
+                bq bqVar = this.r;
+                bqVar.h(bqVar.o(0), true);
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void setBackgroundResource(int i) {
+        setBackgroundDrawable(u1e.a(getContext(), i));
+    }
 }

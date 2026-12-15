@@ -1,12 +1,20 @@
 package defpackage;
+public abstract class oya implements fm7 {
+    @Override
+    public final fs4 a() {
+        return null;
+    }
 
-import android.graphics.Paint;
-public class oya extends ga6 {
-    public oya(wl1 wl1Var) {
-        super(wl1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (xg0.B1) {
-            this.c.setAntiAlias(false);
-        }
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override
+    public final void b(nz6 nz6Var) {
     }
 }

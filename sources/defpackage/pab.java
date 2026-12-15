@@ -1,37 +1,22 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class pab {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final bu5 d;
-    public final bu5 e;
+import android.content.Context;
+public final class pab extends ag9 {
+    public int g3;
+    public final pbb h3;
 
-    public pab(int i, long j, Uri uri, dh9 dh9Var, dh9 dh9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = bu5.q(dh9Var);
-        this.e = bu5.q(dh9Var2);
+    public pab(pbb pbbVar, Context context) {
+        super(context, null);
+        this.h3 = pbbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        uab uabVar;
+        super.onMeasure(i, i2);
+        if (this.g3 != getMeasuredHeight() && (uabVar = this.h3.X) != null) {
+            uabVar.f();
         }
-        if (!(obj instanceof pab)) {
-            return false;
-        }
-        pab pabVar = (pab) obj;
-        if (this.a == pabVar.a && this.b == pabVar.b && Objects.equals(this.c, pabVar.c) && Objects.equals(this.d, pabVar.d) && Objects.equals(this.e, pabVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+        this.g3 = getMeasuredHeight();
     }
 }

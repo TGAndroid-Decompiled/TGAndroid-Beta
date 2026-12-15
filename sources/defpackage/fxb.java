@@ -1,6 +1,7 @@
 package defpackage;
-
-import android.view.View;
-public interface fxb {
-    void c(int i, View view);
+public final class fxb extends rl0 {
+    @Override
+    public final void a(z0e z0eVar) {
+        z0eVar.p(this);
+    }
 }

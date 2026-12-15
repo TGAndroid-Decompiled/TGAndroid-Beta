@@ -1,6 +1,4 @@
 package defpackage;
-public final class ire extends RuntimeException {
-    public ire() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
-    }
+public abstract class ire extends ked implements vwe {
+    public static final int b = 0;
 }

@@ -1,15 +1,15 @@
 package defpackage;
 public final class qw1 {
-    public fs1 a;
+    public es1 a;
     public int b;
     public long c;
     public int d;
     public boolean e;
 
-    public final boolean a(ca7 ca7Var) {
-        if (ca7Var != null) {
-            if (ca7Var.f1() != this.b) {
-                if (this.c != 0 && ca7Var.d1() == this.c) {
+    public final boolean a(xa7 xa7Var) {
+        if (xa7Var != null) {
+            if (xa7Var.f1() != this.b) {
+                if (this.c != 0 && xa7Var.d1() == this.c) {
                     return true;
                 }
                 return false;

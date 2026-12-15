@@ -1,52 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class fda implements Runnable {
-    public final TL_stories.StoryItem E;
-    public final tca F;
-    public final long G;
-    public final boolean H;
-    public final long I;
-    public final ida J;
-    public final bq8 a;
-    public final ArrayList b;
-    public final long c;
-    public final k5 d;
-    public final CharSequence e;
-    public final boolean f;
-    public final ArrayList h;
-    public final ca7 n;
-    public final ca7 r;
-    public final ca7 s;
-    public final boolean w;
-    public final int x;
-    public final int y;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import sun.misc.Unsafe;
+public class fda {
+    public static final AtomicLongFieldUpdater b;
+    public static final AtomicLongFieldUpdater c;
+    public static final AtomicIntegerFieldUpdater d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    private volatile int _availablePermits$volatile;
+    public final ic1 a;
+    private volatile long deqIdx$volatile;
+    private volatile long enqIdx$volatile;
+    private volatile Object head$volatile;
+    private volatile Object tail$volatile;
 
-    public fda(bq8 bq8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, ca7 ca7Var, ca7 ca7Var2, ca7 ca7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, tca tcaVar, long j2, boolean z3, long j3, ida idaVar) {
-        this.a = bq8Var;
-        this.b = arrayList;
-        this.c = j;
-        this.d = k5Var;
-        this.e = charSequence;
-        this.f = z;
-        this.h = arrayList2;
-        this.n = ca7Var;
-        this.r = ca7Var2;
-        this.s = ca7Var3;
-        this.w = z2;
-        this.x = i;
-        this.y = i2;
-        this.E = storyItem;
-        this.F = tcaVar;
-        this.G = j2;
-        this.H = z3;
-        this.I = j3;
-        this.J = idaVar;
+    static {
+        Unsafe unsafe = cy.a;
+        f = unsafe.objectFieldOffset(fda.class.getDeclaredField("head$volatile"));
+        b = AtomicLongFieldUpdater.newUpdater(fda.class, "deqIdx$volatile");
+        g = unsafe.objectFieldOffset(fda.class.getDeclaredField("tail$volatile"));
+        c = AtomicLongFieldUpdater.newUpdater(fda.class, "enqIdx$volatile");
+        d = AtomicIntegerFieldUpdater.newUpdater(fda.class, "_availablePermits$volatile");
+        e = unsafe.objectFieldOffset(fda.class.getDeclaredField("_availablePermits$volatile"));
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fda.run():void");
+    public fda() {
+        hda hdaVar = new hda(0L, null, 2);
+        this.head$volatile = hdaVar;
+        this.tail$volatile = hdaVar;
+        this._availablePermits$volatile = 1;
+        this.a = new ic1(this, (byte) 2);
+    }
+
+    public final void a(defpackage.fq7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fda.a(fq7):void");
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fda.b():void");
     }
 }

@@ -1,72 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class xp2 extends wz0 {
-    public final qi2 O1;
-    public rhc P1;
+import org.telegram.tgnet.tl.TL_communities;
+public final class xp2 implements jmc {
+    public final byte a;
+    public final bq2 b;
 
-    public xp2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super((ewb) null, context, false);
+    public xp2(bq2 bq2Var, byte b) {
+        this.a = b;
+        this.b = bq2Var;
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        String M0;
         int i;
-        int i2;
-        this.A1 = am.M(30.0f);
-        ye9 ye9Var = this.j1;
-        int i3 = this.s0;
-        ye9Var.setPadding(i3, 0, i3, am.M(130.0f) + am.n);
-        this.j1.setClipToPadding(false);
-        l61 l61Var = new l61(this.H0, context, true);
-        l61Var.setText(jh6.M0(2131752564, null));
-        l61Var.e();
-        l61Var.f();
-        l61Var.setOnClickListener(new u81(this, (byte) 19));
-        boolean V = ve2.V(chat);
-        l61 l61Var2 = new l61(this.H0, context, true);
-        if (V) {
-            i = 2131751883;
-        } else {
-            i = 2131751881;
+        byte b = this.a;
+        bq2 bq2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                kjc kjcVar = (kjc) obj2;
+                arrayList.add(zhc.l(0, bq2Var.h));
+                zhc c = zhc.c(1, 2131232186, fi6.M0(2131751898, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(zhc.G(2, bm.M(14.0f)));
+                ArrayList arrayList2 = bq2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(zhc.u(3, fi6.M0(2131751928, null)));
+                    ArrayList arrayList3 = bq2Var.n;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj3 = arrayList3.get(i2);
+                        i2++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull N0 = bq2Var.getMessagesController().N0(chat.id);
+                        zhc x = zhc.x(chat);
+                        long j = chat.id;
+                        x.d = (int) (j ^ (j >>> 32));
+                        if (N0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
+                            if (arrayList4 != null) {
+                                i = arrayList4.size();
+                            } else {
+                                i = 0;
+                            }
+                            M0 = fi6.G(i, "Chats", new Object[0]);
+                        } else {
+                            M0 = fi6.M0(2131748497, null);
+                        }
+                        x.n = M0;
+                        arrayList.add(x);
+                    }
+                    return;
+                }
+                return;
+            default:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    m41.b0(bq2Var).g0(tL_error, false);
+                    return;
+                } else {
+                    rr2.d(0, bq2Var.b, bq2Var);
+                    return;
+                }
         }
-        l61Var2.setText(jh6.M0(i, null));
-        l61Var2.f();
-        l61Var2.setOnClickListener(new cd1(this, runnable, (byte) 23));
-        qi2 qi2Var = new qi2(context, (byte) 3);
-        TextView textView = (TextView) qi2Var.d;
-        TextView textView2 = (TextView) qi2Var.c;
-        this.O1 = qi2Var;
-        qi2Var.setPadding(am.M(20.0f), 0, am.M(20.0f), am.M(17.0f));
-        ((lf0) qi2Var.b).g(chat, new zc0(chat));
-        textView2.setText(fi3.l(chat));
-        int i4 = jwb.G6;
-        hxb.X(textView2, i4, this.H0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new wo2(2131231950, 0), 0, 1, 33);
-        if (V) {
-            i2 = 2131751884;
-        } else {
-            i2 = 2131751882;
-        }
-        spannableStringBuilder.append((CharSequence) jh6.M0(i2, null));
-        hxb.X(textView, i4, this.H0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(l61Var2, b1f.f(48.0f, -1, 80, am.M(12.0f) + this.s0, 0, am.M(12.0f) + this.s0, am.M(70.0f) + am.n));
-        this.b.addView(l61Var, b1f.f(48.0f, -1, 80, am.M(12.0f) + this.s0, 0, am.M(12.0f) + this.s0, am.M(12.0f) + am.n));
-        this.P1.O(false);
-    }
-
-    @Override
-    public final xe9 B0(ye9 ye9Var) {
-        rhc rhcVar = new rhc(this.j1, getContext(), this.a, 0, true, new ia2(this, (byte) 8), this.H0);
-        this.P1 = rhcVar;
-        rhcVar.r = false;
-        return rhcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return null;
     }
 }

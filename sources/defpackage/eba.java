@@ -1,31 +1,23 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class eba {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class eba extends q31 {
+    public int c;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj != null && eba.class == obj.getClass()) {
-                eba ebaVar = (eba) obj;
-                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(ebaVar.c)) || Objects.equals(this.c, ebaVar.c)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.a != ebaVar.a || this.b != ebaVar.b || !z) {
-                }
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            int themedColor = getThemedColor(vxb.qj);
+            mf0 mf0Var = this.a;
+            if (mf0Var != null && themedColor != this.c) {
+                this.c = themedColor;
+                mf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
             }
-            return false;
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

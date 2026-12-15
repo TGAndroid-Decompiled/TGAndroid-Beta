@@ -1,30 +1,36 @@
 package defpackage;
-public abstract class xnd {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static String a(int i, byte[] bArr) {
-        int i2;
-        int length = bArr.length;
-        int i3 = length << 1;
-        if (i > 0) {
-            i2 = length / i;
-        } else {
-            i2 = 0;
+import java.util.Iterator;
+public final class xnd extends bnd {
+    public final transient fod r;
+    public final transient cod s;
+
+    public xnd(fod fodVar, cod codVar) {
+        super((byte) 2);
+        this.r = fodVar;
+        this.s = codVar;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
+            return true;
         }
-        char[] cArr = new char[i3 + i2];
-        int i4 = 0;
-        for (int i5 = 0; i5 < length; i5++) {
-            if (i > 0 && i5 % i == 0 && i4 > 0) {
-                cArr[i4] = '-';
-                i4++;
-            }
-            int i6 = i4 + 1;
-            byte b = bArr[i5];
-            char[] cArr2 = a;
-            cArr[i4] = cArr2[(b & 240) >>> 4];
-            i4 += 2;
-            cArr[i6] = cArr2[b & 15];
-        }
-        return new String(cArr);
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.h;
     }
 }

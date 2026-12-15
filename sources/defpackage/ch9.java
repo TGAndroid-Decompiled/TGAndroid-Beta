@@ -1,74 +1,97 @@
 package defpackage;
-public final class ch9 extends rt5 {
-    public static final ch9 r = new ch9();
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-    public final transient ch9 n;
 
-    public ch9(int i, Object[] objArr) {
-        int i2;
-        this.e = objArr;
-        this.h = i;
-        this.f = false;
-        if (i >= 2) {
-            i2 = nu5.o(i);
-        } else {
-            i2 = 0;
-        }
-        Object h = ih9.h(objArr, i, i2, 0);
-        if (!(h instanceof Object[])) {
-            this.d = h;
-            Object h2 = ih9.h(objArr, i, i2, 1);
-            if (!(h2 instanceof Object[])) {
-                this.n = new ch9(h2, objArr, i, this);
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ch9 extends r4 {
+    public final byte d = 0;
+    public final Object e;
+
+    public ch9(dh9 dh9Var) {
+        this.e = dh9Var;
+    }
+
+    @Override
+    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
+    }
+
+    @Override
+    public final void c(View view, v4 v4Var) {
+        boolean z;
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                dh9 dh9Var = (dh9) obj;
+                boolean e = dh9Var.e();
+                RecyclerView recyclerView = dh9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    return;
+                }
                 return;
-            }
-            throw ((eu5) ((Object[]) h2)[2]).a();
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(fsc.class.getName());
+                fsc fscVar = (fsc) obj;
+                c38 c38Var = fscVar.e;
+                if (c38Var != null && c38Var.b() > 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                accessibilityNodeInfo.setScrollable(z);
+                if (fscVar.canScrollHorizontally(1)) {
+                    v4Var.a(4096);
+                }
+                if (fscVar.canScrollHorizontally(-1)) {
+                    v4Var.a(8192);
+                    return;
+                }
+                return;
         }
-        throw ((eu5) ((Object[]) h)[2]).a();
     }
 
     @Override
-    public final fh9 c() {
-        boolean z = this.f;
-        return new fh9(this, this.e, z ? 1 : 0, this.h);
-    }
-
-    @Override
-    public final gh9 d() {
-        boolean z = this.f;
-        return new gh9(this, new hh9(z ? 1 : 0, this.h, this.e));
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Object i = ih9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
-        if (i == null) {
-            return null;
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                dh9 dh9Var = (dh9) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                boolean e = dh9Var.e();
+                RecyclerView recyclerView = dh9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    yj2 yj2Var = recyclerView.getLayoutManager().b.b;
+                }
+                return false;
+            default:
+                fsc fscVar = (fsc) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                if (i != 4096) {
+                    if (i == 8192 && fscVar.canScrollHorizontally(-1)) {
+                        fscVar.setCurrentItem(fscVar.f - 1);
+                        return true;
+                    }
+                } else if (fscVar.canScrollHorizontally(1)) {
+                    fscVar.setCurrentItem(fscVar.f + 1);
+                    return true;
+                }
+                return false;
         }
-        return i;
     }
 
-    @Override
-    public final int size() {
-        return this.h;
-    }
-
-    public ch9() {
-        this.d = null;
-        this.e = new Object[0];
-        this.f = false;
-        this.h = 0;
-        this.n = this;
-    }
-
-    public ch9(Object obj, Object[] objArr, int i, ch9 ch9Var) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = true;
-        this.h = i;
-        this.n = ch9Var;
+    public ch9(fsc fscVar) {
+        this.e = fscVar;
     }
 }

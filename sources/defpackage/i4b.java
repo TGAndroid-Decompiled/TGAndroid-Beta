@@ -1,29 +1,41 @@
 package defpackage;
-public final class i4b implements Runnable {
-    public final byte a;
-    public final og2 b;
 
-    public i4b(og2 og2Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class i4b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final l4b b;
+
+    public i4b(l4b l4bVar, byte b) {
         this.a = b;
-        this.b = og2Var;
+        this.b = l4bVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        og2 og2Var = this.b;
+        l4b l4bVar = this.b;
         switch (b) {
             case 0:
-                og2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                l4bVar.l0 = false;
                 return;
             case 1:
-                og2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                l4bVar.l0 = false;
                 return;
             case 2:
-                og2Var.a(Boolean.FALSE, null);
+                l4bVar.Q.setVisibility(4);
+                return;
+            case 3:
+                l4bVar.A0 = l4bVar.z0;
+                l4bVar.d(l4bVar.c0);
                 return;
             default:
-                am.f3(new i4b(og2Var, (byte) 2));
+                l4bVar.B0 = 1.0f;
+                FrameLayout frameLayout = l4bVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(l4bVar.B0);
+                l4bVar.invalidate();
                 return;
         }
     }

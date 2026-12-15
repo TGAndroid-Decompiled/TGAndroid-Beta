@@ -1,92 +1,26 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
-public final class te5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class te5 extends qna {
+    public final sf5 Q2;
 
-    public te5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(am.M(1.5f));
+    public te5(sf5 sf5Var, Context context, String str, String str2, String str3, String str4) {
+        super(context, null, str, str2, false, str3, str4, true);
+        this.Q2 = sf5Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, am.M(10.0f), this.a);
-        if (this.f) {
-            i = -1147527;
+    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        int m = ro6Var.m();
+        sf5 sf5Var = this.Q2;
+        if (m == 1) {
+            sf5Var.X0().m(((TLRPC.Dialog) ro6Var.n(0)).id, Integer.valueOf(i), 41);
         } else {
-            i = -1;
+            sf5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(ro6Var.m()), null, null);
         }
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, am.M(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
-            }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (((float) j) / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
-                }
-            } else if (z) {
-                float f2 = this.d - (((float) j) / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
-                }
-            }
-            this.g.invalidate();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return am.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return am.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

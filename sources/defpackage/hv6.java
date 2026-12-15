@@ -1,17 +1,19 @@
 package defpackage;
-public final class hv6 implements Runnable {
-    public final byte a;
-    public final rx6 b;
-    public final String c;
 
-    public hv6(rx6 rx6Var, String str, byte b) {
-        this.a = b;
-        this.b = rx6Var;
-        this.c = str;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hv6.run():void");
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class hv6 extends Binder implements nq5 {
+    public static nq5 a(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
+        if (queryLocalInterface != null && (queryLocalInterface instanceof nq5)) {
+            return (nq5) queryLocalInterface;
+        }
+        ?? obj = new Object();
+        obj.a = iBinder;
+        return obj;
     }
 }

@@ -1,43 +1,451 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
-public final class p00 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final v00 c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.a;
+public final class p00 extends wz0 implements b05 {
+    public static final k61[] g2 = new k61[1];
+    public static final btb[] h2 = new btb[1];
+    public final TL_stars.StarGift O1;
+    public final long P1;
+    public final LinearLayout Q1;
+    public final FrameLayout R1;
+    public final TextView S1;
+    public final k61 T1;
+    public final k61 U1;
+    public final k61 V1;
+    public final k61 W1;
+    public final btb X1;
+    public final p Y1;
+    public final TableRow Z1;
+    public final o61 a2;
+    public final dd6 b2;
+    public final dd6 c2;
+    public yz4 d2;
+    public final CharSequence e2;
+    public kjc f2;
 
-    public p00(v00 v00Var, Context context) {
-        super(context);
-        this.c = v00Var;
-        this.a = new RectF();
-        this.b = new RectF();
+    public p00(Context context, rxb rxbVar, long j, TL_stars.StarGift starGift, t25 t25Var) {
+        super(context, null, false, false, 1, rxbVar);
+        boolean z;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState;
+        ArrayList<TL_stars.StarGiftAuctionRound> arrayList;
+        int i;
+        int i2;
+        String a0;
+        String G;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState2;
+        this.O1 = starGift;
+        long j2 = starGift.id;
+        this.P1 = j2;
+        this.A1 = bm.M(6.0f);
+        this.q1 = 0.2f;
+        G();
+        String str = starGift.title;
+        String str2 = str == null ? "Gift" : str;
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.Q1 = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setClickable(true);
+        a aVar = new a(context, rxbVar);
+        aVar.L(-1, false);
+        aVar.setOccupyStatusBar(false);
+        T0(aVar, context, rxbVar, starGift);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        frameLayout.addView(aVar, x2f.o(-1, -2));
+        linearLayout.addView(frameLayout);
+        h35 h35Var = new h35(this.a, rxbVar, context);
+        h35Var.e0 = true;
+        h35Var.h(starGift, false, false, false, false, false);
+        h35Var.setImageSize(bm.M(100.0f));
+        h35Var.setImageLayer(7);
+        h35Var.K.setVisibility(8);
+        frameLayout.addView(h35Var, x2f.d(130, 130.0f, 17, 0.0f, 18.0f, 0.0f, 14.0f));
+        TextView textView = new TextView(context);
+        textView.setTypeface(bm.o());
+        textView.setGravity(17);
+        textView.setText(str2);
+        textView.setTextSize(1, 20.0f);
+        int i3 = vxb.A6;
+        xyb.X(textView, i3, rxbVar);
+        linearLayout.addView(textView, x2f.t(-1, -2, 17, 20, 0, 20, 6));
+        dd6 dd6Var = new dd6(context, null);
+        this.b2 = dd6Var;
+        dd6Var.setGravity(17);
+        dd6Var.setText(TextUtils.concat(bm.V2(fi6.G(starGift.gifts_per_round, "Gift2AuctionInfo2", str2)), " ", bm.H2(bm.Q2(fi6.M0(2131750308, null), -1, 0, new i00(context, rxbVar, starGift, (byte) 0), null), true, bm.M(2.6666667f), bm.M(1.0f))));
+        dd6Var.setTextSize(1, 14.0f);
+        xyb.X(dd6Var, i3, rxbVar);
+        int i4 = vxb.D6;
+        xyb.G(dd6Var, i4, rxbVar);
+        linearLayout.addView(dd6Var, x2f.t(-1, -2, 17, 20, 0, 20, 4));
+        ctb ctbVar = new ctb(context, rxbVar);
+        String M0 = fi6.M0(2131750274, null);
+        k61[] k61VarArr = g2;
+        ctbVar.g(M0, "", null, k61VarArr);
+        this.T1 = k61VarArr[0];
+        ctbVar.g(fi6.M0(2131750275, null), "", null, k61VarArr);
+        this.U1 = k61VarArr[0];
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.setClipChildren(false);
+        frameLayout2.setClipToPadding(false);
+        frameLayout2.addView(ctbVar, x2f.e(-1, -2, 119));
+        this.Y1 = new p(this, new sm5[1], frameLayout2, (byte) 3);
+        TableRow g = ctbVar.g(fi6.M0(2131749326, null), "", null, k61VarArr);
+        this.Z1 = g;
+        g.setOnClickListener(new View.OnClickListener(this) {
+            public final p00 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                p00 p00Var = this.b;
+                switch (b) {
+                    case 0:
+                        new ot8(40, (rxb) null, p00Var.getContext()).show();
+                        return;
+                    default:
+                        p00Var.V0();
+                        return;
+                }
+            }
+        });
+        this.V1 = k61VarArr[0];
+        btb[] btbVarArr = h2;
+        ctbVar.g("", "", btbVarArr, k61VarArr);
+        this.W1 = k61VarArr[0];
+        this.X1 = btbVarArr[0];
+        linearLayout.addView(frameLayout2, x2f.k(16.0f, 16.0f, 14.0f, 18.0f, -1, -2));
+        dd6 dd6Var2 = new dd6(context, rxbVar);
+        this.c2 = dd6Var2;
+        dd6Var2.setGravity(17);
+        dd6Var2.setTextSize(1, 16.0f);
+        xyb.X(dd6Var2, i4, rxbVar);
+        xyb.G(dd6Var2, i4, rxbVar);
+        dd6Var2.setOnClickListener(new c0(this, new boolean[1], rxbVar, (byte) 9));
+        h9f.b(dd6Var2, 0.02f, 1.5f);
+        if (starGift.sticker != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
+            z = false;
+            spannableStringBuilder.setSpan(new bn(starGift.sticker, dd6Var2.getPaint().getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
+            this.e2 = spannableStringBuilder;
+        } else {
+            z = false;
+            this.e2 = "";
+        }
+        o61 o61Var = new o61(rxbVar, context, true);
+        this.a2 = o61Var;
+        o61Var.f();
+        final int i5 = z;
+        o61Var.setOnClickListener(new k00(this, j, context, rxbVar, t25Var, (byte) 0));
+        FrameLayout.LayoutParams d = x2f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        int i6 = d.leftMargin;
+        int i7 = this.s0;
+        d.leftMargin = i6 + i7;
+        d.rightMargin += i7;
+        this.b.addView(o61Var, d);
+        ag9 ag9Var = this.j1;
+        int i8 = this.s0;
+        ag9Var.setPadding(i8, i5, i8, bm.M(64.0f));
+        this.f2.O(i5);
+        yz4 l = c05.c(this.a).l(j2, this);
+        this.d2 = l;
+        if (l != null && (tL_starGiftAuctionState2 = l.f) != null) {
+            if (tL_starGiftAuctionState2.start_date > ConnectionsManager.getInstance(this.a).getCurrentTime()) {
+                ctbVar.g(fi6.M0(2131750282, null), fi6.E(this.d2.f.total_rounds, ','), null, null);
+            } else {
+                String M02 = fi6.M0(2131750283, null);
+                String E = fi6.E(this.d2.f.current_round, ',');
+                String E2 = fi6.E(this.d2.f.total_rounds, ',');
+                Object[] objArr = new Object[2];
+                objArr[i5] = E;
+                objArr[1] = E2;
+                ctbVar.g(M02, fi6.a0(null, null, 2131747470, objArr), null, null);
+            }
+        }
+        yz4 yz4Var = this.d2;
+        if (yz4Var != null && (tL_starGiftAuctionState = yz4Var.f) != null && (arrayList = tL_starGiftAuctionState.rounds) != null) {
+            int size = arrayList.size();
+            for (int i9 = i5; i9 < size; i9++) {
+                TL_stars.StarGiftAuctionRound starGiftAuctionRound = this.d2.f.rounds.get(i9);
+                int i10 = size - 1;
+                yz4 yz4Var2 = this.d2;
+                if (i9 < i10) {
+                    i = 1;
+                    i2 = yz4Var2.f.rounds.get(i9 + 1).num - 1;
+                } else {
+                    i = 1;
+                    i2 = yz4Var2.f.total_rounds;
+                }
+                int i11 = starGiftAuctionRound.num;
+                if (i11 == i2) {
+                    Object[] objArr2 = new Object[i];
+                    objArr2[i5] = Integer.valueOf(i11);
+                    a0 = fi6.a0(null, null, 2131750281, objArr2);
+                } else {
+                    Integer valueOf = Integer.valueOf(i11);
+                    Integer valueOf2 = Integer.valueOf(i2);
+                    Object[] objArr3 = new Object[2];
+                    objArr3[i5] = valueOf;
+                    objArr3[i] = valueOf2;
+                    a0 = fi6.a0(null, null, 2131750279, objArr3);
+                }
+                int i12 = starGiftAuctionRound.num;
+                int i13 = starGiftAuctionRound.duration;
+                if (i12 == i2) {
+                    String c0 = fi6.c0(i13);
+                    String c02 = fi6.c0(starGiftAuctionRound.current_window);
+                    Integer valueOf3 = Integer.valueOf(starGiftAuctionRound.extend_top);
+                    Object[] objArr4 = new Object[3];
+                    objArr4[i5] = c0;
+                    objArr4[1] = c02;
+                    objArr4[2] = valueOf3;
+                    G = fi6.a0(null, null, 2131750280, objArr4);
+                } else {
+                    G = fi6.G(i13 / 60, "Gift2AuctionTableCurrentRoundsTwoDuration", new Object[i5]);
+                }
+                ctbVar.g(a0, G, null, null);
+            }
+        }
+        yz4 yz4Var3 = this.d2;
+        if (yz4Var3 != null && yz4Var3.h != null) {
+            n00 n00Var = new n00(this, context, rxbVar, new f00(this, i5), new f20((byte) 1), new f20((byte) 1), new f20((byte) 1), new f20((byte) 1), new f20((byte) 1), new f20((byte) 1));
+            n00Var.d(new q3b(1, 1));
+            n00Var.setPreviewingAttributes(this.d2.h);
+            n00Var.removeView(n00Var.R);
+            this.R1.addView(n00Var, i5, x2f.e(-1, 288, 48));
+            TextView textView2 = new TextView(context);
+            this.S1 = textView2;
+            textView2.setGravity(17);
+            textView2.setTypeface(bm.o());
+            textView2.setTextColor(-1);
+            textView2.setTextSize(1, 12.0f);
+            yz4 yz4Var4 = this.d2;
+            if (yz4Var4.g != null) {
+                textView2.setText(fi6.M0(2131750314, null));
+            } else if (yz4Var4.g(ConnectionsManager.getInstance(wkc.t0).getCurrentTime())) {
+                textView2.setText(fi6.M0(2131750077, null));
+            } else {
+                textView2.setText(fi6.M0(2131750078, null));
+            }
+            textView2.setBackground(vxb.W(i5, 285212671, 13, 13));
+            textView2.setPadding(bm.M(12.0f), i5, bm.M(12.0f), i5);
+            TextView l2 = zs8.l(this.R1, textView2, x2f.d(-2, 26.0f, 81, 16.0f, 0.0f, 16.0f, 77.0f), context);
+            l2.setTypeface(bm.o());
+            l2.setTextSize(1, 21.0f);
+            l2.setText(str2);
+            l2.setGravity(17);
+            l2.setTextColor(-1);
+            TextView l3 = zs8.l(this.R1, l2, x2f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 40.0f), context);
+            l3.setTextSize(1, 13.0f);
+            l3.setText(bm.H2(fi6.M0(2131750301, null), i5, bm.M(2.6666667f), bm.M(1.0f)));
+            l3.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+            l3.setGravity(17);
+            l3.setTextColor(-1342177281);
+            l3.setOnClickListener(new View.OnClickListener(this) {
+                public final p00 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    byte b = i5;
+                    p00 p00Var = this.b;
+                    switch (b) {
+                        case 0:
+                            new ot8(40, (rxb) null, p00Var.getContext()).show();
+                            return;
+                        default:
+                            p00Var.V0();
+                            return;
+                    }
+                }
+            });
+            h9f.b(l3, 0.02f, 1.5f);
+            this.R1.addView(l3, x2f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
+            h35Var.setVisibility(8);
+            textView.setVisibility(8);
+            this.b2.setVisibility(8);
+            dd6 dd6Var3 = new dd6(context, rxbVar);
+            dd6Var3.setGravity(17);
+            dd6Var3.setTextSize(1, 16.0f);
+            int i14 = vxb.D6;
+            xyb.X(dd6Var3, i14, rxbVar);
+            xyb.G(dd6Var3, i14, rxbVar);
+            dd6Var3.setOnClickListener(new c0(this, context, rxbVar, (byte) 8));
+            h9f.b(dd6Var3, 0.02f, 1.5f);
+            this.Q1.addView(dd6Var3, x2f.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
+            pf0 pf0Var = new pf0(b3c.c(TL_stars.starGiftAttributeModel.class, this.d2.h));
+            long j3 = starGift.upgrade_variants;
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+            for (int i15 = i5; i15 < 3; i15++) {
+                TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) pf0Var.b();
+                if (stargiftattributemodel != null) {
+                    spannableStringBuilder2.append('*');
+                    spannableStringBuilder2.setSpan(new bn(stargiftattributemodel.document, dd6Var3.getPaint().getFontMetricsInt()), i15, i15 + 1, 33);
+                }
+            }
+            String E3 = fi6.E(j3, ',');
+            Object[] objArr5 = new Object[2];
+            objArr5[i5] = spannableStringBuilder2;
+            objArr5[1] = E3;
+            dd6Var3.setText(bm.H2(fi6.V(null, null, 2131750269, objArr5), true, bm.M(2.6666667f), bm.M(1.0f)));
+        }
+        this.Q1.addView(this.c2, x2f.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
+        X0(i5);
+    }
+
+    public static void T0(a aVar, Context context, rxb rxbVar, TL_stars.StarGift starGift) {
+        aVar.setActionBarMenuOnItemClick(new o00(rxbVar, context, starGift));
+        t7 a = aVar.x().a(0, 2131231250);
+        a.setContentDescription(fi6.M0(2131754834, "AccDescrMoreOptions"));
+        a.e(4, 2131232195, fi6.M0(2131748042, null));
+        a.e(3, 2131231813, fi6.M0(2131751721, null));
+        a.e(2, 2131232373, fi6.M0(2131745092, null));
+    }
+
+    public static void U0(Context context, rxb rxbVar, int i, long j, long j2, t25 t25Var) {
+        c05 c = c05.c(i);
+        hh hhVar = new hh(context, rxbVar, i, j, t25Var);
+        yz4 b = c.b(j2);
+        if (b != null) {
+            hhVar.a(b, null);
+            return;
+        }
+        wz4 wz4Var = new wz4(c, hhVar, j2, (byte) 0);
+        TL_stars.TL_inputStarGiftAuction tL_inputStarGiftAuction = new TL_stars.TL_inputStarGiftAuction();
+        tL_inputStarGiftAuction.gift_id = j2;
+        TL_payments.TL_getStarGiftAuctionState tL_getStarGiftAuctionState = new TL_payments.TL_getStarGiftAuctionState();
+        tL_getStarGiftAuctionState.auction = tL_inputStarGiftAuction;
+        tL_getStarGiftAuctionState.version = 0;
+        c.getConnectionsManager().sendRequestTyped(tL_getStarGiftAuctionState, new tc((byte) 0), new xg2(c, wz4Var, (byte) 13));
+    }
+
+    public static void W0(rxb rxbVar, Context context, TL_stars.StarGift starGift) {
+        if (context != null && starGift != null) {
+            vy0 g = ms9.g(1, null, context, false);
+            iy0 iy0Var = g.w0;
+            LinearLayout linearLayout = new LinearLayout(context);
+            linearLayout.setOrientation(1);
+            linearLayout.setClipChildren(false);
+            linearLayout.setClipToPadding(false);
+            ImageView imageView = new ImageView(context);
+            imageView.setPadding(bm.M(17.0f), bm.M(17.0f), bm.M(17.0f), bm.M(17.0f));
+            imageView.setImageResource(2131231122);
+            ShapeDrawable shapeDrawable = new ShapeDrawable(new OvalShape());
+            Paint paint = shapeDrawable.getPaint();
+            int i = vxb.xi;
+            paint.setColor(vxb.u0(i, rxbVar));
+            tyb M = xyb.M(i);
+            imageView.setBackground(shapeDrawable);
+            xyb.j(imageView, shapeDrawable, M, null, rxbVar);
+            linearLayout.addView(imageView, x2f.t(80, 80, 17, 0, 21, 0, 16));
+            TextView textView = new TextView(context);
+            textView.setTypeface(bm.o());
+            textView.setGravity(17);
+            textView.setText(fi6.M0(2131749755, null));
+            textView.setTextSize(1, 20.0f);
+            int i2 = vxb.A6;
+            xyb.X(textView, i2, rxbVar);
+            linearLayout.addView(textView, x2f.t(-1, -2, 17, 20, 0, 20, 6));
+            TextView textView2 = new TextView(context);
+            textView2.setGravity(17);
+            go4.u(14.0f, 2131749754, 1, textView2, null);
+            xyb.X(textView2, i2, rxbVar);
+            linearLayout.addView(textView2, x2f.t(-1, -2, 17, 20, 0, 20, 16));
+            pt8 pt8Var = new pt8(context, rxbVar);
+            int i3 = starGift.gifts_per_round;
+            pt8Var.a.l(fi6.G(i3, "GiftAuctionInfo1Header", Integer.valueOf(i3)), false);
+            int i4 = starGift.gifts_per_round;
+            pt8Var.b.setText(fi6.G(i4, "GiftAuctionInfo1Text", Integer.valueOf(i4)));
+            pt8Var.d.setVisibility(8);
+            ImageView imageView2 = pt8Var.c;
+            imageView2.setImageResource(2131231911);
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+            xyb.s(imageView2, i2, rxbVar, mode);
+            linearLayout.addView(pt8Var, x2f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            pt8 pt8Var2 = new pt8(context, rxbVar);
+            pt8Var2.a.l(fi6.M0(2131749761, null), false);
+            pt8Var2.b.setText(fi6.G(starGift.gifts_per_round, "GiftAuctionInfo2Text", new Object[0]));
+            pt8Var2.d.setVisibility(8);
+            ImageView imageView3 = pt8Var2.c;
+            imageView3.setImageResource(2131231781);
+            xyb.s(imageView3, i2, rxbVar, mode);
+            linearLayout.addView(pt8Var2, x2f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            pt8 pt8Var3 = new pt8(context, rxbVar);
+            pt8Var3.a.l(fi6.M0(2131749757, null), false);
+            pt8Var3.b.setText(fi6.M0(2131749756, null));
+            pt8Var3.d.setVisibility(8);
+            ImageView imageView4 = pt8Var3.c;
+            imageView4.setImageResource(2131231774);
+            xyb.s(imageView4, i2, rxbVar, mode);
+            linearLayout.addView(pt8Var3, x2f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+            o61 o61Var = new o61(rxbVar, context, true);
+            o61Var.setOnClickListener(new h00(iy0Var, (byte) 0));
+            o61Var.i(p4b.g2(fi6.M0(2131743446, null)), false, true);
+            linearLayout.addView(o61Var, x2f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+            g.N = linearLayout;
+            g.show();
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        v00 v00Var = this.c;
-        q00 q00Var = v00Var.R1;
-        FrameLayout frameLayout = q00Var.b;
-        RectF rectF = this.a;
-        if (frc.c(frameLayout, this, rectF)) {
-            TextView textView = v00Var.S1;
-            RectF rectF2 = this.b;
-            if (frc.c(textView, this, rectF2)) {
-                float M = rectF2.right - am.M(32.0f);
-                float centerY = rectF2.centerY() - am.M(16.0f);
-                if (!rectF.isEmpty()) {
-                    canvas.save();
-                    canvas.translate(M, centerY);
-                    canvas.scale(am.M(32.0f) / rectF.width(), am.M(32.0f) / rectF.height());
-                    q00Var.b.draw(canvas);
-                    canvas.restore();
-                }
-            }
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 11), this.H0);
+        this.f2 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return "";
+    }
+
+    public final void V0() {
+        TL_stars.TL_starGiftAuctionStateFinished tL_starGiftAuctionStateFinished;
+        yz4 yz4Var = this.d2;
+        if (yz4Var != null && (tL_starGiftAuctionStateFinished = yz4Var.g) != null && yz4Var.d.title != null) {
+            this.Y1.a(this.V1, fi6.a0(null, null, 2131750240, Long.valueOf(tL_starGiftAuctionStateFinished.average_price), this.d2.d.title));
         }
+    }
+
+    public final void X0(boolean r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p00.X0(boolean):void");
+    }
+
+    @Override
+    public final void dismiss() {
+        c05.c(this.a).n(this.P1, this);
+        super.dismiss();
+    }
+
+    @Override
+    public final void q(yz4 yz4Var) {
+        this.d2 = yz4Var;
+        X0(true);
     }
 }

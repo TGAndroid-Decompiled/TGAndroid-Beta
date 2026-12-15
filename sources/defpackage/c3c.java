@@ -1,22 +1,46 @@
 package defpackage;
-public enum c3c extends a5c {
-    public c3c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+
+import java.nio.ByteBuffer;
+public final class c3c extends ng0 {
+    public final byte i;
+
+    public static void m(int i, ByteBuffer byteBuffer) {
+        int floatToIntBits;
+        float f = (float) (i * 4.656612875245797E-10d);
+        if (Float.isNaN(f)) {
+            floatToIntBits = 0;
+        } else {
+            floatToIntBits = Float.floatToIntBits(f);
+        }
+        byteBuffer.putInt(floatToIntBits);
     }
 
     @Override
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        if (rl1Var.o()) {
-            k2cVar.d(false);
-            f2c f2cVar = k2cVar.i;
-            char i = rl1Var.i();
-            f2cVar.getClass();
-            f2cVar.y(String.valueOf(i));
-            k2cVar.h.append(rl1Var.i());
-            k2cVar.a(a5c.Q);
-            return;
+    public final void d(java.nio.ByteBuffer r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c3c.d(java.nio.ByteBuffer):void");
+    }
+
+    @Override
+    public final s30 h(s30 s30Var) {
+        switch (this.i) {
+            case 0:
+                int i = s30Var.c;
+                if (gmc.N(i)) {
+                    if (i != 4) {
+                        return new s30(s30Var.a, s30Var.b, 4);
+                    }
+                    return s30.e;
+                }
+                throw new v30(s30Var);
+            default:
+                int i2 = s30Var.c;
+                if (gmc.N(i2)) {
+                    if (i2 != 2) {
+                        return new s30(s30Var.a, s30Var.b, 2);
+                    }
+                    return s30.e;
+                }
+                throw new v30(s30Var);
         }
-        k2cVar.h("</");
-        k2cVar.c = a5c.L;
     }
 }

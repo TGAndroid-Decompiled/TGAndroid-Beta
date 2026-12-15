@@ -1,61 +1,198 @@
 package defpackage;
-public final class sua extends zh0 {
-    public final int F;
-    public final sr4 G;
-    public long H;
-    public boolean I;
 
-    public sua(o93 o93Var, u93 u93Var, sr4 sr4Var, int i, Object obj, long j, long j2, long j3, int i2, sr4 sr4Var2) {
-        super(o93Var, u93Var, sr4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = sr4Var2;
-    }
-
-    @Override
-    public final void a() {
-        m0a[] m0aVarArr;
-        hab habVar = this.r;
-        jj2 jj2Var = this.y;
-        jj2Var.getClass();
-        int i = 0;
-        for (m0a m0aVar : (m0a[]) jj2Var.c) {
-            if (m0aVar.I != 0) {
-                m0aVar.I = 0L;
-                m0aVar.C = true;
-            }
-        }
-        dac Q = jj2Var.Q(this.F);
-        Q.g(this.G);
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_account;
+public abstract class sua {
+    public static String a(TelephonyManager telephonyManager, int i) {
         try {
-            long open = habVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            kd3 kd3Var = new kd3(habVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = Q.f(kd3Var, Integer.MAX_VALUE, true);
-                } else {
-                    Q.a(this.h, 1, (int) j, 0, null);
-                    hqe.a(habVar);
-                    this.I = true;
-                    return;
+            if (Build.VERSION.SDK_INT >= 24) {
+                String simOperatorName = telephonyManager.createForSubscriptionId(i).getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName)) {
+                    return null;
                 }
+                return simOperatorName;
             }
-        } catch (Throwable th) {
-            hqe.a(habVar);
-            throw th;
+            String simOperatorName2 = telephonyManager.getSimOperatorName();
+            if (TextUtils.isEmpty(simOperatorName2)) {
+                return null;
+            }
+            return simOperatorName2;
+        } catch (Throwable unused) {
+            return null;
         }
     }
 
-    @Override
-    public final boolean d() {
-        return this.I;
+    public static TL_account.inputSimBindDiagnosticSubscription b(TelephonyManager telephonyManager, int i, int i2, int i3) {
+        TL_account.inputSimBindDiagnosticSubscription inputsimbinddiagnosticsubscription = new TL_account.inputSimBindDiagnosticSubscription();
+        inputsimbinddiagnosticsubscription.subscription_id = i;
+        if (i2 >= 0 && i2 <= 7) {
+            inputsimbinddiagnosticsubscription.slot_index = i2;
+            inputsimbinddiagnosticsubscription.flags |= 1;
+        }
+        if (i3 >= 0) {
+            inputsimbinddiagnosticsubscription.sim_state = i3;
+            inputsimbinddiagnosticsubscription.flags |= 2;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                String simOperator = telephonyManager.createForSubscriptionId(i).getSimOperator();
+                if (simOperator != null && simOperator.matches("[0-9]{5,6}")) {
+                    inputsimbinddiagnosticsubscription.home_mcc_mnc = simOperator;
+                }
+            } catch (Throwable unused) {
+            }
+        }
+        return inputsimbinddiagnosticsubscription;
     }
 
-    @Override
-    public final void c() {
+    public static void c(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
+        List<SubscriptionInfo> list;
+        String a;
+        if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+            try {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                if (subscriptionManager != null) {
+                    list = subscriptionManager.getActiveSubscriptionInfoList();
+                } else {
+                    list = null;
+                }
+                if (list != null) {
+                    for (SubscriptionInfo subscriptionInfo : list) {
+                        int subscriptionId = subscriptionInfo.getSubscriptionId();
+                        if (!arrayList.contains(Integer.valueOf(subscriptionId))) {
+                            arrayList.add(Integer.valueOf(subscriptionId));
+                            CharSequence carrierName = subscriptionInfo.getCarrierName();
+                            if (carrierName != null) {
+                                a = carrierName.toString();
+                                if (TextUtils.isEmpty(a)) {
+                                    a = null;
+                                }
+                            } else {
+                                a = a(telephonyManager, subscriptionId);
+                            }
+                            arrayList2.add(a);
+                        }
+                    }
+                }
+            } catch (Throwable th) {
+                zf4.g(th, true);
+            }
+        }
+    }
+
+    public static defpackage.f68 d(android.content.Context r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sua.d(android.content.Context):f68");
+    }
+
+    public static ArrayList e(Context context, int[] iArr) {
+        boolean z;
+        int phoneCount;
+        List<SubscriptionInfo> list;
+        int i;
+        int simState;
+        iArr[0] = 0;
+        ArrayList arrayList = new ArrayList();
+        try {
+            z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
+        } catch (Exception unused) {
+            z = false;
+        }
+        if (z) {
+            try {
+                TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+                if (telephonyManager != null) {
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        phoneCount = telephonyManager.getActiveModemCount();
+                    } else {
+                        phoneCount = telephonyManager.getPhoneCount();
+                    }
+                    int i2 = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        int i3 = -1;
+                        if (i2 >= Math.max(1, phoneCount)) {
+                            break;
+                        }
+                        int i4 = Build.VERSION.SDK_INT;
+                        if (i4 >= 26) {
+                            simState = telephonyManager.getSimState(i2);
+                        } else {
+                            if (i2 == 0) {
+                                simState = telephonyManager.getSimState();
+                            }
+                            z2 = true;
+                            i2++;
+                        }
+                        if (simState == 5) {
+                            iArr[0] = iArr[0] + 1;
+                            if (i4 >= 29) {
+                                i3 = f(context, i2);
+                            }
+                            if (i3 >= 0) {
+                                arrayList.add(b(telephonyManager, i3, i2, simState));
+                            }
+                            z2 = true;
+                        }
+                        i2++;
+                    }
+                    if (z2 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                        if (subscriptionManager != null) {
+                            list = subscriptionManager.getActiveSubscriptionInfoList();
+                        } else {
+                            list = null;
+                        }
+                        if (list != null) {
+                            arrayList.clear();
+                            for (SubscriptionInfo subscriptionInfo : list) {
+                                int simSlotIndex = subscriptionInfo.getSimSlotIndex();
+                                if (Build.VERSION.SDK_INT >= 26 && simSlotIndex >= 0) {
+                                    i = telephonyManager.getSimState(simSlotIndex);
+                                } else {
+                                    i = -1;
+                                }
+                                arrayList.add(b(telephonyManager, subscriptionInfo.getSubscriptionId(), simSlotIndex, i));
+                            }
+                            iArr[0] = Math.max(iArr[0], arrayList.size());
+                            z2 = false;
+                        }
+                    }
+                    while (arrayList.size() > 8) {
+                        arrayList.remove(arrayList.size() - 1);
+                    }
+                    iArr[0] = Math.min(iArr[0], 8);
+                    if (z2) {
+                    }
+                }
+                return null;
+            } catch (Throwable th) {
+                zf4.g(th, true);
+                return null;
+            }
+        }
+        return arrayList;
+    }
+
+    public static int f(Context context, int i) {
+        int[] subscriptionIds;
+        if (Build.VERSION.SDK_INT >= 34) {
+            int subscriptionId = SubscriptionManager.getSubscriptionId(i);
+            if (!SubscriptionManager.isValidSubscriptionId(subscriptionId)) {
+                return -1;
+            }
+            return subscriptionId;
+        }
+        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+        if (subscriptionManager != null && (subscriptionIds = subscriptionManager.getSubscriptionIds(i)) != null && subscriptionIds.length > 0) {
+            return subscriptionIds[0];
+        }
+        return -1;
     }
 }

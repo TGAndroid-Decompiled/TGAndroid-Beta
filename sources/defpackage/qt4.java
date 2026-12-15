@@ -1,23 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qt4 implements pt4 {
-    public final int a;
-    public final st4 b;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
+public final class qt4 implements qh3 {
+    public final b6 a;
+    public final eg5 b;
 
-    public qt4(st4 st4Var, int i) {
-        this.b = st4Var;
-        this.a = i;
+    public qt4(b6 b6Var, GroupCallMessage groupCallMessage) {
+        eg5 eg5Var = new eg5(b6Var.getContext());
+        this.b = eg5Var;
+        eg5Var.setBackgroundColor(hp2.o(-16777216, 34));
+        hza hzaVar = eg5Var.w;
+        hzaVar.setMaxLines(1);
+        hzaVar.setSingleLine(true);
+        hzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        eg5Var.set(groupCallMessage);
+        eg5Var.setAlpha(0.0f);
+        this.a = b6Var;
+        b6Var.addView(eg5Var);
     }
 
     @Override
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        st4 st4Var = this.b;
-        os4 os4Var = st4Var.z;
-        int i = this.a;
-        if (os4Var != null && i < 0 && os4Var.l().T(-1, 0)) {
-            return false;
-        }
-        return st4Var.U(arrayList, arrayList2, i, 1);
+    public final void a() {
+        this.a.removeView(this.b);
     }
 }

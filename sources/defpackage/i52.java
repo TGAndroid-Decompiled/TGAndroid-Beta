@@ -8,46 +8,46 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public final class i52 extends p22 {
-    public final y44 J;
-    public final ye9 K;
-    public final pa6 L;
+    public final m54 J;
+    public final ag9 K;
+    public final lb6 L;
     public final HorizontalScrollView M;
     public final boolean N;
 
-    public i52(b32 b32Var, Context context, ewb ewbVar, boolean z) {
-        super(b32Var, ewbVar, context);
+    public i52(b32 b32Var, Context context, rxb rxbVar, boolean z) {
+        super(b32Var, rxbVar, context);
         this.N = z;
         this.n = true;
         e eVar = b32Var.k1;
         boolean z2 = !z ? 1 : 0;
-        y44 y44Var = new y44(eVar, z2, z, false, getContext(), true, null, null, false, ewbVar, false, true);
-        this.J = y44Var;
-        y44Var.x0 = false;
-        y44Var.H(z2, z, false, false);
-        y44Var.o2 = true;
-        o24 o24Var = y44Var.y;
-        if (o24Var != null) {
-            o24Var.setVisibility(8);
+        m54 m54Var = new m54(eVar, z2, z, false, getContext(), true, null, null, false, rxbVar, false, true);
+        this.J = m54Var;
+        m54Var.x0 = false;
+        m54Var.I(z2, z, false, false);
+        m54Var.o2 = true;
+        c34 c34Var = m54Var.y;
+        if (c34Var != null) {
+            c34Var.setVisibility(8);
         }
-        y44Var.p2 = true;
-        ImageView imageView = y44Var.E;
+        m54Var.p2 = true;
+        ImageView imageView = m54Var.E;
         if (imageView != null) {
             imageView.setVisibility(8);
         }
-        y44Var.S2 = true;
-        addView(y44Var, b1f.c(-1.0f, -1));
-        HorizontalScrollView x = y44Var.x(z2 ? 1 : 0);
+        m54Var.S2 = true;
+        addView(m54Var, x2f.c(-1.0f, -1));
+        HorizontalScrollView x = m54Var.x(z2 ? 1 : 0);
         this.M = x;
-        ye9 w = y44Var.w(z2 ? 1 : 0);
-        this.K = w;
-        w.j(new y(this, (byte) 21));
-        this.L = (pa6) w.getLayoutManager();
-        a(w);
+        ag9 v = m54Var.v(z2 ? 1 : 0);
+        this.K = v;
+        v.k(new y(this, (byte) 21));
+        this.L = (lb6) v.getLayoutManager();
+        a(v);
         x.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
 
     @Override
-    public final void N(int i, int i2) {
+    public final void O(int i, int i2) {
         int i3;
         b32 b32Var = this.d;
         ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = b32Var.N0();
@@ -56,59 +56,59 @@ public final class i52 extends p22 {
         } else {
             i3 = (i2 / 5) << 1;
         }
-        int M = i3 - am.M(52.0f);
+        int M = i3 - bm.M(52.0f);
         if (M < 0) {
             M = 0;
         }
-        int M2 = am.M(36.0f) + M;
-        ye9 ye9Var = this.K;
-        if (ye9Var.getPaddingTop() != M2) {
-            ye9Var.setPadding(am.M(6.0f), M2, am.M(6.0f), am.M(48.0f));
+        int M2 = bm.M(36.0f) + M;
+        ag9 ag9Var = this.K;
+        if (ag9Var.getPaddingTop() != M2) {
+            ag9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
     @Override
-    public final void T(p22 p22Var) {
+    public final void U(p22 p22Var) {
         int i;
         try {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
         if (this.N) {
-            i = 2131745302;
+            i = 2131745286;
         } else {
-            i = 2131745308;
+            i = 2131745292;
         }
-        setHeaderTitle(jh6.M0(i, null));
+        setHeaderTitle(fi6.M0(i, null));
         this.L.g1(0, 0);
     }
 
     @Override
-    public final void V() {
-        this.K.C0(0);
+    public final void W() {
+        this.K.D0(0);
     }
 
     @Override
     public int getCurrentItemTop() {
-        ye9 ye9Var = this.K;
-        if (ye9Var.getChildCount() <= 0) {
-            ye9Var.setTopGlowOffset(ye9Var.getPaddingTop());
+        ag9 ag9Var = this.K;
+        if (ag9Var.getChildCount() <= 0) {
+            ag9Var.setTopGlowOffset(ag9Var.getPaddingTop());
             return Integer.MAX_VALUE;
         }
-        View childAt = ye9Var.getChildAt(0);
-        ie9 ie9Var = (ie9) ye9Var.H(childAt);
-        int top = childAt.getTop() - am.M(36.0f);
-        int M = am.M(7.0f);
-        if (top < am.M(7.0f) || ie9Var == null || ie9Var.b() != 0) {
+        View childAt = ag9Var.getChildAt(0);
+        kf9 kf9Var = (kf9) ag9Var.I(childAt);
+        int top = childAt.getTop() - bm.M(36.0f);
+        int M = bm.M(7.0f);
+        if (top < bm.M(7.0f) || kf9Var == null || kf9Var.b() != 0) {
             top = M;
         }
-        ye9Var.setTopGlowOffset(top);
+        ag9Var.setTopGlowOffset(top);
         return top;
     }
 
     @Override
     public int getFirstOffset() {
-        return am.M(56.0f) + getListTopPadding();
+        return bm.M(56.0f) + getListTopPadding();
     }
 
     @Override
@@ -132,8 +132,8 @@ public final class i52 extends p22 {
         return 1;
     }
 
-    public void setDelegate(z34 z34Var) {
-        this.J.setDelegate(z34Var);
+    public void setDelegate(n44 n44Var) {
+        this.J.setDelegate(n44Var);
     }
 
     @Override

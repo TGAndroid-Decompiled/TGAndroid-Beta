@@ -1,83 +1,31 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class add extends bic implements ListIterator {
-    public final int b;
-    public int c;
-    public final cdd d;
+import android.view.WindowInsets;
+public final class add extends zcd {
+    public static final edd s;
 
-    public add(cdd cddVar, int i) {
-        super((byte) 1);
-        int size = cddVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = cddVar;
-            return;
-        }
-        fu3.g(qcf.c(i, size, "index"));
-        throw null;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = edd.h(null, windowInsets);
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public add(edd eddVar, WindowInsets windowInsets) {
+        super(eddVar, windowInsets);
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public sw5 f(int i) {
+        return sw5.c(this.c.getInsets(ddd.a(i)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public sw5 g(int i) {
+        return sw5.c(this.c.getInsetsIgnoringVisibility(ddd.a(i)));
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        pb5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        pb5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public boolean p(int i) {
+        return this.c.isVisible(ddd.a(i));
     }
 }

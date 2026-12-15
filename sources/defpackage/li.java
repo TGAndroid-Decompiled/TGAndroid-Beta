@@ -1,36 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class li extends FrameLayout {
-    public final byte a;
-    public final ri2[] b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+public final class li extends mf0 {
+    final Path H;
 
-    public li(Activity activity, ri2[] ri2VarArr, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = ri2VarArr;
+    public li(Context context) {
+        super(context);
+        this.H = new Path();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ri2[] ri2VarArr = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (ri2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), am.M(7.0f) + ri2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (ri2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), am.M(7.0f) + ri2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-                    return;
-                }
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(bm.M(54.0f), bm.M(53.0f), bm.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

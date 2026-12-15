@@ -1,26 +1,17 @@
 package defpackage;
+public final class jne implements cz7 {
+    public static final jne a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jne extends c4 {
-    public static final Parcelable.Creator<jne> CREATOR = new fce((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
-
-    public jne(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.l(parcel, 3, this.b);
-        i7f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        i7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            dz7 dz7Var = (dz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
-public final class p75 implements ukc {
+
+import org.telegram.tgnet.RequestDelegate;
+public final class p75 implements RequestDelegate {
     public final byte a;
     public final Object b;
-    public final Object c;
 
-    public p75(Object obj, Object obj2, byte b) {
+    public p75(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
     }
 
     @Override
-    public final void a(java.lang.Object r19, java.lang.Object r20, java.lang.Object r21, java.lang.Object r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p75.a(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p75.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

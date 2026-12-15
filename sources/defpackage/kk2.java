@@ -1,31 +1,41 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-public final class kk2 {
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class kk2 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Method b;
+    public final Object b;
+    public final Object c;
 
-    public kk2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    public kk2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof kk2) {
-                kk2 kk2Var = (kk2) obj;
-                if (this.a == kk2Var.a && this.b.getName().equals(kk2Var.b.getName())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ok2 ok2Var = (ok2) obj2;
+                mk2 mk2Var = (mk2) obj;
+                ok2.b(floatValue, mk2Var);
+                ok2Var.a(floatValue, mk2Var, false);
+                ok2Var.invalidateSelf();
+                return;
+            case 1:
+                pdb pdbVar = (pdb) obj2;
+                pdbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pdbVar.invalidate();
+                ((r3a) obj).invalidate();
+                return;
+            default:
+                ((vsc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

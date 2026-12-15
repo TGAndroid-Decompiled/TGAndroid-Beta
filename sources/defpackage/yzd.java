@@ -1,17 +1,74 @@
 package defpackage;
-public final class yzd implements fy7 {
-    public static final yzd a = new Object();
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
+import java.util.List;
+import java.util.Map;
+public abstract class yzd {
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gy7 gy7Var = (gy7) obj2;
-            throw null;
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                yxe yxeVar = yxe.c;
+                sb.append(ljf.a(new yxe(((String) obj).getBytes(m3f.a))));
+                sb.append('\"');
+            } else if (obj instanceof yxe) {
+                sb.append(": \"");
+                sb.append(ljf.a((yxe) obj));
+                sb.append('\"');
+            } else if (obj instanceof t2f) {
+                sb.append(" {");
+                c((t2f) obj, sb, i + 2);
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i4 = i + 2;
+                b(sb, i4, "key", entry2.getKey());
+                b(sb, i4, "value", entry2.getValue());
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj.toString());
+            }
         }
-        throw new ClassCastException();
+    }
+
+    public static void c(defpackage.t2f r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yzd.c(t2f, java.lang.StringBuilder, int):void");
     }
 }

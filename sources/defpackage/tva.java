@@ -1,97 +1,21 @@
 package defpackage;
+public final class tva extends y3c {
+    public final short c;
+    public final short d;
 
-import java.util.Map;
-public final class tva implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final sva c;
-
-    public tva(sva svaVar, Comparable comparable, Object obj) {
-        this.c = svaVar;
-        this.a = comparable;
-        this.b = obj;
+    public tva(y3c y3cVar, int i, int i2) {
+        super(y3cVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((tva) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+    public final void a(al0 al0Var, byte[] bArr) {
+        al0Var.b(this.c, this.d);
     }
 
     public final String toString() {
-        return this.a + "=" + this.b;
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

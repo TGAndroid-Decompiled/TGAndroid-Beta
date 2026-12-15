@@ -1,89 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
-public final class pt3 implements Parcelable {
-    public static final Parcelable.Creator<pt3> CREATOR = new p41((byte) 16);
-    public int a;
-    public final UUID b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+public final class pt3 {
+    public final ot3 b;
+    public final ot3 c;
+    public long e;
+    public final RenderNode a = iw1.k();
+    public final Rect d = new Rect();
 
-    public pt3(Parcel parcel) {
-        this.b = new UUID(parcel.readLong(), parcel.readLong());
-        this.c = parcel.readString();
-        String readString = parcel.readString();
-        String str = nkc.a;
-        this.d = readString;
-        this.e = parcel.createByteArray();
-    }
-
-    public final boolean a(UUID uuid) {
-        UUID uuid2 = x61.b;
-        UUID uuid3 = this.b;
-        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pt3)) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        pt3 pt3Var = (pt3) obj;
-        if (!Objects.equals(this.c, pt3Var.c) || !Objects.equals(this.d, pt3Var.d) || !Objects.equals(this.b, pt3Var.b) || !Arrays.equals(this.e, pt3Var.e)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = this.a;
-        if (i == 0) {
-            int hashCode2 = this.b.hashCode() * 31;
-            String str = this.c;
-            if (str == null) {
-                hashCode = 0;
+    public pt3(qt3 qt3Var) {
+        boolean z = qt3Var.a;
+        boolean z2 = qt3Var.c;
+        if (z) {
+            if (z2) {
+                ot3 ot3Var = new ot3(qt3Var, "glass", 0, true);
+                this.c = ot3Var;
+                ot3Var.e = (byte) 4;
+                ot3Var.f = (byte) 4;
+                ot3Var.d(bm.O(6.0f), fz.o());
             } else {
-                hashCode = str.hashCode();
+                ot3 ot3Var2 = new ot3(qt3Var, "glass", 1, true);
+                this.c = ot3Var2;
+                ot3Var2.e = (byte) 4;
+                ot3Var2.f = (byte) 4;
+                ot3Var2.c(bm.O(6.0f));
+                ot3Var2.e(fz.o());
             }
-            int hashCode3 = Arrays.hashCode(this.e) + ku2.i((hashCode2 + hashCode) * 31, 31, this.d);
-            this.a = hashCode3;
-            return hashCode3;
+            ot3 ot3Var3 = new ot3(qt3Var, "blur", 0, false);
+            this.b = ot3Var3;
+            ot3Var3.e = (byte) 8;
+            ot3Var3.f = (byte) 8;
+            ot3Var3.c(bm.O(38.34f));
+        } else if (z2) {
+            ot3 ot3Var4 = new ot3(qt3Var, "blur", 0, false);
+            this.b = ot3Var4;
+            byte b = qt3Var.b ? (byte) 16 : (byte) 8;
+            ot3Var4.e = b;
+            ot3Var4.f = b;
+            ot3Var4.d(bm.O(40.0f), fz.o());
+            this.c = null;
+        } else {
+            ot3 ot3Var5 = new ot3(qt3Var, "blur", 1, false);
+            this.b = ot3Var5;
+            ot3Var5.e = (byte) 8;
+            ot3Var5.f = (byte) 8;
+            ot3Var5.c(bm.O(40.0f));
+            ot3Var5.e(fz.o());
+            this.c = null;
         }
-        return i;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        UUID uuid = this.b;
-        parcel.writeLong(uuid.getMostSignificantBits());
-        parcel.writeLong(uuid.getLeastSignificantBits());
-        parcel.writeString(this.c);
-        parcel.writeString(this.d);
-        parcel.writeByteArray(this.e);
-    }
-
-    public pt3(UUID uuid, String str, String str2, byte[] bArr) {
-        uuid.getClass();
-        this.b = uuid;
-        this.c = str;
-        str2.getClass();
-        this.d = tl7.n(str2);
-        this.e = bArr;
+    public final void a(RectF rectF) {
+        float f = rectF.left;
+        int round = Math.round(f - (f % 16.0f));
+        Rect rect = this.d;
+        rect.left = round;
+        float f2 = rectF.top;
+        rect.top = Math.round(f2 - (f2 % 16.0f));
+        float f3 = rectF.right;
+        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
+        float f4 = rectF.bottom;
+        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
     }
 }

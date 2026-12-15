@@ -1,40 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.function.IntConsumer$CC;
-import java.lang.ref.WeakReference;
-import java.util.function.IntConsumer;
-public final class z84 {
-    public final WeakReference a;
-    public final y84 b;
-    public final a94 c;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public interface z84 {
+    Map c(byte[] bArr);
 
-    public z84(a94 a94Var, Context context) {
-        this.c = a94Var;
-        this.a = new WeakReference(context);
-        ?? r0 = new IntConsumer() {
-            @Override
-            public final void accept(int i) {
-                a94 a94Var2 = z84.this.c;
-                if (a94Var2.i0) {
-                    return;
-                }
-                a94Var2.m1(1, 19, Integer.valueOf(i));
-            }
+    y84 e();
 
-            public final IntConsumer andThen(IntConsumer intConsumer) {
-                return IntConsumer$CC.$default$andThen(this, intConsumer);
-            }
-        };
-        this.b = r0;
-        context.registerDeviceIdChangeListener(new ng2(a94Var.v.a(a94Var.t, null), (byte) 1), r0);
-    }
+    kv4 f(byte[] bArr);
 
-    public final void a() {
-        Context context = (Context) this.a.get();
-        if (context == null) {
-            return;
-        }
-        context.unregisterDeviceIdChangeListener(this.b);
-    }
+    byte[] j();
+
+    void k(pd3 pd3Var);
+
+    void m(byte[] bArr, byte[] bArr2);
+
+    void o(byte[] bArr);
+
+    byte[] r(byte[] bArr, byte[] bArr2);
+
+    void release();
+
+    void s(byte[] bArr);
+
+    x84 u(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int v();
+
+    void w(byte[] bArr, zo8 zo8Var);
+
+    boolean x(String str, byte[] bArr);
 }

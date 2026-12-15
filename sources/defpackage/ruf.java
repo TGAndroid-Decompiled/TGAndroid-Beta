@@ -1,50 +1,25 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class ruf extends AbstractList implements RandomAccess, ftf {
-    public final dtf a;
-
-    public ruf(dtf dtfVar) {
-        this.a = dtfVar;
-    }
-
-    @Override
-    public final Object b(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new vpd(this);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new uce(this, i);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final ftf zzd() {
-        return this;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ruf extends led {
+    public final zuf Z(ez7 ez7Var, luf lufVar) {
+        zuf createFromParcel;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = dwd.a;
+        obtain.writeStrongBinder(ez7Var);
+        obtain.writeInt(1);
+        lufVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        Parcelable.Creator<zuf> creator = zuf.CREATOR;
+        if (T.readInt() == 0) {
+            createFromParcel = null;
+        } else {
+            createFromParcel = creator.createFromParcel(T);
+        }
+        zuf zufVar = createFromParcel;
+        T.recycle();
+        return zufVar;
     }
 }

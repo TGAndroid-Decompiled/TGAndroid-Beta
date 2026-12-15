@@ -1,18 +1,25 @@
 package defpackage;
-public interface guf {
-    void a(Object obj);
+public abstract class guf {
+    public static def a;
 
-    boolean b(isf isfVar, isf isfVar2);
+    public static synchronized ytf a(mtf mtfVar) {
+        ytf ytfVar;
+        synchronized (guf.class) {
+            def defVar = a;
+            if (defVar == null) {
+                defVar = new def((byte) 4);
+                a = defVar;
+            }
+            ytfVar = (ytf) defVar.c(mtfVar);
+        }
+        return ytfVar;
+    }
 
-    void c(Object obj, Object obj2);
-
-    int d(isf isfVar);
-
-    int e(isf isfVar);
-
-    boolean f(Object obj);
-
-    void g(Object obj, r6d r6dVar);
-
-    isf zzc();
+    public static synchronized ytf b() {
+        ytf a2;
+        synchronized (guf.class) {
+            a2 = a(new Object());
+        }
+        return a2;
+    }
 }

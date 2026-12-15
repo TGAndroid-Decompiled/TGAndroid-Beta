@@ -1,29 +1,12 @@
 package defpackage;
-public final class wna implements xkc {
-    public final byte a;
-    public final era b;
+public final class wna {
+    public final vna[] a;
+    public final String b;
+    public final String[] c;
 
-    public wna(era eraVar, byte b) {
-        this.a = b;
-        this.b = eraVar;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        nx9 nx9Var;
-        byte b = this.a;
-        era eraVar = this.b;
-        geb gebVar = (geb) obj;
-        switch (b) {
-            case 0:
-                eraVar.getClass();
-                nx9Var = new nx9(eraVar, gebVar, (byte) 28);
-                break;
-            default:
-                int[] iArr = era.y2;
-                nx9Var = new nx9(eraVar, gebVar, (byte) 28);
-                break;
-        }
-        am.g3(nx9Var, 100L);
+    public wna(vna[] vnaVarArr, String str, String[] strArr) {
+        this.a = vnaVarArr;
+        this.b = str;
+        this.c = strArr;
     }
 }

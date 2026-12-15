@@ -1,8 +1,32 @@
 package defpackage;
-public abstract class kr3 {
-    public static final ye3 a = ye3.d;
 
-    static {
-        int i = ugc.c;
+import java.util.concurrent.Executor;
+public final class kr3 implements Executor {
+    public static final kr3 b = new kr3((byte) 0);
+    public static final kr3 c = new kr3((byte) 1);
+    public static final kr3 d = new kr3((byte) 2);
+    public static final kr3 e = new kr3((byte) 3);
+    public final byte a;
+
+    public kr3(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
+        }
     }
 }

@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public interface tsa {
-    float f(RecyclerView recyclerView);
-
-    RecyclerView j(View view);
-
-    void r(RecyclerView recyclerView);
+import android.content.Context;
+public abstract class tsa {
+    public static final boolean a(Context context, String str) {
+        context.getClass();
+        str.getClass();
+        return context.deleteSharedPreferences(str);
+    }
 }

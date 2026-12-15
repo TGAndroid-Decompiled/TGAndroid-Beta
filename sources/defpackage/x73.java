@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
-public final class x73 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
+public final class x73 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final z73 b;
 
-    public x73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    public x73(z73 z73Var, byte b) {
+        this.a = b;
+        this.b = z73Var;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new gx2(this, runnable, (byte) 24));
-        Locale locale = Locale.ROOT;
-        long andIncrement = this.a.getAndIncrement();
-        newThread.setName(this.b + " Thread #" + andIncrement);
-        return newThread;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z73 z73Var = this.b;
+        switch (b) {
+            case 0:
+                z73Var.f();
+                return;
+            default:
+                z73Var.a(false);
+                z73Var.j = 0.0f;
+                gd9 gd9Var = z73Var.n;
+                gd9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                gd9Var.setSkipDraw(false);
+                z73Var.c.setVisibility(8);
+                z73Var.f();
+                return;
+        }
     }
 }

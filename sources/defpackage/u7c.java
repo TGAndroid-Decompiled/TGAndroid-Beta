@@ -1,124 +1,124 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.os.Vibrator;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_forum;
 import org.telegram.ui.ActionBar.e;
-public final class u7c extends xe9 {
-    public final v7c c;
+public final class u7c extends d6 {
+    public final y7c a;
 
-    public u7c(v7c v7cVar) {
-        this.c = v7cVar;
+    public u7c(y7c y7cVar) {
+        this.a = y7cVar;
     }
 
     @Override
-    public final boolean D(zf9 zf9Var) {
-        int i = zf9Var.f;
-        if (i != 3 && i != 2) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        v7c v7cVar = this.c;
-        if (v7cVar.o0) {
-            return 0;
-        }
-        return v7cVar.n0;
-    }
-
-    @Override
-    public final int d(int i) {
-        v7c v7cVar = this.c;
-        if (i != v7cVar.k0 && i != v7cVar.h0) {
-            if (i >= v7cVar.i0 && i < v7cVar.j0) {
-                return 2;
-            }
-            if (i >= v7cVar.l0 && i < v7cVar.m0) {
-                return 3;
-            }
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(zf9 zf9Var, int i) {
-        boolean z;
+    public final void b(int i) {
         int i2;
-        boolean z2;
-        View view = zf9Var.a;
-        v7c v7cVar = this.c;
-        z7c z7cVar = v7cVar.w0;
-        if (d(i) == 1) {
-            ab5 ab5Var = (ab5) view;
-            if (i == v7cVar.h0) {
-                ab5Var.setText(jh6.M0(2131743570, null));
-            }
-            if (i == v7cVar.k0) {
-                ab5Var.setText(jh6.M0(2131745412, null));
-            }
+        sub subVar;
+        sub subVar2;
+        int i3;
+        String obj;
+        int i4;
+        y7c y7cVar = this.a;
+        if (i == -1) {
+            y7cVar.finishFragment();
+            return;
         }
-        if (d(i) == 2) {
-            i6c i6cVar = (i6c) view;
-            i6cVar.setTopic((TLRPC.TL_forumTopic) v7cVar.f0.get(i - v7cVar.i0));
-            if (i != v7cVar.j0 - 1) {
-                z2 = true;
+        String str = null;
+        if (i == 1) {
+            if (y7cVar.e.getText() == null) {
+                obj = null;
             } else {
-                z2 = false;
+                obj = y7cVar.e.getText().toString();
             }
-            i6cVar.d = z2;
-        }
-        if (d(i) == 3) {
-            ca7 ca7Var = (ca7) v7cVar.g0.get(i - v7cVar.l0);
-            w7c w7cVar = (w7c) view;
-            if (i != v7cVar.m0 - 1) {
-                z = true;
-            } else {
-                z = false;
+            if (TextUtils.isEmpty(obj)) {
+                Vibrator vibrator = (Vibrator) y7cVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator != null) {
+                    vibrator.vibrate(200L);
+                }
+                bm.C3(y7cVar.e);
+            } else if (!y7cVar.r) {
+                de deVar = new de(3, null, y7cVar.getParentActivity());
+                deVar.r(500L);
+                y7cVar.r = true;
+                TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
+                tL_messages_createForumTopic.peer = y7cVar.getMessagesController().j1(y7cVar.a);
+                tL_messages_createForumTopic.title = obj;
+                long j = y7cVar.b;
+                if (j != 0) {
+                    tL_messages_createForumTopic.icon_emoji_id = j;
+                    tL_messages_createForumTopic.flags |= 8;
+                }
+                tL_messages_createForumTopic.random_id = Utilities.b.nextLong();
+                tL_messages_createForumTopic.icon_color = y7cVar.F;
+                tL_messages_createForumTopic.flags |= 1;
+                i4 = ((e) y7cVar).currentAccount;
+                ConnectionsManager.getInstance(i4).sendRequest(tL_messages_createForumTopic, new ew8(this, obj, deVar, (byte) 28));
             }
-            w7cVar.a5 = z;
-            i2 = ((e) z7cVar).currentAccount;
-            long c2 = ca7.c2(i2, ca7Var.k, true, false);
-            if (c2 == 0) {
-                c2 = 1;
+        } else if (i == 2) {
+            if (y7cVar.e.getText() != null) {
+                str = y7cVar.e.getText().toString();
             }
-            TLRPC.TL_forumTopic f = z7cVar.s.f(z7cVar.a, c2);
-            if (f == null) {
-                lf4.b("cant find topic " + c2);
+            if (TextUtils.isEmpty(str)) {
+                Vibrator vibrator2 = (Vibrator) y7cVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator2 != null) {
+                    vibrator2.vibrate(200L);
+                }
+                bm.C3(y7cVar.e);
                 return;
             }
-            w7cVar.f0(f, ca7.B0(ca7Var.k), ca7Var, false, false);
-            w7cVar.setTopicIcon(f);
-        }
-    }
-
-    @Override
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        boolean z;
-        z7c z7cVar = this.c.w0;
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    ?? w7cVar = new w7c(z7cVar, viewGroup.getContext(), true);
-                    z = ((e) z7cVar).inPreviewMode;
-                    w7cVar.k0 = z;
-                    frameLayout = w7cVar;
-                } else {
-                    ul4.i("unsupported view type");
-                    return null;
+            if (!y7cVar.x.title.equals(str) || y7cVar.x.icon_emoji_id != y7cVar.b) {
+                TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
+                tL_messages_editForumTopic.peer = y7cVar.getMessagesController().j1(y7cVar.a);
+                TLRPC.TL_forumTopic tL_forumTopic = y7cVar.x;
+                tL_messages_editForumTopic.topic_id = tL_forumTopic.id;
+                if (!tL_forumTopic.title.equals(str)) {
+                    tL_messages_editForumTopic.title = str;
+                    tL_messages_editForumTopic.flags |= 1;
                 }
-            } else {
-                frameLayout = new i6c(viewGroup.getContext());
+                long j2 = y7cVar.x.icon_emoji_id;
+                long j3 = y7cVar.b;
+                if (j2 != j3) {
+                    tL_messages_editForumTopic.icon_emoji_id = j3;
+                    tL_messages_editForumTopic.flags |= 2;
+                }
+                i2 = ((e) y7cVar).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editForumTopic, new eh2((byte) 0));
             }
-        } else {
-            frameLayout = new ab5(viewGroup.getContext(), null);
+            if (y7cVar.d != null) {
+                TLRPC.TL_forumTopic tL_forumTopic2 = y7cVar.x;
+                if (tL_forumTopic2.id == 1 && (!subVar.d.h) != tL_forumTopic2.hidden) {
+                    TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic2 = new TL_forum.TL_messages_editForumTopic();
+                    tL_messages_editForumTopic2.peer = y7cVar.getMessagesController().j1(y7cVar.a);
+                    tL_messages_editForumTopic2.topic_id = y7cVar.x.id;
+                    tL_messages_editForumTopic2.hidden = !y7cVar.d.d.h;
+                    tL_messages_editForumTopic2.flags |= 8;
+                    i3 = ((e) y7cVar).currentAccount;
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_editForumTopic2, new eh2((byte) 0));
+                }
+            }
+            TLRPC.TL_forumTopic tL_forumTopic3 = y7cVar.x;
+            long j4 = y7cVar.b;
+            tL_forumTopic3.icon_emoji_id = j4;
+            int i5 = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+            int i6 = tL_forumTopic3.flags;
+            if (i5 != 0) {
+                tL_forumTopic3.flags = i6 | 1;
+            } else {
+                tL_forumTopic3.flags = i6 & (-2);
+            }
+            tL_forumTopic3.title = str;
+            if (y7cVar.d != null) {
+                tL_forumTopic3.hidden = !subVar2.d.h;
+            }
+            s8c s8cVar = y7cVar.getMessagesController().j4;
+            long j5 = y7cVar.a;
+            s8cVar.getMessagesStorage().k2(j5, y7cVar.x, 35);
+            s8cVar.y(-j5, true);
+            y7cVar.finishFragment();
         }
-        frameLayout.setLayoutParams(new lf9(-1, -2));
-        return new zf9(frameLayout);
     }
 }

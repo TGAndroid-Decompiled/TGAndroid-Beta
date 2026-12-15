@@ -1,140 +1,43 @@
 package defpackage;
+public final class r15 implements Runnable {
+    public final byte a;
+    public final y15 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class r15 {
-    public final TLRPC.TL_premiumGiftOption a;
-    public final TLRPC.TL_premiumGiftCodeOption b;
-    public final TLRPC.TL_premiumGiftOption c;
-    public final TLRPC.TL_premiumGiftCodeOption d;
-    public int e;
-    public long f;
-    public long g;
-    public ow8 h;
-
-    public r15(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
-        this.a = null;
-        this.b = tL_premiumGiftCodeOption;
-        this.c = null;
-        this.d = zr8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
+    public r15(y15 y15Var, byte b) {
+        this.a = b;
+        this.b = y15Var;
     }
 
-    public final String a() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            if (o21.b() || tL_premiumGiftOption.store_product == null) {
-                return tL_premiumGiftOption.currency;
-            }
-        } else {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (o21.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.currency;
-            }
-        }
-        ow8 ow8Var = this.h;
-        if (ow8Var == null) {
-            return "";
-        }
-        return ow8Var.a().c;
-    }
-
-    public final int b() {
-        if (this.e == 0) {
-            if (f() == 0) {
-                return 0;
-            }
-            if (this.g != 0) {
-                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
-                this.e = f;
-                if (f == 0) {
-                    this.e = -1;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        y15 y15Var = this.b;
+        switch (b) {
+            case 0:
+                mdd mddVar = y15Var.m1;
+                ac2 ac2Var = y15Var.l1;
+                if (ac2Var != null) {
+                    ac2Var.d();
                 }
-            }
+                w15 w15Var = y15Var.x1;
+                if (w15Var != null) {
+                    w15Var.setTranslationY(-mddVar.d());
+                }
+                jo joVar = y15Var.r1;
+                if (joVar != null) {
+                    joVar.setTranslationY(-mddVar.d());
+                }
+                y15Var.y0();
+                return;
+            case 1:
+                y15Var.x1.performClick();
+                return;
+            case 2:
+                y15Var.n1.o1();
+                return;
+            default:
+                y15Var.dismiss();
+                return;
         }
-        return this.e;
-    }
-
-    public final String c() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
-        if (!o21.b() && (((tL_premiumGiftOption = this.a) == null || tL_premiumGiftOption.store_product != null) && ((tL_premiumGiftCodeOption = this.b) == null || tL_premiumGiftCodeOption.store_product != null))) {
-            if (this.h == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(a(), 6, e(), false);
-        }
-        return mj0.h().e(e(), a());
-    }
-
-    public final int d() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.months;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.months;
-        }
-        return 1;
-    }
-
-    public final long e() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            if (o21.b() || tL_premiumGiftOption.store_product == null) {
-                return tL_premiumGiftOption.amount;
-            }
-        } else {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (o21.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.amount;
-            }
-        }
-        ow8 ow8Var = this.h;
-        if (ow8Var == null) {
-            return 0L;
-        }
-        return ow8Var.a().b;
-    }
-
-    public final long f() {
-        if (this.f == 0) {
-            long e = e();
-            if (e != 0) {
-                this.f = e / d();
-            }
-        }
-        return this.f;
-    }
-
-    public final long g() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.amount;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.amount;
-        }
-        return 0L;
-    }
-
-    public final String h() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.store_product;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.store_product;
-        }
-        return null;
-    }
-
-    public r15(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
-        this.a = tL_premiumGiftOption;
-        this.b = null;
-        this.c = null;
-        this.d = null;
     }
 }

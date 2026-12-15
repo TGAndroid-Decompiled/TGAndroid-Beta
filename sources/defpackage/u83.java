@@ -1,67 +1,139 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.DataAutoDownloadActivity;
-public final class u83 extends sr6 {
-    public final int e;
-    public final rtb f;
-    public final ftb[] h;
-    public final AnimatorSet[] n;
-    public final DataAutoDownloadActivity r;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+public final class u83 implements ek4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public final j5 i;
+    public final az6 j;
+    public final v49 k;
+    public final List l;
+    public final wu5 m;
 
-    public u83(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, rtb rtbVar, ftb[] ftbVarArr, AnimatorSet[] animatorSetArr) {
-        super(activity);
-        int i2;
-        int i3;
-        int i4;
-        this.r = dataAutoDownloadActivity;
-        this.e = i;
-        this.f = rtbVar;
-        this.h = ftbVarArr;
-        this.n = animatorSetArr;
-        setWillNotDraw(false);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        hxb.X(textView, jwb.j5, null);
-        zr8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (jh6.a0) {
-            i2 = 5;
+    public u83(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, v49 v49Var, j5 j5Var, az6 az6Var, ArrayList arrayList, List list) {
+        wu5 q;
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = z;
+        this.e = j4;
+        this.f = j5;
+        this.g = j6;
+        this.h = j7;
+        this.k = v49Var;
+        this.i = j5Var;
+        this.j = az6Var;
+        this.l = arrayList;
+        if (list == null) {
+            uu5 uu5Var = wu5.b;
+            q = fi9.e;
         } else {
-            i2 = 3;
+            q = wu5.q(list);
         }
-        textView.setGravity(i2 | 48);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setImportantForAccessibility(2);
-        if (jh6.a0) {
-            i3 = 5;
+        this.m = q;
+        if (list != null && !list.isEmpty()) {
+            Uri uri = ((ni6) b1f.b(list)).a;
+        }
+    }
+
+    @Override
+    public final Object a(List list) {
+        long j;
+        int i;
+        long j2;
+        LinkedList linkedList = new LinkedList(list);
+        Collections.sort(linkedList);
+        linkedList.add(new nmb(-1, -1, -1));
+        ArrayList arrayList = new ArrayList();
+        long j3 = 0;
+        int i2 = 0;
+        while (true) {
+            j = -9223372036854775807L;
+            if (i2 >= this.l.size()) {
+                break;
+            }
+            nmb nmbVar = (nmb) linkedList.peek();
+            nmbVar.getClass();
+            if (nmbVar.a != i2) {
+                long c = c(i2);
+                if (c != -9223372036854775807L) {
+                    j3 += c;
+                }
+            } else {
+                if8 b = b(i2);
+                List list2 = b.c;
+                nmb nmbVar2 = (nmb) linkedList.poll();
+                nmbVar2.getClass();
+                int i3 = nmbVar2.a;
+                ArrayList arrayList2 = new ArrayList();
+                while (true) {
+                    int i4 = nmbVar2.b;
+                    ia iaVar = (ia) list2.get(i4);
+                    List list3 = iaVar.c;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (true) {
+                        arrayList3.add((sk9) list3.get(nmbVar2.c));
+                        nmbVar2 = (nmb) linkedList.poll();
+                        nmbVar2.getClass();
+                        i = nmbVar2.a;
+                        j2 = j3;
+                        if (i != i3 || nmbVar2.b != i4) {
+                            break;
+                        }
+                        j3 = j2;
+                    }
+                    arrayList2.add(new ia(iaVar.a, iaVar.b, arrayList3, iaVar.d, iaVar.e, iaVar.f));
+                    if (i != i3) {
+                        break;
+                    }
+                    j3 = j2;
+                }
+                linkedList.addFirst(nmbVar2);
+                arrayList.add(new if8(b.a, b.b - j2, arrayList2, b.d));
+                j3 = j2;
+            }
+            i2++;
+        }
+        long j4 = j3;
+        long j5 = this.b;
+        if (j5 != -9223372036854775807L) {
+            j = j5 - j4;
+        }
+        return new u83(this.a, j, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
+    }
+
+    public final if8 b(int i) {
+        return (if8) this.l.get(i);
+    }
+
+    public final long c(int i) {
+        long j;
+        long j2;
+        List list = this.l;
+        if (i == list.size() - 1) {
+            j = this.b;
+            if (j == -9223372036854775807L) {
+                return -9223372036854775807L;
+            }
+            j2 = ((if8) list.get(i)).b;
         } else {
-            i3 = 3;
+            j = ((if8) list.get(i + 1)).b;
+            j2 = ((if8) list.get(i)).b;
         }
-        addView(textView, b1f.d(-1, -1.0f, i3 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        hxb.X(textView2, jwb.n5, null);
-        zr8.w(textView2, 1, 16.0f, 1, 1);
-        textView2.setSingleLine(true);
-        if (jh6.a0) {
-            i4 = 3;
-        } else {
-            i4 = 5;
-        }
-        textView2.setGravity(i4 | 48);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, b1f.d(-2, -1.0f, (jh6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-        k01 k01Var = new k01(activity);
-        this.c = k01Var;
-        k01Var.setReportChanges(true);
-        k01Var.setDelegate(new dd3(this, (byte) 21));
-        k01Var.setImportantForAccessibility(2);
-        addView(k01Var, b1f.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
-        setImportantForAccessibility(1);
-        setAccessibilityDelegate(k01Var.getSeekBarAccessibilityDelegate());
+        return j - j2;
+    }
+
+    public final long d(int i) {
+        return gmc.T(c(i));
     }
 }

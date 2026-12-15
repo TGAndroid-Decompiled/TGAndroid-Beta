@@ -1,9 +1,8 @@
 package defpackage;
-public abstract class nu3 {
-    public static final int a = 0;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-        }
+import android.view.View;
+public abstract class nu3 {
+    public static void a(View view, float f, float f2) {
+        view.drawableHotspotChanged(f, f2);
     }
 }

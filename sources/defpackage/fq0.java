@@ -15,7 +15,7 @@ public final class fq0 {
     public float e;
     public int f;
     public int g;
-    public ysb h;
+    public mub h;
     public TL_keyboard.KeyboardInlineButton i;
     public rr0 j;
     public pr0 k;
@@ -25,10 +25,10 @@ public final class fq0 {
     public final Paint o = new Paint(1);
     public final RectF p = new RectF();
     public final float[] q = new float[8];
-    public pg6 r;
-    public pg0 s;
+    public lh6 r;
+    public tv9 s;
     public Drawable t;
-    public pm u;
+    public qm u;
     public boolean v;
     public float w;
     public ValueAnimator x;
@@ -37,21 +37,21 @@ public final class fq0 {
         this.a = runnable;
     }
 
-    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.ewb r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fq0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, ewb):boolean");
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.rxb r23, defpackage.uha r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fq0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, rxb, uha):boolean");
     }
 
     public final float b() {
         if (this.v) {
             float f = this.w;
             if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / am.r) / 100.0f) + f;
+                float min = (Math.min(40.0f, 1000.0f / bm.r) / 100.0f) + f;
                 this.w = min;
                 this.w = Utilities.i(min, 1.0f, 0.0f);
                 this.a.run();
             }
         }
-        return ah4.A(1.0f, this.w, 0.04f, 0.96f);
+        return go4.z(1.0f, this.w, 0.04f, 0.96f);
     }
 
     public final void c(boolean z) {
@@ -70,7 +70,7 @@ public final class fq0 {
                     this.x = ofFloat;
                     ofFloat.addUpdateListener(new g0(this, (byte) 17));
                     this.x.addListener(new h0(this, (byte) 24));
-                    j10.o(2.0f, this.x);
+                    o40.p(2.0f, this.x);
                     this.x.setDuration(350L);
                     this.x.start();
                 }

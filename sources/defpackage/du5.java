@@ -1,62 +1,37 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class du5 implements Serializable {
-    public static final du5 c = new du5(0, new long[0]);
-    public final long[] a;
-    public final int b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class du5 extends ol8 {
+    public final ArrayList a;
+    public final gu5 b;
 
-    public du5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public du5(gu5 gu5Var, ArrayList arrayList) {
+        this.b = gu5Var;
+        this.a = arrayList;
     }
 
-    public final long a(int i) {
-        g5f.j(i, this.b);
-        return this.a[i];
+    @Override
+    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((qu6) this.a.get(0));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof du5) {
-                du5 du5Var = (du5) obj;
-                int i = du5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == du5Var.a(i3)) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
+    @Override
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        fu5 fu5Var = this.b.b;
+        if (fu5Var == null) {
+            return null;
         }
-        return true;
+        return fu5Var.getCloseIntoObject();
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + z1f.b(this.a[i2]);
-        }
-        return i;
+    @Override
+    public final boolean T() {
+        return false;
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

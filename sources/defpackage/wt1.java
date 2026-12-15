@@ -8,12 +8,12 @@ public final class wt1 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public wt1(rx6 rx6Var, int i, boolean z, xkc xkcVar) {
+    public wt1(my6 my6Var, int i, boolean z, qmc qmcVar) {
         this.a = (byte) 8;
-        this.d = rx6Var;
+        this.d = my6Var;
         this.c = i;
         this.b = z;
-        this.e = xkcVar;
+        this.e = qmcVar;
     }
 
     @Override
@@ -29,12 +29,12 @@ public final class wt1 implements Runnable {
         this.c = i;
     }
 
-    public wt1(pva pvaVar, boolean z, int i, td2 td2Var) {
+    public wt1(xwa xwaVar, boolean z, int i, yd2 yd2Var) {
         this.a = (byte) 10;
-        this.d = pvaVar;
+        this.d = xwaVar;
         this.b = z;
         this.c = i;
-        this.e = td2Var;
+        this.e = yd2Var;
     }
 
     public wt1(Object obj, int i, Object obj2, boolean z, byte b) {

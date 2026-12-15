@@ -1,16 +1,25 @@
 package defpackage;
+public final class lz4 extends mz4 {
+    public lz4(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                return;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
+            default:
+                return;
+        }
+    }
 
-import java.util.ArrayList;
-public final class lz4 {
-    public final long a;
-    public kz4 b;
-    public ArrayList c;
-    public sg2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
-
-    public lz4(long j) {
-        this.a = j;
+    public lz4(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        ei6.j("type must not be empty");
+        throw null;
     }
 }

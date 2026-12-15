@@ -1,22 +1,10 @@
 package defpackage;
-public final class ptb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+public abstract class ptb implements Runnable {
+    public long a;
+    public boolean b;
 
-    static {
-        String str = nkc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public ptb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ptb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 }

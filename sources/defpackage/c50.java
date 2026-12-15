@@ -1,26 +1,9 @@
 package defpackage;
-public interface c50 {
-    void B();
+public final class c50 extends Exception {
+    public final boolean a;
+    public final fs4 b;
 
-    void C0();
-
-    void F();
-
-    void J0(long j, int i, long j2);
-
-    void P(cl5 cl5Var);
-
-    void c0();
-
-    void d(int i);
-
-    void h(boolean z);
-
-    void j(long j);
-
-    void m0(Exception exc);
-
-    void q0();
-
-    void x(cl5 cl5Var);
+    public c50(int r3, int r4, int r5, int r6, defpackage.fs4 r7, boolean r8, defpackage.x10 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c50.<init>(int, int, int, int, fs4, boolean, x10):void");
+    }
 }

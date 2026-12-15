@@ -10,7 +10,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.ProfileActivity;
-public final class d32 implements ykc {
+public final class d32 implements rmc {
     public final byte a;
     public final Object b;
 
@@ -22,9 +22,9 @@ public final class d32 implements ykc {
     @Override
     public final Object a(Object obj) {
         View view;
-        ye9 ye9Var;
-        qd1 qd1Var;
-        whc whcVar;
+        ag9 ag9Var;
+        td1 td1Var;
+        pjc pjcVar;
         View view2;
         byte b = this.a;
         int i = 6;
@@ -32,64 +32,64 @@ public final class d32 implements ykc {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ca7 ca7Var = (ca7) obj;
-                ((l32) obj2).d0 = ca7Var;
-                return Boolean.valueOf(MediaController.y().n0(ah4.t(ca7Var), ca7Var, 0L, true, null, 0L));
+                xa7 xa7Var = (xa7) obj;
+                ((l32) obj2).d0 = xa7Var;
+                return Boolean.valueOf(MediaController.y().m0(go4.t(xa7Var), xa7Var, 0L, true, null, 0L));
             case 1:
-                xo8 xo8Var = (xo8) obj2;
+                xp8 xp8Var = (xp8) obj2;
                 View view3 = (View) obj;
                 ImageReceiver imageReceiver = new ImageReceiver(view3);
-                int i2 = jwb.Gc;
-                if (jwb.I.o()) {
+                int i2 = vxb.Ac;
+                if (vxb.I.o()) {
                     i = 3;
                 }
-                pob c = ur3.c(i * 0.12f, i2);
+                aqb c = is3.c(i * 0.12f, i2);
                 c.t = true;
-                c.m = jwb.hf;
-                imageReceiver.a0(vs5.p(g6d.b(xo8Var.b.geo, 300, 168, 15, Math.min(2, (int) Math.ceil(am.p)))), null, null, null, new hl2(c), null, 0);
-                view3.addOnAttachStateChangeListener(new wo8(imageReceiver, (byte) 0));
-                imageReceiver.q0(am.M(14.0f));
-                return new jc1(imageReceiver, view3.getContext().getResources().getDrawable(2131231653).mutate(), (byte) 4);
+                c.m = vxb.bf;
+                imageReceiver.a0(qt5.p(b8d.b(xp8Var.b.geo, 300, 168, 15, Math.min(2, (int) Math.ceil(bm.p)))), null, null, null, new tl2(c), null, 0);
+                view3.addOnAttachStateChangeListener(new wp8(imageReceiver, (byte) 0));
+                imageReceiver.q0(bm.M(14.0f));
+                return new mc1(imageReceiver, view3.getContext().getResources().getDrawable(2131231653).mutate(), (byte) 4);
             case 2:
-                if (((View) obj).getParent() != ((p65) obj2).c) {
+                if (((View) obj).getParent() != ((f75) obj2).c) {
                     return Boolean.FALSE;
                 }
-                return Boolean.valueOf(!rhc.K(ye9Var.U(view).f));
+                return Boolean.valueOf(!kjc.K(ag9Var.V(view).f));
             case 3:
-                Paint[] paintArr = ((xk5) obj2).h;
+                Paint[] paintArr = ((sl5) obj2).h;
                 return paintArr[((Integer) obj).intValue() % paintArr.length];
             case 4:
-                l46 l46Var = (l46) obj2;
+                h56 h56Var = (h56) obj2;
                 Integer num = (Integer) obj;
                 if (num.intValue() == 2) {
-                    b32 b32Var = new b32(l46Var.getContext(), new a46(l46Var), false, false, false, l46Var.q1);
-                    b32Var.Y0(jh6.M0(2131754421, null));
-                    b32Var.d3 = new bq4(l46Var, b32Var, false, (byte) 5);
+                    b32 b32Var = new b32(h56Var.getContext(), new w46(h56Var), false, false, false, h56Var.r1);
+                    b32Var.Y0(fi6.M0(2131754421, null));
+                    b32Var.d3 = new oq4(h56Var, b32Var, false, (byte) 5);
                     b32Var.setOnDismissListener(new h5((byte) 5));
                     b32Var.X0(1, false);
                     b32Var.v0();
                     MediaController.M1 = true;
                     b32Var.p1.getClass();
-                    ChatAttachAlertPhotoLayout.x0();
+                    ChatAttachAlertPhotoLayout.E0();
                     b32Var.show();
-                } else if (num.intValue() == 6 && (qd1Var = l46Var.z1) != null) {
-                    qd1Var.a();
+                } else if (num.intValue() == 6 && (td1Var = h56Var.A1) != null) {
+                    td1Var.a();
                 }
                 return Boolean.TRUE;
             case 5:
-                wm6 wm6Var = (wm6) obj2;
+                sn6 sn6Var = (sn6) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 if (tL_error != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    am.f3(new rm6(wm6Var, (byte) 3));
+                    bm.f3(new nn6(sn6Var, (byte) 3));
                     return Boolean.TRUE;
                 }
                 return Boolean.FALSE;
             case 6:
-                nh1 nh1Var = (nh1) obj2;
+                c18 c18Var = (c18) obj2;
                 if (!"STARGIFT_ONCHAIN_PRICE_CHANGED".equals((String) obj)) {
                     return Boolean.FALSE;
                 }
-                nh1Var.run();
+                c18Var.run();
                 return Boolean.TRUE;
             case 7:
                 ProfileActivity profileActivity = (ProfileActivity) obj2;
@@ -111,22 +111,22 @@ public final class d32 implements ykc {
                 }
                 return Boolean.valueOf(z);
             case 9:
-                ca7 ca7Var2 = (ca7) obj;
-                ((i9a) obj2).g2 = ca7Var2;
-                return Boolean.valueOf(MediaController.y().n0(ah4.t(ca7Var2), ca7Var2, 0L, true, null, 0L));
+                xa7 xa7Var2 = (xa7) obj;
+                ((naa) obj2).g2 = xa7Var2;
+                return Boolean.valueOf(MediaController.y().m0(go4.t(xa7Var2), xa7Var2, 0L, true, null, 0L));
             case 10:
-                z6b z6bVar = (z6b) obj2;
-                return z6bVar.r[((Integer) obj).intValue() % z6bVar.r.length];
+                l8b l8bVar = (l8b) obj2;
+                return l8bVar.r[((Integer) obj).intValue() % l8bVar.r.length];
             case 11:
-                aqb aqbVar = (aqb) obj2;
-                return aqbVar.r[((Integer) obj).intValue() % aqbVar.r.length];
+                lrb lrbVar = (lrb) obj2;
+                return lrbVar.r[((Integer) obj).intValue() % lrbVar.r.length];
             case 12:
-                if (((View) obj).getParent() != ((whc) obj2)) {
+                if (((View) obj).getParent() != ((pjc) obj2)) {
                     return Boolean.FALSE;
                 }
-                return Boolean.valueOf(!rhc.K(whcVar.U(view2).f));
+                return Boolean.valueOf(!kjc.K(pjcVar.V(view2).f));
             default:
-                return new xvc((su) obj2, (Integer) obj, (byte) 27);
+                return new qxc((tu) obj2, (Integer) obj, (byte) 27);
         }
     }
 }

@@ -1,16 +1,14 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class xw0 implements Runnable {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public xw0(mm1 mm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-        this.a = (byte) 23;
-        this.b = mm1Var;
-        this.d = tL_premiumGiftOption;
+    public xw0(gw1 gw1Var, q06 q06Var, String str) {
+        this.a = (byte) 28;
+        this.b = gw1Var;
+        this.d = q06Var;
         this.c = str;
     }
 

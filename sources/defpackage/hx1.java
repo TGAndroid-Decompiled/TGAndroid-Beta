@@ -17,11 +17,11 @@ public final class hx1 implements DialogInterface.OnDismissListener {
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 chatActivityEnterView.M0 = null;
                 return;
             default:
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 chatActivityEnterView.M0 = null;
                 return;
         }

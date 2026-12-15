@@ -16,13 +16,13 @@ public final class xy1 extends Property {
             case 0:
                 return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
             case 1:
-                return Float.valueOf(((td2) obj).Jd);
+                return Float.valueOf(((yd2) obj).Ud);
             case 2:
-                return Float.valueOf(((al8) obj).a);
+                return Float.valueOf(((am8) obj).a);
             case 3:
-                return Float.valueOf(((ec9) obj).w);
+                return Float.valueOf(((gd9) obj).w);
             default:
-                return Float.valueOf(((dzb) obj).h);
+                return Float.valueOf(((v0c) obj).h);
         }
     }
 
@@ -33,18 +33,18 @@ public final class xy1 extends Property {
                 ((View) obj).setTranslationY(((Integer) obj2).intValue());
                 return;
             case 1:
-                ((td2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                ((yd2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 return;
             case 2:
-                ((al8) obj).b(((Float) obj2).floatValue());
+                ((am8) obj).b(((Float) obj2).floatValue());
                 return;
             case 3:
-                ((ec9) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((gd9) obj).setTransitionProgress(((Float) obj2).floatValue());
                 return;
             default:
-                dzb dzbVar = (dzb) obj;
-                dzbVar.h = ((Float) obj2).floatValue();
-                dzbVar.invalidate();
+                v0c v0cVar = (v0c) obj;
+                v0cVar.h = ((Float) obj2).floatValue();
+                v0cVar.invalidate();
                 return;
         }
     }

@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class en9 extends fgc {
-    public static final int b = 0;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public class en9 implements Parcelable {
+    public static final Parcelable.Creator<en9> CREATOR = new n37((byte) 18);
+    public jr5 a;
 
-    static {
-        fgc.h(new fgc());
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ((fn9) view).c = (wl0) ggcVar.H;
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            jr5 jr5Var = this.a;
+            if (jr5Var == null) {
+                jr5Var = new dn9(this);
+                this.a = jr5Var;
+            }
+            parcel.writeStrongBinder(jr5Var.asBinder());
+        }
     }
 
-    @Override
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new fn9(context, ewbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public void a(int i, Bundle bundle) {
     }
 }

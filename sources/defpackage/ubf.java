@@ -1,36 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public abstract class ubf {
-    public static bqc a(View view, dqc dqcVar) {
-        bqc bqcVar = dqcVar.b;
-        if (bqcVar != null) {
-            return bqcVar;
-        }
-        View rootView = view.getRootView();
-        if (view != rootView) {
-            if (!(rootView instanceof ViewGroup)) {
-                return null;
-            }
-            ViewGroup viewGroup = (ViewGroup) rootView;
-            bqc bqcVar2 = (bqc) viewGroup.getTag(2131296698);
-            if (bqcVar2 == null) {
-                cp4 cp4Var = new cp4(viewGroup.getContext());
-                bqc bqcVar3 = new bqc(cp4Var);
-                viewGroup.setTag(2131296698, bqcVar3);
-                if (viewGroup instanceof FrameLayout) {
-                    viewGroup.addView(cp4Var, new FrameLayout.LayoutParams(1, 1, 17));
-                } else {
-                    viewGroup.addView(cp4Var, new ViewGroup.LayoutParams(1, 1));
-                }
-                bqcVar2 = bqcVar3;
-            }
-            dqcVar.b = bqcVar2;
-            return bqcVar2;
-        }
-        ih6.i("Cannot add OnPostDrawListener to root view");
-        return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ubf extends c4 {
+    public static final Parcelable.Creator<ubf> CREATOR = new iff((byte) 3);
+    public final int a;
+
+    public ubf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.s(parcel, r);
     }
 }

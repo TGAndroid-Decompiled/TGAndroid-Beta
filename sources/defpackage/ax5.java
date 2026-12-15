@@ -1,33 +1,37 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class ax5 {
-    public static final Charset a;
-    public static final byte[] b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
+public final class ax5 extends mf0 {
+    public final tf1 H;
+    public final Paint I;
+    public final r J;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new tm2(bArr, 0, 0, false).e(0);
-        } catch (nx5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public ax5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new tf1();
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.J.o0) {
             return;
         }
-        t8d.i(str);
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+        float min = Math.min(getWidth(), getHeight()) * 0.5f;
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, min, min, this.I);
+        rectF.inset(bm.M(1.0f), bm.M(1.0f));
+        int width = getWidth();
+        tf1 tf1Var = this.H;
+        tf1Var.f = width;
+        tf1Var.a(min, canvas, rectF, null);
+        invalidate();
     }
 }

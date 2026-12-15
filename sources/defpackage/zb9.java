@@ -1,33 +1,19 @@
 package defpackage;
-public final class zb9 implements Runnable {
-    public final byte a;
-    public final cc9 b;
 
-    public zb9(cc9 cc9Var, byte b) {
-        this.a = b;
-        this.b = cc9Var;
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zb9 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().u()) {
-                    this.b.a.getImageReceiver().y().start();
-                }
-                this.b.F = false;
-                return;
-            default:
-                cc9 cc9Var = this.b;
-                ec9 ec9Var = cc9Var.Q;
-                try {
-                    cc9Var.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                ec9Var.n0 = ec9Var.U.indexOf(cc9Var.e);
-                ec9Var.m0 = cc9Var.e;
-                ec9Var.invalidate();
-                return;
+    public zb9(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
         }
     }
 }

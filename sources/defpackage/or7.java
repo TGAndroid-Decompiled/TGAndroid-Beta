@@ -1,192 +1,163 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.Pair;
+import android.content.Context;
 import android.view.View;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class or7 implements Comparator {
-    public final byte a;
+public abstract class or7 extends jwa implements mr7, View.OnLayoutChangeListener {
+    public final l99 U;
+    public View V;
+    public nr7 W;
+    public ty0 a0;
+    public int b0;
+    public boolean c0;
 
-    public or7(byte b) {
-        this.a = b;
+    public or7(Context context) {
+        super(context, null);
+        this.U = new l99((byte) 3);
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 0:
-                return Integer.compare(((ca7) obj).f1(), ((ca7) obj2).f1());
-            case 1:
-                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
-            case 2:
-                int i3 = (djc.h(((Integer) obj).intValue()).Z > djc.h(((Integer) obj2).intValue()).Z ? 1 : (djc.h(((Integer) obj).intValue()).Z == djc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
-                if (i3 > 0) {
-                    return 1;
-                }
-                if (i3 >= 0) {
-                    return 0;
-                }
-                return -1;
-            case 3:
-                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
-            case 4:
-                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
-            case 5:
-                int i1 = m88.i1((String) obj);
-                int i12 = m88.i1((String) obj2);
-                if (i1 < i12) {
-                    return -1;
-                }
-                if (i1 <= i12) {
-                    return 0;
-                }
-                return 1;
-            case 6:
-                int i13 = m88.i1((String) obj);
-                int i14 = m88.i1((String) obj2);
-                if (i13 < i14) {
-                    return -1;
-                }
-                if (i13 <= i14) {
-                    return 0;
-                }
-                return 1;
-            case 7:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return ((ca7) obj).f1() - ((ca7) obj2).f1();
-            case 8:
-                float f = ((jq8) obj).a;
-                float f2 = ((jq8) obj2).a;
-                if (f > f2) {
-                    return -1;
-                }
-                if (f >= f2) {
-                    return 0;
-                }
-                return 1;
-            case 9:
-                return (int) ((((vt8) obj).a * 100.0f) - (((vt8) obj2).a * 100.0f));
-            case 10:
-                return (int) (((View) obj).getY() - ((View) obj2).getY());
-            case 11:
-                if (obj instanceof d09) {
-                    i = ((d09) obj).g;
-                } else if (obj instanceof xh7) {
-                    i = ((xh7) obj).d;
-                } else {
-                    i = 0;
-                }
-                if (obj2 instanceof d09) {
-                    i2 = ((d09) obj2).g;
-                } else if (obj2 instanceof xh7) {
-                    i2 = ((xh7) obj2).d;
-                } else {
-                    i2 = 0;
-                }
-                if (i < i2) {
-                    return -1;
-                }
-                if (i <= i2) {
-                    return 0;
-                }
-                return 1;
-            case 12:
-                return Float.compare(((e29) obj).s, ((e29) obj2).s);
-            case 13:
-                int i4 = ProfileStoriesView.t0;
-                return (int) (((i39) obj2).i - ((i39) obj).i);
-            case 14:
-                return Long.compare(((tma) obj).b, ((tma) obj2).b);
-            case 15:
-                return ((y89) obj).c - ((y89) obj2).c;
-            case 16:
-                return (int) (tc9.j((TLObject) obj) - tc9.j((TLObject) obj2));
-            case 17:
-                return Float.compare(((ue9) obj).a, ((ue9) obj2).a);
-            case 18:
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj2;
-                boolean z = starGift.is_new;
-                if (z != starGift2.is_new) {
-                    if (z) {
-                        return -1;
-                    }
-                    return 1;
-                }
-                return Long.compare(starGift2.id, starGift.id);
-            case 19:
-                return ((nr9) obj).d - ((nr9) obj2).d;
-            case 20:
-                return ((a1a) obj2).c() - ((a1a) obj).c();
-            case 21:
-                return ((a1a) obj).k - ((a1a) obj2).k;
-            case 22:
-                return ((a1a) obj2).c() - ((a1a) obj).c();
-            case 23:
-                int i5 = ((e3a) obj).b;
-                int i6 = ((e3a) obj2).b;
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
-            case 24:
-                return am.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
-            case 25:
-                int i7 = ((k5a) obj).b.out_seq_no;
-                int i8 = ((k5a) obj2).b.out_seq_no;
-                if (i7 > i8) {
-                    return 1;
-                }
-                if (i7 >= i8) {
-                    return 0;
-                }
-                return -1;
-            case 26:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                if (((Float) pair2.first).floatValue() <= ((Float) pair.first).floatValue()) {
-                    return 0;
-                }
-                return -1;
-            case 27:
-                Pair pair3 = (Pair) obj;
-                Pair pair4 = (Pair) obj2;
-                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
-                    return 1;
-                }
-                if (((Float) pair4.first).floatValue() <= ((Float) pair3.first).floatValue()) {
-                    return 0;
-                }
-                return -1;
-            case 28:
-                return ((p90) ((h13) obj)).a.compareTo(((p90) ((h13) obj2)).a);
-            default:
-                int i9 = (djc.h(((Integer) obj).intValue()).Z > djc.h(((Integer) obj2).intValue()).Z ? 1 : (djc.h(((Integer) obj).intValue()).Z == djc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
-                if (i9 > 0) {
-                    return 1;
-                }
-                if (i9 >= 0) {
-                    return 0;
-                }
-                return -1;
+    public final void R() {
+        View view = this.V;
+        if (view != null && this.W != null) {
+            this.b0 = (view.getMeasuredHeight() - this.V.getPaddingBottom()) - this.W.getMeasuredHeight();
         }
     }
 
-    public or7(Object obj, byte b) {
-        this.a = b;
+    @Override
+    public final void k(int i, View view) {
+        this.U.b = 0;
+        ty0 ty0Var = this.a0;
+        if (ty0Var != null) {
+            ty0Var.onStopNestedScroll(view);
+        }
+    }
+
+    @Override
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        nr7 nr7Var;
+        if (view == this.V && (nr7Var = this.W) != null && ((j91) nr7Var).getListView() != null) {
+            ag9 listView = ((j91) this.W).getListView();
+            if (this.W.getTop() == this.b0) {
+                iArr[1] = i4;
+                listView.scrollBy(0, i4);
+            }
+        }
+    }
+
+    @Override
+    public final boolean n(View view, View view2, int i, int i2) {
+        if (view.isAttachedToWindow() && i == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c0 = true;
+        nr7 nr7Var = this.W;
+        if (nr7Var != null) {
+            nr7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c0 = false;
+        nr7 nr7Var = this.W;
+        if (nr7Var != null) {
+            nr7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        R();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        R();
+    }
+
+    @Override
+    public final void q(View view, View view2, int i, int i2) {
+        this.U.b = i;
+    }
+
+    @Override
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        nr7 nr7Var;
+        int max;
+        if (view == this.V && (nr7Var = this.W) != null && ((j91) nr7Var).getListView() != null) {
+            int top = this.W.getTop();
+            if (i2 < 0) {
+                if (top <= this.b0) {
+                    ag9 listView = ((j91) this.W).getListView();
+                    int K0 = ((lb6) listView.getLayoutManager()).K0();
+                    int i4 = -1;
+                    if (K0 != -1) {
+                        bh9 M = listView.M(K0);
+                        if (M != null) {
+                            i4 = M.a.getTop();
+                        }
+                        int paddingTop = listView.getPaddingTop();
+                        if (i4 != paddingTop || K0 != 0) {
+                            if (K0 != 0) {
+                                max = i2;
+                            } else {
+                                max = Math.max(i2, i4 - paddingTop);
+                            }
+                            iArr[1] = max;
+                            listView.scrollBy(0, i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } else if (this.a0 != null && !this.V.canScrollVertically(i2)) {
+                    this.a0.onNestedScroll(view, 0, 0, i, i2);
+                    return;
+                } else {
+                    return;
+                }
+            }
+            ty0 ty0Var = this.a0;
+            if (ty0Var != null) {
+                ty0Var.onNestedPreScroll(view, i, i2, iArr);
+            }
+        }
+    }
+
+    public void setBottomSheetContainerView(ty0 ty0Var) {
+        this.a0 = ty0Var;
+    }
+
+    public void setChildLayout(nr7 nr7Var) {
+        if (this.W != nr7Var) {
+            this.W = nr7Var;
+            if (this.c0 && nr7Var != null) {
+                j91 j91Var = (j91) nr7Var;
+                if (j91Var.getListView() != null) {
+                    j91Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        R();
+    }
+
+    public void setTargetListView(View view) {
+        this.V = view;
+        R();
+    }
+
+    @Override
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

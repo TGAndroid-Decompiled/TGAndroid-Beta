@@ -1,170 +1,145 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class g0c {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class g0c extends View {
+    public mub a;
+    public mub b;
+    public boolean c;
+    public final gn d;
+    public final tv9 e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final uha r;
+    public final p0c s;
 
-    static {
-        String str = nkc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
+    public g0c(p0c p0cVar, Context context) {
+        super(context);
+        this.s = p0cVar;
+        this.d = new gn(this, 0L, 350L, f73.h);
+        tv9 V = vxb.V(285212671, 8, 8);
+        this.e = V;
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        this.r = new uha(p0cVar.a);
+        V.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        bm.i(colorMatrix, 0.35f);
+        bm.o2(colorMatrix, 0.9f);
+        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    public g0c() {
-        ga gaVar = ga.c;
-    }
-
-    public final long a(int i2, int i3) {
-        ea a = ga.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
+    public final CharSequence a() {
+        mub mubVar = this.a;
+        if (mubVar != null) {
+            return mubVar.i();
         }
-        return -9223372036854775807L;
+        return null;
     }
 
-    public final int b(long j2) {
-        int i2;
-        ea a;
-        int i3;
-        ga gaVar = ga.c;
-        long j3 = this.d;
-        int i4 = gaVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i5 = 0;
-            while (i5 < i4) {
-                gaVar.a(i5).getClass();
-                gaVar.a(i5).getClass();
-                if (0 > j2 && ((i3 = (a = gaVar.a(i5)).a) == -1 || a.a(-1) < i3)) {
-                    break;
-                }
-                i5++;
-            }
-            if (i5 < i4) {
-                if (i2 != 0) {
-                    gaVar.a(i5).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i5;
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new mub(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
+        }
+        invalidate();
+    }
+
+    public final void c(CharSequence charSequence) {
+        this.a = new mub(charSequence, 14.0f, bm.o());
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        p0c p0cVar = this.s;
+        f0c f0cVar = p0cVar.z0;
+        uha uhaVar = this.r;
+        vxb.G1(this, f0cVar, uhaVar);
+        Paint paint = this.f;
+        uhaVar.a(paint, 1.0f);
+        canvas.drawRoundRect(rectF, height, height, paint);
+        if (p0cVar.O1) {
+            float f = p0cVar.p1;
+            if (f > 0.0f) {
+                int o = hp2.o(-16777216, (int) (f * 255.0f * p0cVar.q1));
+                Paint paint2 = this.n;
+                paint2.setColor(o);
+                canvas.drawRoundRect(rectF, height, height, paint2);
             }
         }
-        return -1;
-    }
-
-    public final int c(long j2) {
-        ga gaVar = ga.c;
-        int i2 = gaVar.a;
-        int i3 = i2 - 1;
-        if (i3 == i2 - 1) {
-            gaVar.a(i3).getClass();
+        Paint paint3 = this.h;
+        paint3.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint3);
+        float d = this.d.d(this.c);
+        mub mubVar = this.a;
+        if (mubVar != null) {
+            mubVar.p = getWidth() - bm.M(14.0f);
+            mubVar.c((getWidth() - this.a.j()) / 2.0f, ((bm.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (bm.M(7.0f) * d), 1.0f, -1, canvas);
         }
-        while (i3 >= 0 && j2 != Long.MIN_VALUE) {
-            gaVar.a(i3).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i3--;
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + bm.M(11.0f));
+            mub mubVar2 = this.b;
+            mubVar2.p = getWidth() - bm.M(14.0f);
+            float M = 0.0f * bm.M(24.0f);
+            mubVar2.c((getWidth() - this.b.j()) / 2.0f, bm.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, vxb.p1(0.75f, -1), canvas);
+            canvas.restore();
         }
-        if (i3 >= 0) {
-            ea a = gaVar.a(i3);
-            int i4 = a.a;
-            if (i4 != -1) {
-                for (int i5 = 0; i5 < i4; i5++) {
-                    int i6 = a.d[i5];
-                    if (i6 != 0 && i6 != 1) {
-                    }
-                }
+        int width = getWidth();
+        int height2 = getHeight();
+        tv9 tv9Var = this.e;
+        tv9Var.setBounds(0, 0, width, height2);
+        tv9Var.draw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        tv9 tv9Var = this.e;
+        if (action == 0) {
+            tv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            tv9Var.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                tv9Var.setState(StateSet.NOTHING);
             }
-            return i3;
+            z = false;
         }
-        return -1;
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
+        }
+        return false;
     }
 
-    public final long d(int i2) {
-        ga.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ga.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && g0c.class.equals(obj.getClass())) {
-                g0c g0cVar = (g0c) obj;
-                if (Objects.equals(this.a, g0cVar.a) && Objects.equals(this.b, g0cVar.b) && this.c == g0cVar.c && this.d == g0cVar.d && this.e == g0cVar.e && this.f == g0cVar.f) {
-                    ga gaVar = ga.c;
-                    if (gaVar.equals(gaVar)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;
-    }
-
-    public final boolean f(int i2) {
-        ga gaVar = ga.c;
-        int i3 = gaVar.a;
-        if (i2 == i3 - 1 && i2 == i3 - 1) {
-            gaVar.a(i2).getClass();
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ga.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ga gaVar = ga.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        Object obj = this.a;
-        int i2 = 0;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i3 = (217 + hashCode) * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i2 = obj2.hashCode();
-        }
-        long j2 = this.d;
-        long j3 = this.e;
-        return ga.c.hashCode() + ((((((((((i3 + i2) * 31) + this.c) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

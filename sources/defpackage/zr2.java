@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class zr2 {
-    public static final zr2 a;
-    public static final zr2[] b;
-    zr2 EF0;
+import java.util.Comparator;
+public final class zr2 extends as2 {
+    public final int d;
 
-    static {
-        Enum r0 = new Enum("NOT_SET", 0);
-        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
-        a = r1;
-        b = new zr2[]{r0, r1};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(5, r1);
+    public zr2(int i) {
+        this.d = i;
     }
 
-    public static zr2 valueOf(String str) {
-        return (zr2) Enum.valueOf(zr2.class, str);
+    @Override
+    public final int e() {
+        return this.d;
     }
 
-    public static zr2[] values() {
-        return (zr2[]) b.clone();
+    @Override
+    public final as2 a(int i, int i2) {
+        return this;
+    }
+
+    @Override
+    public final as2 c(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final as2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final as2 b(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

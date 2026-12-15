@@ -1,77 +1,46 @@
 package defpackage;
 
-import java.util.Arrays;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class da5 implements xkc {
-    public final byte a = 1;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class da5 implements Predicate {
+    public final byte a;
+    public final TL_wallet.tonConnectSession b;
 
-    public da5(la5 la5Var, ha5 ha5Var, t75 t75Var, boolean z, g85 g85Var) {
-        this.c = la5Var;
-        this.d = ha5Var;
-        this.e = t75Var;
-        this.b = z;
-        this.f = g85Var;
+    public da5(TL_wallet.tonConnectSession tonconnectsession, byte b) {
+        this.a = b;
+        this.b = tonconnectsession;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
+    public final boolean test(Object obj) {
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+        switch (this.a) {
             case 0:
-                la5 la5Var = (la5) obj5;
-                ha5 ha5Var = (ha5) obj4;
-                t75 t75Var = (t75) obj3;
-                g85 g85Var = (g85) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (!la5Var.i(ha5Var) && la5Var.A(ha5Var)) {
-                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
-                    tonconnectclaimrequest.session_id = ha5Var.a.id;
-                    tonconnectclaimrequest.msg_id = ha5Var.b;
-                    tonconnectclaimrequest.app_request_id = ha5Var.d;
-                    boolean z = this.b;
-                    tonconnectclaimrequest.declined = z;
-                    tonconnectclaimrequest.challenge_answer = bArr;
-                    la5Var.f.sendRequestTyped(tonconnectclaimrequest, new sc((byte) 0), new ca5(la5Var, bArr, ha5Var, t75Var, z, g85Var));
-                    return;
+                if (tonconnectsession.id == this.b.id) {
+                    return true;
                 }
-                if (bArr != null) {
-                    Arrays.fill(bArr, (byte) 0);
-                }
-                t75Var.a("Request expired or wallet changed");
-                return;
+                return false;
             default:
-                d3b d3bVar = (d3b) obj5;
-                u11 u11Var = (u11) obj4;
-                Runnable runnable = (Runnable) obj3;
-                ce ceVar = (ce) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    djc h = djc.h(d3bVar.a);
-                    h.y = null;
-                    h.u(false);
-                    d3bVar.W1(this.b, u11Var, runnable);
-                    return;
+                if (tonconnectsession.id == this.b.id) {
+                    return true;
                 }
-                u11Var.c(false);
-                ceVar.dismiss();
-                runnable.run();
-                return;
+                return false;
         }
-    }
-
-    public da5(d3b d3bVar, boolean z, u11 u11Var, Runnable runnable, ce ceVar) {
-        this.c = d3bVar;
-        this.b = z;
-        this.d = u11Var;
-        this.e = runnable;
-        this.f = ceVar;
     }
 }

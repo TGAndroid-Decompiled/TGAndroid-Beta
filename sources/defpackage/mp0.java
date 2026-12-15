@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class mp0 extends fp6 {
+public final class mp0 extends zp6 {
     public final byte n;
 
-    public mp0(Context context, ewb ewbVar, byte b) {
-        super(context, ewbVar);
+    public mp0(Context context, rxb rxbVar, byte b) {
+        super(context, rxbVar);
         this.n = b;
     }
 
@@ -13,9 +13,9 @@ public final class mp0 extends fp6 {
     public final int getFullHeight() {
         switch (this.n) {
             case 0:
-                return am.M(50.0f);
+                return bm.M(50.0f);
             default:
-                return am.M(50.0f);
+                return bm.M(50.0f);
         }
     }
 }

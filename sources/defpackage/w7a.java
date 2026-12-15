@@ -1,36 +1,35 @@
 package defpackage;
+public final class w7a {
+    public static final w7a c = new w7a(0, 0);
+    public final long a;
+    public final long b;
 
-import android.content.Context;
-import android.view.View;
-public final class w7a extends View {
-    public final byte a;
-    public final Integer b;
-
-    public w7a(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
+    public w7a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && w7a.class == obj.getClass()) {
+            w7a w7aVar = (w7a) obj;
+            if (this.a == w7aVar.a && this.b == w7aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return a37.p(sb, this.b, "]");
     }
 }
